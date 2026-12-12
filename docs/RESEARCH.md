@@ -1,0 +1,142 @@
+# Investigación y decisiones
+
+Bitbloom nació como reemplazo de una aplicación de escritorio hecha con Electron. Antes de escribir código
+revisamos cómo resuelven el problema otros proyectos y qué dice la evidencia sobre aprender a programar.
+Este documento resume las preguntas, las alternativas y lo que se decidió.
+
+## 1. ¿Web o escritorio?
+
+La aplicación de referencia estaba hecha con Electron, que incluye su propia copia de Chromium y de Node.js
+en cada instalación. En este equipo ocupaba **777 MB** (211 MB el ejecutable, 334 MB de recursos y 123 MB
+de contenido) y, al abrirla, sumaba un navegador completo a la memoria.
+
+| Opción                    | A favor                                                                    | En contra                                                                                     |
+| ------------------------- | -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Electron                  | Un solo motor en todos los sistemas; acceso total al equipo.               | Instalaciones de cientos de MB y un Chromium extra en memoria por cada app.                   |
+| Tauri                     | Usa el webview del sistema: instaladores y consumo de memoria mucho menores. | Requiere compilar para cada sistema y el webview cambia entre plataformas.                    |
+| **App web instalable (PWA)** | Sin instalación, corre en el navegador que el estudiante ya tiene abierto, funciona en el celular y en los computadores del laboratorio, se actualiza sola y se publica gratis. | Depende de las capacidades del navegador y los compiladores deben descargarse una vez. |
+
+**Decisión: aplicación web instalable.** Las comparaciones entre Electron y Tauri muestran que el peso y
+la memoria vienen sobre todo de incluir un navegador propio. Una PWA evita ese costo por completo: el
+navegador ya está abierto. Con el service worker, Bitbloom se instala, abre sin conexión y se actualiza sin
+reinstalar.
+
+Resultado medido:
+
+| Medida                                     | App de referencia (Electron) | Bitbloom                     |
+| ------------------------------------------ | ---------------------------- | ---------------------------- |
+| Instalación o descarga inicial             | 777 MB                       | 3 MB (84 kB para empezar)    |
+| Con los compiladores de C y Python         | incluido                     | 121 MB en el caché, opcional |
+| Datos del estudiante                       | archivo local                | menos de 0,1 MB en IndexedDB |
+
+El build usa rutas relativas, así que el mismo resultado podría empaquetarse más adelante con Tauri si
+hiciera falta una versión de escritorio.
+
+## 2. ¿Cómo ejecutar C y Python sin un servidor?
+
+Un servicio de compilación remoto obliga a mantener servidores, agrega latencia, tiene cuotas y no funciona
+sin internet. Se descartó desde el principio.
+
+### C
+
+| Alternativa                                   | Evaluación                                                                                                         |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| [xcc](https://github.com/tyfkda/xcc)          | Compilador de C pequeño que genera WebAssembly en el navegador. Muy liviano, pero implementa un subconjunto de C y sus mensajes de error son escuetos. |
+| [browsercc](https://github.com/BertalanD/browsercc), [CWASM](https://github.com/wyllianbs/CWASM) | Proyectos experimentales que muestran Clang en el navegador; útiles como referencia, no como base mantenida. |
+| **[YoWASP Clang](https://yowasp.org)**        | Clang y LLVM reales compilados a WebAssembly, publicados en npm con versiones fijas. La descarga es mayor (cerca de 22 MB con compresión), pero se hace una vez y queda en caché. |
+
+**Decisión: Clang 22 de YoWASP.** Pesa más, pero es el compilador real: las advertencias y errores son los
+mismos que el estudiante verá en el laboratorio, y la validación del contenido usa exactamente el mismo
+compilador. Los programas compilados corren sobre WASI con
+[browser_wasi_shim](https://github.com/bjorn3/browser_wasi_shim), con entrada estándar y archivos en
+memoria.
+
+### Python
+
+**Decisión: [Pyodide](https://pyodide.org)**, que es CPython compilado a WebAssembly (cerca de 6 MB). A
+diferencia de las reimplementaciones de Python en JavaScript, se comporta exactamente como el Python que se
+instala en el computador, con los mismos mensajes de error. Cursos gratuitos como
+[futurecoder](https://futurecoder.io) muestran que enseñar Python sobre Pyodide funciona a escala.
+
+En ambos casos el código corre en Web Workers, para que un ciclo infinito no congele la interfaz y se pueda
+detener.
+
+## 3. ¿Qué editor de código?
+
+| Editor          | Evaluación                                                                                                      |
+| --------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Monaco          | El editor de VS Code. Muy completo, pero pesado y con soporte limitado en celulares.                             |
+| Ace             | Liviano y maduro, con una arquitectura más antigua.                                                              |
+| **CodeMirror 6** | Modular (se incluye solo lo que se usa), accesible y con buen soporte táctil.                                   |
+
+**Decisión: CodeMirror 6.** Replit comparó los tres editores al elegir el suyo, y Sourcegraph documentó su
+migración de Monaco a CodeMirror por tamaño y rendimiento. Como ventaja adicional, sus parsers (Lezer) se
+reutilizan en el build para resaltar el código de las lecciones sin costo en el navegador.
+
+## 4. ¿Qué ayuda a aprender?
+
+- **Gamificación con moderación.** El meta-análisis de Sailer y Homner (2020) encontró efectos positivos
+  pequeños de la gamificación sobre el aprendizaje cognitivo (g = 0,49), la motivación (g = 0,36) y la
+  conducta, y que la ficción y la interacción moderan los efectos conductuales. Por eso Bitbloom usa XP,
+  niveles, rachas y logros, con un elemento narrativo (Pip, que crece con el estudiante), sin convertir la
+  app en un juego que distraiga del código.
+- **Problemas de Parsons.** Ericson, Margulieux y Rick (2017) compararon resolver problemas de Parsons
+  (ordenar líneas de código desordenadas) con escribir o corregir código: los estudiantes los resolvieron
+  más rápido y aprendieron lo mismo. Es la base del juego "Ordena el código".
+- **Retroalimentación inmediata y gradual.** Cada ejercicio se corrige al instante con casos visibles y
+  ocultos, y las pistas se desbloquean de a poco según los intentos, para que pedir ayuda no regale la
+  solución.
+- **Errores explicados.** Los mensajes de Clang y de Python se traducen al español, se marcan en la línea
+  exacta y se acompañan de una sugerencia. El tema "Errores frecuentes" de Python enseña a leer un error.
+
+## 5. ¿Qué cubren los ramos?
+
+Los dos cursos corresponden a ramos de primer año del plan de estudios de Ingeniería en Informática de la
+PUCV, y el orden de los temas sigue el material de estudio de esos ramos:
+
+- **Fundamentos de Programación (C):** tipos, entrada y salida, decisiones, ciclos, funciones,
+  recursividad, punteros, arreglos, matrices, structs, ordenamiento y búsqueda, memoria dinámica, cadenas y
+  archivos.
+- **Fundamentos de Algoritmos (Python):** entrada y salida, operadores, decisiones, errores frecuentes,
+  ciclos, descomposición numérica, funciones, listas, tuplas y cadenas.
+
+Los controles y certámenes imitan el formato de las evaluaciones del ramo (por ejemplo, aproximar funciones
+con series usando funciones propias, sin `math`), con problemas originales.
+
+## 6. Legibilidad y accesibilidad
+
+- La fuente del texto es [Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/), creada
+  por el Braille Institute para que los caracteres parecidos no se confundan.
+- Todos los temas cumplen el contraste AA de WCAG 2.2 para el texto y para cada color de sintaxis (detalle
+  en [DESIGN.md](DESIGN.md)).
+- Las animaciones respetan `prefers-reduced-motion` y se pueden reducir desde Ajustes.
+
+## 7. La voz del compañero
+
+El estilo "animalese" de algunos videojuegos se suele recrear uniendo grabaciones de cada letra con cambios
+de tono, como hace [animalese.js](https://github.com/Acedio/animalese.js). Bitbloom sintetiza cada sílaba
+con Web Audio a partir de las formantes de las vocales: suena parecido, no descarga archivos de audio y no
+depende de grabaciones de terceros.
+
+## Fuentes
+
+- Sailer, M. y Homner, L. (2020). The Gamification of Learning: a Meta-analysis. *Educational Psychology
+  Review*, 32, 77-112. https://link.springer.com/article/10.1007/s10648-019-09498-w
+- Ericson, B., Margulieux, L. y Rick, J. (2017). Solving Parsons Problems versus Fixing and Writing Code.
+  *Koli Calling '17*. Resumen y trabajos relacionados en https://par.nsf.gov/servlets/purl/10510497
+- Tauri vs. Electron: performance, bundle size, and the real trade-offs.
+  https://dev.to/gethopp/tauri-vs-electron-performance-bundle-size-and-the-real-trade-offs-1el4
+- Ace, CodeMirror, and Monaco: A Comparison of the Code Editors You Use in the Browser. Replit.
+  https://replit.com/blog/code-editors
+- Migrating from Monaco Editor to CodeMirror. Sourcegraph. https://sourcegraph.com/blog/migrating-monaco-codemirror
+- Running a C compiler in a browser. https://dev.to/tyfkda/running-a-c-compiler-in-a-browser-4g9h
+- How I run a real C compiler in the browser with WebAssembly.
+  https://dev.to/avinashkori/how-i-run-a-real-c-compiler-in-the-browser-with-webassembly-5375
+- YoWASP. https://yowasp.org
+- Pyodide. https://pyodide.org
+- futurecoder. https://futurecoder.io
+- PWA checklist. web.dev. https://web.dev/pwa-checklist/
+- Plan de estudios de Ingeniería en Informática, PUCV.
+  https://www.pucv.cl/pucv/site/docs/20210830/20210830165011/ingenieria_en_informatica.pdf
+- Atkinson Hyperlegible. Braille Institute. https://www.brailleinstitute.org/freefont/
+- WCAG 2.2, criterio 1.4.3 (contraste mínimo). https://www.w3.org/TR/WCAG22/#contrast-minimum

@@ -1,6 +1,6 @@
 // Every supported language is described here. Adding a new language means:
 //   1. adding its content under /content/<id>/
-//   2. adding a runner under src/lib/runtime/<id>/
+//   2. adding a runner under src/lib/runtimes/<id>/
 //   3. registering it in this file.
 // The rest of the app (navigation, progress, games, companion) is language agnostic.
 import type { Extension } from '@codemirror/state';

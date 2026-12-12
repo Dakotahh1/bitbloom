@@ -170,7 +170,7 @@
   --tok-punctuation: #d0d0d0;
 }
 
-/* Neón: unlockable theme for players who reach level 10. */
+/* Neón: unlockable theme for players who reach level 5 (see gamification/rewards.ts). */
 :root[data-theme='neon'] {
   color-scheme: dark;
   --bg: #08070f;
@@ -201,7 +201,7 @@
   --tok-meta: #b98cff;
 }
 
-/* Bosque: unlockable calm green theme (7 day streak). */
+/* Bosque: unlockable calm green theme (Jardinero achievement). */
 :root[data-theme='bosque'] {
   color-scheme: dark;
   --bg: #0b130f;
