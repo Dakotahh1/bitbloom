@@ -155,6 +155,12 @@ const BOLD = [
   'globe-hemisphere-west',
   'battery-charging',
   'lightning-slash',
+  // Topic icons used in /content (topic.yaml).
+  'address-book',
+  'git-fork',
+  'grid-four',
+  'memory',
+  'package',
 ];
 
 const lines = [

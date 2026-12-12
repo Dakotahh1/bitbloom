@@ -152,6 +152,11 @@ import i_planet from '@phosphor-icons/core/assets/bold/planet-bold.svg?raw';
 import i_globe_hemisphere_west from '@phosphor-icons/core/assets/bold/globe-hemisphere-west-bold.svg?raw';
 import i_battery_charging from '@phosphor-icons/core/assets/bold/battery-charging-bold.svg?raw';
 import i_lightning_slash from '@phosphor-icons/core/assets/bold/lightning-slash-bold.svg?raw';
+import i_address_book from '@phosphor-icons/core/assets/bold/address-book-bold.svg?raw';
+import i_git_fork from '@phosphor-icons/core/assets/bold/git-fork-bold.svg?raw';
+import i_grid_four from '@phosphor-icons/core/assets/bold/grid-four-bold.svg?raw';
+import i_memory from '@phosphor-icons/core/assets/bold/memory-bold.svg?raw';
+import i_package from '@phosphor-icons/core/assets/bold/package-bold.svg?raw';
 
 export const icons = {
   house: i_house,
@@ -305,6 +310,11 @@ export const icons = {
   'globe-hemisphere-west': i_globe_hemisphere_west,
   'battery-charging': i_battery_charging,
   'lightning-slash': i_lightning_slash,
+  'address-book': i_address_book,
+  'git-fork': i_git_fork,
+  'grid-four': i_grid_four,
+  memory: i_memory,
+  package: i_package,
 } as const;
 
 export type IconName = keyof typeof icons;
