@@ -68,7 +68,7 @@ El detalle está en [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), el sistema vis
 
 ## Desarrollo
 
-Necesitas [Node.js](https://nodejs.org) 20.19 o superior y, para validar el contenido, Python 3.
+Necesitas [Node.js](https://nodejs.org) 22.13 o superior y, para validar el contenido, Python 3.
 
 ```bash
 git clone https://github.com/Dakotahh1/bitbloom.git

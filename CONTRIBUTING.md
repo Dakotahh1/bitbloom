@@ -17,7 +17,7 @@ Al participar aceptas el [código de conducta](CODE_OF_CONDUCT.md).
 
 ## Preparar el entorno
 
-Necesitas Node.js 20.19 o superior y Python 3.
+Necesitas Node.js 22.13 o superior y Python 3.
 
 ```bash
 git clone https://github.com/Dakotahh1/bitbloom.git
