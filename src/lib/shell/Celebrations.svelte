@@ -5,12 +5,13 @@
   import Icon from '$lib/components/Icon.svelte';
   import Pip from '$lib/companion/Pip.svelte';
   import { celebrations } from '$lib/gamification/engine.svelte';
+  import { focusMode } from '$lib/state/focus.svelte';
   import { TIER_COLOR } from '$lib/gamification/achievements';
   import { settings } from '$lib/state/settings.svelte';
   import { sfx } from '$lib/ui/audio';
   import type { AccessoryId, BodyId, LeafId } from '$lib/companion/looks';
 
-  const current = $derived(celebrations[0]);
+  const current = $derived(focusMode.exam ? undefined : celebrations[0]);
   let evolved = $state(false);
 
   const COLORS = ['#c6f24e', '#3cc8f5', '#ffc53d', '#ff8a3d', '#ff5c8a'];
