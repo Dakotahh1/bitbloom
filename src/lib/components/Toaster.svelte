@@ -29,7 +29,9 @@
         <strong>{t.title}</strong>
         {#if t.message}<p>{t.message}</p>{/if}
       </div>
-      <button class="x" onclick={() => dismiss(t.id)} aria-label="Cerrar aviso"><Icon name="x" size={14} /></button>
+      <button class="x" onclick={() => dismiss(t.id)} aria-label="Cerrar aviso">
+        <Icon name="x" size={14} />
+      </button>
     </div>
   {/each}
 </div>

@@ -53,19 +53,29 @@
     const full = line;
     shown = '';
     let i = 0;
-    const t = setInterval(() => {
-      i += 1;
-      shown = full.slice(0, i);
-      if (i >= full.length) clearInterval(t);
-    }, Math.max(12, charDelay()));
+    const t = setInterval(
+      () => {
+        i += 1;
+        shown = full.slice(0, i);
+        if (i >= full.length) clearInterval(t);
+      },
+      Math.max(12, charDelay()),
+    );
     return () => clearInterval(t);
   });
 
   $effect(() => {
-    if (step === 1) pipSays('¡Hola! Soy Pip, una semilla con muchas ganas de aprender. ¿Cómo te llamas?', 'wave');
-    else if (step === 2) pipSays(`${name.trim() ? `Un gusto, ${name.trim()}. ` : ''}¿Con qué lenguaje quieres empezar? Puedes cambiarlo cuando quieras.`, 'happy');
-    else if (step === 3) pipSays('Cada ejercicio te da puntos de experiencia. ¿Cuántos quieres juntar al día?', 'thinking');
-    else if (step === 4) pipSays('¡Listo! Cada vez que aprendes algo, yo crezco un poquito. Vamos.', 'celebrate');
+    if (step === 1)
+      pipSays('¡Hola! Soy Pip, una semilla con muchas ganas de aprender. ¿Cómo te llamas?', 'wave');
+    else if (step === 2)
+      pipSays(
+        `${name.trim() ? `Un gusto, ${name.trim()}. ` : ''}¿Con qué lenguaje quieres empezar? Puedes cambiarlo cuando quieras.`,
+        'happy',
+      );
+    else if (step === 3)
+      pipSays('Cada ejercicio te da puntos de experiencia. ¿Cuántos quieres juntar al día?', 'thinking');
+    else if (step === 4)
+      pipSays('¡Listo! Cada vez que aprendes algo, yo crezco un poquito. Vamos.', 'celebrate');
   });
 
   function next() {
@@ -87,7 +97,10 @@
     nav.lang = lang;
     nav.worlds[lang].section = 'inicio';
     settings.profile.onboarded = true;
-    setTimeout(() => say(`Esta es tu base, ${name.trim()}. Si me necesitas, haz clic en mí.`, 'wave', 3), 1200);
+    setTimeout(
+      () => say(`Esta es tu base, ${name.trim()}. Si me necesitas, haz clic en mí.`, 'wave', 3),
+      1200,
+    );
   }
 
   // `autofocus` is skipped while the previous step's button still holds focus during its
@@ -149,10 +162,31 @@
           </div>
 
           {#if step === 1}
-            <form class="form" onsubmit={(e) => { e.preventDefault(); next(); }}>
+            <form
+              class="form"
+              onsubmit={(e) => {
+                e.preventDefault();
+                next();
+              }}
+            >
               <label for="ob-name">Tu nombre o apodo</label>
-              <input id="ob-name" bind:value={name} maxlength="24" placeholder="Por ejemplo, Cami" autocomplete="given-name" use:focusSoon />
-              <Button variant="primary" size="lg" iconRight="arrow-right" type="submit" disabled={!name.trim()}>Continuar</Button>
+              <input
+                id="ob-name"
+                bind:value={name}
+                maxlength="24"
+                placeholder="Por ejemplo, Cami"
+                autocomplete="given-name"
+                use:focusSoon
+              />
+              <Button
+                variant="primary"
+                size="lg"
+                iconRight="arrow-right"
+                type="submit"
+                disabled={!name.trim()}
+              >
+                Continuar
+              </Button>
             </form>
           {:else if step === 2}
             <div class="langs">
@@ -169,10 +203,16 @@
               {/each}
               <div class="lang soon">
                 <span class="badge">+</span>
-                <span class="lt"><strong>Más lenguajes próximamente…</strong><span class="muted">{comingSoon.map((c) => c.name).join(', ')}</span></span>
+                <span class="lt">
+                  <strong>Más lenguajes próximamente…</strong><span class="muted">
+                    {comingSoon.map((c) => c.name).join(', ')}
+                  </span>
+                </span>
               </div>
             </div>
-            <Button variant="primary" size="lg" iconRight="arrow-right" onclick={next}>Continuar con {languages[lang].name}</Button>
+            <Button variant="primary" size="lg" iconRight="arrow-right" onclick={next}>
+              Continuar con {languages[lang].name}
+            </Button>
           {:else if step === 3}
             <div class="goals">
               {#each GOALS as g (g.xp)}
@@ -192,14 +232,26 @@
                   <Pip size={64} stage={s.index} track={false} mood={i === 0 ? 'happy' : 'idle'} />
                   <span>{s.name}</span>
                 </div>
-                {#if i < STAGES.length - 1}<span class="arrow"><Icon name="caret-right" size={14} /></span>{/if}
+                {#if i < STAGES.length - 1}<span class="arrow">
+                    <Icon name="caret-right" size={14} />
+                  </span>{/if}
               {/each}
             </div>
             <ul class="tour">
-              <li><Icon name="book-open-text" size={18} /><span><b>Aprender</b> lecciones cortas con ejemplos que puedes ejecutar</span></li>
-              <li><Icon name="code" size={18} /><span><b>Practicar</b> ejercicios corregidos al instante</span></li>
+              <li>
+                <Icon name="book-open-text" size={18} /><span>
+                  <b>Aprender</b> lecciones cortas con ejemplos que puedes ejecutar
+                </span>
+              </li>
+              <li>
+                <Icon name="code" size={18} /><span><b>Practicar</b> ejercicios corregidos al instante</span>
+              </li>
               <li><Icon name="timer" size={18} /><span><b>Desafíos</b> con tiempo, como un control</span></li>
-              <li><Icon name="game-controller" size={18} /><span><b>Juegos</b> para entrenar el ojo en minutos</span></li>
+              <li>
+                <Icon name="game-controller" size={18} /><span>
+                  <b>Juegos</b> para entrenar el ojo en minutos
+                </span>
+              </li>
             </ul>
             <Button variant="primary" size="lg" icon="rocket-launch" onclick={finish}>Comenzar</Button>
           {/if}
@@ -218,7 +270,11 @@
     overflow: auto;
     padding: var(--sp-6);
     background:
-      radial-gradient(60% 50% at 50% 0%, color-mix(in oklab, var(--accent) 18%, transparent), transparent 70%),
+      radial-gradient(
+        60% 50% at 50% 0%,
+        color-mix(in oklab, var(--accent) 18%, transparent),
+        transparent 70%
+      ),
       var(--bg);
   }
   .glyphs {
@@ -389,7 +445,9 @@
     border: var(--bw) solid var(--line);
     background: var(--surface-1);
     text-align: left;
-    transition: transform var(--dur-1) var(--ease-out), border-color var(--dur-1);
+    transition:
+      transform var(--dur-1) var(--ease-out),
+      border-color var(--dur-1);
   }
   button.lang:hover {
     transform: translateY(-2px);

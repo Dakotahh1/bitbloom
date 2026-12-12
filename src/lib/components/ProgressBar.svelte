@@ -60,11 +60,7 @@
   }
 
   .striped {
-    background-image: repeating-linear-gradient(
-      -45deg,
-      rgb(255 255 255 / 0.22) 0 8px,
-      transparent 8px 16px
-    );
+    background-image: repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.22) 0 8px, transparent 8px 16px);
     background-color: var(--f);
     background-size: 22px 22px;
     animation: slide 1s linear infinite;

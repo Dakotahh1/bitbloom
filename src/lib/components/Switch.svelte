@@ -22,7 +22,15 @@
     <label for={id}>{label}</label>
     {#if description}<p class="desc">{description}</p>{/if}
   </div>
-  <button {id} class="switch" class:on={checked} role="switch" aria-checked={checked} {disabled} onclick={toggle}>
+  <button
+    {id}
+    class="switch"
+    class:on={checked}
+    role="switch"
+    aria-checked={checked}
+    {disabled}
+    onclick={toggle}
+  >
     <span class="knob"></span>
   </button>
 </div>

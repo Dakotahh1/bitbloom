@@ -71,7 +71,12 @@ int main(void) {
 
   function setTheme(id: ThemeId) {
     if ((id === 'neon' || id === 'bosque') && !isUnlocked(progress, 'theme', id)) {
-      toast({ title: 'Tema bloqueado', message: UNLOCKS.find((u) => u.id === id)?.how ?? '', tone: 'info', icon: 'lock-simple' });
+      toast({
+        title: 'Tema bloqueado',
+        message: UNLOCKS.find((u) => u.id === id)?.how ?? '',
+        tone: 'info',
+        icon: 'lock-simple',
+      });
       return;
     }
     settings.theme = id;
@@ -79,14 +84,23 @@ int main(void) {
 
   function pick(kind: 'body' | 'leaf' | 'accessory', id: string) {
     if (!isUnlocked(progress, kind, id)) {
-      toast({ title: 'Todavía bloqueado', message: UNLOCKS.find((u) => u.kind === kind && u.id === id)?.how ?? '', tone: 'info', icon: 'lock-simple' });
+      toast({
+        title: 'Todavía bloqueado',
+        message: UNLOCKS.find((u) => u.kind === kind && u.id === id)?.how ?? '',
+        tone: 'info',
+        icon: 'lock-simple',
+      });
       return;
     }
     settings.companion[kind] = id;
   }
 
   function testVoice() {
-    say(`Hola${settings.profile.name ? `, ${settings.profile.name}` : ''}. Así sueno ahora. ¿Te gusta?`, 'happy', 5);
+    say(
+      `Hola${settings.profile.name ? `, ${settings.profile.name}` : ''}. Así sueno ahora. ¿Te gusta?`,
+      'happy',
+      5,
+    );
   }
 
   // ---- data ----
@@ -101,7 +115,8 @@ int main(void) {
       if (est) storage = { used: est.usage ?? 0, quota: est.quota ?? 0 };
       if ('caches' in window) {
         let n = 0;
-        for (const k of (await caches.keys()).filter((k) => k.includes('runtime'))) n += (await (await caches.open(k)).keys()).length;
+        for (const k of (await caches.keys()).filter((k) => k.includes('runtime')))
+          n += (await (await caches.open(k)).keys()).length;
         cachedRuntimes = n;
       }
     } catch {
@@ -121,7 +136,12 @@ int main(void) {
     a.download = `bitbloom-progreso-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    toast({ title: 'Progreso exportado', message: 'Guarda el archivo para restaurarlo en otro equipo.', tone: 'success', icon: 'download-simple' });
+    toast({
+      title: 'Progreso exportado',
+      message: 'Guarda el archivo para restaurarlo en otro equipo.',
+      tone: 'success',
+      icon: 'download-simple',
+    });
   }
 
   async function upload(e: Event) {
@@ -131,8 +151,18 @@ int main(void) {
     const ok = importProgress(await file.text());
     toast(
       ok
-        ? { title: 'Progreso importado', message: 'Todo quedó como en el archivo.', tone: 'success', icon: 'upload-simple' }
-        : { title: 'Archivo no válido', message: 'Debe ser un respaldo exportado desde Bitbloom.', tone: 'danger', icon: 'warning' },
+        ? {
+            title: 'Progreso importado',
+            message: 'Todo quedó como en el archivo.',
+            tone: 'success',
+            icon: 'upload-simple',
+          }
+        : {
+            title: 'Archivo no válido',
+            message: 'Debe ser un respaldo exportado desde Bitbloom.',
+            tone: 'danger',
+            icon: 'warning',
+          },
     );
     input.value = '';
   }
@@ -142,13 +172,23 @@ int main(void) {
     clearDrafts();
     clearAttempts();
     confirmReset = false;
-    toast({ title: 'Progreso reiniciado', message: 'Empiezas de cero. Tus ajustes se mantienen.', tone: 'info', icon: 'arrow-counter-clockwise' });
+    toast({
+      title: 'Progreso reiniciado',
+      message: 'Empiezas de cero. Tus ajustes se mantienen.',
+      tone: 'info',
+      icon: 'arrow-counter-clockwise',
+    });
   }
 
   async function freeRuntimes() {
     if (!('caches' in window)) return;
     for (const k of await caches.keys()) if (k.includes('runtime')) await caches.delete(k);
-    toast({ title: 'Compiladores liberados', message: 'Se volverán a descargar la próxima vez que ejecutes código.', tone: 'info', icon: 'trash' });
+    toast({
+      title: 'Compiladores liberados',
+      message: 'Se volverán a descargar la próxima vez que ejecutes código.',
+      tone: 'info',
+      icon: 'trash',
+    });
     refreshStorage();
   }
 
@@ -159,7 +199,10 @@ int main(void) {
   <nav class="side" aria-label="Categorías de ajustes">
     <button class="back" onclick={closeGlobal}><Icon name="arrow-left" size={16} /> Volver</button>
     {#each GROUPS as g (g.id)}
-      <button class:on={current === g.id} onclick={() => goTo(g.id)}><Icon name={g.icon} size={18} /> {g.label}</button>
+      <button class:on={current === g.id} onclick={() => goTo(g.id)}>
+        <Icon name={g.icon} size={18} />
+        {g.label}
+      </button>
     {/each}
   </nav>
 
@@ -177,25 +220,65 @@ int main(void) {
         <div class="themes">
           {#each THEMES as t (t.id)}
             {@const locked = (t.id === 'neon' || t.id === 'bosque') && !isUnlocked(progress, 'theme', t.id)}
-            <button class="theme" class:on={settings.theme === t.id} class:locked onclick={() => setTheme(t.id)}>
-              <span class="sw">{#each t.colors as c (c)}<span style="background: {c}"></span>{/each}</span>
-              <span class="tn">{#if locked}<Icon name="lock-simple" size={13} />{/if} {t.name}</span>
+            <button
+              class="theme"
+              class:on={settings.theme === t.id}
+              class:locked
+              onclick={() => setTheme(t.id)}
+            >
+              <span class="sw">
+                {#each t.colors as c (c)}<span style="background: {c}"></span>{/each}
+              </span>
+              <span class="tn">
+                {#if locked}<Icon name="lock-simple" size={13} />{/if}
+                {t.name}
+              </span>
             </button>
           {/each}
         </div>
         <div class="field">
-          <div class="ft"><span>Tamaño de la interfaz</span><span class="val">{Math.round(settings.uiScale * 100)}%</span></div>
-          <input type="range" min="0.85" max="1.3" step="0.05" bind:value={settings.uiScale} aria-label="Tamaño de la interfaz" />
+          <div class="ft">
+            <span>Tamaño de la interfaz</span><span class="val">{Math.round(settings.uiScale * 100)}%</span>
+          </div>
+          <input
+            type="range"
+            min="0.85"
+            max="1.3"
+            step="0.05"
+            bind:value={settings.uiScale}
+            aria-label="Tamaño de la interfaz"
+          />
         </div>
         <div class="field row">
           <span>Densidad</span>
-          <Segmented size="sm" bind:value={settings.density} options={[{ value: 'comfortable', label: 'Cómoda' }, { value: 'compact', label: 'Compacta' }]} label="Densidad" />
+          <Segmented
+            size="sm"
+            bind:value={settings.density}
+            options={[
+              { value: 'comfortable', label: 'Cómoda' },
+              { value: 'compact', label: 'Compacta' },
+            ]}
+            label="Densidad"
+          />
         </div>
         <div class="field row">
           <span>Animaciones</span>
-          <Segmented size="sm" bind:value={settings.motion} options={[{ value: 'auto', label: 'Según el sistema' }, { value: 'full', label: 'Todas' }, { value: 'reduced', label: 'Reducidas' }]} label="Animaciones" />
+          <Segmented
+            size="sm"
+            bind:value={settings.motion}
+            options={[
+              { value: 'auto', label: 'Según el sistema' },
+              { value: 'full', label: 'Todas' },
+              { value: 'reduced', label: 'Reducidas' },
+            ]}
+            label="Animaciones"
+          />
         </div>
-        <Switch bind:checked={settings.texture} label="Textura de fondo" description="Una trama sutil de puntos detrás del contenido." />
+        <Switch
+          bind:checked={settings.texture}
+          label="Textura de fondo"
+          description="Una trama sutil de puntos detrás del contenido."
+        />
       </section>
 
       <section class="card" id="set-editor">
@@ -204,29 +287,73 @@ int main(void) {
           <div class="stack">
             <div class="field">
               <span>Fuente</span>
-              <Segmented size="sm" bind:value={settings.editor.font} options={[{ value: 'jetbrains', label: 'JetBrains Mono' }, { value: 'monocraft', label: 'Monocraft' }, { value: 'system', label: 'Sistema' }]} label="Fuente del código" />
+              <Segmented
+                size="sm"
+                bind:value={settings.editor.font}
+                options={[
+                  { value: 'jetbrains', label: 'JetBrains Mono' },
+                  { value: 'monocraft', label: 'Monocraft' },
+                  { value: 'system', label: 'Sistema' },
+                ]}
+                label="Fuente del código"
+              />
             </div>
             <div class="field">
-              <div class="ft"><span>Tamaño de letra</span><span class="val">{settings.editor.fontSize}px</span></div>
-              <input type="range" min="12" max="22" step="1" bind:value={settings.editor.fontSize} aria-label="Tamaño de letra del código" />
+              <div class="ft">
+                <span>Tamaño de letra</span><span class="val">{settings.editor.fontSize}px</span>
+              </div>
+              <input
+                type="range"
+                min="12"
+                max="22"
+                step="1"
+                bind:value={settings.editor.fontSize}
+                aria-label="Tamaño de letra del código"
+              />
             </div>
             <div class="field">
-              <div class="ft"><span>Interlineado</span><span class="val">{settings.editor.lineHeight.toFixed(1)}</span></div>
-              <input type="range" min="1.3" max="2" step="0.1" bind:value={settings.editor.lineHeight} aria-label="Interlineado del código" />
+              <div class="ft">
+                <span>Interlineado</span><span class="val">{settings.editor.lineHeight.toFixed(1)}</span>
+              </div>
+              <input
+                type="range"
+                min="1.3"
+                max="2"
+                step="0.1"
+                bind:value={settings.editor.lineHeight}
+                aria-label="Interlineado del código"
+              />
             </div>
             <div class="field">
               <span>Sangría</span>
-              <Segmented size="sm" bind:value={settings.editor.tabSize} options={[{ value: 2, label: '2 espacios' }, { value: 4, label: '4 espacios' }]} label="Sangría" />
+              <Segmented
+                size="sm"
+                bind:value={settings.editor.tabSize}
+                options={[
+                  { value: 2, label: '2 espacios' },
+                  { value: 4, label: '4 espacios' },
+                ]}
+                label="Sangría"
+              />
             </div>
           </div>
-          <pre class="preview" style="tab-size: {settings.editor.tabSize}"><code>{@html sampleHtml}</code></pre>
+          <pre class="preview" style="tab-size: {settings.editor.tabSize}"><code>{@html sampleHtml}</code
+            ></pre>
         </div>
         <Switch bind:checked={settings.editor.lineNumbers} label="Números de línea" />
         <Switch bind:checked={settings.editor.wrap} label="Ajustar líneas largas" />
         <Switch bind:checked={settings.editor.autoClose} label="Cerrar paréntesis y comillas" />
         <Switch bind:checked={settings.editor.highlightLine} label="Resaltar la línea actual" />
-        <Switch bind:checked={settings.editor.liveCheck} label="Revisar errores mientras escribes" description="Marca los errores de compilación con una línea ondulada antes de ejecutar." />
-        <Switch bind:checked={settings.editor.ligatures} label="Ligaduras tipográficas" description="Dibuja símbolos como <= o != como un solo signo. Mejor dejarlo apagado mientras aprendes." />
+        <Switch
+          bind:checked={settings.editor.liveCheck}
+          label="Revisar errores mientras escribes"
+          description="Marca los errores de compilación con una línea ondulada antes de ejecutar."
+        />
+        <Switch
+          bind:checked={settings.editor.ligatures}
+          label="Ligaduras tipográficas"
+          description="Dibuja símbolos como <= o != como un solo signo. Mejor dejarlo apagado mientras aprendes."
+        />
       </section>
 
       <section class="card" id="set-companero">
@@ -257,7 +384,9 @@ int main(void) {
                   class:locked
                   style="--c: {c.base}"
                   onclick={() => pick('body', id)}
-                  title={locked ? UNLOCKS.find((u) => u.kind === 'body' && u.id === id)?.how : NAMES[`body:${id}`]}
+                  title={locked
+                    ? UNLOCKS.find((u) => u.kind === 'body' && u.id === id)?.how
+                    : NAMES[`body:${id}`]}
                   aria-label={NAMES[`body:${id}`]}
                 >
                   {#if locked}<Icon name="lock-simple" size={12} />{/if}
@@ -269,36 +398,98 @@ int main(void) {
               {#each UNLOCKS.filter((u) => u.kind === 'leaf' || u.kind === 'accessory') as u (u.kind + u.id)}
                 {@const locked = !u.test(progress)}
                 {@const kind = u.kind as 'leaf' | 'accessory'}
-                <button class="chip" class:on={settings.companion[kind] === u.id} class:locked onclick={() => pick(kind, u.id)} title={locked ? u.how : u.name}>
+                <button
+                  class="chip"
+                  class:on={settings.companion[kind] === u.id}
+                  class:locked
+                  onclick={() => pick(kind, u.id)}
+                  title={locked ? u.how : u.name}
+                >
                   {#if locked}<Icon name="lock-simple" size={12} />{/if}{u.name}
                 </button>
               {/each}
             </div>
           </div>
         </div>
-        <Switch bind:checked={settings.companion.enabled} label="Mostrar a {settings.companion.name || 'Pip'}" description="Te acompaña en todas las secciones con consejos y avisos." />
-        <Switch bind:checked={settings.companion.voice} label="Voz" description="Una voz inventada, como la de los videojuegos. No se descarga nada." />
+        <Switch
+          bind:checked={settings.companion.enabled}
+          label="Mostrar a {settings.companion.name || 'Pip'}"
+          description="Te acompaña en todas las secciones con consejos y avisos."
+        />
+        <Switch
+          bind:checked={settings.companion.voice}
+          label="Voz"
+          description="Una voz inventada, como la de los videojuegos. No se descarga nada."
+        />
         <div class="field">
-          <div class="ft"><span>Tono de voz</span><span class="val">{settings.companion.pitch.toFixed(1)}×</span></div>
-          <input type="range" min="0.6" max="1.6" step="0.1" bind:value={settings.companion.pitch} aria-label="Tono de voz" />
+          <div class="ft">
+            <span>Tono de voz</span><span class="val">{settings.companion.pitch.toFixed(1)}×</span>
+          </div>
+          <input
+            type="range"
+            min="0.6"
+            max="1.6"
+            step="0.1"
+            bind:value={settings.companion.pitch}
+            aria-label="Tono de voz"
+          />
         </div>
         <div class="field">
-          <div class="ft"><span>Velocidad al hablar</span><span class="val">{settings.companion.speed.toFixed(1)}×</span></div>
-          <input type="range" min="0.6" max="1.6" step="0.1" bind:value={settings.companion.speed} aria-label="Velocidad al hablar" />
+          <div class="ft">
+            <span>Velocidad al hablar</span><span class="val">{settings.companion.speed.toFixed(1)}×</span>
+          </div>
+          <input
+            type="range"
+            min="0.6"
+            max="1.6"
+            step="0.1"
+            bind:value={settings.companion.speed}
+            aria-label="Velocidad al hablar"
+          />
         </div>
         <div class="field row">
           <span>Personalidad</span>
-          <Segmented size="sm" bind:value={settings.companion.personality} options={[{ value: 'entusiasta', label: 'Entusiasta' }, { value: 'tranquilo', label: 'Tranquilo' }, { value: 'bromista', label: 'Bromista' }]} label="Personalidad" />
+          <Segmented
+            size="sm"
+            bind:value={settings.companion.personality}
+            options={[
+              { value: 'entusiasta', label: 'Entusiasta' },
+              { value: 'tranquilo', label: 'Tranquilo' },
+              { value: 'bromista', label: 'Bromista' },
+            ]}
+            label="Personalidad"
+          />
         </div>
         <div class="field row">
           <span>Cuánto habla</span>
-          <Segmented size="sm" bind:value={settings.companion.chattiness} options={[{ value: 'poco', label: 'Poco' }, { value: 'normal', label: 'Normal' }, { value: 'mucho', label: 'Mucho' }]} label="Cuánto habla" />
+          <Segmented
+            size="sm"
+            bind:value={settings.companion.chattiness}
+            options={[
+              { value: 'poco', label: 'Poco' },
+              { value: 'normal', label: 'Normal' },
+              { value: 'mucho', label: 'Mucho' },
+            ]}
+            label="Cuánto habla"
+          />
         </div>
         <div class="field row">
           <span>Lado de la pantalla</span>
-          <Segmented size="sm" bind:value={settings.companion.side} options={[{ value: 'right', label: 'Derecha' }, { value: 'left', label: 'Izquierda' }]} label="Lado" />
+          <Segmented
+            size="sm"
+            bind:value={settings.companion.side}
+            options={[
+              { value: 'right', label: 'Derecha' },
+              { value: 'left', label: 'Izquierda' },
+            ]}
+            label="Lado"
+          />
         </div>
-        <Switch bind:checked={settings.companion.mini} label="Versión pequeña" description="Ocupa menos espacio y se asoma desde la esquina." />
+        <Switch
+          bind:checked={settings.companion.mini}
+          label="Versión pequeña"
+          description="Ocupa menos espacio y se asoma desde la esquina."
+        />
         <div class="actions"><Button icon="speaker-high" onclick={testVoice}>Probar voz</Button></div>
       </section>
 
@@ -306,25 +497,69 @@ int main(void) {
         <h2><Icon name="graduation-cap" size={20} /> Aprendizaje</h2>
         <div class="field row">
           <span>Meta diaria</span>
-          <Segmented size="sm" bind:value={settings.learning.dailyGoal} options={[{ value: 20, label: '20 XP' }, { value: 40, label: '40 XP' }, { value: 60, label: '60 XP' }, { value: 100, label: '100 XP' }]} label="Meta diaria" />
+          <Segmented
+            size="sm"
+            bind:value={settings.learning.dailyGoal}
+            options={[
+              { value: 20, label: '20 XP' },
+              { value: 40, label: '40 XP' },
+              { value: 60, label: '60 XP' },
+              { value: 100, label: '100 XP' },
+            ]}
+            label="Meta diaria"
+          />
         </div>
         <p class="hint">Un ejercicio fácil da 10 XP, uno medio 20 y uno difícil 35. Leer una lección da 5.</p>
         <div class="field row">
           <span>Ver la solución</span>
-          <Segmented size="sm" bind:value={settings.learning.solutionPolicy} options={[{ value: 'aprobado', label: 'Al resolverlo' }, { value: 'intentos', label: 'Tras 5 intentos' }, { value: 'siempre', label: 'Siempre' }]} label="Cuándo ver la solución" />
+          <Segmented
+            size="sm"
+            bind:value={settings.learning.solutionPolicy}
+            options={[
+              { value: 'aprobado', label: 'Al resolverlo' },
+              { value: 'intentos', label: 'Tras 5 intentos' },
+              { value: 'siempre', label: 'Siempre' },
+            ]}
+            label="Cuándo ver la solución"
+          />
         </div>
         <div class="field row">
           <span>Recordarme descansar</span>
-          <Segmented size="sm" bind:value={settings.learning.breakReminderMin} options={[{ value: 0, label: 'Nunca' }, { value: 25, label: '25 min' }, { value: 50, label: '50 min' }, { value: 90, label: '90 min' }]} label="Recordatorio de descanso" />
+          <Segmented
+            size="sm"
+            bind:value={settings.learning.breakReminderMin}
+            options={[
+              { value: 0, label: 'Nunca' },
+              { value: 25, label: '25 min' },
+              { value: 50, label: '50 min' },
+              { value: 90, label: '90 min' },
+            ]}
+            label="Recordatorio de descanso"
+          />
         </div>
       </section>
 
       <section class="card" id="set-sonido">
         <h2><Icon name="speaker-high" size={20} /> Sonido</h2>
-        <Switch bind:checked={settings.sound} label="Sonidos" description="Efectos al resolver, fallar o desbloquear algo, y la voz del compañero." />
+        <Switch
+          bind:checked={settings.sound}
+          label="Sonidos"
+          description="Efectos al resolver, fallar o desbloquear algo, y la voz del compañero."
+        />
         <div class="field">
-          <div class="ft"><span>Volumen</span><span class="val">{Math.round(settings.volume * 100)}%</span></div>
-          <input type="range" min="0" max="1" step="0.05" bind:value={settings.volume} onchange={() => sfx('success')} aria-label="Volumen" disabled={!settings.sound} />
+          <div class="ft">
+            <span>Volumen</span><span class="val">{Math.round(settings.volume * 100)}%</span>
+          </div>
+          <input
+            type="range"
+            min="0"
+            max="1"
+            step="0.05"
+            bind:value={settings.volume}
+            onchange={() => sfx('success')}
+            aria-label="Volumen"
+            disabled={!settings.sound}
+          />
         </div>
       </section>
 
@@ -334,7 +569,10 @@ int main(void) {
           <span>Tu nombre</span>
           <input bind:value={settings.profile.name} maxlength="24" placeholder="¿Cómo te llamamos?" />
         </label>
-        <p class="hint">Tu progreso vive solo en este navegador: no hay cuentas ni servidores. Exporta un respaldo para pasarlo a otro equipo.</p>
+        <p class="hint">
+          Tu progreso vive solo en este navegador: no hay cuentas ni servidores. Exporta un respaldo para
+          pasarlo a otro equipo.
+        </p>
         <div class="actions">
           <Button icon="download-simple" onclick={download}>Exportar progreso</Button>
           <Button icon="upload-simple" onclick={() => fileInput?.click()}>Importar progreso</Button>
@@ -342,8 +580,14 @@ int main(void) {
         </div>
         {#if storage}
           <div class="storage">
-            <span>Espacio usado: <b>{mb(storage.used)}</b>{cachedRuntimes ? ' · incluye los compiladores guardados para usar sin conexión' : ''}</span>
-            {#if cachedRuntimes}<Button size="sm" variant="ghost" icon="trash" onclick={freeRuntimes}>Liberar compiladores</Button>{/if}
+            <span>
+              Espacio usado: <b>{mb(storage.used)}</b>{cachedRuntimes
+                ? ' · incluye los compiladores guardados para usar sin conexión'
+                : ''}
+            </span>
+            {#if cachedRuntimes}<Button size="sm" variant="ghost" icon="trash" onclick={freeRuntimes}>
+                Liberar compiladores
+              </Button>{/if}
           </div>
         {/if}
         <div class="danger">
@@ -351,7 +595,9 @@ int main(void) {
             <strong>Reiniciar progreso</strong>
             <p class="muted">Borra XP, logros, ejercicios, borradores y agenda. Los ajustes se mantienen.</p>
           </div>
-          <Button variant="danger" icon="arrow-counter-clockwise" onclick={() => (confirmReset = true)}>Reiniciar</Button>
+          <Button variant="danger" icon="arrow-counter-clockwise" onclick={() => (confirmReset = true)}>
+            Reiniciar
+          </Button>
         </div>
         <div class="danger soft">
           <div>
@@ -366,7 +612,9 @@ int main(void) {
 </div>
 
 <Modal bind:open={confirmReset} title="¿Reiniciar todo el progreso?" width="440px">
-  <p>Se borrarán tu XP, nivel, racha, logros, ejercicios resueltos, borradores y agenda. No se puede deshacer.</p>
+  <p>
+    Se borrarán tu XP, nivel, racha, logros, ejercicios resueltos, borradores y agenda. No se puede deshacer.
+  </p>
   <p class="muted" style="margin-top: 8px">Si quieres guardar una copia, exporta tu progreso antes.</p>
   {#snippet footer()}
     <Button variant="ghost" onclick={() => (confirmReset = false)}>Cancelar</Button>

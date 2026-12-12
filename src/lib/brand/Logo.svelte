@@ -43,18 +43,52 @@
     {#each PETALS as p, i (p.angle)}
       <g class="petal" style="--i: {i}; --a: {p.angle}deg">
         <g transform="translate(256 265) rotate({p.angle})">
-          <rect x="-62" y="-178" width="124" height="124" rx="34" transform="rotate(45 0 -116)" fill={p.deep} stroke={INK} stroke-width="10" />
+          <rect
+            x="-62"
+            y="-178"
+            width="124"
+            height="124"
+            rx="34"
+            transform="rotate(45 0 -116)"
+            fill={p.deep}
+            stroke={INK}
+            stroke-width="10"
+          />
         </g>
         <g transform="translate(256 250) rotate({p.angle})">
-          <rect x="-62" y="-178" width="124" height="124" rx="34" transform="rotate(45 0 -116)" fill={p.fill} stroke={INK} stroke-width="10" />
+          <rect
+            x="-62"
+            y="-178"
+            width="124"
+            height="124"
+            rx="34"
+            transform="rotate(45 0 -116)"
+            fill={p.fill}
+            stroke={INK}
+            stroke-width="10"
+          />
           <ellipse cx="0" cy="-160.6" rx="21" ry="9.3" fill="#fff" fill-opacity="0.42" />
         </g>
       </g>
     {/each}
     <circle cx="256" cy="265" r="76" fill={INK} />
     <circle cx="256" cy="250" r="76" fill="#eef4f7" stroke={INK} stroke-width="10" />
-    <path d="M222 226 L250 250 L222 274" fill="none" stroke={INK} stroke-width="17" stroke-linecap="round" stroke-linejoin="round" />
-    <path class="cursor" d="M262 276 H294" fill="none" stroke={INK} stroke-width="17" stroke-linecap="round" />
+    <path
+      d="M222 226 L250 250 L222 274"
+      fill="none"
+      stroke={INK}
+      stroke-width="17"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path
+      class="cursor"
+      d="M262 276 H294"
+      fill="none"
+      stroke={INK}
+      stroke-width="17"
+      stroke-linecap="round"
+    />
   </g>
 </svg>
 

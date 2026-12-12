@@ -127,7 +127,17 @@
   start();
 </script>
 
-<GameShell title="Ordena el código" icon="puzzle-piece" {score} progressLabel="{index + 1}/{deck.length}" {finished} {best} {newBest} {onquit} onrestart={start}>
+<GameShell
+  title="Ordena el código"
+  icon="puzzle-piece"
+  {score}
+  progressLabel="{index + 1}/{deck.length}"
+  {finished}
+  {best}
+  {newBest}
+  {onquit}
+  onrestart={start}
+>
   {#snippet summary()}
     <p class="muted">{perfect} de {deck.length} ordenados al primer intento</p>
   {/snippet}
@@ -153,27 +163,48 @@
               {#each answer as p, i (p.id)}
                 <li animate:flip={{ duration: 200 }} class:wrong={wrongAt.includes(i)}>
                   <span class="ln">{i + 1}</span>
-                  <button class="piece" onclick={() => toBank(p)} title="Devolver a las disponibles"><code>{@html p.html}</code></button>
+                  <button class="piece" onclick={() => toBank(p)} title="Devolver a las disponibles">
+                    <code>{@html p.html}</code>
+                  </button>
                   {#if !solved}
                     <span class="arrows">
-                      <button onclick={() => move(i, -1)} aria-label="Subir línea" disabled={i === 0}><Icon name="caret-up" size={14} /></button>
-                      <button onclick={() => move(i, 1)} aria-label="Bajar línea" disabled={i === answer.length - 1}><Icon name="caret-down" size={14} /></button>
+                      <button onclick={() => move(i, -1)} aria-label="Subir línea" disabled={i === 0}>
+                        <Icon name="caret-up" size={14} />
+                      </button>
+                      <button
+                        onclick={() => move(i, 1)}
+                        aria-label="Bajar línea"
+                        disabled={i === answer.length - 1}
+                      >
+                        <Icon name="caret-down" size={14} />
+                      </button>
                     </span>
                   {/if}
                 </li>
               {/each}
-              {#if answer.length === 0}<li class="empty">Haz clic en las líneas de la izquierda, en orden.</li>{/if}
+              {#if answer.length === 0}<li class="empty">
+                  Haz clic en las líneas de la izquierda, en orden.
+                </li>{/if}
             </ol>
           </section>
         </div>
         <div class="foot">
           {#if solved}
-            <p class="ok"><Icon name="check-circle" size={18} /> ¡Correcto{tries === 1 ? ' al primer intento' : ''}!</p>
-            <Button variant="primary" iconRight="arrow-right" onclick={next}>{index + 1 >= deck.length ? 'Ver resultado' : 'Siguiente'}</Button>
+            <p class="ok">
+              <Icon name="check-circle" size={18} /> ¡Correcto{tries === 1 ? ' al primer intento' : ''}!
+            </p>
+            <Button variant="primary" iconRight="arrow-right" onclick={next}>
+              {index + 1 >= deck.length ? 'Ver resultado' : 'Siguiente'}
+            </Button>
           {:else}
-            {#if wrongAt.length}<p class="bad">Hay {wrongAt.length} {wrongAt.length === 1 ? 'línea' : 'líneas'} fuera de lugar.</p>{/if}
+            {#if wrongAt.length}<p class="bad">
+                Hay {wrongAt.length}
+                {wrongAt.length === 1 ? 'línea' : 'líneas'} fuera de lugar.
+              </p>{/if}
             <span class="grow"></span>
-            <Button variant="primary" icon="check" disabled={bank.length > 0} onclick={check}>Comprobar</Button>
+            <Button variant="primary" icon="check" disabled={bank.length > 0} onclick={check}>
+              Comprobar
+            </Button>
           {/if}
         </div>
       </div>
@@ -254,7 +285,9 @@
     white-space: pre;
     overflow: hidden;
     box-shadow: 0 2px 0 var(--shadow-hard);
-    transition: transform var(--dur-1) var(--ease-out), border-color var(--dur-1);
+    transition:
+      transform var(--dur-1) var(--ease-out),
+      border-color var(--dur-1);
   }
   .piece:hover {
     transform: translateY(-1px);

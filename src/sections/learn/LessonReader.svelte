@@ -54,7 +54,9 @@
   const nextTopic = $derived(allTopics[allTopics.findIndex((t) => t.id === topic.id) + 1]);
 
   const exercises = $derived(topic.exercises.map((id) => course.exercises[id]).filter(Boolean));
-  const firstPending = $derived(exercises.find((e) => exerciseState(lang, e.id)?.status !== 'resuelto') ?? exercises[0]);
+  const firstPending = $derived(
+    exercises.find((e) => exerciseState(lang, e.id)?.status !== 'resuelto') ?? exercises[0],
+  );
 
   // Remember where the student is and start each lesson at the top.
   let openedAt = Date.now();
@@ -105,7 +107,11 @@
     else if (firstPending) openExercise(firstPending.id, lang);
   }
 
-  const STATUS_ICON: Record<string, IconName> = { resuelto: 'check-circle', intentado: 'circle', nuevo: 'dot-outline' };
+  const STATUS_ICON: Record<string, IconName> = {
+    resuelto: 'check-circle',
+    intentado: 'circle',
+    nuevo: 'dot-outline',
+  };
 </script>
 
 <div class="reader">
@@ -125,7 +131,9 @@
         {@const read = !!progress.langs[lang].lessons[l.id]}
         <li>
           <button class:current={l.id === lesson?.id} class:read onclick={() => goLesson(l)}>
-            <span class="n">{#if read}<Icon name="check" size={13} />{:else}{i + 1}{/if}</span>
+            <span class="n">
+              {#if read}<Icon name="check" size={13} />{:else}{i + 1}{/if}
+            </span>
             <span class="lt">{l.title}</span>
             <span class="min">{l.minutes}′</span>
           </button>
@@ -142,13 +150,19 @@
             <button class={st} onclick={() => openExercise(ex.id, lang)}>
               <Icon name={STATUS_ICON[st]} size={15} />
               <span class="lt">{ex.title}</span>
-              <span class="dot" style="background: {DIFFICULTY[ex.difficulty].color}" title={DIFFICULTY[ex.difficulty].label}></span>
+              <span
+                class="dot"
+                style="background: {DIFFICULTY[ex.difficulty].color}"
+                title={DIFFICULTY[ex.difficulty].label}
+              ></span>
             </button>
           </li>
         {/each}
       </ul>
       {#if firstPending}
-        <Button variant="primary" size="sm" icon="code" onclick={() => openExercise(firstPending.id, lang)}>Practicar este tema</Button>
+        <Button variant="primary" size="sm" icon="code" onclick={() => openExercise(firstPending.id, lang)}>
+          Practicar este tema
+        </Button>
       {/if}
     {/if}
   </aside>
@@ -164,14 +178,22 @@
     {:else if !lesson}
       <div class="state">
         <p>Este tema todavía no tiene lecciones.</p>
-        {#if firstPending}<Button onclick={() => openExercise(firstPending.id, lang)}>Ir a los ejercicios</Button>{/if}
+        {#if firstPending}<Button onclick={() => openExercise(firstPending.id, lang)}>
+            Ir a los ejercicios
+          </Button>{/if}
       </div>
     {:else}
       {#key lesson.id}
         <article class="lesson">
           <div class="mobile-bar">
-            <button class="back" onclick={back} aria-label="Todos los temas"><Icon name="arrow-left" size={16} /></button>
-            <select value={lesson.id} onchange={(e) => openLesson(topic.id, e.currentTarget.value, lang)} aria-label="Lección">
+            <button class="back" onclick={back} aria-label="Todos los temas">
+              <Icon name="arrow-left" size={16} />
+            </button>
+            <select
+              value={lesson.id}
+              onchange={(e) => openLesson(topic.id, e.currentTarget.value, lang)}
+              aria-label="Lección"
+            >
               {#each lessons as l, i (l.id)}<option value={l.id}>{i + 1}. {l.title}</option>{/each}
             </select>
           </div>
@@ -201,7 +223,14 @@
                   {isRead ? 'Ir a practicar' : 'Terminar y practicar'}
                 </Button>
               {:else if nextTopic}
-                <Button variant="primary" iconRight="arrow-right" onclick={() => { markRead(); openLesson(nextTopic.id, null, lang); }}>
+                <Button
+                  variant="primary"
+                  iconRight="arrow-right"
+                  onclick={() => {
+                    markRead();
+                    openLesson(nextTopic.id, null, lang);
+                  }}
+                >
                   Siguiente tema: {nextTopic.title}
                 </Button>
               {/if}

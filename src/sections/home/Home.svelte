@@ -43,9 +43,18 @@
     const h = new Date().getHours();
     return h >= 5 && h < 12 ? 'Buenos días' : h >= 12 && h < 20 ? 'Buenas tardes' : 'Buenas noches';
   });
-  const dateLabel = new Date().toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '');
+  const dateLabel = new Date()
+    .toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long' })
+    .replace(',', '');
 
-  type Step = { kind: 'lesson' | 'exercise' | 'review' | 'done'; title: string; sub: string; icon: IconName; go: () => void; tag?: string };
+  type Step = {
+    kind: 'lesson' | 'exercise' | 'review' | 'done';
+    title: string;
+    sub: string;
+    icon: IconName;
+    go: () => void;
+    tag?: string;
+  };
 
   const steps = $derived.by((): Step[] => {
     if (!course) return [];
@@ -55,29 +64,66 @@
       const ex = course.exercises[id];
       if (!ex) continue;
       seen.add(id);
-      out.push({ kind: 'review', title: ex.title, sub: 'Repaso programado: vuelve a resolverlo sin mirar', icon: 'repeat', go: () => openExercise(id, lang), tag: 'Repaso' });
+      out.push({
+        kind: 'review',
+        title: ex.title,
+        sub: 'Repaso programado: vuelve a resolverlo sin mirar',
+        icon: 'repeat',
+        go: () => openExercise(id, lang),
+        tag: 'Repaso',
+      });
     }
     const last = lp.lastExercise;
     if (last && course.exercises[last] && lp.exercises[last]?.status !== 'resuelto' && !seen.has(last)) {
       seen.add(last);
-      out.push({ kind: 'exercise', title: course.exercises[last].title, sub: 'Lo dejaste a medias', icon: 'play-circle', go: () => openExercise(last, lang), tag: 'Continuar' });
+      out.push({
+        kind: 'exercise',
+        title: course.exercises[last].title,
+        sub: 'Lo dejaste a medias',
+        icon: 'play-circle',
+        go: () => openExercise(last, lang),
+        tag: 'Continuar',
+      });
     }
     for (const m of course.modules) {
       for (const t of m.topics) {
         if (out.length >= 3) break;
         const unread = t.lessons.find((l) => !lp.lessons[l.id]);
         if (unread) {
-          out.push({ kind: 'lesson', title: unread.title, sub: `${t.title} · ${unread.minutes} min de lectura`, icon: 'book-open-text', go: () => openLesson(t.id, unread.id, lang), tag: 'Leer' });
+          out.push({
+            kind: 'lesson',
+            title: unread.title,
+            sub: `${t.title} · ${unread.minutes} min de lectura`,
+            icon: 'book-open-text',
+            go: () => openLesson(t.id, unread.id, lang),
+            tag: 'Leer',
+          });
           continue;
         }
-        const ex = t.exercises.map((id) => course.exercises[id]).find((e) => e && lp.exercises[e.id]?.status !== 'resuelto' && !seen.has(e.id));
+        const ex = t.exercises
+          .map((id) => course.exercises[id])
+          .find((e) => e && lp.exercises[e.id]?.status !== 'resuelto' && !seen.has(e.id));
         if (ex) {
           seen.add(ex.id);
-          out.push({ kind: 'exercise', title: ex.title, sub: `${t.title} · ${DIFFICULTY[ex.difficulty].label} · +${ex.xp} XP`, icon: 'code', go: () => openExercise(ex.id, lang), tag: 'Practicar' });
+          out.push({
+            kind: 'exercise',
+            title: ex.title,
+            sub: `${t.title} · ${DIFFICULTY[ex.difficulty].label} · +${ex.xp} XP`,
+            icon: 'code',
+            go: () => openExercise(ex.id, lang),
+            tag: 'Practicar',
+          });
         }
       }
     }
-    if (!out.length) out.push({ kind: 'done', title: 'Completaste todo el curso', sub: 'Pon a prueba lo aprendido en los desafíos', icon: 'trophy', go: () => go('desafios') });
+    if (!out.length)
+      out.push({
+        kind: 'done',
+        title: 'Completaste todo el curso',
+        sub: 'Pon a prueba lo aprendido en los desafíos',
+        icon: 'trophy',
+        go: () => go('desafios'),
+      });
     return out.slice(0, 4);
   });
 
@@ -85,8 +131,22 @@
   const moreSteps = $derived.by((): Step[] => {
     const rest = steps.slice(1);
     const extras: Step[] = [
-      { kind: 'done', title: 'Entrena el ojo', sub: 'Minijuegos de 2 minutos: predice salidas y caza bugs', icon: 'game-controller', go: () => go('juegos'), tag: 'Jugar' },
-      { kind: 'done', title: 'Simula un control', sub: 'Ejercicios con tiempo, como en la prueba', icon: 'timer', go: () => go('desafios'), tag: 'Desafío' },
+      {
+        kind: 'done',
+        title: 'Entrena el ojo',
+        sub: 'Minijuegos de 2 minutos: predice salidas y caza bugs',
+        icon: 'game-controller',
+        go: () => go('juegos'),
+        tag: 'Jugar',
+      },
+      {
+        kind: 'done',
+        title: 'Simula un control',
+        sub: 'Ejercicios con tiempo, como en la prueba',
+        icon: 'timer',
+        go: () => go('desafios'),
+        tag: 'Desafío',
+      },
     ];
     for (const e of extras) if (rest.length < 3) rest.push(e);
     return rest;
@@ -171,7 +231,9 @@
                 mood={s.index === stage.index ? 'happy' : 'idle'}
                 body={settings.companion.body as BodyId}
                 leaf={settings.companion.leaf as LeafId}
-                accessory={s.index === stage.index ? (settings.companion.accessory as AccessoryId) : 'ninguno'}
+                accessory={s.index === stage.index
+                  ? (settings.companion.accessory as AccessoryId)
+                  : 'ninguno'}
                 track={s.index === stage.index}
               />
             </div>
@@ -186,21 +248,37 @@
         <span class="muted small">{lvl.current}/{lvl.needed} XP</span>
       </div>
       {#if nextStage}
-        <p class="muted small">{settings.companion.name} será {nextStage.name} en el nivel {nextStage.fromLevel}.</p>
+        <p class="muted small">
+          {settings.companion.name} será {nextStage.name} en el nivel {nextStage.fromLevel}.
+        </p>
       {/if}
     </div>
   </section>
 
   <div class="grid">
     <section class="card today">
-      <header><h2>Hoy</h2><button class="link" onclick={() => go('progreso')}>Ver progreso</button></header>
+      <header>
+        <h2>Hoy</h2>
+        <button class="link" onclick={() => go('progreso')}>Ver progreso</button>
+      </header>
       <div class="today-body">
-        <ProgressRing value={day.xp} max={goal} size={112} stroke={12} color={day.xp >= goal ? 'var(--success)' : 'var(--accent)'}>
+        <ProgressRing
+          value={day.xp}
+          max={goal}
+          size={112}
+          stroke={12}
+          color={day.xp >= goal ? 'var(--success)' : 'var(--accent)'}
+        >
           <span class="ring-in"><strong>{day.xp}</strong><small>de {goal} XP</small></span>
         </ProgressRing>
         <ul class="facts">
-          <li><Icon name="fire" size={18} /> <b>{streak}</b> {streak === 1 ? 'día' : 'días'} de racha
-            {#if progress.streak.freezes > 0}<span class="shield" title="Escudos de racha"><Icon name="snowflake" size={13} /> {progress.streak.freezes}</span>{/if}
+          <li>
+            <Icon name="fire" size={18} /> <b>{streak}</b>
+            {streak === 1 ? 'día' : 'días'} de racha
+            {#if progress.streak.freezes > 0}<span class="shield" title="Escudos de racha">
+                <Icon name="snowflake" size={13} />
+                {progress.streak.freezes}
+              </span>{/if}
           </li>
           <li><Icon name="check-circle" size={18} /> <b>{day.solved}</b> ejercicios resueltos</li>
           <li><Icon name="timer" size={18} /> <b>{Math.round(day.minutes)}</b> min de estudio</li>
@@ -210,7 +288,10 @@
         {#if day.xp >= goal}
           Meta cumplida. Todo lo que hagas ahora suma extra.
         {:else}
-          Te faltan <b>{goal - day.xp} XP</b> para la meta: más o menos {Math.max(1, Math.ceil((goal - day.xp) / 15))} ejercicio{Math.ceil((goal - day.xp) / 15) > 1 ? 's' : ''}.
+          Te faltan <b>{goal - day.xp} XP</b> para la meta: más o menos {Math.max(
+            1,
+            Math.ceil((goal - day.xp) / 15),
+          )} ejercicio{Math.ceil((goal - day.xp) / 15) > 1 ? 's' : ''}.
         {/if}
       </p>
     </section>
@@ -235,12 +316,20 @@
     </section>
 
     <section class="card week">
-      <header><h2>Tu semana</h2><span class="muted small">{weekXp} XP</span></header>
+      <header>
+        <h2>Tu semana</h2>
+        <span class="muted small">{weekXp} XP</span>
+      </header>
       <div class="bars" role="img" aria-label="XP de los últimos 7 días">
         <span class="goal-line" style="bottom: {(goal / weekMax) * 100}%" title="Meta diaria"></span>
         {#each week as d (d.k)}
           <div class="bar-col" class:today={d.isToday}>
-            <span class="bar" class:met={d.met} style="height: {Math.max(4, (d.xp / weekMax) * 100)}%" title="{d.xp} XP"></span>
+            <span
+              class="bar"
+              class:met={d.met}
+              style="height: {Math.max(4, (d.xp / weekMax) * 100)}%"
+              title="{d.xp} XP"
+            ></span>
             <span class="dl">{d.label}</span>
           </div>
         {/each}
@@ -248,7 +337,10 @@
     </section>
 
     <section class="card agenda">
-      <header><h2>Agenda</h2><button class="link" onclick={openAgenda}>Abrir</button></header>
+      <header>
+        <h2>Agenda</h2>
+        <button class="link" onclick={openAgenda}>Abrir</button>
+      </header>
       {#if agenda.length === 0}
         <div class="empty">
           <Icon name="calendar-plus" size={28} />
@@ -259,8 +351,16 @@
         <ul class="events">
           {#each agenda as e (e.id)}
             <li class="ev {e.kind}" class:soon={e.days <= 2}>
-              <span class="date"><b>{parseDay(e.date).getDate()}</b><small>{parseDay(e.date).toLocaleDateString('es-CL', { month: 'short' })}</small></span>
-              <span class="et"><strong>{e.title}</strong><span class="muted">{e.kind}{e.lang ? ` · ${languages[e.lang].name}` : ''}</span></span>
+              <span class="date">
+                <b>{parseDay(e.date).getDate()}</b><small>
+                  {parseDay(e.date).toLocaleDateString('es-CL', { month: 'short' })}
+                </small>
+              </span>
+              <span class="et">
+                <strong>{e.title}</strong><span class="muted">
+                  {e.kind}{e.lang ? ` · ${languages[e.lang].name}` : ''}
+                </span>
+              </span>
               <span class="when">{when(e.days)}</span>
             </li>
           {/each}
@@ -269,7 +369,18 @@
     </section>
 
     <section class="card achievements">
-      <header><h2>Logros recientes</h2><button class="link" onclick={() => { nav.worlds[lang].progress.tab = 'logros'; go('progreso'); }}>Ver todos</button></header>
+      <header>
+        <h2>Logros recientes</h2>
+        <button
+          class="link"
+          onclick={() => {
+            nav.worlds[lang].progress.tab = 'logros';
+            go('progreso');
+          }}
+        >
+          Ver todos
+        </button>
+      </header>
       {#if recent.length === 0}
         <p class="muted">Resuelve tu primer ejercicio para ganar el primero.</p>
       {:else}
@@ -291,13 +402,19 @@
           {@const st = langStats(l)}
           <button class="lang" class:current={l === lang} onclick={() => setLang(l)}>
             <span class="badge" data-lang={l}>{languages[l].badge}</span>
-            <span class="lt"><strong>{languages[l].name}</strong><span class="muted">{languages[l].course}</span></span>
+            <span class="lt">
+              <strong>{languages[l].name}</strong><span class="muted">{languages[l].course}</span>
+            </span>
             <span class="pct">{st ? `${st.pct}%` : ''}</span>
           </button>
         {/each}
         <div class="lang soon">
           <span class="badge">+</span>
-          <span class="lt"><strong>Más lenguajes próximamente…</strong><span class="muted">{comingSoon.map((c) => c.name).join(', ')}</span></span>
+          <span class="lt">
+            <strong>Más lenguajes próximamente…</strong><span class="muted">
+              {comingSoon.map((c) => c.name).join(', ')}
+            </span>
+          </span>
         </div>
       </div>
     </section>
@@ -349,7 +466,11 @@
     gap: var(--sp-6);
     align-items: center;
     background:
-      radial-gradient(120% 140% at 100% 0%, color-mix(in oklab, var(--accent) 16%, transparent), transparent 60%),
+      radial-gradient(
+        120% 140% at 100% 0%,
+        color-mix(in oklab, var(--accent) 16%, transparent),
+        transparent 60%
+      ),
       var(--surface-1);
     border-color: var(--line-strong);
     margin-bottom: var(--sp-5);
@@ -371,7 +492,9 @@
     color: var(--accent-ink, #0b1015);
     border: var(--bw) solid var(--outline);
     box-shadow: 0 5px 0 var(--shadow-hard);
-    transition: transform var(--dur-1) var(--ease-out), box-shadow var(--dur-1);
+    transition:
+      transform var(--dur-1) var(--ease-out),
+      box-shadow var(--dur-1);
   }
   .primary-step:hover {
     transform: translateY(-2px);
@@ -546,7 +669,9 @@
     border-radius: var(--r-md);
     border: var(--bw) solid var(--line);
     background: var(--surface-2);
-    transition: transform var(--dur-1) var(--ease-out), border-color var(--dur-1);
+    transition:
+      transform var(--dur-1) var(--ease-out),
+      border-color var(--dur-1);
   }
   .step:hover {
     transform: translateX(4px);

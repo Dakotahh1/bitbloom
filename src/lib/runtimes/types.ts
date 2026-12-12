@@ -22,13 +22,7 @@ export interface Echo {
 }
 
 export type RunStatus =
-  | 'ok'
-  | 'compile-error'
-  | 'runtime-error'
-  | 'timeout'
-  | 'output-limit'
-  | 'stopped'
-  | 'internal-error';
+  'ok' | 'compile-error' | 'runtime-error' | 'timeout' | 'output-limit' | 'stopped' | 'internal-error';
 
 export interface RunError {
   title: string;

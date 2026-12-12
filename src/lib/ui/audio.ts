@@ -67,7 +67,9 @@ export function sfx(name: Sfx) {
       tone(587.33, 0.09, 0.16, 'triangle', 0.12);
       break;
     case 'level':
-      [392, 523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => tone(f, i * 0.08, 0.3, 'triangle', 0.16));
+      [392, 523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) =>
+        tone(f, i * 0.08, 0.3, 'triangle', 0.16),
+      );
       break;
     case 'achievement':
       [783.99, 987.77, 1174.66, 1567.98].forEach((f, i) => tone(f, i * 0.06, 0.35, 'sine', 0.14));

@@ -4,7 +4,9 @@
  */
 :root[data-ligatures='off'] :is(code, pre, kbd, .cm-editor, .cm-content) {
   font-variant-ligatures: none;
-  font-feature-settings: 'calt' 0, 'liga' 0;
+  font-feature-settings:
+    'calt' 0,
+    'liga' 0;
 }
 
 /*

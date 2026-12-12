@@ -14,7 +14,15 @@
     dismissible?: boolean;
   }
 
-  let { open = $bindable(), title, width = '520px', onclose, children, footer, dismissible = true }: Props = $props();
+  let {
+    open = $bindable(),
+    title,
+    width = '520px',
+    onclose,
+    children,
+    footer,
+    dismissible = true,
+  }: Props = $props();
 
   function close() {
     if (!dismissible) return;

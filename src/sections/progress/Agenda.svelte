@@ -63,7 +63,12 @@
       .filter((e) => e.date >= today)
       .sort((a, b) => a.date.localeCompare(b.date) || Number(a.done) - Number(b.done)),
   );
-  const past = $derived(progress.agenda.filter((e) => e.date < today).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5));
+  const past = $derived(
+    progress.agenda
+      .filter((e) => e.date < today)
+      .sort((a, b) => b.date.localeCompare(a.date))
+      .slice(0, 5),
+  );
   const nextExam = $derived(upcoming.find((e) => !e.done && (e.kind === 'certamen' || e.kind === 'control')));
   const examDays = $derived(nextExam ? daysBetween(today, nextExam.date) : 0);
 
@@ -88,7 +93,13 @@
   // ---- editor ----
   let open = $state(false);
   let editing = $state<AgendaEvent | null>(null);
-  let form = $state({ title: '', date: today, kind: 'certamen' as AgendaEvent['kind'], lang: '' as LangId | '', notes: '' });
+  let form = $state({
+    title: '',
+    date: today,
+    kind: 'certamen' as AgendaEvent['kind'],
+    lang: '' as LangId | '',
+    notes: '',
+  });
 
   function newEvent(date = today) {
     editing = null;
@@ -106,7 +117,13 @@
     ev.preventDefault();
     const title = form.title.trim() || kindOf(form.kind).label;
     if (editing) {
-      Object.assign(editing, { title, date: form.date, kind: form.kind, lang: form.lang || null, notes: form.notes });
+      Object.assign(editing, {
+        title,
+        date: form.date,
+        kind: form.kind,
+        lang: form.lang || null,
+        notes: form.notes,
+      });
     } else {
       progress.agenda.push({
         id: crypto.randomUUID(),
@@ -136,7 +153,8 @@
     return `En ${d} días`;
   }
 
-  const fmt = (k: string) => parseDay(k).toLocaleDateString('es-CL', { weekday: 'short', day: 'numeric', month: 'short' });
+  const fmt = (k: string) =>
+    parseDay(k).toLocaleDateString('es-CL', { weekday: 'short', day: 'numeric', month: 'short' });
 </script>
 
 <div class="agenda">
@@ -144,9 +162,13 @@
     <header class="cal-head">
       <h2 class="month">{monthLabel}</h2>
       <div class="nav">
-        <button onclick={() => shift(-1)} aria-label="Mes anterior"><Icon name="caret-left" size={18} /></button>
+        <button onclick={() => shift(-1)} aria-label="Mes anterior">
+          <Icon name="caret-left" size={18} />
+        </button>
         <button class="today-btn" onclick={() => (cursor = today.slice(0, 7))}>Hoy</button>
-        <button onclick={() => shift(1)} aria-label="Mes siguiente"><Icon name="caret-right" size={18} /></button>
+        <button onclick={() => shift(1)} aria-label="Mes siguiente">
+          <Icon name="caret-right" size={18} />
+        </button>
       </div>
       <Button variant="primary" size="sm" icon="plus" onclick={() => newEvent()}>Nuevo evento</Button>
     </header>
@@ -188,7 +210,9 @@
             {/each}
             {#if c.events.length > 3}<span class="more">+{c.events.length - 3}</span>{/if}
           </div>
-          <button class="add" onclick={() => newEvent(c.k)} aria-label="Agregar evento el {fmt(c.k)}"><Icon name="plus" size={14} /></button>
+          <button class="add" onclick={() => newEvent(c.k)} aria-label="Agregar evento el {fmt(c.k)}">
+            <Icon name="plus" size={14} />
+          </button>
         </div>
       {/each}
     </div>
@@ -207,7 +231,9 @@
           <span class="unit">{examDays === 1 ? 'día' : 'días'}</span>
         </div>
         <strong>{nextExam.title}</strong>
-        <span class="muted">{fmt(nextExam.date)}{nextExam.lang ? ` · ${languages[nextExam.lang].name}` : ''}</span>
+        <span class="muted">
+          {fmt(nextExam.date)}{nextExam.lang ? ` · ${languages[nextExam.lang].name}` : ''}
+        </span>
         {#if plan.length}
           <p class="plan-title">Para repasar</p>
           <ul class="plan">
@@ -226,7 +252,9 @@
     <section class="card">
       <h2>Próximos</h2>
       {#if upcoming.length === 0}
-        <p class="muted empty">Nada agendado. Anota tus certámenes para que {settings.companion.name} te los recuerde.</p>
+        <p class="muted empty">
+          Nada agendado. Anota tus certámenes para que {settings.companion.name} te los recuerde.
+        </p>
       {:else}
         <ul class="list">
           {#each upcoming as e (e.id)}
@@ -247,7 +275,9 @@
           {#each past as e (e.id)}
             <li style="--k: {kindOf(e.kind).color}">
               <span class="pdot"></span>
-              <button class="ev" onclick={() => edit(e)}><strong>{e.title}</strong><span class="muted">{fmt(e.date)}</span></button>
+              <button class="ev" onclick={() => edit(e)}>
+                <strong>{e.title}</strong><span class="muted">{fmt(e.date)}</span>
+              </button>
             </li>
           {/each}
         </ul>
@@ -260,7 +290,12 @@
   <form class="form" onsubmit={save} id="agenda-form">
     <label>
       <span>Título</span>
-      <input bind:value={form.title} placeholder="Certamen 1, Control de punteros…" maxlength="80" autofocus />
+      <input
+        bind:value={form.title}
+        placeholder="Certamen 1, Control de punteros…"
+        maxlength="80"
+        autofocus
+      />
     </label>
     <div class="row">
       <label>
@@ -283,7 +318,8 @@
     </label>
     <label>
       <span>Notas</span>
-      <textarea bind:value={form.notes} rows="3" placeholder="Temas que entran, sala, materiales permitidos…"></textarea>
+      <textarea bind:value={form.notes} rows="3" placeholder="Temas que entran, sala, materiales permitidos…"
+      ></textarea>
     </label>
   </form>
   {#snippet footer()}

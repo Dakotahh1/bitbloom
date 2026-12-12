@@ -31,7 +31,14 @@ export interface AppEvents {
     hintsUsed: number;
     usedPrompts: boolean;
   };
-  'exercise:solved': { id: string; lang: LangId; title: string; difficulty: Difficulty; firstTry: boolean; xp: number };
+  'exercise:solved': {
+    id: string;
+    lang: LangId;
+    title: string;
+    difficulty: Difficulty;
+    firstTry: boolean;
+    xp: number;
+  };
   'hint:revealed': { id: string; lang: LangId; index: number };
   'lesson:read': { id: string; lang: LangId };
   'quiz:answered': { correct: boolean };

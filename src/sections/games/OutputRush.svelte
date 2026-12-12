@@ -176,7 +176,9 @@
     background: var(--surface-1);
     text-align: left;
     box-shadow: 0 3px 0 var(--shadow-hard);
-    transition: transform var(--dur-1) var(--ease-out), border-color var(--dur-1);
+    transition:
+      transform var(--dur-1) var(--ease-out),
+      border-color var(--dur-1);
   }
   .opt:hover:not(:disabled) {
     transform: translateY(-2px);

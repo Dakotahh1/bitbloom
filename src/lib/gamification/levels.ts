@@ -36,7 +36,12 @@ export interface Stage {
 
 export const STAGES: Stage[] = [
   { index: 0, name: 'Semilla', fromLevel: 1, description: 'Todo gran programa empieza con un printf.' },
-  { index: 1, name: 'Brote', fromLevel: 4, description: 'Ya asoman las primeras hojas: variables y decisiones.' },
+  {
+    index: 1,
+    name: 'Brote',
+    fromLevel: 4,
+    description: 'Ya asoman las primeras hojas: variables y decisiones.',
+  },
   { index: 2, name: 'Retoño', fromLevel: 8, description: 'Los ciclos y las funciones ya no asustan.' },
   { index: 3, name: 'Capullo', fromLevel: 13, description: 'Arreglos, cadenas y estructuras en flor.' },
   { index: 4, name: 'Flor', fromLevel: 19, description: 'Floreciste. Ahora toca ayudar a otros a crecer.' },

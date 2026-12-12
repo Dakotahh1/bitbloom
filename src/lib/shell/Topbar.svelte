@@ -49,13 +49,24 @@
       onclick={() => go('progreso')}
       title="Meta diaria: {todayXp} de {goal} XP"
     >
-      <ProgressRing value={todayXp} max={goal} size={34} stroke={5} color={goalDone ? 'var(--success)' : 'var(--accent)'}>
+      <ProgressRing
+        value={todayXp}
+        max={goal}
+        size={34}
+        stroke={5}
+        color={goalDone ? 'var(--success)' : 'var(--accent)'}
+      >
         <Icon name={goalDone ? 'check' : 'target'} size={14} />
       </ProgressRing>
       <span class="txt"><b>{Math.min(todayXp, goal)}/{goal}</b><small>meta de hoy</small></span>
     </button>
 
-    <button class="stat streak" class:alive={streak > 0} onclick={() => go('progreso')} title="Racha de días cumpliendo la meta">
+    <button
+      class="stat streak"
+      class:alive={streak > 0}
+      onclick={() => go('progreso')}
+      title="Racha de días cumpliendo la meta"
+    >
       <span class="flame"><Icon name="fire" size={22} /></span>
       <span class="txt"><b>{streak}</b><small>{streak === 1 ? 'día' : 'días'}</small></span>
     </button>

@@ -22,7 +22,22 @@
     onquit: () => void;
     onrestart: () => void;
   }
-  let { title, icon, score, combo = 0, timeLeft = null, totalTime = 60, progressLabel, finished, best, newBest, summary, children, onquit, onrestart }: Props = $props();
+  let {
+    title,
+    icon,
+    score,
+    combo = 0,
+    timeLeft = null,
+    totalTime = 60,
+    progressLabel,
+    finished,
+    best,
+    newBest,
+    summary,
+    children,
+    onquit,
+    onrestart,
+  }: Props = $props();
 
   const low = $derived(timeLeft !== null && timeLeft <= 10);
 </script>
@@ -42,7 +57,9 @@
     {/if}
   </header>
   {#if timeLeft !== null && !finished}
-    <div class="timebar"><span class:low style="transform: scaleX({Math.max(0, timeLeft / totalTime)})"></span></div>
+    <div class="timebar">
+      <span class:low style="transform: scaleX({Math.max(0, timeLeft / totalTime)})"></span>
+    </div>
   {/if}
 
   <div class="body">
@@ -54,7 +71,9 @@
         <p class="muted">Tu mejor marca: {Math.max(best, score)}</p>
         {#if summary}<div class="summary">{@render summary()}</div>{/if}
         <div class="actions">
-          <Button variant="primary" size="lg" icon="arrow-clockwise" onclick={onrestart}>Jugar otra vez</Button>
+          <Button variant="primary" size="lg" icon="arrow-clockwise" onclick={onrestart}>
+            Jugar otra vez
+          </Button>
           <Button variant="ghost" size="lg" onclick={onquit}>Volver a los juegos</Button>
         </div>
       </div>

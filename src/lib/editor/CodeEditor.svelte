@@ -61,10 +61,7 @@
 
   function behaviorExtensions(): Extension {
     const e = settings.editor;
-    const list: Extension[] = [
-      EditorState.tabSize.of(e.tabSize),
-      indentUnit.of(' '.repeat(e.tabSize)),
-    ];
+    const list: Extension[] = [EditorState.tabSize.of(e.tabSize), indentUnit.of(' '.repeat(e.tabSize))];
     if (!compact && e.lineNumbers) list.push(lineNumbers(), highlightActiveLineGutter());
     if (!compact) list.push(lintGutter());
     if (e.highlightLine && !compact) list.push(highlightActiveLine());
@@ -110,12 +107,23 @@
           highlightSelectionMatches(),
           syntaxHighlighting(classHighlighter),
           completions(lang),
-          keymap.of([...closeBracketsKeymap, ...defaultKeymap, ...searchKeymap, ...historyKeymap, ...completionKeymap, indentWithTab]),
+          keymap.of([
+            ...closeBracketsKeymap,
+            ...defaultKeymap,
+            ...searchKeymap,
+            ...historyKeymap,
+            ...completionKeymap,
+            indentWithTab,
+          ]),
           bitbloomTheme,
           language.of([]),
           behavior.of(behaviorExtensions()),
           editable.of([EditorState.readOnly.of(readonly), EditorView.editable.of(!readonly)]),
-          EditorView.contentAttributes.of({ 'aria-label': label, spellcheck: 'false', autocapitalize: 'off' }),
+          EditorView.contentAttributes.of({
+            'aria-label': label,
+            spellcheck: 'false',
+            autocapitalize: 'off',
+          }),
           EditorView.updateListener.of((u) => {
             if (u.docChanged) onchange?.(u.state.doc.toString());
             if (u.selectionSet || u.docChanged) {
@@ -143,7 +151,9 @@
 
   $effect(() => {
     const ro = readonly;
-    view?.dispatch({ effects: editable.reconfigure([EditorState.readOnly.of(ro), EditorView.editable.of(!ro)]) });
+    view?.dispatch({
+      effects: editable.reconfigure([EditorState.readOnly.of(ro), EditorView.editable.of(!ro)]),
+    });
   });
 
   $effect(() => {

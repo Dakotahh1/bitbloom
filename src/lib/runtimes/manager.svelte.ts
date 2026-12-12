@@ -160,12 +160,15 @@ const cCompiler = new WorkerClient(
         progress: msg.total ? Math.min(1, msg.done / msg.total) : -1,
         message: 'Descargando el compilador de C',
       });
-    } else if (msg.type === 'ready') setState('c', { phase: 'ready', progress: 1, message: 'Compilador listo' });
+    } else if (msg.type === 'ready')
+      setState('c', { phase: 'ready', progress: 1, message: 'Compilador listo' });
     else if (msg.type === 'idle-unloaded') setState('c', { phase: 'idle', progress: 0, message: '' });
   },
   IDLE_MS,
 );
-const cRunner = new WorkerClient(() => new Worker(new URL('./c/runner.worker.ts', import.meta.url), { type: 'module' }));
+const cRunner = new WorkerClient(
+  () => new Worker(new URL('./c/runner.worker.ts', import.meta.url), { type: 'module' }),
+);
 
 function hash(s: string): string {
   let h1 = 0x811c9dc5;
@@ -181,11 +184,20 @@ function hash(s: string): string {
 async function compileC(code: string): Promise<CompileResult> {
   const cached = compileCache.get(code);
   if (cached) return cached;
-  if (runtimes.c.phase !== 'ready') setState('c', { phase: 'loading', progress: -1, message: 'Preparando el compilador de C' });
+  if (runtimes.c.phase !== 'ready')
+    setState('c', { phase: 'loading', progress: -1, message: 'Preparando el compilador de C' });
   try {
-    const r = await cCompiler.call<{ ok: boolean; wasm: Uint8Array | null; diagnostics: string }>({ type: 'compile', code });
+    const r = await cCompiler.call<{ ok: boolean; wasm: Uint8Array | null; diagnostics: string }>({
+      type: 'compile',
+      code,
+    });
     setState('c', { phase: 'ready', progress: 1, message: 'Compilador listo' });
-    const result: CompileResult = { ok: r.ok, wasm: r.wasm, diagnostics: parseClang(r.diagnostics), raw: r.diagnostics };
+    const result: CompileResult = {
+      ok: r.ok,
+      wasm: r.wasm,
+      diagnostics: parseClang(r.diagnostics),
+      raw: r.diagnostics,
+    };
     compileCache.set(code, result);
     if (compileCache.size > 24) compileCache.delete(compileCache.keys().next().value!);
     return result;
@@ -208,7 +220,13 @@ async function runC(code: string, opts: RunOptions): Promise<RunOutcome> {
   try {
     const msg = await withTimeout(
       cRunner.call<{ result: any }>(
-        { key: hash(code), wasm: c.wasm, input: opts.input ?? '', files: plainFiles(opts.files), tokens: !!opts.judge },
+        {
+          key: hash(code),
+          wasm: c.wasm,
+          input: opts.input ?? '',
+          files: plainFiles(opts.files),
+          tokens: !!opts.judge,
+        },
         { onOutput },
       ),
       opts.timeoutMs ?? DEFAULT_TIMEOUT,
@@ -237,7 +255,12 @@ async function runC(code: string, opts: RunOptions): Promise<RunOutcome> {
   } catch (e) {
     if (e instanceof StoppedError) return emptyOutcome({ status: 'stopped', stdout: live, error: STOPPED });
     if (e instanceof TimeoutError) {
-      return emptyOutcome({ status: 'timeout', stdout: live, diagnostics: c.diagnostics, error: timeoutError(opts) });
+      return emptyOutcome({
+        status: 'timeout',
+        stdout: live,
+        diagnostics: c.diagnostics,
+        error: timeoutError(opts),
+      });
     }
     return emptyOutcome({ status: 'internal-error', error: internalError(e) });
   }
@@ -290,7 +313,10 @@ async function runPython(code: string, opts: RunOptions): Promise<RunOutcome> {
   const loadWait = pyReady ? 0 : 60000;
   try {
     const msg = await withTimeout(
-      py.call<{ result: any }>({ type: 'run', code, input: opts.input ?? '', files: plainFiles(opts.files) }, { onOutput }),
+      py.call<{ result: any }>(
+        { type: 'run', code, input: opts.input ?? '', files: plainFiles(opts.files) },
+        { onOutput },
+      ),
       (opts.timeoutMs ?? DEFAULT_TIMEOUT) + loadWait,
       () => {
         py.kill();
@@ -311,7 +337,11 @@ async function runPython(code: string, opts: RunOptions): Promise<RunOutcome> {
     };
     if (r.limited) {
       const t = explainTrap('output-limit', '');
-      return emptyOutcome({ ...base, status: 'output-limit', error: { title: t.title, detail: t.detail, raw: '' } });
+      return emptyOutcome({
+        ...base,
+        status: 'output-limit',
+        error: { title: t.title, detail: t.detail, raw: '' },
+      });
     }
     if (err) {
       const ex = explainPython(err);
@@ -320,13 +350,19 @@ async function runPython(code: string, opts: RunOptions): Promise<RunOutcome> {
         ...base,
         status: isSyntax ? 'compile-error' : 'runtime-error',
         diagnostics: [pyDiagnostic(err)],
-        error: { title: ex.title, detail: ex.tip ? `${ex.detail} ${ex.tip}` : ex.detail, line: err.line ?? undefined, raw: err.trace },
+        error: {
+          title: ex.title,
+          detail: ex.tip ? `${ex.detail} ${ex.tip}` : ex.detail,
+          line: err.line ?? undefined,
+          raw: err.trace,
+        },
       });
     }
     return emptyOutcome({ ...base, status: 'ok' });
   } catch (e) {
     if (e instanceof StoppedError) return emptyOutcome({ status: 'stopped', stdout: live, error: STOPPED });
-    if (e instanceof TimeoutError) return emptyOutcome({ status: 'timeout', stdout: live, error: timeoutError(opts) });
+    if (e instanceof TimeoutError)
+      return emptyOutcome({ status: 'timeout', stdout: live, error: timeoutError(opts) });
     pyReady = false;
     setState('python', { phase: 'error', message: 'No se pudo cargar Python. Revisa tu conexión.' });
     return emptyOutcome({ status: 'internal-error', error: internalError(e) });

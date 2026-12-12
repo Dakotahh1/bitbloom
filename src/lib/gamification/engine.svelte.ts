@@ -34,7 +34,14 @@ function unlockedNames(): Set<string> {
 
 function describeUnlocks(before: Set<string>): string[] {
   return UNLOCKS.filter((u) => !before.has(`${u.kind}:${u.id}`) && u.test(progress)).map((u) => {
-    const kind = u.kind === 'theme' ? 'Tema' : u.kind === 'accessory' ? 'Accesorio' : u.kind === 'body' ? 'Color' : 'Hoja';
+    const kind =
+      u.kind === 'theme'
+        ? 'Tema'
+        : u.kind === 'accessory'
+          ? 'Accesorio'
+          : u.kind === 'body'
+            ? 'Color'
+            : 'Hoja';
     return `${kind}: ${u.name}`;
   });
 }
@@ -52,7 +59,8 @@ export function award(amount: number, reason: string, quiet = false) {
   progress.xpLog.unshift({ at: new Date().toISOString(), amount, reason });
   if (progress.xpLog.length > 200) progress.xpLog.length = 200;
   emit('xp:gained', { amount, reason });
-  if (!quiet) toast({ title: `+${amount} XP`, message: reason, tone: 'reward', icon: 'star', duration: 3200 });
+  if (!quiet)
+    toast({ title: `+${amount} XP`, message: reason, tone: 'reward', icon: 'star', duration: 3200 });
 
   const levelAfter = levelFromXp(progress.xp);
   if (levelAfter > levelBefore) {
@@ -94,7 +102,12 @@ export function award(amount: number, reason: string, quiet = false) {
       duration: 4500,
     });
     if (r.earnedFreeze) {
-      toast({ title: 'Ganaste un escudo de racha', message: 'Te protege si fallas un día.', tone: 'info', icon: 'snowflake' });
+      toast({
+        title: 'Ganaste un escudo de racha',
+        message: 'Te protege si fallas un día.',
+        tone: 'info',
+        icon: 'snowflake',
+      });
     }
   }
 
@@ -104,7 +117,8 @@ export function award(amount: number, reason: string, quiet = false) {
 function topicsCtx() {
   const list: { lang: LangId; id: string; exercises: string[] }[] = [];
   for (const lang of ['c', 'python'] as LangId[]) {
-    for (const m of courses[lang]?.modules ?? []) for (const t of m.topics) list.push({ lang, id: t.id, exercises: t.exercises });
+    for (const m of courses[lang]?.modules ?? [])
+      for (const t of m.topics) list.push({ lang, id: t.id, exercises: t.exercises });
   }
   return list;
 }
@@ -167,11 +181,22 @@ export function initEngine() {
       if (hour < 4) bumpCounter('late');
       bumpCounter(`solved-${e.difficulty}`);
       if (rec.fails >= 3 && !isChallenge) {
-        progress.langs[e.lang].review[e.id] = { box: 0, due: addDays(dayKey(), REVIEW_BOXES[0]), addedAt: dayKey() };
+        progress.langs[e.lang].review[e.id] = {
+          box: 0,
+          due: addDays(dayKey(), REVIEW_BOXES[0]),
+          addedAt: dayKey(),
+        };
       }
 
       const xp = XP_BY_DIFFICULTY[e.difficulty] + (rec.firstTry ? XP_FIRST_TRY_BONUS : 0);
-      emit('exercise:solved', { id: e.id, lang: e.lang, title: e.title, difficulty: e.difficulty, firstTry: rec.firstTry, xp });
+      emit('exercise:solved', {
+        id: e.id,
+        lang: e.lang,
+        title: e.title,
+        difficulty: e.difficulty,
+        firstTry: rec.firstTry,
+        xp,
+      });
       if (!isChallenge) award(xp, rec.firstTry ? `"${e.title}" a la primera` : `Resolviste "${e.title}"`);
       else checkAchievements();
     }),

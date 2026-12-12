@@ -114,11 +114,14 @@ function merge(base: Settings, saved: Partial<Settings> | null): Settings {
   };
   // Early builds stored the daily goal in exercises; it is XP now.
   if (s.learning.dailyGoal < 10) s.learning.dailyGoal = base.learning.dailyGoal;
-  if (!['tranquilo', 'entusiasta', 'bromista'].includes(s.companion.personality)) s.companion.personality = 'entusiasta';
+  if (!['tranquilo', 'entusiasta', 'bromista'].includes(s.companion.personality))
+    s.companion.personality = 'entusiasta';
   return s;
 }
 
-export const settings = $state<Settings>(merge(defaultSettings(), lsGet<Partial<Settings> | null>('settings', null)));
+export const settings = $state<Settings>(
+  merge(defaultSettings(), lsGet<Partial<Settings> | null>('settings', null)),
+);
 
 const CODE_FONTS: Record<CodeFont, string> = {
   jetbrains: "'JetBrains Mono Variable', ui-monospace, monospace",

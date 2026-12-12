@@ -27,7 +27,13 @@
 <div class="practice">
   {#if p.open.length > 0}
     <div class="tabstrip" role="tablist" aria-label="Ejercicios abiertos">
-      <button class="tab list" class:active={p.active === null} role="tab" aria-selected={p.active === null} onclick={showExerciseList}>
+      <button
+        class="tab list"
+        class:active={p.active === null}
+        role="tab"
+        aria-selected={p.active === null}
+        onclick={showExerciseList}
+      >
         <Icon name="squares-four" size={16} /> Lista
       </button>
       {#each p.open as id (id)}
