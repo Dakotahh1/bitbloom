@@ -10,6 +10,7 @@
   import { initNav, nav, mounted } from '$lib/state/nav.svelte';
   import { initProgressPersistence, loadProgress } from '$lib/state/progress.svelte';
   import { loadDrafts } from '$lib/state/drafts';
+  import { loadAttempts } from '$lib/state/attempts';
   import { emit } from '$lib/events';
   import Settings from '$sections/settings/Settings.svelte';
   import About from '$sections/about/About.svelte';
@@ -23,7 +24,7 @@
 
   onMount(async () => {
     const started = performance.now();
-    await Promise.all([loadProgress(), loadDrafts()]);
+    await Promise.all([loadProgress(), loadDrafts(), loadAttempts()]);
     // Keep the splash visible just long enough to avoid a flash on fast machines.
     const wait = Math.max(0, 450 - (performance.now() - started));
     setTimeout(() => {
