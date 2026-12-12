@@ -1,7 +1,7 @@
 import { lsGet, lsSet, plain } from './persist';
 
 export type ThemeId = 'auto' | 'noche' | 'dia' | 'contraste' | 'neon' | 'bosque';
-export type CodeFont = 'jetbrains' | 'monocraft' | 'system';
+export type CodeFont = 'recursive' | 'casual' | 'monocraft' | 'system';
 export type Personality = 'tranquilo' | 'entusiasta' | 'bromista';
 export type Chattiness = 'poco' | 'normal' | 'mucho';
 
@@ -64,7 +64,7 @@ export const defaultSettings = (): Settings => ({
   sound: true,
   volume: 0.7,
   editor: {
-    font: 'jetbrains',
+    font: 'recursive',
     fontSize: 15,
     lineHeight: 1.6,
     tabSize: 4,
@@ -114,6 +114,8 @@ function merge(base: Settings, saved: Partial<Settings> | null): Settings {
   };
   // Early builds stored the daily goal in exercises; it is XP now.
   if (s.learning.dailyGoal < 10) s.learning.dailyGoal = base.learning.dailyGoal;
+  // JetBrains Mono was the code font until 1.1; Recursive Mono replaced it.
+  if (!['recursive', 'casual', 'monocraft', 'system'].includes(s.editor.font)) s.editor.font = 'recursive';
   if (!['tranquilo', 'entusiasta', 'bromista'].includes(s.companion.personality))
     s.companion.personality = 'entusiasta';
   return s;
@@ -124,8 +126,9 @@ export const settings = $state<Settings>(
 );
 
 const CODE_FONTS: Record<CodeFont, string> = {
-  jetbrains: "'JetBrains Mono Variable', ui-monospace, monospace",
-  monocraft: "'Monocraft', 'JetBrains Mono Variable', monospace",
+  recursive: "'Recursive Mono', 'Cascadia Code', ui-monospace, monospace",
+  casual: "'Recursive Mono Casual', 'Recursive Mono', ui-monospace, monospace",
+  monocraft: "'Monocraft', 'Recursive Mono', monospace",
   system: "ui-monospace, 'Cascadia Code', Consolas, monospace",
 };
 

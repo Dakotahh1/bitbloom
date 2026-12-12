@@ -2,11 +2,43 @@
  * Design tokens shared by every theme.
  * Colors live in themes.css; this file only holds scale, shape and motion values.
  */
+/*
+ * Recursive, fixed in four styles that keep only the weight axis
+ * (built by scripts/fonts/build-recursive.py, SIL OFL 1.1, see public/fonts/recursive/LICENSE.txt).
+ */
+@font-face {
+  font-family: 'Recursive Casual';
+  src: url('/fonts/recursive/recursive-casual.woff2') format('woff2');
+  font-weight: 300 1000;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Recursive Linear';
+  src: url('/fonts/recursive/recursive-linear.woff2') format('woff2');
+  font-weight: 300 1000;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Recursive Mono';
+  src: url('/fonts/recursive/recursive-mono.woff2') format('woff2');
+  font-weight: 300 1000;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Recursive Mono Casual';
+  src: url('/fonts/recursive/recursive-mono-casual.woff2') format('woff2');
+  font-weight: 300 1000;
+  font-display: swap;
+}
+
 :root {
   /* Typography */
-  --font-display: 'Bricolage Grotesque Variable', 'Segoe UI', system-ui, sans-serif;
-  --font-body: 'Atkinson Hyperlegible Next Variable', 'Segoe UI', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono Variable', 'Cascadia Code', ui-monospace, monospace;
+  --font-display: 'Recursive Casual', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Recursive Linear', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Recursive Mono', 'Cascadia Code', ui-monospace, monospace;
   --font-code: var(--font-mono);
 
   --ui-scale: 1;

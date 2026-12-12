@@ -293,7 +293,8 @@ int main(void) {
                 size="sm"
                 bind:value={settings.editor.font}
                 options={[
-                  { value: 'jetbrains', label: 'JetBrains Mono' },
+                  { value: 'recursive', label: 'Recursive' },
+                  { value: 'casual', label: 'A mano' },
                   { value: 'monocraft', label: 'Monocraft' },
                   { value: 'system', label: 'Sistema' },
                 ]}
