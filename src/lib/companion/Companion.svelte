@@ -44,7 +44,7 @@
 </script>
 
 {#if settings.companion.enabled}
-  <div class="dock" class:left={settings.companion.side === 'left'}>
+  <div class="dock" class:left={settings.companion.side === 'left'} class:mini={settings.companion.mini}>
     {#if companion.visible && !companion.menuOpen}
       <div class="bubble" role="status" transition:scale={{ start: 0.85, duration: 180 }}>
         <p class="who">{settings.companion.name}</p>
@@ -64,6 +64,10 @@
           <Icon name={settings.companion.voice ? 'speaker-slash' : 'speaker-high'} size={16} />
           {settings.companion.voice ? 'Silenciar mi voz' : 'Activar mi voz'}
         </button>
+        <button role="menuitem" onclick={() => act(() => (settings.companion.mini = !settings.companion.mini))}>
+          <Icon name={settings.companion.mini ? 'arrows-out' : 'arrows-in'} size={16} />
+          {settings.companion.mini ? 'Volver a mi tamaño' : 'Hacerme pequeño'}
+        </button>
         <button role="menuitem" onclick={() => act(() => openGlobal('ajustes'))}><Icon name="paint-brush" size={16} /> Cambiar mi aspecto</button>
       </div>
     {/if}
@@ -76,7 +80,7 @@
       aria-expanded={companion.menuOpen}
     >
       <Pip
-        size={78}
+        size={settings.companion.mini ? 46 : 74}
         mood={companion.mood}
         talking={companion.talking}
         {stage}
@@ -116,6 +120,15 @@
   }
   .pip-btn:hover {
     transform: translateY(-4px) rotate(-3deg);
+  }
+  .mini .pip-btn {
+    opacity: 0.85;
+    transform: translateY(14px);
+  }
+  .mini .pip-btn:hover,
+  .mini .pip-btn:focus-visible {
+    opacity: 1;
+    transform: translateY(0);
   }
   .pip-btn.poke {
     animation: poke 0.45s var(--ease-spring);
