@@ -167,7 +167,11 @@ kbd {
   }
 }
 
-/* View transitions between sections */
+/* View transitions between sections. Clicks pass through while a transition runs. */
+::view-transition {
+  pointer-events: none;
+}
+
 ::view-transition-old(main-view),
 ::view-transition-new(main-view) {
   animation-duration: var(--dur-3);

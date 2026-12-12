@@ -1,0 +1,124 @@
+// Shapes of the course content generated from /content by scripts/content/build.mjs.
+
+export type LangId = 'c' | 'python';
+export type Difficulty = 'facil' | 'media' | 'dificil';
+
+export interface TestCase {
+  name: string;
+  input: string;
+  expected: string;
+  hidden?: boolean;
+  /** Files available to the program before it runs (e.g. for fopen/open exercises). */
+  files?: Record<string, string>;
+  /** Files the program must create; their content is compared too. */
+  expectedFiles?: Record<string, string>;
+}
+
+export interface Hint {
+  /** Number of failed checks after which the hint becomes available. */
+  after: number;
+  html: string;
+}
+
+export interface LessonMeta {
+  id: string;
+  title: string;
+  topicId: string;
+  minutes: number;
+}
+
+export interface Lesson extends LessonMeta {
+  html: string;
+  /** Plain text used by the material search. */
+  text: string;
+}
+
+export interface ExerciseMeta {
+  id: string;
+  title: string;
+  topicId: string;
+  moduleId: string;
+  difficulty: Difficulty;
+  minutes: number;
+  xp: number;
+  tags: string[];
+  summary: string;
+}
+
+export interface Exercise extends ExerciseMeta {
+  statementHtml: string;
+  template: string;
+  solution: string;
+  explanationHtml: string;
+  hints: Hint[];
+  tests: TestCase[];
+  timeoutMs: number;
+}
+
+export interface TopicMeta {
+  id: string;
+  moduleId: string;
+  title: string;
+  summary: string;
+  icon: string;
+  lessons: LessonMeta[];
+  exercises: string[];
+}
+
+export interface ModuleMeta {
+  id: string;
+  title: string;
+  summary: string;
+  topics: TopicMeta[];
+}
+
+export interface ChallengeMeta {
+  id: string;
+  title: string;
+  description: string;
+  moduleId: string;
+  kind: 'control' | 'certamen' | 'reto';
+  timeLimitMin: number;
+  difficulty: Difficulty;
+  exercises: string[];
+}
+
+export interface GameSnippet {
+  id: string;
+  code: string;
+  /** Output Rush: options and the index of the right one. */
+  options?: string[];
+  answer?: number;
+  /** Bug Hunt: 1-based line with the bug and why. */
+  bugLine?: number;
+  explain?: string;
+  /** Parsons: the solution lines in order (code is joined lines). */
+  lines?: string[];
+  prompt?: string;
+  level?: 1 | 2 | 3;
+}
+
+export interface GamesData {
+  outputRush: GameSnippet[];
+  bugHunt: GameSnippet[];
+  parsons: GameSnippet[];
+  typing: GameSnippet[];
+}
+
+export interface CourseIndex {
+  lang: LangId;
+  title: string;
+  course: string;
+  modules: ModuleMeta[];
+  exercises: Record<string, ExerciseMeta>;
+  challenges: ChallengeMeta[];
+  /** topic id that contains each exercise (used to lazy-load the right chunk) */
+  exerciseTopic: Record<string, string>;
+  counts: { lessons: number; exercises: number; challenges: number };
+}
+
+export interface TopicBundle {
+  topicId: string;
+  lessons: Lesson[];
+  exercises: Exercise[];
+}
