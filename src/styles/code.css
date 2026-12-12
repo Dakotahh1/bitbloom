@@ -126,11 +126,11 @@
 .code-block .code-lang {
   position: absolute;
   top: 8px;
-  right: 10px;
-  font-family: var(--font-mono);
-  font-size: var(--text-2xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  right: 8px;
+  padding: 4px 9px;
+  border-radius: 9px;
+  background: var(--surface-2);
+  font: 750 var(--text-xs) / 1 var(--font-display);
   color: var(--ink-3);
   pointer-events: none;
 }

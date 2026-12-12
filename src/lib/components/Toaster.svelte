@@ -63,44 +63,78 @@
 
   .toast {
     --t: var(--ink-2);
+    --t-fill: var(--surface-3);
+    --t-deep: var(--line-strong);
+    --t-ink: var(--ink);
+    --t-soft: var(--surface-1);
     pointer-events: auto;
     display: flex;
     align-items: flex-start;
     gap: 12px;
-    padding: 12px 12px 12px 14px;
+    padding: 12px 12px 12px 12px;
     border-radius: var(--r-lg);
-    background: var(--surface-1);
-    border: var(--bw) solid var(--outline);
-    border-left: 6px solid var(--t);
+    background: color-mix(in oklab, var(--t-soft) 55%, var(--surface-1));
     box-shadow:
-      4px 4px 0 var(--shadow-hard),
+      0 0 0 var(--bw) var(--line),
       var(--shadow-soft);
   }
 
   .success {
-    --t: var(--success);
+    --t: var(--lime-text);
+    --t-fill: var(--lime);
+    --t-deep: var(--lime-deep);
+    --t-ink: var(--lime-ink);
+    --t-soft: var(--lime-soft);
   }
   .danger {
-    --t: var(--danger);
+    --t: var(--pink-text);
+    --t-fill: var(--pink);
+    --t-deep: var(--pink-deep);
+    --t-ink: var(--pink-ink);
+    --t-soft: var(--pink-soft);
   }
-  .warning {
-    --t: var(--warning);
+  .warning,
+  .reward {
+    --t: var(--sun-text);
+    --t-fill: var(--sun);
+    --t-deep: var(--sun-deep);
+    --t-ink: var(--sun-ink);
+    --t-soft: var(--sun-soft);
   }
   .info {
-    --t: var(--info);
-  }
-  .reward {
-    --t: var(--sun);
+    --t: var(--sky-text);
+    --t-fill: var(--sky);
+    --t-deep: var(--sky-deep);
+    --t-ink: var(--sky-ink);
+    --t-soft: var(--sky-soft);
   }
 
+  /* The icon sits on a petal of the toast's color. */
   .ic {
-    color: var(--t);
-    margin-top: 1px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 34px;
+    height: 34px;
+    color: var(--t-ink);
+    isolation: isolate;
+  }
+  .ic::before {
+    content: '';
+    position: absolute;
+    inset: 13%;
+    z-index: -1;
+    border-radius: 32%;
+    background: var(--t-fill);
+    box-shadow: 0 2px 0 var(--t-deep);
+    transform: rotate(45deg);
   }
 
   .txt {
     flex: 1;
     min-width: 0;
+    padding-top: 2px;
   }
 
   strong {
@@ -118,15 +152,17 @@
     margin-top: 8px;
     padding: 5px 12px;
     border-radius: var(--r-sm);
-    border: var(--bw) solid var(--t);
-    background: color-mix(in srgb, var(--t) 14%, transparent);
-    color: var(--ink);
-    font-weight: 600;
+    background: var(--t-fill);
+    color: var(--t-ink);
+    font-family: var(--font-display);
+    font-weight: 700;
     font-size: var(--text-sm);
+    box-shadow: 0 2px 0 var(--t-deep);
   }
 
-  .act:hover {
-    background: color-mix(in srgb, var(--t) 26%, transparent);
+  .act:active {
+    transform: translateY(2px);
+    box-shadow: none;
   }
 
   .x {

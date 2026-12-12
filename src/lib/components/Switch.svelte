@@ -49,7 +49,7 @@
   }
 
   label {
-    font-weight: 700;
+    font-weight: 650;
   }
 
   .desc {
@@ -63,30 +63,34 @@
     width: 52px;
     height: 30px;
     border-radius: var(--r-pill);
-    border: var(--bw) solid var(--line-strong);
     background: var(--surface-3);
-    transition: background-color var(--dur-2) var(--ease-out);
+    box-shadow: inset 0 0 0 var(--bw) var(--line-strong);
+    transition:
+      background-color var(--dur-2) var(--ease-out),
+      box-shadow var(--dur-2);
   }
 
   .switch.on {
     background: var(--accent);
-    border-color: var(--accent-deep);
+    box-shadow: inset 0 -3px 0 var(--accent-deep);
   }
 
   .knob {
     position: absolute;
-    top: 2px;
-    left: 2px;
+    top: 4px;
+    left: 4px;
     width: 22px;
     height: 22px;
     border-radius: 50%;
-    background: var(--ink);
-    box-shadow: 0 2px 0 rgb(0 0 0 / 0.3);
+    background: var(--surface-1);
+    box-shadow:
+      inset 0 0 0 var(--bw) var(--line-strong),
+      0 2px 0 var(--shadow-hard);
     transition: transform var(--dur-3) var(--ease-spring);
   }
 
   .on .knob {
     transform: translateX(22px);
-    background: var(--accent-ink);
+    box-shadow: 0 2px 0 var(--accent-deep);
   }
 </style>

@@ -26,69 +26,50 @@
     display: inline-flex;
     align-items: center;
     gap: 0.35em;
-    border: 1.5px solid color-mix(in srgb, var(--c) 45%, transparent);
     background: var(--c-bg);
     color: var(--c);
     border-radius: var(--r-pill);
+    font-family: var(--font-display);
     font-weight: 700;
     white-space: nowrap;
     line-height: 1;
   }
 
   .md {
-    padding: 0.38em 0.72em;
+    padding: 0.42em 0.8em;
     font-size: var(--text-xs);
   }
 
   .sm {
-    padding: 0.3em 0.55em;
+    padding: 0.34em 0.62em;
     font-size: var(--text-2xs);
   }
 
+  .neutral {
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
   .accent {
-    --c: var(--accent);
+    --c: var(--accent-text);
     --c-bg: var(--accent-soft);
   }
-  .success {
-    --c: var(--success);
-    --c-bg: var(--success-bg);
-  }
-  .danger {
-    --c: var(--danger);
-    --c-bg: var(--danger-bg);
-  }
-  .warning {
-    --c: var(--warning);
-    --c-bg: var(--warning-bg);
-  }
-  .info {
-    --c: var(--info);
-    --c-bg: var(--info-bg);
-  }
-  .pink {
-    --c: var(--pink);
-    --c-bg: color-mix(in srgb, var(--pink) 14%, transparent);
-  }
-  .sun {
-    --c: var(--sun);
-    --c-bg: color-mix(in srgb, var(--sun) 14%, transparent);
-  }
-  .sky {
-    --c: var(--sky);
-    --c-bg: color-mix(in srgb, var(--sky) 14%, transparent);
-  }
+  .success,
   .lime {
-    --c: var(--lime);
-    --c-bg: color-mix(in srgb, var(--lime) 14%, transparent);
+    --c: var(--lime-text);
+    --c-bg: var(--lime-soft);
   }
-
-  :global([data-theme='dia']) .chip.lime {
-    --c: var(--lime-deep);
+  .danger,
+  .pink {
+    --c: var(--pink-text);
+    --c-bg: var(--pink-soft);
   }
-  :global([data-theme='dia']) .chip.sun {
-    --c: var(--sun-deep);
+  .warning,
+  .sun {
+    --c: var(--sun-text);
+    --c-bg: var(--sun-soft);
   }
-  :global([data-theme='dia']) .chip.sky {
-    --c: var(--sky-deep);
+  .info,
+  .sky {
+    --c: var(--sky-text);
+    --c-bg: var(--sky-soft);
   }
 </style>
