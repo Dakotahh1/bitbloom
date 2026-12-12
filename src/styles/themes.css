@@ -92,7 +92,7 @@
 
   /* Syntax colors shared by the editor and static code blocks */
   --code-bg: #140f19;
-  --code-gutter: #75668a;
+  --code-gutter: #8b7da0;
   --code-active-line: rgb(255 255 255 / 0.04);
   --code-selection: rgb(60 200 245 / 0.26);
   --tok-keyword: #ff7fa3;
@@ -140,7 +140,7 @@
   --grape-text: #5a45cf;
 
   --code-bg: #f8fafc;
-  --code-gutter: #7a8c99;
+  --code-gutter: #61737f;
   --code-active-line: rgb(15 28 38 / 0.035);
   --code-selection: rgb(60 200 245 / 0.25);
   --tok-keyword: #bd2150;
