@@ -1,0 +1,83 @@
+---
+title: Tu primer programa en C
+minutes: 8
+---
+
+Un programa en C es un archivo de texto con instrucciones. Antes de ejecutarlo, un **compilador** lo traduce a código que la máquina entiende. Si el compilador encuentra algo que no puede traducir, se detiene y te muestra un error con el número de línea. En Bitbloom usas Clang, el mismo compilador que viene en macOS y en muchas distribuciones de Linux, solo que corre dentro de tu navegador.
+
+## La estructura mínima
+
+Este es el programa más pequeño que muestra algo en pantalla. Pruébalo con el botón de ejecutar:
+
+```c run
+#include <stdio.h>
+
+int main(void) {
+    printf("Hola, mundo\n");
+    return 0;
+}
+```
+
+Vamos línea por línea:
+
+- `#include <stdio.h>` trae las funciones de entrada y salida estándar. Sin esta línea, `printf` no existe para el compilador.
+- `int main(void)` es donde empieza tu programa. Siempre se ejecuta primero la función `main`.
+- Las llaves `{` y `}` encierran el cuerpo de `main`.
+- `printf("Hola, mundo\n");` muestra el texto que va entre comillas.
+- `return 0;` le avisa al sistema que el programa terminó bien.
+
+> [!IMPORTANT]
+> Cada instrucción termina en punto y coma. Olvidarlo es el error más común al empezar, y el compilador te lo va a decir así: `expected ';'`.
+
+## Saltos de línea
+
+`printf` no salta de línea por su cuenta. Para eso existe `\n`, que se escribe dentro de las comillas:
+
+```c run
+#include <stdio.h>
+
+int main(void) {
+    printf("Primera parte, ");
+    printf("misma línea.\n");
+    printf("Esta va abajo.\n");
+    return 0;
+}
+```
+
+```output
+Primera parte, misma línea.
+Esta va abajo.
+```
+
+A `\n` se le llama **secuencia de escape**. Hay otras que vas a usar seguido:
+
+| Secuencia | Qué muestra |
+| --- | --- |
+| `\n` | salto de línea |
+| `\t` | tabulación |
+| `\"` | comillas dobles |
+| `\\` | una barra invertida |
+
+## Comentarios
+
+Un comentario es texto que el compilador ignora. Sirve para explicar el código a quien lo lea después, incluido tú en dos semanas.
+
+```c
+// Comentario de una línea
+
+/* Comentario
+   de varias líneas */
+```
+
+```quiz
+question: ¿Qué muestra printf("A\nB");?
+options:
+  - "A\\nB en una sola línea"
+  - "A y B en líneas distintas"
+  - "Un error de compilación"
+answer: 1
+explain: "\\n es un salto de línea, así que B aparece en la línea siguiente."
+```
+
+> [!TIP]
+> Cuando el compilador marque un error, mira primero la línea que indica y la anterior. Muchas veces el problema real está justo antes, como un punto y coma que falta al final de la línea de arriba.

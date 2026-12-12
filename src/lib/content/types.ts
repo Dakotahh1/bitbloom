@@ -53,6 +53,8 @@ export interface Exercise extends ExerciseMeta {
   hints: Hint[];
   tests: TestCase[];
   timeoutMs: number;
+  /** How output is compared: exact (default, prompts ignored), tokens or numbers. */
+  check: 'exact' | 'tokens' | 'numbers';
 }
 
 export interface TopicMeta {

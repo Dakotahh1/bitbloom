@@ -1,6 +1,8 @@
 import { fileURLToPath, URL } from 'node:url';
 import { defineConfig } from 'vite';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
+import { contentPlugin } from './scripts/content/vite-plugin.mjs';
+import pkg from './package.json' with { type: 'json' };
 
 const src = (path: string) => fileURLToPath(new URL(`./src/${path}`, import.meta.url));
 
@@ -8,7 +10,11 @@ const src = (path: string) => fileURLToPath(new URL(`./src/${path}`, import.meta
 // or a desktop wrapper without rebuilding.
 export default defineConfig({
   base: './',
-  plugins: [svelte()],
+  plugins: [contentPlugin(), svelte()],
+  define: {
+    __APP_VERSION__: JSON.stringify(pkg.version),
+    __BUILD_DATE__: JSON.stringify(new Date().toISOString().slice(0, 10)),
+  },
   resolve: {
     alias: {
       $lib: src('lib'),
