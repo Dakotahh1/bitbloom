@@ -143,7 +143,10 @@ export function initBrain() {
   let activeMinutes = 0;
 
   const offs = [
-    on('app:ready', () => setTimeout(greeting, 900)),
+    on('app:ready', () => {
+      // On the very first run the onboarding introduces Pip instead.
+      if (settings.profile.onboarded) setTimeout(greeting, 900);
+    }),
 
     on('section:visited', (e) => {
       const key = `intro:${e.section}`;
