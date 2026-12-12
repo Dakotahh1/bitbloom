@@ -80,4 +80,4 @@ explain: "\\n es un salto de línea, así que B aparece en la línea siguiente."
 ```
 
 > [!TIP]
-> Cuando el compilador marque un error, mira primero la línea que indica y la anterior. Muchas veces el problema real está justo antes, como un punto y coma que falta al final de la línea de arriba.
+> Cuando el compilador marque un error, empieza por la línea que indica. Si ahí todo se ve bien, revisa las de arriba: una llave `{` que nunca se cerró, por ejemplo, hace que el error aparezca recién al final del archivo.
