@@ -69,7 +69,7 @@
 {#if !ready}
   <div class="splash" out:fade={{ duration: 220 }}>
     <Logo size={92} animated />
-    <p class="eyebrow">bitbloom</p>
+    <p class="splash-word">bitbloom</p>
   </div>
 {:else if !settings.profile.onboarded}
   <Deferred load={() => import('$sections/onboarding/Onboarding.svelte')}>
@@ -113,6 +113,19 @@
     justify-items: center;
     gap: 18px;
     background: var(--bg);
+  }
+
+  .splash-word {
+    font: 900 1.7rem / 1 var(--font-display);
+    letter-spacing: -0.035em;
+    animation: word-in 500ms var(--ease-spring) 250ms both;
+  }
+
+  @keyframes word-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.92);
+    }
   }
 
   .app {

@@ -170,10 +170,12 @@
     max-width: min(340px, calc(100vw - 40px));
     background: var(--surface-1);
     color: var(--ink);
-    border: var(--bw) solid var(--outline);
     border-radius: 18px 18px 6px 18px;
     padding: 10px 34px 12px 14px;
-    box-shadow: 0 5px 0 var(--shadow-hard);
+    box-shadow:
+      0 0 0 var(--bw) var(--line),
+      0 var(--base-md) 0 var(--shadow-hard),
+      var(--shadow-soft);
     transform-origin: bottom right;
   }
   .left .bubble,
@@ -182,11 +184,9 @@
     transform-origin: bottom left;
   }
   .who {
-    font: 800 var(--text-2xs) / 1 var(--font-mono);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 5px;
+    font: 800 var(--text-xs) / 1 var(--font-display);
+    color: var(--accent-text);
+    margin-bottom: 4px;
   }
   .text {
     font-size: var(--text-sm);
