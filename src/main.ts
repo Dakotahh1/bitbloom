@@ -5,6 +5,7 @@ import './styles/tokens.css';
 import './styles/themes.css';
 import './styles/base.css';
 import './styles/code.css';
+import './styles/prose.css';
 
 import { mount } from 'svelte';
 import App from './App.svelte';
