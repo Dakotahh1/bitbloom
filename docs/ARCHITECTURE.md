@@ -1,0 +1,179 @@
+# Arquitectura
+
+Bitbloom es una aplicación de una sola página, sin servidor. Todo lo que hace (mostrar el curso, compilar,
+ejecutar y corregir código, guardar el progreso) ocurre en el navegador del estudiante. Este documento
+explica cómo se organizan las piezas y por qué.
+
+```
+                      build                                   navegador
+ content/*.md  ──▶  scripts/content  ──▶  src/generated/*.json  ──▶  loader (un chunk por tema)
+                         │                                                │
+                         └─ validate.mjs: compila y prueba cada solución   ▼
+                                                                    secciones (Svelte)
+                                                                          │
+                                       eventos ◀──────────────────────────┤
+                                          │                               ▼
+                         gamificación ◀───┼───▶ Pip              runtimes (Web Workers)
+                                          │                      ├─ C: Clang ─▶ WASI
+                                          ▼                      └─ Python: Pyodide
+                                 estado persistente
+                              (IndexedDB, localStorage)
+```
+
+## Interfaz
+
+- **Svelte 5 con runas.** El estado reactivo vive en módulos `.svelte.ts` (`$state`, `$derived`), así que
+  cualquier componente puede leerlo sin prop drilling ni librerías externas.
+- **Navegación por hash** (`#/c/practicar/punteros%2Fintercambio`). Funciona en GitHub Pages sin
+  reescrituras, permite compartir enlaces y el botón Atrás del navegador hace lo esperado
+  (`src/lib/state/nav.svelte.ts`).
+- **Secciones que no se desmontan.** Cada lenguaje es un "mundo" con sus seis secciones. Una sección se
+  carga la primera vez que se visita y desde entonces solo se oculta, así que cambiar de pestaña conserva el
+  editor, el scroll, la consola y el código a medio escribir (`src/lib/shell/World.svelte`).
+- **Carga bajo demanda.** Fuera del inicio, cada sección y cada pantalla global (ajustes, acerca de,
+  recorrido inicial) es su propio chunk, cargado con `Deferred.svelte`. El chunk inicial pesa unos 84 kB
+  comprimidos; CodeMirror y los parsers solo llegan al abrir algo que los use.
+- **Transiciones** con la View Transitions API cuando el navegador la soporta, respetando
+  `prefers-reduced-motion` y el ajuste de animaciones.
+
+## Contenido
+
+El curso se escribe en Markdown dentro de `content/<lenguaje>/` (ver la [guía de contenido](CONTENT_GUIDE.md))
+y se compila en el build:
+
+1. `scripts/content/lib.mjs` recorre módulos, temas, lecciones, ejercicios, desafíos y juegos, y valida
+   la estructura de cada archivo.
+2. `scripts/content/markdown.mjs` convierte el Markdown a HTML con `marked` y extensiones propias: bloques
+   ejecutables, salidas esperadas, preguntas y avisos. El resaltado de sintaxis se hace en ese momento con
+   los mismos parsers Lezer del editor, así que el navegador no lo recalcula.
+3. El resultado queda en `src/generated/<lenguaje>/`: un índice liviano con la estructura del curso, un
+   archivo por tema y los datos de los juegos.
+4. `src/lib/content/loader.svelte.ts` importa cada tema con `import.meta.glob`, de modo que abrir un
+   ejercicio descarga solo su tema.
+
+Las soluciones y los casos ocultos viajan dentro del tema, pero la interfaz los muestra solo cuando
+corresponde. Esconderlos de verdad exigiría un servidor, y en una herramienta de estudio no hace falta.
+
+### Validación
+
+`npm run content:check` (`scripts/content/validate.mjs`) toma cada ejercicio y:
+
+- compila la solución en C con el mismo Clang de YoWASP que usa la app, o la ejecuta con CPython;
+- la corre contra cada caso de prueba y compara la salida con el mismo código que usa la app
+  (`src/lib/runtimes/judge-core.js`);
+- revisa los archivos que el programa debe crear;
+- comprueba que los ejemplos de salida del enunciado coincidan con algún caso;
+- revisa que el código de los juegos compile.
+
+Con `--fill`, escribe las salidas esperadas que falten a partir de la solución. La integración continua
+corre la validación completa en cada pull request.
+
+## Ejecución de código
+
+`src/lib/runtimes/manager.svelte.ts` es el único punto de entrada: `runCode(lenguaje, código, opciones)`
+devuelve un `RunOutcome` con la salida, los diagnósticos, los archivos y el estado (`ok`, `compile-error`,
+`runtime-error`, `timeout`...). Todo corre en Web Workers para que la interfaz nunca se congele.
+
+### C
+
+- **Compilador** (`c/compiler.worker.ts`): carga Clang 22 de YoWASP desde jsDelivr (cerca de 22 MB con
+  compresión, una sola vez) y compila a WebAssembly con `-std=gnu17 -Wall -Wextra`. Los sanitizers de
+  punteros nulos y de límites de arreglos se compilan como trampas, para que un acceso inválido se convierta
+  en un error explicado y no en un comportamiento indefinido silencioso.
+- **Ejecución** (`c/runner.worker.ts`): corre el binario sobre WASI con `@bjorn3/browser_wasi_shim`, con
+  la entrada estándar, un sistema de archivos en memoria con los archivos del ejercicio y un límite de
+  salida. El hilo principal termina el worker si el programa supera el tiempo límite.
+- **Diagnósticos** (`c/diagnostics.ts`): traduce los mensajes de Clang y las trampas a explicaciones en
+  español con línea y columna, que el editor marca en el código.
+- **Revisión en vivo:** mientras escribes, el editor compila en modo `-fsyntax-only` y muestra los errores
+  sin ejecutar nada.
+
+Detalle importante para el contenido: en wasm32, `long` mide 32 bits. Para números grandes se usa
+`long long`.
+
+### Python
+
+- **Intérprete** (`python/python.worker.ts`): carga Pyodide (CPython 3.14, cerca de 6 MB) en un worker
+  de módulo. `input()` lee de la entrada entregada y los archivos del ejercicio se montan en el sistema de
+  archivos virtual.
+- **Errores** (`python/errors.ts`): cada excepción se explica en español, con la línea donde ocurrió y un
+  consejo según su tipo.
+
+### Entrada interactiva
+
+Si el programa pide más datos de los que se le dieron, la consola muestra lo que lleva y espera a que el
+estudiante escriba la línea siguiente; luego vuelve a ejecutar con toda la entrada acumulada. Como los
+programas del curso son deterministas, se siente como una terminal real.
+
+### Corrección
+
+`judge.ts` corre cada caso de prueba y distingue una salida incorrecta de un problema de formato (espacios o
+saltos de línea), que se informa con más suavidad. Los resultados alimentan el panel de pruebas, los
+intentos y la gamificación.
+
+### Memoria
+
+Los workers se crean con la primera ejecución y se cierran tras 10 minutos sin uso. Los binarios compilados
+recientes quedan en un caché pequeño, para no recompilar el mismo código al comprobarlo.
+
+## Estado y persistencia
+
+| Dato                                | Dónde                     | Módulo                       |
+| ----------------------------------- | ------------------------- | ---------------------------- |
+| Ajustes y perfil                    | localStorage              | `state/settings.svelte.ts`   |
+| Progreso (XP, logros, ejercicios)   | IndexedDB                 | `state/progress.svelte.ts`   |
+| Borradores de código                | IndexedDB                 | `state/drafts.ts`            |
+| Historial de intentos               | IndexedDB                 | `state/attempts.ts`          |
+| Navegación de cada lenguaje         | memoria y hash de la URL  | `state/nav.svelte.ts`        |
+
+Las escrituras en IndexedDB se agrupan con un pequeño retardo y se vacían al ocultar o cerrar la página.
+El progreso se puede exportar e importar como JSON desde Ajustes.
+
+## Eventos, gamificación y Pip
+
+Las secciones no llaman directamente al sistema de XP ni al compañero: emiten eventos tipados
+(`src/lib/events.ts`), como `exercise:checked`, `lesson:read` o `game:finished`.
+
+- **Gamificación** (`src/lib/gamification/`): escucha esos eventos para otorgar XP (10, 20 o 35 según la
+  dificultad), subir de nivel, mantener la racha diaria, revisar la meta del día y desbloquear logros y
+  recompensas. A su vez emite `xp:gained`, `level:up` o `achievement:unlocked`.
+- **Pip** (`src/lib/companion/`): escucha todo lo anterior y decide qué decir según la situación, su
+  personalidad y cuánto habló hace poco. Su cuerpo es un SVG animado que crece con el nivel del estudiante,
+  y su voz se sintetiza letra por letra con Web Audio (`voice.ts`), sin archivos de audio.
+
+Así, sumar una sección nueva no obliga a tocar la gamificación: basta con emitir los eventos.
+
+## Sin conexión
+
+`scripts/pwa/vite-plugin.mjs` genera `sw.js` en cada build a partir de `scripts/pwa/sw.js`, con la lista de
+archivos y una versión calculada a partir de su contenido.
+
+- **Instalación:** precarga la app completa (unos 2,6 MB) en un caché con la versión en el nombre.
+- **Archivos de la app:** se sirven desde el caché; como llevan hash en el nombre, nunca quedan obsoletos.
+- **Compiladores:** los archivos de jsDelivr se guardan en un caché aparte la primera vez que se usan y
+  sobreviven a las actualizaciones. Ajustes muestra el espacio usado y permite liberarlo.
+- **Actualizaciones:** la versión nueva se instala en segundo plano y aparece un aviso
+  con el botón "Actualizar ahora", que guarda los borradores pendientes y recarga.
+
+En desarrollo el service worker no se registra, para no interferir con la recarga en caliente.
+
+## Agregar un lenguaje
+
+La interfaz, el progreso, los juegos y el compañero no dependen del lenguaje. Para sumar uno nuevo:
+
+1. Agrega su contenido en `content/<id>/`, con la misma estructura que `c/` y `python/`, y su id a `LANGS`
+   en `scripts/content/lib.mjs`.
+2. Escribe un worker en `src/lib/runtimes/<id>/` que ejecute código y devuelva salida, diagnósticos y
+   archivos, y conéctalo en `manager.svelte.ts`.
+3. Enseña al validador a ejecutarlo en `scripts/content/validate.mjs`.
+4. Regístralo en `src/lib/languages/registry.ts`: nombre, curso, ícono, tamaño del runtime, código inicial
+   y el soporte del editor (un paquete `@codemirror/lang-*`).
+5. Agrega su id al tipo `LangId` en `src/lib/content/types.ts`.
+
+## Calidad
+
+- `svelte-check` y TypeScript estricto, ESLint y Prettier.
+- Pruebas unitarias con Vitest para la comparación de salidas y para el cargador de contenido.
+- Validación completa del contenido con los compiladores reales.
+- La integración continua corre todo lo anterior y el build en cada pull request; cada push a `main` publica
+  el sitio en GitHub Pages.
