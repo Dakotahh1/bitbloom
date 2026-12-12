@@ -86,7 +86,7 @@
   --outline: #0b1015;
   --ink: #0b1015;
   --ink-2: #3b4a56;
-  --ink-3: #66788a;
+  --ink-3: #5d6e7e;
   --shadow-hard: #0b1015;
   --shadow-soft: 0 18px 40px -20px rgb(11 16 21 / 0.35);
 
@@ -123,7 +123,7 @@
   --tok-string: #3b7a00;
   --tok-number: #b34d0b;
   --tok-bool: #b34d0b;
-  --tok-comment: #6f7f8c;
+  --tok-comment: #667581;
   --tok-operator: #8b4a2d;
   --tok-meta: #7136c9;
   --tok-variable: #0b1015;
@@ -197,7 +197,7 @@
   --tok-function: #ffe14f;
   --tok-string: #5cffd0;
   --tok-number: #ff9f6b;
-  --tok-comment: #6f6692;
+  --tok-comment: #7e759f;
   --tok-meta: #b98cff;
 }
 
