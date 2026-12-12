@@ -17,7 +17,17 @@ __attribute__((constructor)) static void bitbloom_rt_init(void) { setvbuf(stdout
 /** @param {{ syntaxOnly?: boolean }} [opts] */
 export function clangArgs(opts = {}) {
   if (opts.syntaxOnly) {
-    return ['clang', '-std=gnu17', '-Wall', '-Wextra', '-Wno-unused-parameter', '-fno-color-diagnostics', '-fno-caret-diagnostics', '-fsyntax-only', SOURCE_NAME];
+    return [
+      'clang',
+      '-std=gnu17',
+      '-Wall',
+      '-Wextra',
+      '-Wno-unused-parameter',
+      '-fno-color-diagnostics',
+      '-fno-caret-diagnostics',
+      '-fsyntax-only',
+      SOURCE_NAME,
+    ];
   }
   return [
     'clang',

@@ -69,11 +69,15 @@ export function runWasi(module, opts = {}) {
   const echoes = [];
   let eofAt = -1;
 
-  const stdin = new LineStdin(enc.encode(opts.input ?? ''), (chunk) => {
-    if (chunk === null) {
-      if (eofAt < 0) eofAt = outBytes;
-    } else echoes.push({ at: outBytes, text: new TextDecoder().decode(chunk) });
-  }, !!opts.tokens);
+  const stdin = new LineStdin(
+    enc.encode(opts.input ?? ''),
+    (chunk) => {
+      if (chunk === null) {
+        if (eofAt < 0) eofAt = outBytes;
+      } else echoes.push({ at: outBytes, text: new TextDecoder().decode(chunk) });
+    },
+    !!opts.tokens,
+  );
   const stdout = new ConsoleStdout((b) => {
     outBytes += b.length;
     if (outBytes > maxOutput) throw new OutputLimitError('output limit');
@@ -96,7 +100,8 @@ export function runWasi(module, opts = {}) {
     const instance = new WebAssembly.Instance(module, { wasi_snapshot_preview1: w.wasiImport });
     exitCode = w.start(instance);
   } catch (e) {
-    if (e instanceof OutputLimitError) trap = { kind: 'output-limit', message: 'Se superó el límite de salida' };
+    if (e instanceof OutputLimitError)
+      trap = { kind: 'output-limit', message: 'Se superó el límite de salida' };
     else trap = { kind: classifyTrap(e), message: String(e?.message ?? e) };
   }
   const ms = performance.now() - t0;

@@ -23,23 +23,47 @@
   const stage = $derived(stageForLevel(lvl.level));
   const totals = $derived.by(() => {
     const acts = Object.values(progress.activity);
-    const all = [...Object.values(progress.langs.c.exercises), ...Object.values(progress.langs.python.exercises)];
+    const all = [
+      ...Object.values(progress.langs.c.exercises),
+      ...Object.values(progress.langs.python.exercises),
+    ];
     const solved = all.filter((e) => e.status === 'resuelto');
     return {
       minutes: Math.round(acts.reduce((n, a) => n + a.minutes, 0)),
       runs: acts.reduce((n, a) => n + a.runs, 0),
       solved: solved.length,
       firstTry: solved.filter((e) => e.firstTry).length,
-      lessons: Object.keys(progress.langs.c.lessons).length + Object.keys(progress.langs.python.lessons).length,
+      lessons:
+        Object.keys(progress.langs.c.lessons).length + Object.keys(progress.langs.python.lessons).length,
     };
   });
 
   const tiles = $derived<{ icon: IconName; value: string; label: string; tone: string }[]>([
-    { icon: 'star', value: String(progress.xp), label: `XP · nivel ${lvl.level} (${stage.name})`, tone: 'var(--sun)' },
-    { icon: 'fire', value: String(visibleStreak(progress.streak, today)), label: `días de racha · mejor: ${progress.streak.best}`, tone: 'var(--tangerine)' },
-    { icon: 'check-circle', value: String(totals.solved), label: `ejercicios resueltos · ${totals.firstTry} a la primera`, tone: 'var(--success)' },
+    {
+      icon: 'star',
+      value: String(progress.xp),
+      label: `XP · nivel ${lvl.level} (${stage.name})`,
+      tone: 'var(--sun)',
+    },
+    {
+      icon: 'fire',
+      value: String(visibleStreak(progress.streak, today)),
+      label: `días de racha · mejor: ${progress.streak.best}`,
+      tone: 'var(--tangerine)',
+    },
+    {
+      icon: 'check-circle',
+      value: String(totals.solved),
+      label: `ejercicios resueltos · ${totals.firstTry} a la primera`,
+      tone: 'var(--success)',
+    },
     { icon: 'book-open-text', value: String(totals.lessons), label: 'lecciones leídas', tone: 'var(--sky)' },
-    { icon: 'timer', value: totals.minutes >= 120 ? `${Math.floor(totals.minutes / 60)} h` : `${totals.minutes} min`, label: 'de estudio activo', tone: 'var(--pink)' },
+    {
+      icon: 'timer',
+      value: totals.minutes >= 120 ? `${Math.floor(totals.minutes / 60)} h` : `${totals.minutes} min`,
+      label: 'de estudio activo',
+      tone: 'var(--pink)',
+    },
   ]);
 
   const course = $derived(courses[lang]);
@@ -67,7 +91,12 @@
 
   const log = $derived(progress.xpLog.slice(0, 8));
   const fmtTime = (iso: string) =>
-    new Date(iso).toLocaleString('es-CL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    new Date(iso).toLocaleString('es-CL', {
+      day: 'numeric',
+      month: 'short',
+      hour: '2-digit',
+      minute: '2-digit',
+    });
 </script>
 
 <div class="overview">
@@ -82,13 +111,19 @@
   </div>
 
   <section class="card">
-    <header><h2>Actividad</h2><span class="muted small">Cada cuadro es un día; se llena según tu meta diaria</span></header>
+    <header>
+      <h2>Actividad</h2>
+      <span class="muted small">Cada cuadro es un día; se llena según tu meta diaria</span>
+    </header>
     <Heatmap />
   </section>
 
   <div class="two">
     <section class="card">
-      <header><h2>Avance por tema</h2><span class="muted small">{languages[lang].name}</span></header>
+      <header>
+        <h2>Avance por tema</h2>
+        <span class="muted small">{languages[lang].name}</span>
+      </header>
       {#if course}
         {#each course.modules as m (m.id)}
           <p class="mod">{m.title}</p>
@@ -111,7 +146,10 @@
           {@const c = courses[l]}
           {#if c}
             {@const ids = Object.keys(c.exercises).filter((id) => !id.startsWith('desafio-'))}
-            <span class="lang-pill"><b>{languages[l].name}</b> {solvedCount(l, ids)}/{ids.length} ejercicios</span>
+            <span class="lang-pill">
+              <b>{languages[l].name}</b>
+              {solvedCount(l, ids)}/{ids.length} ejercicios
+            </span>
           {/if}
         {/each}
       </div>
@@ -123,7 +161,8 @@
         <span class="muted small">{dueCount ? `${dueCount} para hoy` : 'Al día'}</span>
       </header>
       <p class="muted small explain">
-        Los ejercicios que te costaron más de 3 intentos vuelven después de unos días, para que la idea quede firme.
+        Los ejercicios que te costaron más de 3 intentos vuelven después de unos días, para que la idea quede
+        firme.
       </p>
       {#if reviews.length === 0}
         <p class="empty"><Icon name="seal-check" size={22} /> No tienes repasos pendientes.</p>
@@ -131,8 +170,18 @@
         <ul class="reviews">
           {#each reviews as r (r.id)}
             <li class:due={r.due <= today}>
-              <span class="rt"><strong>{r.ex.title}</strong><span class="muted">Caja {r.box + 1} de 5 · {dueLabel(r.due)}</span></span>
-              <Button size="sm" variant={r.due <= today ? 'primary' : 'ghost'} onclick={() => openExercise(r.id, lang)}>Repasar</Button>
+              <span class="rt">
+                <strong>{r.ex.title}</strong><span class="muted">
+                  Caja {r.box + 1} de 5 · {dueLabel(r.due)}
+                </span>
+              </span>
+              <Button
+                size="sm"
+                variant={r.due <= today ? 'primary' : 'ghost'}
+                onclick={() => openExercise(r.id, lang)}
+              >
+                Repasar
+              </Button>
             </li>
           {/each}
         </ul>
@@ -144,7 +193,11 @@
       {:else}
         <ul class="log">
           {#each log as e, i (e.at + i)}
-            <li><span class="amt">+{e.amount}</span><span class="why">{e.reason}</span><span class="when">{fmtTime(e.at)}</span></li>
+            <li>
+              <span class="amt">+{e.amount}</span><span class="why">{e.reason}</span><span class="when">
+                {fmtTime(e.at)}
+              </span>
+            </li>
           {/each}
         </ul>
       {/if}

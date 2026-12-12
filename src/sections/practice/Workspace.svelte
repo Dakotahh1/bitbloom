@@ -70,7 +70,11 @@
   const fails = $derived(rec?.fails ?? 0);
   const revealed = $derived(rec?.hintsUsed ?? 0);
   const waiting = $derived(
-    !!outcome && outcome.eofAt >= 0 && !eofSent && !running && (outcome.status === 'ok' || outcome.status === 'runtime-error'),
+    !!outcome &&
+      outcome.eofAt >= 0 &&
+      !eofSent &&
+      !running &&
+      (outcome.status === 'ok' || outcome.status === 'runtime-error'),
   );
   const diagnostics = $derived(liveDiagnostics.length ? liveDiagnostics : runDiagnostics);
   const errorCount = $derived(diagnostics.filter((d) => d.severity === 'error').length);
@@ -160,7 +164,14 @@
       lang,
       ok: result.status === 'ok',
       where: 'workspace',
-      errorKind: result.status === 'compile-error' ? 'compile' : result.status === 'timeout' ? 'timeout' : result.status === 'runtime-error' ? 'runtime' : undefined,
+      errorKind:
+        result.status === 'compile-error'
+          ? 'compile'
+          : result.status === 'timeout'
+            ? 'timeout'
+            : result.status === 'runtime-error'
+              ? 'runtime'
+              : undefined,
       title: result.error?.title ?? result.diagnostics.find((d) => d.severity === 'error')?.message,
       detail: result.error?.detail,
       line: result.error?.line ?? result.diagnostics.find((d) => d.severity === 'error')?.line,
@@ -190,7 +201,13 @@
     }
     liveDiagnostics = [];
     const record = recordCheck(lang, id, r.pass);
-    attempts = addAttempt(key, { at: new Date().toISOString(), passed: r.passed, total: r.total, ok: r.pass, code });
+    attempts = addAttempt(key, {
+      at: new Date().toISOString(),
+      passed: r.passed,
+      total: r.total,
+      ok: r.pass,
+      code,
+    });
     const firstFail = r.results.find((x) => !x.pass && x.kind !== 'skipped');
     emit('exercise:checked', {
       id,
@@ -247,7 +264,12 @@
   }
 
   const fmtDate = (iso: string) =>
-    new Date(iso).toLocaleString('es-CL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    new Date(iso).toLocaleString('es-CL', {
+      day: 'numeric',
+      month: 'short',
+      hour: '2-digit',
+      minute: '2-digit',
+    });
 </script>
 
 {#if failed}
@@ -291,10 +313,15 @@
   <MaterialDrawer open={drawer} {lang} topicId={exercise.topicId} onclose={() => (drawer = false)} />
 
   <Modal bind:open={confirmReset} title="¿Volver a la plantilla?" width="420px">
-    <p>Se reemplaza tu código por la plantilla inicial. Las versiones que comprobaste siguen en la pestaña Intentos.</p>
+    <p>
+      Se reemplaza tu código por la plantilla inicial. Las versiones que comprobaste siguen en la pestaña
+      Intentos.
+    </p>
     {#snippet footer()}
       <Button variant="ghost" onclick={() => (confirmReset = false)}>Cancelar</Button>
-      <Button variant="danger" icon="arrow-counter-clockwise" onclick={resetCode}>Volver a la plantilla</Button>
+      <Button variant="danger" icon="arrow-counter-clockwise" onclick={resetCode}>
+        Volver a la plantilla
+      </Button>
     {/snippet}
   </Modal>
 {/if}
@@ -309,7 +336,9 @@
         {#if !exam}
           <button class:active={leftTab === 'pistas'} onclick={() => (leftTab = 'pistas')}>
             <Icon name="lightbulb" size={16} /> Pistas
-            {#if exercise.hints.length}<span class="count">{exercise.hints.filter((h) => hintUnlocked(h.after)).length}/{exercise.hints.length}</span>{/if}
+            {#if exercise.hints.length}<span class="count">
+                {exercise.hints.filter((h) => hintUnlocked(h.after)).length}/{exercise.hints.length}
+              </span>{/if}
           </button>
         {/if}
         <button class:active={leftTab === 'intentos'} onclick={() => (leftTab = 'intentos')}>
@@ -328,7 +357,9 @@
         {#if leftTab === 'enunciado'}
           <header class="ex-head">
             <div class="chips">
-              <Chip tone={DIFFICULTY[exercise.difficulty].tone} size="sm">{DIFFICULTY[exercise.difficulty].label}</Chip>
+              <Chip tone={DIFFICULTY[exercise.difficulty].tone} size="sm">
+                {DIFFICULTY[exercise.difficulty].label}
+              </Chip>
               <Chip size="sm" icon="timer">{exercise.minutes} min</Chip>
               <Chip size="sm" icon="star" tone="sun">+{exercise.xp} XP</Chip>
               {#if solved}<Chip size="sm" icon="seal-check" tone="success">Resuelto</Chip>{/if}
@@ -338,7 +369,8 @@
           <LessonContent html={exercise.statementHtml} {lang} />
           <p class="judge-note">
             <Icon name="info" size={15} />
-            El corrector compara tu salida con la esperada. Los mensajes para pedir datos, como "Ingrese un número:", se ignoran.
+            El corrector compara tu salida con la esperada. Los mensajes para pedir datos, como "Ingrese un número:",
+            se ignoran.
           </p>
           {#if exam}
             <p class="judge-note exam-note">
@@ -356,20 +388,30 @@
                 <span class="hint-n">Pista {i + 1}</span>
                 {#if !hintUnlocked(h.after)}
                   <p class="muted">
-                    <Icon name="lock-simple" size={14} /> Se desbloquea después de {h.after} intento{h.after === 1 ? '' : 's'} sin pasar las pruebas.
+                    <Icon name="lock-simple" size={14} /> Se desbloquea después de {h.after} intento{h.after ===
+                    1
+                      ? ''
+                      : 's'} sin pasar las pruebas.
                   </p>
                 {:else if i < revealed || solved}
                   <div class="prose">{@html h.html}</div>
                 {:else}
-                  <Button size="sm" variant="secondary" icon="eye" onclick={() => revealHint(i)}>Ver pista</Button>
+                  <Button size="sm" variant="secondary" icon="eye" onclick={() => revealHint(i)}>
+                    Ver pista
+                  </Button>
                 {/if}
               </li>
             {/each}
           </ol>
-          <Button variant="ghost" size="sm" icon="books" onclick={() => (drawer = true)}>Abrir el material del tema</Button>
+          <Button variant="ghost" size="sm" icon="books" onclick={() => (drawer = true)}>
+            Abrir el material del tema
+          </Button>
         {:else if leftTab === 'intentos'}
           {#if attempts.length === 0}
-            <p class="muted">Cada vez que comprobaste tu código queda guardado aquí, para que puedas volver a cualquier versión.</p>
+            <p class="muted">
+              Cada vez que comprobaste tu código queda guardado aquí, para que puedas volver a cualquier
+              versión.
+            </p>
           {:else}
             <ul class="attempts">
               {#each attempts as a, i (a.at + i)}
@@ -379,7 +421,9 @@
                     <strong>{a.passed}/{a.total} pruebas</strong>
                     <span class="muted">{fmtDate(a.at)}</span>
                   </div>
-                  <Button size="sm" variant="ghost" icon="arrow-counter-clockwise" onclick={() => restore(a)}>Restaurar</Button>
+                  <Button size="sm" variant="ghost" icon="arrow-counter-clockwise" onclick={() => restore(a)}>
+                    Restaurar
+                  </Button>
                 </li>
               {/each}
             </ul>
@@ -390,8 +434,7 @@
             <textarea
               value={progress.notes[key] ?? ''}
               oninput={(e) => noteChange(e.currentTarget.value)}
-              placeholder="Ideas, dudas, lo que aprendiste... Se guarda solo."
-            ></textarea>
+              placeholder="Ideas, dudas, lo que aprendiste... Se guarda solo."></textarea>
           </label>
         {:else if leftTab === 'solucion'}
           {#if canSeeSolution}
@@ -424,10 +467,25 @@
 {#snippet editorArea()}
   <section class="panel editor-area">
     <div class="toolbar">
-      <Button variant="primary" size="sm" icon={running ? 'stop' : 'play'} onclick={() => run()} disabled={checking} title="Ejecutar (Ctrl + Enter)">
+      <Button
+        variant="primary"
+        size="sm"
+        icon={running ? 'stop' : 'play'}
+        onclick={() => run()}
+        disabled={checking}
+        title="Ejecutar (Ctrl + Enter)"
+      >
         {running ? 'Detener' : 'Ejecutar'}
       </Button>
-      <Button variant="accent" size="sm" icon="check-circle" onclick={check} loading={checking} disabled={running} title="Comprobar con las pruebas (Ctrl + Shift + Enter)">
+      <Button
+        variant="accent"
+        size="sm"
+        icon="check-circle"
+        onclick={check}
+        loading={checking}
+        disabled={running}
+        title="Comprobar con las pruebas (Ctrl + Shift + Enter)"
+      >
         Comprobar
       </Button>
       <span class="grow"></span>
@@ -444,7 +502,12 @@
           <Icon name="books" size={17} /><span>Material</span>
         </button>
       {/if}
-      <button class="tool" onclick={() => (confirmReset = true)} title="Volver a la plantilla" aria-label="Volver a la plantilla">
+      <button
+        class="tool"
+        onclick={() => (confirmReset = true)}
+        title="Volver a la plantilla"
+        aria-label="Volver a la plantilla"
+      >
         <Icon name="arrow-counter-clockwise" size={17} />
       </button>
     </div>
@@ -480,7 +543,9 @@
         </button>
         <button class:active={bottomTab === 'pruebas'} onclick={() => (bottomTab = 'pruebas')}>
           <Icon name="flask" size={15} /> Pruebas
-          {#if report && !report.compileError}<span class="count" class:ok={report.pass}>{report.passed}/{report.total}</span>{/if}
+          {#if report && !report.compileError}<span class="count" class:ok={report.pass}>
+              {report.passed}/{report.total}
+            </span>{/if}
         </button>
       </nav>
       <div class="bottom-body">
@@ -502,7 +567,13 @@
             ongotoline={gotoLine}
           />
         {:else}
-          <TestsPanel tests={exercise.tests} {report} {checking} progress={checkProgress} ongotoline={gotoLine} />
+          <TestsPanel
+            tests={exercise.tests}
+            {report}
+            {checking}
+            progress={checkProgress}
+            ongotoline={gotoLine}
+          />
         {/if}
       </div>
     </section>

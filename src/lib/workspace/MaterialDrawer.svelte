@@ -68,17 +68,27 @@
 
 {#if open}
   <div class="scrim" transition:fade={{ duration: 160 }} onclick={onclose} aria-hidden="true"></div>
-  <aside class="drawer" transition:fly={{ x: 420, duration: 260, opacity: 1 }} aria-label="Material de estudio">
+  <aside
+    class="drawer"
+    transition:fly={{ x: 420, duration: 260, opacity: 1 }}
+    aria-label="Material de estudio"
+  >
     <header>
       <div>
         <p class="eyebrow">Material</p>
         <h2>{topicTitle}</h2>
       </div>
-      <button class="close" onclick={onclose} aria-label="Cerrar material"><Icon name="x" size={20} /></button>
+      <button class="close" onclick={onclose} aria-label="Cerrar material">
+        <Icon name="x" size={20} />
+      </button>
     </header>
     <label class="search">
       <Icon name="magnifying-glass" size={16} />
-      <input bind:value={query} placeholder="Buscar en todas las lecciones" aria-label="Buscar en las lecciones" />
+      <input
+        bind:value={query}
+        placeholder="Buscar en todas las lecciones"
+        aria-label="Buscar en las lecciones"
+      />
     </label>
     {#if lessons.length > 1 && !query}
       <nav class="tabs">

@@ -47,10 +47,7 @@ export function speak(text: string): number {
   const a = audio();
   if (!a) return 0;
   stopVoice();
-  const clean = text
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '');
+  const clean = text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   const step = charDelay() / 1000;
   const base = 330 * settings.companion.pitch;
   const t0 = a.ctx.currentTime + 0.03;

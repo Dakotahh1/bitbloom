@@ -15,7 +15,14 @@
   import { languages } from '$lib/languages/registry';
   import { sfx } from '$lib/ui/audio';
   import ChallengeRun from './ChallengeRun.svelte';
-  import { formatClock, loadRun, saveRun, starsFor, type ChallengeResult, type ChallengeRunState } from './run';
+  import {
+    formatClock,
+    loadRun,
+    saveRun,
+    starsFor,
+    type ChallengeResult,
+    type ChallengeRunState,
+  } from './run';
 
   interface Props {
     lang: LangId;
@@ -45,7 +52,9 @@
 
   const challenge = $derived(index && run ? (index.challenges.find((c) => c.id === run!.id) ?? null) : null);
   const groups = $derived(
-    KIND_ORDER.map((k) => ({ kind: k, items: (index?.challenges ?? []).filter((c) => c.kind === k) })).filter((g) => g.items.length),
+    KIND_ORDER.map((k) => ({ kind: k, items: (index?.challenges ?? []).filter((c) => c.kind === k) })).filter(
+      (g) => g.items.length,
+    ),
   );
   const records = $derived(progress.langs[lang].challenges);
 
@@ -54,15 +63,27 @@
     const today = new Date();
     today.setHours(0, 0, 0, 0);
     return progress.agenda
-      .filter((e) => !e.done && (e.kind === 'certamen' || e.kind === 'control') && (e.lang === null || e.lang === lang))
-      .map((e) => ({ e, days: Math.round((new Date(`${e.date}T00:00:00`).getTime() - today.getTime()) / 86_400_000) }))
+      .filter(
+        (e) =>
+          !e.done && (e.kind === 'certamen' || e.kind === 'control') && (e.lang === null || e.lang === lang),
+      )
+      .map((e) => ({
+        e,
+        days: Math.round((new Date(`${e.date}T00:00:00`).getTime() - today.getTime()) / 86_400_000),
+      }))
       .filter((x) => x.days >= 0 && x.days <= 21)
       .sort((a, b) => a.days - b.days)[0];
   });
 
   function start(c: ChallengeMeta) {
     const now = Date.now();
-    run = { id: c.id, startedAt: now, deadline: now + c.timeLimitMin * 60_000, solved: [], current: c.exercises[0] };
+    run = {
+      id: c.id,
+      startedAt: now,
+      deadline: now + c.timeLimitMin * 60_000,
+      solved: [],
+      current: c.exercises[0],
+    };
     saveRun(lang, run);
     nav.worlds[lang].challenges.active = c.id;
     pending = null;
@@ -77,7 +98,10 @@
     const stars = starsFor(solved, total);
     const seconds = Math.round((Math.min(Date.now(), run.deadline) - run.startedAt) / 1000);
     const prev = records[challenge.id];
-    const best = !prev || solved > prev.best || (solved === prev.best && stars === 3 && (prev.bestTimeS === null || seconds < prev.bestTimeS));
+    const best =
+      !prev ||
+      solved > prev.best ||
+      (solved === prev.best && stars === 3 && (prev.bestTimeS === null || seconds < prev.bestTimeS));
     records[challenge.id] = {
       best: Math.max(prev?.best ?? 0, solved),
       stars: Math.max(prev?.stars ?? 0, stars),
@@ -93,7 +117,11 @@
       seconds,
       timedOut,
       best,
-      exercises: challenge.exercises.map((id) => ({ id, title: index!.exercises[id]?.title ?? id, solved: run!.solved.includes(id) })),
+      exercises: challenge.exercises.map((id) => ({
+        id,
+        title: index!.exercises[id]?.title ?? id,
+        solved: run!.solved.includes(id),
+      })),
     };
     emit('challenge:finished', { id: challenge.id, lang, solved, total, stars });
     run = null;
@@ -137,7 +165,9 @@
         <p class="eyebrow">{result.timedOut ? 'Se acabó el tiempo' : 'Desafío entregado'}</p>
         <div class="stars" aria-label="{result.stars} de 3 estrellas">
           {#each [1, 2, 3] as s (s)}
-            <span class="star" class:on={s <= result.stars} style="--d: {s * 160}ms"><Icon name="star" size={44} /></span>
+            <span class="star" class:on={s <= result.stars} style="--d: {s * 160}ms">
+              <Icon name="star" size={44} />
+            </span>
           {/each}
         </div>
         <h2>{result.solved} de {result.total} resueltos</h2>
@@ -179,8 +209,12 @@
           <span class="cal"><Icon name="calendar-check" size={22} /></span>
           <p>
             <strong>{upcoming.e.title}</strong>
-            {upcoming.days === 0 ? 'es hoy' : upcoming.days === 1 ? 'es mañana' : `es en ${upcoming.days} días`}. Un simulacro con tiempo es la mejor forma
-            de llegar tranquilo.
+            {upcoming.days === 0
+              ? 'es hoy'
+              : upcoming.days === 1
+                ? 'es mañana'
+                : `es en ${upcoming.days} días`}. Un simulacro con tiempo es la mejor forma de llegar
+            tranquilo.
           </p>
         </div>
       {/if}
@@ -206,7 +240,9 @@
                 <div class="top">
                   <span class="badge">{KIND_ONE[c.kind]}</span>
                   <div class="mini-stars" aria-label="Mejor resultado: {rec?.stars ?? 0} de 3 estrellas">
-                    {#each [1, 2, 3] as s (s)}<span class:on={s <= (rec?.stars ?? 0)}><Icon name="star" size={16} /></span>{/each}
+                    {#each [1, 2, 3] as s (s)}<span class:on={s <= (rec?.stars ?? 0)}>
+                        <Icon name="star" size={16} />
+                      </span>{/each}
                   </div>
                 </div>
                 <h3>{c.title}</h3>
@@ -220,13 +256,17 @@
                 <div class="foot">
                   <span class="muted small">
                     {#if rec}
-                      Mejor: {rec.best}/{c.exercises.length}{rec.bestTimeS !== null ? ` en ${minutes(rec.bestTimeS)}` : ''} · {rec.attempts}
+                      Mejor: {rec.best}/{c.exercises.length}{rec.bestTimeS !== null
+                        ? ` en ${minutes(rec.bestTimeS)}`
+                        : ''} · {rec.attempts}
                       {rec.attempts === 1 ? 'intento' : 'intentos'}
                     {:else}
                       Sin intentos todavía
                     {/if}
                   </span>
-                  <Button variant="primary" size="sm" icon="play" onclick={() => (pending = c)}>{rec ? 'Reintentar' : 'Empezar'}</Button>
+                  <Button variant="primary" size="sm" icon="play" onclick={() => (pending = c)}>
+                    {rec ? 'Reintentar' : 'Empezar'}
+                  </Button>
                 </div>
               </article>
             {/each}
@@ -237,13 +277,32 @@
   {/if}
 </div>
 
-<Modal open={pending !== null} onclose={() => (pending = null)} title={pending ? modalTitle(pending) : ''} width="480px">
+<Modal
+  open={pending !== null}
+  onclose={() => (pending = null)}
+  title={pending ? modalTitle(pending) : ''}
+  width="480px"
+>
   {#if pending}
     <ul class="rules">
-      <li><Icon name="timer" size={18} /><span>Tienes <strong>{pending.timeLimitMin} minutos</strong> para {pending.exercises.length} ejercicios.</span></li>
-      <li><Icon name="eye-slash" size={18} /><span>No hay pistas ni soluciones mientras corre el tiempo.</span></li>
-      <li><Icon name="play" size={18} /><span>Puedes ejecutar y comprobar tu código todas las veces que quieras.</span></li>
-      <li><Icon name="clock" size={18} /><span>El reloj sigue corriendo aunque cambies de sección. Al llegar a cero, se entrega solo.</span></li>
+      <li>
+        <Icon name="timer" size={18} /><span>
+          Tienes <strong>{pending.timeLimitMin} minutos</strong> para {pending.exercises.length} ejercicios.
+        </span>
+      </li>
+      <li>
+        <Icon name="eye-slash" size={18} /><span>No hay pistas ni soluciones mientras corre el tiempo.</span>
+      </li>
+      <li>
+        <Icon name="play" size={18} /><span>
+          Puedes ejecutar y comprobar tu código todas las veces que quieras.
+        </span>
+      </li>
+      <li>
+        <Icon name="clock" size={18} /><span>
+          El reloj sigue corriendo aunque cambies de sección. Al llegar a cero, se entrega solo.
+        </span>
+      </li>
     </ul>
   {/if}
   {#snippet footer()}

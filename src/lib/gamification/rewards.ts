@@ -36,7 +36,13 @@ export const UNLOCKS: Unlock[] = [
   { kind: 'accessory', id: 'lentes', name: 'Lentes', how: 'Llega al nivel 3', test: lvl(3) },
   { kind: 'accessory', id: 'audifonos', name: 'Audífonos', how: 'Logro Recreo', test: ach('recreo') },
   { kind: 'accessory', id: 'gorro', name: 'Gorro de lana', how: 'Logro Tres al hilo', test: ach('racha-3') },
-  { kind: 'accessory', id: 'birrete', name: 'Birrete', how: 'Logro Tema dominado', test: ach('tema-dominado') },
+  {
+    kind: 'accessory',
+    id: 'birrete',
+    name: 'Birrete',
+    how: 'Logro Tema dominado',
+    test: ach('tema-dominado'),
+  },
   { kind: 'accessory', id: 'corona', name: 'Corona', how: 'Logro Perfecto', test: ach('perfecto') },
   { kind: 'accessory', id: 'bufanda', name: 'Bufanda', how: 'Llega al nivel 8', test: lvl(8) },
 ];

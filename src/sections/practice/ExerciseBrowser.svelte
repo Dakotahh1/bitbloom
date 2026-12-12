@@ -45,7 +45,10 @@
         module: m,
         topics: m.topics
           .filter((t) => !p.topic || t.id === p.topic)
-          .map((t) => ({ topic: t, items: t.exercises.map((id) => course.exercises[id]).filter((e) => e && matches(e)) }))
+          .map((t) => ({
+            topic: t,
+            items: t.exercises.map((id) => course.exercises[id]).filter((e) => e && matches(e)),
+          }))
           .filter((t) => t.items.length > 0),
       }))
       .filter((g) => g.topics.length > 0),
@@ -57,7 +60,11 @@
     return course.exercises[last];
   });
 
-  const ICON: Record<string, IconName> = { resuelto: 'check-circle', intentado: 'circle', nuevo: 'dot-outline' };
+  const ICON: Record<string, IconName> = {
+    resuelto: 'check-circle',
+    intentado: 'circle',
+    nuevo: 'dot-outline',
+  };
 </script>
 
 <div class="browser">
@@ -144,12 +151,18 @@
           <div class="grid">
             {#each t.items as ex (ex.id)}
               {@const st = status(ex.id)}
-              <button class="card {st}" onclick={() => openExercise(ex.id, lang)} style="--d: {DIFFICULTY[ex.difficulty].color}">
+              <button
+                class="card {st}"
+                onclick={() => openExercise(ex.id, lang)}
+                style="--d: {DIFFICULTY[ex.difficulty].color}"
+              >
                 <span class="st"><Icon name={ICON[st]} size={18} /></span>
                 <span class="title">{ex.title}</span>
                 <span class="sum">{ex.summary}</span>
                 <span class="meta">
-                  <Chip size="sm" tone={DIFFICULTY[ex.difficulty].tone}>{DIFFICULTY[ex.difficulty].label}</Chip>
+                  <Chip size="sm" tone={DIFFICULTY[ex.difficulty].tone}>
+                    {DIFFICULTY[ex.difficulty].label}
+                  </Chip>
                   <span class="muted small"><Icon name="timer" size={13} /> {ex.minutes} min</span>
                   <span class="xp">+{ex.xp} XP</span>
                 </span>

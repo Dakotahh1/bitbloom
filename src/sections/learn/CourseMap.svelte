@@ -55,7 +55,8 @@
       <p class="eyebrow">{languages[lang].name} · {course.course}</p>
       <h1>Aprender</h1>
       <p class="muted">
-        {totals.topics} temas en orden. Cada lección trae ejemplos que puedes editar y ejecutar sin salir de la página.
+        {totals.topics} temas en orden. Cada lección trae ejemplos que puedes editar y ejecutar sin salir de la
+        página.
       </p>
     </div>
     <div class="overall">
@@ -106,10 +107,15 @@
                 </span>
                 <span class="tsum">{t.summary}</span>
                 <span class="tmeta">
-                  <span><Icon name="book-open-text" size={13} /> {s.lessonsRead}/{t.lessons.length} lecciones</span>
+                  <span>
+                    <Icon name="book-open-text" size={13} />
+                    {s.lessonsRead}/{t.lessons.length} lecciones
+                  </span>
                   <span><Icon name="code" size={13} /> {s.solved}/{t.exercises.length} ejercicios</span>
                 </span>
-                <span class="bar"><span style="width: {s.total ? (s.done / s.total) * 100 : 0}%"></span></span>
+                <span class="bar">
+                  <span style="width: {s.total ? (s.done / s.total) * 100 : 0}%"></span>
+                </span>
               </span>
             </button>
           {/each}

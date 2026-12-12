@@ -6,22 +6,33 @@ type Pool = Partial<Record<Personality, string[]>> & { entusiasta: string[] };
 
 export const GREETING: Record<'morning' | 'afternoon' | 'night' | 'late', Pool> = {
   morning: {
-    entusiasta: ['Buenos días, {name}. ¿Partimos con algo cortito para despertar las neuronas?', 'Buen día, {name}. El compilador ya está calentando.'],
+    entusiasta: [
+      'Buenos días, {name}. ¿Partimos con algo cortito para despertar las neuronas?',
+      'Buen día, {name}. El compilador ya está calentando.',
+    ],
     tranquilo: ['Buenos días, {name}.', 'Hola, {name}. Buen día para aprender algo.'],
     bromista: ['Buenos días, {name}. Yo ya hice mi fotosíntesis, ¿y tú tu café?'],
   },
   afternoon: {
-    entusiasta: ['Buenas tardes, {name}. ¿Seguimos donde quedamos?', 'Hola de nuevo, {name}. Te estaba esperando.'],
+    entusiasta: [
+      'Buenas tardes, {name}. ¿Seguimos donde quedamos?',
+      'Hola de nuevo, {name}. Te estaba esperando.',
+    ],
     tranquilo: ['Buenas tardes, {name}.', 'Hola, {name}. Vamos a tu ritmo.'],
     bromista: ['Buenas tardes, {name}. Traje mi mejor printf para la ocasión.'],
   },
   night: {
-    entusiasta: ['Buenas noches, {name}. Un par de ejercicios y a descansar.', 'Hola, {name}. Las noches son buenas para concentrarse.'],
+    entusiasta: [
+      'Buenas noches, {name}. Un par de ejercicios y a descansar.',
+      'Hola, {name}. Las noches son buenas para concentrarse.',
+    ],
     tranquilo: ['Buenas noches, {name}.'],
     bromista: ['Buenas noches, {name}. A esta hora hasta los bugs tienen sueño.'],
   },
   late: {
-    entusiasta: ['Es tarde, {name}. Uno cortito y a dormir: el cerebro también ordena lo aprendido mientras duermes.'],
+    entusiasta: [
+      'Es tarde, {name}. Uno cortito y a dormir: el cerebro también ordena lo aprendido mientras duermes.',
+    ],
     tranquilo: ['Ya es tarde, {name}. No te sobreexijas.'],
     bromista: ['{name}, son altas horas. Hasta el servidor quiere irse a dormir.'],
   },
@@ -29,9 +40,11 @@ export const GREETING: Record<'morning' | 'afternoon' | 'night' | 'late', Pool> 
 
 export const SECTION_INTRO: Record<string, string> = {
   inicio: 'Esta es tu base: tu meta del día, lo que dejaste a medias y lo que se viene en tu agenda.',
-  aprender: 'Las lecciones van por tema. Los ejemplos se pueden editar y ejecutar ahí mismo, así que juega con ellos.',
+  aprender:
+    'Las lecciones van por tema. Los ejemplos se pueden editar y ejecutar ahí mismo, así que juega con ellos.',
   practicar: 'Aquí están los ejercicios. Se corrigen solos con pruebas y, si algo falla, te muestro dónde.',
-  desafios: 'Los desafíos son como controles: varios ejercicios con tiempo. Buenos para entrenar antes de un certamen.',
+  desafios:
+    'Los desafíos son como controles: varios ejercicios con tiempo. Buenos para entrenar antes de un certamen.',
   juegos: 'Minijuegos para entrenar el ojo: predecir salidas, cazar bugs, ordenar código y escribir rápido.',
   progreso: 'Tus logros, tu actividad y tu agenda. Anota tus certámenes y te aviso cuando se acerquen.',
   ajustes: 'Aquí cambias colores, tamaño de letra, el editor y también mi aspecto. Sin presión, eh.',
@@ -39,9 +52,16 @@ export const SECTION_INTRO: Record<string, string> = {
 };
 
 export const COMPILE_ERROR: Pool = {
-  entusiasta: ['Ojo en la línea {line}: {msg}', 'El compilador se quejó en la línea {line}. {msg}', 'Casi compila. Línea {line}: {msg}'],
+  entusiasta: [
+    'Ojo en la línea {line}: {msg}',
+    'El compilador se quejó en la línea {line}. {msg}',
+    'Casi compila. Línea {line}: {msg}',
+  ],
   tranquilo: ['Línea {line}: {msg}'],
-  bromista: ['El compilador anda exigente hoy. Línea {line}: {msg}', 'Línea {line}. {msg} El compilador es muy literal, no lo tomes personal.'],
+  bromista: [
+    'El compilador anda exigente hoy. Línea {line}: {msg}',
+    'Línea {line}. {msg} El compilador es muy literal, no lo tomes personal.',
+  ],
 };
 
 export const RUNTIME_ERROR: Pool = {
@@ -65,7 +85,10 @@ export const FORMAT: Pool = {
 };
 
 export const TIMEOUT: Pool = {
-  entusiasta: ['Tu programa no terminó a tiempo. ¿Hay un ciclo cuya condición nunca cambia?', 'Se quedó pegado. Revisa que la variable del ciclo avance.'],
+  entusiasta: [
+    'Tu programa no terminó a tiempo. ¿Hay un ciclo cuya condición nunca cambia?',
+    'Se quedó pegado. Revisa que la variable del ciclo avance.',
+  ],
   bromista: ['Tu programa se fue de vacaciones a un ciclo infinito.'],
 };
 
@@ -76,12 +99,18 @@ export const MANY_FAILS: Pool = {
 };
 
 export const VERY_MANY_FAILS: Pool = {
-  entusiasta: ['A veces ayuda alejarse un minuto o releer el material. Tienes el botón Material arriba del editor.'],
+  entusiasta: [
+    'A veces ayuda alejarse un minuto o releer el material. Tienes el botón Material arriba del editor.',
+  ],
   tranquilo: ['Quizás convenga revisar el material del tema un momento.'],
 };
 
 export const SOLVED: Pool = {
-  entusiasta: ['Pasaron todas las pruebas. Eso es.', 'Resuelto. ¿Vamos por el siguiente?', 'Listo, {title} resuelto. Bien hecho.'],
+  entusiasta: [
+    'Pasaron todas las pruebas. Eso es.',
+    'Resuelto. ¿Vamos por el siguiente?',
+    'Listo, {title} resuelto. Bien hecho.',
+  ],
   tranquilo: ['Resuelto.', 'Todas las pruebas pasaron.'],
   bromista: ['Pasó todo. Hasta el compilador aplaudió.', 'Resuelto. Te ganaste un aplauso de hoja.'],
 };
@@ -156,7 +185,10 @@ export const QUIZ_WRONG: Pool = {
 };
 
 export const GAME_RECORD: Pool = {
-  entusiasta: ['¡Nuevo récord: {score} puntos! Tus ojos ya leen código solos.', '¡{score} puntos! Superaste tu mejor marca.'],
+  entusiasta: [
+    '¡Nuevo récord: {score} puntos! Tus ojos ya leen código solos.',
+    '¡{score} puntos! Superaste tu mejor marca.',
+  ],
   tranquilo: ['Nuevo récord, {score} puntos. Se nota la práctica.'],
   bromista: ['{score} puntos. Voy a tener que entrenar a escondidas para alcanzarte.'],
 };
@@ -179,13 +211,18 @@ export const CHALLENGE_DONE: Pool = {
 };
 
 export const EXERCISE_INTRO: Pool = {
-  entusiasta: ['Este está pensado para unos {min} minutos. Tú puedes.', 'Lee bien el formato de salida: el corrector es exigente con eso.'],
+  entusiasta: [
+    'Este está pensado para unos {min} minutos. Tú puedes.',
+    'Lee bien el formato de salida: el corrector es exigente con eso.',
+  ],
   tranquilo: ['Unos {min} minutos. Sin apuro.'],
   bromista: ['{min} minutos, dice el enunciado. Yo apuesto a que menos.'],
 };
 
 export const OVERTIME: Pool = {
-  entusiasta: ['Este ejercicio estaba pensado para {min} minutos. No pasa nada si toma más; si estás atascado, prueba una pista.'],
+  entusiasta: [
+    'Este ejercicio estaba pensado para {min} minutos. No pasa nada si toma más; si estás atascado, prueba una pista.',
+  ],
 };
 
 export const AGENDA_SOON: Pool = {

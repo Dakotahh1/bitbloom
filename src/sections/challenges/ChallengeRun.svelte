@@ -91,7 +91,12 @@
     </div>
     <nav class="tabs" aria-label="Ejercicios del desafío">
       {#each challenge.exercises as id, i (id)}
-        <button class:on={run.current === id} class:done={run.solved.includes(id)} onclick={() => open(id)} title={title(id)}>
+        <button
+          class:on={run.current === id}
+          class:done={run.solved.includes(id)}
+          onclick={() => open(id)}
+          title={title(id)}
+        >
           <span class="n">
             {#if run.solved.includes(id)}<Icon name="check" size={12} />{:else}{i + 1}{/if}
           </span>
@@ -99,19 +104,41 @@
         </button>
       {/each}
     </nav>
-    <span class="clock" class:warn={left <= 5 * 60_000} class:crit={left <= 60_000} role="timer" aria-label="Tiempo restante">
+    <span
+      class="clock"
+      class:warn={left <= 5 * 60_000}
+      class:crit={left <= 60_000}
+      role="timer"
+      aria-label="Tiempo restante"
+    >
       <Icon name="timer" size={16} />
       {formatClock(left)}
     </span>
-    <Button variant={allSolved ? 'primary' : 'secondary'} size="sm" icon="flag" onclick={() => (confirmOpen = true)}>Entregar</Button>
+    <Button
+      variant={allSolved ? 'primary' : 'secondary'}
+      size="sm"
+      icon="flag"
+      onclick={() => (confirmOpen = true)}
+    >
+      Entregar
+    </Button>
   </header>
-  <div class="track"><span style="transform: scaleX({Math.max(0, Math.min(1, left / total))})" class:warn={left <= 5 * 60_000}></span></div>
+  <div class="track">
+    <span style="transform: scaleX({Math.max(0, Math.min(1, left / total))})" class:warn={left <= 5 * 60_000}
+    ></span>
+  </div>
 
   <div class="body">
     {#each challenge.exercises as id (id)}
       {#if visited.includes(id)}
         <div class="pane" hidden={run.current !== id}>
-          <Workspace {lang} {id} active={active && run.current === id} exam onchecked={(p) => checked(id, p)} />
+          <Workspace
+            {lang}
+            {id}
+            active={active && run.current === id}
+            exam
+            onchecked={(p) => checked(id, p)}
+          />
         </div>
       {/if}
     {/each}
@@ -123,8 +150,9 @@
     {#if allSolved}
       Resolviste los {challenge.exercises.length} ejercicios. Al entregar se calcula tu resultado.
     {:else}
-      Llevas {run.solved.length} de {challenge.exercises.length} ejercicios resueltos y te quedan {formatClock(left)}. Lo que no hayas resuelto
-      cuenta como pendiente.
+      Llevas {run.solved.length} de {challenge.exercises.length} ejercicios resueltos y te quedan {formatClock(
+        left,
+      )}. Lo que no hayas resuelto cuenta como pendiente.
     {/if}
   </p>
   {#snippet footer()}
@@ -181,7 +209,9 @@
     color: var(--ink-2);
     font-weight: 600;
     font-size: var(--text-sm);
-    transition: border-color var(--dur-1), background var(--dur-1);
+    transition:
+      border-color var(--dur-1),
+      background var(--dur-1);
   }
   .tabs button:hover {
     border-color: var(--line-strong);

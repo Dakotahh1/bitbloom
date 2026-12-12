@@ -56,7 +56,13 @@
         ></span>
       {/each}
     </div>
-    <div class="card" role="dialog" aria-modal="true" aria-label={current.title} transition:scale={{ start: 0.8, duration: 260 }}>
+    <div
+      class="card"
+      role="dialog"
+      aria-modal="true"
+      aria-label={current.title}
+      transition:scale={{ start: 0.8, duration: 260 }}
+    >
       {#if current.kind === 'achievement' && current.achievement}
         <div class="medal" style="--tier: {TIER_COLOR[current.achievement.tier]}">
           <Icon name={current.achievement.icon} size={44} />
@@ -67,7 +73,9 @@
           <Pip
             size={140}
             mood="celebrate"
-            stage={current.kind === 'stage' && !evolved ? Math.max(0, (current.stage ?? 1) - 1) : (current.stage ?? undefined)}
+            stage={current.kind === 'stage' && !evolved
+              ? Math.max(0, (current.stage ?? 1) - 1)
+              : (current.stage ?? undefined)}
             body={settings.companion.body as BodyId}
             leaf={settings.companion.leaf as LeafId}
             accessory={settings.companion.accessory as AccessoryId}

@@ -35,9 +35,10 @@ export const bitbloomTheme = EditorView.theme({
   },
   '.cm-activeLine': { backgroundColor: 'var(--code-active-line)' },
   '.cm-activeLineGutter': { backgroundColor: 'var(--code-active-line)', color: 'var(--ink)' },
-  '&.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground, .cm-selectionBackground, ::selection': {
-    backgroundColor: 'var(--code-selection) !important',
-  },
+  '&.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground, .cm-selectionBackground, ::selection':
+    {
+      backgroundColor: 'var(--code-selection) !important',
+    },
   '.cm-matchingBracket': {
     backgroundColor: 'color-mix(in oklab, var(--accent) 28%, transparent)',
     outline: '1px solid color-mix(in oklab, var(--accent) 60%, transparent)',
@@ -62,7 +63,12 @@ export const bitbloomTheme = EditorView.theme({
   '.cm-diagnostic-error': { borderLeft: '4px solid var(--danger)' },
   '.cm-diagnostic-warning': { borderLeft: '4px solid var(--warning)' },
   '.cm-diagnosticText strong': { display: 'block', marginBottom: '2px' },
-  '.cm-diagnosticText small': { display: 'block', opacity: 0.7, fontFamily: 'var(--font-code)', marginTop: '4px' },
+  '.cm-diagnosticText small': {
+    display: 'block',
+    opacity: 0.7,
+    fontFamily: 'var(--font-code)',
+    marginTop: '4px',
+  },
   '.cm-lintRange-error': {
     backgroundImage: 'none',
     textDecoration: 'underline wavy var(--danger)',
@@ -84,33 +90,122 @@ export const bitbloomTheme = EditorView.theme({
 
 const C_SNIPPETS: Completion[] = [
   snippetCompletion('#include <${stdio.h}>', { label: '#include', detail: 'biblioteca', type: 'keyword' }),
-  snippetCompletion('int main(void) {\n\t${}\n\treturn 0;\n}', { label: 'main', detail: 'función principal', type: 'function' }),
+  snippetCompletion('int main(void) {\n\t${}\n\treturn 0;\n}', {
+    label: 'main',
+    detail: 'función principal',
+    type: 'function',
+  }),
   snippetCompletion('printf("${}\\n");', { label: 'printf', detail: 'mostrar texto', type: 'function' }),
-  snippetCompletion('scanf("%${d}", &${variable});', { label: 'scanf', detail: 'leer dato', type: 'function' }),
-  snippetCompletion('for (int ${i} = 0; ${i} < ${n}; ${i}++) {\n\t${}\n}', { label: 'for', detail: 'ciclo', type: 'keyword' }),
+  snippetCompletion('scanf("%${d}", &${variable});', {
+    label: 'scanf',
+    detail: 'leer dato',
+    type: 'function',
+  }),
+  snippetCompletion('for (int ${i} = 0; ${i} < ${n}; ${i}++) {\n\t${}\n}', {
+    label: 'for',
+    detail: 'ciclo',
+    type: 'keyword',
+  }),
   snippetCompletion('while (${condicion}) {\n\t${}\n}', { label: 'while', detail: 'ciclo', type: 'keyword' }),
-  snippetCompletion('do {\n\t${}\n} while (${condicion});', { label: 'do', detail: 'ciclo', type: 'keyword' }),
+  snippetCompletion('do {\n\t${}\n} while (${condicion});', {
+    label: 'do',
+    detail: 'ciclo',
+    type: 'keyword',
+  }),
   snippetCompletion('if (${condicion}) {\n\t${}\n}', { label: 'if', detail: 'condición', type: 'keyword' }),
-  snippetCompletion('if (${condicion}) {\n\t${}\n} else {\n\t\n}', { label: 'ifelse', detail: 'if con else', type: 'keyword' }),
-  snippetCompletion('switch (${valor}) {\n\tcase ${1}:\n\t\t${}\n\t\tbreak;\n\tdefault:\n\t\tbreak;\n}', { label: 'switch', detail: 'selección', type: 'keyword' }),
-  snippetCompletion('typedef struct {\n\t${}\n} ${Nombre};', { label: 'struct', detail: 'typedef struct', type: 'keyword' }),
-  snippetCompletion('malloc(${n} * sizeof(${int}))', { label: 'malloc', detail: 'memoria dinámica', type: 'function' }),
-  snippetCompletion('FILE *${f} = fopen("${archivo.txt}", "${r}");', { label: 'fopen', detail: 'abrir archivo', type: 'function' }),
+  snippetCompletion('if (${condicion}) {\n\t${}\n} else {\n\t\n}', {
+    label: 'ifelse',
+    detail: 'if con else',
+    type: 'keyword',
+  }),
+  snippetCompletion('switch (${valor}) {\n\tcase ${1}:\n\t\t${}\n\t\tbreak;\n\tdefault:\n\t\tbreak;\n}', {
+    label: 'switch',
+    detail: 'selección',
+    type: 'keyword',
+  }),
+  snippetCompletion('typedef struct {\n\t${}\n} ${Nombre};', {
+    label: 'struct',
+    detail: 'typedef struct',
+    type: 'keyword',
+  }),
+  snippetCompletion('malloc(${n} * sizeof(${int}))', {
+    label: 'malloc',
+    detail: 'memoria dinámica',
+    type: 'function',
+  }),
+  snippetCompletion('FILE *${f} = fopen("${archivo.txt}", "${r}");', {
+    label: 'fopen',
+    detail: 'abrir archivo',
+    type: 'function',
+  }),
 ];
 
 const C_WORDS = [
-  'int', 'double', 'float', 'char', 'long', 'short', 'unsigned', 'void', 'const', 'return', 'break', 'continue',
-  'else', 'case', 'default', 'sizeof', 'typedef', 'struct', 'NULL', 'EOF', 'stdin', 'stdout', 'FILE',
-  'puts', 'putchar', 'getchar', 'fgets', 'fprintf', 'fscanf', 'fclose', 'free', 'calloc', 'realloc', 'qsort',
-  'bsearch', 'strlen', 'strcpy', 'strcmp', 'strcat', 'strncpy', 'strchr', 'strstr', 'sqrt', 'pow', 'fabs',
-  'abs', 'toupper', 'tolower', 'isdigit', 'isalpha', 'isspace', 'rand', 'srand', 'exit',
+  'int',
+  'double',
+  'float',
+  'char',
+  'long',
+  'short',
+  'unsigned',
+  'void',
+  'const',
+  'return',
+  'break',
+  'continue',
+  'else',
+  'case',
+  'default',
+  'sizeof',
+  'typedef',
+  'struct',
+  'NULL',
+  'EOF',
+  'stdin',
+  'stdout',
+  'FILE',
+  'puts',
+  'putchar',
+  'getchar',
+  'fgets',
+  'fprintf',
+  'fscanf',
+  'fclose',
+  'free',
+  'calloc',
+  'realloc',
+  'qsort',
+  'bsearch',
+  'strlen',
+  'strcpy',
+  'strcmp',
+  'strcat',
+  'strncpy',
+  'strchr',
+  'strstr',
+  'sqrt',
+  'pow',
+  'fabs',
+  'abs',
+  'toupper',
+  'tolower',
+  'isdigit',
+  'isalpha',
+  'isspace',
+  'rand',
+  'srand',
+  'exit',
 ].map((label) => ({ label, type: 'keyword' }));
 
 const PY_SNIPPETS: Completion[] = [
   snippetCompletion('for ${i} in range(${n}):\n\t${}', { label: 'for', detail: 'ciclo', type: 'keyword' }),
   snippetCompletion('while ${condicion}:\n\t${}', { label: 'while', detail: 'ciclo', type: 'keyword' }),
   snippetCompletion('if ${condicion}:\n\t${}', { label: 'if', detail: 'condición', type: 'keyword' }),
-  snippetCompletion('def ${nombre}(${parametros}):\n\t${}', { label: 'def', detail: 'función', type: 'keyword' }),
+  snippetCompletion('def ${nombre}(${parametros}):\n\t${}', {
+    label: 'def',
+    detail: 'función',
+    type: 'keyword',
+  }),
   snippetCompletion('print(${})', { label: 'print', detail: 'mostrar', type: 'function' }),
   snippetCompletion('int(input(${}))', { label: 'intinput', detail: 'leer entero', type: 'function' }),
   snippetCompletion('input(${})', { label: 'input', detail: 'leer texto', type: 'function' }),
@@ -126,7 +221,9 @@ function source(snippets: Completion[], words: Completion[]) {
 
 export function completions(lang: LangId) {
   const override =
-    lang === 'c' ? [source(C_SNIPPETS, C_WORDS), completeAnyWord] : [source(PY_SNIPPETS, []), completeAnyWord];
+    lang === 'c'
+      ? [source(C_SNIPPETS, C_WORDS), completeAnyWord]
+      : [source(PY_SNIPPETS, []), completeAnyWord];
   return autocompletion({ override, icons: false, maxRenderedOptions: 30 });
 }
 

@@ -60,16 +60,27 @@
 
 <div class="heat">
   <div class="wrap">
-    <div class="days" aria-hidden="true"><span>L</span><span></span><span>M</span><span></span><span>V</span><span></span><span></span></div>
+    <div class="days" aria-hidden="true">
+      <span>L</span><span></span><span>M</span><span></span><span>V</span><span></span><span></span>
+    </div>
     <div class="cols">
       <div class="months" aria-hidden="true">
         {#each months as m, i (i)}<span>{m}</span>{/each}
       </div>
-      <div class="grid" role="img" aria-label="Actividad de las últimas {weeks} semanas: {activeDays} días con práctica">
+      <div
+        class="grid"
+        role="img"
+        aria-label="Actividad de las últimas {weeks} semanas: {activeDays} días con práctica"
+      >
         {#each columns as col, w (w)}
           <div class="col">
             {#each col as c (c.k)}
-              <span class="cell l{c.lvl}" class:future={c.future} class:today={c.isToday} title={c.future ? '' : label(c)}></span>
+              <span
+                class="cell l{c.lvl}"
+                class:future={c.future}
+                class:today={c.isToday}
+                title={c.future ? '' : label(c)}
+              ></span>
             {/each}
           </div>
         {/each}
@@ -78,7 +89,11 @@
   </div>
   <div class="legend">
     <span class="muted">{activeDays} {activeDays === 1 ? 'día' : 'días'} con práctica</span>
-    <span class="scale">Menos <span class="cell l0"></span><span class="cell l1"></span><span class="cell l2"></span><span class="cell l3"></span><span class="cell l4"></span> Meta</span>
+    <span class="scale">
+      Menos <span class="cell l0"></span><span class="cell l1"></span><span class="cell l2"></span><span
+        class="cell l3"
+      ></span><span class="cell l4"></span> Meta
+    </span>
   </div>
 </div>
 

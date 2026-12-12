@@ -74,11 +74,13 @@ export function compareOutput(actual, expected, opts = {}) {
   }
   const ta = tokens(stripped);
   const te = tokens(e);
-  if (mode === 'tokens' && ta.join(' ') === te.join(' ')) return { pass: true, kind: 'ok', compared: stripped };
+  if (mode === 'tokens' && ta.join(' ') === te.join(' '))
+    return { pass: true, kind: 'ok', compared: stripped };
   if (mode === 'numbers' && numbersMatch(ta, te)) return { pass: true, kind: 'ok', compared: stripped };
 
   if (!stripped.trim()) return { pass: false, kind: 'empty', compared: stripped };
   if (ta.join(' ') === te.join(' ')) return { pass: false, kind: 'format', compared: stripped };
-  if (ta.join(' ').toLowerCase() === te.join(' ').toLowerCase()) return { pass: false, kind: 'case', compared: stripped };
+  if (ta.join(' ').toLowerCase() === te.join(' ').toLowerCase())
+    return { pass: false, kind: 'case', compared: stripped };
   return { pass: false, kind: 'wrong', compared: stripped };
 }

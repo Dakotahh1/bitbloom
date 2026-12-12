@@ -7,28 +7,83 @@
 
   const AUTHOR = 'Dakotahh1';
   const REPO = 'https://github.com/Dakotahh1/bitbloom';
-  const built = new Date(`${__BUILD_DATE__}T12:00:00`).toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' });
+  const built = new Date(`${__BUILD_DATE__}T12:00:00`).toLocaleDateString('es-CL', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
 
   const FEATURES: { icon: IconName; title: string; text: string }[] = [
-    { icon: 'cube', title: 'Compiladores reales', text: 'C se compila con Clang y Python corre en CPython, los dos dentro de tu navegador gracias a WebAssembly.' },
-    { icon: 'wifi-slash', title: 'Funciona sin conexión', text: 'Después de la primera visita puedes instalar la app y practicar sin internet.' },
-    { icon: 'lock-simple', title: 'Privado por diseño', text: 'No hay cuentas ni servidores: tu código y tu progreso se guardan solo en este equipo.' },
-    { icon: 'puzzle-piece', title: 'Listo para crecer', text: 'Cada lenguaje es un módulo con su contenido y su ejecutor. Agregar uno nuevo no toca el resto.' },
+    {
+      icon: 'cube',
+      title: 'Compiladores reales',
+      text: 'C se compila con Clang y Python corre en CPython, los dos dentro de tu navegador gracias a WebAssembly.',
+    },
+    {
+      icon: 'wifi-slash',
+      title: 'Funciona sin conexión',
+      text: 'Después de la primera visita puedes instalar la app y practicar sin internet.',
+    },
+    {
+      icon: 'lock-simple',
+      title: 'Privado por diseño',
+      text: 'No hay cuentas ni servidores: tu código y tu progreso se guardan solo en este equipo.',
+    },
+    {
+      icon: 'puzzle-piece',
+      title: 'Listo para crecer',
+      text: 'Cada lenguaje es un módulo con su contenido y su ejecutor. Agregar uno nuevo no toca el resto.',
+    },
   ];
 
   const CREDITS: { name: string; what: string; license: string; url: string }[] = [
     { name: 'Svelte', what: 'Interfaz reactiva', license: 'MIT', url: 'https://svelte.dev' },
     { name: 'CodeMirror 6', what: 'Editor de código', license: 'MIT', url: 'https://codemirror.net' },
-    { name: 'YoWASP Clang', what: 'Clang/LLVM compilado a WebAssembly', license: 'Apache-2.0 WITH LLVM-exception', url: 'https://yowasp.org' },
-    { name: 'browser_wasi_shim', what: 'Ejecuta los programas de C', license: 'MIT / Apache-2.0', url: 'https://github.com/bjorn3/browser_wasi_shim' },
+    {
+      name: 'YoWASP Clang',
+      what: 'Clang/LLVM compilado a WebAssembly',
+      license: 'Apache-2.0 WITH LLVM-exception',
+      url: 'https://yowasp.org',
+    },
+    {
+      name: 'browser_wasi_shim',
+      what: 'Ejecuta los programas de C',
+      license: 'MIT / Apache-2.0',
+      url: 'https://github.com/bjorn3/browser_wasi_shim',
+    },
     { name: 'Pyodide', what: 'CPython en WebAssembly', license: 'MPL-2.0', url: 'https://pyodide.org' },
     { name: 'Lezer', what: 'Resaltado de sintaxis', license: 'MIT', url: 'https://lezer.codemirror.net' },
     { name: 'Phosphor Icons', what: 'Íconos', license: 'MIT', url: 'https://phosphoricons.com' },
-    { name: 'Bricolage Grotesque', what: 'Tipografía de títulos', license: 'OFL-1.1', url: 'https://github.com/ateliertriay/bricolage' },
-    { name: 'Atkinson Hyperlegible Next', what: 'Tipografía de lectura', license: 'OFL-1.1', url: 'https://www.brailleinstitute.org/freefont/' },
-    { name: 'JetBrains Mono', what: 'Tipografía de código', license: 'OFL-1.1', url: 'https://www.jetbrains.com/lp/mono/' },
-    { name: 'Monocraft', what: 'Tipografía de código opcional', license: 'OFL-1.1', url: 'https://github.com/IdreesInc/Monocraft' },
-    { name: 'marked · js-yaml · idb-keyval', what: 'Contenido y almacenamiento', license: 'MIT', url: 'https://github.com/markedjs/marked' },
+    {
+      name: 'Bricolage Grotesque',
+      what: 'Tipografía de títulos',
+      license: 'OFL-1.1',
+      url: 'https://github.com/ateliertriay/bricolage',
+    },
+    {
+      name: 'Atkinson Hyperlegible Next',
+      what: 'Tipografía de lectura',
+      license: 'OFL-1.1',
+      url: 'https://www.brailleinstitute.org/freefont/',
+    },
+    {
+      name: 'JetBrains Mono',
+      what: 'Tipografía de código',
+      license: 'OFL-1.1',
+      url: 'https://www.jetbrains.com/lp/mono/',
+    },
+    {
+      name: 'Monocraft',
+      what: 'Tipografía de código opcional',
+      license: 'OFL-1.1',
+      url: 'https://github.com/IdreesInc/Monocraft',
+    },
+    {
+      name: 'marked · js-yaml · idb-keyval',
+      what: 'Contenido y almacenamiento',
+      license: 'MIT',
+      url: 'https://github.com/markedjs/marked',
+    },
   ];
 </script>
 
@@ -53,9 +108,15 @@
         <p class="muted">Estudiante de Ingeniería Civil Informática en la PUCV.</p>
       </div>
       <div class="links">
-        <a href="https://github.com/{AUTHOR}" target="_blank" rel="noopener noreferrer"><Icon name="github-logo" size={18} /> Perfil</a>
-        <a href={REPO} target="_blank" rel="noopener noreferrer"><Icon name="code" size={18} /> Código fuente</a>
-        <a href="{REPO}/issues/new/choose" target="_blank" rel="noopener noreferrer"><Icon name="chat-circle-dots" size={18} /> Sugerencias</a>
+        <a href="https://github.com/{AUTHOR}" target="_blank" rel="noopener noreferrer">
+          <Icon name="github-logo" size={18} /> Perfil
+        </a>
+        <a href={REPO} target="_blank" rel="noopener noreferrer">
+          <Icon name="code" size={18} /> Código fuente
+        </a>
+        <a href="{REPO}/issues/new/choose" target="_blank" rel="noopener noreferrer">
+          <Icon name="chat-circle-dots" size={18} /> Sugerencias
+        </a>
       </div>
     </section>
 
@@ -73,7 +134,11 @@
       <h2>Lenguajes disponibles</h2>
       <ul class="langs">
         {#each languageOrder as l (l)}
-          <li><span class="badge" data-lang={l}>{languages[l].badge}</span><strong>{languages[l].name}</strong><span class="muted">{languages[l].runtimeLabel}</span></li>
+          <li>
+            <span class="badge" data-lang={l}>{languages[l].badge}</span><strong>
+              {languages[l].name}
+            </strong><span class="muted">{languages[l].runtimeLabel}</span>
+          </li>
         {/each}
         <li class="soon"><span class="badge">+</span><strong>Más lenguajes próximamente…</strong></li>
       </ul>
@@ -81,7 +146,9 @@
 
     <section class="card">
       <h2>Créditos y licencias</h2>
-      <p class="muted">Bitbloom es software libre bajo licencia MIT y existe gracias a estos proyectos de código abierto:</p>
+      <p class="muted">
+        Bitbloom es software libre bajo licencia MIT y existe gracias a estos proyectos de código abierto:
+      </p>
       <ul class="credits">
         {#each CREDITS as c (c.name)}
           <li>
@@ -92,12 +159,15 @@
         {/each}
       </ul>
       <p class="muted small">
-        El compañero Pip, el logo y todas las ilustraciones son originales de este proyecto. La voz de Pip se sintetiza en el
-        momento; no usa grabaciones.
+        El compañero Pip, el logo y todas las ilustraciones son originales de este proyecto. La voz de Pip se
+        sintetiza en el momento; no usa grabaciones.
       </p>
     </section>
 
-    <p class="foot">Hecho en Valparaíso, Chile · {new Date().getFullYear()} · <a href={REPO} target="_blank" rel="noopener noreferrer">github.com/{AUTHOR}/bitbloom</a></p>
+    <p class="foot">
+      Hecho en Valparaíso, Chile · {new Date().getFullYear()} ·
+      <a href={REPO} target="_blank" rel="noopener noreferrer">github.com/{AUTHOR}/bitbloom</a>
+    </p>
   </div>
 </div>
 

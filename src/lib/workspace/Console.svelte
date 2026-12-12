@@ -20,8 +20,19 @@
     inputFiles?: Record<string, string>;
   }
 
-  let { outcome, live, running, waiting, input, oninput, onsubmitline, oneof, onclear, ongotoline, inputFiles }: Props =
-    $props();
+  let {
+    outcome,
+    live,
+    running,
+    waiting,
+    input,
+    oninput,
+    onsubmitline,
+    oneof,
+    onclear,
+    ongotoline,
+    inputFiles,
+  }: Props = $props();
 
   const written = $derived(
     outcome && (outcome.status === 'ok' || outcome.status === 'runtime-error')
@@ -111,7 +122,8 @@
           </ul>
         </div>
       {:else}
-        <pre class="out">{#each segments as s, i (i)}{#if s.kind === 'in'}<span class="echo">{s.text}</span>{:else}{s.text}{/if}{/each}{#if running}<span class="cursor"></span>{/if}</pre>
+        <pre class="out">{#each segments as s, i (i)}{#if s.kind === 'in'}<span class="echo">{s.text}</span
+              >{:else}{s.text}{/if}{/each}{#if running}<span class="cursor"></span>{/if}</pre>
         {#if waiting}
           <form class="ask" onsubmit={submit}>
             <Icon name="caret-right" size={16} />
@@ -123,7 +135,12 @@
               autocomplete="off"
               spellcheck="false"
             />
-            <button type="button" class="eof" onclick={oneof} title="Avisa al programa que no hay más datos (Ctrl+D)">
+            <button
+              type="button"
+              class="eof"
+              onclick={oneof}
+              title="Avisa al programa que no hay más datos (Ctrl+D)"
+            >
               Fin de datos
             </button>
           </form>
@@ -136,7 +153,9 @@
             <summary>
               <Icon name="file-code" size={15} />
               <span class="file-name">{name}</span>
-              <span class="file-tag">{inputFiles?.[name] === undefined ? 'archivo creado' : 'archivo modificado'}</span>
+              <span class="file-tag">
+                {inputFiles?.[name] === undefined ? 'archivo creado' : 'archivo modificado'}
+              </span>
             </summary>
             <pre>{text || '(vacío)'}</pre>
           </details>
@@ -146,7 +165,9 @@
             <p class="err-title"><Icon name="warning-circle" size={18} /> {outcome.error.title}</p>
             <p>{outcome.error.detail}</p>
             {#if outcome.error.line}
-              <button class="line-link" onclick={() => ongotoline?.(outcome!.error!.line!)}>Ver línea {outcome.error.line}</button>
+              <button class="line-link" onclick={() => ongotoline?.(outcome!.error!.line!)}>
+                Ver línea {outcome.error.line}
+              </button>
             {/if}
             {#if outcome.error.raw && outcome.status === 'runtime-error'}
               <details>
@@ -159,12 +180,15 @@
         {#if outcome.status === 'ok' && outcome.diagnostics.some((d) => d.severity === 'warning')}
           <p class="warn-note">
             <Icon name="warning" size={16} />
-            El compilador dejó {outcome.diagnostics.filter((d) => d.severity === 'warning').length} advertencia(s): míralas subrayadas en amarillo.
+            El compilador dejó {outcome.diagnostics.filter((d) => d.severity === 'warning').length} advertencia(s):
+            míralas subrayadas en amarillo.
           </p>
         {/if}
       {/if}
     {:else}
-      <p class="empty">La salida de tu programa aparece aquí. Ejecuta con <kbd>Ctrl</kbd> + <kbd>Enter</kbd>.</p>
+      <p class="empty">
+        La salida de tu programa aparece aquí. Ejecuta con <kbd>Ctrl</kbd> + <kbd>Enter</kbd>.
+      </p>
     {/if}
   </div>
 
@@ -187,8 +211,7 @@
         oninput={(e) => oninput(e.currentTarget.value)}
         placeholder="Datos de entrada (stdin), uno por línea. Si los dejas vacíos, el programa te los pedirá al ejecutar."
         spellcheck="false"
-        rows="2"
-      ></textarea>
+        rows="2"></textarea>
     </label>
   {/if}
 </div>

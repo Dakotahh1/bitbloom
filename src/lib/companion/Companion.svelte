@@ -3,7 +3,15 @@
   import { fly, scale } from 'svelte/transition';
   import Icon from '$lib/components/Icon.svelte';
   import Pip from './Pip.svelte';
-  import { companion, companionStage, explainCurrentSection, giveTip, hideBubble, sayJoke, sayMotivation } from './brain.svelte';
+  import {
+    companion,
+    companionStage,
+    explainCurrentSection,
+    giveTip,
+    hideBubble,
+    sayJoke,
+    sayMotivation,
+  } from './brain.svelte';
   import { charDelay } from './voice';
   import { settings } from '$lib/state/settings.svelte';
   import { progress } from '$lib/state/progress.svelte';
@@ -49,26 +57,49 @@
       <div class="bubble" role="status" transition:scale={{ start: 0.85, duration: 180 }}>
         <p class="who">{settings.companion.name}</p>
         <p class="text">{shown}<span class="ghost">{companion.text.slice(shown.length)}</span></p>
-        <button class="x" onclick={hideBubble} aria-label="Cerrar mensaje"><Icon name="x" size={14} /></button>
+        <button class="x" onclick={hideBubble} aria-label="Cerrar mensaje">
+          <Icon name="x" size={14} />
+        </button>
       </div>
     {/if}
 
     {#if companion.menuOpen}
-      <div class="menu" transition:fly={{ y: 12, duration: 180 }} role="menu" aria-label="Opciones de {settings.companion.name}">
+      <div
+        class="menu"
+        transition:fly={{ y: 12, duration: 180 }}
+        role="menu"
+        aria-label="Opciones de {settings.companion.name}"
+      >
         <p class="who">¿En qué te ayudo?</p>
-        <button role="menuitem" onclick={() => act(explainCurrentSection)}><Icon name="question" size={16} /> ¿Qué hago aquí?</button>
-        <button role="menuitem" onclick={() => act(giveTip)}><Icon name="lightbulb" size={16} /> Dame un consejo</button>
-        <button role="menuitem" onclick={() => act(sayJoke)}><Icon name="smiley" size={16} /> Cuéntame un chiste</button>
-        <button role="menuitem" onclick={() => act(sayMotivation)}><Icon name="heart" size={16} /> Ánimo</button>
-        <button role="menuitem" onclick={() => act(() => (settings.companion.voice = !settings.companion.voice))}>
+        <button role="menuitem" onclick={() => act(explainCurrentSection)}>
+          <Icon name="question" size={16} /> ¿Qué hago aquí?
+        </button>
+        <button role="menuitem" onclick={() => act(giveTip)}>
+          <Icon name="lightbulb" size={16} /> Dame un consejo
+        </button>
+        <button role="menuitem" onclick={() => act(sayJoke)}>
+          <Icon name="smiley" size={16} /> Cuéntame un chiste
+        </button>
+        <button role="menuitem" onclick={() => act(sayMotivation)}>
+          <Icon name="heart" size={16} /> Ánimo
+        </button>
+        <button
+          role="menuitem"
+          onclick={() => act(() => (settings.companion.voice = !settings.companion.voice))}
+        >
           <Icon name={settings.companion.voice ? 'speaker-slash' : 'speaker-high'} size={16} />
           {settings.companion.voice ? 'Silenciar mi voz' : 'Activar mi voz'}
         </button>
-        <button role="menuitem" onclick={() => act(() => (settings.companion.mini = !settings.companion.mini))}>
+        <button
+          role="menuitem"
+          onclick={() => act(() => (settings.companion.mini = !settings.companion.mini))}
+        >
           <Icon name={settings.companion.mini ? 'arrows-out' : 'arrows-in'} size={16} />
           {settings.companion.mini ? 'Volver a mi tamaño' : 'Hacerme pequeño'}
         </button>
-        <button role="menuitem" onclick={() => act(() => openGlobal('ajustes'))}><Icon name="paint-brush" size={16} /> Cambiar mi aspecto</button>
+        <button role="menuitem" onclick={() => act(() => openGlobal('ajustes'))}>
+          <Icon name="paint-brush" size={16} /> Cambiar mi aspecto
+        </button>
       </div>
     {/if}
 

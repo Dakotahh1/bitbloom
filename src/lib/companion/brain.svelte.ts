@@ -52,7 +52,12 @@ export function say(text: string, mood: Mood = 'idle', priority = 1) {
   show(line);
 }
 
-function sayFrom(pool: Parameters<typeof P.pick>[0], v: Record<string, string | number>, mood: Mood = 'idle', priority = 1) {
+function sayFrom(
+  pool: Parameters<typeof P.pick>[0],
+  v: Record<string, string | number>,
+  mood: Mood = 'idle',
+  priority = 1,
+) {
   say(P.fill(P.pick(pool, personality()), { ...vars(), ...v }), mood, priority);
 }
 
@@ -110,12 +115,19 @@ let lastErrorKind: string | null = null;
 export function giveTip() {
   const tips: Record<string, string> = {
     compile: 'Lee el primer error de la lista: los siguientes muchas veces son consecuencia de ese.',
-    runtime: 'Revisa los índices de tus arreglos y que no dividas por cero. Un printf antes de la línea problemática ayuda a encontrarlo.',
-    timeout: 'Revisa que la variable de tu ciclo cambie en cada vuelta y que la condición algún día sea falsa.',
+    runtime:
+      'Revisa los índices de tus arreglos y que no dividas por cero. Un printf antes de la línea problemática ayuda a encontrarlo.',
+    timeout:
+      'Revisa que la variable de tu ciclo cambie en cada vuelta y que la condición algún día sea falsa.',
     wrong: 'Haz el ejemplo a mano y compáralo con lo que imprime tu programa, paso a paso.',
     format: 'Mira con lupa los espacios, saltos de línea, mayúsculas y la cantidad de decimales.',
   };
-  say(tips[lastErrorKind ?? ''] ?? 'Antes de escribir código, resuelve un ejemplo a mano. Después tradúcelo línea por línea.', 'thinking', 3);
+  say(
+    tips[lastErrorKind ?? ''] ??
+      'Antes de escribir código, resuelve un ejemplo a mano. Después tradúcelo línea por línea.',
+    'thinking',
+    3,
+  );
 }
 
 function greeting() {
@@ -188,7 +200,8 @@ export function initBrain() {
       if (e.errorKind === 'format') sayFrom(P.FORMAT, {}, 'thinking', 2);
       else if (e.errorKind === 'timeout') sayFrom(P.TIMEOUT, {}, 'thinking', 2);
       else if (e.errorKind === 'wrong') sayFrom(P.WRONG, {}, 'thinking', 2);
-      else if (e.errorKind === 'runtime' && e.detail) say(`${e.detail}. Mira la pestaña Pruebas para ver en qué caso falló.`, 'surprised', 2);
+      else if (e.errorKind === 'runtime' && e.detail)
+        say(`${e.detail}. Mira la pestaña Pruebas para ver en qué caso falló.`, 'surprised', 2);
     }),
 
     on('exercise:solved', (e) => {
@@ -204,19 +217,34 @@ export function initBrain() {
     }),
 
     on('quiz:answered', (e) => {
-      if (Math.random() < 0.6) sayFrom(e.correct ? P.QUIZ_RIGHT : P.QUIZ_WRONG, {}, e.correct ? 'happy' : 'thinking', 1);
+      if (Math.random() < 0.6)
+        sayFrom(e.correct ? P.QUIZ_RIGHT : P.QUIZ_WRONG, {}, e.correct ? 'happy' : 'thinking', 1);
     }),
 
     on('game:finished', (e) => {
       const pool = e.score <= 0 ? P.GAME_ZERO : e.best ? P.GAME_RECORD : P.GAME_DONE;
-      setTimeout(() => sayFrom(pool, { score: e.score }, e.best ? 'celebrate' : e.score > 0 ? 'happy' : 'thinking', e.best ? 3 : 1), 600);
+      setTimeout(
+        () =>
+          sayFrom(
+            pool,
+            { score: e.score },
+            e.best ? 'celebrate' : e.score > 0 ? 'happy' : 'thinking',
+            e.best ? 3 : 1,
+          ),
+        600,
+      );
     }),
     on('challenge:finished', (e) => {
-      setTimeout(() => sayFrom(P.CHALLENGE_DONE, { stars: e.stars }, e.stars >= 2 ? 'celebrate' : 'thinking', 3), 900);
+      setTimeout(
+        () => sayFrom(P.CHALLENGE_DONE, { stars: e.stars }, e.stars >= 2 ? 'celebrate' : 'thinking', 3),
+        900,
+      );
     }),
 
     on('level:up', (e) => setTimeout(() => sayFrom(P.LEVEL_UP, { level: e.level }, 'celebrate', 4), 1200)),
-    on('stage:up', (e) => setTimeout(() => sayFrom(P.STAGE_UP, { stage: STAGES[e.stage].name }, 'celebrate', 5), 1600)),
+    on('stage:up', (e) =>
+      setTimeout(() => sayFrom(P.STAGE_UP, { stage: STAGES[e.stage].name }, 'celebrate', 5), 1600),
+    ),
     on('achievement:unlocked', (e) => {
       const a = ACHIEVEMENTS.find((x) => x.id === e.id);
       if (a) setTimeout(() => sayFrom(P.ACHIEVEMENT, { title: a.title }, 'happy', 3), 2200);
@@ -264,7 +292,11 @@ export function initBrain() {
       const rec = progress.langs[lang as 'c' | 'python']?.exercises[id];
       const mins = (now - exerciseOpenedAt) / 60000;
       if (rec?.status !== 'resuelto' && idle < 2 * 60 * 1000) {
-        if (mins > Math.max(12, exerciseMinutes * 2) && (rec?.fails ?? 0) >= 2 && !stuckWarned.has(currentExercise)) {
+        if (
+          mins > Math.max(12, exerciseMinutes * 2) &&
+          (rec?.fails ?? 0) >= 2 &&
+          !stuckWarned.has(currentExercise)
+        ) {
           stuckWarned.add(currentExercise);
           sayFrom(P.STUCK, {}, 'thinking', 2);
         } else if (mins > exerciseMinutes * 2.5 && !overtimeWarned.has(currentExercise)) {

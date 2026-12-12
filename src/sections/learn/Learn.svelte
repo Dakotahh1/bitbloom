@@ -19,7 +19,9 @@
   const course = $derived(courses[lang]);
   const learn = $derived(nav.worlds[lang].learn);
   const topic = $derived(
-    course && learn.topicId ? course.modules.flatMap((m) => m.topics).find((t) => t.id === learn.topicId) : undefined,
+    course && learn.topicId
+      ? course.modules.flatMap((m) => m.topics).find((t) => t.id === learn.topicId)
+      : undefined,
   );
 </script>
 

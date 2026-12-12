@@ -21,7 +21,8 @@ type Msg =
 let api: Promise<ClangApi> | null = null;
 let warmed = false;
 
-const post = (m: unknown, transfer: Transferable[] = []) => (self as unknown as Worker).postMessage(m, transfer);
+const post = (m: unknown, transfer: Transferable[] = []) =>
+  (self as unknown as Worker).postMessage(m, transfer);
 
 function load(): Promise<ClangApi> {
   api ??= import(/* @vite-ignore */ CLANG_CDN).catch((e) => {
@@ -56,7 +57,8 @@ async function compile(code: string, syntaxOnly: boolean) {
     return { ok: true, wasm: syntaxOnly ? null : out[OUTPUT_NAME], diagnostics };
   } catch (e) {
     warmed = true;
-    if (e && typeof (e as { code?: unknown }).code === 'number') return { ok: false, wasm: null, diagnostics };
+    if (e && typeof (e as { code?: unknown }).code === 'number')
+      return { ok: false, wasm: null, diagnostics };
     throw e;
   }
 }

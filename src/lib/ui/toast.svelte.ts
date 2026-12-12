@@ -15,7 +15,9 @@ let nextId = 1;
 
 export const toasts = $state<Toast[]>([]);
 
-export function toast(input: Omit<Toast, 'id' | 'tone' | 'duration'> & { tone?: ToastTone; duration?: number }) {
+export function toast(
+  input: Omit<Toast, 'id' | 'tone' | 'duration'> & { tone?: ToastTone; duration?: number },
+) {
   const t: Toast = { id: nextId++, tone: 'neutral', duration: 3800, ...input };
   toasts.push(t);
   if (toasts.length > 4) toasts.splice(0, toasts.length - 4);

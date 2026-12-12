@@ -45,7 +45,9 @@
       <ProgressBar value={progress.done} max={progress.total} striped />
     </div>
   {:else if report?.compileError}
-    <p class="msg danger"><Icon name="warning-circle" size={18} /> No compiló, así que no se pudieron revisar las pruebas. Mira la consola.</p>
+    <p class="msg danger">
+      <Icon name="warning-circle" size={18} /> No compiló, así que no se pudieron revisar las pruebas. Mira la consola.
+    </p>
   {:else if report}
     <div class="summary" class:ok={report.pass}>
       <strong>{report.passed} de {report.total}</strong>
@@ -61,7 +63,8 @@
     </ul>
   {:else}
     <p class="msg">
-      Usa <strong>Comprobar</strong> (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Enter</kbd>) para correr tu programa con
+      Usa <strong>Comprobar</strong> (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Enter</kbd>) para correr tu
+      programa con
       {tests.length} prueba{tests.length === 1 ? '' : 's'}. {visible.length < tests.length
         ? `${tests.length - visible.length} son ocultas: verás si pasan, pero no sus datos.`
         : ''}
@@ -70,7 +73,10 @@
       {#each visible as t, i (i)}
         <li class="item pending">
           <div class="head static"><Icon name="circle" size={16} /> Prueba {i + 1}</div>
-          <div class="detail"><span class="lbl">Entrada</span><pre>{show(t.input)}</pre></div>
+          <div class="detail">
+            <span class="lbl">Entrada</span>
+            <pre>{show(t.input)}</pre>
+          </div>
         </li>
       {/each}
     </ul>
@@ -79,7 +85,11 @@
 
 {#snippet row(r: TestResult)}
   <li class="item" class:pass={r.pass} class:fail={!r.pass && r.kind !== 'skipped'}>
-    <button class="head" onclick={() => (open = open === r.index ? null : r.index)} aria-expanded={open === r.index}>
+    <button
+      class="head"
+      onclick={() => (open = open === r.index ? null : r.index)}
+      aria-expanded={open === r.index}
+    >
       <Icon name={r.pass ? 'check-circle' : r.kind === 'skipped' ? 'circle' : 'x-circle'} size={18} />
       <span>{r.test.hidden ? `Prueba oculta ${r.index + 1}` : `Prueba ${r.index + 1}`}</span>
       <span class="kind">{LABEL[r.kind]}</span>
@@ -95,7 +105,9 @@
             <strong>{r.outcome?.error?.title}.</strong>
             {r.outcome?.error?.detail}
             {#if r.outcome?.error?.line}
-              <button class="link" onclick={() => ongotoline?.(r.outcome!.error!.line!)}>Ver línea {r.outcome.error.line}</button>
+              <button class="link" onclick={() => ongotoline?.(r.outcome!.error!.line!)}>
+                Ver línea {r.outcome.error.line}
+              </button>
             {/if}
           </p>
         {/if}
@@ -104,7 +116,10 @@
           <div class="diff">
             {#each lineDiff(r.test.expected, r.actual) as d, i (i)}
               <div class="dl {d.type}">
-                <span class="sign">{d.type === 'add' ? '+' : d.type === 'del' ? '-' : ' '}</span>{d.text === '' ? ' ' : d.text}
+                <span class="sign">{d.type === 'add' ? '+' : d.type === 'del' ? '-' : ' '}</span>{d.text ===
+                ''
+                  ? ' '
+                  : d.text}
               </div>
             {/each}
           </div>

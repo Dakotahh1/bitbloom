@@ -5,16 +5,7 @@ import { runCode } from './manager.svelte';
 import type { RunOutcome } from './types';
 
 export type TestKind =
-  | 'ok'
-  | 'ok-prompts'
-  | 'format'
-  | 'case'
-  | 'wrong'
-  | 'empty'
-  | 'files'
-  | 'error'
-  | 'timeout'
-  | 'skipped';
+  'ok' | 'ok-prompts' | 'format' | 'case' | 'wrong' | 'empty' | 'files' | 'error' | 'timeout' | 'skipped';
 
 export interface TestResult {
   index: number;
@@ -88,12 +79,16 @@ export async function checkExercise(
       continue;
     }
 
-    const cmp = compareOutput(outcome.stdout, test.expected, { reads: readsOf(outcome), mode: exercise.check });
+    const cmp = compareOutput(outcome.stdout, test.expected, {
+      reads: readsOf(outcome),
+      mode: exercise.check,
+    });
     const fileIssues: string[] = [];
     for (const [name, want] of Object.entries(test.expectedFiles ?? {})) {
       const got = outcome.files[name];
       if (got === undefined) fileIssues.push(`No se creó el archivo ${name}.`);
-      else if (normalize(got) !== normalize(want)) fileIssues.push(`El contenido de ${name} no es el esperado.`);
+      else if (normalize(got) !== normalize(want))
+        fileIssues.push(`El contenido de ${name} no es el esperado.`);
     }
     const pass = cmp.pass && fileIssues.length === 0;
     results.push({
@@ -144,7 +139,10 @@ export function lineDiff(expected: string, actual: string): DiffLine[] {
   const n = a.length;
   const m = b.length;
   if (n * m > 250000) {
-    return [...a.map((text) => ({ type: 'del' as const, text })), ...b.map((text) => ({ type: 'add' as const, text }))];
+    return [
+      ...a.map((text) => ({ type: 'del' as const, text })),
+      ...b.map((text) => ({ type: 'add' as const, text })),
+    ];
   }
   const dp = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
   for (let i = n - 1; i >= 0; i--) {

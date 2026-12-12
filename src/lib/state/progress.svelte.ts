@@ -25,7 +25,10 @@ export interface ReviewItem {
 export interface LangProgress {
   exercises: Record<string, ExerciseProgress>;
   lessons: Record<string, string>;
-  challenges: Record<string, { best: number; stars: number; attempts: number; bestTimeS: number | null; lastAt: string }>;
+  challenges: Record<
+    string,
+    { best: number; stars: number; attempts: number; bestTimeS: number | null; lastAt: string }
+  >;
   review: Record<string, ReviewItem>;
   lastExercise: string | null;
   lastLesson: { topicId: string; lessonId: string | null } | null;
@@ -166,7 +169,11 @@ export function recordCheck(lang: LangId, id: string, passed: boolean): Exercise
 }
 
 export function exportProgress(): string {
-  return JSON.stringify({ app: 'bitbloom', exportedAt: new Date().toISOString(), progress: plain(progress) }, null, 2);
+  return JSON.stringify(
+    { app: 'bitbloom', exportedAt: new Date().toISOString(), progress: plain(progress) },
+    null,
+    2,
+  );
 }
 
 export function importProgress(json: string): boolean {

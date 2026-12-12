@@ -30,7 +30,9 @@
   const elapsedMin = $derived(startedAt ? Math.max(1 / 60, (now - startedAt) / 60000) : 0);
   const correctChars = $derived([...typed].filter((ch, i) => ch === target[i]).length);
   const wpm = $derived(startedAt ? Math.round(correctChars / 5 / elapsedMin) : 0);
-  const accuracy = $derived(typed.length + errors > 0 ? Math.max(0, (typed.length - countWrong()) / (typed.length + errors)) : 1);
+  const accuracy = $derived(
+    typed.length + errors > 0 ? Math.max(0, (typed.length - countWrong()) / (typed.length + errors)) : 1,
+  );
 
   function countWrong() {
     let n = 0;
@@ -78,7 +80,8 @@
         missed = true;
       }
       // After a correct newline, insert the indentation the next line expects.
-      if (ch === '\n' && target[next.length - 1] === '\n') next += /^ */.exec(target.slice(next.length))?.[0] ?? '';
+      if (ch === '\n' && target[next.length - 1] === '\n')
+        next += /^ */.exec(target.slice(next.length))?.[0] ?? '';
     }
     if (missed) sfx('tick');
     typed = next;
@@ -118,7 +121,16 @@
   onDestroy(() => clearInterval(clock));
 </script>
 
-<GameShell title="Teclado veloz" icon="keyboard" {score} {finished} {best} {newBest} {onquit} onrestart={start}>
+<GameShell
+  title="Teclado veloz"
+  icon="keyboard"
+  {score}
+  {finished}
+  {best}
+  {newBest}
+  {onquit}
+  onrestart={start}
+>
   {#snippet summary()}
     <div class="stats">
       <span><b>{wpm}</b> palabras por minuto</span>
@@ -130,7 +142,9 @@
     <div class="live">
       <span><b>{wpm}</b> ppm</span>
       <span><b>{Math.round(accuracy * 100)}%</b> precisión</span>
-      <span class="muted">{startedAt ? 'Escribe el código tal cual' : 'Empieza a escribir para iniciar el cronómetro'}</span>
+      <span class="muted">
+        {startedAt ? 'Escribe el código tal cual' : 'Empieza a escribir para iniciar el cronómetro'}
+      </span>
     </div>
     <!-- svelte-ignore a11y_click_events_have_key_events -->
     <!-- svelte-ignore a11y_no_static_element_interactions -->
@@ -151,8 +165,7 @@
         spellcheck="false"
         autocomplete="off"
         autocapitalize="off"
-        aria-label="Escribe el código"
-      ></textarea>
+        aria-label="Escribe el código"></textarea>
     </div>
   </div>
 </GameShell>

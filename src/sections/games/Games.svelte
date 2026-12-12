@@ -26,11 +26,51 @@
     loadGames(lang).then((d) => (data = d));
   });
 
-  const GAMES: { id: GameId; name: string; icon: IconName; color: string; time: string; text: string; skill: string }[] = [
-    { id: 'outputRush', name: 'Predice la salida', icon: 'eye', color: 'var(--sky)', time: '60 s', text: 'Lee el código y elige lo que imprime. Las rachas multiplican los puntos.', skill: 'Lectura de código' },
-    { id: 'bugHunt', name: 'Caza el bug', icon: 'bug', color: 'var(--pink)', time: '90 s', text: 'Cada programa tiene una línea con un error. Encuéntrala antes de que se acabe el tiempo.', skill: 'Depuración' },
-    { id: 'parsons', name: 'Ordena el código', icon: 'puzzle-piece', color: 'var(--lime)', time: '5 rondas', text: 'Las líneas de un programa están revueltas. Ponlas en el orden correcto.', skill: 'Estructura' },
-    { id: 'typing', name: 'Teclado veloz', icon: 'keyboard', color: 'var(--tangerine)', time: '1 texto', text: 'Escribe código real lo más rápido y exacto que puedas. La sangría se pone sola.', skill: 'Sintaxis' },
+  const GAMES: {
+    id: GameId;
+    name: string;
+    icon: IconName;
+    color: string;
+    time: string;
+    text: string;
+    skill: string;
+  }[] = [
+    {
+      id: 'outputRush',
+      name: 'Predice la salida',
+      icon: 'eye',
+      color: 'var(--sky)',
+      time: '60 s',
+      text: 'Lee el código y elige lo que imprime. Las rachas multiplican los puntos.',
+      skill: 'Lectura de código',
+    },
+    {
+      id: 'bugHunt',
+      name: 'Caza el bug',
+      icon: 'bug',
+      color: 'var(--pink)',
+      time: '90 s',
+      text: 'Cada programa tiene una línea con un error. Encuéntrala antes de que se acabe el tiempo.',
+      skill: 'Depuración',
+    },
+    {
+      id: 'parsons',
+      name: 'Ordena el código',
+      icon: 'puzzle-piece',
+      color: 'var(--lime)',
+      time: '5 rondas',
+      text: 'Las líneas de un programa están revueltas. Ponlas en el orden correcto.',
+      skill: 'Estructura',
+    },
+    {
+      id: 'typing',
+      name: 'Teclado veloz',
+      icon: 'keyboard',
+      color: 'var(--tangerine)',
+      time: '1 texto',
+      text: 'Escribe código real lo más rápido y exacto que puedas. La sangría se pone sola.',
+      skill: 'Sintaxis',
+    },
   ];
 
   const current = $derived(nav.worlds[lang].games.active as GameId | null);
@@ -108,7 +148,14 @@
               <span><small>Récord</small><b>{r?.best ?? 0}</b></span>
               <span><small>Partidas</small><b>{r?.plays ?? 0}</b></span>
               {#if r && spark(r.history)}
-                <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-label="Últimas partidas"><polyline points={spark(r.history)} /></svg>
+                <svg
+                  class="spark"
+                  viewBox="0 0 100 30"
+                  preserveAspectRatio="none"
+                  aria-label="Últimas partidas"
+                >
+                  <polyline points={spark(r.history)} />
+                </svg>
               {/if}
             </div>
             {#if count > 0}
@@ -199,7 +246,9 @@
     border: var(--bw) solid var(--line);
     background: var(--surface-1);
     box-shadow: 0 5px 0 var(--shadow-hard);
-    transition: transform var(--dur-2) var(--ease-out), border-color var(--dur-2);
+    transition:
+      transform var(--dur-2) var(--ease-out),
+      border-color var(--dur-2);
   }
   .card:hover {
     transform: translateY(-4px) rotate(-0.4deg);
@@ -210,7 +259,11 @@
     height: 110px;
     border-radius: var(--r-lg);
     background:
-      repeating-linear-gradient(45deg, color-mix(in oklab, var(--c) 10%, transparent) 0 10px, transparent 10px 20px),
+      repeating-linear-gradient(
+        45deg,
+        color-mix(in oklab, var(--c) 10%, transparent) 0 10px,
+        transparent 10px 20px
+      ),
       color-mix(in oklab, var(--c) 22%, var(--surface-2));
     border: var(--bw) solid color-mix(in oklab, var(--c) 50%, var(--line));
     display: grid;

@@ -20,7 +20,8 @@
     })),
   );
 
-  const fmt = (iso: string) => new Date(iso).toLocaleDateString('es-CL', { day: 'numeric', month: 'short', year: 'numeric' });
+  const fmt = (iso: string) =>
+    new Date(iso).toLocaleDateString('es-CL', { day: 'numeric', month: 'short', year: 'numeric' });
 
   const GROUPS: { kind: Unlock['kind']; title: string }[] = [
     { kind: 'body', title: 'Colores de Pip' },
@@ -94,11 +95,18 @@
       <div class="unlocks">
         {#each UNLOCKS.filter((u) => u.kind === g.kind) as u (u.id)}
           {@const open = u.test(progress)}
-          <button class="unlock" class:locked={!open} class:active={isActive(u)} onclick={() => apply(u)} title={open ? u.name : u.how}>
+          <button
+            class="unlock"
+            class:locked={!open}
+            class:active={isActive(u)}
+            onclick={() => apply(u)}
+            title={open ? u.name : u.how}
+          >
             <span class="preview">
               {#if u.kind === 'theme'}
                 <span class="swatch">
-                  {#each THEME_SWATCH[u.id] ?? ['#111', '#888', '#eee'] as c (c)}<span style="background: {c}"></span>{/each}
+                  {#each THEME_SWATCH[u.id] ?? ['#111', '#888', '#eee'] as c (c)}<span style="background: {c}"
+                    ></span>{/each}
                 </span>
               {:else}
                 <Pip
@@ -106,7 +114,11 @@
                   track={false}
                   {stage}
                   body={(u.kind === 'body' ? u.id : settings.companion.body) as BodyId}
-                  leaf={(u.kind === 'leaf' ? u.id : u.kind === 'accessory' ? 'hoja' : settings.companion.leaf) as LeafId}
+                  leaf={(u.kind === 'leaf'
+                    ? u.id
+                    : u.kind === 'accessory'
+                      ? 'hoja'
+                      : settings.companion.leaf) as LeafId}
                   accessory={(u.kind === 'accessory' ? u.id : 'ninguno') as AccessoryId}
                 />
               {/if}
@@ -257,7 +269,9 @@
     border: var(--bw) solid var(--line);
     background: var(--surface-2);
     text-align: center;
-    transition: transform var(--dur-1) var(--ease-out), border-color var(--dur-1);
+    transition:
+      transform var(--dur-1) var(--ease-out),
+      border-color var(--dur-1);
   }
   .unlock:hover {
     transform: translateY(-2px);

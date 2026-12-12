@@ -58,7 +58,12 @@
       <span class="ic"><Icon name="sliders" size={22} /></span>
       {#if expanded}<span class="lbl">Ajustes</span>{/if}
     </button>
-    <button class="item" class:active={nav.global === 'acerca'} onclick={() => openGlobal('acerca')} title="Acerca de Bitbloom">
+    <button
+      class="item"
+      class:active={nav.global === 'acerca'}
+      onclick={() => openGlobal('acerca')}
+      title="Acerca de Bitbloom"
+    >
       <span class="ic"><Icon name="info" size={22} /></span>
       {#if expanded}<span class="lbl">Acerca de</span>{/if}
     </button>
