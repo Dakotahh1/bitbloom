@@ -14,7 +14,11 @@ const RUNTIME_SOURCE = `#include <stdio.h>
 __attribute__((constructor)) static void bitbloom_rt_init(void) { setvbuf(stdout, 0, _IONBF, 0); }
 `;
 
-export function clangArgs() {
+/** @param {{ syntaxOnly?: boolean }} [opts] */
+export function clangArgs(opts = {}) {
+  if (opts.syntaxOnly) {
+    return ['clang', '-std=gnu17', '-Wall', '-Wextra', '-Wno-unused-parameter', '-fno-color-diagnostics', '-fno-caret-diagnostics', '-fsyntax-only', SOURCE_NAME];
+  }
   return [
     'clang',
     '-std=gnu17',
