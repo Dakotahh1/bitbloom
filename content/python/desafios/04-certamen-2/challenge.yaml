@@ -1,0 +1,6 @@
+title: Certamen 2
+description: Ciclos, descomposición numérica y funciones propias. Tres preguntas con el formato de un certamen del segundo módulo, sin usar listas, tuplas ni cadenas.
+module: ciclos-y-funciones
+kind: certamen
+timeLimit: 90
+difficulty: dificil
