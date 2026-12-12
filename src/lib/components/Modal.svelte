@@ -29,7 +29,11 @@
   let dialogEl = $state<HTMLDivElement>();
   $effect(() => {
     if (open && dialogEl) {
-      const first = dialogEl.querySelector<HTMLElement>('[autofocus], button, input, select, textarea');
+      // Prefer an explicit autofocus, then the first field, then any button.
+      const first =
+        dialogEl.querySelector<HTMLElement>('[autofocus]') ??
+        dialogEl.querySelector<HTMLElement>('input, select, textarea') ??
+        dialogEl.querySelector<HTMLElement>('button');
       first?.focus();
     }
   });
