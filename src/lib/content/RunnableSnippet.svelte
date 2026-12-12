@@ -1,0 +1,176 @@
+<script lang="ts">
+  import CodeEditor from '$lib/editor/CodeEditor.svelte';
+  import Icon from '$lib/components/Icon.svelte';
+  import type { LangId } from './types';
+  import type { RunOutcome } from '$lib/runtimes/types';
+  import { runCode, preload } from '$lib/runtimes/manager.svelte';
+  import { buildTranscript } from '$lib/workspace/transcript';
+  import { emit } from '$lib/events';
+
+  interface Props {
+    lang: LangId;
+    code: string;
+  }
+  let { lang, code: original }: Props = $props();
+
+  let code = $state(original);
+  let outcome = $state<RunOutcome | null>(null);
+  let running = $state(false);
+  let typed = $state<string[]>([]);
+  let eofSent = $state(false);
+  let line = $state('');
+
+  const waiting = $derived(!!outcome && outcome.eofAt >= 0 && !eofSent && outcome.status !== 'timeout');
+  const segments = $derived(outcome ? buildTranscript(outcome.stdout, outcome.echoes, waiting ? outcome.eofAt : -1) : []);
+
+  async function run(fresh = true) {
+    if (running) return;
+    if (fresh) {
+      typed = [];
+      eofSent = false;
+    }
+    running = true;
+    outcome = await runCode(lang, code, { input: typed.join(''), timeoutMs: 4000 });
+    running = false;
+    emit('code:ran', { lang, ok: outcome.status === 'ok', where: 'lesson' });
+  }
+
+  function submit(e: SubmitEvent) {
+    e.preventDefault();
+    typed = [...typed, `${line}\n`];
+    line = '';
+    run(false);
+  }
+</script>
+
+<div class="snippet" onpointerenter={() => preload(lang)}>
+  <div class="editor">
+    <CodeEditor value={code} {lang} compact onchange={(v) => (code = v)} onrun={() => run()} label="Ejemplo editable" />
+  </div>
+  <div class="tools">
+    <button class="run" onclick={() => run()} disabled={running}>
+      <Icon name={running ? 'hourglass-medium' : 'play'} size={15} />
+      {running ? 'Ejecutando' : 'Ejecutar'}
+    </button>
+    {#if code !== original}
+      <button class="ghost" onclick={() => (code = original)}>
+        <Icon name="arrow-counter-clockwise" size={15} /> Restaurar
+      </button>
+    {/if}
+    <span class="hint">Puedes editar el ejemplo</span>
+  </div>
+  {#if outcome}
+    <div class="out" class:bad={outcome.status !== 'ok'}>
+      {#if outcome.status === 'compile-error'}
+        {#each outcome.diagnostics.filter((d) => d.severity === 'error') as d, i (i)}
+          <p class="err">Línea {d.line}: {d.message}</p>
+        {/each}
+      {:else}
+        <pre>{#each segments as s, i (i)}{#if s.kind === 'in'}<span class="echo">{s.text}</span>{:else}{s.text}{/if}{/each}</pre>
+        {#if waiting}
+          <form class="ask" onsubmit={submit}>
+            <Icon name="caret-right" size={14} />
+            <input bind:value={line} placeholder="El programa espera un dato" aria-label="Dato para el programa" />
+            <button type="button" onclick={() => (eofSent = true)}>Fin</button>
+          </form>
+        {/if}
+        {#if outcome.error && !waiting}
+          <p class="err"><strong>{outcome.error.title}.</strong> {outcome.error.detail}</p>
+        {/if}
+      {/if}
+    </div>
+  {/if}
+</div>
+
+<style>
+  .snippet {
+    border: var(--bw) solid var(--line-strong);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    background: var(--code-bg);
+    box-shadow: 0 4px 0 var(--shadow-hard);
+  }
+  .editor {
+    max-height: 420px;
+    overflow: auto;
+  }
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-top: 2px solid var(--line);
+    background: var(--surface-1);
+  }
+  .run,
+  .ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font: 700 var(--text-xs) / 1 var(--font-body);
+    padding: 7px 12px;
+    border-radius: var(--r-pill);
+  }
+  .run {
+    background: var(--accent);
+    color: var(--accent-ink);
+    box-shadow: 0 3px 0 var(--accent-deep);
+  }
+  .run:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--accent-deep);
+  }
+  .ghost {
+    color: var(--ink-2);
+  }
+  .ghost:hover {
+    background: var(--surface-3);
+  }
+  .hint {
+    margin-left: auto;
+    font-size: var(--text-2xs);
+    color: var(--ink-3);
+  }
+  .out {
+    border-top: 2px solid var(--line);
+    padding: 10px 14px;
+    font: var(--text-sm) / 1.5 var(--font-code);
+    max-height: 260px;
+    overflow: auto;
+  }
+  pre {
+    margin: 0;
+    white-space: pre-wrap;
+    font: inherit;
+  }
+  .echo {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .err {
+    color: var(--danger);
+    font-family: var(--font-body);
+  }
+  .ask {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    color: var(--accent);
+  }
+  .ask input {
+    flex: 1;
+    background: transparent;
+    border: 0;
+    border-bottom: 2px dashed var(--accent);
+    color: var(--ink);
+    font: inherit;
+    outline: none;
+  }
+  .ask button {
+    font-size: var(--text-2xs);
+    padding: 3px 8px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-xs);
+    color: var(--ink-2);
+  }
+</style>

@@ -72,15 +72,22 @@ function markMounted() {
 }
 
 /** Runs a navigation change inside a View Transition when the browser supports it. */
+type VT = { ready: Promise<void>; finished: Promise<void>; updateCallbackDone: Promise<void> };
+
 function transition(mutate: () => void) {
-  const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+  const doc = document as Document & { startViewTransition?: (cb: () => void) => VT };
   const reduce = document.documentElement.dataset.motion === 'reduced';
-  if (doc.startViewTransition && !reduce) {
-    doc.startViewTransition(() => {
+  if (doc.startViewTransition && !reduce && document.visibilityState === 'visible') {
+    const vt = doc.startViewTransition(() => {
       mutate();
       markMounted();
       flushSync();
     });
+    // A transition can be skipped (hidden tab, another one starting): the update still runs.
+    const ignore = () => {};
+    vt.ready.catch(ignore);
+    vt.finished.catch(ignore);
+    vt.updateCallbackDone.catch(ignore);
   } else {
     mutate();
     markMounted();

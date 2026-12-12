@@ -8,7 +8,15 @@ export interface AppEvents {
   'app:ready': { firstRun: boolean };
   'section:visited': { section: string; lang: LangId; first: boolean };
   'exercise:opened': { id: string; lang: LangId; title: string; minutes: number };
-  'code:ran': { lang: LangId; ok: boolean; errorKind?: ErrorKind; message?: string; line?: number; explanation?: string };
+  'code:ran': {
+    lang: LangId;
+    ok: boolean;
+    where: 'lesson' | 'workspace' | 'challenge' | 'playground';
+    errorKind?: ErrorKind;
+    title?: string;
+    detail?: string;
+    line?: number;
+  };
   'exercise:checked': {
     id: string;
     lang: LangId;
@@ -18,10 +26,17 @@ export interface AppEvents {
     attempt: number;
     errorKind?: ErrorKind;
     detail?: string;
+    title: string;
+    difficulty: Difficulty;
+    hintsUsed: number;
+    usedPrompts: boolean;
   };
   'exercise:solved': { id: string; lang: LangId; title: string; difficulty: Difficulty; firstTry: boolean; xp: number };
   'hint:revealed': { id: string; lang: LangId; index: number };
   'lesson:read': { id: string; lang: LangId };
+  'quiz:answered': { correct: boolean };
+  'material:opened': { lang: LangId };
+  'solution:viewed': { id: string; lang: LangId };
   'game:finished': { game: string; lang: LangId; score: number; best: boolean };
   'challenge:finished': { id: string; lang: LangId; solved: number; total: number; stars: number };
   'xp:gained': { amount: number; reason: string };
