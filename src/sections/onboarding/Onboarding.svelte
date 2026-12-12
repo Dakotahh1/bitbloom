@@ -6,7 +6,7 @@
   import Logo from '$lib/brand/Logo.svelte';
   import Pip from '$lib/companion/Pip.svelte';
   import type { Mood } from '$lib/companion/looks';
-  import { speak, stopVoice, charDelay } from '$lib/companion/voice';
+  import { speak, stopVoice, typewriter, typing } from '$lib/companion/voice';
   import { say } from '$lib/companion/brain.svelte';
   import { settings } from '$lib/state/settings.svelte';
   import { nav } from '$lib/state/nav.svelte';
@@ -42,26 +42,16 @@
     line = text;
     mood = m;
     talking = true;
-    const ms = Math.max(speak(text), text.length * charDelay());
+    const ms = Math.max(speak(text, m), typing(text).total);
     setTimeout(() => {
       if (line === text) talking = false;
     }, ms);
   }
 
-  // Typewriter effect for Pip's line.
+  // Typewriter effect for Pip's line, in step with the voice.
   $effect(() => {
     const full = line;
-    shown = '';
-    let i = 0;
-    const t = setInterval(
-      () => {
-        i += 1;
-        shown = full.slice(0, i);
-        if (i >= full.length) clearInterval(t);
-      },
-      Math.max(12, charDelay()),
-    );
-    return () => clearInterval(t);
+    return typewriter(full, (s) => (shown = s));
   });
 
   $effect(() => {

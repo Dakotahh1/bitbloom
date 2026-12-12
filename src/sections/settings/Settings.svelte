@@ -421,8 +421,21 @@ int main(void) {
         <Switch
           bind:checked={settings.companion.voice}
           label="Voz"
-          description="Una voz inventada, como la de los videojuegos. No se descarga nada."
+          description="Una voz inventada que canta cada sílaba, como en los videojuegos. No se descarga nada."
         />
+        <div class="field row">
+          <span>Timbre</span>
+          <Segmented
+            size="sm"
+            bind:value={settings.companion.timbre}
+            options={[
+              { value: 'burbuja', label: 'Burbuja' },
+              { value: 'campanita', label: 'Campanita' },
+              { value: 'silbido', label: 'Silbido' },
+            ]}
+            label="Timbre de la voz"
+          />
+        </div>
         <div class="field">
           <div class="ft">
             <span>Tono de voz</span><span class="val">{settings.companion.pitch.toFixed(1)}×</span>

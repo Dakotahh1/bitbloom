@@ -12,7 +12,7 @@
     sayJoke,
     sayMotivation,
   } from './brain.svelte';
-  import { charDelay } from './voice';
+  import { typewriter } from './voice';
   import { settings } from '$lib/state/settings.svelte';
   import { progress } from '$lib/state/progress.svelte';
   import { openGlobal } from '$lib/state/nav.svelte';
@@ -24,16 +24,9 @@
   // Typewriter effect in sync with the voice.
   $effect(() => {
     const full = companion.text;
+    void companion.line;
     if (!companion.visible) return;
-    shown = '';
-    let i = 0;
-    const step = Math.max(12, charDelay());
-    const t = setInterval(() => {
-      i += 1;
-      shown = full.slice(0, i);
-      if (i >= full.length) clearInterval(t);
-    }, step);
-    return () => clearInterval(t);
+    return typewriter(full, (s) => (shown = s));
   });
 
   const stage = $derived((void progress.xp, companionStage()));
