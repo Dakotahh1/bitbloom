@@ -131,6 +131,11 @@ function emptyOutcome(partial: Partial<RunOutcome>): RunOutcome {
   };
 }
 
+/** Plain copy of a file map: reactive proxies from component state cannot be posted to a worker. */
+function plainFiles(files: RunOptions['files']): Record<string, string> {
+  return files ? $state.snapshot(files) : {};
+}
+
 function setState(lang: LangId, patch: Partial<RuntimeState>) {
   Object.assign(runtimes[lang], patch);
 }
@@ -203,7 +208,7 @@ async function runC(code: string, opts: RunOptions): Promise<RunOutcome> {
   try {
     const msg = await withTimeout(
       cRunner.call<{ result: any }>(
-        { key: hash(code), wasm: c.wasm, input: opts.input ?? '', files: opts.files ?? {}, tokens: !!opts.judge },
+        { key: hash(code), wasm: c.wasm, input: opts.input ?? '', files: plainFiles(opts.files), tokens: !!opts.judge },
         { onOutput },
       ),
       opts.timeoutMs ?? DEFAULT_TIMEOUT,
@@ -285,7 +290,7 @@ async function runPython(code: string, opts: RunOptions): Promise<RunOutcome> {
   const loadWait = pyReady ? 0 : 60000;
   try {
     const msg = await withTimeout(
-      py.call<{ result: any }>({ type: 'run', code, input: opts.input ?? '', files: opts.files ?? {} }, { onOutput }),
+      py.call<{ result: any }>({ type: 'run', code, input: opts.input ?? '', files: plainFiles(opts.files) }, { onOutput }),
       (opts.timeoutMs ?? DEFAULT_TIMEOUT) + loadWait,
       () => {
         py.kill();
