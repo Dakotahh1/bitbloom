@@ -99,7 +99,7 @@ export const defaultSettings = (): Settings => ({
 
 function merge(base: Settings, saved: Partial<Settings> | null): Settings {
   if (!saved) return base;
-  return {
+  const s: Settings = {
     ...base,
     ...saved,
     editor: { ...base.editor, ...saved.editor },
@@ -107,6 +107,9 @@ function merge(base: Settings, saved: Partial<Settings> | null): Settings {
     learning: { ...base.learning, ...saved.learning },
     profile: { ...base.profile, ...saved.profile },
   };
+  // Early builds stored the daily goal in exercises; it is XP now.
+  if (s.learning.dailyGoal < 10) s.learning.dailyGoal = base.learning.dailyGoal;
+  return s;
 }
 
 export const settings = $state<Settings>(merge(defaultSettings(), lsGet<Partial<Settings> | null>('settings', null)));
