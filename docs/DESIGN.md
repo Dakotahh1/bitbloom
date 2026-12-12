@@ -1,10 +1,10 @@
 # Diseño
 
-Bitbloom tiene que verse como una herramienta seria y, al mismo tiempo, dar ganas de volver mañana. El
-sistema visual busca ese equilibrio: superficies sobrias para leer y escribir código, y color y movimiento
-reservados para lo que merece atención, como un ejercicio resuelto, un logro o el compañero.
+Bitbloom tiene que sentirse como un objeto propio: algo que dan ganas de abrir mañana, sin dejar de ser una
+herramienta seria para escribir código. El sistema visual se llama **Pétalos** porque todo sale del logo:
+cinco pétalos de colores alrededor de un prompt.
 
-Los tokens viven en `src/styles/tokens.css` (tipografía, espacios, radios, movimiento) y
+Los tokens viven en `src/styles/tokens.css` (tipografía, espacios, radios, profundidad y movimiento) y
 `src/styles/themes.css` (color). Los componentes nunca usan colores directos: todo pasa por variables, así
 que un tema nuevo es solo un bloque de CSS.
 
@@ -12,100 +12,139 @@ que un tema nuevo es solo un bloque de CSS.
 
 1. **El código es el protagonista.** El editor y la consola tienen el mayor contraste de la pantalla y
    nada se mueve mientras escribes.
-2. **El color dice dónde estás.** Cada lenguaje tiene su acento: celeste para C y amarillo para Python.
-   El verde lima es el color de la marca y de las recompensas.
-3. **Táctil, no infantil.** Bordes de 2 px y sombras sólidas desplazadas hacen que botones y tarjetas se
-   sientan como piezas físicas, sin degradados ni brillos.
-4. **Movimiento con propósito.** Las animaciones explican qué cambió (una sección que entra, una prueba que
-   pasa) y se pueden reducir o apagar.
-5. **Sin emojis.** Los íconos son de Phosphor, siempre en el mismo grosor.
+2. **Muchos colores, cada uno con un trabajo.** La interfaz usa los seis pétalos a la vez, pero cada uno
+   significa algo (ver la tabla de abajo). El color nunca es la única pista: siempre va con un ícono o un
+   texto.
+3. **Se presiona lo que tiene base.** Los botones y teclas se paran sobre una base más oscura de su propio
+   color, como los pétalos del logo. Las superficies que no se presionan son planas.
+4. **Habla como una persona.** Las etiquetas son oraciones cortas ("2 de 5 lecciones"), no rótulos en
+   mayúsculas ni listas separadas por puntos medios.
+5. **Movimiento con propósito.** Las animaciones explican qué cambió o celebran algo, y se pueden reducir
+   o apagar.
+6. **Sin emojis.** Los íconos son de Phosphor, siempre en el mismo grosor.
 
 ## Tipografía
 
-| Uso                     | Fuente                                                                    | Por qué                                                                                                                   |
-| ----------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Títulos y números       | [Bricolage Grotesque](https://github.com/ateliertriay/bricolage)          | Grotesca con carácter, que da personalidad sin perder seriedad.                                                           |
-| Texto                   | [Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/)  | Diseñada por el Braille Institute para distinguir letras parecidas (l, I, 1; O, 0). Ayuda en lecturas largas.            |
-| Código                  | [JetBrains Mono](https://www.jetbrains.com/lp/mono/)                      | Alta x, ceros con punto y signos claros. Las ligaduras vienen apagadas para que quien empieza vea `!=` y no `≠`.           |
-| Código, opcional        | [Monocraft](https://github.com/IdreesInc/Monocraft)                       | Fuente pixelada para quien prefiera un aire de videojuego.                                                                 |
+Una sola familia, [Recursive](https://github.com/arrowtype/recursive) (SIL OFL 1.1), en tres voces:
 
-Todas se sirven desde el propio sitio, y el caché sin conexión guarda solo los subconjuntos latinos. La escala de tamaños va de 11 a 48 px y toda la interfaz se puede agrandar o achicar desde
-Ajustes.
+| Uso               | Estilo                | Por qué                                                                                   |
+| ----------------- | --------------------- | ----------------------------------------------------------------------------------------- |
+| Títulos y números | Recursive Casual      | Trazo redondeado y algo manual, que le da a la app una voz cálida y reconocible.          |
+| Texto             | Recursive Linear      | La versión sobria de la misma familia, cómoda en lecturas largas.                          |
+| Código            | Recursive Mono        | Comparte proporciones con el resto, así que el código no se siente pegado desde otra app. |
+| Código, opcional  | Recursive Mono Casual | La opción "A mano" del editor.                                                             |
+| Código, opcional  | Monocraft             | Fuente pixelada para quien prefiera un aire de videojuego.                                 |
+
+`scripts/fonts/build-recursive.py` fija los ejes de estilo de la fuente variable y conserva solo el peso,
+así que los cuatro archivos pesan unos 280 KB en total y se sirven desde el propio sitio. Las ligaduras del
+editor vienen apagadas para que quien empieza vea `!=` y no `≠`. Toda la interfaz se puede agrandar o
+achicar desde Ajustes.
 
 ## Color
 
+### Los pétalos
+
+Cada pétalo es una familia de tonos: el color (`--sky`), una base para lo que se presiona (`--sky-deep`),
+una tinta para texto encima del color (`--sky-ink`), un tono de texto que se lee sobre las superficies
+(`--sky-text`) y dos mezclas con la superficie del tema (`--sky-soft` para fondos, `--sky-line` para
+contornos). Las clases `.c-lime`, `.c-sky`, `.c-sun`, `.c-tangerine`, `.c-pink` y `.c-grape` pintan un
+bloque completo con una familia.
+
+| Pétalo    | Color     | Qué significa                                  |
+| --------- | --------- | ---------------------------------------------- |
+| Lima      | `#c6f24e` | Crecimiento: XP, aciertos, lo que ya está hecho |
+| Cielo     | `#3cc8f5` | El mundo de C, notas e información             |
+| Sol       | `#ffc53d` | El mundo de Python, estrellas y advertencias   |
+| Mandarina | `#ff8a3d` | La racha y lo que quedó a medias               |
+| Rosa      | `#ff5c8a` | Logros, juegos, errores y el acento general    |
+| Uva       | `#a594ff` | Desafíos, agenda y lecciones nuevas            |
+
+Dentro de un lenguaje el acento cambia: cielo en C y sol en Python. Fuera de ellos (bienvenida, pantalla
+de carga) el acento es rosa.
+
 ### Temas
 
-| Tema          | Carácter                                                                    | Cómo se obtiene            |
-| ------------- | --------------------------------------------------------------------------- | -------------------------- |
-| **Noche**     | Oscuro por defecto: tinta profunda con acentos saturados.                   | Disponible desde el inicio |
-| **Día**       | Claro, con contornos marcados, como un cuaderno con stickers.               | Disponible desde el inicio |
-| **Contraste** | Máxima legibilidad: negro, blanco y acentos puros, sin tintes decorativos.  | Disponible desde el inicio |
-| **Neón**      | Morado eléctrico con rosados.                                               | Se desbloquea en el nivel 5 |
-| **Bosque**    | Verdes tranquilos para sesiones largas.                                     | Logro Jardinero (10 ejercicios resueltos) |
+| Tema          | Carácter                                                                   | Cómo se obtiene                            |
+| ------------- | -------------------------------------------------------------------------- | ------------------------------------------ |
+| **Noche**     | Ciruela profunda (`#17111e`) en vez de negro, para que los pétalos brillen. | Disponible desde el inicio                 |
+| **Día**       | Gris azulado (`#ecf2f5`) con superficies blancas.                          | Disponible desde el inicio                 |
+| **Contraste** | Máxima legibilidad: negro, blanco y acentos puros, sin tintes decorativos. | Disponible desde el inicio                 |
+| **Neón**      | Morado eléctrico con rosados.                                              | Se desbloquea en el nivel 5                |
+| **Bosque**    | Verdes tranquilos para sesiones largas.                                    | Logro Jardinero (10 ejercicios resueltos) |
 
-La opción "Según el sistema" alterna entre Noche y Día según la preferencia del equipo.
+La opción "Según el sistema" alterna entre Noche y Día según la preferencia del equipo. El fondo lleva una
+trama de pétalos pequeños y suaves que se puede apagar.
 
-### Paleta base (Noche)
+### Contraste
 
-| Rol                | Variable      | Valor     |
-| ------------------ | ------------- | --------- |
-| Fondo              | `--bg`        | `#0b1015` |
-| Superficie         | `--surface-1` | `#121a21` |
-| Texto              | `--ink`       | `#eaf1f5` |
-| Texto secundario   | `--ink-2`     | `#aab9c4` |
-| Marca, recompensas | `--lime`      | `#c6f24e` |
-| C                  | `--sky`       | `#3cc8f5` |
-| Python             | `--sun`       | `#ffc53d` |
-| Éxito              | `--success`   | `#6fe39a` |
-| Error              | `--danger`    | `#ff6b6b` |
-
-### Colores del código
+Los tonos `-text` cumplen 4,5:1 sobre el fondo, las superficies y las mezclas suaves de su propia familia
+en Noche y Día. Los colores base de los pétalos se usan para rellenos, nunca para texto sobre las
+superficies claras.
 
 El editor, los bloques de las lecciones y los juegos usan la misma paleta de resaltado, definida por tema.
-Los colores se eligieron para que cada categoría se distinga sin depender solo del tono: las palabras clave
-son rosadas y frías, los textos verdes, los números anaranjados y los comentarios se apagan sin desaparecer.
-
 Contraste mínimo de cualquier color de sintaxis contra el fondo del editor, según WCAG 2.2:
 
-| Tema      | Peor caso (comentarios) | Texto principal |
-| --------- | ----------------------- | --------------- |
-| Noche     | 4,6:1                   | 16,7:1          |
-| Día       | 4,6:1                   | 17,0:1          |
-| Contraste | 9,7:1                   | 21,0:1          |
-| Neón      | 4,6:1                   | 17,8:1          |
-| Bosque    | 4,7:1                   | 16,6:1          |
+| Tema      | Peor caso         | Texto principal |
+| --------- | ----------------- | --------------- |
+| Noche     | 5,5:1 comentarios | 16,9:1          |
+| Día       | 4,6:1 comentarios | 16,5:1          |
+| Contraste | 10,5:1            | 21,0:1          |
+| Neón      | 5,4:1 comentarios | 17,5:1          |
+| Bosque    | 5,9:1 comentarios | 16,0:1          |
 
-Todos cumplen el nivel AA (4,5:1) para texto normal, incluido el texto secundario de la interfaz.
+Los números de línea también superan 4,5:1.
 
 ## Forma
 
-- **Radios:** de 6 a 26 px según el tamaño del elemento; las píldoras son completamente redondas.
-- **Bordes:** 2 px (`--bw`) en todo lo interactivo.
-- **Sombras:** una sombra sólida desplazada (`4px 4px 0`) para las piezas que se pueden presionar, más una
-  sombra difusa y suave para lo que flota, como avisos y ventanas.
+- **Radios:** dependen del papel del elemento, de 7 px en etiquetas a 32 px en los bloques grandes. Las
+  píldoras son completamente redondas.
+- **Contornos:** 1,5 px (`--bw`) y siempre del tono `-line` de la familia, nunca negros.
+- **Profundidad:** lo que se presiona se para sobre una base sólida de su color más oscuro (3, 4 o 6 px)
+  y baja al presionarlo. Lo que flota, como avisos y menús, lleva una sombra difusa y suave.
+- **Pétalo:** un cuadrado redondeado y girado (`.petal`) que sirve de insignia para íconos y números.
+- **Borde festoneado:** `.scallop-b` recorta el borde inferior en ondas. Se reserva para los momentos
+  grandes: el saludo de Inicio, los créditos y las celebraciones.
 - **Densidad:** cómoda o compacta, a elección.
+
+## Componentes propios
+
+| Componente   | Qué hace                                                                                  |
+| ------------ | ----------------------------------------------------------------------------------------- |
+| `Bloom`      | Una flor de cinco pétalos que se llena pétalo a pétalo. Mide la meta del día y las lecciones. |
+| `Ticket`     | La tarjeta para retomar algo: ícono en un pétalo, qué es, título y un botón redondo de jugar. |
+| `Difficulty` | De una a tres hojas en lima, sol o rosa.                                                   |
+| `Star`       | Estrella rellena con borde más oscuro, legible en los dos temas.                           |
+
+## Qué evitamos
+
+- Etiquetas pequeñas en mayúsculas con espaciado amplio sobre los títulos.
+- Metadatos separados por puntos medios ("C · Fácil · 5 min").
+- Flechas al final de los botones; se usa un ícono que diga qué pasa.
+- Bordes gruesos de color a la izquierda de las tarjetas.
+- Sombras negras desplazadas con contorno negro.
+- Resplandores radiales, tramas de puntos y degradados de fondo.
+- Numeración con ceros ("01", "02").
+- Grillas genéricas de cuatro tarjetas con ícono, título y descripción.
 
 ## Movimiento
 
-| Token          | Valor  | Uso                                         |
-| -------------- | ------ | ------------------------------------------- |
-| `--dur-1`      | 120 ms | Estados de botones y controles               |
-| `--dur-2`      | 200 ms | Aparición de paneles y menús                 |
-| `--dur-3`      | 320 ms | Cambios de sección y avisos                  |
-| `--dur-4`      | 520 ms | Celebraciones                                |
+| Token     | Valor  | Uso                                |
+| --------- | ------ | ---------------------------------- |
+| `--dur-1` | 120 ms | Estados de botones y controles     |
+| `--dur-2` | 200 ms | Aparición de paneles y menús       |
+| `--dur-3` | 320 ms | Cambios de sección y avisos        |
+| `--dur-4` | 520 ms | Celebraciones                      |
 
 Las curvas son `ease-out` para lo que entra, `ease-in-out` para lo que cambia de lugar y una curva con
-rebote suave (`--ease-spring`) solo para recompensas. Los cambios de sección usan la View Transitions API
-cuando el navegador la soporta. Con "Animaciones: reducidas", o si el sistema pide reducir el movimiento,
-todas las duraciones bajan a 1 ms.
+rebote (`--ease-spring`) solo para recompensas. Los cambios de sección usan la View Transitions API cuando
+el navegador la soporta. Con "Animaciones: reducidas", o si el sistema pide reducir el movimiento, todas
+las duraciones bajan a 1 ms.
 
 ## Marca
 
 El logo son cinco pétalos con forma de bit (cuadrados redondeados) alrededor de un prompt de terminal: un
-programa que florece. Cada pétalo usa un color de la paleta. Se dibuja en código en
-`scripts/brand/logo.mjs`, que genera el favicon, los íconos de la app instalable y la imagen para redes
-(`npm run icons`).
+programa que florece. Se dibuja en código en `scripts/brand/logo.mjs`, que genera el favicon, los íconos
+de la app instalable y la imagen para redes (`npm run icons`).
 
 ## Pip
 

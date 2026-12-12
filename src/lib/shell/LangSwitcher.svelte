@@ -82,19 +82,27 @@
     align-items: center;
     gap: 10px;
     width: 100%;
-    padding: 6px;
-    border: var(--bw) solid var(--line);
-    border-radius: var(--r-lg);
-    background: var(--surface-2);
+    padding: 7px;
+    border: none;
+    border-radius: 18px;
+    background: var(--surface-1);
     color: var(--ink);
     text-align: left;
+    box-shadow:
+      inset 0 0 0 var(--bw) var(--accent-line),
+      0 var(--base-sm) 0 var(--accent-line);
     transition:
-      border-color var(--dur-2),
-      background-color var(--dur-2);
+      transform var(--dur-1) var(--ease-out),
+      box-shadow var(--dur-1);
   }
 
   .current:hover {
-    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  .current:active {
+    transform: translateY(var(--base-sm));
+    box-shadow: inset 0 0 0 var(--bw) var(--accent-line);
   }
 
   .current:not(.expanded) {
@@ -106,33 +114,32 @@
     display: grid;
     place-items: center;
     flex: none;
-    width: 36px;
-    height: 36px;
-    border-radius: 11px;
-    font-family: var(--font-mono);
-    font-weight: 800;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    font-family: var(--font-display);
+    font-weight: 900;
     font-size: 15px;
-    border: 2px solid rgb(0 0 0 / 0.25);
-    box-shadow: 0 3px 0 rgb(0 0 0 / 0.35);
   }
 
   .lang-c {
     background: var(--sky);
-    color: #00222e;
+    color: var(--sky-ink);
+    box-shadow: inset 0 -3px 0 var(--sky-deep);
   }
 
   .lang-python {
     background: var(--sun);
-    color: #2b1d00;
+    color: var(--sun-ink);
+    box-shadow: inset 0 -3px 0 var(--sun-deep);
   }
 
   .badge.ghost {
-    width: 26px;
-    height: 26px;
+    width: 28px;
+    height: 28px;
     font-size: 11px;
-    border-radius: 8px;
-    background: transparent;
-    border: 1.5px dashed var(--line-strong);
+    border-radius: 9px;
+    background: var(--surface-3);
     color: var(--ink-3);
     box-shadow: none;
   }
@@ -148,6 +155,7 @@
   .txt strong {
     font-family: var(--font-display);
     font-size: var(--text-md);
+    font-weight: 800;
   }
 
   .txt small {
@@ -160,15 +168,15 @@
 
   .menu {
     position: absolute;
-    top: calc(100% + 8px);
+    top: calc(100% + 10px);
     left: 0;
-    width: 270px;
+    width: 280px;
     padding: 12px;
     border-radius: var(--r-lg);
     background: var(--surface-1);
-    border: var(--bw) solid var(--outline);
     box-shadow:
-      5px 5px 0 var(--shadow-hard),
+      0 0 0 var(--bw) var(--line),
+      0 var(--base-md) 0 var(--shadow-hard),
       var(--shadow-soft);
     z-index: 50;
   }
@@ -213,7 +221,6 @@
   }
 
   .more {
-    font-style: italic;
-    padding-left: 36px;
+    padding-left: 38px;
   }
 </style>

@@ -23,8 +23,7 @@
   <div class="inner">
     <header class="head">
       <div>
-        <p class="eyebrow">Tu avance</p>
-        <h1>Progreso</h1>
+        <h1>Tu avance</h1>
       </div>
       <Segmented
         label="Vista"

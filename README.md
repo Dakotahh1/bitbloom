@@ -130,10 +130,8 @@ Bitbloom se apoya en proyectos abiertos: [YoWASP Clang](https://yowasp.org) (ISC
 excepción LLVM), [Pyodide](https://pyodide.org) (MPL 2.0), [CodeMirror](https://codemirror.net) (MIT),
 [Svelte](https://svelte.dev) (MIT), [browser_wasi_shim](https://github.com/bjorn3/browser_wasi_shim) (MIT o
 Apache 2.0), [Phosphor Icons](https://phosphoricons.com) (MIT) y las tipografías
-[Bricolage Grotesque](https://github.com/ateliertriay/bricolage),
-[Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/),
-[JetBrains Mono](https://www.jetbrains.com/lp/mono/) y [Monocraft](https://github.com/IdreesInc/Monocraft),
-todas bajo la SIL Open Font License.
+[Recursive](https://github.com/arrowtype/recursive) y [Monocraft](https://github.com/IdreesInc/Monocraft),
+ambas bajo la SIL Open Font License.
 
 ## Licencia
 

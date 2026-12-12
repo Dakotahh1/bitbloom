@@ -276,8 +276,9 @@ export const ACHIEVEMENTS: Achievement[] = [
   },
 ];
 
-export const TIER_COLOR: Record<Tier, string> = {
-  bronce: 'var(--tangerine)',
-  plata: 'var(--sky)',
-  oro: 'var(--sun)',
+/** Petal family of each tier: bronze is tangerine, silver is sky and gold is sun. */
+export const TIER_PETAL: Record<Tier, 'tangerine' | 'sky' | 'sun'> = {
+  bronce: 'tangerine',
+  plata: 'sky',
+  oro: 'sun',
 };

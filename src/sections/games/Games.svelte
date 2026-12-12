@@ -7,7 +7,6 @@
   import { nav } from '$lib/state/nav.svelte';
   import { progress } from '$lib/state/progress.svelte';
   import { dayKey } from '$lib/gamification/dates';
-  import { languages } from '$lib/languages/registry';
   import type { IconName } from '$lib/icons';
   import OutputRush from './OutputRush.svelte';
   import BugHunt from './BugHunt.svelte';
@@ -30,6 +29,7 @@
     id: GameId;
     name: string;
     icon: IconName;
+    /** Petal family of the card. */
     color: string;
     time: string;
     text: string;
@@ -39,7 +39,7 @@
       id: 'outputRush',
       name: 'Predice la salida',
       icon: 'eye',
-      color: 'var(--sky)',
+      color: 'c-sky',
       time: '60 s',
       text: 'Lee el código y elige lo que imprime. Las rachas multiplican los puntos.',
       skill: 'Lectura de código',
@@ -48,7 +48,7 @@
       id: 'bugHunt',
       name: 'Caza el bug',
       icon: 'bug',
-      color: 'var(--pink)',
+      color: 'c-pink',
       time: '90 s',
       text: 'Cada programa tiene una línea con un error. Encuéntrala antes de que se acabe el tiempo.',
       skill: 'Depuración',
@@ -57,7 +57,7 @@
       id: 'parsons',
       name: 'Ordena el código',
       icon: 'puzzle-piece',
-      color: 'var(--lime)',
+      color: 'c-lime',
       time: '5 rondas',
       text: 'Las líneas de un programa están revueltas. Ponlas en el orden correcto.',
       skill: 'Estructura',
@@ -66,7 +66,7 @@
       id: 'typing',
       name: 'Teclado veloz',
       icon: 'keyboard',
-      color: 'var(--tangerine)',
+      color: 'c-tangerine',
       time: '1 texto',
       text: 'Escribe código real lo más rápido y exacto que puedas. La sangría se pone sola.',
       skill: 'Sintaxis',
@@ -118,7 +118,6 @@
     <div class="hub">
       <header class="head">
         <div>
-          <p class="eyebrow">{languages[lang].name} · Juegos</p>
           <h1>Sala de juegos</h1>
           <p class="muted">Partidas cortas para entrenar el ojo. Dan experiencia, hasta 60 XP al día.</p>
         </div>
@@ -134,7 +133,7 @@
         {#each GAMES as g (g.id)}
           {@const r = rec(g.id)}
           {@const count = data?.[g.id]?.length ?? 0}
-          <article class="card" style="--c: {g.color}">
+          <article class="card {g.color}">
             <div class="art" aria-hidden="true">
               <span class="ico"><Icon name={g.icon} size={34} /></span>
               <span class="time"><Icon name="timer" size={14} /> {g.time}</span>
@@ -202,15 +201,12 @@
     gap: 4px;
     min-width: 220px;
     padding: 12px 16px;
-    border-radius: var(--r-lg);
-    border: var(--bw) solid var(--line);
-    background: var(--surface-1);
+    border-radius: 18px;
+    background: var(--pink-soft);
   }
   .meter .lbl {
-    font: 600 var(--text-2xs) / 1.2 var(--font-mono);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--ink-3);
+    font: 650 var(--text-xs) / 1.2 var(--font-body);
+    color: var(--ink-2);
   }
   .meter .val {
     font: 800 var(--text-2xl) / 1 var(--font-display);
@@ -220,15 +216,16 @@
     color: var(--ink-3);
   }
   .bar {
-    height: 6px;
-    border-radius: 6px;
-    background: var(--surface-3);
+    height: 8px;
+    border-radius: 8px;
+    background: color-mix(in oklab, var(--pink) 18%, var(--surface-1));
     overflow: hidden;
   }
   .bar span {
     display: block;
     height: 100%;
-    background: var(--accent);
+    border-radius: inherit;
+    background: var(--pink);
   }
   .grid {
     max-width: 1180px;
@@ -238,50 +235,45 @@
     gap: 16px;
   }
   .card {
+    /* The Play button takes the card's petal. */
+    --accent: var(--petal);
+    --accent-deep: var(--petal-deep);
+    --accent-ink: var(--petal-ink);
     display: flex;
     flex-direction: column;
     gap: 12px;
-    padding: 14px;
-    border-radius: var(--r-xl);
-    border: var(--bw) solid var(--line);
+    padding: 12px 12px 14px;
+    border-radius: var(--r-lg);
     background: var(--surface-1);
-    box-shadow: 0 5px 0 var(--shadow-hard);
-    transition:
-      transform var(--dur-2) var(--ease-out),
-      border-color var(--dur-2);
+    box-shadow: 0 0 0 var(--bw) var(--line);
+    transition: box-shadow var(--dur-2);
   }
   .card:hover {
-    transform: translateY(-4px) rotate(-0.4deg);
-    border-color: var(--c);
+    box-shadow: 0 0 0 var(--bw) var(--petal-line);
   }
   .art {
     position: relative;
-    height: 110px;
-    border-radius: var(--r-lg);
-    background:
-      repeating-linear-gradient(
-        45deg,
-        color-mix(in oklab, var(--c) 10%, transparent) 0 10px,
-        transparent 10px 20px
-      ),
-      color-mix(in oklab, var(--c) 22%, var(--surface-2));
-    border: var(--bw) solid color-mix(in oklab, var(--c) 50%, var(--line));
+    height: 116px;
+    border-radius: 16px;
+    background-color: var(--petal);
+    background-image: var(--bg-texture);
+    background-size: 120px;
+    box-shadow: inset 0 -5px 0 var(--petal-deep);
     display: grid;
     place-items: center;
     overflow: hidden;
   }
   .ico {
-    width: 66px;
-    height: 66px;
-    border-radius: 20px;
+    width: 70px;
+    height: 70px;
+    border-radius: 22px;
     display: grid;
     place-items: center;
-    background: var(--c);
-    color: #0b1015;
-    border: var(--bw) solid var(--outline);
-    box-shadow: 0 4px 0 var(--shadow-hard);
+    background: var(--surface-1);
+    color: var(--petal-text);
+    box-shadow: 0 5px 0 var(--petal-deep);
     transform: rotate(-6deg);
-    transition: transform var(--dur-2) var(--ease-spring);
+    transition: transform var(--dur-3) var(--ease-spring);
   }
   .card:hover .ico {
     transform: rotate(4deg) scale(1.08);
@@ -293,10 +285,11 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    padding: 3px 8px;
+    padding: 4px 9px;
     border-radius: var(--r-pill);
-    background: var(--surface-0);
-    font: 700 var(--text-2xs) / 1 var(--font-mono);
+    background: var(--surface-1);
+    color: var(--ink);
+    font: 750 var(--text-2xs) / 1 var(--font-display);
   }
   .info {
     display: grid;
@@ -304,13 +297,12 @@
     flex: 1;
   }
   .skill {
-    font: 700 var(--text-2xs) / 1 var(--font-mono);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--c);
+    font: 750 var(--text-sm) / 1 var(--font-display);
+    color: var(--petal-text);
   }
   h2 {
     font-size: var(--text-xl);
+    font-weight: 850;
   }
   .info .muted {
     font-size: var(--text-sm);
@@ -326,9 +318,8 @@
     display: grid;
   }
   .stats small {
-    font: 600 var(--text-2xs) / 1.3 var(--font-mono);
+    font: 600 var(--text-2xs) / 1.3 var(--font-body);
     color: var(--ink-3);
-    text-transform: uppercase;
   }
   .stats b {
     font: 800 var(--text-xl) / 1 var(--font-display);
@@ -339,7 +330,7 @@
   }
   .spark polyline {
     fill: none;
-    stroke: var(--c);
+    stroke: var(--petal-text);
     stroke-width: 2;
     vector-effect: non-scaling-stroke;
     stroke-linejoin: round;

@@ -29,9 +29,9 @@
   ];
 
   const THEMES: { id: ThemeId; name: string; colors: string[] }[] = [
-    { id: 'auto', name: 'Automático', colors: ['#0b1015', '#f6f3ea', '#c6f24e'] },
-    { id: 'noche', name: 'Noche', colors: ['#0b1015', '#16202a', '#c6f24e'] },
-    { id: 'dia', name: 'Día', colors: ['#f6f3ea', '#ffffff', '#2f6b00'] },
+    { id: 'auto', name: 'Automático', colors: ['#17111e', '#ecf2f5', '#ff5c8a'] },
+    { id: 'noche', name: 'Noche', colors: ['#17111e', '#2a2134', '#ff5c8a'] },
+    { id: 'dia', name: 'Día', colors: ['#ecf2f5', '#ffffff', '#3cc8f5'] },
     { id: 'contraste', name: 'Alto contraste', colors: ['#000000', '#ffffff', '#ffe600'] },
     { id: 'neon', name: 'Neón', colors: ['#0a0612', '#ff3df2', '#3df2ff'] },
     { id: 'bosque', name: 'Bosque', colors: ['#0e1a14', '#7ed957', '#e8c26b'] },
@@ -211,7 +211,6 @@ int main(void) {
   <div class="content" bind:this={scroller} onscroll={onScroll}>
     <div class="inner">
       <header class="page-head">
-        <p class="eyebrow">Preferencias</p>
         <h1>Ajustes</h1>
         <p class="muted">Todo se guarda solo, en este navegador.</p>
       </header>
@@ -279,7 +278,7 @@ int main(void) {
         <Switch
           bind:checked={settings.texture}
           label="Textura de fondo"
-          description="Una trama sutil de puntos detrás del contenido."
+          description="Pétalos pequeños y suaves detrás del contenido."
         />
       </section>
 
@@ -293,7 +292,8 @@ int main(void) {
                 size="sm"
                 bind:value={settings.editor.font}
                 options={[
-                  { value: 'jetbrains', label: 'JetBrains Mono' },
+                  { value: 'recursive', label: 'Recursive' },
+                  { value: 'casual', label: 'A mano' },
                   { value: 'monocraft', label: 'Monocraft' },
                   { value: 'system', label: 'Sistema' },
                 ]}
@@ -584,7 +584,7 @@ int main(void) {
           <div class="storage">
             <span>
               Espacio usado: <b>{mb(storage.used)}</b>{cachedRuntimes
-                ? ' · incluye los compiladores guardados para usar sin conexión'
+                ? ', incluidos los compiladores guardados para usar sin conexión'
                 : ''}
             </span>
             {#if cachedRuntimes}<Button size="sm" variant="ghost" icon="trash" onclick={freeRuntimes}>
@@ -684,10 +684,9 @@ int main(void) {
   }
   .card {
     background: var(--surface-1);
-    border: var(--bw) solid var(--line);
-    border-radius: var(--r-xl);
+    border-radius: var(--r-lg);
     padding: var(--sp-5);
-    box-shadow: 0 4px 0 var(--shadow-hard);
+    box-shadow: 0 0 0 var(--bw) var(--line);
     display: grid;
     gap: 14px;
     scroll-margin-top: 20px;
@@ -702,10 +701,8 @@ int main(void) {
     color: var(--accent);
   }
   .label {
-    font: 700 var(--text-2xs) / 1 var(--font-mono);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-3);
+    font: 800 var(--text-sm) / 1 var(--font-display);
+    color: var(--ink-2);
   }
   .themes {
     display: grid;
@@ -733,9 +730,9 @@ int main(void) {
   .sw {
     display: flex;
     height: 44px;
-    border-radius: 8px;
+    border-radius: 10px;
     overflow: hidden;
-    border: 2px solid var(--outline);
+    border: 2px solid color-mix(in oklab, var(--ink) 22%, transparent);
   }
   .sw span {
     flex: 1;
@@ -769,12 +766,11 @@ int main(void) {
     justify-content: space-between;
   }
   .val {
-    font: 700 var(--text-sm) / 1.4 var(--font-mono);
-    color: var(--accent);
+    font: 800 var(--text-sm) / 1.4 var(--font-display);
+    color: var(--accent-text);
   }
   input[type='range'] {
     width: 100%;
-    accent-color: var(--accent);
   }
   .hint {
     font-size: var(--text-sm);
@@ -871,20 +867,20 @@ int main(void) {
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    padding: 6px 12px;
+    padding: 7px 13px;
     border-radius: var(--r-pill);
-    border: 1.5px solid var(--line-strong);
-    font-size: var(--text-sm);
-    font-weight: 600;
+    background: var(--surface-2);
+    font: 700 var(--text-sm) / 1 var(--font-display);
   }
   .chip.on {
     background: var(--accent);
-    color: var(--accent-ink, #0b1015);
-    border-color: var(--outline);
+    color: var(--accent-ink);
+    box-shadow: inset 0 -2px 0 var(--accent-deep);
   }
   .chip.locked {
     color: var(--ink-3);
-    border-style: dashed;
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px var(--line);
   }
   .actions {
     display: flex;

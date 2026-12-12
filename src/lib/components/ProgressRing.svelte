@@ -18,7 +18,15 @@
 
 <div class="ring" style:width="{size}px" style:height="{size}px">
   <svg viewBox="0 0 {size} {size}" width={size} height={size} aria-hidden="true">
-    <circle cx={size / 2} cy={size / 2} {r} fill="none" stroke="var(--surface-3)" stroke-width={stroke} />
+    <circle
+      cx={size / 2}
+      cy={size / 2}
+      {r}
+      fill="none"
+      stroke="var(--surface-3)"
+      class="track"
+      stroke-width={stroke}
+    />
     <circle
       class="arc"
       cx={size / 2}

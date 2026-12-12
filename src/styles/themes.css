@@ -1,142 +1,169 @@
 /*
  * Color themes. Every theme defines the same set of variables so components never
  * reference raw colors. The language worlds (C, Python) override only the accent.
+ *
+ * The six petal colors come from the logo (plus "uva", which fills the gap between
+ * cielo and rosa). Each one is a family: the color itself, a darker base for things you
+ * can press, an ink for text on top of it, a text tone that reads on the surfaces, and
+ * soft/line tints mixed with the theme's surface. See docs/DESIGN.md.
  */
 
-/* Noche: default dark theme, deep ink with saturated accents. */
+/* Noche: default dark theme. Deep grape ink instead of black, so the petals glow. */
 :root,
 :root[data-theme='noche'] {
   color-scheme: dark;
-  --bg: #0b1015;
-  --bg-dots: rgb(255 255 255 / 0.035);
-  --surface-1: #121a21;
-  --surface-2: #18222b;
-  --surface-3: #202c37;
-  --overlay: rgb(5 8 11 / 0.72);
-  --line: #26333e;
-  --line-strong: #3b4b58;
-  --outline: #26333e;
-  --ink: #eaf1f5;
-  --ink-2: #aab9c4;
-  --ink-3: #6f8392;
-  --shadow-hard: #020406;
-  --shadow-soft: 0 18px 40px -18px rgb(0 0 0 / 0.65);
+  --bg: #17111e;
+  --bg-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cg fill-opacity='.16'%3E%3Crect x='22' y='26' width='8' height='8' rx='2.5' transform='rotate(45 26 30)' fill='%23c6f24e'/%3E%3Crect x='112' y='14' width='7' height='7' rx='2.2' transform='rotate(45 115.5 17.5)' fill='%233cc8f5'/%3E%3Crect x='150' y='96' width='8' height='8' rx='2.5' transform='rotate(45 154 100)' fill='%23ffc53d'/%3E%3Crect x='70' y='118' width='7' height='7' rx='2.2' transform='rotate(45 73.5 121.5)' fill='%23ff8a3d'/%3E%3Crect x='16' y='150' width='8' height='8' rx='2.5' transform='rotate(45 20 154)' fill='%23ff5c8a'/%3E%3C/g%3E%3C/svg%3E");
+  --surface-1: #201928;
+  --surface-2: #2a2134;
+  --surface-3: #352a41;
+  --overlay: rgb(10 6 14 / 0.72);
+  --line: #372c45;
+  --line-strong: #57496b;
+  --outline: #57496b;
+  --ink: #f6f0fa;
+  --ink-2: #cdc1d9;
+  --ink-3: #a395b3;
+  --shadow-hard: #0e0a13;
+  --shadow-soft: 0 18px 40px -18px rgb(0 0 0 / 0.6);
+  --tint: 15%;
 
   --lime: #c6f24e;
   --lime-deep: #86a92a;
-  --lime-ink: #182200;
-  --pink: #ff5c8a;
-  --pink-deep: #b9325b;
-  --pink-ink: #2f0012;
+  --lime-ink: #1f2b00;
+  --lime-text: #c6f24e;
   --sky: #3cc8f5;
   --sky-deep: #1784ad;
-  --sky-ink: #00222e;
+  --sky-ink: #00293b;
+  --sky-text: #5fd3f7;
   --sun: #ffc53d;
   --sun-deep: #b98613;
-  --sun-ink: #2b1d00;
+  --sun-ink: #3b2700;
+  --sun-text: #ffc53d;
   --tangerine: #ff8a3d;
   --tangerine-deep: #b5561a;
+  --tangerine-ink: #2e1000;
+  --tangerine-text: #ff9a57;
+  --pink: #ff5c8a;
+  --pink-deep: #b9325b;
+  --pink-ink: #30000f;
+  --pink-text: #ff7fa3;
+  --grape: #a594ff;
+  --grape-deep: #6552d6;
+  --grape-ink: #120939;
+  --grape-text: #b8abff;
 
-  --success: #6fe39a;
-  --success-bg: rgb(111 227 154 / 0.12);
-  --danger: #ff6b6b;
-  --danger-bg: rgb(255 107 107 / 0.12);
-  --warning: #ffc53d;
-  --warning-bg: rgb(255 197 61 / 0.12);
-  --info: #3cc8f5;
-  --info-bg: rgb(60 200 245 / 0.12);
+  /*
+   * Tints follow the active theme's surface (var() resolves per theme on :root).
+   * On dark surfaces lime turns olive, so it mixes a greener moss instead.
+   */
+  --lime-soft: color-mix(in oklab, #6fd44a var(--tint), var(--surface-1));
+  --lime-line: color-mix(in oklab, #8fe04f 42%, var(--surface-1));
+  --sky-soft: color-mix(in oklab, var(--sky) var(--tint), var(--surface-1));
+  --sky-line: color-mix(in oklab, var(--sky) 45%, var(--surface-1));
+  --sun-soft: color-mix(in oklab, var(--sun) var(--tint), var(--surface-1));
+  --sun-line: color-mix(in oklab, var(--sun) 45%, var(--surface-1));
+  --tangerine-soft: color-mix(in oklab, var(--tangerine) var(--tint), var(--surface-1));
+  --tangerine-line: color-mix(in oklab, var(--tangerine) 45%, var(--surface-1));
+  --pink-soft: color-mix(in oklab, var(--pink) var(--tint), var(--surface-1));
+  --pink-line: color-mix(in oklab, var(--pink) 45%, var(--surface-1));
+  --grape-soft: color-mix(in oklab, var(--grape) var(--tint), var(--surface-1));
+  --grape-line: color-mix(in oklab, var(--grape) 45%, var(--surface-1));
 
-  --accent: var(--lime);
-  --accent-deep: var(--lime-deep);
-  --accent-ink: var(--lime-ink);
-  --accent-soft: rgb(198 242 78 / 0.14);
+  /* States borrow petals: growth is lime, mistakes are rosa, care is sol, notes are cielo. */
+  --success: var(--lime-text);
+  --success-fill: var(--lime);
+  --success-bg: var(--lime-soft);
+  --danger: var(--pink-text);
+  --danger-fill: var(--pink);
+  --danger-bg: var(--pink-soft);
+  --warning: var(--sun-text);
+  --warning-bg: var(--sun-soft);
+  --info: var(--sky-text);
+  --info-bg: var(--sky-soft);
+
+  /* Outside a language world (onboarding, splash) the accent is rosa. */
+  --accent: var(--pink);
+  --accent-deep: var(--pink-deep);
+  --accent-ink: var(--pink-ink);
+  --accent-text: var(--pink-text);
+  --accent-soft: var(--pink-soft);
+  --accent-line: var(--pink-line);
 
   /* Syntax colors shared by the editor and static code blocks */
-  --code-bg: #0e141a;
-  --code-gutter: #4b5d6b;
+  --code-bg: #140f19;
+  --code-gutter: #8b7da0;
   --code-active-line: rgb(255 255 255 / 0.04);
   --code-selection: rgb(60 200 245 / 0.26);
-  --tok-keyword: #ff7a93;
-  --tok-control: #ff7a93;
-  --tok-type: #5ccfe6;
-  --tok-function: #ffd580;
-  --tok-string: #bae67e;
-  --tok-number: #f6a06e;
-  --tok-bool: #f6a06e;
-  --tok-comment: #6c8193;
-  --tok-operator: #f2c6b0;
-  --tok-meta: #c9a7ff;
-  --tok-variable: #eaf1f5;
-  --tok-property: #9fe1ff;
-  --tok-punctuation: #8fa2b2;
-  --tok-escape: #ffb86b;
+  --tok-keyword: #ff7fa3;
+  --tok-control: #ff7fa3;
+  --tok-type: #5fd3f7;
+  --tok-function: #ffd66b;
+  --tok-string: #c6f24e;
+  --tok-number: #ff9a57;
+  --tok-bool: #ff9a57;
+  --tok-comment: #9384a6;
+  --tok-operator: #f3c4d6;
+  --tok-meta: #b8abff;
+  --tok-variable: #f6f0fa;
+  --tok-property: #9fe3fb;
+  --tok-punctuation: #a99bb9;
+  --tok-escape: #ffb36b;
 }
 
-/* Día: bright, outlined, sticker-like light theme. */
+/* Día: cool, airy canvas (the color of the logo's center) with white sheets on top. */
 :root[data-theme='dia'] {
   color-scheme: light;
-  --bg: #eef2f6;
-  --bg-dots: rgb(11 16 21 / 0.06);
+  --bg: #ecf2f5;
+  --bg-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cg fill-opacity='.22'%3E%3Crect x='22' y='26' width='8' height='8' rx='2.5' transform='rotate(45 26 30)' fill='%2386a92a'/%3E%3Crect x='112' y='14' width='7' height='7' rx='2.2' transform='rotate(45 115.5 17.5)' fill='%231784ad'/%3E%3Crect x='150' y='96' width='8' height='8' rx='2.5' transform='rotate(45 154 100)' fill='%23b98613'/%3E%3Crect x='70' y='118' width='7' height='7' rx='2.2' transform='rotate(45 73.5 121.5)' fill='%23b5561a'/%3E%3Crect x='16' y='150' width='8' height='8' rx='2.5' transform='rotate(45 20 154)' fill='%23b9325b'/%3E%3C/g%3E%3C/svg%3E");
   --surface-1: #ffffff;
-  --surface-2: #f5f7fa;
-  --surface-3: #e7edf2;
-  --overlay: rgb(11 16 21 / 0.45);
-  --line: #d3dce4;
-  --line-strong: #0b1015;
-  --outline: #0b1015;
-  --ink: #0b1015;
-  --ink-2: #3b4a56;
-  --ink-3: #5d6e7e;
-  --shadow-hard: #0b1015;
-  --shadow-soft: 0 18px 40px -20px rgb(11 16 21 / 0.35);
+  --surface-2: #f4f7f9;
+  --surface-3: #e3eaef;
+  --overlay: rgb(15 28 38 / 0.4);
+  --line: #d6e0e6;
+  --line-strong: #9fb0bc;
+  --outline: #0f1c26;
+  --ink: #0f1c26;
+  --ink-2: #3a4f5d;
+  --ink-3: #55697a;
+  --shadow-hard: #d2dce3;
+  --shadow-soft: 0 16px 36px -20px rgb(15 28 38 / 0.3);
+  --tint: 18%;
+  --lime-soft: color-mix(in oklab, var(--lime) var(--tint), var(--surface-1));
+  --lime-line: color-mix(in oklab, var(--lime) 45%, var(--surface-1));
 
-  --lime: #b8ea2e;
-  --lime-deep: #5f8a00;
-  --lime-ink: #142000;
-  --pink: #ff4f80;
-  --pink-deep: #b3204d;
-  --sky: #28b6ea;
-  --sky-deep: #0b76a1;
-  --sun: #ffbd2e;
-  --sun-deep: #a86b00;
-  --tangerine: #ff7a2b;
+  --lime-text: #4a6b00;
+  --sky-text: #0a6a92;
+  --sun-text: #855800;
+  --tangerine-text: #a8460b;
+  --pink-text: #bd2150;
+  --grape-text: #5a45cf;
 
-  --success: #138a46;
-  --success-bg: rgb(19 138 70 / 0.1);
-  --danger: #d42a3a;
-  --danger-bg: rgb(212 42 58 / 0.09);
-  --warning: #a86b00;
-  --warning-bg: rgb(255 189 46 / 0.18);
-  --info: #0b76a1;
-  --info-bg: rgb(40 182 234 / 0.12);
-
-  --accent-soft: rgb(184 234 46 / 0.22);
-
-  --code-bg: #fbfcfd;
-  --code-gutter: #9aa9b5;
-  --code-active-line: rgb(11 16 21 / 0.035);
-  --code-selection: rgb(40 182 234 / 0.25);
-  --tok-keyword: #c41d52;
-  --tok-control: #c41d52;
-  --tok-type: #0a74a0;
-  --tok-function: #8a5300;
-  --tok-string: #3b7a00;
-  --tok-number: #b34d0b;
-  --tok-bool: #b34d0b;
-  --tok-comment: #667581;
-  --tok-operator: #8b4a2d;
-  --tok-meta: #7136c9;
-  --tok-variable: #0b1015;
-  --tok-property: #0a5f86;
-  --tok-punctuation: #5a6b78;
-  --tok-escape: #b34d0b;
+  --code-bg: #f8fafc;
+  --code-gutter: #61737f;
+  --code-active-line: rgb(15 28 38 / 0.035);
+  --code-selection: rgb(60 200 245 / 0.25);
+  --tok-keyword: #bd2150;
+  --tok-control: #bd2150;
+  --tok-type: #0a6a92;
+  --tok-function: #7a5100;
+  --tok-string: #456300;
+  --tok-number: #a8460b;
+  --tok-bool: #a8460b;
+  --tok-comment: #617583;
+  --tok-operator: #8b3f5c;
+  --tok-meta: #5a45cf;
+  --tok-variable: #0f1c26;
+  --tok-property: #0b5f84;
+  --tok-punctuation: #55697a;
+  --tok-escape: #a8460b;
 }
 
 /* Contraste: maximum legibility, no decorative tints. */
 :root[data-theme='contraste'] {
   color-scheme: dark;
   --bg: #000000;
-  --bg-dots: transparent;
+  --bg-texture: none;
   --surface-1: #0a0a0a;
   --surface-2: #141414;
   --surface-3: #1f1f1f;
@@ -145,16 +172,19 @@
   --outline: #ffffff;
   --ink: #ffffff;
   --ink-2: #e6e6e6;
-  --ink-3: #bdbdbd;
+  --ink-3: #c4c4c4;
   --shadow-hard: #000000;
+  --tint: 14%;
   --lime: #d9ff5c;
-  --lime-deep: #9cc21f;
+  --lime-text: #d9ff5c;
   --sky: #5cd6ff;
+  --sky-text: #5cd6ff;
   --sun: #ffd84d;
+  --sun-text: #ffd84d;
+  --tangerine-text: #ffad75;
   --pink: #ff7aa2;
-  --success: #7dff9e;
-  --danger: #ff8080;
-  --warning: #ffd84d;
+  --pink-text: #ff9ab8;
+  --grape-text: #c9bfff;
   --code-bg: #000000;
   --code-gutter: #9a9a9a;
   --tok-keyword: #ff9ab0;
@@ -164,7 +194,7 @@
   --tok-string: #c8ff8a;
   --tok-number: #ffb98a;
   --tok-bool: #ffb98a;
-  --tok-comment: #b0b0b0;
+  --tok-comment: #b8b8b8;
   --tok-meta: #dcc2ff;
   --tok-variable: #ffffff;
   --tok-punctuation: #d0d0d0;
@@ -173,68 +203,75 @@
 /* Neón: unlockable theme for players who reach level 5 (see gamification/rewards.ts). */
 :root[data-theme='neon'] {
   color-scheme: dark;
-  --bg: #08070f;
-  --bg-dots: rgb(255 92 200 / 0.05);
-  --surface-1: #110f1d;
-  --surface-2: #181528;
-  --surface-3: #221d36;
-  --line: #2c2645;
+  --bg: #07060d;
+  --surface-1: #100e1b;
+  --surface-2: #171427;
+  --surface-3: #211c35;
+  --line: #2b2544;
   --line-strong: #463c6b;
-  --outline: #2c2645;
+  --outline: #463c6b;
   --ink: #f3efff;
   --ink-2: #bcb3dc;
-  --ink-3: #7c72a3;
+  --ink-3: #8f86b5;
   --lime: #5cffd0;
   --lime-deep: #1fae86;
   --lime-ink: #002a1f;
+  --lime-text: #5cffd0;
   --pink: #ff4fc8;
+  --pink-text: #ff7ad6;
   --sky: #4fd8ff;
+  --sky-text: #4fd8ff;
   --sun: #ffe14f;
-  --code-bg: #0c0a16;
+  --sun-text: #ffe14f;
+  --code-bg: #0b0915;
   --tok-keyword: #ff6ad5;
   --tok-control: #ff6ad5;
   --tok-type: #4fd8ff;
   --tok-function: #ffe14f;
   --tok-string: #5cffd0;
   --tok-number: #ff9f6b;
-  --tok-comment: #7e759f;
+  --tok-comment: #8a80ad;
   --tok-meta: #b98cff;
 }
 
 /* Bosque: unlockable calm green theme (Jardinero achievement). */
 :root[data-theme='bosque'] {
   color-scheme: dark;
-  --bg: #0b130f;
-  --bg-dots: rgb(180 255 200 / 0.035);
-  --surface-1: #111c16;
-  --surface-2: #17251d;
-  --surface-3: #1f3127;
-  --line: #24372c;
-  --line-strong: #39523f;
-  --outline: #24372c;
-  --ink: #e8f3ec;
-  --ink-2: #a9c2b2;
-  --ink-3: #6e8a78;
-  --code-bg: #0d1611;
-  --tok-keyword: #ff8f8f;
-  --tok-control: #ff8f8f;
+  --bg: #0d1712;
+  --surface-1: #13211a;
+  --surface-2: #192b21;
+  --surface-3: #213629;
+  --line: #26392e;
+  --line-strong: #3d5944;
+  --outline: #3d5944;
+  --ink: #e9f4ed;
+  --ink-2: #abc4b4;
+  --ink-3: #87a392;
+  --shadow-hard: #070d0a;
+  --code-bg: #0e1913;
+  --tok-keyword: #ff9a9a;
+  --tok-control: #ff9a9a;
   --tok-type: #7fd8c4;
   --tok-function: #f2d38a;
   --tok-string: #b6e388;
-  --tok-comment: #6b8775;
+  --tok-comment: #7d9a88;
 }
 
-/* Language worlds: each language gets its own accent so the UI tells you where you are. */
+/* Language worlds: each language gets its own petal so the UI tells you where you are. */
 [data-lang='c'] {
   --accent: var(--sky);
   --accent-deep: var(--sky-deep);
-  --accent-ink: var(--sky-ink, #00222e);
-  --accent-soft: color-mix(in srgb, var(--sky) 16%, transparent);
+  --accent-ink: var(--sky-ink);
+  --accent-text: var(--sky-text);
+  --accent-soft: var(--sky-soft);
+  --accent-line: var(--sky-line);
 }
 
 [data-lang='python'] {
   --accent: var(--sun);
   --accent-deep: var(--sun-deep);
-  --accent-ink: var(--sun-ink, #2b1d00);
-  --accent-soft: color-mix(in srgb, var(--sun) 18%, transparent);
+  --accent-ink: var(--sun-ink);
+  --accent-text: var(--sun-text);
+  --accent-soft: var(--sun-soft);
+  --accent-line: var(--sun-line);
 }

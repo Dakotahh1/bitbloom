@@ -42,27 +42,27 @@
     {
       icon: 'star',
       value: String(progress.xp),
-      label: `XP · nivel ${lvl.level} (${stage.name})`,
-      tone: 'var(--sun)',
+      label: `XP en total, nivel ${lvl.level} (${stage.name})`,
+      tone: 'c-sun',
     },
     {
       icon: 'fire',
       value: String(visibleStreak(progress.streak, today)),
-      label: `días de racha · mejor: ${progress.streak.best}`,
-      tone: 'var(--tangerine)',
+      label: `días de racha, tu mejor fue ${progress.streak.best}`,
+      tone: 'c-tangerine',
     },
     {
       icon: 'check-circle',
       value: String(totals.solved),
-      label: `ejercicios resueltos · ${totals.firstTry} a la primera`,
-      tone: 'var(--success)',
+      label: `ejercicios resueltos, ${totals.firstTry} a la primera`,
+      tone: 'c-lime',
     },
-    { icon: 'book-open-text', value: String(totals.lessons), label: 'lecciones leídas', tone: 'var(--sky)' },
+    { icon: 'book-open-text', value: String(totals.lessons), label: 'lecciones leídas', tone: 'c-sky' },
     {
       icon: 'timer',
       value: totals.minutes >= 120 ? `${Math.floor(totals.minutes / 60)} h` : `${totals.minutes} min`,
       label: 'de estudio activo',
-      tone: 'var(--pink)',
+      tone: 'c-grape',
     },
   ]);
 
@@ -102,8 +102,8 @@
 <div class="overview">
   <div class="tiles">
     {#each tiles as t (t.label)}
-      <div class="tile" style="--tone: {t.tone}">
-        <span class="ti"><Icon name={t.icon} size={20} /></span>
+      <div class="tile {t.tone}">
+        <span class="petal ti"><Icon name={t.icon} size={19} /></span>
         <strong>{t.value}</strong>
         <span class="muted">{t.label}</span>
       </div>
@@ -172,7 +172,7 @@
             <li class:due={r.due <= today}>
               <span class="rt">
                 <strong>{r.ex.title}</strong><span class="muted">
-                  Caja {r.box + 1} de 5 · {dueLabel(r.due)}
+                  Caja {r.box + 1} de 5, toca {dueLabel(r.due)}
                 </span>
               </span>
               <Button
@@ -219,32 +219,26 @@
     display: grid;
     gap: 4px;
     padding: 14px 16px;
-    border-radius: var(--r-lg);
-    border: var(--bw) solid var(--line);
-    background: var(--surface-1);
-    box-shadow: 0 3px 0 var(--shadow-hard);
+    border-radius: 20px;
+    background: var(--petal-soft);
   }
   .ti {
-    width: 34px;
-    height: 34px;
-    display: grid;
-    place-items: center;
-    border-radius: 10px;
-    color: var(--tone);
-    background: color-mix(in oklab, var(--tone) 16%, transparent);
+    width: 40px;
+    height: 40px;
+    margin: -2px 0 4px -3px;
   }
   .tile strong {
-    font: 800 var(--text-2xl) / 1.1 var(--font-display);
+    font: 900 var(--text-2xl) / 1.1 var(--font-display);
   }
   .tile .muted {
     font-size: var(--text-xs);
+    color: var(--ink-2);
   }
   .card {
     background: var(--surface-1);
-    border: var(--bw) solid var(--line);
-    border-radius: var(--r-xl);
+    border-radius: var(--r-lg);
     padding: var(--sp-5);
-    box-shadow: 0 4px 0 var(--shadow-hard);
+    box-shadow: 0 0 0 var(--bw) var(--line);
     min-width: 0;
   }
   .card header {
@@ -267,11 +261,9 @@
     gap: var(--sp-5);
   }
   .mod {
-    font: 700 var(--text-2xs) / 1 var(--font-mono);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-3);
-    margin: 12px 0 6px;
+    font: 800 var(--text-sm) / 1 var(--font-display);
+    color: var(--ink-2);
+    margin: 14px 0 8px;
   }
   .topics {
     list-style: none;
@@ -310,7 +302,7 @@
     background: var(--success);
   }
   .tp {
-    font: 700 var(--text-xs) / 1 var(--font-mono);
+    font: 700 var(--text-xs) / 1 var(--font-display);
     color: var(--ink-3);
     text-align: right;
   }
@@ -380,8 +372,8 @@
     align-items: baseline;
   }
   .amt {
-    font: 700 var(--text-sm) / 1 var(--font-mono);
-    color: var(--sun);
+    font: 700 var(--text-sm) / 1 var(--font-display);
+    color: var(--sun-text);
   }
   .why {
     color: var(--ink-2);
@@ -390,7 +382,7 @@
     white-space: nowrap;
   }
   .when {
-    font: 500 var(--text-2xs) / 1 var(--font-mono);
+    font: 700 var(--text-2xs) / 1 var(--font-display);
     color: var(--ink-3);
   }
   @media (max-width: 1050px) {

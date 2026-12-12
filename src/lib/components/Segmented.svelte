@@ -48,9 +48,8 @@
     flex-wrap: wrap;
     gap: 4px;
     padding: 4px;
-    border-radius: var(--r-md);
+    border-radius: 14px;
     background: var(--surface-3);
-    border: 1.5px solid var(--line);
   }
 
   button {
@@ -58,9 +57,10 @@
     align-items: center;
     gap: 0.4em;
     border: none;
-    border-radius: calc(var(--r-md) - 4px);
+    border-radius: 10px;
     background: transparent;
     color: var(--ink-2);
+    font-family: var(--font-display);
     font-weight: 700;
     transition:
       background-color var(--dur-2) var(--ease-out),
@@ -70,27 +70,24 @@
 
   .md button {
     height: 34px;
-    padding: 0 0.85rem;
+    padding: 0 0.9rem;
     font-size: var(--text-sm);
   }
 
   .sm button {
     height: 28px;
-    padding: 0 0.65rem;
+    padding: 0 0.7rem;
     font-size: var(--text-xs);
   }
 
   button:hover:not(:disabled):not(.active) {
     color: var(--ink);
-    background: var(--surface-2);
   }
 
   button.active {
     background: var(--surface-1);
-    color: var(--ink);
-    box-shadow:
-      0 0 0 1.5px var(--line-strong),
-      0 2px 0 var(--shadow-hard);
+    color: var(--accent-text);
+    box-shadow: 0 2px 0 var(--shadow-hard);
   }
 
   button:active:not(:disabled) {

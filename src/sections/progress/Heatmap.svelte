@@ -111,7 +111,7 @@
     display: grid;
     grid-template-rows: 16px repeat(7, 14px);
     row-gap: 4px;
-    font: 600 var(--text-2xs) / 14px var(--font-mono);
+    font: 700 var(--text-2xs) / 14px var(--font-display);
     color: var(--ink-3);
   }
   .days span:first-child {
@@ -127,7 +127,7 @@
     grid-auto-columns: 14px;
     column-gap: 4px;
     height: 12px;
-    font: 600 var(--text-2xs) / 12px var(--font-mono);
+    font: 700 var(--text-2xs) / 12px var(--font-display);
     color: var(--ink-3);
     white-space: nowrap;
   }
@@ -159,7 +159,7 @@
   }
   .cell.l4 {
     background: var(--accent);
-    border-color: var(--outline);
+    box-shadow: inset 0 -2px 0 var(--accent-deep);
   }
   .cell.future {
     opacity: 0.25;
@@ -181,6 +181,6 @@
     align-items: center;
     gap: 3px;
     color: var(--ink-3);
-    font-family: var(--font-mono);
+    font-family: var(--font-display);
   }
 </style>

@@ -43,7 +43,7 @@
 }
 
 .prose li::marker {
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 700;
 }
 
@@ -53,7 +53,7 @@
 }
 
 .prose a {
-  color: var(--accent);
+  color: var(--accent-text);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -70,7 +70,7 @@
 
 .prose hr {
   border: 0;
-  border-top: 2px dashed var(--line);
+  border-top: 2px dotted var(--line-strong);
   margin: 2em 0;
 }
 
@@ -103,12 +103,17 @@
   border-bottom: 0;
 }
 
+/* Callouts: a soft wash of the petal, and a small petal before the title. */
 .callout {
-  border: var(--bw) solid var(--callout, var(--sky));
-  border-left-width: 6px;
-  background: color-mix(in oklab, var(--callout, var(--sky)) 10%, var(--surface-1));
-  border-radius: var(--r-md);
-  padding: 12px 16px;
+  --c: var(--sky);
+  --c-deep: var(--sky-deep);
+  --c-text: var(--sky-text);
+  --c-soft: var(--sky-soft);
+  --c-line: var(--sky-line);
+  background: var(--c-soft);
+  box-shadow: inset 0 0 0 var(--bw) var(--c-line);
+  border-radius: 18px;
+  padding: 14px 18px;
 }
 
 .callout > * + * {
@@ -116,28 +121,51 @@
 }
 
 .callout-title {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: var(--text-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--callout, var(--sky));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 800 var(--text-md) / 1.2 var(--font-display);
+  color: var(--c-text);
 }
 
-.callout.note {
-  --callout: var(--sky);
+.callout-title::before {
+  content: '';
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 30%;
+  background: var(--c);
+  box-shadow: 0 2px 0 var(--c-deep);
+  rotate: 45deg;
 }
+
 .callout.tip {
-  --callout: var(--lime);
+  --c: var(--lime);
+  --c-deep: var(--lime-deep);
+  --c-text: var(--lime-text);
+  --c-soft: var(--lime-soft);
+  --c-line: var(--lime-line);
 }
 .callout.important {
-  --callout: var(--sun);
+  --c: var(--sun);
+  --c-deep: var(--sun-deep);
+  --c-text: var(--sun-text);
+  --c-soft: var(--sun-soft);
+  --c-line: var(--sun-line);
 }
 .callout.warning {
-  --callout: var(--tangerine);
+  --c: var(--tangerine);
+  --c-deep: var(--tangerine-deep);
+  --c-text: var(--tangerine-text);
+  --c-soft: var(--tangerine-soft);
+  --c-line: var(--tangerine-line);
 }
 .callout.caution {
-  --callout: var(--pink);
+  --c: var(--pink);
+  --c-deep: var(--pink-deep);
+  --c-text: var(--pink-text);
+  --c-soft: var(--pink-soft);
+  --c-line: var(--pink-line);
 }
 
 .prose .code-block,

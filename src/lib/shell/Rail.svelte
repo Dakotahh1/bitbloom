@@ -40,7 +40,7 @@
           onclick={() => go(it.id)}
           data-tour={it.id}
         >
-          <span class="ic"><Icon name={it.icon} size={22} /></span>
+          <span class="ic"><Icon name={it.icon} size={21} /></span>
           {#if expanded}<span class="lbl">{it.label}</span>{/if}
         </button>
       </li>
@@ -78,13 +78,15 @@
     </button>
     {#if expanded}
       <a class="signature" href="https://github.com/Dakotahh1" target="_blank" rel="noopener">
-        <Icon name="github-logo" size={14} /> hecho por <strong>Dakotahh1</strong>
+        <Icon name="github-logo" size={15} />
+        <span>hecho por <strong>Dakotahh1</strong></span>
       </a>
     {/if}
   </div>
 </nav>
 
 <style>
+  /* The rail takes a light wash of the current language's petal. */
   .rail {
     position: relative;
     z-index: var(--z-rail);
@@ -93,10 +95,12 @@
     gap: 14px;
     width: var(--rail-w);
     height: 100dvh;
-    padding: 14px 12px;
-    background: var(--surface-1);
-    border-right: var(--bw) solid var(--line);
-    transition: width var(--dur-3) var(--ease-out);
+    padding: 16px 12px 14px;
+    background: color-mix(in oklab, var(--accent) 7%, var(--surface-1));
+    box-shadow: inset -1px 0 0 color-mix(in oklab, var(--accent) 20%, var(--line));
+    transition:
+      width var(--dur-3) var(--ease-out),
+      background-color var(--dur-3);
   }
 
   .rail.expanded {
@@ -106,7 +110,7 @@
   .brand {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
     height: 40px;
     padding: 0 4px;
   }
@@ -118,30 +122,30 @@
 
   .word {
     font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 1.3rem;
-    letter-spacing: -0.03em;
+    font-weight: 900;
+    font-size: 1.42rem;
+    letter-spacing: -0.035em;
   }
 
   .items {
     list-style: none;
-    margin: 6px 0 0;
+    margin: 4px 0 0;
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 3px;
   }
 
   .item {
     position: relative;
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     width: 100%;
     height: 46px;
-    padding: 0 12px;
+    padding: 0 8px;
     border: none;
-    border-radius: var(--r-md);
+    border-radius: 14px;
     background: transparent;
     color: var(--ink-2);
     font-family: var(--font-display);
@@ -160,7 +164,7 @@
   }
 
   .item:hover {
-    background: var(--surface-2);
+    background: color-mix(in oklab, var(--accent) 10%, var(--surface-2));
     color: var(--ink);
   }
 
@@ -173,33 +177,40 @@
     color: var(--ink);
   }
 
-  .item.active::before {
-    content: '';
-    position: absolute;
-    left: -12px;
-    top: 9px;
-    bottom: 9px;
-    width: 5px;
-    border-radius: 0 6px 6px 0;
-    background: var(--accent);
-  }
-
-  .item.active .ic {
-    color: var(--accent);
-  }
-
-  :global([data-theme='dia']) .item.active .ic {
-    color: var(--accent-deep);
-  }
-
+  /* The current section's icon sits on a petal, like the logo. */
   .ic {
+    position: relative;
     display: grid;
     place-items: center;
+    width: 34px;
+    height: 34px;
+    flex: none;
+    isolation: isolate;
     transition: transform var(--dur-3) var(--ease-spring);
   }
 
-  .item:hover .ic {
-    transform: translateY(-1px) rotate(-6deg);
+  .ic::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    z-index: -1;
+    border-radius: 32%;
+    background: var(--accent);
+    box-shadow: 0 var(--base-sm) 0 var(--accent-deep);
+    transform: rotate(45deg) scale(0);
+    transition: transform var(--dur-3) var(--ease-spring);
+  }
+
+  .item.active .ic {
+    color: var(--accent-ink);
+  }
+
+  .item.active .ic::before {
+    transform: rotate(45deg) scale(1);
+  }
+
+  .item:hover:not(.active) .ic {
+    transform: translateY(-1px) rotate(-8deg);
   }
 
   .bottom {
@@ -221,23 +232,28 @@
   .signature {
     display: flex;
     align-items: center;
-    gap: 6px;
-    margin-top: 8px;
-    padding: 8px 12px;
-    border-radius: var(--r-md);
+    gap: 8px;
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 14px;
     font-size: var(--text-xs);
     color: var(--ink-3);
     text-decoration: none;
-    border: 1.5px dashed var(--line);
+    background: color-mix(in oklab, var(--pink) 10%, transparent);
+    transition:
+      background-color var(--dur-2),
+      color var(--dur-2);
   }
 
   .signature:hover {
     color: var(--ink);
-    border-color: var(--accent);
+    background: var(--pink-soft);
   }
 
   .signature strong {
-    color: var(--ink-2);
+    font-family: var(--font-display);
+    font-weight: 800;
+    color: var(--pink-text);
   }
 
   @media (max-width: 760px) {
@@ -249,8 +265,7 @@
       flex-direction: row;
       align-items: center;
       padding: 8px;
-      border-right: none;
-      border-top: var(--bw) solid var(--line);
+      box-shadow: inset 0 1px 0 color-mix(in oklab, var(--accent) 20%, var(--line));
     }
 
     .brand,
@@ -275,18 +290,12 @@
       padding: 0;
     }
 
-    .lbl {
-      display: none;
+    .item.active {
+      background: transparent;
     }
 
-    .item.active::before {
-      left: 25%;
-      right: 25%;
-      top: auto;
-      bottom: -8px;
-      width: auto;
-      height: 4px;
-      border-radius: 4px 4px 0 0;
+    .lbl {
+      display: none;
     }
   }
 </style>

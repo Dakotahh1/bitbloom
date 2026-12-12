@@ -101,10 +101,10 @@
     display: flex;
     flex-direction: column;
     background: var(--surface-1);
-    border: var(--bw) solid var(--outline);
     border-radius: var(--r-xl);
     box-shadow:
-      6px 6px 0 var(--shadow-hard),
+      0 0 0 var(--bw) var(--line),
+      0 var(--base-lg) 0 var(--shadow-hard),
       var(--shadow-soft);
     overflow: hidden;
   }
@@ -147,7 +147,6 @@
     justify-content: flex-end;
     gap: var(--sp-3);
     padding: var(--sp-4) var(--sp-6);
-    border-top: 1px solid var(--line);
     background: var(--surface-2);
   }
 </style>

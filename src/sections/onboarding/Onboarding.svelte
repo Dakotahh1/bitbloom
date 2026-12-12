@@ -148,7 +148,7 @@
               <li><Icon name="target" size={18} /> Ejercicios que se corrigen solos</li>
               <li><Icon name="plant" size={18} /> Un compañero que crece contigo</li>
             </ul>
-            <Button variant="primary" size="lg" iconRight="arrow-right" onclick={next}>Empezar</Button>
+            <Button variant="primary" size="lg" icon="plant" onclick={next}>Empezar</Button>
             <p class="muted small">Sin cuentas: todo se guarda en este equipo.</p>
           </div>
         {:else}
@@ -181,7 +181,7 @@
               <Button
                 variant="primary"
                 size="lg"
-                iconRight="arrow-right"
+                iconRight="caret-right"
                 type="submit"
                 disabled={!name.trim()}
               >
@@ -210,7 +210,7 @@
                 </span>
               </div>
             </div>
-            <Button variant="primary" size="lg" iconRight="arrow-right" onclick={next}>
+            <Button variant="primary" size="lg" iconRight="caret-right" onclick={next}>
               Continuar con {languages[lang].name}
             </Button>
           {:else if step === 3}
@@ -224,7 +224,7 @@
                 </button>
               {/each}
             </div>
-            <Button variant="primary" size="lg" iconRight="arrow-right" onclick={next}>Continuar</Button>
+            <Button variant="primary" size="lg" iconRight="caret-right" onclick={next}>Continuar</Button>
           {:else}
             <div class="growth">
               {#each STAGES as s, i (s.index)}
@@ -269,13 +269,9 @@
     place-items: center;
     overflow: auto;
     padding: var(--sp-6);
-    background:
-      radial-gradient(
-        60% 50% at 50% 0%,
-        color-mix(in oklab, var(--accent) 18%, transparent),
-        transparent 70%
-      ),
-      var(--bg);
+    background-color: var(--bg);
+    background-image: var(--bg-texture);
+    background-size: 180px;
   }
   .glyphs {
     position: absolute;
@@ -285,11 +281,29 @@
   }
   .glyphs span {
     position: absolute;
-    font: 700 22px / 1 var(--font-mono);
-    color: color-mix(in oklab, var(--accent) 40%, transparent);
-    opacity: 0.35;
+    font: 700 24px / 1 var(--font-mono);
+    color: var(--g, var(--accent));
+    opacity: 0.55;
     animation: drift 9s ease-in-out infinite;
     animation-delay: calc(var(--i) * -0.8s);
+  }
+  .glyphs span:nth-child(6n + 1) {
+    --g: var(--lime);
+  }
+  .glyphs span:nth-child(6n + 2) {
+    --g: var(--sky);
+  }
+  .glyphs span:nth-child(6n + 3) {
+    --g: var(--sun);
+  }
+  .glyphs span:nth-child(6n + 4) {
+    --g: var(--tangerine);
+  }
+  .glyphs span:nth-child(6n + 5) {
+    --g: var(--pink);
+  }
+  .glyphs span:nth-child(6n) {
+    --g: var(--grape);
   }
   @keyframes drift {
     50% {
@@ -334,6 +348,7 @@
   }
   .dots span.on {
     background: var(--accent);
+    box-shadow: inset 0 -2px 0 var(--accent-deep);
   }
   .step {
     display: grid;
@@ -347,9 +362,10 @@
     gap: 14px;
   }
   .welcome h1 {
-    font-size: 64px;
+    font-size: 68px;
+    font-weight: 900;
     line-height: 1;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
   }
   .tagline {
     font-size: var(--text-xl);
@@ -370,7 +386,7 @@
     color: var(--ink-2);
   }
   .pitch :global(svg) {
-    color: var(--accent);
+    color: var(--accent-text);
   }
   .small {
     font-size: var(--text-xs);
@@ -388,23 +404,21 @@
     position: relative;
     flex: 1;
     background: var(--surface-1);
-    border: var(--bw) solid var(--outline);
     border-radius: 22px;
     padding: 16px 18px;
-    box-shadow: 0 5px 0 var(--shadow-hard);
+    box-shadow: 0 var(--base-md) 0 var(--shadow-hard);
     font-size: var(--text-lg);
     line-height: 1.45;
   }
   .bubble::before {
     content: '';
     position: absolute;
-    left: -12px;
+    left: -9px;
     top: 50%;
     width: 20px;
     height: 20px;
+    border-radius: 4px;
     background: var(--surface-1);
-    border-left: var(--bw) solid var(--outline);
-    border-bottom: var(--bw) solid var(--outline);
     transform: translateY(-50%) rotate(45deg);
   }
   .ghost {
@@ -441,24 +455,28 @@
     align-items: center;
     gap: 14px;
     padding: 14px 16px;
-    border-radius: var(--r-lg);
-    border: var(--bw) solid var(--line);
+    border-radius: 20px;
     background: var(--surface-1);
     text-align: left;
+    box-shadow:
+      inset 0 0 0 var(--bw) var(--line),
+      0 var(--base-sm) 0 var(--line);
     transition:
       transform var(--dur-1) var(--ease-out),
-      border-color var(--dur-1);
+      box-shadow var(--dur-1);
   }
   button.lang:hover {
     transform: translateY(-2px);
-    border-color: var(--line-strong);
   }
   .lang.on {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 4px var(--accent-soft);
+    background: var(--accent-soft);
+    box-shadow:
+      inset 0 0 0 2px var(--accent),
+      0 var(--base-sm) 0 var(--accent-deep);
   }
   .lang.soon {
-    border-style: dashed;
+    background: transparent;
+    box-shadow: inset 0 0 0 var(--bw) var(--line);
     color: var(--ink-3);
   }
   .badge {
@@ -467,17 +485,19 @@
     border-radius: 14px;
     display: grid;
     place-items: center;
-    font: 800 var(--text-lg) / 1 var(--font-mono);
+    font: 800 var(--text-lg) / 1 var(--font-display);
     background: var(--surface-3);
     flex: none;
   }
   .lang[data-lang='c'] .badge {
     background: var(--sky);
-    color: #0b1015;
+    color: var(--sky-ink);
+    box-shadow: inset 0 -3px 0 var(--sky-deep);
   }
   .lang[data-lang='python'] .badge {
     background: var(--sun);
-    color: #0b1015;
+    color: var(--sun-ink);
+    box-shadow: inset 0 -3px 0 var(--sun-deep);
   }
   .lt {
     flex: 1;
@@ -487,7 +507,7 @@
     font: 800 var(--text-xl) / 1.1 var(--font-display);
   }
   .course {
-    font: 600 var(--text-xs) / 1.5 var(--font-mono);
+    font: 700 var(--text-xs) / 1.5 var(--font-display);
     color: var(--ink-3);
   }
   .lt .muted {
@@ -504,8 +524,9 @@
   }
   .on .check {
     background: var(--accent);
-    border-color: var(--outline);
-    color: var(--accent-ink, #0b1015);
+    border-color: transparent;
+    color: var(--accent-ink);
+    box-shadow: inset 0 -2px 0 var(--accent-deep);
   }
   .goals {
     width: 100%;
@@ -518,27 +539,31 @@
     justify-items: start;
     gap: 4px;
     padding: 16px;
-    border-radius: var(--r-lg);
-    border: var(--bw) solid var(--line);
+    border-radius: 20px;
     background: var(--surface-1);
     text-align: left;
+    box-shadow:
+      inset 0 0 0 var(--bw) var(--line),
+      0 var(--base-sm) 0 var(--line);
   }
   .goal :global(svg) {
-    color: var(--accent);
+    color: var(--accent-text);
   }
   .goal strong {
     font: 800 var(--text-lg) / 1.1 var(--font-display);
   }
   .goal .xp {
-    font: 700 var(--text-sm) / 1 var(--font-mono);
-    color: var(--sun);
+    font: 800 var(--text-sm) / 1 var(--font-display);
+    color: var(--lime-text);
   }
   .goal .muted {
     font-size: var(--text-sm);
   }
   .goal.on {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 4px var(--accent-soft);
+    background: var(--accent-soft);
+    box-shadow:
+      inset 0 0 0 2px var(--accent),
+      0 var(--base-sm) 0 var(--accent-deep);
   }
   .growth {
     display: flex;
@@ -577,14 +602,31 @@
     gap: 12px;
     align-items: center;
     padding: 10px 14px;
-    border-radius: var(--r-md);
+    border-radius: 16px;
     background: var(--surface-1);
-    border: var(--bw) solid var(--line);
     color: var(--ink-2);
   }
   .tour :global(svg) {
-    color: var(--accent);
+    color: var(--t, var(--accent-text));
     flex: none;
+  }
+  .tour li:nth-child(6n + 1) {
+    --t: var(--grape-text);
+  }
+  .tour li:nth-child(6n + 2) {
+    --t: var(--tangerine-text);
+  }
+  .tour li:nth-child(6n + 3) {
+    --t: var(--sun-text);
+  }
+  .tour li:nth-child(6n + 4) {
+    --t: var(--pink-text);
+  }
+  .tour li:nth-child(6n + 5) {
+    --t: var(--lime-text);
+  }
+  .tour li:nth-child(6n) {
+    --t: var(--sky-text);
   }
   .tour b {
     color: var(--ink);

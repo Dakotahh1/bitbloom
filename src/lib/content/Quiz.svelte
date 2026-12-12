@@ -92,7 +92,7 @@
     animation: shake 0.35s;
   }
   .letter {
-    font: 800 var(--text-xs) / 1 var(--font-mono);
+    font: 800 var(--text-xs) / 1 var(--font-display);
     width: 24px;
     height: 24px;
     display: grid;
@@ -114,7 +114,7 @@
     justify-self: start;
     font-size: var(--text-xs);
     font-weight: 700;
-    color: var(--accent);
+    color: var(--accent-text);
     text-decoration: underline;
   }
   @keyframes shake {
