@@ -1,4 +1,13 @@
 /*
+ * Ligatures turn `<=` into `≤`, which misleads people who are learning what to type.
+ * They are off unless the user enables them in settings.
+ */
+:root[data-ligatures='off'] :is(code, pre, kbd, .cm-editor, .cm-content) {
+  font-variant-ligatures: none;
+  font-feature-settings: 'calt' 0, 'liga' 0;
+}
+
+/*
  * Token classes produced by @lezer/highlight's classHighlighter. The same classes are
  * used by the live editor and by statically highlighted lesson code, so both always match.
  */

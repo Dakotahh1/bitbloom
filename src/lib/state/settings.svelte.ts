@@ -24,6 +24,7 @@ export interface Settings {
     autoClose: boolean;
     highlightLine: boolean;
     liveCheck: boolean;
+    ligatures: boolean;
   };
   companion: {
     enabled: boolean;
@@ -72,6 +73,7 @@ export const defaultSettings = (): Settings => ({
     autoClose: true,
     highlightLine: true,
     liveCheck: true,
+    ligatures: false,
   },
   companion: {
     enabled: true,
@@ -137,6 +139,7 @@ export function applySettings(s: Settings = settings) {
   root.dataset.theme = theme;
   root.dataset.density = s.density;
   root.dataset.texture = s.texture ? 'on' : 'off';
+  root.dataset.ligatures = s.editor.ligatures ? 'on' : 'off';
   if (s.motion === 'auto') delete root.dataset.motion;
   else root.dataset.motion = s.motion;
   root.style.setProperty('--ui-scale', String(s.uiScale));
