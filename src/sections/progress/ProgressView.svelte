@@ -9,7 +9,6 @@
 
   interface Props {
     lang: LangId;
-    active?: boolean;
   }
   let { lang }: Props = $props();
 

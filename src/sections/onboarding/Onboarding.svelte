@@ -90,8 +90,17 @@
     setTimeout(() => say(`Esta es tu base, ${name.trim()}. Si me necesitas, haz clic en mí.`, 'wave', 3), 1200);
   }
 
+  // `autofocus` is skipped while the previous step's button still holds focus during its
+  // outro, so the field is focused once the step has appeared.
+  function focusSoon(el: HTMLElement) {
+    const t = setTimeout(() => el.focus(), 250);
+    return { destroy: () => clearTimeout(t) };
+  }
+
   function onkey(e: KeyboardEvent) {
-    if (e.key === 'Enter' && !(e.target instanceof HTMLButtonElement)) next();
+    // Buttons and the name form handle Enter themselves; this covers the other steps.
+    const t = e.target;
+    if (e.key === 'Enter' && !(t instanceof HTMLButtonElement) && !(t instanceof HTMLInputElement)) next();
   }
 </script>
 
@@ -142,8 +151,7 @@
           {#if step === 1}
             <form class="form" onsubmit={(e) => { e.preventDefault(); next(); }}>
               <label for="ob-name">Tu nombre o apodo</label>
-              <!-- svelte-ignore a11y_autofocus -->
-              <input id="ob-name" bind:value={name} maxlength="24" placeholder="Por ejemplo, Cami" autofocus autocomplete="given-name" />
+              <input id="ob-name" bind:value={name} maxlength="24" placeholder="Por ejemplo, Cami" autocomplete="given-name" use:focusSoon />
               <Button variant="primary" size="lg" iconRight="arrow-right" type="submit" disabled={!name.trim()}>Continuar</Button>
             </form>
           {:else if step === 2}
