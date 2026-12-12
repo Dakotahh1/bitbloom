@@ -6,6 +6,15 @@ Todos los cambios relevantes del proyecto se registran aquí. El formato sigue
 
 ## [Sin publicar]
 
+## [1.0.1] - 2026-12-12
+
+Versión de mantenimiento: la app funciona igual.
+
+### Cambiado
+
+- Las acciones de GitHub que revisan y publican el proyecto pasan a sus versiones más recientes.
+- Dependabot deja de proponer TypeScript 7, que `typescript-eslint` todavía no soporta.
+
 ## [1.0.0] - 2026-12-12
 
 Primera versión pública.
@@ -37,5 +46,6 @@ Primera versión pública.
 - Aplicación instalable que funciona sin conexión, con aviso cuando hay una versión nueva.
 - La interfaz carga unos 84 kB comprimidos al inicio; el resto se descarga a medida que se usa.
 
-[Sin publicar]: https://github.com/Dakotahh1/bitbloom/compare/v1.0.0...HEAD
+[Sin publicar]: https://github.com/Dakotahh1/bitbloom/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/Dakotahh1/bitbloom/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/Dakotahh1/bitbloom/releases/tag/v1.0.0
