@@ -102,6 +102,8 @@
   .splash {
     position: fixed;
     inset: 0;
+    z-index: 100;
+    pointer-events: none;
     display: grid;
     place-content: center;
     justify-items: center;
