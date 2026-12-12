@@ -7,9 +7,11 @@ import './styles/prose.css';
 import { mount } from 'svelte';
 import App from './App.svelte';
 import { initPwa } from '$lib/pwa';
+import { initInstall } from '$lib/install.svelte';
 
 const app = mount(App, { target: document.getElementById('app')! });
 initPwa();
+initInstall();
 
 console.info(
   `%cbitbloom%c v${__APP_VERSION__}, hecho por Dakotahh1: https://github.com/Dakotahh1/bitbloom`,
