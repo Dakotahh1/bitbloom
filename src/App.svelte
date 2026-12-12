@@ -1,9 +1,100 @@
 <script lang="ts">
-  const year = new Date().getFullYear();
+  import { onMount } from 'svelte';
+  import { fade } from 'svelte/transition';
+  import Rail from '$lib/shell/Rail.svelte';
+  import Topbar from '$lib/shell/Topbar.svelte';
+  import World from '$lib/shell/World.svelte';
+  import Toaster from '$lib/components/Toaster.svelte';
+  import Logo from '$lib/brand/Logo.svelte';
+  import { initSettings, settings } from '$lib/state/settings.svelte';
+  import { initNav, nav, mounted } from '$lib/state/nav.svelte';
+  import { initProgressPersistence, loadProgress } from '$lib/state/progress.svelte';
+  import { loadDrafts } from '$lib/state/drafts';
+  import { emit } from '$lib/events';
+  import Settings from '$sections/settings/Settings.svelte';
+  import About from '$sections/about/About.svelte';
+  import Onboarding from '$sections/onboarding/Onboarding.svelte';
+
+  initSettings();
+  initNav();
+  initProgressPersistence();
+
+  let ready = $state(false);
+
+  onMount(async () => {
+    const started = performance.now();
+    await Promise.all([loadProgress(), loadDrafts()]);
+    // Keep the splash visible just long enough to avoid a flash on fast machines.
+    const wait = Math.max(0, 450 - (performance.now() - started));
+    setTimeout(() => {
+      ready = true;
+      emit('app:ready', { firstRun: !settings.profile.onboarded });
+    }, wait);
+  });
 </script>
 
-<main>
-  <h1>Bitbloom</h1>
-  <p>Aprende C y Python, un bit a la vez.</p>
-  <small>&copy; {year} Dakotahh1</small>
-</main>
+{#if !ready}
+  <div class="splash" out:fade={{ duration: 220 }}>
+    <Logo size={92} animated />
+    <p class="eyebrow">bitbloom</p>
+  </div>
+{:else if !settings.profile.onboarded}
+  <Onboarding />
+{:else}
+  <div class="app" data-lang={nav.lang} in:fade={{ duration: 260 }}>
+    <Rail />
+    <div class="column">
+      <Topbar />
+      <main class="main">
+        {#each mounted.worlds as lang (lang)}
+          <World {lang} />
+        {/each}
+        {#if nav.global === 'ajustes'}
+          <Settings />
+        {:else if nav.global === 'acerca'}
+          <About />
+        {/if}
+      </main>
+    </div>
+  </div>
+{/if}
+
+<Toaster />
+
+<style>
+  .splash {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 18px;
+    background: var(--bg);
+  }
+
+  .app {
+    display: flex;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .column {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .main {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    view-transition-name: main-view;
+  }
+
+  @media (max-width: 760px) {
+    .main {
+      padding-bottom: 68px;
+    }
+  }
+</style>
