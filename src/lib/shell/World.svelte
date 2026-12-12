@@ -1,14 +1,10 @@
 <script lang="ts">
-  // One language "world". Each section is mounted the first time it is visited and then only
-  // hidden, so editors, scroll positions and half-written code survive every tab switch.
+  // One language "world". Each section is loaded and mounted the first time it is visited and
+  // then only hidden, so editors, scroll positions and half-written code survive every tab switch.
   import type { LangId } from '$lib/content/types';
   import { nav, mounted, SECTIONS } from '$lib/state/nav.svelte';
+  import Deferred from '$lib/components/Deferred.svelte';
   import Home from '$sections/home/Home.svelte';
-  import Learn from '$sections/learn/Learn.svelte';
-  import Practice from '$sections/practice/Practice.svelte';
-  import Challenges from '$sections/challenges/Challenges.svelte';
-  import Games from '$sections/games/Games.svelte';
-  import ProgressView from '$sections/progress/ProgressView.svelte';
 
   interface Props {
     lang: LangId;
@@ -26,15 +22,25 @@
         {#if s === 'inicio'}
           <Home {lang} />
         {:else if s === 'aprender'}
-          <Learn {lang} active={visible && current === s} />
+          <Deferred load={() => import('$sections/learn/Learn.svelte')}>
+            {#snippet children(Learn)}<Learn {lang} active={visible && current === s} />{/snippet}
+          </Deferred>
         {:else if s === 'practicar'}
-          <Practice {lang} active={visible && current === s} />
+          <Deferred load={() => import('$sections/practice/Practice.svelte')}>
+            {#snippet children(Practice)}<Practice {lang} active={visible && current === s} />{/snippet}
+          </Deferred>
         {:else if s === 'desafios'}
-          <Challenges {lang} active={visible && current === s} />
+          <Deferred load={() => import('$sections/challenges/Challenges.svelte')}>
+            {#snippet children(Challenges)}<Challenges {lang} active={visible && current === s} />{/snippet}
+          </Deferred>
         {:else if s === 'juegos'}
-          <Games {lang} active={visible && current === s} />
+          <Deferred load={() => import('$sections/games/Games.svelte')}>
+            {#snippet children(Games)}<Games {lang} active={visible && current === s} />{/snippet}
+          </Deferred>
         {:else if s === 'progreso'}
-          <ProgressView {lang} />
+          <Deferred load={() => import('$sections/progress/ProgressView.svelte')}>
+            {#snippet children(ProgressView)}<ProgressView {lang} />{/snippet}
+          </Deferred>
         {/if}
       </div>
     {/if}

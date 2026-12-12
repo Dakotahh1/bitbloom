@@ -20,9 +20,7 @@
   import { on } from '$lib/events';
   import Companion from '$lib/companion/Companion.svelte';
   import Celebrations from '$lib/shell/Celebrations.svelte';
-  import Settings from '$sections/settings/Settings.svelte';
-  import About from '$sections/about/About.svelte';
-  import Onboarding from '$sections/onboarding/Onboarding.svelte';
+  import Deferred from '$lib/components/Deferred.svelte';
 
   initSettings();
   initNav();
@@ -74,7 +72,9 @@
     <p class="eyebrow">bitbloom</p>
   </div>
 {:else if !settings.profile.onboarded}
-  <Onboarding />
+  <Deferred load={() => import('$sections/onboarding/Onboarding.svelte')}>
+    {#snippet children(Onboarding)}<Onboarding />{/snippet}
+  </Deferred>
 {:else}
   <div class="app" data-lang={nav.lang} in:fade={{ duration: 260 }}>
     <Rail />
@@ -85,9 +85,13 @@
           <World {lang} />
         {/each}
         {#if nav.global === 'ajustes'}
-          <Settings />
+          <Deferred load={() => import('$sections/settings/Settings.svelte')}>
+            {#snippet children(Settings)}<Settings />{/snippet}
+          </Deferred>
         {:else if nav.global === 'acerca'}
-          <About />
+          <Deferred load={() => import('$sections/about/About.svelte')}>
+            {#snippet children(About)}<About />{/snippet}
+          </Deferred>
         {/if}
       </main>
     </div>
