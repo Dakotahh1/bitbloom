@@ -1,0 +1,3 @@
+title: Archivos
+summary: Leer y escribir archivos de texto con fopen, fscanf, fgets, fprintf y fclose.
+icon: file-code
