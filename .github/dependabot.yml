@@ -19,6 +19,9 @@ updates:
       # Pinned on purpose: it must match CLANG_VERSION in src/lib/runtimes/c/flags.js, which the app
       # loads from the CDN. Update both together.
       - dependency-name: '@yowasp/clang'
+      # TypeScript 7 (the native compiler) is not supported yet by svelte-check and typescript-eslint.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
 
   - package-ecosystem: github-actions
     directory: /
