@@ -1,0 +1,3 @@
+title: Registros con texto
+summary: Arreglos dinámicos de structs con cadenas, ordenados con strcmp y consultados con bsearch.
+icon: address-book

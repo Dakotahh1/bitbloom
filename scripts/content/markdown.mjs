@@ -1,0 +1,146 @@
+// Markdown -> HTML for lessons and statements, rendered at build time.
+// - Code blocks are highlighted with the same Lezer parsers the editor uses.
+// - ```c run / ```python run blocks become runnable snippets (hydrated in the app).
+// - ```quiz blocks become quick check questions.
+// - GitHub style alerts (> [!TIP]) become callouts.
+import { Marked } from 'marked';
+import * as yaml from 'js-yaml';
+import { highlightCode, classHighlighter } from '@lezer/highlight';
+import { parser as cppParser } from '@lezer/cpp';
+import { parser as pythonParser } from '@lezer/python';
+
+const PARSERS = { c: cppParser, cpp: cppParser, python: pythonParser, py: pythonParser };
+
+export function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+export function highlight(code, lang) {
+  const parser = PARSERS[lang];
+  if (!parser) return escapeHtml(code);
+  let out = '';
+  highlightCode(
+    code,
+    parser.parse(code),
+    classHighlighter,
+    (text, classes) => {
+      out += classes ? `<span class="${classes}">${escapeHtml(text)}</span>` : escapeHtml(text);
+    },
+    () => {
+      out += '\n';
+    },
+  );
+  return out;
+}
+
+const ALERTS = {
+  NOTE: { cls: 'note', title: 'Nota' },
+  TIP: { cls: 'tip', title: 'Consejo' },
+  IMPORTANT: { cls: 'important', title: 'Importante' },
+  WARNING: { cls: 'warning', title: 'Cuidado' },
+  CAUTION: { cls: 'caution', title: 'Error común' },
+};
+
+/** Turns GitHub style alerts (> [!TIP]) into <aside> blocks whose body is still Markdown. */
+function preprocessAlerts(md) {
+  const lines = md.split('\n');
+  const out = [];
+  for (let i = 0; i < lines.length; i++) {
+    const m = lines[i].match(/^>\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*(.*)$/);
+    if (!m) {
+      out.push(lines[i]);
+      continue;
+    }
+    const alert = ALERTS[m[1]];
+    const body = m[2] ? [m[2]] : [];
+    while (i + 1 < lines.length && /^>/.test(lines[i + 1])) body.push(lines[++i].replace(/^>\s?/, ''));
+    out.push(`<aside class="callout ${alert.cls}">`, `<p class="callout-title">${alert.title}</p>`, '', ...body, '', '</aside>', '');
+  }
+  return out.join('\n');
+}
+
+function slug(text) {
+  return text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/<[^>]+>/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+export function createRenderer(defaultLang) {
+  const marked = new Marked({ gfm: true, breaks: false });
+
+  marked.use({
+    renderer: {
+      code({ text, lang }) {
+        const info = (lang || '').trim().split(/\s+/);
+        const language = info[0] || defaultLang;
+        const flags = new Set(info.slice(1));
+
+        if (language === 'quiz') {
+          let data;
+          try {
+            data = yaml.load(text);
+          } catch (e) {
+            throw new Error(`quiz YAML inválido: ${e.message}`, { cause: e });
+          }
+          return `<div class="quiz" data-quiz="${escapeHtml(JSON.stringify(data))}"></div>\n`;
+        }
+
+        if (language === 'output' || language === 'text' || language === 'console') {
+          const label = language === 'output' ? 'Salida' : language === 'console' ? 'Consola' : '';
+          return `<div class="code-block plain ${language}">${label ? `<span class="code-lang">${label}</span>` : ''}<pre><code>${escapeHtml(text)}</code></pre></div>\n`;
+        }
+
+        if (flags.has('run')) {
+          return `<div class="runnable" data-lang="${escapeHtml(language)}" data-code="${escapeHtml(text)}"><pre><code>${highlight(text, language)}</code></pre></div>\n`;
+        }
+
+        const name = language === 'c' ? 'C' : language === 'python' || language === 'py' ? 'Python' : language;
+        return `<div class="code-block"><span class="code-lang">${escapeHtml(name)}</span><pre><code>${highlight(text, language)}</code></pre></div>\n`;
+      },
+
+      heading({ tokens, depth }) {
+        const text = this.parser.parseInline(tokens);
+        const id = slug(text);
+        return `<h${depth} id="${id}">${text}</h${depth}>\n`;
+      },
+
+      table(token) {
+        let header = '';
+        for (const cell of token.header) header += `<th>${this.parser.parseInline(cell.tokens)}</th>`;
+        let body = '';
+        for (const row of token.rows) {
+          body += '<tr>';
+          for (const cell of row) body += `<td>${this.parser.parseInline(cell.tokens)}</td>`;
+          body += '</tr>';
+        }
+        return `<div class="table-wrap"><table><thead><tr>${header}</tr></thead><tbody>${body}</tbody></table></div>\n`;
+      },
+    },
+  });
+
+  return {
+    render(md) {
+      return marked.parse(preprocessAlerts(md));
+    },
+  };
+}
+
+/** Very small HTML to text conversion for search indexes. */
+export function toText(html) {
+  return html
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ')
+    .trim();
+}

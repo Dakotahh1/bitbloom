@@ -1,0 +1,3 @@
+title: Cadenas
+summary: Texto en C como arreglos de char terminados en cero, lectura con fgets y las funciones de string.h y ctype.h.
+icon: text-aa

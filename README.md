@@ -1,10 +1,140 @@
-# Bitbloom
+<p align="center">
+  <img src="public/social-card.png" alt="Bitbloom: aprende C y Python, un bit a la vez" width="820" />
+</p>
 
-Aprende C y Python, un bit a la vez.
+<p align="center">
+  <a href="https://dakotahh1.github.io/bitbloom/"><strong>Abrir Bitbloom</strong></a>
+  ·
+  <a href="docs/CONTENT_GUIDE.md">Escribir contenido</a>
+  ·
+  <a href="CONTRIBUTING.md">Contribuir</a>
+  ·
+  <a href="CHANGELOG.md">Cambios</a>
+</p>
 
-Bitbloom es una plataforma de estudio para los cursos introductorios de programación: lecciones, ejercicios
-corregidos automáticamente, desafíos con tiempo y minijuegos, todo dentro del navegador.
+<p align="center">
+  <a href="https://github.com/Dakotahh1/bitbloom/actions/workflows/ci.yml"><img src="https://github.com/Dakotahh1/bitbloom/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/Dakotahh1/bitbloom/actions/workflows/deploy.yml"><img src="https://github.com/Dakotahh1/bitbloom/actions/workflows/deploy.yml/badge.svg" alt="Publicación" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-c6f24e" alt="Licencia MIT" /></a>
+</p>
 
-> El proyecto está en desarrollo activo. La documentación completa llegará con la primera versión.
+Bitbloom es una plataforma para aprender a programar en **C** y **Python**, pensada para los primeros ramos
+de programación de la universidad: Fundamentos de Programación (C) y Fundamentos de Algoritmos (Python). Los
+programas se compilan y ejecutan en tu propio equipo, dentro del navegador, con Clang y CPython compilados a
+WebAssembly. No hay servidores, cuentas ni anuncios: tu progreso vive en tu navegador.
 
-Hecho por [Dakotahh1](https://github.com/Dakotahh1).
+**Lenguajes disponibles:** Python, C, más lenguajes próximamente...
+
+## Qué incluye
+
+| Sección       | Contenido                                                                                                                                                                                                   |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Aprender**  | 47 lecciones paso a paso en 28 temas, con ejemplos que se editan y ejecutan en la misma página, preguntas rápidas y avisos sobre los errores más comunes.                                                     |
+| **Practicar** | 104 ejercicios con corrección automática (casos visibles y ocultos), pistas que se desbloquean de a poco, solución y explicación. Los errores se marcan en la línea exacta y se explican en español.         |
+| **Desafíos**  | 10 controles y certámenes con tiempo, con el formato de las evaluaciones del semestre, más un modo examen dentro de cada ejercicio.                                                                           |
+| **Juegos**    | Predice la salida, Caza el bug, Ordena el código (problemas de Parsons) y Teclado veloz, con récords propios.                                                                                                |
+| **Progreso**  | XP, niveles, racha diaria, 29 logros, mapa de actividad y una agenda para planificar controles, certámenes y entregas.                                                                                       |
+| **Pip**       | Un compañero que te acompaña en toda la app: explica cada sección, da pistas cuando te atascas, recuerda tomar pausas y celebra tus avances con una voz sintetizada. Su nombre, aspecto y personalidad se pueden cambiar. |
+| **Ajustes**   | Cinco temas (incluido uno de alto contraste) o el del sistema, escala y densidad de la interfaz, animaciones, fuente y tamaño del código, ligaduras, sonido y respaldo del progreso.                                           |
+
+Bitbloom se puede instalar como aplicación en el computador o el celular y funciona sin conexión: una vez que
+ejecutaste código en un lenguaje, su compilador queda guardado.
+
+## Cómo funciona
+
+| Pieza                 | Tecnología                                                                                       |
+| --------------------- | ------------------------------------------------------------------------------------------------ |
+| Interfaz              | [Svelte 5](https://svelte.dev), TypeScript y [Vite](https://vite.dev)                            |
+| Editor                | [CodeMirror 6](https://codemirror.net) con diagnósticos en vivo                                  |
+| C                     | Clang 22 de [YoWASP](https://yowasp.org) en un Web Worker; los programas corren sobre WASI        |
+| Python                | [Pyodide](https://pyodide.org) (CPython 3.14) en un Web Worker                                    |
+| Contenido             | Markdown con bloques YAML, validado con los compiladores reales y empaquetado por tema            |
+| Datos del estudiante  | IndexedDB y localStorage, con exportación e importación en JSON                                   |
+| Sin conexión          | Service worker propio, generado en cada build                                                     |
+
+Algunas decisiones para que la app sea liviana:
+
+- La carga inicial pesa unos 84 kB comprimidos. El editor, los juegos y cada tema del curso se descargan
+  recién cuando se abren.
+- Los compiladores se descargan solo la primera vez que ejecutas código (cerca de 22 MB para C y 6 MB para
+  Python) y se pueden liberar desde Ajustes.
+- Cada lenguaje corre en su propio worker, que se cierra tras 10 minutos sin uso para devolver la memoria.
+- Los programas de los estudiantes tienen límites de tiempo y de salida, así que un ciclo infinito no
+  congela la página.
+
+El detalle está en [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), el sistema visual en
+[docs/DESIGN.md](docs/DESIGN.md) y el porqué de cada elección, con fuentes, en
+[docs/RESEARCH.md](docs/RESEARCH.md).
+
+## Desarrollo
+
+Necesitas [Node.js](https://nodejs.org) 22.13 o superior y, para validar el contenido, Python 3.
+
+```bash
+git clone https://github.com/Dakotahh1/bitbloom.git
+cd bitbloom
+npm install
+npm run dev
+```
+
+| Comando                 | Qué hace                                                                    |
+| ----------------------- | --------------------------------------------------------------------------- |
+| `npm run dev`           | Servidor de desarrollo en `http://localhost:5173`, con recarga del contenido |
+| `npm run build`         | Build de producción en `dist/`, con el service worker                       |
+| `npm run preview`       | Sirve el build de producción para probarlo                                  |
+| `npm run check`         | Revisión de tipos con `svelte-check`                                        |
+| `npm run lint`          | ESLint                                                                      |
+| `npm run format`        | Formatea con Prettier                                                       |
+| `npm test`              | Pruebas unitarias con Vitest                                                |
+| `npm run content:check` | Compila y ejecuta cada solución del curso contra sus casos de prueba         |
+| `npm run content:build` | Regenera el contenido empaquetado en `src/generated/`                       |
+| `npm run icons`         | Regenera los íconos y la imagen para redes desde `scripts/brand/`          |
+
+## Estructura
+
+```
+content/              Curso en Markdown: lecciones, ejercicios, desafíos y juegos por lenguaje
+docs/                 Arquitectura, guía de contenido, diseño e investigación
+public/               Íconos, manifest y archivos que se publican tal cual
+scripts/
+  brand/              Logo e imagen para redes, dibujados en código
+  content/            Compilador y validador del contenido
+  pwa/                Plantilla y plugin del service worker
+src/
+  lib/
+    companion/        Pip: comportamiento, frases, aspecto y voz
+    components/       Componentes de interfaz reutilizables
+    content/          Carga y presentación de lecciones
+    editor/           CodeMirror y resaltado de sintaxis
+    gamification/     XP, niveles, rachas, logros y recompensas
+    languages/        Registro de lenguajes: el punto de entrada para sumar uno nuevo
+    runtimes/         Compilación, ejecución y corrección en Web Workers
+    shell/            Barra lateral, barra superior y celebraciones
+    state/            Ajustes, progreso, navegación y borradores persistentes
+    workspace/        Consola, pruebas y material de apoyo del ejercicio
+  sections/           Una carpeta por pantalla: inicio, aprender, practicar, desafíos, juegos...
+  styles/             Tokens de diseño, temas y estilos base
+```
+
+## Contribuir
+
+Las correcciones de contenido son igual de bienvenidas que las de código. Lee
+[CONTRIBUTING.md](CONTRIBUTING.md) antes de abrir un pull request y, si vas a escribir lecciones o
+ejercicios, [docs/CONTENT_GUIDE.md](docs/CONTENT_GUIDE.md).
+
+## Créditos
+
+Diseñado y desarrollado por [Dakotahh1](https://github.com/Dakotahh1).
+
+Bitbloom se apoya en proyectos abiertos: [YoWASP Clang](https://yowasp.org) (ISC, LLVM bajo Apache 2.0 con
+excepción LLVM), [Pyodide](https://pyodide.org) (MPL 2.0), [CodeMirror](https://codemirror.net) (MIT),
+[Svelte](https://svelte.dev) (MIT), [browser_wasi_shim](https://github.com/bjorn3/browser_wasi_shim) (MIT o
+Apache 2.0), [Phosphor Icons](https://phosphoricons.com) (MIT) y las tipografías
+[Bricolage Grotesque](https://github.com/ateliertriay/bricolage),
+[Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/),
+[JetBrains Mono](https://www.jetbrains.com/lp/mono/) y [Monocraft](https://github.com/IdreesInc/Monocraft),
+todas bajo la SIL Open Font License.
+
+## Licencia
+
+[MIT](LICENSE) © 2026 Dakotahh1

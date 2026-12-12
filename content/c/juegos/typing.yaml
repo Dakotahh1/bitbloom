@@ -1,0 +1,76 @@
+# Teclado veloz (C). Programas cortos y completos; la sangría se completa sola al presionar Enter.
+
+- level: 1
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        printf("Hola, mundo\n");
+        return 0;
+    }
+
+- level: 1
+  code: |
+    int suma = 0;
+    for (int i = 1; i <= 10; i++) {
+        suma += i;
+    }
+    printf("Suma: %d\n", suma);
+
+- level: 1
+  code: |
+    int n;
+    printf("Ingresa un número: ");
+    scanf("%d", &n);
+    if (n % 2 == 0) {
+        printf("Es par\n");
+    } else {
+        printf("Es impar\n");
+    }
+
+- level: 2
+  code: |
+    int maximo(int a, int b) {
+        if (a > b) {
+            return a;
+        }
+        return b;
+    }
+
+- level: 2
+  code: |
+    int v[5] = {3, 1, 4, 1, 5};
+    for (int i = 0; i < 5; i++) {
+        printf("v[%d] = %d\n", i, v[i]);
+    }
+
+- level: 2
+  code: |
+    while (n > 0) {
+        int digito = n % 10;
+        printf("%d\n", digito);
+        n = n / 10;
+    }
+
+- level: 3
+  code: |
+    void intercambiar(int *a, int *b) {
+        int aux = *a;
+        *a = *b;
+        *b = aux;
+    }
+
+- level: 3
+  code: |
+    struct Alumno {
+        char nombre[40];
+        float promedio;
+    };
+
+- level: 3
+  code: |
+    int *v = malloc(n * sizeof(int));
+    if (v == NULL) {
+        printf("Sin memoria\n");
+        return 1;
+    }

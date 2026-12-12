@@ -1,0 +1,240 @@
+/*
+ * Color themes. Every theme defines the same set of variables so components never
+ * reference raw colors. The language worlds (C, Python) override only the accent.
+ */
+
+/* Noche: default dark theme, deep ink with saturated accents. */
+:root,
+:root[data-theme='noche'] {
+  color-scheme: dark;
+  --bg: #0b1015;
+  --bg-dots: rgb(255 255 255 / 0.035);
+  --surface-1: #121a21;
+  --surface-2: #18222b;
+  --surface-3: #202c37;
+  --overlay: rgb(5 8 11 / 0.72);
+  --line: #26333e;
+  --line-strong: #3b4b58;
+  --outline: #26333e;
+  --ink: #eaf1f5;
+  --ink-2: #aab9c4;
+  --ink-3: #6f8392;
+  --shadow-hard: #020406;
+  --shadow-soft: 0 18px 40px -18px rgb(0 0 0 / 0.65);
+
+  --lime: #c6f24e;
+  --lime-deep: #86a92a;
+  --lime-ink: #182200;
+  --pink: #ff5c8a;
+  --pink-deep: #b9325b;
+  --pink-ink: #2f0012;
+  --sky: #3cc8f5;
+  --sky-deep: #1784ad;
+  --sky-ink: #00222e;
+  --sun: #ffc53d;
+  --sun-deep: #b98613;
+  --sun-ink: #2b1d00;
+  --tangerine: #ff8a3d;
+  --tangerine-deep: #b5561a;
+
+  --success: #6fe39a;
+  --success-bg: rgb(111 227 154 / 0.12);
+  --danger: #ff6b6b;
+  --danger-bg: rgb(255 107 107 / 0.12);
+  --warning: #ffc53d;
+  --warning-bg: rgb(255 197 61 / 0.12);
+  --info: #3cc8f5;
+  --info-bg: rgb(60 200 245 / 0.12);
+
+  --accent: var(--lime);
+  --accent-deep: var(--lime-deep);
+  --accent-ink: var(--lime-ink);
+  --accent-soft: rgb(198 242 78 / 0.14);
+
+  /* Syntax colors shared by the editor and static code blocks */
+  --code-bg: #0e141a;
+  --code-gutter: #4b5d6b;
+  --code-active-line: rgb(255 255 255 / 0.04);
+  --code-selection: rgb(60 200 245 / 0.26);
+  --tok-keyword: #ff7a93;
+  --tok-control: #ff7a93;
+  --tok-type: #5ccfe6;
+  --tok-function: #ffd580;
+  --tok-string: #bae67e;
+  --tok-number: #f6a06e;
+  --tok-bool: #f6a06e;
+  --tok-comment: #6c8193;
+  --tok-operator: #f2c6b0;
+  --tok-meta: #c9a7ff;
+  --tok-variable: #eaf1f5;
+  --tok-property: #9fe1ff;
+  --tok-punctuation: #8fa2b2;
+  --tok-escape: #ffb86b;
+}
+
+/* Día: bright, outlined, sticker-like light theme. */
+:root[data-theme='dia'] {
+  color-scheme: light;
+  --bg: #eef2f6;
+  --bg-dots: rgb(11 16 21 / 0.06);
+  --surface-1: #ffffff;
+  --surface-2: #f5f7fa;
+  --surface-3: #e7edf2;
+  --overlay: rgb(11 16 21 / 0.45);
+  --line: #d3dce4;
+  --line-strong: #0b1015;
+  --outline: #0b1015;
+  --ink: #0b1015;
+  --ink-2: #3b4a56;
+  --ink-3: #5d6e7e;
+  --shadow-hard: #0b1015;
+  --shadow-soft: 0 18px 40px -20px rgb(11 16 21 / 0.35);
+
+  --lime: #b8ea2e;
+  --lime-deep: #5f8a00;
+  --lime-ink: #142000;
+  --pink: #ff4f80;
+  --pink-deep: #b3204d;
+  --sky: #28b6ea;
+  --sky-deep: #0b76a1;
+  --sun: #ffbd2e;
+  --sun-deep: #a86b00;
+  --tangerine: #ff7a2b;
+
+  --success: #138a46;
+  --success-bg: rgb(19 138 70 / 0.1);
+  --danger: #d42a3a;
+  --danger-bg: rgb(212 42 58 / 0.09);
+  --warning: #a86b00;
+  --warning-bg: rgb(255 189 46 / 0.18);
+  --info: #0b76a1;
+  --info-bg: rgb(40 182 234 / 0.12);
+
+  --accent-soft: rgb(184 234 46 / 0.22);
+
+  --code-bg: #fbfcfd;
+  --code-gutter: #9aa9b5;
+  --code-active-line: rgb(11 16 21 / 0.035);
+  --code-selection: rgb(40 182 234 / 0.25);
+  --tok-keyword: #c41d52;
+  --tok-control: #c41d52;
+  --tok-type: #0a74a0;
+  --tok-function: #8a5300;
+  --tok-string: #3b7a00;
+  --tok-number: #b34d0b;
+  --tok-bool: #b34d0b;
+  --tok-comment: #667581;
+  --tok-operator: #8b4a2d;
+  --tok-meta: #7136c9;
+  --tok-variable: #0b1015;
+  --tok-property: #0a5f86;
+  --tok-punctuation: #5a6b78;
+  --tok-escape: #b34d0b;
+}
+
+/* Contraste: maximum legibility, no decorative tints. */
+:root[data-theme='contraste'] {
+  color-scheme: dark;
+  --bg: #000000;
+  --bg-dots: transparent;
+  --surface-1: #0a0a0a;
+  --surface-2: #141414;
+  --surface-3: #1f1f1f;
+  --line: #8a8a8a;
+  --line-strong: #ffffff;
+  --outline: #ffffff;
+  --ink: #ffffff;
+  --ink-2: #e6e6e6;
+  --ink-3: #bdbdbd;
+  --shadow-hard: #000000;
+  --lime: #d9ff5c;
+  --lime-deep: #9cc21f;
+  --sky: #5cd6ff;
+  --sun: #ffd84d;
+  --pink: #ff7aa2;
+  --success: #7dff9e;
+  --danger: #ff8080;
+  --warning: #ffd84d;
+  --code-bg: #000000;
+  --code-gutter: #9a9a9a;
+  --tok-keyword: #ff9ab0;
+  --tok-control: #ff9ab0;
+  --tok-type: #7fe3ff;
+  --tok-function: #ffe08a;
+  --tok-string: #c8ff8a;
+  --tok-number: #ffb98a;
+  --tok-bool: #ffb98a;
+  --tok-comment: #b0b0b0;
+  --tok-meta: #dcc2ff;
+  --tok-variable: #ffffff;
+  --tok-punctuation: #d0d0d0;
+}
+
+/* Neón: unlockable theme for players who reach level 5 (see gamification/rewards.ts). */
+:root[data-theme='neon'] {
+  color-scheme: dark;
+  --bg: #08070f;
+  --bg-dots: rgb(255 92 200 / 0.05);
+  --surface-1: #110f1d;
+  --surface-2: #181528;
+  --surface-3: #221d36;
+  --line: #2c2645;
+  --line-strong: #463c6b;
+  --outline: #2c2645;
+  --ink: #f3efff;
+  --ink-2: #bcb3dc;
+  --ink-3: #7c72a3;
+  --lime: #5cffd0;
+  --lime-deep: #1fae86;
+  --lime-ink: #002a1f;
+  --pink: #ff4fc8;
+  --sky: #4fd8ff;
+  --sun: #ffe14f;
+  --code-bg: #0c0a16;
+  --tok-keyword: #ff6ad5;
+  --tok-control: #ff6ad5;
+  --tok-type: #4fd8ff;
+  --tok-function: #ffe14f;
+  --tok-string: #5cffd0;
+  --tok-number: #ff9f6b;
+  --tok-comment: #7e759f;
+  --tok-meta: #b98cff;
+}
+
+/* Bosque: unlockable calm green theme (Jardinero achievement). */
+:root[data-theme='bosque'] {
+  color-scheme: dark;
+  --bg: #0b130f;
+  --bg-dots: rgb(180 255 200 / 0.035);
+  --surface-1: #111c16;
+  --surface-2: #17251d;
+  --surface-3: #1f3127;
+  --line: #24372c;
+  --line-strong: #39523f;
+  --outline: #24372c;
+  --ink: #e8f3ec;
+  --ink-2: #a9c2b2;
+  --ink-3: #6e8a78;
+  --code-bg: #0d1611;
+  --tok-keyword: #ff8f8f;
+  --tok-control: #ff8f8f;
+  --tok-type: #7fd8c4;
+  --tok-function: #f2d38a;
+  --tok-string: #b6e388;
+  --tok-comment: #6b8775;
+}
+
+/* Language worlds: each language gets its own accent so the UI tells you where you are. */
+[data-lang='c'] {
+  --accent: var(--sky);
+  --accent-deep: var(--sky-deep);
+  --accent-ink: var(--sky-ink, #00222e);
+  --accent-soft: color-mix(in srgb, var(--sky) 16%, transparent);
+}
+
+[data-lang='python'] {
+  --accent: var(--sun);
+  --accent-deep: var(--sun-deep);
+  --accent-ink: var(--sun-ink, #2b1d00);
+  --accent-soft: color-mix(in srgb, var(--sun) 18%, transparent);
+}
