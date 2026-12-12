@@ -1,0 +1,32 @@
+name: Error en el contenido
+description: Un enunciado confuso, una prueba incorrecta o una explicación que se puede mejorar.
+labels: [contenido]
+body:
+  - type: dropdown
+    id: lang
+    attributes:
+      label: Lenguaje
+      options:
+        - C
+        - Python
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Dónde
+      description: Nombre de la lección o del ejercicio, o el enlace desde la barra de direcciones.
+      placeholder: https://dakotahh1.github.io/bitbloom/#/c/practicar/punteros%2Fintercambio
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Qué está mal
+      description: Si es una prueba, incluye la entrada, la salida esperada y la que obtuviste.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Cómo lo mejorarías

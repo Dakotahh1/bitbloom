@@ -1,0 +1,29 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    target-branch: develop
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      editor:
+        patterns: ['@codemirror/*', '@lezer/*']
+      svelte:
+        patterns: ['svelte', 'svelte-check', '@sveltejs/*', 'prettier-plugin-svelte', 'eslint-plugin-svelte']
+      tooling:
+        patterns: ['eslint', '@eslint/*', 'typescript-eslint', 'globals', 'prettier', 'typescript', 'vitest']
+    ignore:
+      # Pinned on purpose: it must match CLANG_VERSION in src/lib/runtimes/c/flags.js, which the app
+      # loads from the CDN. Update both together.
+      - dependency-name: '@yowasp/clang'
+
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: develop
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: ci
