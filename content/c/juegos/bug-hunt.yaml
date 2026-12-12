@@ -1,0 +1,223 @@
+# Caza el bug (C). `bugLine` es la línea (desde 1) con el error y `fix` la línea corregida.
+# El verificador comprueba que la versión corregida funcione y que la original se comporte distinto.
+
+- level: 1
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int v[5] = {1, 2, 3, 4, 5};
+        int suma = 0;
+        for (int i = 0; i <= 5; i++) {
+            suma += v[i];
+        }
+        printf("%d\n", suma);
+        return 0;
+    }
+  bugLine: 6
+  fix: "    for (int i = 0; i < 5; i++) {"
+  explain: Con <= el ciclo llega a v[5], que está fuera del arreglo. Los índices válidos van de 0 a 4.
+
+- level: 1
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int nota = 4;
+        if (nota = 7) {
+            printf("Nota máxima\n");
+        } else {
+            printf("Sigue intentando\n");
+        }
+        return 0;
+    }
+  bugLine: 5
+  fix: "    if (nota == 7) {"
+  explain: Un solo = asigna el valor 7 (y eso cuenta como verdadero). Para comparar se usa ==.
+
+- level: 1
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int edad;
+        printf("Edad: ");
+        scanf("%d", edad);
+        printf("Tienes %d años\n", edad);
+        return 0;
+    }
+  input: "20"
+  bugLine: 6
+  fix: '    scanf("%d", &edad);'
+  explain: scanf necesita la dirección de la variable para poder guardar el dato, así que falta el &.
+
+- level: 1
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int suma = 17, cantidad = 4;
+        float promedio = suma / cantidad;
+        printf("Promedio: %.2f\n", promedio);
+        return 0;
+    }
+  bugLine: 5
+  fix: "    float promedio = (float)suma / cantidad;"
+  explain: La división se hace entre enteros y pierde los decimales (da 4). Hay que convertir uno de los dos a float antes de dividir.
+
+- level: 1
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        float precio = 1990.5;
+        printf("Precio: %d\n", precio);
+        return 0;
+    }
+  bugLine: 5
+  fix: '    printf("Precio: %.1f\n", precio);'
+  explain: "%d es para enteros. Un float se imprime con %f (aquí con un decimal: %.1f)."
+
+- level: 1
+  code: |
+    #include <stdio.h>
+
+    int maximo(int a, int b) {
+        if (a > b) {
+            return a;
+        }
+        return a;
+    }
+
+    int main(void) {
+        printf("%d\n", maximo(3, 9));
+        return 0;
+    }
+  bugLine: 7
+  fix: "    return b;"
+  explain: Si a no es mayor, el máximo es b. La función devolvía a en los dos casos.
+
+- level: 2
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+
+    int main(void) {
+        char clave[20] = "pucv";
+        char intento[20] = "pucv";
+        if (clave == intento) {
+            printf("Correcta\n");
+        } else {
+            printf("Incorrecta\n");
+        }
+        return 0;
+    }
+  bugLine: 7
+  fix: "    if (strcmp(clave, intento) == 0) {"
+  explain: == compara las direcciones de los dos arreglos, no su contenido. Para comparar cadenas se usa strcmp.
+
+- level: 1
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int factorial = 0;
+        for (int i = 1; i <= 5; i++) {
+            factorial *= i;
+        }
+        printf("5! = %d\n", factorial);
+        return 0;
+    }
+  bugLine: 4
+  fix: "    int factorial = 1;"
+  explain: Si el acumulador de una multiplicación parte en 0, el resultado siempre es 0. Debe partir en 1.
+
+- level: 1
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int n = 4;
+        int suma;
+        for (int i = 1; i <= n; i++) {
+            suma += i;
+        }
+        printf("%d\n", suma);
+        return 0;
+    }
+  bugLine: 5
+  fix: "    int suma = 0;"
+  explain: En C una variable local sin inicializar contiene basura. El acumulador tiene que partir en 0.
+
+- level: 2
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        for (int i = 1; i <= 3; i++);
+        {
+            printf("Hola\n");
+        }
+        return 0;
+    }
+  bugLine: 4
+  fix: "    for (int i = 1; i <= 3; i++)"
+  explain: El punto y coma al final del for es un cuerpo vacío. El ciclo da 3 vueltas sin hacer nada y el bloque se ejecuta una sola vez.
+
+- level: 3
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+
+    int main(void) {
+        int n = 5;
+        int *v = malloc(n);
+        for (int i = 0; i < n; i++) {
+            v[i] = i * i;
+        }
+        printf("%d\n", v[4]);
+        free(v);
+        return 0;
+    }
+  bugLine: 6
+  fix: "    int *v = malloc(n * sizeof(int));"
+  skipDiff: true
+  explain: malloc recibe bytes. malloc(n) reserva 5 bytes, pero 5 enteros ocupan n * sizeof(int) bytes.
+
+- level: 2
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int v[] = {7, 3, 9, 2};
+        int menor = v[0];
+        for (int i = 1; i < 4; i++) {
+            if (v[i] > menor) {
+                menor = v[i];
+            }
+        }
+        printf("Menor: %d\n", menor);
+        return 0;
+    }
+  bugLine: 7
+  fix: "        if (v[i] < menor) {"
+  explain: Para buscar el menor hay que reemplazarlo cuando aparece uno más chico, o sea con <.
+
+- level: 3
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int m[2][3] = {{1, 2, 3}, {4, 5, 6}};
+        int total = 0;
+        for (int f = 0; f < 2; f++) {
+            for (int c = 0; c < 3; f++) {
+                total += m[f][c];
+            }
+        }
+        printf("%d\n", total);
+        return 0;
+    }
+  bugLine: 7
+  fix: "        for (int c = 0; c < 3; c++) {"
+  explain: El ciclo interno aumenta f en vez de c, así que c nunca cambia y f se sale de la matriz.

@@ -91,12 +91,17 @@ export interface GameSnippet {
   /** Output Rush: options and the index of the right one. */
   options?: string[];
   answer?: number;
-  /** Bug Hunt: 1-based line with the bug and why. */
+  /** Bug Hunt: 1-based line with the bug, the corrected line and why. */
   bugLine?: number;
+  fix?: string;
   explain?: string;
   /** Parsons: the solution lines in order (code is joined lines). */
   lines?: string[];
+  /** Parsons: groups of 1-based lines that may appear in any order among themselves. */
+  swap?: number[][];
   prompt?: string;
+  /** Input used when the content checker runs the snippet. */
+  input?: string;
   level?: 1 | 2 | 3;
 }
 

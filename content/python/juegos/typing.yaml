@@ -1,0 +1,55 @@
+# Teclado veloz (Python). La sangría se completa sola al presionar Enter.
+
+- level: 1
+  code: |
+    nombre = input("¿Cómo te llamas? ")
+    print("Hola,", nombre)
+
+- level: 1
+  code: |
+    suma = 0
+    for i in range(1, 11):
+        suma += i
+    print("Suma:", suma)
+
+- level: 1
+  code: |
+    n = int(input("Ingresa un número: "))
+    if n % 2 == 0:
+        print("Es par")
+    else:
+        print("Es impar")
+
+- level: 2
+  code: |
+    def maximo(a, b):
+        if a > b:
+            return a
+        return b
+
+- level: 2
+  code: |
+    while n > 0:
+        digito = n % 10
+        print(digito)
+        n = n // 10
+
+- level: 2
+  code: |
+    notas = [5.5, 6.2, 4.8]
+    promedio = sum(notas) / len(notas)
+    print(round(promedio, 1))
+
+- level: 3
+  code: |
+    palabras = texto.split()
+    for palabra in palabras:
+        if len(palabra) > 4:
+            print(palabra.upper())
+
+- level: 3
+  code: |
+    punto = (3, 4)
+    x, y = punto
+    distancia = (x ** 2 + y ** 2) ** 0.5
+    print(distancia)
