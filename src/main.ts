@@ -1,3 +1,11 @@
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/atkinson-hyperlegible-next';
+import '@fontsource-variable/jetbrains-mono';
+import './styles/tokens.css';
+import './styles/themes.css';
+import './styles/base.css';
+import './styles/code.css';
+
 import { mount } from 'svelte';
 import App from './App.svelte';
 

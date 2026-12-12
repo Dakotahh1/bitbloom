@@ -1,0 +1,125 @@
+/*
+ * Token classes produced by @lezer/highlight's classHighlighter. The same classes are
+ * used by the live editor and by statically highlighted lesson code, so both always match.
+ */
+.tok-keyword,
+.tok-controlKeyword,
+.tok-definitionKeyword,
+.tok-moduleKeyword,
+.tok-operatorKeyword {
+  color: var(--tok-keyword);
+  font-weight: 600;
+}
+
+.tok-typeName,
+.tok-className,
+.tok-namespace {
+  color: var(--tok-type);
+}
+
+.tok-variableName.tok-definition,
+.tok-function,
+.tok-macroName {
+  color: var(--tok-function);
+}
+
+.tok-variableName {
+  color: var(--tok-variable);
+}
+
+.tok-propertyName {
+  color: var(--tok-property);
+}
+
+.tok-string,
+.tok-string2,
+.tok-character,
+.tok-special.tok-string {
+  color: var(--tok-string);
+}
+
+.tok-number,
+.tok-integer,
+.tok-float {
+  color: var(--tok-number);
+}
+
+.tok-bool,
+.tok-null,
+.tok-atom,
+.tok-constant {
+  color: var(--tok-bool);
+}
+
+.tok-comment,
+.tok-lineComment,
+.tok-blockComment,
+.tok-docComment {
+  color: var(--tok-comment);
+  font-style: italic;
+}
+
+.tok-operator,
+.tok-arithmeticOperator,
+.tok-logicOperator,
+.tok-bitwiseOperator,
+.tok-compareOperator,
+.tok-updateOperator,
+.tok-derefOperator {
+  color: var(--tok-operator);
+}
+
+.tok-meta,
+.tok-processingInstruction,
+.tok-annotation {
+  color: var(--tok-meta);
+}
+
+.tok-punctuation,
+.tok-bracket,
+.tok-paren,
+.tok-squareBracket,
+.tok-brace,
+.tok-separator {
+  color: var(--tok-punctuation);
+}
+
+.tok-escape {
+  color: var(--tok-escape);
+}
+
+.tok-invalid {
+  color: var(--danger);
+  text-decoration: wavy underline;
+}
+
+/* Static code blocks in lessons */
+.code-block {
+  position: relative;
+  margin: var(--sp-4) 0;
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--code-bg);
+  overflow: hidden;
+}
+
+.code-block pre {
+  margin: 0;
+  padding: var(--sp-4) var(--sp-5);
+  overflow-x: auto;
+  font-size: calc(var(--code-size) * 0.93);
+  line-height: var(--code-line-height);
+  tab-size: 4;
+}
+
+.code-block .code-lang {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  pointer-events: none;
+}
