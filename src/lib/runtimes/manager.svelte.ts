@@ -1,0 +1,385 @@
+// Single entry point to compile, run and check code in any language.
+// Each language runs in Web Workers so the interface never freezes.
+import type { LangId } from '$lib/content/types';
+import type { Diagnostic, RunOptions, RunOutcome, RuntimeState } from './types';
+import { explainTrap, parseClang } from './c/diagnostics';
+import { explainPython, type PyError } from './python/errors';
+
+export const runtimes = $state<Record<LangId, RuntimeState>>({
+  c: { phase: 'idle', progress: 0, message: '' },
+  python: { phase: 'idle', progress: 0, message: '' },
+});
+
+const IDLE_MS = 10 * 60 * 1000;
+const DEFAULT_TIMEOUT = 4000;
+
+type Handler = {
+  resolve: (v: any) => void;
+  reject: (e: Error) => void;
+  onOutput?: (chunk: string) => void;
+};
+
+class WorkerClient {
+  private worker: Worker | null = null;
+  private pending = new Map<number, Handler>();
+  private seq = 0;
+  private idleTimer: ReturnType<typeof setTimeout> | undefined;
+  constructor(
+    private readonly create: () => Worker,
+    private readonly onEvent: (msg: any) => void = () => {},
+    private readonly idleMs = 0,
+  ) {}
+
+  get alive() {
+    return this.worker !== null;
+  }
+
+  private ensure(): Worker {
+    if (this.worker) return this.worker;
+    const w = this.create();
+    w.onmessage = (e: MessageEvent) => {
+      const msg = e.data;
+      const h = typeof msg.id === 'number' ? this.pending.get(msg.id) : undefined;
+      if (msg.type === 'output') h?.onOutput?.(msg.chunk);
+      else if (msg.type === 'result' && h) {
+        this.pending.delete(msg.id);
+        h.resolve(msg);
+      } else if (msg.type === 'failed' && h) {
+        this.pending.delete(msg.id);
+        h.reject(new Error(msg.message));
+      } else this.onEvent(msg);
+    };
+    w.onerror = (e) => {
+      e.preventDefault();
+      this.kill(new Error(e.message || 'El proceso se detuvo'));
+    };
+    this.worker = w;
+    return w;
+  }
+
+  send(msg: object) {
+    this.ensure().postMessage(msg);
+    this.touch();
+  }
+
+  call<T>(msg: object, opts: { onOutput?: (c: string) => void; transfer?: Transferable[] } = {}): Promise<T> {
+    const id = ++this.seq;
+    const w = this.ensure();
+    this.touch();
+    return new Promise<T>((resolve, reject) => {
+      this.pending.set(id, { resolve, reject, onOutput: opts.onOutput });
+      w.postMessage({ ...msg, id }, opts.transfer ?? []);
+    });
+  }
+
+  kill(reason = new Error('cancelado')) {
+    this.worker?.terminate();
+    this.worker = null;
+    clearTimeout(this.idleTimer);
+    for (const h of this.pending.values()) h.reject(reason);
+    this.pending.clear();
+  }
+
+  private touch() {
+    if (!this.idleMs) return;
+    clearTimeout(this.idleTimer);
+    this.idleTimer = setTimeout(() => {
+      if (this.pending.size === 0) {
+        this.kill();
+        this.onEvent({ type: 'idle-unloaded' });
+      }
+    }, this.idleMs);
+  }
+}
+
+class TimeoutError extends Error {}
+class StoppedError extends Error {}
+
+const STOPPED = { title: 'Ejecución detenida', detail: 'Detuviste el programa.', raw: 'stopped' };
+
+function withTimeout<T>(p: Promise<T>, ms: number, onTimeout: () => void): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const t = setTimeout(() => {
+      onTimeout();
+      reject(new TimeoutError('timeout'));
+    }, ms);
+    p.then(
+      (v) => {
+        clearTimeout(t);
+        resolve(v);
+      },
+      (e) => {
+        clearTimeout(t);
+        reject(e);
+      },
+    );
+  });
+}
+
+function emptyOutcome(partial: Partial<RunOutcome>): RunOutcome {
+  return {
+    status: 'ok',
+    stdout: '',
+    stderr: '',
+    echoes: [],
+    eofAt: -1,
+    exitCode: null,
+    diagnostics: [],
+    files: {},
+    ms: 0,
+    ...partial,
+  };
+}
+
+function setState(lang: LangId, patch: Partial<RuntimeState>) {
+  Object.assign(runtimes[lang], patch);
+}
+
+// ---------------------------------------------------------------- C
+
+interface CompileResult {
+  ok: boolean;
+  wasm: Uint8Array | null;
+  diagnostics: Diagnostic[];
+  raw: string;
+}
+
+const compileCache = new Map<string, CompileResult>();
+
+const cCompiler = new WorkerClient(
+  () => new Worker(new URL('./c/compiler.worker.ts', import.meta.url), { type: 'module' }),
+  (msg) => {
+    if (msg.type === 'progress') {
+      setState('c', {
+        phase: 'loading',
+        progress: msg.total ? Math.min(1, msg.done / msg.total) : -1,
+        message: 'Descargando el compilador de C',
+      });
+    } else if (msg.type === 'ready') setState('c', { phase: 'ready', progress: 1, message: 'Compilador listo' });
+    else if (msg.type === 'idle-unloaded') setState('c', { phase: 'idle', progress: 0, message: '' });
+  },
+  IDLE_MS,
+);
+const cRunner = new WorkerClient(() => new Worker(new URL('./c/runner.worker.ts', import.meta.url), { type: 'module' }));
+
+function hash(s: string): string {
+  let h1 = 0x811c9dc5;
+  let h2 = 0;
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 16777619);
+    h2 = (h2 * 31 + c) | 0;
+  }
+  return `${(h1 >>> 0).toString(36)}${(h2 >>> 0).toString(36)}${s.length}`;
+}
+
+async function compileC(code: string): Promise<CompileResult> {
+  const cached = compileCache.get(code);
+  if (cached) return cached;
+  if (runtimes.c.phase !== 'ready') setState('c', { phase: 'loading', progress: -1, message: 'Preparando el compilador de C' });
+  try {
+    const r = await cCompiler.call<{ ok: boolean; wasm: Uint8Array | null; diagnostics: string }>({ type: 'compile', code });
+    setState('c', { phase: 'ready', progress: 1, message: 'Compilador listo' });
+    const result: CompileResult = { ok: r.ok, wasm: r.wasm, diagnostics: parseClang(r.diagnostics), raw: r.diagnostics };
+    compileCache.set(code, result);
+    if (compileCache.size > 24) compileCache.delete(compileCache.keys().next().value!);
+    return result;
+  } catch (e) {
+    setState('c', { phase: 'error', message: 'No se pudo cargar el compilador. Revisa tu conexión.' });
+    throw e;
+  }
+}
+
+async function runC(code: string, opts: RunOptions): Promise<RunOutcome> {
+  const c = await compileC(code);
+  if (!c.ok || !c.wasm) {
+    return emptyOutcome({ status: 'compile-error', diagnostics: c.diagnostics, stderr: c.raw });
+  }
+  let live = '';
+  const onOutput = (chunk: string) => {
+    live += chunk;
+    opts.onOutput?.(chunk);
+  };
+  try {
+    const msg = await withTimeout(
+      cRunner.call<{ result: any }>(
+        { key: hash(code), wasm: c.wasm, input: opts.input ?? '', files: opts.files ?? {}, tokens: !!opts.judge },
+        { onOutput },
+      ),
+      opts.timeoutMs ?? DEFAULT_TIMEOUT,
+      () => cRunner.kill(),
+    );
+    const r = msg.result;
+    const base = {
+      stdout: r.stdout,
+      stderr: r.stderr,
+      echoes: r.echoes,
+      eofAt: r.eofAt,
+      exitCode: r.exitCode,
+      diagnostics: c.diagnostics,
+      files: r.files,
+      ms: r.ms,
+    };
+    if (r.trap) {
+      const t = explainTrap(r.trap.kind, r.stderr);
+      return emptyOutcome({
+        ...base,
+        status: r.trap.kind === 'output-limit' ? 'output-limit' : 'runtime-error',
+        error: { title: t.title, detail: t.detail, raw: r.trap.message },
+      });
+    }
+    return emptyOutcome({ ...base, status: 'ok' });
+  } catch (e) {
+    if (e instanceof StoppedError) return emptyOutcome({ status: 'stopped', stdout: live, error: STOPPED });
+    if (e instanceof TimeoutError) {
+      return emptyOutcome({ status: 'timeout', stdout: live, diagnostics: c.diagnostics, error: timeoutError(opts) });
+    }
+    return emptyOutcome({ status: 'internal-error', error: internalError(e) });
+  }
+}
+
+// ---------------------------------------------------------------- Python
+
+let pyReady = false;
+const py = new WorkerClient(
+  () => new Worker(new URL('./python/python.worker.ts', import.meta.url), { type: 'module' }),
+  (msg) => {
+    if (msg.type === 'ready') {
+      pyReady = true;
+      setState('python', { phase: 'ready', progress: 1, message: 'Python listo' });
+    } else if (msg.type === 'idle-unloaded') {
+      pyReady = false;
+      setState('python', { phase: 'idle', progress: 0, message: '' });
+    }
+  },
+  IDLE_MS,
+);
+
+function ensurePython() {
+  if (pyReady || runtimes.python.phase === 'loading') return;
+  setState('python', { phase: 'loading', progress: -1, message: 'Cargando Python' });
+  py.send({ type: 'load' });
+}
+
+function pyDiagnostic(err: PyError): Diagnostic {
+  const ex = explainPython(err);
+  return {
+    line: err.line ?? 1,
+    col: err.col ?? 1,
+    severity: 'error',
+    raw: `${err.type}: ${err.message}`,
+    message: `${ex.title}: ${ex.detail}`,
+    tip: ex.tip,
+    notes: [],
+  };
+}
+
+async function runPython(code: string, opts: RunOptions): Promise<RunOutcome> {
+  ensurePython();
+  let live = '';
+  const onOutput = (chunk: string) => {
+    live += chunk;
+    opts.onOutput?.(chunk);
+  };
+  // The first run also waits for Pyodide to load; only the program itself is timed.
+  const loadWait = pyReady ? 0 : 60000;
+  try {
+    const msg = await withTimeout(
+      py.call<{ result: any }>({ type: 'run', code, input: opts.input ?? '', files: opts.files ?? {} }, { onOutput }),
+      (opts.timeoutMs ?? DEFAULT_TIMEOUT) + loadWait,
+      () => {
+        py.kill();
+        pyReady = false;
+        setState('python', { phase: 'idle', progress: 0, message: 'Python se reinició' });
+      },
+    );
+    const r = msg.result;
+    const err: PyError | null = r.error;
+    const base = {
+      stdout: r.stdout,
+      stderr: r.stderr,
+      echoes: r.echoes,
+      eofAt: r.eofAt,
+      exitCode: r.exitCode,
+      files: r.files,
+      ms: r.ms,
+    };
+    if (r.limited) {
+      const t = explainTrap('output-limit', '');
+      return emptyOutcome({ ...base, status: 'output-limit', error: { title: t.title, detail: t.detail, raw: '' } });
+    }
+    if (err) {
+      const ex = explainPython(err);
+      const isSyntax = /SyntaxError|IndentationError|TabError/.test(err.type);
+      return emptyOutcome({
+        ...base,
+        status: isSyntax ? 'compile-error' : 'runtime-error',
+        diagnostics: [pyDiagnostic(err)],
+        error: { title: ex.title, detail: ex.tip ? `${ex.detail} ${ex.tip}` : ex.detail, line: err.line ?? undefined, raw: err.trace },
+      });
+    }
+    return emptyOutcome({ ...base, status: 'ok' });
+  } catch (e) {
+    if (e instanceof StoppedError) return emptyOutcome({ status: 'stopped', stdout: live, error: STOPPED });
+    if (e instanceof TimeoutError) return emptyOutcome({ status: 'timeout', stdout: live, error: timeoutError(opts) });
+    pyReady = false;
+    setState('python', { phase: 'error', message: 'No se pudo cargar Python. Revisa tu conexión.' });
+    return emptyOutcome({ status: 'internal-error', error: internalError(e) });
+  }
+}
+
+// ---------------------------------------------------------------- shared
+
+function timeoutError(opts: RunOptions) {
+  const secs = ((opts.timeoutMs ?? DEFAULT_TIMEOUT) / 1000).toFixed(0);
+  return {
+    title: 'El programa tardó demasiado',
+    detail: `Se detuvo después de ${secs} s. Lo más probable es un ciclo que nunca termina, o que el programa espera un dato que no le diste.`,
+    raw: 'timeout',
+  };
+}
+
+function internalError(e: unknown) {
+  return {
+    title: 'No se pudo ejecutar',
+    detail: 'Hubo un problema al preparar el entorno. Revisa tu conexión a internet e intenta de nuevo.',
+    raw: String((e as Error)?.message ?? e),
+  };
+}
+
+/** Starts downloading a runtime in the background so the first run feels instant. */
+export function preload(lang: LangId) {
+  if (lang === 'python') return ensurePython();
+  if (runtimes.c.phase === 'ready' || runtimes.c.phase === 'loading') return;
+  setState('c', { phase: 'loading', progress: -1, message: 'Preparando el compilador de C' });
+  cCompiler.send({ type: 'load' });
+}
+
+export function runCode(lang: LangId, code: string, opts: RunOptions = {}): Promise<RunOutcome> {
+  return lang === 'c' ? runC(code, opts) : runPython(code, opts);
+}
+
+/** Fast check used while typing: only syntax and compiler warnings, no execution. */
+export async function checkCode(lang: LangId, code: string): Promise<Diagnostic[] | null> {
+  if (runtimes[lang].phase !== 'ready') return null;
+  try {
+    if (lang === 'c') {
+      const r = await cCompiler.call<{ diagnostics: string }>({ type: 'syntax', code });
+      return parseClang(r.diagnostics);
+    }
+    const r = await py.call<{ error: PyError | null }>({ type: 'syntax', code });
+    return r.error ? [pyDiagnostic(r.error)] : [];
+  } catch {
+    return null;
+  }
+}
+
+/** Stops whatever is running in that language. */
+export function stop(lang: LangId) {
+  if (lang === 'c') cRunner.kill(new StoppedError('detenido'));
+  else {
+    py.kill(new StoppedError('detenido'));
+    pyReady = false;
+    setState('python', { phase: 'idle', progress: 0, message: '' });
+  }
+}

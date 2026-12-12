@@ -4,13 +4,20 @@ import { WASI, Fd, Inode, File, ConsoleStdout, PreopenDirectory, wasi } from '@b
 
 export class OutputLimitError extends Error {}
 
-/** stdin that hands out one line per read, so we know where each line was consumed. */
+const isSpace = (b) => b === 32 || b === 9 || b === 10 || b === 13;
+
+/**
+ * stdin that hands out one line (or one token) per read, so we know where in the
+ * output each piece of input was consumed. Token mode is used by the judge: with
+ * "3 4" on one line, each scanf still triggers its own read.
+ */
 class LineStdin extends Fd {
-  constructor(bytes, onRead) {
+  constructor(bytes, onRead, tokens) {
     super();
     this.data = bytes;
     this.pos = 0;
     this.onRead = onRead;
+    this.tokens = tokens;
     this.ino = Inode.issue_ino();
   }
   fd_fdstat_get() {
@@ -26,8 +33,18 @@ class LineStdin extends Fd {
       this.onRead(null);
       return { ret: 0, data: new Uint8Array(0) };
     }
-    let end = this.data.indexOf(10, this.pos);
-    end = end === -1 ? this.data.length : end + 1;
+    let end;
+    if (this.tokens) {
+      const d = this.data;
+      end = this.pos;
+      while (end < d.length && isSpace(d[end])) end++;
+      while (end < d.length && !isSpace(d[end])) end++;
+      while (end < d.length && (d[end] === 32 || d[end] === 9 || d[end] === 13)) end++;
+      if (end < d.length && d[end] === 10) end++;
+    } else {
+      end = this.data.indexOf(10, this.pos);
+      end = end === -1 ? this.data.length : end + 1;
+    }
     end = Math.min(end, this.pos + Number(size));
     const chunk = this.data.slice(this.pos, end);
     this.pos = end;
@@ -40,7 +57,7 @@ const enc = new TextEncoder();
 
 /**
  * @param {WebAssembly.Module} module
- * @param {{ input?: string, files?: Record<string,string>, maxOutput?: number,
+ * @param {{ input?: string, files?: Record<string,string>, maxOutput?: number, tokens?: boolean,
  *           onStdout?: (b: Uint8Array) => void, onStderr?: (b: Uint8Array) => void }} opts
  */
 export function runWasi(module, opts = {}) {
@@ -56,7 +73,7 @@ export function runWasi(module, opts = {}) {
     if (chunk === null) {
       if (eofAt < 0) eofAt = outBytes;
     } else echoes.push({ at: outBytes, text: new TextDecoder().decode(chunk) });
-  });
+  }, !!opts.tokens);
   const stdout = new ConsoleStdout((b) => {
     outBytes += b.length;
     if (outBytes > maxOutput) throw new OutputLimitError('output limit');
