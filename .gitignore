@@ -33,6 +33,3 @@ desktop.ini
 .env
 .env.*
 !.env.example
-
-# Local agent tooling
-.claude/
