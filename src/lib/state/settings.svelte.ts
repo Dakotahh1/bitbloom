@@ -4,6 +4,8 @@ export type ThemeId = 'auto' | 'noche' | 'dia' | 'contraste' | 'neon' | 'bosque'
 export type CodeFont = 'recursive' | 'casual' | 'monocraft' | 'system';
 export type Personality = 'tranquilo' | 'entusiasta' | 'bromista';
 export type Chattiness = 'poco' | 'normal' | 'mucho';
+/** How Pip's voice sounds: a round blip, a music-box bell or a soft whistle. */
+export type Timbre = 'burbuja' | 'campanita' | 'silbido';
 
 export interface Settings {
   version: 1;
@@ -33,6 +35,7 @@ export interface Settings {
     leaf: string;
     accessory: string;
     voice: boolean;
+    timbre: Timbre;
     pitch: number;
     speed: number;
     personality: Personality;
@@ -82,6 +85,7 @@ export const defaultSettings = (): Settings => ({
     leaf: 'hoja',
     accessory: 'ninguno',
     voice: true,
+    timbre: 'burbuja',
     pitch: 1,
     speed: 1,
     personality: 'entusiasta',
@@ -118,6 +122,7 @@ function merge(base: Settings, saved: Partial<Settings> | null): Settings {
   if (!['recursive', 'casual', 'monocraft', 'system'].includes(s.editor.font)) s.editor.font = 'recursive';
   if (!['tranquilo', 'entusiasta', 'bromista'].includes(s.companion.personality))
     s.companion.personality = 'entusiasta';
+  if (!['burbuja', 'campanita', 'silbido'].includes(s.companion.timbre)) s.companion.timbre = 'burbuja';
   return s;
 }
 
