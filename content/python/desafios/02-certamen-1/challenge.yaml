@@ -1,0 +1,6 @@
+title: Certamen 1
+description: Entrada, operaciones, decisiones y formato de salida. Tres preguntas con el formato de un certamen del primer módulo.
+module: basicos
+kind: certamen
+timeLimit: 90
+difficulty: media

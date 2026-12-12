@@ -61,8 +61,8 @@ Para el archivo de arriba:
 
 ```output
 Líneas: 4
-Palabras: 9
-Caracteres: 44
+Palabras: 10
+Caracteres: 43
 Línea más larga: 1
 ```
 

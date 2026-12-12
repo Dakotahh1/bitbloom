@@ -1,0 +1,6 @@
+title: Certamen 3
+description: Listas, tuplas y cadenas. Tres preguntas con el formato de un certamen del tercer módulo.
+module: colecciones
+kind: certamen
+timeLimit: 90
+difficulty: dificil

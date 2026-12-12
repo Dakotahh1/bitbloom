@@ -1,0 +1,6 @@
+title: Certamen 1
+description: Funciones, descomposición numérica, recursividad y punteros. Tres preguntas con el formato de un certamen del primer módulo.
+module: fundamentos
+kind: certamen
+timeLimit: 90
+difficulty: media
