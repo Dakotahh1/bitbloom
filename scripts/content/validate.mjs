@@ -52,11 +52,12 @@ async function runOne(lang, code, test) {
   return runPython(code, test.input, test.files);
 }
 
-function fillFile(file, outputs) {
+function fillFile(file, outputs, fileOutputs) {
   const src = readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
   const { meta, body } = splitFrontmatter(src, file);
   meta.tests.forEach((t, i) => {
     if (outputs[i] !== undefined) t.out = outputs[i];
+    if (fileOutputs[i]) t.expectedFiles = { ...t.expectedFiles, ...fileOutputs[i] };
   });
   const front = yaml.dump(meta, { lineWidth: -1, noRefs: true, quotingType: '"' });
   writeFileSync(file, `---\n${front}---\n${body.startsWith('\n') ? body : `\n${body}`}`);
@@ -84,6 +85,7 @@ for (const lang of LANGS) {
     }
 
     const fills = {};
+    const fileFills = {};
     for (const [i, test] of ex.tests.entries()) {
       checked++;
       const r = await runOne(lang, ex.solution, test);
@@ -91,6 +93,18 @@ for (const lang of LANGS) {
         failures++;
         console.error(`  FALLA  ${where} test ${test.name}: la solución terminó con error\n${String(r.error).slice(0, 600)}`);
         continue;
+      }
+      // Expected files listed without content (`name: null`) are written by --fill, like `out`.
+      for (const [name, want] of Object.entries(test.expectedFiles ?? {})) {
+        if (r.files[name] === undefined) {
+          failures++;
+          console.error(`  FALLA  ${where} test ${test.name}: la solución no creó el archivo ${name}`);
+        } else if (want === null) {
+          (fileFills[i] ??= {})[name] = normalize(r.files[name]) + '\n';
+        } else if (normalize(r.files[name]) !== normalize(want)) {
+          failures++;
+          console.error(`  FALLA  ${where} test ${test.name}: el archivo ${name} no coincide`);
+        }
       }
       if (test.expected === null) {
         fills[i] = normalize(r.stdout) + (r.stdout ? '\n' : '');
@@ -103,18 +117,12 @@ for (const lang of LANGS) {
           `  FALLA  ${where} test ${test.name}: salida distinta\n    esperado: ${JSON.stringify(test.expected)}\n    obtenido: ${JSON.stringify(r.stdout)}`,
         );
       }
-      for (const [name, want] of Object.entries(test.expectedFiles ?? {})) {
-        if (normalize(r.files[name]) !== normalize(want)) {
-          failures++;
-          console.error(`  FALLA  ${where} test ${test.name}: el archivo ${name} no coincide`);
-        }
-      }
     }
 
-    if (Object.keys(fills).length) {
+    if (Object.keys(fills).length || Object.keys(fileFills).length) {
       if (FILL) {
-        fillFile(ex._file, fills);
-        filled += Object.keys(fills).length;
+        fillFile(ex._file, fills, fileFills);
+        filled += Object.keys(fills).length + Object.keys(fileFills).length;
       } else {
         failures++;
         console.error(`  FALLA  ${where}: hay tests sin salida esperada (usa --fill)`);

@@ -45,6 +45,8 @@
   let typed = $state<string[]>([]);
   let eofSent = $state(false);
   let outcome = $state<RunOutcome | null>(null);
+  /** Files of the first visible test: the program finds them in its folder when you press Ejecutar. */
+  const sampleFiles = $derived(exercise?.tests.find((t) => !t.hidden)?.files);
   let live = $state('');
   let running = $state(false);
   let report = $state<CheckReport | null>(null);
@@ -143,10 +145,9 @@
     running = true;
     live = '';
     if (fresh) outcome = null;
-    const files = exercise.tests.find((t) => !t.hidden)?.files;
     const result = await runCode(lang, code, {
       input: withNewline(input) + typed.join(''),
-      files,
+      files: sampleFiles,
       timeoutMs: Math.max(exercise.timeoutMs, 8000),
       onOutput: (c) => (live += c),
     });
@@ -486,6 +487,7 @@
         {#if bottomTab === 'consola'}
           <Console
             {outcome}
+            inputFiles={sampleFiles}
             {live}
             {running}
             {waiting}

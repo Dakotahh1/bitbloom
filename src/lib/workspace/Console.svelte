@@ -16,9 +16,18 @@
     oneof: () => void;
     onclear: () => void;
     ongotoline?: (line: number) => void;
+    /** Files the program started with, to tell which ones it created or changed. */
+    inputFiles?: Record<string, string>;
   }
 
-  let { outcome, live, running, waiting, input, oninput, onsubmitline, oneof, onclear, ongotoline }: Props = $props();
+  let { outcome, live, running, waiting, input, oninput, onsubmitline, oneof, onclear, ongotoline, inputFiles }: Props =
+    $props();
+
+  const written = $derived(
+    outcome && (outcome.status === 'ok' || outcome.status === 'runtime-error')
+      ? Object.entries(outcome.files ?? {}).filter(([name, text]) => inputFiles?.[name] !== text)
+      : [],
+  );
 
   let screen: HTMLDivElement;
   let lineInput: HTMLInputElement | undefined = $state();
@@ -122,6 +131,16 @@
         {#if outcome.stderr && outcome.status === 'ok'}
           <pre class="stderr">{outcome.stderr}</pre>
         {/if}
+        {#each written as [name, text] (name)}
+          <details class="file" open>
+            <summary>
+              <Icon name="file-code" size={15} />
+              <span class="file-name">{name}</span>
+              <span class="file-tag">{inputFiles?.[name] === undefined ? 'archivo creado' : 'archivo modificado'}</span>
+            </summary>
+            <pre>{text || '(vacío)'}</pre>
+          </details>
+        {/each}
         {#if outcome.error && !waiting}
           <div class="err-card">
             <p class="err-title"><Icon name="warning-circle" size={18} /> {outcome.error.title}</p>
@@ -381,5 +400,41 @@
   }
   .stdin textarea:focus {
     box-shadow: inset 0 0 0 2px var(--accent);
+  }
+
+  .file {
+    margin-top: var(--sp-3);
+    border: var(--bw) solid var(--line-strong);
+    border-radius: var(--r-sm);
+    background: var(--surface-1);
+    overflow: hidden;
+  }
+  .file summary {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    padding: var(--sp-2) var(--sp-3);
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: var(--ink-2);
+  }
+  .file-name {
+    font-family: var(--font-mono);
+    color: var(--ink);
+  }
+  .file-tag {
+    margin-left: auto;
+    font-size: 0.75rem;
+    color: var(--ink-3);
+  }
+  .file pre {
+    margin: 0;
+    padding: var(--sp-2) var(--sp-3) var(--sp-3);
+    border-top: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    white-space: pre-wrap;
+    max-height: 14rem;
+    overflow: auto;
   }
 </style>

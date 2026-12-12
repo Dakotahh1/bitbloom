@@ -77,6 +77,12 @@
         {#if outcome.error && !waiting}
           <p class="err"><strong>{outcome.error.title}.</strong> {outcome.error.detail}</p>
         {/if}
+        {#each Object.entries(outcome.files ?? {}) as [name, text] (name)}
+          <div class="file">
+            <p class="file-name">{name}</p>
+            <pre>{text || '(vacío)'}</pre>
+          </div>
+        {/each}
       {/if}
     </div>
   {/if}
@@ -172,5 +178,17 @@
     border: 1px solid var(--line-strong);
     border-radius: var(--r-xs);
     color: var(--ink-2);
+  }
+
+  .file {
+    margin-top: var(--sp-2);
+    border-top: 1px dashed var(--line-strong);
+    padding-top: var(--sp-2);
+  }
+  .file-name {
+    margin: 0 0 var(--sp-1);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ink-3);
   }
 </style>
