@@ -8,7 +8,7 @@ tags:
 summary: Dibuja un cohete con caracteres, cuidando las barras invertidas.
 hints:
   - Para mostrar una barra invertida necesitas escribir dos dentro de las comillas.
-  - text: La línea `/ \` se escribe en C como `printf("  / \\\n");`. Fíjate en cuántas barras van.
+  - text: La punta del cohete, `/\`, se escribe `printf("   /\\\n");`. Ahí `\\` muestra una sola barra invertida y `\n` es el salto de línea.
     after: 2
 tests:
   - in: ''
