@@ -29,8 +29,11 @@
     lang: LangId;
     id: string;
     active: boolean;
+    /** Exam mode (timed challenges): no hints, no solution, no material. */
+    exam?: boolean;
+    onchecked?: (passed: boolean) => void;
   }
-  let { lang, id, active }: Props = $props();
+  let { lang, id, active, exam = false, onchecked }: Props = $props();
 
   type LeftTab = 'enunciado' | 'pistas' | 'intentos' | 'notas' | 'solucion';
   type MobileView = 'enunciado' | 'codigo' | 'salida';
@@ -202,6 +205,7 @@
       hintsUsed: record.hintsUsed,
       usedPrompts: r.usedPrompts,
     });
+    onchecked?.(r.pass);
   }
 
   function revealHint(i: number) {
@@ -301,19 +305,23 @@
         <button class:active={leftTab === 'enunciado'} onclick={() => (leftTab = 'enunciado')}>
           <Icon name="book-open-text" size={16} /> Enunciado
         </button>
-        <button class:active={leftTab === 'pistas'} onclick={() => (leftTab = 'pistas')}>
-          <Icon name="lightbulb" size={16} /> Pistas
-          {#if exercise.hints.length}<span class="count">{exercise.hints.filter((h) => hintUnlocked(h.after)).length}/{exercise.hints.length}</span>{/if}
-        </button>
+        {#if !exam}
+          <button class:active={leftTab === 'pistas'} onclick={() => (leftTab = 'pistas')}>
+            <Icon name="lightbulb" size={16} /> Pistas
+            {#if exercise.hints.length}<span class="count">{exercise.hints.filter((h) => hintUnlocked(h.after)).length}/{exercise.hints.length}</span>{/if}
+          </button>
+        {/if}
         <button class:active={leftTab === 'intentos'} onclick={() => (leftTab = 'intentos')}>
           <Icon name="clock" size={16} /> Intentos
         </button>
         <button class:active={leftTab === 'notas'} onclick={() => (leftTab = 'notas')}>
           <Icon name="note-pencil" size={16} /> Notas
         </button>
-        <button class:active={leftTab === 'solucion'} onclick={() => (leftTab = 'solucion')}>
-          <Icon name={canSeeSolution ? 'key' : 'lock-simple'} size={16} /> Solución
-        </button>
+        {#if !exam}
+          <button class:active={leftTab === 'solucion'} onclick={() => (leftTab = 'solucion')}>
+            <Icon name={canSeeSolution ? 'key' : 'lock-simple'} size={16} /> Solución
+          </button>
+        {/if}
       </nav>
       <div class="panel-body">
         {#if leftTab === 'enunciado'}
@@ -331,6 +339,12 @@
             <Icon name="info" size={15} />
             El corrector compara tu salida con la esperada. Los mensajes para pedir datos, como "Ingrese un número:", se ignoran.
           </p>
+          {#if exam}
+            <p class="judge-note exam-note">
+              <Icon name="clipboard-text" size={15} />
+              Modo examen: no hay pistas ni solución. Puedes ejecutar y comprobar todas las veces que quieras.
+            </p>
+          {/if}
         {:else if leftTab === 'pistas'}
           {#if exercise.hints.length === 0}
             <p class="muted">Este ejercicio no tiene pistas. Revisa el material si te quedas pegado.</p>
@@ -424,9 +438,11 @@
       {:else if rt.phase === 'error'}
         <span class="rt error" title={rt.message}><Icon name="wifi-slash" size={14} /> Sin conexión</span>
       {/if}
-      <button class="tool" onclick={() => (drawer = true)} title="Material del tema">
-        <Icon name="books" size={17} /><span>Material</span>
-      </button>
+      {#if !exam}
+        <button class="tool" onclick={() => (drawer = true)} title="Material del tema">
+          <Icon name="books" size={17} /><span>Material</span>
+        </button>
+      {/if}
       <button class="tool" onclick={() => (confirmReset = true)} title="Volver a la plantilla" aria-label="Volver a la plantilla">
         <Icon name="arrow-counter-clockwise" size={17} />
       </button>
@@ -595,6 +611,14 @@
     gap: 8px;
     font-size: var(--text-xs);
     color: var(--ink-3);
+  }
+  .exam-note {
+    margin-top: 10px;
+    padding: 8px 10px;
+    border-radius: var(--r-sm);
+    border-left: 3px solid var(--sun);
+    background: color-mix(in oklab, var(--sun) 10%, transparent);
+    color: var(--ink-2);
   }
   .hints {
     list-style: none;
