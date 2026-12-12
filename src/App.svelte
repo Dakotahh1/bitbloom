@@ -11,10 +11,14 @@
   import { initProgressPersistence, loadProgress } from '$lib/state/progress.svelte';
   import { loadDrafts } from '$lib/state/drafts';
   import { loadAttempts } from '$lib/state/attempts';
-  import { emit, on } from '$lib/events';
+  import { emit } from '$lib/events';
+  import { world } from '$lib/state/nav.svelte';
   import { loadCourse } from '$lib/content/loader.svelte';
   import { initEngine } from '$lib/gamification/engine.svelte';
+  import { initBrain } from '$lib/companion/brain.svelte';
   import { unlockAudioOnGesture, sfx } from '$lib/ui/audio';
+  import { on } from '$lib/events';
+  import Companion from '$lib/companion/Companion.svelte';
   import Celebrations from '$lib/shell/Celebrations.svelte';
   import Settings from '$sections/settings/Settings.svelte';
   import About from '$sections/about/About.svelte';
@@ -28,6 +32,7 @@
 
   onMount(() => {
     const offEngine = initEngine();
+    const offBrain = initBrain();
     unlockAudioOnGesture();
     const offSfx = [
       on('exercise:checked', (e) => sfx(e.passed ? 'success' : 'fail')),
@@ -36,8 +41,17 @@
     boot();
     return () => {
       offEngine();
+      offBrain();
       offSfx.forEach((f) => f());
     };
+  });
+
+  // Tell the companion which section is on screen (it explains each one the first time).
+  $effect(() => {
+    if (!ready || !settings.profile.onboarded) return;
+    const section = nav.global ?? world().section;
+    const lang = nav.lang;
+    emit('section:visited', { section, lang, first: false });
   });
 
   async function boot() {
@@ -78,6 +92,7 @@
       </main>
     </div>
   </div>
+  <Companion />
   <Celebrations />
 {/if}
 
