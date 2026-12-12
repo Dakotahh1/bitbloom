@@ -1,0 +1,15 @@
+/* EQUIPO */
+Desarrollo, diseño y contenidos: Dakotahh1
+GitHub: https://github.com/Dakotahh1
+Ubicación: Chile
+
+/* AGRADECIMIENTOS */
+A quienes cursan Fundamentos de Algoritmos y Programación en la PUCV: sus certámenes y dudas
+inspiraron el orden de los temas y el estilo de los ejercicios.
+
+/* SITIO */
+Idioma: español
+Código: https://github.com/Dakotahh1/bitbloom
+Componentes: Svelte 5, Vite, TypeScript, CodeMirror 6, Clang (YoWASP) y Pyodide sobre WebAssembly
+Tipografías: Bricolage Grotesque, Atkinson Hyperlegible Next, JetBrains Mono, Monocraft
+Íconos: Phosphor Icons

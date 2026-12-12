@@ -6,7 +6,7 @@ import svelteConfig from './svelte.config.js';
 
 export default ts.config(
   {
-    ignores: ['dist/', 'node_modules/', 'src/generated/', 'coverage/', 'public/sw.js'],
+    ignores: ['dist/', 'node_modules/', 'src/generated/', 'coverage/'],
   },
   js.configs.recommended,
   ...ts.configs.recommended,
@@ -27,6 +27,13 @@ export default ts.config(
       'svelte/require-each-key': 'off',
       'svelte/prefer-svelte-reactivity': 'off',
       'svelte/no-navigation-without-resolve': 'off',
+    },
+  },
+  {
+    // Service worker template: the build replaces these two placeholders.
+    files: ['scripts/pwa/sw.js'],
+    languageOptions: {
+      globals: { ...globals.serviceworker, __VERSION__: 'readonly', __PRECACHE__: 'readonly' },
     },
   },
   {

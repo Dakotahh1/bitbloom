@@ -2,13 +2,20 @@ import type { IconName } from '$lib/icons';
 
 export type ToastTone = 'neutral' | 'success' | 'danger' | 'warning' | 'info' | 'reward';
 
+export interface ToastAction {
+  label: string;
+  run: () => void;
+}
+
 export interface Toast {
   id: number;
   title: string;
   message?: string;
   tone: ToastTone;
   icon?: IconName;
+  /** Milliseconds on screen; 0 keeps it until the user closes it. */
   duration: number;
+  action?: ToastAction;
 }
 
 let nextId = 1;
