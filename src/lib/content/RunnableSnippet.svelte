@@ -90,11 +90,10 @@
 
 <style>
   .snippet {
-    border: var(--bw) solid var(--line-strong);
+    border: var(--bw) solid var(--line);
     border-radius: var(--r-md);
     overflow: hidden;
     background: var(--code-bg);
-    box-shadow: 0 4px 0 var(--shadow-hard);
   }
   .editor {
     max-height: 420px;
@@ -150,7 +149,7 @@
     font: inherit;
   }
   .echo {
-    color: var(--accent);
+    color: var(--accent-text);
     font-weight: 700;
   }
   .err {
@@ -161,7 +160,7 @@
     display: flex;
     gap: 6px;
     align-items: center;
-    color: var(--accent);
+    color: var(--accent-text);
   }
   .ask input {
     flex: 1;

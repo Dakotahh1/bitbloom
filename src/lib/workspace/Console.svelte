@@ -53,12 +53,12 @@
     if (running) return 'Ejecutando...';
     if (!outcome) return '';
     if (waiting) return 'Esperando datos';
-    const ms = outcome.ms < 1 ? '<1 ms' : `${Math.round(outcome.ms)} ms`;
+    const ms = outcome.ms < 1 ? 'menos de 1 ms' : `${Math.round(outcome.ms)} ms`;
     switch (outcome.status) {
       case 'ok':
         return outcome.exitCode && outcome.exitCode !== 0
-          ? `Terminó con código ${outcome.exitCode} · ${ms}`
-          : `Terminó bien · ${ms}`;
+          ? `Terminó con código ${outcome.exitCode} en ${ms}`
+          : `Terminó bien en ${ms}`;
       case 'compile-error':
         return 'No compiló';
       case 'runtime-error':
@@ -239,7 +239,7 @@
     word-break: break-word;
   }
   .echo {
-    color: var(--accent);
+    color: var(--accent-text);
     font-weight: 700;
   }
   .stderr {
@@ -268,7 +268,7 @@
     align-items: center;
     gap: 8px;
     margin-top: 4px;
-    color: var(--accent);
+    color: var(--accent-text);
   }
   .ask input {
     flex: 1;
@@ -292,10 +292,9 @@
   .err-card {
     margin-top: 10px;
     padding: 10px 14px;
-    border: var(--bw) solid var(--danger);
-    border-left-width: 6px;
-    border-radius: var(--r-sm);
+    border-radius: 14px;
     background: var(--danger-bg);
+    box-shadow: inset 0 0 0 var(--bw) var(--pink-line);
     font-family: var(--font-body);
     font-size: var(--text-sm);
     display: grid;
@@ -334,7 +333,7 @@
   }
   .line-link {
     justify-self: start;
-    font: 700 var(--text-2xs) / 1 var(--font-mono);
+    font: 700 var(--text-2xs) / 1 var(--font-display);
     padding: 4px 7px;
     border-radius: var(--r-xs);
     background: var(--surface-1);
@@ -365,10 +364,8 @@
     flex: 1;
   }
   .status {
-    font: 700 var(--text-2xs) / 1 var(--font-mono);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    padding: 5px 8px;
+    font: 750 var(--text-xs) / 1 var(--font-display);
+    padding: 5px 10px;
     border-radius: var(--r-pill);
     background: var(--surface-3);
     color: var(--ink-2);

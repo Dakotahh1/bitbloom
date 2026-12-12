@@ -7,7 +7,7 @@
   import LessonContent from '$lib/content/LessonContent.svelte';
   import type { CourseIndex, LangId, Lesson, TopicBundle, TopicMeta } from '$lib/content/types';
   import { loadTopic, cachedTopic } from '$lib/content/loader.svelte';
-  import { DIFFICULTY } from '$lib/content/labels';
+  import { DIFFICULTY, moduleColor } from '$lib/content/labels';
   import { nav, openExercise, openLesson } from '$lib/state/nav.svelte';
   import { exerciseState, progress } from '$lib/state/progress.svelte';
   import { emit } from '$lib/events';
@@ -117,8 +117,8 @@
 <div class="reader">
   <aside class="side">
     <button class="back" onclick={back}><Icon name="arrow-left" size={16} /> Todos los temas</button>
-    <div class="topic-card">
-      <span class="ticon"><Icon name={topic.icon as IconName} size={22} /></span>
+    <div class="topic-card {moduleColor(Math.max(0, course.modules.indexOf(module!)))}">
+      <span class="petal ticon"><Icon name={topic.icon as IconName} size={22} /></span>
       <div>
         <p class="eyebrow">{module?.title ?? ''}</p>
         <h2>{topic.title}</h2>
@@ -198,7 +198,10 @@
             </select>
           </div>
           <header>
-            <p class="eyebrow">Lección {index + 1} de {lessons.length} · {lesson.minutes} min</p>
+            <p class="lesson-meta">
+              <span class="step">Lección {index + 1} de {lessons.length}</span>
+              <span><Icon name="timer" size={14} /> {lesson.minutes} min de lectura</span>
+            </p>
             <h1>{lesson.title}</h1>
           </header>
           <LessonContent html={lesson.html} {lang} />
@@ -215,7 +218,12 @@
               {/if}
               <span class="grow"></span>
               {#if next}
-                <Button variant="primary" iconRight="arrow-right" onclick={finish}>
+                <Button
+                  variant="primary"
+                  icon={isRead ? undefined : 'check'}
+                  iconRight={isRead ? 'caret-right' : undefined}
+                  onclick={finish}
+                >
                   {isRead ? 'Siguiente' : 'Marcar como leída y seguir'}
                 </Button>
               {:else if firstPending}
@@ -225,7 +233,7 @@
               {:else if nextTopic}
                 <Button
                   variant="primary"
-                  iconRight="arrow-right"
+                  icon="book-open-text"
                   onclick={() => {
                     markRead();
                     openLesson(nextTopic.id, null, lang);
@@ -277,30 +285,25 @@
     display: flex;
     gap: 12px;
     align-items: center;
-    padding: 12px;
-    border-radius: var(--r-md);
-    border: var(--bw) solid var(--line-strong);
-    background: var(--surface-1);
-    box-shadow: 0 3px 0 var(--shadow-hard);
+    padding: 12px 14px 12px 10px;
+    border-radius: 18px;
+    background: var(--petal-soft);
   }
   .topic-card h2 {
     font-size: var(--text-lg);
+    font-weight: 850;
+  }
+  .topic-card .eyebrow {
+    color: var(--petal-text);
+    font-weight: 700;
   }
   .ticon {
-    flex: none;
-    width: 42px;
-    height: 42px;
-    display: grid;
-    place-items: center;
-    border-radius: 12px;
-    background: var(--accent-soft);
-    color: var(--accent);
+    width: 46px;
+    height: 46px;
   }
   .label {
-    font: 700 var(--text-2xs) / 1 var(--font-mono);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-3);
+    font: 800 var(--text-sm) / 1 var(--font-display);
+    color: var(--ink-2);
     margin-top: 10px;
   }
   .lessons,
@@ -340,23 +343,24 @@
     border-radius: 50%;
     display: grid;
     place-items: center;
-    font: 700 var(--text-2xs) / 1 var(--font-mono);
+    font: 800 var(--text-2xs) / 1 var(--font-display);
     border: 1.5px solid var(--line-strong);
   }
   .read .n {
-    background: var(--success);
-    border-color: var(--success);
-    color: #0b1015;
+    background: var(--lime);
+    border-color: var(--lime-deep);
+    color: var(--lime-ink);
   }
   .current .n {
-    border-color: var(--accent);
+    border-color: var(--accent-text);
   }
   .lt {
     flex: 1;
     min-width: 0;
   }
   .min {
-    font: 600 var(--text-2xs) / 1 var(--font-mono);
+    font-size: var(--text-2xs);
+    font-weight: 600;
     color: var(--ink-3);
   }
   .exs .resuelto {
@@ -366,7 +370,7 @@
     color: var(--success);
   }
   .exs .intentado :global(svg:first-child) {
-    color: var(--sun);
+    color: var(--sun-text);
   }
   .dot {
     width: 8px;
@@ -401,9 +405,32 @@
   .lesson header {
     margin-bottom: var(--sp-5);
   }
+  .lesson-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    margin-bottom: 8px;
+    font-size: var(--text-sm);
+    color: var(--ink-3);
+  }
+  .lesson-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .lesson-meta .step {
+    font: 800 var(--text-sm) / 1 var(--font-display);
+    color: var(--accent-text);
+    background: var(--accent-soft);
+    padding: 6px 11px;
+    border-radius: var(--r-pill);
+  }
   .lesson h1 {
     font-size: var(--text-4xl);
-    line-height: 1.1;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
   }
   .mobile-bar {
     display: none;
@@ -411,8 +438,8 @@
   .end {
     margin-top: var(--sp-10);
     padding: var(--sp-5);
-    border: 2px dashed var(--line-strong);
-    border-radius: var(--r-lg);
+    border-radius: 22px;
+    background: var(--accent-soft);
     display: grid;
     gap: 12px;
   }
