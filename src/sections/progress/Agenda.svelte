@@ -17,14 +17,22 @@
   }
   let { lang }: Props = $props();
 
-  const KINDS: { id: AgendaEvent['kind']; label: string; color: string }[] = [
-    { id: 'certamen', label: 'Certamen', color: 'var(--pink)' },
-    { id: 'control', label: 'Control', color: 'var(--sun)' },
-    { id: 'tarea', label: 'Tarea', color: 'var(--sky)' },
-    { id: 'estudio', label: 'Estudio', color: 'var(--accent)' },
-    { id: 'otro', label: 'Otro', color: 'var(--ink-3)' },
+  // Each kind of event takes one petal of the logo; "otro" stays neutral.
+  const KINDS: { id: AgendaEvent['kind']; label: string; petal: string | null }[] = [
+    { id: 'certamen', label: 'Certamen', petal: 'pink' },
+    { id: 'control', label: 'Control', petal: 'sun' },
+    { id: 'tarea', label: 'Tarea', petal: 'sky' },
+    { id: 'estudio', label: 'Estudio', petal: 'grape' },
+    { id: 'otro', label: 'Otro', petal: null },
   ];
   const kindOf = (k: string) => KINDS.find((x) => x.id === k) ?? KINDS[4];
+  /** CSS variables for a kind's colors: --k (fill), --k-deep, --k-ink, --k-text and --k-soft. */
+  const kvars = (k: string) => {
+    const p = kindOf(k).petal;
+    return p
+      ? `--k: var(--${p}); --k-deep: var(--${p}-deep); --k-ink: var(--${p}-ink); --k-text: var(--${p}-text); --k-soft: var(--${p}-soft)`
+      : '--k: var(--surface-3); --k-deep: var(--line-strong); --k-ink: var(--ink-2); --k-text: var(--ink-2); --k-soft: var(--surface-2)';
+  };
 
   const today = dayKey();
   let cursor = $state(today.slice(0, 7)); // YYYY-MM
@@ -198,7 +206,7 @@
               <button
                 class="chip"
                 class:done={e.done}
-                style="--k: {kindOf(e.kind).color}"
+                style={kvars(e.kind)}
                 onclick={(ev) => {
                   ev.stopPropagation();
                   edit(e);
@@ -217,22 +225,24 @@
       {/each}
     </div>
     <div class="legend">
-      {#each KINDS as k (k.id)}<span><i style="background: {k.color}"></i>{k.label}</span>{/each}
+      {#each KINDS as k (k.id)}<span><i style={kvars(k.id)}></i>{k.label}</span>{/each}
       <span><i class="dot"></i>Día con práctica</span>
     </div>
   </section>
 
   <aside class="side">
     {#if nextExam}
-      <section class="card countdown" style="--k: {kindOf(nextExam.kind).color}">
-        <p class="eyebrow">Próxima evaluación</p>
+      <section class="card countdown" style={kvars(nextExam.kind)}>
+        <p class="cd-label">Próxima evaluación</p>
         <div class="cd">
           <span class="big">{examDays}</span>
           <span class="unit">{examDays === 1 ? 'día' : 'días'}</span>
         </div>
         <strong>{nextExam.title}</strong>
-        <span class="muted">
-          {fmt(nextExam.date)}{nextExam.lang ? ` · ${languages[nextExam.lang].name}` : ''}
+        <span class="meta">
+          <span>{fmt(nextExam.date)}</span>{#if nextExam.lang}<span>
+              {languages[nextExam.lang].name}
+            </span>{/if}
         </span>
         {#if plan.length}
           <p class="plan-title">Para repasar</p>
@@ -258,11 +268,11 @@
       {:else}
         <ul class="list">
           {#each upcoming as e (e.id)}
-            <li class:done={e.done} style="--k: {kindOf(e.kind).color}">
+            <li class:done={e.done} style={kvars(e.kind)}>
               <input type="checkbox" bind:checked={e.done} aria-label="Marcar {e.title} como hecho" />
               <button class="ev" onclick={() => edit(e)}>
                 <strong>{e.title}</strong>
-                <span class="muted">{kindOf(e.kind).label} · {fmt(e.date)}</span>
+                <span class="meta"><span class="k">{kindOf(e.kind).label}</span>{fmt(e.date)}</span>
               </button>
               <span class="when">{when(e.date)}</span>
             </li>
@@ -273,7 +283,7 @@
         <p class="plan-title">Pasados</p>
         <ul class="list past">
           {#each past as e (e.id)}
-            <li style="--k: {kindOf(e.kind).color}">
+            <li style={kvars(e.kind)}>
               <span class="pdot"></span>
               <button class="ev" onclick={() => edit(e)}>
                 <strong>{e.title}</strong><span class="muted">{fmt(e.date)}</span>
@@ -339,10 +349,9 @@
   }
   .card {
     background: var(--surface-1);
-    border: var(--bw) solid var(--line);
-    border-radius: var(--r-xl);
+    border-radius: var(--r-lg);
     padding: var(--sp-5);
-    box-shadow: 0 4px 0 var(--shadow-hard);
+    box-shadow: 0 0 0 var(--bw) var(--line);
     min-width: 0;
   }
   h2 {
@@ -382,8 +391,7 @@
     grid-template-columns: repeat(7, 1fr);
     gap: 6px;
     margin-bottom: 6px;
-    font: 700 var(--text-2xs) / 1 var(--font-mono);
-    text-transform: uppercase;
+    font: 750 var(--text-xs) / 1 var(--font-display);
     color: var(--ink-3);
     text-align: center;
   }
@@ -427,13 +435,15 @@
     font: 700 var(--text-sm) / 1 var(--font-display);
   }
   .today .num {
-    color: var(--accent);
+    color: var(--accent-text);
   }
   .studied {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--accent);
+    width: 7px;
+    height: 7px;
+    border-radius: 30%;
+    rotate: 45deg;
+    background: var(--lime);
+    box-shadow: 0 1.5px 0 var(--lime-deep);
   }
   .chips {
     display: grid;
@@ -441,14 +451,13 @@
     min-width: 0;
   }
   .chip {
-    font-size: var(--text-2xs);
-    font-weight: 700;
+    font: 750 var(--text-2xs) / 1.25 var(--font-display);
     text-align: left;
-    padding: 3px 6px;
-    border-radius: 6px;
-    background: color-mix(in oklab, var(--k) 22%, transparent);
-    border-left: 3px solid var(--k);
-    color: var(--ink);
+    padding: 3px 7px 4px;
+    border-radius: 7px;
+    background: var(--k);
+    color: var(--k-ink);
+    box-shadow: inset 0 -2px 0 var(--k-deep);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -458,7 +467,7 @@
     opacity: 0.6;
   }
   .more {
-    font: 700 var(--text-2xs) / 1 var(--font-mono);
+    font: 750 var(--text-2xs) / 1 var(--font-display);
     color: var(--ink-3);
   }
   .add {
@@ -496,15 +505,18 @@
     gap: 6px;
   }
   .legend i {
-    width: 10px;
-    height: 10px;
-    border-radius: 3px;
+    width: 11px;
+    height: 11px;
+    border-radius: 30%;
+    rotate: 45deg;
+    background: var(--k);
+    box-shadow: 0 1.5px 0 var(--k-deep);
   }
   .legend i.dot {
-    border-radius: 50%;
-    background: var(--accent);
-    width: 6px;
-    height: 6px;
+    background: var(--lime);
+    box-shadow: 0 1.5px 0 var(--lime-deep);
+    width: 7px;
+    height: 7px;
   }
 
   .side {
@@ -512,12 +524,27 @@
     gap: var(--sp-5);
   }
   .countdown {
-    border-color: color-mix(in oklab, var(--k) 60%, var(--line));
-    background:
-      radial-gradient(120% 100% at 100% 0%, color-mix(in oklab, var(--k) 18%, transparent), transparent 70%),
-      var(--surface-1);
+    background: var(--k-soft);
+    box-shadow: inset 0 0 0 var(--bw) color-mix(in oklab, var(--k) 45%, var(--surface-1));
+    border: none;
     display: grid;
     gap: 4px;
+  }
+  .cd-label {
+    font: 800 var(--text-md) / 1.2 var(--font-display);
+    color: var(--k-text);
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 10px;
+    font-size: var(--text-xs);
+    color: var(--ink-2);
+  }
+  .meta .k {
+    font-family: var(--font-display);
+    font-weight: 750;
+    color: var(--k-text);
   }
   .cd {
     display: flex;
@@ -525,8 +552,8 @@
     gap: 8px;
   }
   .big {
-    font: 800 64px / 1 var(--font-display);
-    color: var(--k);
+    font: 900 64px / 1 var(--font-display);
+    color: var(--k-text);
   }
   .unit {
     font: 700 var(--text-lg) / 1 var(--font-display);
@@ -536,11 +563,9 @@
     font-size: var(--text-lg);
   }
   .plan-title {
-    font: 700 var(--text-2xs) / 1 var(--font-mono);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-3);
-    margin: var(--sp-4) 0 6px;
+    font: 800 var(--text-sm) / 1 var(--font-display);
+    color: var(--ink-2);
+    margin: var(--sp-4) 0 8px;
   }
   .plan {
     list-style: none;
@@ -563,7 +588,7 @@
     background: var(--surface-3);
   }
   .pct {
-    font: 700 var(--text-xs) / 1.4 var(--font-mono);
+    font: 750 var(--text-xs) / 1.4 var(--font-display);
     color: var(--ink-3);
   }
   .empty {
@@ -581,10 +606,9 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 8px 10px;
-    border-radius: var(--r-md);
-    border-left: 4px solid var(--k);
-    background: var(--surface-2);
+    padding: 9px 12px;
+    border-radius: 14px;
+    background: var(--k-soft);
   }
   .list li.done {
     opacity: 0.55;
@@ -593,7 +617,7 @@
     text-decoration: line-through;
   }
   .list input {
-    accent-color: var(--accent);
+    accent-color: var(--k-deep);
     width: 16px;
     height: 16px;
   }
@@ -604,6 +628,8 @@
     min-width: 0;
   }
   .ev strong {
+    font-family: var(--font-display);
+    font-weight: 800;
     font-size: var(--text-sm);
     white-space: nowrap;
     overflow: hidden;
@@ -613,20 +639,19 @@
     font-size: var(--text-xs);
   }
   .when {
-    font: 700 var(--text-2xs) / 1 var(--font-mono);
-    text-transform: uppercase;
+    font: 750 var(--text-xs) / 1 var(--font-display);
     color: var(--ink-3);
     white-space: nowrap;
   }
   .past li {
-    border-left-width: 0;
     background: transparent;
     padding: 4px 6px;
   }
   .pdot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
+    width: 9px;
+    height: 9px;
+    border-radius: 30%;
+    rotate: 45deg;
     background: var(--k);
   }
 
@@ -658,7 +683,7 @@
   .form select:focus,
   .form textarea:focus {
     outline: none;
-    border-color: var(--accent);
+    border-color: var(--grape);
   }
   .form textarea {
     resize: vertical;
@@ -682,8 +707,7 @@
       font-size: 0;
       padding: 0;
       height: 6px;
-      border-left: 0;
-      background: var(--k);
+      box-shadow: none;
     }
     .add {
       display: none;
