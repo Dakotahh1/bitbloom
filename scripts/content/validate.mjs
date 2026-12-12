@@ -128,7 +128,23 @@ for (const lang of LANGS) {
         console.error(`  FALLA  ${where}: hay tests sin salida esperada (usa --fill)`);
       }
     }
+
+    // Every sample output shown in the statement must be the real output of one of the tests,
+    // so a typo in an example can't send a student after the wrong answer.
+    const expected = ex.tests.map((t, i) => normalize(t.expected ?? fills[i] ?? ''));
+    for (const sample of statementSamples(ex._file)) {
+      if (!expected.includes(normalize(sample))) {
+        failures++;
+        console.error(`  FALLA  ${where}: un ejemplo del enunciado no coincide con ningún test\n${sample.replace(/^/gm, '         ')}`);
+      }
+    }
   }
+}
+
+function statementSamples(file) {
+  const { body } = splitFrontmatter(readFileSync(file, 'utf8').replace(/\r\n/g, '\n'), file);
+  const statement = body.split('<!-- plantilla -->')[0];
+  return [...statement.matchAll(/```output\n([\s\S]*?)```/g)].map((m) => m[1]);
 }
 
 // Minigames: every snippet must behave the way the game claims.
