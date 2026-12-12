@@ -155,6 +155,29 @@ export const QUIZ_WRONG: Pool = {
   entusiasta: ['Casi. Lee la explicación y prueba de nuevo.'],
 };
 
+export const GAME_RECORD: Pool = {
+  entusiasta: ['¡Nuevo récord: {score} puntos! Tus ojos ya leen código solos.', '¡{score} puntos! Superaste tu mejor marca.'],
+  tranquilo: ['Nuevo récord, {score} puntos. Se nota la práctica.'],
+  bromista: ['{score} puntos. Voy a tener que entrenar a escondidas para alcanzarte.'],
+};
+
+export const GAME_DONE: Pool = {
+  entusiasta: ['Buena partida. {score} puntos.', 'Partida terminada: {score} puntos. ¿Otra?'],
+  tranquilo: ['{score} puntos. Cada partida entrena el ojo.'],
+  bromista: ['{score} puntos. No está mal para alguien sin hojas.'],
+};
+
+export const GAME_ZERO: Pool = {
+  entusiasta: ['Esta vez no sumaste puntos. Lee con calma: la velocidad llega sola.'],
+  bromista: ['Cero puntos. Lo bueno es que solo se puede subir.'],
+};
+
+export const CHALLENGE_DONE: Pool = {
+  entusiasta: ['Desafío terminado con {stars} de 3 estrellas. ¡Así se entrena para el certamen!'],
+  tranquilo: ['Terminaste el desafío: {stars} de 3 estrellas. Repasa lo que faltó y vuelve a intentarlo.'],
+  bromista: ['{stars} de 3 estrellas. Las que faltan las guardo yo, por si acaso.'],
+};
+
 export const EXERCISE_INTRO: Pool = {
   entusiasta: ['Este está pensado para unos {min} minutos. Tú puedes.', 'Lee bien el formato de salida: el corrector es exigente con eso.'],
   tranquilo: ['Unos {min} minutos. Sin apuro.'],

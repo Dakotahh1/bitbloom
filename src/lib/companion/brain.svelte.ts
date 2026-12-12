@@ -207,6 +207,14 @@ export function initBrain() {
       if (Math.random() < 0.6) sayFrom(e.correct ? P.QUIZ_RIGHT : P.QUIZ_WRONG, {}, e.correct ? 'happy' : 'thinking', 1);
     }),
 
+    on('game:finished', (e) => {
+      const pool = e.score <= 0 ? P.GAME_ZERO : e.best ? P.GAME_RECORD : P.GAME_DONE;
+      setTimeout(() => sayFrom(pool, { score: e.score }, e.best ? 'celebrate' : e.score > 0 ? 'happy' : 'thinking', e.best ? 3 : 1), 600);
+    }),
+    on('challenge:finished', (e) => {
+      setTimeout(() => sayFrom(P.CHALLENGE_DONE, { stars: e.stars }, e.stars >= 2 ? 'celebrate' : 'thinking', 3), 900);
+    }),
+
     on('level:up', (e) => setTimeout(() => sayFrom(P.LEVEL_UP, { level: e.level }, 'celebrate', 4), 1200)),
     on('stage:up', (e) => setTimeout(() => sayFrom(P.STAGE_UP, { stage: STAGES[e.stage].name }, 'celebrate', 5), 1600)),
     on('achievement:unlocked', (e) => {
