@@ -39,7 +39,7 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       # Same CPython line as Pyodide, so solutions behave as they do in the app.
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.14'
       - run: npm ci
