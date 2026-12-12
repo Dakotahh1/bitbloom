@@ -1,0 +1,75 @@
+---
+title: Operadores y f-strings
+minutes: 12
+---
+
+## Operadores aritméticos
+
+| Operador | Operación | Ejemplo | Resultado |
+| --- | --- | --- | --- |
+| `+` | suma | `7 + 2` | `9` |
+| `-` | resta | `7 - 2` | `5` |
+| `*` | multiplicación | `7 * 2` | `14` |
+| `/` | división | `7 / 2` | `3.5` |
+| `//` | división entera | `7 // 2` | `3` |
+| `%` | resto | `7 % 2` | `1` |
+| `**` | potencia | `7 ** 2` | `49` |
+
+Ojo con la división: en Python, `/` siempre da un `float`, incluso `8 / 2` da `4.0`. Si quieres la parte entera, usa `//`. Esto es al revés que en C, donde dividir dos enteros da un entero.
+
+`//` y `%` trabajan juntos: `//` dice cuántas veces cabe un número en otro y `%` cuánto sobra.
+
+```python run
+minutos = 135
+horas = minutos // 60
+resto = minutos % 60
+print(minutos, "minutos son", horas, "h y", resto, "min")
+```
+
+## Precedencia
+
+Primero se calcula `**`, después `*`, `/`, `//` y `%`, y al final `+` y `-`. Con paréntesis cambias el orden:
+
+```python
+promedio = (n1 + n2) / 2     # correcto
+malo = n1 + n2 / 2           # divide solo n2
+```
+
+## Funciones útiles
+
+- `round(x, n)` redondea `x` a `n` decimales.
+- `abs(x)` entrega el valor absoluto.
+- `max(a, b, ...)` y `min(a, b, ...)` entregan el mayor y el menor.
+
+## Atajos de asignación
+
+`x += 5` es lo mismo que `x = x + 5`. También existen `-=`, `*=`, `/=` y `//=`. Python no tiene `x++` como C.
+
+## Mostrar resultados con f-strings
+
+Para armar textos con valores, lo más cómodo es una **f-string**: un texto con una `f` antes de las comillas, donde lo que va entre llaves se reemplaza por su valor.
+
+```python run
+nombre = "Tomás"
+nota1 = 5.5
+nota2 = 6.2
+promedio = (nota1 + nota2) / 2
+print(f"{nombre} tiene promedio {promedio}")
+print(f"Con un decimal: {promedio:.1f}")
+print(f"Con dos decimales: {promedio:.2f}")
+```
+
+Lo que va después de los dos puntos es el **formato**: `.1f` muestra un decimal y `.2f` dos. Es el equivalente al `%.2f` de C. Entre las llaves puedes poner cualquier expresión, como `{precio * 2}`.
+
+> [!NOTE]
+> Entre la `f` y la comilla no puede haber espacios: `f "texto"` es un error.
+
+```quiz
+question: ¿Cuánto vale 17 // 5?
+options:
+  - "3.4"
+  - "3"
+  - "2"
+answer: 1
+explain: "// es la división entera: 5 cabe 3 veces en 17. El resto (2) se obtiene con %."
+```
