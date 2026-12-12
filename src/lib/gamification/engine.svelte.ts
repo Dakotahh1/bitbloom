@@ -186,6 +186,7 @@ export function initEngine() {
     on('material:opened', () => bumpCounter('material')),
 
     on('game:finished', (e) => {
+      if (e.score <= 0) return checkAchievements();
       const key = `games-xp-${dayKey()}`;
       const given = progress.counters[key] ?? 0;
       const xp = Math.min(Math.max(2, Math.round(e.score / 15)), 20, GAME_XP_PER_DAY - given);

@@ -46,7 +46,7 @@ export function splitFrontmatter(src, file) {
   try {
     meta = yaml.load(m[1]) ?? {};
   } catch (e) {
-    throw new Error(`${file}: YAML inválido: ${e.message}`);
+    throw new Error(`${file}: YAML inválido: ${e.message}`, { cause: e });
   }
   return { meta, body: m[2] };
 }
@@ -223,8 +223,15 @@ export function loadCourse(root, lang) {
     parsons: readYaml(join(gBase, 'parsons.yaml'), []),
     typing: readYaml(join(gBase, 'typing.yaml'), []),
   };
+  const trimEnd = (t) => String(t ?? '').replace(/\s+$/, '');
   for (const [k, list] of Object.entries(games)) {
-    games[k] = list.map((g, i) => ({ id: `${k}-${i + 1}`, ...g }));
+    games[k] = list.map((g, i) => ({
+      id: `${k}-${i + 1}`,
+      ...g,
+      code: trimEnd(g.code),
+      ...(g.options ? { options: g.options.map(trimEnd) } : {}),
+      ...(g.fix !== undefined ? { fix: trimEnd(g.fix) } : {}),
+    }));
   }
 
   const index = {

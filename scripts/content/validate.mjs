@@ -123,6 +123,87 @@ for (const lang of LANGS) {
   }
 }
 
+// Minigames: every snippet must behave the way the game claims.
+function syntaxPython(code) {
+  const r = spawnSync('python', ['-I', '-c', 'import sys; compile(sys.stdin.read(), "<juego>", "exec")'], {
+    input: code,
+    encoding: 'utf8',
+    timeout: 10000,
+  });
+  return r.status === 0 ? null : r.stderr;
+}
+
+const countWarnings = (d) => (String(d ?? '').match(/warning:/g) ?? []).length;
+const fail = (where, msg) => {
+  failures++;
+  console.error(`  FALLA  ${where}: ${msg}`);
+};
+
+for (const lang of LANGS) {
+  if (only && only !== lang && only !== 'juegos') continue;
+  const { games } = loadCourse(root, lang);
+
+  for (const g of games.outputRush) {
+    const where = `${lang}/juegos/${g.id}`;
+    checked++;
+    if (!Array.isArray(g.options) || g.options.length < 2 || !(g.answer >= 0 && g.answer < g.options.length)) {
+      fail(where, 'opciones o respuesta inválidas');
+      continue;
+    }
+    if (new Set(g.options).size !== g.options.length) fail(where, 'hay opciones repetidas');
+    const r = await runOne(lang, g.code, { input: g.input ?? '' });
+    if (r.failed) fail(where, `el programa terminó con error\n${String(r.error).slice(0, 400)}`);
+    else if (normalize(r.stdout) !== normalize(g.options[g.answer]))
+      fail(where, `la respuesta no coincide\n    opción: ${JSON.stringify(g.options[g.answer])}\n    salida: ${JSON.stringify(r.stdout)}`);
+  }
+
+  for (const g of games.bugHunt) {
+    const where = `${lang}/juegos/${g.id}`;
+    checked++;
+    const lines = g.code.split('\n');
+    if (!(g.bugLine >= 1 && g.bugLine <= lines.length) || typeof g.fix !== 'string') {
+      fail(where, 'bugLine o fix inválidos');
+      continue;
+    }
+    const fixed = lines.map((l, i) => (i === g.bugLine - 1 ? g.fix : l)).join('\n');
+    const good = await runOne(lang, fixed, { input: g.input ?? '' });
+    if (good.failed) {
+      fail(where, `la versión corregida no funciona\n${String(good.error).slice(0, 400)}`);
+      continue;
+    }
+    if (g.skipDiff) continue;
+    const bad = await runOne(lang, g.code, { input: g.input ?? '' });
+    let differs = bad.failed || normalize(bad.stdout) !== normalize(good.stdout);
+    if (!differs && lang === 'c') {
+      const [cb, cg] = [await compileC(g.code), await compileC(fixed)];
+      differs = countWarnings(cb.diagnostics) > countWarnings(cg.diagnostics);
+    }
+    if (!differs) fail(where, 'el bug no cambia nada: la versión original se comporta igual que la corregida');
+  }
+
+  for (const g of games.parsons) {
+    const where = `${lang}/juegos/${g.id}`;
+    checked++;
+    const n = g.code.split('\n').length;
+    if ((g.swap ?? []).some((grp) => !Array.isArray(grp) || grp.some((x) => !(x >= 1 && x <= n)))) fail(where, 'swap inválido');
+    const r = await runOne(lang, g.code, { input: g.input ?? '' });
+    if (r.failed) fail(where, `el programa ordenado no funciona\n${String(r.error).slice(0, 400)}`);
+  }
+
+  for (const g of games.typing) {
+    const where = `${lang}/juegos/${g.id}`;
+    checked++;
+    if (/\t/.test(g.code)) fail(where, 'usa tabulaciones; usa espacios');
+    if (lang === 'python') {
+      const err = syntaxPython(g.code);
+      if (err) fail(where, `error de sintaxis\n${err.slice(0, 400)}`);
+    } else if (/int main/.test(g.code)) {
+      const c = await compileC(g.code);
+      if (!c.ok) fail(where, `no compila\n${c.diagnostics.slice(0, 400)}`);
+    }
+  }
+}
+
 const secs = ((Date.now() - t0) / 1000).toFixed(1);
 console.log(
   `[content] ${checked} tests revisados en ${secs}s, ${failures} fallas, ${warnings} avisos${FILL ? `, ${filled} salidas escritas` : ''}`,

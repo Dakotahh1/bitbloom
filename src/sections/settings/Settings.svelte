@@ -226,6 +226,7 @@ int main(void) {
         <Switch bind:checked={settings.editor.autoClose} label="Cerrar paréntesis y comillas" />
         <Switch bind:checked={settings.editor.highlightLine} label="Resaltar la línea actual" />
         <Switch bind:checked={settings.editor.liveCheck} label="Revisar errores mientras escribes" description="Marca los errores de compilación con una línea ondulada antes de ejecutar." />
+        <Switch bind:checked={settings.editor.ligatures} label="Ligaduras tipográficas" description="Dibuja símbolos como <= o != como un solo signo. Mejor dejarlo apagado mientras aprendes." />
       </section>
 
       <section class="card" id="set-companero">

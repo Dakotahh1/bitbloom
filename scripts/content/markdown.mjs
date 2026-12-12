@@ -88,7 +88,7 @@ export function createRenderer(defaultLang) {
           try {
             data = yaml.load(text);
           } catch (e) {
-            throw new Error(`quiz YAML inválido: ${e.message}`);
+            throw new Error(`quiz YAML inválido: ${e.message}`, { cause: e });
           }
           return `<div class="quiz" data-quiz="${escapeHtml(JSON.stringify(data))}"></div>\n`;
         }

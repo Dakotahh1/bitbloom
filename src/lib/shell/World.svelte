@@ -30,9 +30,9 @@
         {:else if s === 'practicar'}
           <Practice {lang} active={visible && current === s} />
         {:else if s === 'desafios'}
-          <Challenges {lang} />
+          <Challenges {lang} active={visible && current === s} />
         {:else if s === 'juegos'}
-          <Games {lang} />
+          <Games {lang} active={visible && current === s} />
         {:else if s === 'progreso'}
           <ProgressView {lang} />
         {/if}

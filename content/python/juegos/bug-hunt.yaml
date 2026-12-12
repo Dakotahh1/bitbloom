@@ -1,0 +1,131 @@
+# Caza el bug (Python). `bugLine` es la línea (desde 1) con el error y `fix` la línea corregida.
+
+- level: 1
+  code: |
+    edad = input("Edad: ")
+    if edad >= 18:
+        print("Mayor de edad")
+    else:
+        print("Menor de edad")
+  input: "20"
+  bugLine: 1
+  fix: 'edad = int(input("Edad: "))'
+  explain: input siempre entrega texto. Para comparar con un número hay que convertirlo con int().
+
+- level: 1
+  code: |
+    nota = 6
+    if nota = 7:
+        print("Nota máxima")
+  bugLine: 2
+  fix: "if nota == 7:"
+  explain: Un solo = asigna. Para comparar se usa ==.
+
+- level: 1
+  code: |
+    # Suma de 1 a 10
+    suma = 0
+    for i in range(1, 10):
+        suma += i
+    print(suma)
+  bugLine: 3
+  fix: "for i in range(1, 11):"
+  explain: range(a, b) se detiene antes de b, así que range(1, 10) llega solo hasta 9.
+
+- level: 1
+  code: |
+    numeros = [4, 7, 1, 9]
+    mayor = numeros[0]
+    for n in numeros:
+        if n > mayor:
+            mayor = n
+        print("El mayor es", mayor)
+  bugLine: 6
+  fix: 'print("El mayor es", mayor)'
+  explain: El print quedó dentro del for y se ejecuta en cada vuelta. Debe ir sin sangría, después del ciclo.
+
+- level: 1
+  code: |
+    notas = [5.5, 6.0, 4.8]
+    promedio = sum(notas) // len(notas)
+    print(round(promedio, 1))
+  bugLine: 2
+  fix: "promedio = sum(notas) / len(notas)"
+  explain: // es división entera y descarta los decimales. Para un promedio se usa /.
+
+- level: 1
+  code: |
+    palabra = "python"
+    ultima = palabra[len(palabra)]
+    print(ultima)
+  bugLine: 2
+  fix: "ultima = palabra[len(palabra) - 1]"
+  explain: Los índices van de 0 a len - 1, así que palabra[len(palabra)] se sale de la cadena. También sirve palabra[-1].
+
+- level: 2
+  code: |
+    def area_rectangulo(base, altura):
+        area = base * altura
+
+    resultado = area_rectangulo(4, 5)
+    print(resultado)
+  bugLine: 2
+  fix: "    return base * altura"
+  explain: La función calcula el área pero no la devuelve, así que entrega None. Falta el return.
+
+- level: 2
+  code: |
+    nombre = "pablo"
+    nombre[0] = "P"
+    print(nombre)
+  bugLine: 2
+  fix: 'nombre = "P" + nombre[1:]'
+  explain: Las cadenas no se pueden modificar (son inmutables). Hay que construir una nueva.
+
+- level: 2
+  code: |
+    lista = [1, 2, 3]
+    lista = lista.append(4)
+    print(lista)
+  bugLine: 2
+  fix: "lista.append(4)"
+  explain: append modifica la lista y devuelve None. Al reasignar, la lista se pierde.
+
+- level: 1
+  code: |
+    puntos = 90
+    print("Tu puntaje es " + puntos)
+  bugLine: 2
+  fix: 'print("Tu puntaje es " + str(puntos))'
+  explain: No se puede sumar texto con un número. Conviértelo con str() o separa con una coma en print.
+
+- level: 2
+  code: |
+    n = 472
+    unidades = n % 10
+    decenas = n // 10 % 10
+    centenas = n % 100
+    print(centenas, decenas, unidades)
+  bugLine: 4
+  fix: "centenas = n // 100"
+  explain: n % 100 entrega los dos últimos dígitos (72). Para quedarse con las centenas hay que dividir, n // 100.
+
+- level: 1
+  code: |
+    # Cuenta regresiva de 5 a 1
+    i = 5
+    while i > 1:
+        print(i)
+        i -= 1
+  bugLine: 3
+  fix: "while i >= 1:"
+  explain: Con i > 1 el ciclo se detiene antes de imprimir el 1.
+
+- level: 3
+  code: |
+    precios = (990, 1500, 2300)
+    precios[0] = 890
+    print(sum(precios))
+  bugLine: 1
+  fix: "precios = [990, 1500, 2300]"
+  explain: Una tupla no se puede modificar. Si los valores van a cambiar, conviene usar una lista.
