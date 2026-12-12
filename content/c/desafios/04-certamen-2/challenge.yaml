@@ -1,0 +1,6 @@
+title: Certamen 2
+description: Arreglos, matrices, structs, qsort y bsearch. Tres preguntas con el formato de un certamen del segundo módulo.
+module: arreglos-y-structs
+kind: certamen
+timeLimit: 90
+difficulty: dificil

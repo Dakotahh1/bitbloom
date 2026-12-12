@@ -1,0 +1,6 @@
+title: Certamen 3
+description: Memoria dinámica, cadenas y archivos. Tres preguntas con el formato de un certamen del tercer módulo.
+module: memoria-y-archivos
+kind: certamen
+timeLimit: 90
+difficulty: dificil
