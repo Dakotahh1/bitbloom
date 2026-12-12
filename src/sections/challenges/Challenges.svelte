@@ -5,6 +5,7 @@
   import Button from '$lib/components/Button.svelte';
   import Chip from '$lib/components/Chip.svelte';
   import Icon from '$lib/components/Icon.svelte';
+  import Star from '$lib/components/Star.svelte';
   import Modal from '$lib/components/Modal.svelte';
   import type { ChallengeMeta, CourseIndex, LangId } from '$lib/content/types';
   import { loadCourse } from '$lib/content/loader.svelte';
@@ -166,7 +167,7 @@
         <div class="stars" aria-label="{result.stars} de 3 estrellas">
           {#each [1, 2, 3] as s (s)}
             <span class="star" class:on={s <= result.stars} style="--d: {s * 160}ms">
-              <Icon name="star" size={44} />
+              <Star on={s <= result.stars} size={48} />
             </span>
           {/each}
         </div>
@@ -199,7 +200,6 @@
   {:else}
     <div class="hub">
       <header class="head">
-        <p class="eyebrow">{languages[lang].name} · Desafíos</p>
         <h1>Desafíos con tiempo</h1>
         <p class="muted">Practica como en una prueba: con reloj, sin pistas y con corrección automática.</p>
       </header>
@@ -240,9 +240,7 @@
                 <div class="top">
                   <span class="badge">{KIND_ONE[c.kind]}</span>
                   <div class="mini-stars" aria-label="Mejor resultado: {rec?.stars ?? 0} de 3 estrellas">
-                    {#each [1, 2, 3] as s (s)}<span class:on={s <= (rec?.stars ?? 0)}>
-                        <Icon name="star" size={16} />
-                      </span>{/each}
+                    {#each [1, 2, 3] as s (s)}<Star on={s <= (rec?.stars ?? 0)} size={18} />{/each}
                   </div>
                 </div>
                 <h3>{c.title}</h3>
@@ -256,9 +254,9 @@
                 <div class="foot">
                   <span class="muted small">
                     {#if rec}
-                      Mejor: {rec.best}/{c.exercises.length}{rec.bestTimeS !== null
+                      Tu mejor: {rec.best} de {c.exercises.length}{rec.bestTimeS !== null
                         ? ` en ${minutes(rec.bestTimeS)}`
-                        : ''} · {rec.attempts}
+                        : ''}, con {rec.attempts}
                       {rec.attempts === 1 ? 'intento' : 'intentos'}
                     {:else}
                       Sin intentos todavía
@@ -343,11 +341,10 @@
     gap: 14px;
     padding: 14px 18px;
     margin-bottom: var(--sp-5);
-    border-radius: var(--r-lg);
-    border: var(--bw) solid var(--outline);
+    border-radius: 20px;
     background: var(--sun);
-    color: #0b1015;
-    box-shadow: 0 4px 0 var(--shadow-hard);
+    color: var(--sun-ink);
+    box-shadow: inset 0 -5px 0 var(--sun-deep);
   }
   .cal {
     width: 42px;
@@ -355,9 +352,10 @@
     flex: none;
     display: grid;
     place-items: center;
-    border-radius: 12px;
-    background: #0b1015;
-    color: var(--sun);
+    border-radius: 13px;
+    background: var(--surface-1);
+    color: var(--sun-text);
+    box-shadow: 0 3px 0 var(--sun-deep);
   }
   .empty {
     display: grid;
@@ -389,25 +387,31 @@
   }
   .card {
     --k: var(--sky);
+    --k-deep: var(--sky-deep);
+    --k-ink: var(--sky-ink);
+    --k-soft: var(--sky-soft);
     display: flex;
     flex-direction: column;
     gap: 10px;
     padding: 16px;
-    border-radius: var(--r-xl);
-    border: var(--bw) solid var(--line);
-    border-top: 6px solid var(--k);
-    background: var(--surface-1);
-    box-shadow: 0 5px 0 var(--shadow-hard);
-    transition: transform var(--dur-2) var(--ease-out);
+    border-radius: var(--r-lg);
+    background: color-mix(in oklab, var(--k-soft) 55%, var(--surface-1));
+    box-shadow: 0 0 0 var(--bw) color-mix(in oklab, var(--k) 30%, var(--line));
   }
   .card[data-kind='certamen'] {
     --k: var(--pink);
+    --k-deep: var(--pink-deep);
+    --k-ink: var(--pink-ink);
+    --k-soft: var(--pink-soft);
   }
   .card[data-kind='reto'] {
     --k: var(--tangerine);
+    --k-deep: var(--tangerine-deep);
+    --k-ink: var(--tangerine-ink);
+    --k-soft: var(--tangerine-soft);
   }
   .card:hover {
-    transform: translateY(-3px);
+    box-shadow: 0 0 0 var(--bw) var(--k);
   }
   .top {
     display: flex;
@@ -415,24 +419,20 @@
     align-items: center;
   }
   .badge {
-    font: 800 var(--text-2xs) / 1 var(--font-mono);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    padding: 5px 8px;
+    font: 800 var(--text-xs) / 1 var(--font-display);
+    padding: 6px 11px 7px;
     border-radius: var(--r-pill);
     background: var(--k);
-    color: #0b1015;
+    color: var(--k-ink);
+    box-shadow: inset 0 -2px 0 var(--k-deep);
   }
   .mini-stars {
     display: flex;
-    gap: 2px;
-    color: var(--surface-3);
-  }
-  .mini-stars .on {
-    color: var(--sun);
+    gap: 1px;
   }
   h3 {
     font-size: var(--text-xl);
+    font-weight: 850;
   }
   .desc {
     font-size: var(--text-sm);
@@ -444,7 +444,7 @@
     flex-wrap: wrap;
   }
   .mod {
-    font: 600 var(--text-xs) / 1 var(--font-mono);
+    font: 700 var(--text-xs) / 1 var(--font-display);
     color: var(--ink-3);
   }
   .foot {
@@ -484,19 +484,16 @@
     gap: 10px;
     padding: var(--sp-6);
     border-radius: var(--r-xl);
-    border: var(--bw) solid var(--line-strong);
     background: var(--surface-1);
-    box-shadow: 0 6px 0 var(--shadow-hard);
+    box-shadow:
+      0 0 0 var(--bw) var(--line),
+      0 var(--base-lg) 0 var(--shadow-hard);
   }
   .stars {
     display: flex;
     gap: 8px;
   }
-  .star {
-    color: var(--surface-3);
-  }
   .star.on {
-    color: var(--sun);
     animation: pop 0.45s var(--ease-spring) both;
     animation-delay: var(--d);
   }
@@ -510,7 +507,7 @@
     font-size: var(--text-3xl);
   }
   .rec {
-    color: var(--sun);
+    color: var(--sun-text);
   }
   .ex-list {
     list-style: none;

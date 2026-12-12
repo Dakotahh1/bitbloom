@@ -3,6 +3,7 @@
   import type { Snippet } from 'svelte';
   import { scale } from 'svelte/transition';
   import Icon from '$lib/components/Icon.svelte';
+  import Star from '$lib/components/Star.svelte';
   import Button from '$lib/components/Button.svelte';
   import type { IconName } from '$lib/icons';
 
@@ -51,7 +52,7 @@
     {#if combo > 1 && !finished}
       {#key combo}<span class="combo" in:scale={{ start: 1.6, duration: 250 }}>×{combo}</span>{/key}
     {/if}
-    <span class="score"><Icon name="star" size={16} /> {score}</span>
+    <span class="score"><Star on size={18} /> {score}</span>
     {#if timeLeft !== null && !finished}
       <span class="time" class:low><Icon name="timer" size={16} /> {Math.ceil(timeLeft)}s</span>
     {/if}
@@ -103,12 +104,15 @@
     border-radius: 50%;
     display: grid;
     place-items: center;
-    border: var(--bw) solid var(--line);
+    background: var(--surface-2);
     color: var(--ink-2);
+    transition:
+      background var(--dur-1),
+      color var(--dur-1);
   }
   .quit:hover {
     color: var(--ink);
-    border-color: var(--line-strong);
+    background: var(--surface-3);
   }
   h2 {
     display: flex;
@@ -120,32 +124,47 @@
     color: var(--accent);
   }
   .prog {
-    font: 700 var(--text-xs) / 1 var(--font-mono);
+    font: 700 var(--text-xs) / 1 var(--font-display);
     color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
   }
   .grow {
     flex: 1;
   }
   .combo {
     font: 800 var(--text-lg) / 1 var(--font-display);
-    color: var(--tangerine);
+    color: var(--tangerine-text);
   }
   .score,
   .time {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 6px 12px;
+    padding: 7px 12px;
     border-radius: var(--r-pill);
-    border: var(--bw) solid var(--line-strong);
-    font: 800 var(--text-md) / 1 var(--font-mono);
+    font: 800 var(--text-md) / 1 var(--font-display);
+    font-variant-numeric: tabular-nums;
   }
-  .score :global(svg) {
-    color: var(--sun);
+  .score {
+    background: var(--sun-soft);
+    color: var(--ink);
+    box-shadow: inset 0 0 0 var(--bw) var(--sun-line);
+  }
+  .time {
+    background: var(--sky-soft);
+    color: var(--ink);
+    box-shadow: inset 0 0 0 var(--bw) var(--sky-line);
+  }
+  .time :global(svg) {
+    color: var(--sky-text);
+  }
+  .time.low :global(svg) {
+    color: inherit;
   }
   .time.low {
-    color: var(--danger);
-    border-color: var(--danger);
+    background: var(--pink);
+    color: var(--pink-ink);
+    box-shadow: inset 0 -3px 0 var(--pink-deep);
     animation: pulse 0.5s ease-in-out infinite alternate;
   }
   @keyframes pulse {
@@ -165,7 +184,7 @@
     transition: transform 0.25s linear;
   }
   .timebar span.low {
-    background: var(--danger);
+    background: var(--pink);
   }
   .body {
     flex: 1;
@@ -182,20 +201,21 @@
     gap: 8px;
     padding: var(--sp-6);
     border-radius: var(--r-xl);
-    border: var(--bw) solid var(--line-strong);
     background: var(--surface-1);
-    box-shadow: 0 6px 0 var(--shadow-hard);
+    box-shadow:
+      0 0 0 var(--bw) var(--line),
+      0 var(--base-lg) 0 var(--shadow-hard);
   }
   .record {
     display: flex;
     align-items: center;
     gap: 6px;
     font-weight: 800;
-    color: var(--sun);
+    color: var(--sun-text);
   }
   .big {
     font: 800 72px / 1 var(--font-display);
-    color: var(--accent);
+    color: var(--accent-text);
   }
   .summary {
     width: 100%;

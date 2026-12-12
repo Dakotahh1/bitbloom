@@ -138,7 +138,7 @@
                 <span class="fix">Corrección: <code>{@html highlightCode(card.fix.trim(), lang)}</code></span>
               {/if}
             </p>
-            <Button variant="primary" iconRight="arrow-right" onclick={next}>
+            <Button variant="primary" iconRight="caret-right" onclick={next}>
               {index + 1 >= deck.length ? 'Ver resultado' : 'Siguiente'}
             </Button>
           </div>
