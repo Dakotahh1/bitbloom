@@ -2,7 +2,7 @@ import { lsGet, lsSet, plain } from './persist';
 
 export type ThemeId = 'auto' | 'noche' | 'dia' | 'contraste' | 'neon' | 'bosque';
 export type CodeFont = 'jetbrains' | 'monocraft' | 'system';
-export type Personality = 'tranquilo' | 'entusiasta' | 'ironico';
+export type Personality = 'tranquilo' | 'entusiasta' | 'bromista';
 export type Chattiness = 'poco' | 'normal' | 'mucho';
 
 export interface Settings {
@@ -37,6 +37,8 @@ export interface Settings {
     personality: Personality;
     chattiness: Chattiness;
     side: 'right' | 'left';
+    /** Small, peeking version of the companion that stays out of the way. */
+    mini: boolean;
   };
   learning: {
     dailyGoal: number;
@@ -83,6 +85,7 @@ export const defaultSettings = (): Settings => ({
     personality: 'entusiasta',
     chattiness: 'normal',
     side: 'right',
+    mini: false,
   },
   learning: {
     dailyGoal: 40,
@@ -109,6 +112,7 @@ function merge(base: Settings, saved: Partial<Settings> | null): Settings {
   };
   // Early builds stored the daily goal in exercises; it is XP now.
   if (s.learning.dailyGoal < 10) s.learning.dailyGoal = base.learning.dailyGoal;
+  if (!['tranquilo', 'entusiasta', 'bromista'].includes(s.companion.personality)) s.companion.personality = 'entusiasta';
   return s;
 }
 
