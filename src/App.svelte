@@ -11,7 +11,11 @@
   import { initProgressPersistence, loadProgress } from '$lib/state/progress.svelte';
   import { loadDrafts } from '$lib/state/drafts';
   import { loadAttempts } from '$lib/state/attempts';
-  import { emit } from '$lib/events';
+  import { emit, on } from '$lib/events';
+  import { loadCourse } from '$lib/content/loader.svelte';
+  import { initEngine } from '$lib/gamification/engine.svelte';
+  import { unlockAudioOnGesture, sfx } from '$lib/ui/audio';
+  import Celebrations from '$lib/shell/Celebrations.svelte';
   import Settings from '$sections/settings/Settings.svelte';
   import About from '$sections/about/About.svelte';
   import Onboarding from '$sections/onboarding/Onboarding.svelte';
@@ -22,16 +26,32 @@
 
   let ready = $state(false);
 
-  onMount(async () => {
+  onMount(() => {
+    const offEngine = initEngine();
+    unlockAudioOnGesture();
+    const offSfx = [
+      on('exercise:checked', (e) => sfx(e.passed ? 'success' : 'fail')),
+      on('achievement:unlocked', () => sfx('achievement')),
+    ];
+    boot();
+    return () => {
+      offEngine();
+      offSfx.forEach((f) => f());
+    };
+  });
+
+  async function boot() {
     const started = performance.now();
     await Promise.all([loadProgress(), loadDrafts(), loadAttempts()]);
+    loadCourse('c').catch(() => {});
+    loadCourse('python').catch(() => {});
     // Keep the splash visible just long enough to avoid a flash on fast machines.
     const wait = Math.max(0, 450 - (performance.now() - started));
     setTimeout(() => {
       ready = true;
       emit('app:ready', { firstRun: !settings.profile.onboarded });
     }, wait);
-  });
+  }
 </script>
 
 {#if !ready}
@@ -58,6 +78,7 @@
       </main>
     </div>
   </div>
+  <Celebrations />
 {/if}
 
 <Toaster />
