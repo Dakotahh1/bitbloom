@@ -1,0 +1,46 @@
+name: Error en la app
+description: Algo no funciona como debería.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Gracias por avisar. Mientras más concreto, más rápido se corrige.
+  - type: textarea
+    id: what
+    attributes:
+      label: Qué pasó
+      description: Describe el problema. Si aparece un mensaje de error, cópialo.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducirlo
+      placeholder: |
+        1. Abrir Practicar en C
+        2. Elegir el ejercicio "Tabla de multiplicar"
+        3. Presionar Comprobar
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Qué esperabas que pasara
+  - type: input
+    id: browser
+    attributes:
+      label: Navegador y sistema operativo
+      placeholder: Chrome 143 en Windows 11
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión de Bitbloom
+      description: Aparece en Acerca de.
+      placeholder: v1.0.0
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Capturas
+      description: Arrastra aquí imágenes o un video corto si ayudan a entender el problema.
