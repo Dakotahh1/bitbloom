@@ -20,6 +20,5 @@ png(appIcon(), 180, `${out}/apple-touch-icon.png`);
 png(appIcon(), 192, `${out}/icon-192.png`);
 png(appIcon(), 512, `${out}/icon-512.png`);
 png(maskableIcon(), 512, `${out}/maskable-512.png`);
-mkdirSync('docs/assets', { recursive: true });
-png(appIcon(), 256, 'docs/assets/logo-256.png');
-png(socialCard(), 1280, 'docs/assets/social-card.png');
+// Link preview for social networks; the README uses it as its banner too.
+png(socialCard(), 1280, 'public/social-card.png');

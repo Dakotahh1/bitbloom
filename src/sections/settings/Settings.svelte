@@ -108,9 +108,11 @@ int main(void) {
   let fileInput = $state<HTMLInputElement>();
   let storage = $state<{ used: number; quota: number } | null>(null);
   let cachedRuntimes = $state(0);
+  let offlineReady = $state(false);
 
   async function refreshStorage() {
     try {
+      offlineReady = !!navigator.serviceWorker?.controller;
       const est = await navigator.storage?.estimate?.();
       if (est) storage = { used: est.usage ?? 0, quota: est.quota ?? 0 };
       if ('caches' in window) {
@@ -590,6 +592,11 @@ int main(void) {
               </Button>{/if}
           </div>
         {/if}
+        {#if offlineReady}
+          <p class="offline">
+            <Icon name="check-circle" size={16} /> Disponible sin conexión: la app quedó guardada en este navegador.
+          </p>
+        {/if}
         <div class="danger">
           <div>
             <strong>Reiniciar progreso</strong>
@@ -892,6 +899,13 @@ int main(void) {
     flex-wrap: wrap;
     font-size: var(--text-sm);
     color: var(--ink-2);
+  }
+  .offline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--text-sm);
+    color: var(--success);
   }
   .danger {
     display: flex;

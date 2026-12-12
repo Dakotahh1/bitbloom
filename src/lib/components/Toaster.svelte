@@ -28,6 +28,18 @@
       <div class="txt">
         <strong>{t.title}</strong>
         {#if t.message}<p>{t.message}</p>{/if}
+        {#if t.action}
+          {@const action = t.action}
+          <button
+            class="act"
+            onclick={() => {
+              action.run();
+              dismiss(t.id);
+            }}
+          >
+            {action.label}
+          </button>
+        {/if}
       </div>
       <button class="x" onclick={() => dismiss(t.id)} aria-label="Cerrar aviso">
         <Icon name="x" size={14} />
@@ -100,6 +112,21 @@
   p {
     font-size: var(--text-sm);
     color: var(--ink-2);
+  }
+
+  .act {
+    margin-top: 8px;
+    padding: 5px 12px;
+    border-radius: var(--r-sm);
+    border: var(--bw) solid var(--t);
+    background: color-mix(in srgb, var(--t) 14%, transparent);
+    color: var(--ink);
+    font-weight: 600;
+    font-size: var(--text-sm);
+  }
+
+  .act:hover {
+    background: color-mix(in srgb, var(--t) 26%, transparent);
   }
 
   .x {
