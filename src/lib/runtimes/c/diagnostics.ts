@@ -81,7 +81,7 @@ const RULES: Rule[] = [
     /^expected ';'/,
     () => ({
       message: 'Falta un punto y coma (;).',
-      tip: 'Normalmente va al final de la línea anterior a la que se marca.',
+      tip: 'Clang marca la línea donde falta: agrégalo al final de esa instrucción.',
     }),
   ],
   [
