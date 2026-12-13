@@ -12,8 +12,9 @@
     hideBubble,
     sayJoke,
     sayMotivation,
+    sayTip,
   } from './brain.svelte';
-  import { typewriter } from './voice';
+  import { typewriter } from './typing';
   import {
     actor,
     celebrate,
@@ -35,7 +36,7 @@
   let shown = $state('');
   let poke = $state(false);
 
-  // Typewriter effect in sync with the voice.
+  // The line appears letter by letter.
   $effect(() => {
     const full = companion.text;
     void companion.line;
@@ -155,6 +156,11 @@
         aria-label="Opciones de {settings.companion.name}"
       >
         <p class="who">¿En qué te ayudo?</p>
+        {#if companion.tip}
+          <button role="menuitem" class="tip" onclick={() => act(sayTip)}>
+            <Icon name="lightbulb" size={16} /> Tengo una idea para lo que te pasó
+          </button>
+        {/if}
         <button role="menuitem" onclick={() => act(explainCurrentSection)}>
           <Icon name="question" size={16} /> ¿Qué hago aquí?
         </button>
@@ -172,13 +178,6 @@
             <Icon name="footprints" size={16} /> Da una vuelta
           </button>
         {/if}
-        <button
-          role="menuitem"
-          onclick={() => act(() => (settings.companion.voice = !settings.companion.voice))}
-        >
-          <Icon name={settings.companion.voice ? 'speaker-slash' : 'speaker-high'} size={16} />
-          {settings.companion.voice ? 'Silenciar mi voz' : 'Activar mi voz'}
-        </button>
         <button
           role="menuitem"
           onclick={() => act(() => (settings.companion.mini = !settings.companion.mini))}
@@ -205,9 +204,16 @@
             class:held={actor.action === 'drag'}
             onpointerdown={(e) => grab(e, e.currentTarget)}
             onclick={onPipClick}
-            aria-label="{settings.companion.name}, tu compañero. Abrir opciones"
+            aria-label="{settings.companion.name}, tu compañero. Abrir opciones{companion.tip
+              ? '. Tiene una idea para ti'
+              : ''}"
             aria-expanded={companion.menuOpen}
           >
+            {#if companion.tip && !companion.menuOpen && !away}
+              <span class="bulb" transition:scale={{ start: 0.4, duration: 220 }} aria-hidden="true">
+                <Icon name="lightbulb" size={settings.companion.mini ? 12 : 15} />
+              </span>
+            {/if}
             <Pip
               size={settings.companion.mini ? 46 : 74}
               mood={companion.mood}
@@ -280,6 +286,7 @@
     transform-origin: 50% 55%;
   }
   .pip-btn {
+    position: relative;
     display: block;
     border-radius: 50%;
     transition: transform var(--dur-2) var(--ease-spring);
@@ -305,6 +312,47 @@
   .mini .pip-btn:focus-visible {
     opacity: 1;
     transform: translateY(0);
+  }
+  /* A tip waiting to be asked for */
+  .bulb {
+    position: absolute;
+    top: 2px;
+    right: -4px;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    color: var(--sun-ink);
+    background: var(--sun);
+    box-shadow:
+      0 0 0 2px var(--surface-1),
+      0 3px 0 var(--sun-deep);
+    animation: glow 2.4s ease-in-out infinite;
+  }
+  .mini .bulb {
+    width: 20px;
+    height: 20px;
+    top: 14px;
+    right: -6px;
+  }
+  @keyframes glow {
+    50% {
+      transform: translateY(-2px) rotate(-8deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(:root:not([data-motion='full'])) .bulb {
+      animation: none;
+    }
+  }
+  :global(:root[data-motion='reduced']) .bulb {
+    animation: none;
+  }
+  .menu .tip {
+    background: var(--sun-soft);
+    box-shadow: inset 0 0 0 var(--bw) var(--sun-line);
   }
   .pip-btn.poke {
     animation: poke 0.45s var(--ease-spring);

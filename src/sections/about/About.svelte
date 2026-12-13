@@ -184,8 +184,8 @@
         {/each}
       </ul>
       <p class="muted small">
-        El compañero Pip, el logo y todas las ilustraciones son originales de este proyecto. La voz de Pip se
-        sintetiza en el momento; no usa grabaciones.
+        El compañero Pip, el logo y todas las ilustraciones son originales de este proyecto. Los sonidos se
+        sintetizan en el momento; no hay grabaciones.
       </p>
     </section>
 

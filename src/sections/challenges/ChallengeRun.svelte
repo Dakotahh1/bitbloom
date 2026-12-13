@@ -40,12 +40,12 @@
     const ms = run.deadline - now;
     if (!warned5 && ms <= 5 * 60_000) {
       warned5 = true;
-      say('Quedan 5 minutos. Asegura lo que ya funciona antes de seguir.', 'surprised', 4);
+      say('Quedan 5 minutos. Asegura lo que ya funciona antes de seguir.', 'surprised', 4, 'moment');
     }
     if (!warned1 && ms <= 60_000) {
       warned1 = true;
       sfx('tick');
-      say('¡Último minuto!', 'surprised', 5);
+      say('¡Último minuto!', 'surprised', 5, 'moment');
     }
     if (ms <= 0) finish(true);
   }, 500);
@@ -66,7 +66,7 @@
     run.solved = [...run.solved, id];
     saveRun(lang, run);
     const rest = challenge.exercises.filter((x) => !run.solved.includes(x));
-    if (rest.length === 0) say('¡Resolviste todo! Entrega cuando quieras.', 'celebrate', 4);
+    if (rest.length === 0) say('¡Resolviste todo! Entrega cuando quieras.', 'celebrate', 4, 'moment');
     else say(`Listo uno. Te ${rest.length === 1 ? 'queda 1' : `quedan ${rest.length}`}.`, 'happy', 2);
   }
 

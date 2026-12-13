@@ -6,7 +6,7 @@
   import Logo from '$lib/brand/Logo.svelte';
   import Pip from '$lib/companion/Pip.svelte';
   import type { Mood } from '$lib/companion/looks';
-  import { speak, stopVoice, typewriter, typing } from '$lib/companion/voice';
+  import { typewriter, typingDuration } from '$lib/companion/typing';
   import { say } from '$lib/companion/brain.svelte';
   import { settings } from '$lib/state/settings.svelte';
   import { nav } from '$lib/state/nav.svelte';
@@ -42,13 +42,13 @@
     line = text;
     mood = m;
     talking = true;
-    const ms = Math.max(speak(text, m), typing(text).total);
+    const ms = typingDuration(text);
     setTimeout(() => {
       if (line === text) talking = false;
     }, ms);
   }
 
-  // Typewriter effect for Pip's line, in step with the voice.
+  // Pip's line appears letter by letter.
   $effect(() => {
     const full = line;
     return typewriter(full, (s) => (shown = s));
@@ -81,14 +81,13 @@
   }
 
   function finish() {
-    stopVoice();
     settings.profile.name = name.trim();
     settings.learning.dailyGoal = goal;
     nav.lang = lang;
     nav.worlds[lang].section = 'inicio';
     settings.profile.onboarded = true;
     setTimeout(
-      () => say(`Esta es tu base, ${name.trim()}. Si me necesitas, haz clic en mí.`, 'wave', 3),
+      () => say(`Esta es tu base, ${name.trim()}. Si me necesitas, haz clic en mí.`, 'wave', 3, 'moment'),
       1200,
     );
   }

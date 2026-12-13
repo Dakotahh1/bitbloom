@@ -1,5 +1,5 @@
 // Everything the companion can say. {name} is the student's name, {pip} the companion's.
-// Three voices: entusiasta (default), tranquilo and bromista.
+// Three personalities: entusiasta (default), tranquilo and bromista.
 
 export type Personality = 'entusiasta' | 'tranquilo' | 'bromista';
 type Pool = Partial<Record<Personality, string[]>> & { entusiasta: string[] };
