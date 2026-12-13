@@ -278,7 +278,7 @@
     <p>No encontramos este ejercicio. Puede que haya cambiado de nombre en una actualización.</p>
   </div>
 {:else if !exercise}
-  <div class="state"><span class="spinner"></span> Cargando ejercicio...</div>
+  <div class="state"><span class="spinner"></span> Cargando ejercicio…</div>
 {:else}
   <div class="workspace" class:narrow data-view={mobileView}>
     {#if narrow}
