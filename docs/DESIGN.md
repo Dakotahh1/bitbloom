@@ -168,6 +168,8 @@ pantalla y reacciona a los aciertos y errores.
   el final de un desafío, el recordatorio de descanso). Si un error tiene una pista, aparece una ampolleta
   junto a Pip y la pista queda en su menú. "Si le hablo" lo deja mudo salvo cuando se le hace clic, y
   "Seguido" suma comentarios, nunca más de uno cada 90 segundos. Callado igual celebra con una voltereta.
+  Durante una ronda de un juego o un desafío con tiempo no habla sin que le pregunten: lo importante lo
+  dice al terminar.
 - **Discreto:** tiene un modo mini que se mueve igual que el normal, una opción para que no pasee y una
   cola que evita que sus mensajes se pisen.
 
@@ -218,6 +220,21 @@ completar un espacio hasta que pasen las pruebas, entregar un simulacro, respond
   y CPython y falla si la app mostraría algo distinto.
 
 Por qué un recorrido que se hace en lugar de uno que se lee: ver [RESEARCH.md](RESEARCH.md#8-cómo-enseñar-a-usar-la-app).
+
+## Juegos
+
+La sala muestra los siete juegos como filas agrupadas por lo que se practica (leer código, corregir y
+armar, rapidez), cada una con su pétalo, en lugar de una grilla de tarjetas. Al elegir uno se abre su
+antesala: tres reglas cortas, los tres niveles con los temas que cubren y el récord de cada uno, y un
+solo botón para jugar.
+
+- **Cada juego tiene su pétalo** y la antesala, la partida y los resultados toman sus colores.
+- **El reloj se detiene al responder.** Si la respuesta es incorrecta, la explicación queda a la vista
+  hasta pulsar "Siguiente", que recibe el foco para seguir con Enter. El reloj muestra "En pausa".
+- **Repaso al final.** Bajo el puntaje aparece cada ronda con su código; las que fallaste vienen abiertas,
+  con la línea o la pieza marcada y la respuesta correcta.
+- **Teclado:** en Predice la salida y Completa, los números del 1 al 4 eligen la opción; Enter confirma y
+  pasa a la siguiente ronda, y en la antesala las flechas cambian de nivel.
 
 ## Sonido
 

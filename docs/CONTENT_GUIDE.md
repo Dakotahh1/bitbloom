@@ -225,7 +225,18 @@ Sus ejercicios van en `ejercicios/` con el mismo formato de siempre, y su identi
 
 ## Juegos
 
-Cada juego es una lista YAML. `level` (1, 2 o 3) ordena las rondas de más simple a más difícil.
+Hay siete juegos y cada uno tiene tres niveles que siguen el orden del curso:
+
+| Nivel     | C                                    | Python                             |
+| --------- | ------------------------------------ | ---------------------------------- |
+| 1 Fácil   | Variables, operadores y decisiones   | Variables, operadores y decisiones |
+| 2 Media   | Ciclos, funciones y arreglos         | Ciclos y funciones                 |
+| 3 Difícil | Punteros, cadenas, structs y memoria | Listas, tuplas y cadenas           |
+
+Cada archivo de `juegos/` es una lista YAML y cada ronda dice su `level`. Un nivel necesita al menos 10
+rondas de Predice la salida y de Completa, 8 de Caza el bug y de Traza, 5 de Ordena el código, 3 de
+Teclado veloz y 18 parejas, para que dos partidas seguidas no se repitan. Las opciones se barajan al
+jugar, así que el orden en que se escriben no importa.
 
 ```yaml
 # output-rush.yaml: Predice la salida
@@ -235,6 +246,24 @@ Cada juego es una lista YAML. `level` (1, 2 o 3) ordena las rondas de más simpl
   options: ['3 1', '3.5 1', '3 0', '4 1']
   answer: 0 # posición de la opción correcta, desde 0
   explain: // es la división entera y % entrega el resto.
+
+# traza.yaml: Traza. Se escribe la salida completa, que debe caber en una línea.
+- level: 1
+  code: |
+    x = 17
+    print(x // 5 + x % 5)
+  output: '5'
+  explain: 17 // 5 da 3 y 17 % 5 da 2.
+
+# completa.yaml: Completa. Un solo hueco {{?}}; solo la respuesta imprime output.
+- level: 1
+  code: |
+    n = 17
+    print(n {{?}} 5)
+  output: '3'
+  options: ['//', '/', '%', '**']
+  answer: 0
+  explain: // es la división entera y descarta los decimales.
 
 # bug-hunt.yaml: Caza el bug
 - level: 1
@@ -263,8 +292,28 @@ Cada juego es una lista YAML. `level` (1, 2 o 3) ordena las rondas de más simpl
     print("Hola,", nombre)
 ```
 
-`input` es opcional en los tres primeros: es la entrada que se usa al mostrar la ejecución. El validador
-revisa que el código de cada ronda compile.
+`parejas.yaml` (Parejas) lleva las parejas y, si un nivel lo necesita, el código que usan sus expresiones.
+El juego muestra ese código sobre el tablero:
+
+```yaml
+contexto:
+  3: |
+    v = [3, 1, 4, 1, 5, 9]
+parejas:
+  - { level: 1, expr: '7 // 2', value: '3' }
+  - { level: 3, expr: 'v[-1]', value: '9' }
+```
+
+En C cada expresión se imprime con `printf("%d\n", ...)`; si necesita otro formato, se indica con `fmt`
+(por ejemplo `fmt: '%c'`) y la tarjeta lo muestra. Dentro de un nivel no se repiten expresiones ni valores,
+para que cada tablero tenga una sola solución.
+
+`input` es opcional en los juegos con código: es la entrada que se usa al ejecutarlo. El validador revisa
+que cada ronda compile, en C sin advertencias, y además:
+
+- en Traza, que el programa imprima exactamente `output`;
+- en Completa, que la respuesta imprima `output` y que cada otra opción falle o imprima algo distinto;
+- en Parejas, que cada expresión imprima su valor.
 
 ## Cómo escribir
 

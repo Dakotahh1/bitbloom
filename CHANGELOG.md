@@ -13,10 +13,25 @@ Todos los cambios relevantes del proyecto se registran aquí. El formato sigue
   pruebas, entregar un simulacro, jugar una ronda y más. Se puede saltar en cualquier momento y volver a ver
   desde Ajustes o desde el menú de Pip.
 - Quienes ya usaban Bitbloom reciben una sola invitación para verlo.
+- Tres juegos nuevos: Traza (escribir exactamente lo que imprime un programa), Completa (elegir la pieza
+  que falta para que imprima lo pedido) y Parejas (unir expresiones con sus valores contra el reloj).
+- Cada juego tiene tres niveles que siguen el curso, con un récord propio por nivel. Los récords
+  anteriores quedan en el nivel Fácil.
+- Al terminar una partida se repasa cada ronda con su código; las falladas vienen abiertas, con la
+  respuesta correcta y su explicación.
+- Más rondas en los juegos que ya existían, por lenguaje: 13 más en Predice la salida, 15 en Caza el bug,
+  9 programas en Ordena el código y uno en Teclado veloz.
 
 ### Cambiado
 
 - Pip habla sin que le preguntes solo cuando importa: al subir de nivel, ganar un logro, cumplir la meta, hacer un récord o terminar un desafío. "Cuánto habla" pasa a ser "Cuándo habla", con "Si le hablo", "Lo importante" (por defecto) y "Seguido".
+- Durante una ronda de un juego o un desafío con tiempo, Pip no interrumpe: lo importante lo dice al
+  terminar.
+- En los juegos, el reloj se detiene al responder para leer la explicación con calma, y sigue al pulsar
+  "Siguiente".
+- La sala de juegos agrupa los juegos por lo que se practica y cada uno abre una antesala con sus reglas,
+  los niveles y el récord de cada nivel.
+- Los botones ya no terminan en una flecha.
 - Las pistas sobre un error ya no interrumpen: aparece una ampolleta junto a Pip y la pista queda en su menú.
 - La versión pequeña de Pip pasea, se deja tomar y celebra igual que la normal.
 - La letra de la interfaz y del código pasa a ser Atkinson Hyperlegible, pensada para que ninguna letra se
