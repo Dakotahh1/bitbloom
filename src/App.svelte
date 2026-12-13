@@ -21,6 +21,7 @@
   import Companion from '$lib/companion/Companion.svelte';
   import Celebrations from '$lib/shell/Celebrations.svelte';
   import Deferred from '$lib/components/Deferred.svelte';
+  import Backdrop from '$lib/ui/Backdrop.svelte';
   import { tour, openTour } from '$lib/tour/tour.svelte';
 
   initSettings();
@@ -93,6 +94,7 @@
     {#snippet children(Onboarding)}<Onboarding />{/snippet}
   </Deferred>
 {:else}
+  <Backdrop id={settings.backdrop} />
   <div class="app" data-lang={nav.lang} inert={tour.open} in:fade={{ duration: 260 }}>
     <Rail />
     <div class="column">

@@ -1,10 +1,10 @@
-// Things you unlock by playing: themes and looks for Pip. No shop, no currency:
-// rewards come from levels and achievements only.
+// Things you unlock by playing: themes, backgrounds and looks for Pip. No shop, no currency:
+// rewards come from levels and achievements only. The more striking ones come later.
 import type { Progress } from '$lib/state/progress.svelte';
 import { levelFromXp } from './levels';
 
 export interface Unlock {
-  kind: 'theme' | 'body' | 'leaf' | 'accessory';
+  kind: 'theme' | 'backdrop' | 'body' | 'leaf' | 'accessory';
   id: string;
   name: string;
   /** Human description of how to get it. */
@@ -18,6 +18,14 @@ const ach = (id: string) => (p: Progress) => !!p.achievements[id];
 export const UNLOCKS: Unlock[] = [
   { kind: 'theme', id: 'neon', name: 'Neón', how: 'Llega al nivel 5', test: lvl(5) },
   { kind: 'theme', id: 'bosque', name: 'Bosque', how: 'Logro Jardinero', test: ach('jardinero') },
+
+  { kind: 'backdrop', id: 'liso', name: 'Liso', how: 'Desde el inicio', test: () => true },
+  { kind: 'backdrop', id: 'petalos', name: 'Pétalos', how: 'Desde el inicio', test: () => true },
+  { kind: 'backdrop', id: 'simbolos', name: 'Símbolos', how: 'Llega al nivel 3', test: lvl(3) },
+  { kind: 'backdrop', id: 'hojas', name: 'Hojas', how: 'Llega al nivel 6', test: lvl(6) },
+  { kind: 'backdrop', id: 'bits', name: 'Bits en flor', how: 'Llega al nivel 9', test: lvl(9) },
+  { kind: 'backdrop', id: 'viento', name: 'Pétalos al viento', how: 'Llega al nivel 13', test: lvl(13) },
+  { kind: 'backdrop', id: 'jardin', name: 'Jardín', how: 'Llega al nivel 17', test: lvl(17) },
 
   { kind: 'body', id: 'lima', name: 'Lima', how: 'Desde el inicio', test: () => true },
   { kind: 'body', id: 'cielo', name: 'Cielo', how: 'Desde el inicio', test: () => true },

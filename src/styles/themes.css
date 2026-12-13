@@ -13,7 +13,6 @@
 :root[data-theme='noche'] {
   color-scheme: dark;
   --bg: #17111e;
-  --bg-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cg fill-opacity='.16'%3E%3Crect x='22' y='26' width='8' height='8' rx='2.5' transform='rotate(45 26 30)' fill='%23c6f24e'/%3E%3Crect x='112' y='14' width='7' height='7' rx='2.2' transform='rotate(45 115.5 17.5)' fill='%233cc8f5'/%3E%3Crect x='150' y='96' width='8' height='8' rx='2.5' transform='rotate(45 154 100)' fill='%23ffc53d'/%3E%3Crect x='70' y='118' width='7' height='7' rx='2.2' transform='rotate(45 73.5 121.5)' fill='%23ff8a3d'/%3E%3Crect x='16' y='150' width='8' height='8' rx='2.5' transform='rotate(45 20 154)' fill='%23ff5c8a'/%3E%3C/g%3E%3C/svg%3E");
   --surface-1: #201928;
   --surface-2: #2a2134;
   --surface-3: #352a41;
@@ -27,6 +26,8 @@
   --shadow-hard: #0e0a13;
   --shadow-soft: 0 18px 40px -18px rgb(0 0 0 / 0.6);
   --tint: 15%;
+  /* How strongly the background chosen in Ajustes shows (see ui/Backdrop.svelte). */
+  --backdrop-opacity: 0.16;
 
   --lime: #c6f24e;
   --lime-deep: #86a92a;
@@ -115,7 +116,6 @@
 :root[data-theme='dia'] {
   color-scheme: light;
   --bg: #ecf2f5;
-  --bg-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cg fill-opacity='.22'%3E%3Crect x='22' y='26' width='8' height='8' rx='2.5' transform='rotate(45 26 30)' fill='%2386a92a'/%3E%3Crect x='112' y='14' width='7' height='7' rx='2.2' transform='rotate(45 115.5 17.5)' fill='%231784ad'/%3E%3Crect x='150' y='96' width='8' height='8' rx='2.5' transform='rotate(45 154 100)' fill='%23b98613'/%3E%3Crect x='70' y='118' width='7' height='7' rx='2.2' transform='rotate(45 73.5 121.5)' fill='%23b5561a'/%3E%3Crect x='16' y='150' width='8' height='8' rx='2.5' transform='rotate(45 20 154)' fill='%23b9325b'/%3E%3C/g%3E%3C/svg%3E");
   --surface-1: #ffffff;
   --surface-2: #f4f7f9;
   --surface-3: #e3eaef;
@@ -131,6 +131,14 @@
   --tint: 18%;
   --lime-soft: color-mix(in oklab, var(--lime) var(--tint), var(--surface-1));
   --lime-line: color-mix(in oklab, var(--lime) 45%, var(--surface-1));
+  /* On light surfaces the background shapes use the darker base of each petal. */
+  --backdrop-opacity: 0.22;
+  --bd-lime: var(--lime-deep);
+  --bd-sky: var(--sky-deep);
+  --bd-sun: var(--sun-deep);
+  --bd-tangerine: var(--tangerine-deep);
+  --bd-pink: var(--pink-deep);
+  --bd-grape: var(--grape-deep);
 
   --lime-text: #4a6b00;
   --sky-text: #0a6a92;
@@ -163,10 +171,10 @@
 :root[data-theme='contraste'] {
   color-scheme: dark;
   --bg: #000000;
-  --bg-texture: none;
   --surface-1: #0a0a0a;
   --surface-2: #141414;
   --surface-3: #1f1f1f;
+  --backdrop-opacity: 0;
   --line: #8a8a8a;
   --line-strong: #ffffff;
   --outline: #ffffff;
