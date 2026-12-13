@@ -25,7 +25,7 @@ export interface Celebration {
 /** Big moments shown one at a time by the Celebrations overlay. */
 export const celebrations = $state<Celebration[]>([]);
 
-const GAME_XP_PER_DAY = 60;
+export const GAME_XP_PER_DAY = 60;
 const REVIEW_BOXES = [1, 3, 7, 16, 35];
 
 function unlockedNames(): Set<string> {

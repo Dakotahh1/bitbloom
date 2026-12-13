@@ -186,7 +186,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     description: 'Consigue 120 puntos en Predice la salida.',
     icon: 'eye',
     tier: 'plata',
-    test: (p) => Object.entries(p.games).some(([k, g]) => k.endsWith(':outputRush') && g.best >= 120),
+    test: (p) => Object.entries(p.games).some(([k, g]) => k.split(':')[1] === 'outputRush' && g.best >= 120),
   },
   {
     id: 'cazabichos',
@@ -194,7 +194,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     description: 'Consigue 120 puntos en Caza el bug.',
     icon: 'bug',
     tier: 'plata',
-    test: (p) => Object.entries(p.games).some(([k, g]) => k.endsWith(':bugHunt') && g.best >= 120),
+    test: (p) => Object.entries(p.games).some(([k, g]) => k.split(':')[1] === 'bugHunt' && g.best >= 120),
   },
   {
     id: 'bajo-presion',

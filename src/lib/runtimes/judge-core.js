@@ -10,6 +10,24 @@ export function normalize(s) {
     .replace(/\n+$/, '');
 }
 
+/**
+ * Compares an output a person typed with the real one the way a person reads it: line ends and
+ * the ends of each line do not matter, and a run of spaces counts as one. Case does matter.
+ * @param {string} typed
+ * @param {string} expected
+ */
+export function sameOutput(typed, expected) {
+  /** @param {string} s */
+  const squash = (s) =>
+    String(s ?? '')
+      .replace(/\r\n?/g, '\n')
+      .split('\n')
+      .map((line) => line.trim().replace(/\s+/g, ' '))
+      .join('\n')
+      .trim();
+  return squash(typed) === squash(expected);
+}
+
 export function tokens(s) {
   return normalize(s).split(/\s+/).filter(Boolean);
 }
