@@ -218,16 +218,11 @@
               {/if}
               <span class="grow"></span>
               {#if next}
-                <Button
-                  variant="primary"
-                  icon={isRead ? undefined : 'check'}
-                  iconRight={isRead ? 'caret-right' : undefined}
-                  onclick={finish}
-                >
+                <Button variant="primary" icon={isRead ? undefined : 'check'} onclick={finish}>
                   {isRead ? 'Siguiente' : 'Marcar como leída y seguir'}
                 </Button>
               {:else if firstPending}
-                <Button variant="primary" iconRight="code" onclick={finish}>
+                <Button variant="primary" icon="code" onclick={finish}>
                   {isRead ? 'Ir a practicar' : 'Terminar y practicar'}
                 </Button>
               {:else if nextTopic}

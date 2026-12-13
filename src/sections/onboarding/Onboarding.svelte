@@ -166,15 +166,7 @@
                 autocomplete="given-name"
                 use:focusSoon
               />
-              <Button
-                variant="primary"
-                size="lg"
-                iconRight="caret-right"
-                type="submit"
-                disabled={!name.trim()}
-              >
-                Continuar
-              </Button>
+              <Button variant="primary" size="lg" type="submit" disabled={!name.trim()}>Continuar</Button>
             </form>
           {:else if step === 2}
             <div class="langs">
@@ -198,7 +190,7 @@
                 </span>
               </div>
             </div>
-            <Button variant="primary" size="lg" iconRight="caret-right" onclick={next}>
+            <Button variant="primary" size="lg" onclick={next}>
               Continuar con {languages[lang].name}
             </Button>
           {:else if step === 3}
@@ -212,7 +204,7 @@
                 </button>
               {/each}
             </div>
-            <Button variant="primary" size="lg" iconRight="caret-right" onclick={next}>Continuar</Button>
+            <Button variant="primary" size="lg" onclick={next}>Continuar</Button>
           {:else}
             <div class="choice">
               <Button variant="primary" size="lg" icon="compass" onclick={() => finish(true)}>
