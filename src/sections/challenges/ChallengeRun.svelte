@@ -89,13 +89,16 @@
       <span class="kind">{KIND[challenge.kind]}</span>
       <strong>{challenge.title}</strong>
     </div>
-    <nav class="tabs" aria-label="Ejercicios del desafío">
+    <!-- With many exercises, only the open one shows its title; the rest show their number. -->
+    <nav class="tabs" class:compact={challenge.exercises.length > 4} aria-label="Ejercicios del desafío">
       {#each challenge.exercises as id, i (id)}
         <button
           class:on={run.current === id}
           class:done={run.solved.includes(id)}
           onclick={() => open(id)}
           title={title(id)}
+          aria-label="{i + 1}. {title(id)}{run.solved.includes(id) ? ', resuelto' : ''}"
+          aria-current={run.current === id ? 'step' : undefined}
         >
           <span class="n">
             {#if run.solved.includes(id)}<Icon name="check" size={12} />{:else}{i + 1}{/if}
@@ -237,6 +240,13 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+  .compact button:not(.on) {
+    flex: none;
+    padding: 6px;
+  }
+  .compact button:not(.on) .t {
+    display: none;
   }
   .clock {
     display: inline-flex;

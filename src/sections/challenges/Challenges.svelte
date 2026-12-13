@@ -34,7 +34,7 @@
   const KIND_LABEL = { control: 'Controles', certamen: 'Certámenes', reto: 'Retos' } as const;
   const KIND_ONE = { control: 'Control', certamen: 'Certamen', reto: 'Reto' } as const;
   const KIND_TEXT = {
-    control: 'Pruebas cortas de un tema o dos, como las de cada semana.',
+    control: 'Pruebas de uno o dos temas, como las del semestre.',
     certamen: 'Simulacros largos que mezclan varios temas.',
     reto: 'Problemas más abiertos para cuando quieras exigirte.',
   } as const;
