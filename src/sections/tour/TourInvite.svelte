@@ -1,6 +1,7 @@
 <script lang="ts">
   // One invitation to the tour for people who used Bitbloom before it existed.
   // It lives in its own chunk: most people never see it.
+  import { onMount } from 'svelte';
   import Modal from '$lib/components/Modal.svelte';
   import Button from '$lib/components/Button.svelte';
 
@@ -8,7 +9,7 @@
 
   // Opened after the first render: the dialog's transitions only play for a block created later.
   let mounted = $state(false);
-  $effect(() => {
+  onMount(() => {
     mounted = true;
   });
 </script>
