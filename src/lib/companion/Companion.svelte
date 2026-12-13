@@ -63,12 +63,14 @@
     if ((companion.visible || companion.menuOpen) && away) untrack(recall);
   });
 
-  // Its corner moved, or moving is off now: back home at once.
+  // Its corner moved, it changed size, or moving is off now: back home at once.
   let side = settings.companion.side;
+  let mini = settings.companion.mini;
   $effect(() => {
-    const moved = settings.companion.side !== side;
+    const moved = settings.companion.side !== side || settings.companion.mini !== mini;
     side = settings.companion.side;
-    if (moved || settings.companion.mini || reducedMotion()) untrack(homeNow);
+    mini = settings.companion.mini;
+    if (moved || reducedMotion()) untrack(homeNow);
   });
   $effect(() => {
     if (!settings.companion.roam) untrack(recall);
@@ -173,7 +175,7 @@
         <button role="menuitem" onclick={() => act(sayMotivation)}>
           <Icon name="heart" size={16} /> Ánimo
         </button>
-        {#if !reducedMotion() && !settings.companion.mini}
+        {#if !reducedMotion()}
           <button role="menuitem" onclick={() => act(() => setTimeout(() => excursion(), 250))}>
             <Icon name="footprints" size={16} /> Da una vuelta
           </button>
@@ -309,7 +311,8 @@
     transform: translateY(14px);
   }
   .mini .pip-btn:hover,
-  .mini .pip-btn:focus-visible {
+  .mini .pip-btn:focus-visible,
+  .mini .away .pip-btn {
     opacity: 1;
     transform: translateY(0);
   }
