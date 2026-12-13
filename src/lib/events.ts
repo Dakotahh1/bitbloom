@@ -44,7 +44,7 @@ export interface AppEvents {
   'quiz:answered': { correct: boolean };
   'material:opened': { lang: LangId };
   'solution:viewed': { id: string; lang: LangId };
-  'game:finished': { game: string; lang: LangId; score: number; best: boolean };
+  'game:finished': { game: string; lang: LangId; level: number; score: number; ms: number; best: boolean };
   'challenge:finished': { id: string; lang: LangId; solved: number; total: number; stars: number };
   'xp:gained': { amount: number; reason: string };
   'level:up': { level: number };

@@ -1,6 +1,7 @@
 // Learning progress, persisted in IndexedDB. Pure data plus small mutation helpers;
 // rewards and side effects live in src/lib/gamification/engine.ts.
 import type { LangId } from '$lib/content/types';
+import { migrateGameRecords } from './game-records';
 import { dayKey } from '$lib/gamification/dates';
 import type { StreakState } from '$lib/gamification/streak';
 import { idbGet, idbSave, plain } from './persist';
@@ -53,6 +54,8 @@ export interface AgendaEvent {
 
 export interface GameRecord {
   best: number;
+  /** Time played in the best run, used to break ties. */
+  bestMs?: number;
   plays: number;
   lastAt: string;
   history: number[];
@@ -107,6 +110,7 @@ export async function loadProgress() {
   if (saved) {
     const base = emptyProgress();
     Object.assign(progress, base, saved, {
+      games: migrateGameRecords(saved.games),
       streak: { ...base.streak, ...saved.streak },
       langs: {
         c: { ...emptyLang(), ...saved.langs?.c },
@@ -181,7 +185,7 @@ export function importProgress(json: string): boolean {
     const data = JSON.parse(json);
     if (data?.app !== 'bitbloom' || !data.progress) return false;
     const base = emptyProgress();
-    Object.assign(progress, base, data.progress);
+    Object.assign(progress, base, data.progress, { games: migrateGameRecords(data.progress.games) });
     return true;
   } catch {
     return false;

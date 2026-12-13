@@ -39,6 +39,12 @@ explica cómo se organizan las piezas y por qué.
   con los mismos componentes pero sin compilador: el código, las salidas, los errores y las pruebas salen de
   `examples.json`. Así el recorrido abre al instante y no descarga nada. Mientras está abierto, la app de
   fondo queda `inert` y Pip se aparta; al cerrarlo, el foco vuelve a donde estaba.
+- **Juegos** (`src/sections/games/`). La sala (`Games.svelte`) lista los juegos de `catalog.ts` y abre una
+  antesala por juego para elegir el nivel. Cada juego se monta dentro de `GameShell.svelte`, que pone el
+  encabezado, el reloj, los resultados y el repaso de la partida; `logic.ts` reúne lo que comparten
+  (barajar, filtrar por nivel, armar tableros, el reloj que se detiene). El reloj se pausa mientras se lee
+  una respuesta y cuando la pestaña queda oculta. Traza compara la salida escrita con el mismo
+  `sameOutput` del corrector (`src/lib/runtimes/judge-core.js`), que ignora espacios de más.
 
 ## Contenido
 
@@ -67,7 +73,9 @@ corresponde. Esconderlos de verdad exigiría un servidor, y en una herramienta d
   (`src/lib/runtimes/judge-core.js`);
 - revisa los archivos que el programa debe crear;
 - comprueba que los ejemplos de salida del enunciado coincidan con algún caso;
-- revisa que el código de los juegos compile;
+- revisa que el código de los juegos compile sin advertencias, que cada nivel tenga rondas suficientes y que
+  las respuestas sean correctas: la salida de Traza, la única opción de Completa que imprime lo pedido y el
+  valor de cada pareja;
 - ejecuta los ejemplos del recorrido guiado y comprueba la salida que muestran, el error que aparece con
   el espacio vacío y la respuesta correcta del juego.
 
@@ -135,6 +143,10 @@ recientes quedan en un caché pequeño, para no recompilar el mismo código al c
 Las escrituras en IndexedDB se agrupan con un pequeño retardo y se vacían al ocultar o cerrar la página.
 El progreso se puede exportar e importar como JSON desde Ajustes.
 
+Los récords de los juegos se guardan por lenguaje, juego y nivel (`c:trace:2`), con el mejor puntaje y, para
+desempatar, el menor tiempo. Los récords anteriores a los niveles (`c:trace`) pasan al nivel 1 al cargar o
+importar el progreso (`state/game-records.ts`).
+
 ## Eventos, gamificación y Pip
 
 Las secciones no llaman directamente al sistema de XP ni al compañero: emiten eventos tipados
@@ -146,7 +158,9 @@ Las secciones no llaman directamente al sistema de XP ni al compañero: emiten e
 - **Pip** (`src/lib/companion/`): escucha todo lo anterior y decide qué decir según la situación, su
   personalidad y el ajuste "Cuándo habla". Cada frase es una pregunta respondida (`asked`), un momento
   importante (`moment`) o conversación (`chat`); la ayuda sobre un error queda guardada como una ampolleta
-  hasta que se pide. Su cuerpo es un SVG animado que crece con el nivel del estudiante.
+  hasta que se pide. Mientras se juega una ronda o se rinde un desafío con tiempo (zonas marcadas con
+  `data-pip-hush`), no dice nada sin que se lo pidan: el momento más importante espera a que termine y la
+  conversación se descarta. Su cuerpo es un SVG animado que crece con el nivel del estudiante.
 
 Así, sumar una sección nueva no obliga a tocar la gamificación: basta con emitir los eventos.
 

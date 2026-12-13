@@ -107,7 +107,7 @@
             </ul>
           </div>
         {/if}
-        <Button variant="primary" size="lg" onclick={next} iconRight="caret-right">
+        <Button variant="primary" size="lg" onclick={next}>
           {celebrations.length > 1 ? 'Siguiente' : 'Seguir'}
         </Button>
       </div>

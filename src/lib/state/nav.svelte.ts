@@ -19,7 +19,8 @@ export interface WorldNav {
     status: string | null;
   };
   challenges: { active: string | null };
-  games: { active: string | null };
+  /** `open` is the game whose lobby is showing, `active` the one being played. */
+  games: { open: string | null; active: string | null; levels: Record<string, number> };
   progress: { tab: 'resumen' | 'logros' | 'agenda' };
 }
 
@@ -36,9 +37,18 @@ const defaultWorld = (): WorldNav => ({
   learn: { topicId: null, lessonId: null },
   practice: { open: [], active: null, topic: null, difficulty: null, status: null },
   challenges: { active: null },
-  games: { active: null },
+  games: { open: null, active: null, levels: {} },
   progress: { tab: 'resumen' },
 });
+
+function restoreWorld(saved: Partial<WorldNav> | undefined): WorldNav {
+  const base = defaultWorld();
+  const w = { ...base, ...saved };
+  // Saved before games had lobbies and levels: fill in what is missing.
+  w.games = { ...base.games, ...saved?.games };
+  w.games.open ??= w.games.active;
+  return w;
+}
 
 function restore(): NavState {
   const saved = lsGet<Partial<NavState> | null>('nav', null);
@@ -48,8 +58,8 @@ function restore(): NavState {
     lang: saved.lang === 'python' ? 'python' : 'c',
     global: null,
     worlds: {
-      c: { ...defaultWorld(), ...saved.worlds?.c },
-      python: { ...defaultWorld(), ...saved.worlds?.python },
+      c: restoreWorld(saved.worlds?.c),
+      python: restoreWorld(saved.worlds?.python),
     },
   };
 }

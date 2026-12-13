@@ -1,4 +1,5 @@
 # Predice la salida (Python). `answer` es el índice (desde 0) de la opción correcta.
+# level: 1 variables, operadores y decisiones; 2 ciclos y funciones; 3 listas, tuplas y cadenas.
 
 - level: 1
   code: |
@@ -16,7 +17,7 @@
   answer: 1
   explain: En Python, / siempre entrega un número decimal (float).
 
-- level: 1
+- level: 2
   code: |
     for i in range(3):
         print(i, end="")
@@ -35,7 +36,7 @@
   answer: 1
   explain: Primero x pasa a 8 y después se duplica.
 
-- level: 1
+- level: 3
   code: |
     ciudad = "Valparaíso"
     print(ciudad[0], ciudad[-1])
@@ -55,7 +56,7 @@
   answer: 1
   explain: En cada vuelta se suma el último dígito (n % 10) y se quita (n //= 10). 4 + 3 + 2 + 1 = 10.
 
-- level: 1
+- level: 3
   code: |
     lista = [3, 1, 2]
     lista.append(5)
@@ -78,7 +79,7 @@
   answer: 1
   explain: and solo es verdadero si las dos partes lo son, y 3 > 4 es falso.
 
-- level: 1
+- level: 2
   code: |
     def doble(n):
         return n * 2
@@ -88,7 +89,7 @@
   answer: 3
   explain: Primero se calcula doble(3), que es 6, y luego doble(6).
 
-- level: 2
+- level: 3
   code: |
     t = (4, 8, 15)
     a, b, c = t
@@ -97,7 +98,7 @@
   answer: 1
   explain: La tupla se desempaqueta en orden, así que b vale 8 y c vale 15.
 
-- level: 2
+- level: 3
   code: |
     palabra = "programa"
     print(palabra[2:5])
@@ -115,7 +116,7 @@
   answer: 1
   explain: range(1, 10, 3) entrega 1, 4 y 7, y la suma es 12.
 
-- level: 2
+- level: 1
   code: |
     x = int("8") + 2
     print(str(x) + "1")
@@ -123,7 +124,7 @@
   answer: 2
   explain: x vale 10 y str(x) + "1" une dos textos, "10" y "1".
 
-- level: 1
+- level: 3
   code: |
     nums = [5, 2, 9, 1]
     nums.sort()
@@ -145,7 +146,7 @@
   answer: 1
   explain: Se ejecuta solo el primer bloque cuya condición sea verdadera.
 
-- level: 2
+- level: 3
   code: |
     texto = "Hola Mundo"
     print(texto.lower().count("o"))
@@ -179,3 +180,133 @@
   options: ["[1, 2, 3]", "[1, 2, 3, 4]", "[4]", "Error"]
   answer: 1
   explain: b = a no copia la lista. Los dos nombres apuntan a la misma lista.
+
+- level: 1
+  code: |
+    x = 2
+    y = -x ** 2
+    print(y)
+  options: ["-4", "4", "-2", "0"]
+  answer: 0
+  explain: '** se calcula antes que el signo menos, así que es -(x ** 2).'
+
+- level: 1
+  code: |
+    n = 7
+    print(1 < n < 10, 10 < n < 20)
+  options: ["True False", "False False", "True True", "False True"]
+  answer: 0
+  explain: Python permite encadenar comparaciones. 1 < n < 10 significa 1 < n and n < 10.
+
+- level: 1
+  code: |
+    a = int("7") + int(2.9)
+    print(a)
+  options: ["9", "10", "9.9", "72.9"]
+  answer: 0
+  explain: int(2.9) corta los decimales, no redondea. La suma queda 7 + 2.
+
+- level: 2
+  code: |
+    total = 0
+    for i in range(1, 8):
+        if i % 3 == 0:
+            continue
+        total += i
+    print(total)
+  options: ["19", "28", "9", "21"]
+  answer: 0
+  explain: continue salta las vueltas del 3 y del 6. Se suman 1, 2, 4, 5 y 7.
+
+- level: 2
+  code: |
+    def repetir(texto, veces=2):
+        return texto * veces
+
+    print(repetir("ja") + repetir("!", 3))
+  options: ["jaja!!!", "ja!!!", "jaja!", "ja!"]
+  answer: 0
+  explain: Si no se indica, veces vale 2. La primera llamada repite "ja" dos veces y la segunda, "!" tres.
+
+- level: 2
+  code: |
+    x = 5
+
+    def cambiar():
+        x = 10
+        return x
+
+    y = cambiar()
+    print(x, y)
+  options: ["5 10", "10 10", "5 5", "10 5"]
+  answer: 0
+  explain: La x de la función es otra variable, local. La x de afuera sigue valiendo 5.
+
+- level: 2
+  code: |
+    for i in range(3):
+        print("*" * (i + 1), end=" ")
+  options: ["* ** ***", "** *** ****", "*** ** *", "* * *"]
+  answer: 0
+  explain: En cada vuelta se imprimen i + 1 asteriscos (1, 2 y 3), separados por un espacio.
+
+- level: 2
+  code: |
+    n = 1234
+    inv = 0
+    while n > 0:
+        inv = inv * 10 + n % 10
+        n //= 10
+    print(inv)
+  options: ["4321", "1234", "10", "432"]
+  answer: 0
+  explain: Cada vuelta toma el último dígito con n % 10 y lo agrega al final de inv.
+
+- level: 2
+  code: |
+    def signo(n):
+        if n > 0:
+            return "positivo"
+        if n < 0:
+            return "negativo"
+        return "cero"
+
+    print(signo(-3), signo(0))
+  options: ["negativo cero", "negativo positivo", "positivo cero", "cero cero"]
+  answer: 0
+  explain: return termina la función. -3 entra en el segundo if, y 0 no entra en ninguno.
+
+- level: 3
+  code: |
+    v = [1, 2, 3]
+    v.insert(0, 9)
+    v.pop()
+    print(v)
+  options: ["[9, 1, 2]", "[1, 2, 3, 9]", "[9, 1, 2, 3]", "[1, 2, 9]"]
+  answer: 0
+  explain: insert(0, 9) pone el 9 al inicio y pop() saca el último elemento, el 3.
+
+- level: 3
+  code: |
+    texto = "uno dos tres"
+    partes = texto.split()
+    print("-".join(partes[::-1]))
+  options: ["tres-dos-uno", "uno-dos-tres", "tres dos uno", "sert-sod-onu"]
+  answer: 0
+  explain: split separa por espacios, [::-1] invierte la lista y join une las partes con guiones.
+
+- level: 3
+  code: |
+    notas = (5, 7, 5, 6, 5)
+    print(notas.count(5), notas.index(6))
+  options: ["3 3", "3 4", "2 3", "5 6"]
+  answer: 0
+  explain: count cuenta las veces que aparece el 5, e index entrega la primera posición del 6, que es la 3.
+
+- level: 3
+  code: |
+    s = "programar"
+    print(s.upper()[:3], s.find("r"))
+  options: ["PRO 1", "PRO 2", "pro 1", "PROG 1"]
+  answer: 0
+  explain: upper pasa todo a mayúsculas y [:3] toma tres letras. find entrega la primera posición de "r", la 1.

@@ -432,11 +432,16 @@ function canMove(): boolean {
   );
 }
 
-/** While the person types, takes a timed challenge or has a dialog open, Pip keeps still. */
+/**
+ * While the person types, plays, takes a timed challenge or has a dialog open, Pip keeps still.
+ * A game left paused in a hidden section does not count.
+ */
 function calm(): boolean {
   return (
     Date.now() - lastKey < 8000 ||
-    !!document.querySelector('[data-pip-calm], [aria-modal="true"], dialog[open]')
+    [...document.querySelectorAll('[data-pip-calm], [aria-modal="true"], dialog[open]')].some(
+      (el) => !el.closest('[hidden]'),
+    )
   );
 }
 

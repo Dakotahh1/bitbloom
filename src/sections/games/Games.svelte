@@ -1,5 +1,6 @@
 <script lang="ts">
-  // Minigame hub. A running game stays mounted (and paused) while you visit other sections.
+  // Minigame hub: the games in groups, a lobby to pick the level, and the game itself. A
+  // running game stays mounted (and paused) while you visit other sections.
   import Icon from '$lib/components/Icon.svelte';
   import Button from '$lib/components/Button.svelte';
   import type { GamesData, LangId } from '$lib/content/types';
@@ -7,12 +8,17 @@
   import { nav } from '$lib/state/nav.svelte';
   import { progress } from '$lib/state/progress.svelte';
   import { dayKey } from '$lib/gamification/dates';
-  import type { IconName } from '$lib/icons';
+  import { GAME_XP_PER_DAY } from '$lib/gamification/engine.svelte';
   import OutputRush from './OutputRush.svelte';
   import BugHunt from './BugHunt.svelte';
   import Parsons from './Parsons.svelte';
   import TypingGame from './TypingGame.svelte';
-  import type { GameId } from './record';
+  import TraceGame from './TraceGame.svelte';
+  import FillGame from './FillGame.svelte';
+  import PairsGame from './PairsGame.svelte';
+  import { GROUPS, LEVEL_TOPICS, gameInfo } from './catalog';
+  import { LEVELS, asLevel, focusNow, levelName, ofLevel } from './logic';
+  import { recordKey, type GameId, type GameLevel } from './record';
 
   interface Props {
     lang: LangId;
@@ -25,146 +31,164 @@
     loadGames(lang).then((d) => (data = d));
   });
 
-  const GAMES: {
-    id: GameId;
-    name: string;
-    icon: IconName;
-    /** Petal family of the card. */
-    color: string;
-    time: string;
-    text: string;
-    skill: string;
-  }[] = [
-    {
-      id: 'outputRush',
-      name: 'Predice la salida',
-      icon: 'eye',
-      color: 'c-sky',
-      time: '60 s',
-      text: 'Lee el código y elige lo que imprime. Las rachas multiplican los puntos.',
-      skill: 'Lectura de código',
-    },
-    {
-      id: 'bugHunt',
-      name: 'Caza el bug',
-      icon: 'bug',
-      color: 'c-pink',
-      time: '90 s',
-      text: 'Cada programa tiene una línea con un error. Encuéntrala antes de que se acabe el tiempo.',
-      skill: 'Depuración',
-    },
-    {
-      id: 'parsons',
-      name: 'Ordena el código',
-      icon: 'puzzle-piece',
-      color: 'c-lime',
-      time: '5 rondas',
-      text: 'Las líneas de un programa están revueltas. Ponlas en el orden correcto.',
-      skill: 'Estructura',
-    },
-    {
-      id: 'typing',
-      name: 'Teclado veloz',
-      icon: 'keyboard',
-      color: 'c-tangerine',
-      time: '1 texto',
-      text: 'Escribe código real lo más rápido y exacto que puedas. La sangría se pone sola.',
-      skill: 'Sintaxis',
-    },
-  ];
-
-  const current = $derived(nav.worlds[lang].games.active as GameId | null);
+  const world = $derived(nav.worlds[lang].games);
+  const current = $derived(gameInfo(world.active));
+  const lobby = $derived(gameInfo(world.open));
   const paused = $derived(!active);
+  const todayXp = $derived(Math.min(GAME_XP_PER_DAY, progress.counters[`games-xp-${dayKey()}`] ?? 0));
 
-  function play(id: GameId) {
-    nav.worlds[lang].games.active = id;
+  /** The game whose row takes the focus when you come back from its lobby. */
+  let returnTo: GameId | null = null;
+
+  const levelOf = (id: GameId): GameLevel => asLevel(world.levels[id]);
+  const rec = (id: GameId, level: GameLevel) => progress.games[recordKey(lang, id, level)];
+  const count = (id: GameId, level: GameLevel) =>
+    data ? ofLevel<{ level?: GameLevel }>(data[id], level).length : 0;
+
+  function open(id: GameId) {
+    nav.worlds[lang].games.open = id;
+  }
+  function close() {
+    returnTo = lobby?.id ?? null;
+    nav.worlds[lang].games.open = null;
+  }
+  function pick(id: GameId, level: GameLevel) {
+    nav.worlds[lang].games.levels[id] = level;
+  }
+  function play() {
+    if (lobby) nav.worlds[lang].games.active = lobby.id;
   }
   function quit() {
     nav.worlds[lang].games.active = null;
   }
-
-  function rec(id: GameId) {
-    return progress.games[`${lang}:${id}`];
+  function focusIfReturning(id: GameId) {
+    return (node: HTMLElement) => {
+      if (id !== returnTo) return;
+      returnTo = null;
+      node.focus();
+    };
   }
-
-  // Tiny sparkline of the last plays (oldest on the left).
-  function spark(history: number[]): string {
-    const h = [...history].slice(0, 10).reverse();
-    if (h.length < 2) return '';
-    const max = Math.max(...h, 1);
-    return h.map((v, i) => `${(i / (h.length - 1)) * 100},${28 - (v / max) * 24}`).join(' ');
-  }
-
-  const totalPlays = $derived(GAMES.reduce((n, g) => n + (rec(g.id)?.plays ?? 0), 0));
-  const todayXp = $derived(progress.counters[`games-xp-${dayKey()}`] ?? 0);
 </script>
 
 <div class="games">
   {#if current && data}
-    {#key current}
-      <div class="stage">
-        {#if current === 'outputRush'}
-          <OutputRush {lang} items={data.outputRush} {paused} onquit={quit} />
-        {:else if current === 'bugHunt'}
-          <BugHunt {lang} items={data.bugHunt} {paused} onquit={quit} />
-        {:else if current === 'parsons'}
-          <Parsons {lang} items={data.parsons} onquit={quit} />
+    {@const level = levelOf(current.id)}
+    {#key current.id}
+      <div class="stage {current.color}">
+        {#if current.id === 'outputRush'}
+          <OutputRush {lang} {level} items={data.outputRush} {paused} onquit={quit} />
+        {:else if current.id === 'trace'}
+          <TraceGame {lang} {level} items={data.trace} {paused} onquit={quit} />
+        {:else if current.id === 'fill'}
+          <FillGame {lang} {level} items={data.fill} {paused} onquit={quit} />
+        {:else if current.id === 'bugHunt'}
+          <BugHunt {lang} {level} items={data.bugHunt} {paused} onquit={quit} />
+        {:else if current.id === 'parsons'}
+          <Parsons {lang} {level} items={data.parsons} {paused} onquit={quit} />
+        {:else if current.id === 'pairs'}
+          <PairsGame
+            {lang}
+            {level}
+            items={data.pairs}
+            context={data.pairsContext?.[level]}
+            {paused}
+            onquit={quit}
+          />
         {:else}
-          <TypingGame {lang} items={data.typing} {paused} onquit={quit} />
+          <TypingGame {lang} {level} items={data.typing} {paused} onquit={quit} />
         {/if}
       </div>
     {/key}
+  {:else if lobby}
+    {@const level = levelOf(lobby.id)}
+    <div class="lobby {lobby.color}">
+      <div class="inner">
+        <Button variant="ghost" size="sm" icon="caret-left" onclick={close}>Juegos</Button>
+        <header class="lhead">
+          <span class="petal"><Icon name={lobby.icon} size={24} /></span>
+          <div>
+            <h1 tabindex="-1" {@attach focusNow}>{lobby.name}</h1>
+            <p class="muted">{lobby.line}</p>
+          </div>
+        </header>
+
+        <section class="rules" aria-labelledby="rules-title" data-pip-perch>
+          <h2 id="rules-title">Cómo se juega</h2>
+          <ul>
+            {#each lobby.rules as r (r)}<li>{r}</li>{/each}
+          </ul>
+        </section>
+
+        <fieldset class="levels">
+          <legend>Elige el nivel</legend>
+          {#each LEVELS as l (l.id)}
+            {@const r = rec(lobby.id, l.id)}
+            {@const n = count(lobby.id, l.id)}
+            <label class="level" class:on={level === l.id} class:off={data && n === 0}>
+              <input
+                type="radio"
+                name="game-level"
+                value={l.id}
+                checked={level === l.id}
+                disabled={!!data && n === 0}
+                onchange={() => pick(lobby.id, l.id)}
+              />
+              <span class="name">{l.name}</span>
+              <span class="topic">{LEVEL_TOPICS[lang][l.id]}</span>
+              <span class="rec">
+                {#if r?.plays}Récord {r.best}{:else if data && n === 0}Pronto{:else}Sin jugar{/if}
+              </span>
+            </label>
+          {/each}
+        </fieldset>
+
+        <div class="go">
+          <Button
+            variant="primary"
+            size="lg"
+            icon="play"
+            disabled={!data || count(lobby.id, level) === 0}
+            onclick={play}
+          >
+            {data ? `Jugar en ${levelName(level)}` : 'Cargando…'}
+          </Button>
+          <span class="muted"><Icon name="timer" size={16} /> {lobby.format}</span>
+        </div>
+      </div>
+    </div>
   {:else}
     <div class="hub">
       <header class="head">
-        <div>
-          <h1>Sala de juegos</h1>
-          <p class="muted">Partidas cortas para entrenar el ojo. Dan experiencia, hasta 60 XP al día.</p>
-        </div>
-        <div class="meter">
-          <span class="lbl">XP de juegos hoy</span>
-          <span class="val">{Math.min(60, todayXp)}<small>/60</small></span>
-          <span class="bar"><span style="width: {Math.min(100, (todayXp / 60) * 100)}%"></span></span>
-          <span class="lbl">{totalPlays} {totalPlays === 1 ? 'partida jugada' : 'partidas jugadas'}</span>
-        </div>
+        <h1>Sala de juegos</h1>
+        <p class="muted">
+          Partidas cortas para practicar lo que aprendes, cada una en tres niveles. Hoy llevas
+          <span class="nowrap">{todayXp} de {GAME_XP_PER_DAY} XP</span> de juegos.
+        </p>
       </header>
 
-      <div class="grid">
-        {#each GAMES as g (g.id)}
-          {@const r = rec(g.id)}
-          {@const count = data?.[g.id]?.length ?? 0}
-          <article class="card {g.color}" data-pip-perch>
-            <div class="art" aria-hidden="true">
-              <span class="ico"><Icon name={g.icon} size={34} /></span>
-              <span class="time"><Icon name="timer" size={14} /> {g.time}</span>
-            </div>
-            <div class="info">
-              <span class="skill">{g.skill}</span>
-              <h2>{g.name}</h2>
-              <p class="muted">{g.text}</p>
-            </div>
-            <div class="stats">
-              <span><small>Récord</small><b>{r?.best ?? 0}</b></span>
-              <span><small>Partidas</small><b>{r?.plays ?? 0}</b></span>
-              {#if r && spark(r.history)}
-                <svg
-                  class="spark"
-                  viewBox="0 0 100 30"
-                  preserveAspectRatio="none"
-                  aria-label="Últimas partidas"
-                >
-                  <polyline points={spark(r.history)} />
-                </svg>
-              {/if}
-            </div>
-            {#if count > 0}
-              <Button variant="primary" icon="play" block onclick={() => play(g.id)}>Jugar</Button>
-            {:else}
-              <Button variant="secondary" block disabled>{data ? 'Pronto' : 'Cargando…'}</Button>
-            {/if}
-          </article>
-        {/each}
-      </div>
+      {#each GROUPS as group, gi (group.title)}
+        <section class="group" aria-labelledby="group-{gi}">
+          <h2 id="group-{gi}">{group.title}</h2>
+          <ul class="list" data-pip-perch>
+            {#each group.games as g (g.id)}
+              {@const l = levelOf(g.id)}
+              {@const r = rec(g.id, l)}
+              <li class={g.color}>
+                <button class="row" onclick={() => open(g.id)} {@attach focusIfReturning(g.id)}>
+                  <span class="petal"><Icon name={g.icon} size={20} /></span>
+                  <span class="text">
+                    <span class="name">{g.name}</span>
+                    <span class="line">{g.line}</span>
+                  </span>
+                  {#if r?.plays}
+                    <span class="best"><small>Récord en {levelName(l)}</small><b>{r.best}</b></span>
+                  {/if}
+                </button>
+              </li>
+            {/each}
+          </ul>
+        </section>
+      {/each}
     </div>
   {/if}
 </div>
@@ -175,164 +199,249 @@
     min-height: 0;
     overflow: hidden;
   }
-  .stage {
+  /* Inside a game and its lobby, the accent is the game's petal. */
+  .stage,
+  .lobby {
+    --accent: var(--petal);
+    --accent-deep: var(--petal-deep);
+    --accent-ink: var(--petal-ink);
+    --accent-text: var(--petal-text);
+    --accent-soft: var(--petal-soft);
+    --accent-line: var(--petal-line);
     height: 100%;
   }
-  .hub {
-    height: 100%;
+  .hub,
+  .lobby {
     overflow: auto;
     padding: var(--sp-6) var(--sp-6) var(--sp-16);
   }
+  .hub {
+    height: 100%;
+  }
+  .head,
+  .group,
+  .inner {
+    max-width: 760px;
+    margin: 0 auto;
+  }
   .head {
-    max-width: 1180px;
-    margin: 0 auto var(--sp-6);
-    display: flex;
-    gap: var(--sp-6);
-    align-items: flex-end;
-    justify-content: space-between;
-    flex-wrap: wrap;
+    display: grid;
+    gap: 6px;
+    margin-bottom: var(--sp-6);
   }
   h1 {
     font-size: var(--text-4xl);
     line-height: 1.05;
   }
-  .meter {
+  .head .muted {
+    max-width: 60ch;
+    text-wrap: pretty;
+  }
+  .nowrap {
+    white-space: nowrap;
+  }
+  .group + .group {
+    margin-top: var(--sp-6);
+  }
+  .group h2 {
+    margin-bottom: 10px;
+    font-size: var(--text-lg);
+  }
+  .list {
     display: grid;
-    gap: 4px;
-    min-width: 220px;
-    padding: 12px 16px;
-    border-radius: 18px;
-    background: var(--pink-soft);
-  }
-  .meter .lbl {
-    font: 650 var(--text-xs) / 1.2 var(--font-body);
-    color: var(--ink-2);
-  }
-  .meter .val {
-    font: 800 var(--text-2xl) / 1 var(--font-display);
-  }
-  .meter small {
-    font-size: var(--text-sm);
-    color: var(--ink-3);
-  }
-  .bar {
-    height: 8px;
-    border-radius: 8px;
-    background: color-mix(in oklab, var(--pink) 18%, var(--surface-1));
-    overflow: hidden;
-  }
-  .bar span {
-    display: block;
-    height: 100%;
-    border-radius: inherit;
-    background: var(--pink);
-  }
-  .grid {
-    max-width: 1180px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 16px;
-  }
-  .card {
-    /* The Play button takes the card's petal. */
-    --accent: var(--petal);
-    --accent-deep: var(--petal-deep);
-    --accent-ink: var(--petal-ink);
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: 12px 12px 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
     border-radius: var(--r-lg);
     background: var(--surface-1);
     box-shadow: 0 0 0 var(--bw) var(--line);
-    transition: box-shadow var(--dur-2);
-  }
-  .card:hover {
-    box-shadow: 0 0 0 var(--bw) var(--petal-line);
-  }
-  .art {
-    position: relative;
-    height: 116px;
-    border-radius: 16px;
-    background-color: var(--petal);
-    background-image: var(--bg-texture);
-    background-size: 120px;
-    box-shadow: inset 0 -5px 0 var(--petal-deep);
-    display: grid;
-    place-items: center;
     overflow: hidden;
   }
-  .ico {
-    width: 70px;
-    height: 70px;
-    border-radius: 22px;
-    display: grid;
-    place-items: center;
-    background: var(--surface-1);
-    color: var(--petal-text);
-    box-shadow: 0 5px 0 var(--petal-deep);
-    transform: rotate(-6deg);
-    transition: transform var(--dur-3) var(--ease-spring);
+  .list li + li {
+    border-top: var(--bw) solid var(--line);
   }
-  .card:hover .ico {
-    transform: rotate(4deg) scale(1.08);
-  }
-  .time {
-    position: absolute;
-    right: 8px;
-    top: 8px;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 4px 9px;
-    border-radius: var(--r-pill);
-    background: var(--surface-1);
-    color: var(--ink);
-    font: 750 var(--text-2xs) / 1 var(--font-display);
-  }
-  .info {
-    display: grid;
-    gap: 4px;
-    flex: 1;
-  }
-  .skill {
-    font: 750 var(--text-sm) / 1 var(--font-display);
-    color: var(--petal-text);
-  }
-  h2 {
-    font-size: var(--text-xl);
-    font-weight: 850;
-  }
-  .info .muted {
-    font-size: var(--text-sm);
-  }
-  .stats {
+  .row {
+    width: 100%;
     display: flex;
-    align-items: flex-end;
-    gap: 16px;
-    padding-top: 10px;
-    border-top: 1px solid var(--line);
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    text-align: left;
+    transition: background var(--dur-1);
   }
-  .stats span {
+  .row:hover {
+    background: var(--petal-soft);
+  }
+  .row:focus-visible {
+    outline-offset: -3px;
+  }
+  .row:hover .petal::before {
+    transform: rotate(45deg) scale(1.08);
+  }
+  .text {
     display: grid;
+    gap: 2px;
+    flex: 1;
+    min-width: 0;
   }
-  .stats small {
-    font: 600 var(--text-2xs) / 1.3 var(--font-body);
+  .name {
+    font: 800 var(--text-md) / 1.25 var(--font-display);
+  }
+  .line {
+    font-size: var(--text-sm);
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+  .best {
+    display: grid;
+    justify-items: end;
+    flex: none;
+  }
+  .best small {
+    font-size: var(--text-2xs);
     color: var(--ink-3);
   }
-  .stats b {
-    font: 800 var(--text-xl) / 1 var(--font-display);
+  .best b {
+    font: 800 var(--text-lg) / 1.1 var(--font-display);
+    font-variant-numeric: tabular-nums;
   }
-  .spark {
-    flex: 1;
-    height: 30px;
+
+  .inner {
+    display: grid;
+    justify-items: start;
+    gap: var(--sp-5);
   }
-  .spark polyline {
-    fill: none;
-    stroke: var(--petal-text);
-    stroke-width: 2;
-    vector-effect: non-scaling-stroke;
-    stroke-linejoin: round;
+  .lhead {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .lhead .petal {
+    width: 56px;
+    height: 56px;
+  }
+  .lhead h1 {
+    font-size: var(--text-3xl);
+  }
+  .lhead h1:focus {
+    outline: none;
+  }
+  .rules {
+    width: 100%;
+    padding: var(--sp-4) var(--sp-5);
+    border-radius: var(--r-lg);
+    background: var(--surface-1);
+    box-shadow: 0 0 0 var(--bw) var(--line);
+  }
+  .rules h2,
+  legend {
+    font-size: var(--text-md);
+    font-weight: 800;
+  }
+  .rules ul {
+    display: grid;
+    gap: 6px;
+    margin: 8px 0 0;
+    padding-left: 1.2em;
+    line-height: 1.5;
+  }
+  .rules li::marker {
+    color: var(--petal-text);
+  }
+  .levels {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  legend {
+    margin-bottom: 10px;
+    padding: 0;
+  }
+  .level {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 4px;
+    padding: 14px 16px;
+    border-radius: var(--r-lg);
+    background: var(--surface-1);
+    box-shadow:
+      inset 0 0 0 var(--bw) var(--line),
+      0 var(--base-sm) 0 var(--line);
+    cursor: pointer;
+    transition:
+      box-shadow var(--dur-1),
+      background var(--dur-1);
+  }
+  .level input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .level:has(input:focus-visible) {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .level:hover:not(.off) {
+    box-shadow:
+      inset 0 0 0 var(--bw) var(--petal-line),
+      0 var(--base-sm) 0 var(--petal-line);
+  }
+  .level.on {
+    background: var(--petal-soft);
+    box-shadow:
+      inset 0 0 0 2px var(--petal),
+      0 var(--base-sm) 0 var(--petal-deep);
+  }
+  .level.off {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+  .level .name {
+    font-size: var(--text-lg);
+  }
+  .topic {
+    font-size: var(--text-sm);
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+  .rec {
+    margin-top: 6px;
+    font: 700 var(--text-xs) / 1.2 var(--font-display);
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .level.on .rec {
+    color: var(--petal-text);
+  }
+  .go {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .go .muted {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  @media (max-width: 640px) {
+    .hub,
+    .lobby {
+      padding: var(--sp-5) var(--sp-4) var(--sp-16);
+    }
+    h1 {
+      font-size: var(--text-3xl);
+    }
+    .levels {
+      grid-template-columns: 1fr;
+    }
+    .row {
+      padding: 12px 14px;
+    }
   }
 </style>

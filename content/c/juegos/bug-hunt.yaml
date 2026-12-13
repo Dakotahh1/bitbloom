@@ -1,7 +1,9 @@
 # Caza el bug (C). `bugLine` es la línea (desde 1) con el error y `fix` la línea corregida.
 # El verificador comprueba que la versión corregida funcione y que la original se comporte distinto.
+# level: 1 variables, operadores y decisiones; 2 ciclos, funciones y arreglos;
+# 3 punteros, cadenas, structs y memoria.
 
-- level: 1
+- level: 2
   code: |
     #include <stdio.h>
 
@@ -78,7 +80,7 @@
   fix: '    printf("Precio: %.1f\n", precio);'
   explain: "%d es para enteros. Un float se imprime con %f (aquí con un decimal: %.1f)."
 
-- level: 1
+- level: 2
   code: |
     #include <stdio.h>
 
@@ -97,7 +99,7 @@
   fix: "    return b;"
   explain: Si a no es mayor, el máximo es b. La función devolvía a en los dos casos.
 
-- level: 2
+- level: 3
   code: |
     #include <stdio.h>
     #include <string.h>
@@ -116,7 +118,7 @@
   fix: "    if (strcmp(clave, intento) == 0) {"
   explain: == compara las direcciones de los dos arreglos, no su contenido. Para comparar cadenas se usa strcmp.
 
-- level: 1
+- level: 2
   code: |
     #include <stdio.h>
 
@@ -132,7 +134,7 @@
   fix: "    int factorial = 1;"
   explain: Si el acumulador de una multiplicación parte en 0, el resultado siempre es 0. Debe partir en 1.
 
-- level: 1
+- level: 2
   code: |
     #include <stdio.h>
 
@@ -203,7 +205,7 @@
   fix: "        if (v[i] < menor) {"
   explain: Para buscar el menor hay que reemplazarlo cuando aparece uno más chico, o sea con <.
 
-- level: 3
+- level: 2
   code: |
     #include <stdio.h>
 
@@ -221,3 +223,278 @@
   bugLine: 7
   fix: "        for (int c = 0; c < 3; c++) {"
   explain: El ciclo interno aumenta f en vez de c, así que c nunca cambia y f se sale de la matriz.
+
+- level: 1
+  prompt: Se aprueba con 40 o más. Haz clic en la línea con el error.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int nota = 40;
+        if (nota > 40) {
+            printf("Aprobado\n");
+        } else {
+            printf("Reprobado\n");
+        }
+        return 0;
+    }
+  bugLine: 5
+  fix: '    if (nota >= 40) {'
+  explain: Con > el 40 queda fuera. Para incluirlo hay que usar >=.
+
+- level: 1
+  prompt: Debería imprimir 75%. Haz clic en la línea con el error.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int buenas = 3, total = 4;
+        int porcentaje = buenas / total * 100;
+        printf("%d%%\n", porcentaje);
+        return 0;
+    }
+  bugLine: 5
+  fix: '    int porcentaje = buenas * 100 / total;'
+  explain: buenas / total se calcula entre enteros y da 0 antes de multiplicar. Si se multiplica primero, el resultado es 75.
+
+- level: 1
+  prompt: La tarifa normal es para edades entre 18 y 65. Haz clic en la línea con el error.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int edad = 70;
+        if (edad >= 18 || edad <= 65) {
+            printf("Tarifa normal\n");
+        } else {
+            printf("Tarifa con descuento\n");
+        }
+        return 0;
+    }
+  bugLine: 5
+  fix: '    if (edad >= 18 && edad <= 65) {'
+  explain: Con || basta que una parte sea verdadera, y cualquier edad cumple alguna. Para un rango se usa &&.
+
+- level: 1
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int saldo = 500;
+        int compra = 300;
+        if (compra > saldo);
+            printf("Saldo insuficiente\n");
+        printf("Compra lista\n");
+        return 0;
+    }
+  bugLine: 6
+  fix: '    if (compra > saldo)'
+  explain: El punto y coma cierra el if con un cuerpo vacío, así que el printf de abajo se ejecuta siempre.
+
+- level: 1
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int n = -3;
+        if (n % 2 == 1) {
+            printf("impar\n");
+        } else {
+            printf("par\n");
+        }
+        return 0;
+    }
+  bugLine: 5
+  fix: '    if (n % 2 != 0) {'
+  explain: En C, -3 % 2 da -1, no 1. Para saber si un número es impar conviene preguntar si el resto es distinto de 0.
+
+- level: 2
+  code: |
+    #include <stdio.h>
+
+    int factorial(int n) {
+        if (n == 0) {
+            return 0;
+        }
+        return n * factorial(n - 1);
+    }
+
+    int main(void) {
+        printf("%d\n", factorial(5));
+        return 0;
+    }
+  bugLine: 5
+  fix: '        return 1;'
+  explain: El caso base del factorial es 1. Si devuelve 0, toda la multiplicación termina en 0.
+
+- level: 2
+  prompt: Debería imprimir el promedio, 6.0. Haz clic en la línea con el error.
+  code: |
+    #include <stdio.h>
+
+    double promedio(int suma, int n) {
+        return (double) suma / n;
+    }
+
+    int main(void) {
+        int v[3] = {4, 5, 9};
+        int suma = 0;
+        for (int i = 0; i < 3; i++) {
+            suma += v[i];
+        }
+        printf("%.1f\n", promedio(3, suma));
+        return 0;
+    }
+  bugLine: 13
+  fix: '    printf("%.1f\n", promedio(suma, 3));'
+  explain: Los argumentos se reciben en orden. promedio espera primero la suma y después la cantidad.
+
+- level: 3
+  code: |
+    #include <stdio.h>
+
+    void incrementar(int *n) {
+        n++;
+    }
+
+    int main(void) {
+        int x = 5;
+        incrementar(&x);
+        printf("%d\n", x);
+        return 0;
+    }
+  bugLine: 4
+  fix: '    (*n)++;'
+  explain: n++ avanza el puntero, no el valor. Para aumentar el entero apuntado se escribe (*n)++.
+
+- level: 3
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+
+    int main(void) {
+        char destino[10];
+        destino = "hola";
+        printf("%s\n", destino);
+        return 0;
+    }
+  bugLine: 6
+  fix: '    strcpy(destino, "hola");'
+  explain: Un arreglo no se puede asignar con =. Para copiar una cadena se usa strcpy.
+
+- level: 3
+  code: |
+    #include <stdio.h>
+
+    struct Alumno {
+        char nombre[20];
+        int nota;
+    };
+
+    struct Alumno subirNota(struct Alumno a) {
+        a.nota += 1;
+        return a;
+    }
+
+    int main(void) {
+        struct Alumno x = {"Ana", 5};
+        subirNota(x);
+        printf("%s %d\n", x.nombre, x.nota);
+        return 0;
+    }
+  bugLine: 15
+  fix: '    x = subirNota(x);'
+  explain: La función cambia una copia y la devuelve, pero el resultado se descarta. Hay que guardarlo en x.
+
+- level: 3
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int x = 8;
+        int *p = x;
+        *p = *p * 2;
+        printf("%d\n", x);
+        return 0;
+    }
+  bugLine: 5
+  fix: '    int *p = &x;'
+  explain: Un puntero guarda una dirección. Para que apunte a x hay que usar &x.
+
+- level: 3
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+
+    int main(void) {
+        char nombre[50] = "Bitbloom";
+        int largo = sizeof(nombre);
+        printf("%s tiene %d letras\n", nombre, largo);
+        return 0;
+    }
+  bugLine: 6
+  fix: '    int largo = strlen(nombre);'
+  explain: sizeof mide el arreglo completo, 50 bytes. Para contar las letras hasta el '\0' se usa strlen.
+
+- level: 3
+  code: |
+    #include <stdio.h>
+
+    struct Producto {
+        char nombre[20];
+        int precio;
+    };
+
+    int main(void) {
+        struct Producto p[3] = {{"pan", 1200}, {"leche", 990}, {"queso", 4500}};
+        int total = 0;
+        for (int i = 0; i < 3; i++) {
+            total += p[0].precio;
+        }
+        printf("%d\n", total);
+        return 0;
+    }
+  bugLine: 12
+  fix: '        total += p[i].precio;'
+  explain: El ciclo suma siempre p[0]. Para recorrer el arreglo de structs hay que usar el índice i.
+
+- level: 3
+  code: |
+    #include <stdio.h>
+
+    int suma(int *v, int n) {
+        int s = 0;
+        for (int i = 0; i < n; i++) {
+            s += *v;
+        }
+        return s;
+    }
+
+    int main(void) {
+        int datos[4] = {2, 4, 6, 8};
+        printf("%d\n", suma(datos, 4));
+        return 0;
+    }
+  bugLine: 6
+  fix: '        s += *(v + i);'
+  explain: '*v es siempre el primer elemento. Para avanzar hay que sumar el desplazamiento, *(v + i), o usar v[i].'
+
+- level: 3
+  code: |
+    #include <stdio.h>
+
+    int largo(const char *s) {
+        int n = 0;
+        while (s[n] != '\0') {
+            n++;
+        }
+        return n - 1;
+    }
+
+    int main(void) {
+        printf("%d\n", largo("hola"));
+        return 0;
+    }
+  bugLine: 8
+  fix: '    return n;'
+  explain: Al terminar el ciclo, n ya cuenta todas las letras, porque el '\0' no se sumó. Restar 1 deja una de menos.

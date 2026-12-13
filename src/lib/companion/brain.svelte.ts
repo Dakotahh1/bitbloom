@@ -4,6 +4,7 @@
 // Pip speaks without being asked only for things that matter (a level, an achievement,
 // the daily goal, a record, the end of a challenge). Help about an error waits as a light
 // bulb on Pip until you ask for it, and small talk only happens if you choose a chatty Pip.
+// While a game or a timed challenge is being played, those lines wait until it ends.
 import { on } from '$lib/events';
 import { settings } from '$lib/state/settings.svelte';
 import { progress, today } from '$lib/state/progress.svelte';
@@ -64,6 +65,33 @@ function allowed(kind: Kind): boolean {
   return when === 'normal';
 }
 
+/**
+ * Something is being played on screen: a game round or a timed challenge. A section you left
+ * stays mounted but hidden, and does not count.
+ */
+const hushed = () =>
+  typeof document !== 'undefined' &&
+  [...document.querySelectorAll('[data-pip-hush]')].some((el) => !el.closest('[hidden]'));
+
+let held: (Line & { at: number }) | null = null;
+let heldTimer: ReturnType<typeof setInterval> | undefined;
+/** A line kept longer than this (a long challenge) is old news by the end, and is dropped. */
+const HELD_MAX_MS = 10 * 60_000;
+
+/** Keeps the most important line until the round ends, then says it. */
+function hold(line: Line) {
+  if (!held || line.priority >= held.priority) held = { ...line, at: Date.now() };
+  if (heldTimer) return;
+  heldTimer = setInterval(() => {
+    if (hushed()) return;
+    clearInterval(heldTimer);
+    heldTimer = undefined;
+    const line = held;
+    held = null;
+    if (line && Date.now() - line.at < HELD_MAX_MS) say(line.text, line.mood, line.priority, 'moment');
+  }, 1000);
+}
+
 /** Shows a line in the speech bubble when the talk setting allows it. Higher priority interrupts. */
 export function say(text: string, mood: Mood = 'idle', priority = 1, kind: Kind = 'chat') {
   if (!settings.companion.enabled || !text) return;
@@ -71,6 +99,11 @@ export function say(text: string, mood: Mood = 'idle', priority = 1, kind: Kind 
   if (!allowed(kind) || (kind === 'chat' && now - lastChat < CHAT_GAP_MS)) {
     // A quiet Pip still cheers with a flip, it just keeps the words.
     if (mood === 'celebrate') react('celebrate');
+    return;
+  }
+  if (kind !== 'asked' && hushed()) {
+    // Nothing unasked covers the board mid-round: important lines wait, small talk is dropped.
+    if (kind === 'moment') hold({ text: P.fill(text, vars()), mood, priority });
     return;
   }
   if (kind === 'chat') lastChat = now;
@@ -112,7 +145,7 @@ function keepTip(
   const text = P.fill(P.pick(pool, personality()), { ...vars(), ...v });
   companion.tip = text;
   tipAt = Date.now();
-  if (allowed('chat') && Date.now() - lastChat >= CHAT_GAP_MS) {
+  if (allowed('chat') && !hushed() && Date.now() - lastChat >= CHAT_GAP_MS) {
     companion.tip = '';
     say(text, mood, 2, 'chat');
   }
