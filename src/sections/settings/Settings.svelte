@@ -17,6 +17,7 @@
   import { highlightCode } from '$lib/editor/highlight';
   import { toast } from '$lib/ui/toast.svelte';
   import { sfx } from '$lib/ui/audio';
+  import { openTour } from '$lib/tour/tour.svelte';
   import type { IconName } from '$lib/icons';
 
   const GROUPS: { id: string; label: string; icon: IconName }[] = [
@@ -25,6 +26,7 @@
     { id: 'companero', label: 'Compañero', icon: 'plant' },
     { id: 'aprendizaje', label: 'Aprendizaje', icon: 'graduation-cap' },
     { id: 'sonido', label: 'Sonido', icon: 'speaker-high' },
+    { id: 'ayuda', label: 'Ayuda', icon: 'question' },
     { id: 'datos', label: 'Perfil y datos', icon: 'user-circle' },
   ];
 
@@ -550,6 +552,26 @@ int main(void) {
         </div>
       </section>
 
+      <section class="card" id="set-ayuda">
+        <h2><Icon name="question" size={20} /> Ayuda</h2>
+        <div class="action-row">
+          <div>
+            <strong>Recorrido por Bitbloom</strong>
+            <p class="muted">Cada sección con un ejemplo que puedes probar ahí mismo.</p>
+          </div>
+          <Button icon="compass" onclick={() => openTour()}>Ver el recorrido</Button>
+        </div>
+        <div class="action-row">
+          <div>
+            <strong>Presentación</strong>
+            <p class="muted">La animación del comienzo, seguida del recorrido.</p>
+          </div>
+          <Button variant="ghost" icon="play" onclick={() => openTour({ intro: true })}>
+            Verla de nuevo
+          </Button>
+        </div>
+      </section>
+
       <section class="card" id="set-datos">
         <h2><Icon name="user-circle" size={20} /> Perfil y datos</h2>
         <label class="text-field">
@@ -901,6 +923,19 @@ int main(void) {
     border-color: var(--line);
   }
   .danger .muted {
+    font-size: var(--text-sm);
+  }
+  .action-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 14px;
+    border-radius: var(--r-md);
+    border: var(--bw) solid var(--line);
+  }
+  .action-row .muted {
     font-size: var(--text-sm);
   }
   @media (max-width: 860px) {

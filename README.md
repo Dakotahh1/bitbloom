@@ -37,6 +37,9 @@ WebAssembly. No hay servidores, cuentas ni anuncios: tu progreso vive en tu nave
 | **Pip**       | Un compañero que te acompaña en toda la app: explica cada sección, da pistas cuando te atascas, recuerda tomar pausas y celebra tus avances. Habla sin que le preguntes solo cuando importa. Su nombre, aspecto y personalidad se pueden cambiar. |
 | **Ajustes**   | Cinco temas (incluido uno de alto contraste) o el del sistema, escala y densidad de la interfaz, animaciones, fuente y tamaño del código, ligaduras, sonido y respaldo del progreso.                                           |
 
+La primera vez, una presentación corta y un recorrido guiado muestran cada sección con un ejemplo que se
+prueba ahí mismo. Se puede saltar y volver a ver desde Ajustes.
+
 Bitbloom se puede instalar como aplicación en el computador o el celular y funciona sin conexión: una vez que
 ejecutaste código en un lenguaje, su compilador queda guardado.
 

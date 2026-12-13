@@ -201,6 +201,24 @@ Todo el movimiento es una transformación sobre su esquina, calculada en
 Pip no cambia. Las tarjetas donde puede subirse llevan `data-pip-perch` y las pantallas donde debe quedarse
 quieto, `data-pip-calm`.
 
+## Bienvenida y recorrido
+
+La primera vez que se abre Bitbloom, una presentación de tres escenas (código de verdad, corrección
+automática y Pip creciendo) termina en el logo. Al final de la bienvenida, Pip ofrece un recorrido de siete
+pasos, uno por sección, cada uno con un ejemplo que se prueba ahí mismo: cambiar un número y ejecutar,
+completar un espacio hasta que pasen las pruebas, entregar un simulacro, responder una ronda de un juego.
+
+- Cada paso toma un pétalo, el mismo de su punto en la barra de pasos, y dos pasos seguidos nunca
+  comparten color.
+- Nada obliga: los pasos y el recorrido entero se pueden saltar, y probar el ejemplo solo agrega una marca.
+- Las flechas del teclado cambian de paso y Esc lo cierra. Con animaciones reducidas, la presentación abre
+  directamente en el logo.
+- Se puede volver a ver desde Ajustes y desde el menú de Pip.
+- Los ejemplos imitan al compilador con mensajes reales: la validación de contenido los ejecuta con Clang
+  y CPython y falla si la app mostraría algo distinto.
+
+Por qué un recorrido que se hace en lugar de uno que se lee: ver [RESEARCH.md](RESEARCH.md#8-cómo-enseñar-a-usar-la-app).
+
 ## Sonido
 
 Todo se sintetiza al momento: la app no descarga ningún archivo de audio. El volumen se ajusta en Ajustes.

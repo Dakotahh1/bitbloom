@@ -1,17 +1,18 @@
 <script lang="ts">
-  // First run: meet Pip, say your name, pick a language and a daily goal. Five short steps.
-  import { fly, fade, scale } from 'svelte/transition';
+  // First run: a short presentation, then meet Pip, say your name, pick a language and a daily
+  // goal, and choose whether to take the guided tour.
+  import { fly, fade } from 'svelte/transition';
   import Button from '$lib/components/Button.svelte';
   import Icon from '$lib/components/Icon.svelte';
-  import Logo from '$lib/brand/Logo.svelte';
   import Pip from '$lib/companion/Pip.svelte';
+  import Intro from '$sections/tour/Intro.svelte';
   import type { Mood } from '$lib/companion/looks';
   import { typewriter, typingDuration } from '$lib/companion/typing';
   import { say } from '$lib/companion/brain.svelte';
   import { settings } from '$lib/state/settings.svelte';
   import { nav } from '$lib/state/nav.svelte';
   import { languages, languageOrder, comingSoon } from '$lib/languages/registry';
-  import { STAGES } from '$lib/gamification/levels';
+  import { openTour } from '$lib/tour/tour.svelte';
   import type { LangId } from '$lib/content/types';
 
   let step = $state(0);
@@ -28,7 +29,8 @@
   const STEPS = 5;
   const GLYPHS = ['{ }', '( )', ';', '#', '//', '[ ]', '==', '++', '->', '%d', 'def', 'int'].map((t, i) => ({
     t,
-    x: 5 + ((i * 41) % 90),
+    // Along the left and right edges, away from the text in the middle.
+    x: i % 2 === 0 ? 3 + ((i * 7) % 11) : 86 + ((i * 5) % 10),
     y: 6 + ((i * 37) % 86),
   }));
   const GOALS = [
@@ -65,14 +67,17 @@
     else if (step === 3)
       pipSays('Cada ejercicio te da puntos de experiencia. ¿Cuántos quieres juntar al día?', 'thinking');
     else if (step === 4)
-      pipSays('¡Listo! Cada vez que aprendes algo, yo crezco un poquito. Vamos.', 'celebrate');
+      pipSays(
+        '¡Listo! Antes de empezar, ¿te muestro cómo funciona cada sección? Son un par de minutos y puedes probar todo.',
+        'celebrate',
+      );
   });
 
   function next() {
     if (step === 1 && !name.trim()) return;
     dir = 1;
     if (step < STEPS - 1) step += 1;
-    else finish();
+    else finish(true);
   }
 
   function back() {
@@ -80,12 +85,17 @@
     if (step > 0) step -= 1;
   }
 
-  function finish() {
+  function finish(withTour: boolean) {
     settings.profile.name = name.trim();
     settings.learning.dailyGoal = goal;
     nav.lang = lang;
     nav.worlds[lang].section = 'inicio';
     settings.profile.onboarded = true;
+    if (withTour) {
+      openTour();
+      return;
+    }
+    settings.profile.toured = true;
     setTimeout(
       () => say(`Esta es tu base, ${name.trim()}. Si me necesitas, haz clic en mí.`, 'wave', 3, 'moment'),
       1200,
@@ -115,7 +125,7 @@
     {/each}
   </div>
 
-  <div class="frame">
+  <div class="frame" class:wide={step === 0}>
     {#if step > 0}
       <div class="top">
         <button class="back" onclick={back} aria-label="Volver"><Icon name="arrow-left" size={18} /></button>
@@ -128,22 +138,11 @@
     {#key step}
       <div class="step" in:fly={{ x: 60 * dir, duration: 320, delay: 120 }} out:fade={{ duration: 120 }}>
         {#if step === 0}
-          <div class="welcome">
-            <div in:scale={{ start: 0.6, duration: 600 }}><Logo size={132} animated /></div>
-            <h1>Bitbloom</h1>
-            <p class="tagline">Aprende C y Python, un bit a la vez.</p>
-            <ul class="pitch">
-              <li><Icon name="terminal-window" size={18} /> Compiladores reales en tu navegador</li>
-              <li><Icon name="target" size={18} /> Ejercicios que se corrigen solos</li>
-              <li><Icon name="plant" size={18} /> Un compañero que crece contigo</li>
-            </ul>
-            <Button variant="primary" size="lg" icon="plant" onclick={next}>Empezar</Button>
-            <p class="muted small">Sin cuentas: todo se guarda en este equipo.</p>
-          </div>
+          <Intro onfinish={next} />
         {:else}
           <div class="talk">
             <div class="pip">
-              <Pip size={150} {mood} {talking} stage={step === 4 ? 1 : 0} />
+              <Pip size={150} {mood} {talking} stage={0} />
             </div>
             <div class="bubble" role="status">
               <p>{shown}<span class="ghost">{line.slice(shown.length)}</span></p>
@@ -215,34 +214,13 @@
             </div>
             <Button variant="primary" size="lg" iconRight="caret-right" onclick={next}>Continuar</Button>
           {:else}
-            <div class="growth">
-              {#each STAGES as s, i (s.index)}
-                <div class="g-stage" style="--i: {i}">
-                  <Pip size={64} stage={s.index} track={false} mood={i === 0 ? 'happy' : 'idle'} />
-                  <span>{s.name}</span>
-                </div>
-                {#if i < STAGES.length - 1}<span class="arrow">
-                    <Icon name="caret-right" size={14} />
-                  </span>{/if}
-              {/each}
+            <div class="choice">
+              <Button variant="primary" size="lg" icon="compass" onclick={() => finish(true)}>
+                Ver el recorrido
+              </Button>
+              <Button variant="ghost" onclick={() => finish(false)}>Prefiero explorar por mi cuenta</Button>
+              <p class="muted small">Lo puedes ver cuando quieras desde Ajustes.</p>
             </div>
-            <ul class="tour">
-              <li>
-                <Icon name="book-open-text" size={18} /><span>
-                  <b>Aprender</b> lecciones cortas con ejemplos que puedes ejecutar
-                </span>
-              </li>
-              <li>
-                <Icon name="code" size={18} /><span><b>Practicar</b> ejercicios corregidos al instante</span>
-              </li>
-              <li><Icon name="timer" size={18} /><span><b>Desafíos</b> con tiempo, como un control</span></li>
-              <li>
-                <Icon name="game-controller" size={18} /><span>
-                  <b>Juegos</b> para entrenar el ojo en minutos
-                </span>
-              </li>
-            </ul>
-            <Button variant="primary" size="lg" icon="rocket-launch" onclick={finish}>Comenzar</Button>
           {/if}
         {/if}
       </div>
@@ -259,8 +237,6 @@
     overflow: auto;
     padding: var(--sp-6);
     background-color: var(--bg);
-    background-image: var(--bg-texture);
-    background-size: 180px;
   }
   .glyphs {
     position: absolute;
@@ -272,7 +248,7 @@
     position: absolute;
     font: 700 24px / 1 var(--font-mono);
     color: var(--g, var(--accent));
-    opacity: 0.55;
+    opacity: 0.4;
     animation: drift 9s ease-in-out infinite;
     animation-delay: calc(var(--i) * -0.8s);
   }
@@ -304,6 +280,14 @@
     width: min(620px, 100%);
     display: grid;
     gap: var(--sp-5);
+  }
+  .frame.wide {
+    width: min(900px, 100%);
+  }
+  .choice {
+    display: grid;
+    justify-items: center;
+    gap: 10px;
   }
   .top {
     display: flex;
@@ -343,40 +327,6 @@
     display: grid;
     gap: var(--sp-5);
     justify-items: center;
-  }
-  .welcome {
-    display: grid;
-    justify-items: center;
-    text-align: center;
-    gap: 14px;
-  }
-  .welcome h1 {
-    font-family: var(--font-brand);
-    font-size: 68px;
-    font-weight: 900;
-    line-height: 1;
-    letter-spacing: -0.03em;
-  }
-  .tagline {
-    font-size: var(--text-xl);
-    color: var(--ink-2);
-  }
-  .pitch {
-    list-style: none;
-    padding: 0;
-    margin: 6px 0 10px;
-    display: grid;
-    gap: 8px;
-    text-align: left;
-  }
-  .pitch li {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    color: var(--ink-2);
-  }
-  .pitch :global(svg) {
-    color: var(--accent-text);
   }
   .small {
     font-size: var(--text-xs);
@@ -555,71 +505,10 @@
       inset 0 0 0 2px var(--accent),
       0 var(--base-sm) 0 var(--accent-deep);
   }
-  .growth {
-    display: flex;
-    align-items: flex-end;
-    gap: 4px;
-    padding: 10px 0;
-  }
-  .g-stage {
-    display: grid;
-    justify-items: center;
-    gap: 2px;
-    font: 700 var(--text-xs) / 1 var(--font-display);
-    animation: pop 0.5s var(--ease-spring) both;
-    animation-delay: calc(var(--i) * 120ms + 200ms);
-  }
-  .arrow {
-    color: var(--ink-3);
-    padding-bottom: 18px;
-  }
-  @keyframes pop {
-    from {
-      opacity: 0;
-      transform: translateY(10px) scale(0.6);
+  @media (max-width: 640px) {
+    .glyphs {
+      display: none;
     }
-  }
-  .tour {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    width: 100%;
-    display: grid;
-    gap: 8px;
-  }
-  .tour li {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-    padding: 10px 14px;
-    border-radius: 16px;
-    background: var(--surface-1);
-    color: var(--ink-2);
-  }
-  .tour :global(svg) {
-    color: var(--t, var(--accent-text));
-    flex: none;
-  }
-  .tour li:nth-child(6n + 1) {
-    --t: var(--grape-text);
-  }
-  .tour li:nth-child(6n + 2) {
-    --t: var(--tangerine-text);
-  }
-  .tour li:nth-child(6n + 3) {
-    --t: var(--sun-text);
-  }
-  .tour li:nth-child(6n + 4) {
-    --t: var(--pink-text);
-  }
-  .tour li:nth-child(6n + 5) {
-    --t: var(--lime-text);
-  }
-  .tour li:nth-child(6n) {
-    --t: var(--sky-text);
-  }
-  .tour b {
-    color: var(--ink);
   }
   @media (max-width: 560px) {
     .talk {
@@ -630,9 +519,6 @@
     }
     .goals {
       grid-template-columns: 1fr;
-    }
-    .welcome h1 {
-      font-size: 48px;
     }
   }
 </style>

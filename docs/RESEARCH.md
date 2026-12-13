@@ -115,15 +115,41 @@ con series usando funciones propias, sin `math`), con problemas originales.
 
 ## 7. La voz del compañero
 
-El estilo "animalese" de algunos videojuegos se suele recrear uniendo grabaciones de cada letra con cambios
-de tono, como hace [animalese.js](https://github.com/Acedio/animalese.js). Bitbloom sintetiza cada sílaba
-con Web Audio a partir de las formantes de las vocales: suena parecido, no descarga archivos de audio y no
-depende de grabaciones de terceros.
+Hasta la versión 1.1, Pip hablaba con una voz al estilo "animalese" de algunos videojuegos, que se suele
+recrear uniendo grabaciones de cada letra con cambios de tono, como hace
+[animalese.js](https://github.com/Acedio/animalese.js). Bitbloom la sintetizaba con Web Audio a partir de las
+formantes de las vocales. La mayoría de quienes probaron la app la silenciaba, así que en la 1.2 se quitó:
+Pip se expresa con texto, caras y movimiento, y habla sin que le pregunten solo en los momentos importantes.
+
+## 8. ¿Cómo enseñar a usar la app?
+
+Quienes probaron la 1.1 pidieron una introducción, porque la app tiene varias secciones. La evidencia
+advierte contra el tutorial clásico de tarjetas que se leen antes de empezar:
+
+- En un estudio con 70 personas y cuatro aplicaciones, quienes leyeron el tutorial resolvieron las tareas
+  igual que quienes lo saltaron (91 % y 94 %, sin diferencia significativa), no fueron más rápidos y las
+  encontraron más difíciles (Kendrick, 2020).
+- Los tutoriales interrumpen, se olvidan pronto y se suelen saltar. Funciona mejor la ayuda en contexto,
+  fácil de cerrar y de volver a encontrar, y destaca un tutorial que pedía hacer la tarea en lugar de solo
+  mostrarla (Laubheimer, 2023).
+- En un estudio cualitativo con 11 personas, los recorridos interactivos funcionaron en general mejor que
+  los estáticos (Behnam y Budiu, 2022).
+
+Por eso la presentación dura unos diez segundos y se salta con un toque, y el recorrido se hace en lugar
+de leerse: cada paso trae una versión en miniatura de su sección para probar. Es opcional de principio a
+fin, se puede volver a ver desde Ajustes o desde el menú de Pip, y convive con la ayuda en contexto: Pip
+explica la sección en que estás cuando se lo preguntas y guarda una pista cuando algo falla.
 
 ## Fuentes
 
 - Sailer, M. y Homner, L. (2020). The Gamification of Learning: a Meta-analysis. *Educational Psychology
   Review*, 32, 77-112. https://link.springer.com/article/10.1007/s10648-019-09498-w
+- Kendrick, A. (2020). Mobile Tutorials: Wasted Effort or Efficiency Boost? Nielsen Norman Group.
+  https://www.nngroup.com/articles/mobile-tutorials/
+- Laubheimer, P. (2023). Onboarding Tutorials vs. Contextual Help. Nielsen Norman Group.
+  https://www.nngroup.com/articles/onboarding-tutorials/
+- Behnam, S. y Budiu, R. (2022). AR-Onboarding Walkthroughs in Mobile Apps. Nielsen Norman Group.
+  https://www.nngroup.com/articles/ar-walkthroughs/
 - Ericson, B., Margulieux, L. y Rick, J. (2017). Solving Parsons Problems versus Fixing and Writing Code.
   *Koli Calling '17*. Resumen y trabajos relacionados en https://par.nsf.gov/servlets/purl/10510497
 - Tauri vs. Electron: performance, bundle size, and the real trade-offs.

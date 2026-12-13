@@ -31,10 +31,14 @@ explica cómo se organizan las piezas y por qué.
   carga la primera vez que se visita y desde entonces solo se oculta, así que cambiar de pestaña conserva el
   editor, el scroll, la consola y el código a medio escribir (`src/lib/shell/World.svelte`).
 - **Carga bajo demanda.** Fuera del inicio, cada sección y cada pantalla global (ajustes, acerca de,
-  recorrido inicial) es su propio chunk, cargado con `Deferred.svelte`. El chunk inicial pesa unos 84 kB
+  bienvenida, recorrido guiado) es su propio chunk, cargado con `Deferred.svelte`. El chunk inicial pesa unos 84 kB
   comprimidos; CodeMirror y los parsers solo llegan al abrir algo que los use.
 - **Transiciones** con la View Transitions API cuando el navegador la soporta, respetando
   `prefers-reduced-motion` y el ajuste de animaciones.
+- **Recorrido guiado** (`src/sections/tour/`). Cada paso es una versión en miniatura de su sección, hecha
+  con los mismos componentes pero sin compilador: el código, las salidas, los errores y las pruebas salen de
+  `examples.json`. Así el recorrido abre al instante y no descarga nada. Mientras está abierto, la app de
+  fondo queda `inert` y Pip se aparta; al cerrarlo, el foco vuelve a donde estaba.
 
 ## Contenido
 
@@ -63,7 +67,9 @@ corresponde. Esconderlos de verdad exigiría un servidor, y en una herramienta d
   (`src/lib/runtimes/judge-core.js`);
 - revisa los archivos que el programa debe crear;
 - comprueba que los ejemplos de salida del enunciado coincidan con algún caso;
-- revisa que el código de los juegos compile.
+- revisa que el código de los juegos compile;
+- ejecuta los ejemplos del recorrido guiado y comprueba la salida que muestran, el error que aparece con
+  el espacio vacío y la respuesta correcta del juego.
 
 Con `--fill`, escribe las salidas esperadas que falten a partir de la solución. La integración continua
 corre la validación completa en cada pull request.
