@@ -148,7 +148,7 @@ ranking motiva a quienes van arriba, pero los estudios advierten sobre el resto:
 - Una tabla absoluta, con la posición de todos, puede desanimar a quienes van más abajo. En clases en
   línea de universidades de Hong Kong, quienes iban al medio y abajo de una tabla así dijeron sentir más
   presión de sus compañeros, y una tabla relativa les pesó menos y los ayudó a fijarse metas propias
-  (Bai y Hew).
+  (Bai y Hew, 2025).
 
 Por eso el ranking de Bitbloom es opcional (nadie aparece sin elegir un apodo), muestra solo a los diez
 primeros y tu propio puesto, que solo ves tú, y tiene una tabla semanal que empieza de cero cada lunes
@@ -195,8 +195,9 @@ envió y todo lo demás sigue igual.
 - Atkinson Hyperlegible. Braille Institute. https://www.brailleinstitute.org/freefont/
 - Recursive. Arrow Type. https://github.com/arrowtype/recursive
 - WCAG 2.2, criterio 1.4.3 (contraste mínimo). https://www.w3.org/TR/WCAG22/#contrast-minimum
-- Bai, S. y Hew, K. F. Examining the effects of absolute and relative leaderboards in fully online classes.
-  HKU Scholars Hub. https://hub.hku.hk/bitstream/10722/368255/1/content.pdf
+- Bai, S. y Hew, K. F. (2025). How different gamified leaderboards affect individual students' learning
+  engagement, strategies, performance, and perceptions in online classes. Educational Technology & Society,
+  28(4), 42-61. https://hub.hku.hk/handle/10722/368255
 - ICPC North America Championship (2024). Judging Notes.
   https://image.icpc.global/nac2024/doc/Judging-Notes-NAC2024.pdf
 - Cloudflare. D1 pricing. https://developers.cloudflare.com/d1/platform/pricing/
