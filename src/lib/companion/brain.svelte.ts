@@ -23,6 +23,7 @@ interface Line {
   text: string;
   mood: Mood;
   priority: number;
+  kind: Kind;
 }
 
 /** Small talk never comes closer together than this. */
@@ -103,11 +104,11 @@ export function say(text: string, mood: Mood = 'idle', priority = 1, kind: Kind 
   }
   if (kind !== 'asked' && hushed()) {
     // Nothing unasked covers the board mid-round: important lines wait, small talk is dropped.
-    if (kind === 'moment') hold({ text: P.fill(text, vars()), mood, priority });
+    if (kind === 'moment') hold({ text: P.fill(text, vars()), mood, priority, kind });
     return;
   }
   if (kind === 'chat') lastChat = now;
-  const line = { text: P.fill(text, vars()), mood, priority };
+  const line = { text: P.fill(text, vars()), mood, priority, kind };
   if (current && priority <= current.priority && companion.talking) {
     if (queue.length < 3) queue.push(line);
     return;
@@ -183,10 +184,16 @@ function show(line: Line) {
       companion.visible = false;
       current = null;
       const next = queue.shift();
-      if (next) setTimeout(() => show(next), 400);
+      if (next) setTimeout(() => showWhenFree(next), 400);
     },
     dur + 4200 + Math.min(4000, line.text.length * 25),
   );
+}
+
+/** Shows a line that waited its turn, unless a round started meanwhile: then it waits for the end. */
+function showWhenFree(line: Line) {
+  if (line.kind === 'asked' || !hushed()) return show(line);
+  for (const waiting of [line, ...queue.splice(0)]) if (waiting.kind === 'moment') hold(waiting);
 }
 
 export function hideBubble() {
@@ -195,6 +202,16 @@ export function hideBubble() {
   companion.talking = false;
   current = null;
   queue.length = 0;
+}
+
+/**
+ * A round is starting, so the bubble closes and leaves the board clear. A line still being
+ * typed and the ones waiting their turn are said when the round ends, if they matter.
+ */
+export function clearForRound() {
+  const unread = companion.talking && current ? [current, ...queue] : [...queue];
+  hideBubble();
+  for (const line of unread) if (line.kind === 'moment') hold(line);
 }
 
 export function sayJoke() {
