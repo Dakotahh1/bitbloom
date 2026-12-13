@@ -11,6 +11,14 @@ Todos los cambios relevantes del proyecto se registran aquí. El formato sigue
 - Pip habla sin que le preguntes solo cuando importa: al subir de nivel, ganar un logro, cumplir la meta, hacer un récord o terminar un desafío. "Cuánto habla" pasa a ser "Cuándo habla", con "Si le hablo", "Lo importante" (por defecto) y "Seguido".
 - Las pistas sobre un error ya no interrumpen: aparece una ampolleta junto a Pip y la pista queda en su menú.
 - La versión pequeña de Pip pasea, se deja tomar y celebra igual que la normal.
+- La letra de la interfaz y del código pasa a ser Atkinson Hyperlegible, pensada para que ninguna letra se
+  confunda con otra. El logo conserva su letra.
+- Las secciones muestran menos a la vez: la barra superior queda en tres indicadores compactos, Inicio se
+  reduce a lo siguiente que conviene hacer, la meta de hoy y la agenda cuando hay algo próximo, y las
+  tarjetas de temas, ejercicios y desafíos muestran solo lo necesario.
+- En Practicar, la dificultad y el tema quedan detrás de "Filtros".
+- El fondo es liso por defecto; la trama de pétalos se puede encender en Ajustes.
+- Los indicadores vacíos se distinguen mejor en los temas oscuros.
 
 ### Eliminado
 
