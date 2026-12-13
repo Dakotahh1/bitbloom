@@ -138,8 +138,9 @@ Las secciones no llaman directamente al sistema de XP ni al compañero: emiten e
   dificultad), subir de nivel, mantener la racha diaria, revisar la meta del día y desbloquear logros y
   recompensas. A su vez emite `xp:gained`, `level:up` o `achievement:unlocked`.
 - **Pip** (`src/lib/companion/`): escucha todo lo anterior y decide qué decir según la situación, su
-  personalidad y cuánto habló hace poco. Su cuerpo es un SVG animado que crece con el nivel del estudiante,
-  y su voz se sintetiza letra por letra con Web Audio (`voice.ts`), sin archivos de audio.
+  personalidad y el ajuste "Cuándo habla". Cada frase es una pregunta respondida (`asked`), un momento
+  importante (`moment`) o conversación (`chat`); la ayuda sobre un error queda guardada como una ampolleta
+  hasta que se pide. Su cuerpo es un SVG animado que crece con el nivel del estudiante.
 
 Así, sumar una sección nueva no obliga a tocar la gamificación: basta con emitir los eventos.
 

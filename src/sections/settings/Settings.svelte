@@ -8,7 +8,7 @@
   import Pip from '$lib/companion/Pip.svelte';
   import { BODIES, type AccessoryId, type BodyId, type LeafId } from '$lib/companion/looks';
   import { companionStage, say } from '$lib/companion/brain.svelte';
-  import { settings, resetSettings, type ThemeId } from '$lib/state/settings.svelte';
+  import { settings, resetSettings, type Chattiness, type ThemeId } from '$lib/state/settings.svelte';
   import { progress, exportProgress, importProgress, resetProgress } from '$lib/state/progress.svelte';
   import { clearDrafts } from '$lib/state/drafts';
   import { clearAttempts } from '$lib/state/attempts';
@@ -95,11 +95,18 @@ int main(void) {
     settings.companion[kind] = id;
   }
 
-  function testVoice() {
+  const TALK_NOTE: Record<Chattiness, string> = {
+    nunca: 'Solo responde cuando le haces clic. Si tiene una pista, aparece una ampolleta a su lado.',
+    poco: 'Te avisa cuando subes de nivel, ganas un logro o cumples la meta. Las pistas esperan a que las pidas.',
+    normal: 'Además comenta de vez en cuando lo que haces, sin repetirse más de una vez cada minuto y medio.',
+  };
+
+  function previewPip() {
     say(
-      `Hola${settings.profile.name ? `, ${settings.profile.name}` : ''}. Así sueno ahora. ¿Te gusta?`,
+      `Hola${settings.profile.name ? `, ${settings.profile.name}` : ''}. Así voy a hablarte. ¿Te gusta?`,
       'happy',
       5,
+      'asked',
     );
   }
 
@@ -418,50 +425,6 @@ int main(void) {
           label="Mostrar a {settings.companion.name || 'Pip'}"
           description="Te acompaña en todas las secciones con consejos y avisos."
         />
-        <Switch
-          bind:checked={settings.companion.voice}
-          label="Voz"
-          description="Una voz inventada que canta cada sílaba, como en los videojuegos. No se descarga nada."
-        />
-        <div class="field row">
-          <span>Timbre</span>
-          <Segmented
-            size="sm"
-            bind:value={settings.companion.timbre}
-            options={[
-              { value: 'burbuja', label: 'Burbuja' },
-              { value: 'campanita', label: 'Campanita' },
-              { value: 'silbido', label: 'Silbido' },
-            ]}
-            label="Timbre de la voz"
-          />
-        </div>
-        <div class="field">
-          <div class="ft">
-            <span>Tono de voz</span><span class="val">{settings.companion.pitch.toFixed(1)}×</span>
-          </div>
-          <input
-            type="range"
-            min="0.6"
-            max="1.6"
-            step="0.1"
-            bind:value={settings.companion.pitch}
-            aria-label="Tono de voz"
-          />
-        </div>
-        <div class="field">
-          <div class="ft">
-            <span>Velocidad al hablar</span><span class="val">{settings.companion.speed.toFixed(1)}×</span>
-          </div>
-          <input
-            type="range"
-            min="0.6"
-            max="1.6"
-            step="0.1"
-            bind:value={settings.companion.speed}
-            aria-label="Velocidad al hablar"
-          />
-        </div>
         <div class="field row">
           <span>Personalidad</span>
           <Segmented
@@ -476,18 +439,19 @@ int main(void) {
           />
         </div>
         <div class="field row">
-          <span>Cuánto habla</span>
+          <span>Cuándo habla</span>
           <Segmented
             size="sm"
             bind:value={settings.companion.chattiness}
             options={[
-              { value: 'poco', label: 'Poco' },
-              { value: 'normal', label: 'Normal' },
-              { value: 'mucho', label: 'Mucho' },
+              { value: 'nunca', label: 'Si le hablo' },
+              { value: 'poco', label: 'Lo importante' },
+              { value: 'normal', label: 'Seguido' },
             ]}
-            label="Cuánto habla"
+            label="Cuándo habla"
           />
         </div>
+        <p class="hint">{TALK_NOTE[settings.companion.chattiness]}</p>
         <div class="field row">
           <span>Lado de la pantalla</span>
           <Segmented
@@ -510,7 +474,9 @@ int main(void) {
           label="Pasear por la pantalla"
           description="De vez en cuando camina, se asoma por los bordes o se sube a una tarjeta. Nunca mientras escribes."
         />
-        <div class="actions"><Button icon="speaker-high" onclick={testVoice}>Probar voz</Button></div>
+        <div class="actions">
+          <Button icon="chat-circle-dots" onclick={previewPip}>Que diga algo</Button>
+        </div>
       </section>
 
       <section class="card" id="set-aprendizaje">
@@ -564,7 +530,7 @@ int main(void) {
         <Switch
           bind:checked={settings.sound}
           label="Sonidos"
-          description="Efectos al resolver, fallar o desbloquear algo, y la voz del compañero."
+          description="Efectos al resolver, fallar o desbloquear algo."
         />
         <div class="field">
           <div class="ft">

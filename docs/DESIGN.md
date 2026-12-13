@@ -154,10 +154,12 @@ pantalla y reacciona a los aciertos y errores.
 
 - **Personalizable:** nombre, color del cuerpo, hoja, accesorios (algunos se desbloquean con logros) y
   personalidad: tranquila, entusiasta o bromista.
-- **Voz:** Pip canta cada sílaba de lo que dice como una nota corta, sintetizada con Web Audio y sin
-  grabaciones (ver abajo). Se puede silenciar y cambiar de timbre, tono y velocidad.
-- **Discreto:** tiene un modo mini, una opción para que hable menos, otra para que no pasee y una cola que
-  evita que sus mensajes se pisen.
+- **Cuándo habla:** por defecto solo en lo importante (subir de nivel, un logro, la meta del día, un récord,
+  el final de un desafío, el recordatorio de descanso). Si un error tiene una pista, aparece una ampolleta
+  junto a Pip y la pista queda en su menú. "Si le hablo" lo deja mudo salvo cuando se le hace clic, y
+  "Seguido" suma comentarios, nunca más de uno cada 90 segundos. Callado igual celebra con una voltereta.
+- **Discreto:** tiene un modo mini que se mueve igual que el normal, una opción para que no pasee y una
+  cola que evita que sus mensajes se pisen.
 
 ### Pip por la pantalla
 
@@ -179,8 +181,8 @@ El primer paseo llega entre 12 y 20 segundos después de abrir la app y los sigu
 segundos; los gestos, cada 7 a 15. Si Pip tiene algo que decir mientras está fuera, vuelve corriendo y el
 globo aparece en su esquina. Desde su menú también se le puede pedir que dé una vuelta.
 
-No sale solo de su esquina en la versión pequeña, mientras habla o tiene el menú abierto, ni con "Pasear
-por la pantalla" apagado. Tampoco pasea ni hace gestos en los 8 segundos que siguen a una tecla (si estaba
+No sale solo de su esquina mientras habla o tiene el menú abierto, ni con "Pasear por la pantalla"
+apagado. Tampoco pasea ni hace gestos en los 8 segundos que siguen a una tecla (si estaba
 fuera, vuelve), con un diálogo abierto ni en los desafíos con tiempo y los juegos, aunque sí celebra. Con
 las animaciones reducidas o en pantallas de menos de 360 px no se mueve en absoluto.
 
@@ -191,36 +193,14 @@ quieto, `data-pip-calm`.
 
 ## Sonido
 
-Todo se sintetiza al momento: la app no descarga ningún archivo de audio. El volumen se ajusta en Ajustes,
-y la voz de Pip se puede apagar por separado.
+Todo se sintetiza al momento: la app no descarga ningún archivo de audio. El volumen se ajusta en Ajustes.
 
-### La voz de Pip
+### Pip no tiene voz
 
-La primera versión convertía cada letra en un pitido de onda cuadrada filtrada, con ruido para las eses.
-Sonaba áspera y daba ganas de bajar el volumen. La voz actual sigue tres ideas:
-
-1. **Una nota por sílaba, no por letra.** `src/lib/companion/prosody.ts` separa el texto en sílabas del
-   español, encuentra la sílaba tónica y le asigna a cada una una nota de una escala pentatónica mayor, que
-   suena bien en cualquier orden. La misma sílaba recibe siempre la misma nota, así que Pip suena como
-   alguien y no como ruido al azar.
-2. **Entonación.** La melodía no salta más de dos notas seguidas, baja levemente a lo largo de cada
-   oración, sube al final de las preguntas y se alegra en las exclamaciones. La personalidad cambia el
-   rango (la tranquila canta más bajo y ligado; la bromista salta más) y el ánimo de la frase lo sube o lo
-   baja.
-3. **Un timbre redondo en el rango cómodo.** La nota base es un re (587 Hz), así que la voz vive entre unos
-   600 Hz y 1,5 kHz, donde el oído la percibe clara sin que moleste. Cada nota entra y sale con un fundido
-   para no hacer clic, y todo pasa por un filtro suave y un compresor.
-
-| Timbre    | Cómo suena                                                              |
-| --------- | ----------------------------------------------------------------------- |
-| Burbuja   | Una onda redonda que entra deslizándose a su nota; la vocal la colorea. |
-| Campanita | Una caja de música: la nota, su octava y un brillo leve que resuena.    |
-| Silbido   | Un silbido suave que se desliza de sílaba en sílaba, con vibrato.       |
-
-Medido en un render sin conexión de la misma frase, con el volumen al máximo, los tres timbres quedan a
-unos -28 dB ponderados A, igual que el sonido de acierto. Sus picos quedan entre 7 y 16 dB más bajos que
-los de la voz anterior, y su energía sobre 4 kHz es al menos cinco veces menor. El texto del globo aparece
-al mismo ritmo que la voz y se detiene un instante en las comas y los puntos.
+Hasta la versión 1.1 Pip cantaba cada sílaba con una nota sintetizada. Aunque se rehízo para que sonara
+suave, la mayoría de quienes probaron la app la silenciaba, así que en la 1.2 se quitó: Pip se expresa con
+el texto del globo, sus caras y sus movimientos. El texto aparece letra por letra, rápido, y de una vez con
+las animaciones reducidas.
 
 Los efectos de error y de cuenta regresiva también dejaron la onda cuadrada: el error es una tercera
 descendente suave y el tic es un seno corto.

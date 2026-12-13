@@ -6,6 +6,16 @@ Todos los cambios relevantes del proyecto se registran aquí. El formato sigue
 
 ## [Sin publicar]
 
+### Cambiado
+
+- Pip habla sin que le preguntes solo cuando importa: al subir de nivel, ganar un logro, cumplir la meta, hacer un récord o terminar un desafío. "Cuánto habla" pasa a ser "Cuándo habla", con "Si le hablo", "Lo importante" (por defecto) y "Seguido".
+- Las pistas sobre un error ya no interrumpen: aparece una ampolleta junto a Pip y la pista queda en su menú.
+- La versión pequeña de Pip pasea, se deja tomar y celebra igual que la normal.
+
+### Eliminado
+
+- La voz de Pip, con sus ajustes de timbre, tono y velocidad.
+
 ## [1.1.0] - 2026-12-12
 
 Bitbloom cambia de cara: nueva identidad visual, una voz nueva para Pip y Pip paseando por la pantalla.
