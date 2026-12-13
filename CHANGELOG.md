@@ -6,6 +6,14 @@ Todos los cambios relevantes del proyecto se registran aquí. El formato sigue
 
 ## [Sin publicar]
 
+### Agregado
+
+- Una presentación corta la primera vez que se abre Bitbloom y un recorrido guiado por cada sección, con
+  un ejemplo que se prueba ahí mismo: ejecutar una lección, completar un ejercicio hasta que pasen las
+  pruebas, entregar un simulacro, jugar una ronda y más. Se puede saltar en cualquier momento y volver a ver
+  desde Ajustes o desde el menú de Pip.
+- Quienes ya usaban Bitbloom reciben una sola invitación para verlo.
+
 ### Cambiado
 
 - Pip habla sin que le preguntes solo cuando importa: al subir de nivel, ganar un logro, cumplir la meta, hacer un récord o terminar un desafío. "Cuánto habla" pasa a ser "Cuándo habla", con "Si le hablo", "Lo importante" (por defecto) y "Seguido".
