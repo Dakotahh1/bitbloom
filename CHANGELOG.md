@@ -6,6 +6,8 @@ Todos los cambios relevantes del proyecto se registran aquí. El formato sigue
 
 ## [Sin publicar]
 
+## [1.2.0] - 2026-12-13
+
 ### Agregado
 
 - Una presentación corta la primera vez que se abre Bitbloom y un recorrido guiado por cada sección, con
@@ -56,7 +58,7 @@ Todos los cambios relevantes del proyecto se registran aquí. El formato sigue
   reduce a lo siguiente que conviene hacer, la meta de hoy y la agenda cuando hay algo próximo, y las
   tarjetas de temas, ejercicios y desafíos muestran solo lo necesario.
 - En Practicar, la dificultad y el tema quedan detrás de "Filtros".
-- El fondo es liso por defecto; la trama de pétalos se puede encender en Ajustes.
+- El fondo es liso por defecto, y la trama de pétalos pasa a ser uno de los fondos de Ajustes.
 - Los indicadores vacíos se distinguen mejor en los temas oscuros.
 
 ### Eliminado
@@ -134,7 +136,8 @@ Primera versión pública.
 - Aplicación instalable que funciona sin conexión, con aviso cuando hay una versión nueva.
 - La interfaz carga unos 84 kB comprimidos al inicio; el resto se descarga a medida que se usa.
 
-[Sin publicar]: https://github.com/Dakotahh1/bitbloom/compare/v1.1.0...HEAD
+[Sin publicar]: https://github.com/Dakotahh1/bitbloom/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/Dakotahh1/bitbloom/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/Dakotahh1/bitbloom/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/Dakotahh1/bitbloom/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/Dakotahh1/bitbloom/releases/tag/v1.0.0
