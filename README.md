@@ -37,7 +37,7 @@ lo que tú envíes al ranking, si eliges participar con un apodo.
 | **Ranking**   | Opcional: con un apodo, tu mejor resultado en cada nivel de los juegos y en cada desafío entra a un ranking semanal y a uno histórico. Muestra a los diez primeros y a quienes van justo antes y después de ti. Solo se guardan el apodo y los resultados. |
 | **Progreso**  | XP, niveles, racha diaria, 29 logros, mapa de actividad y una agenda para planificar controles, certámenes y entregas.                                                                                       |
 | **Pip**       | Un compañero que te acompaña en toda la app: explica cada sección, da pistas cuando te atascas, recuerda tomar pausas y celebra tus avances. Habla sin que le preguntes solo cuando importa. Su nombre, aspecto y personalidad se pueden cambiar. |
-| **Ajustes**   | Cinco temas (incluido uno de alto contraste) o el del sistema, escala y densidad de la interfaz, animaciones, fuente y tamaño del código, ligaduras, sonido y respaldo del progreso.                                           |
+| **Ajustes**   | Ocho temas o el del sistema, entre ellos uno de alto contraste y tres que cambian de color solos (con tu meta del día, con la hora y como una aurora), seis fondos, escala y densidad de la interfaz, animaciones, fuente y tamaño del código, ligaduras, sonido y respaldo del progreso. Los temas y fondos más vistosos se desbloquean subiendo de nivel. |
 
 La primera vez, una presentación corta y un recorrido guiado muestran cada sección con un ejemplo que se
 prueba ahí mismo. Se puede saltar y volver a ver desde Ajustes.

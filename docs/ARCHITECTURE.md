@@ -46,6 +46,14 @@ organizan las piezas y por qué.
   (barajar, filtrar por nivel, armar tableros, el reloj que se detiene). El reloj se pausa mientras se lee
   una respuesta y cuando la pestaña queda oculta. Traza compara la salida escrita con el mismo
   `sameOutput` del corrector (`src/lib/runtimes/judge-core.js`), que ignora espacios de más.
+- **Temas que cambian solos.** Floración, Cielo y Aurora toman su color de tres variables en la raíz
+  (`--live-l`, `--live-c` y `--live-h`) que escribe `src/lib/ui/live-themes.svelte.ts`: cada minuto en
+  Floración (según la XP del día) y en Cielo (según la hora), y cada 2 segundos en Aurora. La cuenta está en
+  `live-colors.ts`, con pruebas. No escribe nada mientras el editor tiene el foco ni con la pestaña oculta,
+  y cada cambio cuesta un solo recálculo de estilos.
+- **Fondos** (`src/lib/ui/Backdrop.svelte`). Un SVG en línea, fijo detrás de todo, que repite un dibujo
+  hecho con los colores del tema, así que cada tema tiene su versión sin imágenes aparte. Pétalos al viento
+  se mueve con una transformación, que compone la GPU sin volver a pintar la página.
 
 ## Contenido
 
