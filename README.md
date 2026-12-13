@@ -34,7 +34,7 @@ WebAssembly. No hay servidores, cuentas ni anuncios: tu progreso vive en tu nave
 | **Desafíos**  | 10 controles y certámenes con tiempo, con el formato de las evaluaciones del semestre, más un modo examen dentro de cada ejercicio.                                                                           |
 | **Juegos**    | Predice la salida, Caza el bug, Ordena el código (problemas de Parsons) y Teclado veloz, con récords propios.                                                                                                |
 | **Progreso**  | XP, niveles, racha diaria, 29 logros, mapa de actividad y una agenda para planificar controles, certámenes y entregas.                                                                                       |
-| **Pip**       | Un compañero que te acompaña en toda la app: explica cada sección, da pistas cuando te atascas, recuerda tomar pausas y celebra tus avances con una voz sintetizada. Su nombre, aspecto y personalidad se pueden cambiar. |
+| **Pip**       | Un compañero que te acompaña en toda la app: explica cada sección, da pistas cuando te atascas, recuerda tomar pausas y celebra tus avances. Habla sin que le preguntes solo cuando importa. Su nombre, aspecto y personalidad se pueden cambiar. |
 | **Ajustes**   | Cinco temas (incluido uno de alto contraste) o el del sistema, escala y densidad de la interfaz, animaciones, fuente y tamaño del código, ligaduras, sonido y respaldo del progreso.                                           |
 
 Bitbloom se puede instalar como aplicación en el computador o el celular y funciona sin conexión: una vez que
@@ -102,7 +102,7 @@ scripts/
   pwa/                Plantilla y plugin del service worker
 src/
   lib/
-    companion/        Pip: comportamiento, frases, aspecto y voz
+    companion/        Pip: comportamiento, frases, aspecto y movimiento
     components/       Componentes de interfaz reutilizables
     content/          Carga y presentación de lecciones
     editor/           CodeMirror y resaltado de sintaxis
