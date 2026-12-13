@@ -9,5 +9,5 @@ ALLOWED_ORIGINS = "https://dakotahh1.github.io,http://localhost:5173,http://loca
 [[d1_databases]]
 binding = "DB"
 database_name = "bitbloom-ranking"
-# Replace with the id that `npx wrangler d1 create bitbloom-ranking` prints.
-database_id = "00000000-0000-0000-0000-000000000000"
+# The id that `npx wrangler d1 create bitbloom-ranking` printed. A fork creates its own.
+database_id = "b838ce60-7af7-4106-b2c8-1215d73d8d02"
