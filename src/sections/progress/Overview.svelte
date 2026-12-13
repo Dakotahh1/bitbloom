@@ -102,7 +102,7 @@
 <div class="overview">
   <div class="tiles">
     {#each tiles as t (t.label)}
-      <div class="tile {t.tone}">
+      <div class="tile {t.tone}" data-pip-perch>
         <span class="petal ti"><Icon name={t.icon} size={19} /></span>
         <strong>{t.value}</strong>
         <span class="muted">{t.label}</span>

@@ -43,7 +43,7 @@
   const low = $derived(timeLeft !== null && timeLeft <= 10);
 </script>
 
-<div class="shell">
+<div class="shell" data-pip-calm>
   <header class="bar">
     <button class="quit" onclick={onquit} aria-label="Salir del juego"><Icon name="x" size={18} /></button>
     <h2><Icon name={icon} size={20} /> {title}</h2>

@@ -80,7 +80,7 @@
       </div>
     </header>
 
-    <section class="credit" aria-label="Créditos">
+    <section class="credit" aria-label="Créditos" data-pip-perch>
       <span class="bits" aria-hidden="true">
         {#each BITS as c, i (i)}<i class="b{i}" style="--c: var(--{c}); --cd: var(--{c}-deep)"></i>{/each}
       </span>

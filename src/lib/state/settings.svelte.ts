@@ -43,6 +43,8 @@ export interface Settings {
     side: 'right' | 'left';
     /** Small, peeking version of the companion that stays out of the way. */
     mini: boolean;
+    /** Pip walks around, peeks in from the edges and hops onto cards now and then. */
+    roam: boolean;
   };
   learning: {
     dailyGoal: number;
@@ -92,6 +94,7 @@ export const defaultSettings = (): Settings => ({
     chattiness: 'normal',
     side: 'right',
     mini: false,
+    roam: true,
   },
   learning: {
     dailyGoal: 40,

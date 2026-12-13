@@ -97,7 +97,7 @@
         <div class="topics">
           {#each m.topics as t (t.id)}
             {@const s = topicStats(t)}
-            <button class="topic {s.state}" onclick={() => openTopic(t)}>
+            <button class="topic {s.state}" onclick={() => openTopic(t)} data-pip-perch>
               <span class="petal ticon"><Icon name={t.icon as IconName} size={22} /></span>
               <span class="tbody">
                 <span class="trow">

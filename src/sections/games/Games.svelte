@@ -133,7 +133,7 @@
         {#each GAMES as g (g.id)}
           {@const r = rec(g.id)}
           {@const count = data?.[g.id]?.length ?? 0}
-          <article class="card {g.color}">
+          <article class="card {g.color}" data-pip-perch>
             <div class="art" aria-hidden="true">
               <span class="ico"><Icon name={g.icon} size={34} /></span>
               <span class="time"><Icon name="timer" size={14} /> {g.time}</span>

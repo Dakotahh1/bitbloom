@@ -123,6 +123,7 @@ import i_dot_outline from '@phosphor-icons/core/assets/bold/dot-outline-bold.svg
 import i_microphone from '@phosphor-icons/core/assets/bold/microphone-bold.svg?raw';
 import i_drop from '@phosphor-icons/core/assets/bold/drop-bold.svg?raw';
 import i_paint_brush from '@phosphor-icons/core/assets/bold/paint-brush-bold.svg?raw';
+import i_footprints from '@phosphor-icons/core/assets/bold/footprints-bold.svg?raw';
 import i_music_notes from '@phosphor-icons/core/assets/bold/music-notes-bold.svg?raw';
 import i_magic_wand from '@phosphor-icons/core/assets/bold/magic-wand-bold.svg?raw';
 import i_link from '@phosphor-icons/core/assets/bold/link-bold.svg?raw';
@@ -281,6 +282,7 @@ export const icons = {
   microphone: i_microphone,
   drop: i_drop,
   'paint-brush': i_paint_brush,
+  footprints: i_footprints,
   'music-notes': i_music_notes,
   'magic-wand': i_magic_wand,
   link: i_link,

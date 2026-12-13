@@ -125,6 +125,7 @@ const BOLD = [
   'microphone',
   'drop',
   'paint-brush',
+  'footprints',
   'music-notes',
   'magic-wand',
   'link',

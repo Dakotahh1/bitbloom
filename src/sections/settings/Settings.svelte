@@ -505,6 +505,11 @@ int main(void) {
           label="Versión pequeña"
           description="Ocupa menos espacio y se asoma desde la esquina."
         />
+        <Switch
+          bind:checked={settings.companion.roam}
+          label="Pasear por la pantalla"
+          description="De vez en cuando camina, se asoma por los bordes o se sube a una tarjeta. Nunca mientras escribes."
+        />
         <div class="actions"><Button icon="speaker-high" onclick={testVoice}>Probar voz</Button></div>
       </section>
 
