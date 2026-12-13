@@ -172,9 +172,10 @@ export function recordCheck(lang: LangId, id: string, passed: boolean): Exercise
   return rec;
 }
 
-export function exportProgress(): string {
+/** `extra` adds other data to the backup, like the ranking nickname. */
+export function exportProgress(extra: Record<string, unknown> = {}): string {
   return JSON.stringify(
-    { app: 'bitbloom', exportedAt: new Date().toISOString(), progress: plain(progress) },
+    { app: 'bitbloom', exportedAt: new Date().toISOString(), ...extra, progress: plain(progress) },
     null,
     2,
   );
