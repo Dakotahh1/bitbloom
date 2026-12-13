@@ -1,4 +1,5 @@
 # Caza el bug (Python). `bugLine` es la línea (desde 1) con el error y `fix` la línea corregida.
+# level: 1 variables, operadores y decisiones; 2 ciclos y funciones; 3 listas, tuplas y cadenas.
 
 - level: 1
   code: |
@@ -21,7 +22,7 @@
   fix: "if nota == 7:"
   explain: Un solo = asigna. Para comparar se usa ==.
 
-- level: 1
+- level: 2
   code: |
     # Suma de 1 a 10
     suma = 0
@@ -32,7 +33,7 @@
   fix: "for i in range(1, 11):"
   explain: range(a, b) se detiene antes de b, así que range(1, 10) llega solo hasta 9.
 
-- level: 1
+- level: 2
   code: |
     numeros = [4, 7, 1, 9]
     mayor = numeros[0]
@@ -53,7 +54,7 @@
   fix: "promedio = sum(notas) / len(notas)"
   explain: // es división entera y descarta los decimales. Para un promedio se usa /.
 
-- level: 1
+- level: 3
   code: |
     palabra = "python"
     ultima = palabra[len(palabra)]
@@ -73,7 +74,7 @@
   fix: "    return base * altura"
   explain: La función calcula el área pero no la devuelve, así que entrega None. Falta el return.
 
-- level: 2
+- level: 3
   code: |
     nombre = "pablo"
     nombre[0] = "P"
@@ -82,7 +83,7 @@
   fix: 'nombre = "P" + nombre[1:]'
   explain: Las cadenas no se pueden modificar (son inmutables). Hay que construir una nueva.
 
-- level: 2
+- level: 3
   code: |
     lista = [1, 2, 3]
     lista = lista.append(4)
@@ -110,7 +111,7 @@
   fix: "centenas = n // 100"
   explain: n % 100 entrega los dos últimos dígitos (72). Para quedarse con las centenas hay que dividir, n // 100.
 
-- level: 1
+- level: 2
   code: |
     # Cuenta regresiva de 5 a 1
     i = 5
@@ -129,3 +130,161 @@
   bugLine: 1
   fix: "precios = [990, 1500, 2300]"
   explain: Una tupla no se puede modificar. Si los valores van a cambiar, conviene usar una lista.
+
+- level: 1
+  code: |
+    lado = 4
+    area = lado ^ 2
+    print(area)
+  bugLine: 2
+  fix: 'area = lado ** 2'
+  explain: En Python, ^ no es potencia (es un operador de bits). La potencia se escribe con **.
+
+- level: 1
+  code: |
+    dia = "domingo"
+    if dia == "sábado" and dia == "domingo":
+        print("Fin de semana")
+    else:
+        print("Día hábil")
+  bugLine: 2
+  fix: 'if dia == "sábado" or dia == "domingo":'
+  explain: Un día no puede ser sábado y domingo a la vez, así que con and la condición nunca se cumple.
+
+- level: 1
+  code: |
+    color = "verde"
+    if color == "rojo" or "azul":
+        print("Rojo o azul")
+    else:
+        print("Otro color")
+  bugLine: 2
+  fix: 'if color == "rojo" or color == "azul":'
+  explain: Un texto solo, como "azul", cuenta como verdadero. Cada parte del or necesita su propia comparación.
+
+- level: 1
+  code: |
+    precio = "3.5"
+    total = int(precio) * 2
+    print(total)
+  bugLine: 2
+  fix: 'total = float(precio) * 2'
+  explain: int() no acepta un texto con decimales. Para "3.5" hay que usar float().
+
+- level: 1
+  prompt: Debería imprimir el promedio de a y b. Haz clic en la línea con el error.
+  code: |
+    a = 6
+    b = 4
+    promedio = a + b / 2
+    print(promedio)
+  bugLine: 3
+  fix: 'promedio = (a + b) / 2'
+  explain: La división se calcula antes que la suma. Hacen falta paréntesis para sumar primero.
+
+- level: 2
+  code: |
+    for i in range(10, 0):
+        print(i, end=" ")
+    print("¡Despegue!")
+  bugLine: 1
+  fix: 'for i in range(10, 0, -1):'
+  explain: Para contar hacia atrás, range necesita un paso negativo. Sin él, range(10, 0) no entrega nada.
+
+- level: 2
+  prompt: Debería imprimir 1 + 2 + 3 + 4. Haz clic en la línea con el error.
+  code: |
+    suma = 0
+    for i in range(1, 5):
+        suma = i
+    print(suma)
+  bugLine: 3
+  fix: '    suma += i'
+  explain: suma = i reemplaza el valor en cada vuelta. Para acumular hay que usar suma += i.
+
+- level: 2
+  code: |
+    def area_rectangulo(base, altura):
+        return base * base
+
+    print(area_rectangulo(3, 5))
+  bugLine: 2
+  fix: '    return base * altura'
+  explain: La función multiplica la base por sí misma y nunca usa la altura.
+
+- level: 2
+  prompt: Debería contar las cifras de n. Haz clic en la línea con el error.
+  code: |
+    n = 4096
+    cifras = 0
+    while n > 0:
+        n = n / 10
+        cifras += 1
+    print(cifras)
+  bugLine: 4
+  fix: '    n = n // 10'
+  explain: / entrega decimales, así que n tarda cientos de vueltas en llegar a 0. Para quitar un dígito se usa //.
+
+- level: 2
+  code: |
+    def contar_pares(n):
+        total = 0
+        for i in range(1, n + 1):
+            if i % 2 == 0:
+                total += 1
+            return total
+
+    print(contar_pares(10))
+  bugLine: 6
+  fix: '    return total'
+  explain: El return quedó dentro del for, así que la función termina en la primera vuelta. Debe ir después del ciclo.
+
+- level: 3
+  code: |
+    notas = [5.5, 6.8, 4.2]
+    mejor = notas[0]
+    for i in range(1, len(notas) + 1):
+        if notas[i] > mejor:
+            mejor = notas[i]
+    print(mejor)
+  bugLine: 3
+  fix: 'for i in range(1, len(notas)):'
+  explain: Los índices van de 0 a len - 1. Con len(notas) + 1 el ciclo pide una posición que no existe.
+
+- level: 3
+  code: |
+    texto = "hola mundo"
+    texto.upper()
+    print(texto)
+  bugLine: 2
+  fix: 'texto = texto.upper()'
+  explain: Los métodos de texto no cambian el original. Devuelven un texto nuevo, que hay que guardar.
+
+- level: 3
+  prompt: La lista original no debería cambiar. Haz clic en la línea con el error.
+  code: |
+    original = [1, 2, 3]
+    copia = original
+    copia.append(4)
+    print(original)
+  bugLine: 2
+  fix: 'copia = original.copy()'
+  explain: copia = original no copia la lista, solo le da otro nombre. Para una lista nueva se usa copy().
+
+- level: 3
+  code: |
+    linea = "Ana,7,6"
+    datos = linea.split()
+    print(datos[1])
+  bugLine: 2
+  fix: 'datos = linea.split(",")'
+  explain: split() sin argumentos separa por espacios, y la línea no tiene. Hay que indicar la coma.
+
+- level: 3
+  code: |
+    punto = (3, 4, 5)
+    x, y = punto
+    print(x + y)
+  bugLine: 2
+  fix: 'x, y, z = punto'
+  explain: Al desempaquetar, la cantidad de variables debe coincidir con la cantidad de elementos de la tupla.

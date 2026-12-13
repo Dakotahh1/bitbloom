@@ -1,0 +1,232 @@
+# Traza (Python). Se sigue el programa y se escribe lo que imprime, que debe caber en una línea.
+# `output` es esa salida; el verificador ejecuta cada programa y la compara.
+# level: 1 variables, operadores y decisiones; 2 ciclos y funciones; 3 listas, tuplas y cadenas.
+
+- level: 1
+  code: |
+    a = 7
+    b = 2
+    print(a // b, a % b, a / b)
+  output: "3 1 3.5"
+  explain: // es la división entera, % el resto y / la división con decimales.
+
+- level: 1
+  code: |
+    x = 10
+    x -= 3
+    x *= 2
+    x //= 3
+    print(x)
+  output: "4"
+  explain: x pasa por 7, 14 y 4, porque 14 // 3 es 4.
+
+- level: 1
+  code: |
+    n = 9
+    if n % 3 == 0 and n % 5 == 0:
+        print("FizzBuzz")
+    elif n % 3 == 0:
+        print("Fizz")
+    else:
+        print(n)
+  output: "Fizz"
+  explain: 9 es múltiplo de 3 pero no de 5, así que entra en el elif.
+
+- level: 1
+  code: |
+    s = "ab"
+    t = s * 2 + "c"
+    print(t, len(t))
+  output: "ababc 5"
+  explain: s * 2 es abab y al sumar c queda ababc, de 5 letras.
+
+- level: 1
+  code: |
+    a = 5 > 3
+    b = 2 == 3
+    print(a + b, a and b)
+  output: "1 False"
+  explain: Al sumar, True vale 1 y False vale 0. and entrega False porque b es falso.
+
+- level: 1
+  code: |
+    edad = 20
+    socio = False
+    if edad < 18:
+        precio = 2000
+    elif socio:
+        precio = 3000
+    else:
+        precio = 4500
+    print(precio)
+  output: "4500"
+  explain: No es menor de 18 ni es socio, así que llega al else.
+
+- level: 1
+  code: |
+    precio = 1000
+    descuento = 0.15
+    final = precio - precio * descuento
+    print(final, int(final))
+  output: "850.0 850"
+  explain: La cuenta con un float entrega 850.0, e int() lo deja en 850.
+
+- level: 1
+  code: |
+    a = "Hola"
+    b = "hola"
+    print(a == b, a.lower() == b, len(a) == len(b))
+  output: "False True True"
+  explain: Mayúsculas y minúsculas son distintas, así que a == b es falso hasta que a se pasa a minúsculas.
+
+- level: 2
+  code: |
+    s = 0
+    for i in range(2, 11, 2):
+        s += i
+    print(s)
+  output: "30"
+  explain: range(2, 11, 2) entrega 2, 4, 6, 8 y 10, que suman 30.
+
+- level: 2
+  code: |
+    n = 5
+    while n > 0:
+        print(n, end=" ")
+        n -= 2
+  output: "5 3 1"
+  explain: n baja de 2 en 2 y el ciclo para cuando llega a -1.
+
+- level: 2
+  code: |
+    def f(x):
+        return x * 2 + 1
+
+    def g(x):
+        return f(x) - f(x - 1)
+
+    print(g(5), f(g(1)))
+  output: "2 5"
+  explain: f sube de 2 en 2, así que g siempre da 2. Luego f(2) es 5.
+
+- level: 2
+  code: |
+    n = 90817
+    pares = 0
+    impares = 0
+    while n > 0:
+        d = n % 10
+        if d % 2 == 0:
+            pares += 1
+        else:
+            impares += d
+        n //= 10
+    print(pares, impares)
+  output: "2 17"
+  explain: Los dígitos pares son 8 y 0. Los impares suman 7 + 1 + 9.
+
+- level: 2
+  code: |
+    for i in range(1, 20):
+        if i % 2 == 0:
+            continue
+        if i > 9:
+            break
+        print(i, end=",")
+  output: "1,3,5,7,9,"
+  explain: Los pares se saltan con continue y el ciclo se corta al llegar a 11. Cada número lleva su coma, también el último.
+
+- level: 2
+  code: |
+    def precio(base, iva=0.19, descuento=0):
+        return round(base * (1 + iva) - descuento)
+
+    print(precio(1000), precio(1000, descuento=90))
+  output: "1190 1100"
+  explain: Sin más argumentos se usa iva = 0.19. En la segunda llamada solo cambia el descuento.
+
+- level: 2
+  code: |
+    palabra = ""
+    for i in range(4):
+        palabra = str(i) + palabra
+    print(palabra)
+  output: "3210"
+  explain: Cada número se agrega adelante, así que el texto queda al revés.
+
+- level: 2
+  code: |
+    c = 0
+    for i in range(4):
+        for j in range(i):
+            c += 1
+    print(c)
+  output: "6"
+  explain: El ciclo interno da 0, 1, 2 y 3 vueltas. En total, 6.
+
+- level: 3
+  code: |
+    v = [3, 1, 4, 1, 5]
+    v.remove(1)
+    v.append(9)
+    print(v[1:4])
+  output: "[4, 1, 5]"
+  explain: remove quita solo el primer 1. Después del append, el corte [1:4] toma los índices 1, 2 y 3.
+
+- level: 3
+  code: |
+    s = "Programación"
+    print(s[::3])
+  output: "Pgmi"
+  explain: "[::3] toma una letra de cada tres desde el inicio: P, g, m e i."
+
+- level: 3
+  code: |
+    a, b, c = 1, 2, 3
+    a, b, c = c, a, b
+    print(a, b, c)
+  output: "3 1 2"
+  explain: Primero se arma la tupla (3, 1, 2) y después se reparte entre a, b y c.
+
+- level: 3
+  code: |
+    nombres = ["ana", "luis", "sofía"]
+    iniciales = ""
+    for n in nombres:
+        iniciales += n[0].upper()
+    print(iniciales, len(nombres[-1]))
+  output: "ALS 5"
+  explain: Se toma la primera letra de cada nombre en mayúscula. El último nombre, sofía, tiene 5 letras.
+
+- level: 3
+  code: |
+    frase = "la casa de la abuela"
+    palabras = frase.split()
+    print(palabras.count("la"), palabras.index("de"), len(palabras))
+  output: "2 2 5"
+  explain: La palabra la aparece dos veces, de está en la posición 2 y la frase tiene 5 palabras.
+
+- level: 3
+  code: |
+    a = [1, 2]
+    b = a
+    c = a[:]
+    b.append(3)
+    print(a, c)
+  output: "[1, 2, 3] [1, 2]"
+  explain: b es la misma lista que a, así que el append también cambia a. c es una copia hecha antes.
+
+- level: 3
+  code: |
+    s = "banana"
+    print(s.replace("a", "o", 2), s.find("n"), s.count("an"))
+  output: "bonona 2 2"
+  explain: replace con un 2 cambia solo las dos primeras a. find entrega la primera n, en la posición 2, y an aparece dos veces.
+
+- level: 3
+  code: |
+    puntos = [40, 75, 60, 90]
+    orden = sorted(puntos, reverse=True)
+    print(orden[0], puntos[0], sum(orden[:2]))
+  output: "90 40 165"
+  explain: sorted entrega una lista nueva y ordenada, sin cambiar la original. Los dos mayores suman 165.

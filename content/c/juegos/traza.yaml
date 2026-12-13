@@ -1,0 +1,425 @@
+# Traza (C). Se sigue el programa y se escribe lo que imprime, que debe caber en una línea.
+# `output` es esa salida; el verificador compila cada programa (sin advertencias) y la compara.
+# level: 1 variables, operadores y decisiones; 2 ciclos, funciones y arreglos;
+# 3 punteros, cadenas, structs y memoria.
+
+- level: 1
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int a = 5, b = 3;
+        a = a + b;
+        b = a - b;
+        a = a - b;
+        printf("%d %d\n", a, b);
+        return 0;
+    }
+  output: "3 5"
+  explain: Es un intercambio sin variable auxiliar. a pasa a 8, b a 5 y después a queda en 3.
+
+- level: 1
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int x = 17;
+        int y = x / 5 + x % 5;
+        printf("%d\n", y);
+        return 0;
+    }
+  output: "5"
+  explain: 17 / 5 da 3 entre enteros y 17 % 5 da 2.
+
+- level: 1
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int n = 4;
+        if (n > 3) {
+            n = n * 2;
+        }
+        if (n > 6) {
+            n = n - 5;
+        } else {
+            n = n + 5;
+        }
+        printf("%d\n", n);
+        return 0;
+    }
+  output: "3"
+  explain: El primer if duplica n a 8. Como 8 es mayor que 6, el segundo le resta 5.
+
+- level: 1
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        char c = 'a';
+        c = c + 3;
+        printf("%c%c\n", c, c - 1);
+        return 0;
+    }
+  output: "dc"
+  explain: Tres letras después de 'a' está 'd', y una antes de 'd' está 'c'.
+
+- level: 1
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int i = 3;
+        int a = i++;
+        int b = ++i;
+        printf("%d %d %d\n", a, b, i);
+        return 0;
+    }
+  output: "3 5 5"
+  explain: i++ entrega 3 y después sube i a 4. ++i primero sube i a 5 y entrega 5.
+
+- level: 1
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int op = 2;
+        int r = 10;
+        switch (op) {
+            case 1:
+                r += 1;
+            case 2:
+                r *= 2;
+            case 3:
+                r -= 3;
+                break;
+            default:
+                r = 0;
+        }
+        printf("%d\n", r);
+        return 0;
+    }
+  output: "17"
+  explain: Entra en el caso 2, donde r pasa a 20, y como no hay break sigue con el caso 3, donde queda en 17.
+
+- level: 1
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int a = 0, b = 5;
+        if (a != 0 && b / a > 1) {
+            printf("grande\n");
+        } else {
+            printf("chico %d\n", b);
+        }
+        return 0;
+    }
+  output: "chico 5"
+  explain: Como a != 0 es falso, && no evalúa la segunda parte y nunca se divide por 0.
+
+- level: 1
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        double precio = 1990;
+        int cuotas = 3;
+        int cuota = precio / cuotas;
+        printf("%d\n", cuota);
+        return 0;
+    }
+  output: "663"
+  explain: La división da 663,33, pero al guardarla en un int se descartan los decimales.
+
+- level: 2
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int s = 0;
+        for (int i = 10; i > 0; i -= 3) {
+            s += i;
+        }
+        printf("%d\n", s);
+        return 0;
+    }
+  output: "22"
+  explain: i toma los valores 10, 7, 4 y 1, que suman 22.
+
+- level: 2
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int n = 3052;
+        int p = 1;
+        while (n > 0) {
+            int d = n % 10;
+            if (d != 0) {
+                p *= d;
+            }
+            n /= 10;
+        }
+        printf("%d\n", p);
+        return 0;
+    }
+  output: "30"
+  explain: Se multiplican los dígitos distintos de 0, que son 2, 5 y 3.
+
+- level: 2
+  code: |
+    #include <stdio.h>
+
+    int pasos(int n) {
+        int c = 0;
+        while (n > 1) {
+            if (n % 2 == 0) {
+                n /= 2;
+            } else {
+                n = 3 * n + 1;
+            }
+            c++;
+        }
+        return c;
+    }
+
+    int main(void) {
+        printf("%d\n", pasos(6));
+        return 0;
+    }
+  output: "8"
+  explain: Desde 6, n pasa por 3, 10, 5, 16, 8, 4, 2 y 1. Son 8 pasos.
+
+- level: 2
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int v[5] = {4, 8, 15, 16, 23};
+        for (int i = 4; i >= 0; i -= 2) {
+            printf("%d ", v[i]);
+        }
+        printf("\n");
+        return 0;
+    }
+  output: "23 15 4"
+  explain: i toma 4, 2 y 0, así que se imprimen v[4], v[2] y v[0].
+
+- level: 2
+  code: |
+    #include <stdio.h>
+
+    int g(int n) {
+        if (n <= 1) {
+            return n;
+        }
+        return g(n - 1) + g(n - 2);
+    }
+
+    int main(void) {
+        printf("%d\n", g(7));
+        return 0;
+    }
+  output: "13"
+  explain: g calcula Fibonacci. La serie va 0, 1, 1, 2, 3, 5, 8, 13, así que g(7) es 13.
+
+- level: 2
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int v[6] = {3, 9, 2, 9, 7, 1};
+        int pos = 0;
+        for (int i = 1; i < 6; i++) {
+            if (v[i] >= v[pos]) {
+                pos = i;
+            }
+        }
+        printf("%d\n", pos);
+        return 0;
+    }
+  output: "3"
+  explain: Con >= un empate también reemplaza, así que queda la última posición del 9, la 3.
+
+- level: 2
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int t = 0;
+        for (int i = 1; i <= 3; i++) {
+            for (int j = 1; j <= i; j++) {
+                t += j;
+            }
+        }
+        printf("%d\n", t);
+        return 0;
+    }
+  output: "10"
+  explain: Se suman 1, después 1 + 2 y después 1 + 2 + 3. En total, 10.
+
+- level: 2
+  code: |
+    #include <stdio.h>
+
+    int cuenta(int v[], int n, int x) {
+        int c = 0;
+        for (int i = 0; i < n; i++) {
+            if (v[i] > x) {
+                c++;
+            }
+        }
+        return c;
+    }
+
+    int main(void) {
+        int v[] = {5, 12, 7, 20, 3};
+        printf("%d %d\n", cuenta(v, 5, 6), cuenta(v, 5, 12));
+        return 0;
+    }
+  output: "3 1"
+  explain: Mayores que 6 hay tres (12, 7 y 20). Mayores que 12 solo está el 20.
+
+- level: 3
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int a = 3, b = 7;
+        int *p = &a;
+        *p += 2;
+        p = &b;
+        *p *= a;
+        printf("%d %d\n", a, b);
+        return 0;
+    }
+  output: "5 35"
+  explain: Primero p apunta a a y la deja en 5. Después apunta a b y la multiplica por a.
+
+- level: 3
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int v[] = {2, 4, 6, 8, 10, 12};
+        int s = 0;
+        for (int *p = v; p < v + 6; p += 2) {
+            s += *p;
+        }
+        printf("%d\n", s);
+        return 0;
+    }
+  output: "18"
+  explain: p avanza de a dos posiciones, así que suma v[0], v[2] y v[4].
+
+- level: 3
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        char s[] = "abracadabra";
+        int c = 0;
+        for (int i = 0; s[i] != '\0'; i++) {
+            if (s[i] == 'a') {
+                c++;
+            }
+        }
+        printf("%d\n", c);
+        return 0;
+    }
+  output: "5"
+  explain: La a aparece 5 veces en abracadabra.
+
+- level: 3
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+
+    int main(void) {
+        char s[20] = "pro";
+        strcat(s, "gra");
+        strcat(s, "ma");
+        printf("%s %zu\n", s, strlen(s));
+        return 0;
+    }
+  output: "programa 8"
+  explain: strcat agrega al final, así que s queda programa, con 8 letras.
+
+- level: 3
+  code: |
+    #include <stdio.h>
+
+    struct Item {
+        char nombre[10];
+        int cant;
+        int precio;
+    };
+
+    int main(void) {
+        struct Item c[3] = {{"lapiz", 3, 500}, {"goma", 2, 300}, {"regla", 1, 900}};
+        int total = 0;
+        for (int i = 0; i < 3; i++) {
+            total += c[i].cant * c[i].precio;
+        }
+        printf("%d\n", total);
+        return 0;
+    }
+  output: "3000"
+  explain: Se suma la cantidad por el precio de cada ítem. 1500 + 600 + 900 = 3000.
+
+- level: 3
+  code: |
+    #include <stdio.h>
+
+    struct Punto {
+        int x, y;
+    };
+
+    void mover(struct Punto *p, int dx, int dy) {
+        p->x += dx;
+        p->y += dy;
+    }
+
+    int main(void) {
+        struct Punto a = {1, 1};
+        mover(&a, 2, 3);
+        mover(&a, -1, 4);
+        printf("(%d, %d)\n", a.x, a.y);
+        return 0;
+    }
+  output: "(2, 8)"
+  explain: Cada llamada mueve el punto original. x queda en 1 + 2 - 1 = 2, e y en 1 + 3 + 4 = 8.
+
+- level: 3
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+
+    int main(void) {
+        int n = 5;
+        int *v = malloc(n * sizeof(int));
+        v[0] = 1;
+        for (int i = 1; i < n; i++) {
+            v[i] = v[i - 1] * 3;
+        }
+        printf("%d\n", v[n - 1]);
+        free(v);
+        return 0;
+    }
+  output: "81"
+  explain: Cada posición triplica la anterior (1, 3, 9, 27 y 81).
+
+- level: 3
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        char s[] = "sistemas";
+        char *p = s + 3;
+        p[2] = '\0';
+        printf("%s %s\n", s, p);
+        return 0;
+    }
+  output: "siste te"
+  explain: p apunta a la t. Al poner '\0' en p[2] la cadena se corta en la m, así que s queda siste y p queda te.

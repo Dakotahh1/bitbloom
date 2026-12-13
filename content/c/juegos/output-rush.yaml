@@ -1,5 +1,7 @@
 # Predice la salida (C). `answer` es el índice (desde 0) de la opción correcta.
 # El verificador de contenido compila cada programa y compara su salida con esa opción.
+# level: 1 variables, operadores y decisiones; 2 ciclos, funciones y arreglos;
+# 3 punteros, cadenas, structs y memoria.
 
 - level: 1
   code: |
@@ -29,7 +31,7 @@
   answer: 1
   explain: Primero x pasa a 8 y después se duplica.
 
-- level: 1
+- level: 2
   code: |
     #include <stdio.h>
 
@@ -61,7 +63,7 @@
   answer: 1
   explain: n < 10 es falso cuando n vale 10, así que toda la condición con && es falsa.
 
-- level: 2
+- level: 1
   code: |
     #include <stdio.h>
 
@@ -74,7 +76,7 @@
   answer: 1
   explain: 5 / 2 se calcula entre enteros (da 2) y recién después se guarda en el float.
 
-- level: 1
+- level: 2
   code: |
     #include <stdio.h>
 
@@ -90,7 +92,7 @@
   answer: 2
   explain: i toma los valores 4, 8 y 12. Con 12 la condición ya es falsa.
 
-- level: 1
+- level: 2
   code: |
     #include <stdio.h>
 
@@ -106,7 +108,7 @@
   answer: 3
   explain: Primero se calcula doble(3), que es 6, y luego doble(6).
 
-- level: 1
+- level: 2
   code: |
     #include <stdio.h>
 
@@ -133,7 +135,7 @@
   answer: 1
   explain: Un char es un número (su código ASCII). Dos posiciones después de 'A' está 'C'.
 
-- level: 2
+- level: 3
   code: |
     #include <stdio.h>
 
@@ -148,7 +150,7 @@
   answer: 2
   explain: p guarda la dirección de a, así que *p = 10 cambia el valor de a.
 
-- level: 2
+- level: 1
   code: |
     #include <stdio.h>
 
@@ -162,7 +164,7 @@
   answer: 1
   explain: x++ usa el valor actual (4) en la suma y recién después aumenta x a 5.
 
-- level: 1
+- level: 2
   code: |
     #include <stdio.h>
 
@@ -178,7 +180,7 @@
   answer: 1
   explain: 1 + 2 + 3 + 4 = 10.
 
-- level: 2
+- level: 1
   code: |
     #include <stdio.h>
 
@@ -197,7 +199,7 @@
   answer: 2
   explain: Sin break, el switch entra en el caso 3 y sigue ejecutando todos los de abajo.
 
-- level: 2
+- level: 1
   code: |
     #include <stdio.h>
 
@@ -210,7 +212,7 @@
   answer: 1
   explain: El cast convierte a en float antes de dividir, así que se conservan los decimales.
 
-- level: 2
+- level: 3
   code: |
     #include <stdio.h>
     #include <string.h>
@@ -237,7 +239,7 @@
   answer: 3
   explain: m[1] es la segunda fila {4, 5, 6} y su posición 2 es la tercera, el 6.
 
-- level: 3
+- level: 2
   code: |
     #include <stdio.h>
 
@@ -273,7 +275,7 @@
   answer: 1
   explain: 7 % 2 es 1, así que la condición es falsa y se ejecuta el else.
 
-- level: 3
+- level: 2
   code: |
     #include <stdio.h>
 
@@ -305,3 +307,232 @@
   options: ["3", "4", "9", "6"]
   answer: 3
   explain: p apunta al primer elemento. Después de p++ apunta al segundo, que vale 6.
+
+- level: 1
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int n = 15;
+        int r = n % 3 == 0 ? n / 3 : n * 3;
+        printf("%d\n", r);
+        return 0;
+    }
+  options: ["5", "45", "0", "1"]
+  answer: 0
+  explain: 15 % 3 es 0, así que el operador ? elige n / 3, que es 5.
+
+- level: 1
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int x = 2 + 3 * 4;
+        int y = (2 + 3) * 4;
+        printf("%d %d\n", x, y);
+        return 0;
+    }
+  options: ["14 20", "20 20", "14 14", "20 14"]
+  answer: 0
+  explain: La multiplicación se calcula antes que la suma, salvo que los paréntesis digan otra cosa.
+
+- level: 2
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int i = 1;
+        while (1) {
+            if (i * i > 20) break;
+            i++;
+        }
+        printf("%d\n", i);
+        return 0;
+    }
+  options: ["5", "4", "20", "25"]
+  answer: 0
+  explain: El ciclo sigue hasta que i * i pasa de 20. 4 * 4 es 16, pero 5 * 5 ya es 25.
+
+- level: 2
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int c = 0;
+        for (int i = 0; i < 3; i++) {
+            for (int j = i; j < 3; j++) {
+                c++;
+            }
+        }
+        printf("%d\n", c);
+        return 0;
+    }
+  options: ["6", "9", "3", "5"]
+  answer: 0
+  explain: Como j parte desde i, el ciclo interno da 3, 2 y 1 vueltas. En total, 6.
+
+- level: 2
+  code: |
+    #include <stdio.h>
+
+    void duplicar(int v[], int n) {
+        for (int i = 0; i < n; i++) {
+            v[i] *= 2;
+        }
+    }
+
+    int main(void) {
+        int v[3] = {1, 2, 3};
+        duplicar(v, 3);
+        printf("%d %d %d\n", v[0], v[1], v[2]);
+        return 0;
+    }
+  options: ["2 4 6", "1 2 3", "2 2 3", "1 4 9"]
+  answer: 0
+  explain: Un arreglo se pasa como la dirección de su primer elemento, así que la función cambia el original.
+
+- level: 3
+  code: |
+    #include <stdio.h>
+
+    void intercambiar(int *a, int *b) {
+        int t = *a;
+        *a = *b;
+        *b = t;
+    }
+
+    int main(void) {
+        int x = 1, y = 2;
+        intercambiar(&x, &y);
+        printf("%d %d\n", x, y);
+        return 0;
+    }
+  options: ["2 1", "1 2", "2 2", "1 1"]
+  answer: 0
+  explain: La función recibe las direcciones de x e y, así que intercambia los valores originales.
+
+- level: 3
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int v[] = {10, 20, 30, 40};
+        int *p = v + 1;
+        printf("%d\n", *(p + 2));
+        return 0;
+    }
+  options: ["40", "30", "20", "32"]
+  answer: 0
+  explain: p apunta a v[1]. Dos posiciones más allá está v[3], que vale 40.
+
+- level: 3
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        char s[] = "hola";
+        int n = 0;
+        for (char *p = s; *p != '\0'; p++) {
+            n++;
+        }
+        printf("%d\n", n);
+        return 0;
+    }
+  options: ["4", "5", "3", "0"]
+  answer: 0
+  explain: El puntero avanza por la cadena hasta el '\0', que no se cuenta. Pasa por h, o, l y a.
+
+- level: 3
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+
+    int main(void) {
+        char a[] = "casa";
+        char b[] = "cosa";
+        if (strcmp(a, b) < 0) {
+            printf("%s\n", a);
+        } else {
+            printf("%s\n", b);
+        }
+        return 0;
+    }
+  options: ["casa", "cosa", "0", "-1"]
+  answer: 0
+  explain: strcmp compara letra por letra. En la segunda, 'a' va antes que 'o', así que el resultado es negativo.
+
+- level: 3
+  code: |
+    #include <stdio.h>
+
+    struct Punto {
+        int x, y;
+    };
+
+    int main(void) {
+        struct Punto a = {1, 2};
+        struct Punto b = a;
+        b.x = 10;
+        printf("%d %d\n", a.x, b.x);
+        return 0;
+    }
+  options: ["1 10", "10 10", "1 1", "10 1"]
+  answer: 0
+  explain: Asignar un struct copia todos sus campos. Cambiar b no toca a a.
+
+- level: 3
+  code: |
+    #include <stdio.h>
+
+    struct Cuenta {
+        int saldo;
+    };
+
+    void depositar(struct Cuenta *c, int monto) {
+        c->saldo += monto;
+    }
+
+    int main(void) {
+        struct Cuenta c = {100};
+        depositar(&c, 50);
+        depositar(&c, 25);
+        printf("%d\n", c.saldo);
+        return 0;
+    }
+  options: ["175", "100", "150", "125"]
+  answer: 0
+  explain: La función recibe un puntero al struct, así que c->saldo cambia el original las dos veces.
+
+- level: 3
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+
+    int main(void) {
+        int n = 4;
+        int *v = malloc(n * sizeof(int));
+        for (int i = 0; i < n; i++) {
+            v[i] = i * i;
+        }
+        printf("%d\n", v[n - 1] + v[1]);
+        free(v);
+        return 0;
+    }
+  options: ["10", "9", "5", "16"]
+  answer: 0
+  explain: v guarda 0, 1, 4 y 9. El último más v[1] da 9 + 1.
+
+- level: 3
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        char s[] = "gato";
+        s[0] = 'p';
+        s[3] = 'a';
+        printf("%s\n", s);
+        return 0;
+    }
+  options: ["pata", "gato", "pato", "gata"]
+  answer: 0
+  explain: Un arreglo de char se puede cambiar letra por letra. La g pasa a p y la o final pasa a a.

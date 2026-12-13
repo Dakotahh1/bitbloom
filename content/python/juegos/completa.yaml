@@ -1,0 +1,334 @@
+# Completa (Python). El programa tiene un hueco {{?}} y debe imprimir `output`. `answer` es el
+# índice (desde 0) de la opción que lo logra. El verificador prueba las cuatro: solo la respuesta
+# puede imprimir `output`; las demás deben imprimir otra cosa o fallar.
+# level: 1 variables, operadores y decisiones; 2 ciclos y funciones; 3 listas, tuplas y cadenas.
+
+- level: 1
+  code: |
+    n = 17
+    print(n {{?}} 5)
+  output: "3"
+  options: ["//", "/", "%", "**"]
+  answer: 0
+  explain: // es la división entera y descarta los decimales.
+
+- level: 1
+  code: |
+    pi = 3.14159
+    print(round(pi, {{?}}))
+  output: "3.14"
+  options: ["2", "3", "0", "1"]
+  answer: 0
+  explain: round(x, 2) redondea a dos decimales.
+
+- level: 1
+  code: |
+    temp = 30
+    if temp > 25:
+        print("Calor")
+    {{?}} temp > 15:
+        print("Agradable")
+    else:
+        print("Frío")
+  output: "Calor"
+  options: ["elif", "if", "else", "or"]
+  answer: 0
+  explain: Con elif solo se ejecuta el primer bloque verdadero. Con un segundo if también se imprimiría Agradable.
+
+- level: 1
+  code: |
+    usuario = "admin"
+    clave = "1234"
+    if usuario == "admin" {{?}} clave == "abcd":
+        print("Entra")
+    else:
+        print("No entra")
+  output: "No entra"
+  options: ["and", "or", "not", ","]
+  answer: 0
+  explain: Con and deben cumplirse las dos condiciones, y la clave no coincide.
+
+- level: 1
+  code: |
+    a = "12"
+    b = "30"
+    print({{?}})
+  output: "42"
+  options: ["int(a) + int(b)", "a + b", "int(a + b)", "str(a) + str(b)"]
+  answer: 0
+  explain: Hay que convertir cada texto a número antes de sumar. a + b solo junta los textos.
+
+- level: 1
+  code: |
+    n = 14
+    if n {{?}} == 0:
+        print("par")
+    else:
+        print("impar")
+  output: "par"
+  options: ["% 2", "// 2", "/ 2", "% 3"]
+  answer: 0
+  explain: Un número es par cuando el resto de dividirlo por 2 es 0.
+
+- level: 1
+  code: |
+    x = 7
+    x {{?}} 2
+    print(x)
+  output: "49"
+  options: ["**=", "*=", "^=", "+="]
+  answer: 0
+  explain: x **= 2 eleva x al cuadrado. En Python, ^ no es potencia.
+
+- level: 1
+  code: |
+    linea = "-" {{?}} 5
+    print(linea)
+  output: "-----"
+  options: ["*", "+", "**", "%"]
+  answer: 0
+  explain: Multiplicar un texto por un entero lo repite.
+
+- level: 1
+  code: |
+    lloviendo = False
+    if {{?}} lloviendo:
+        print("Sal a caminar")
+    else:
+        print("Lleva paraguas")
+  output: "Sal a caminar"
+  options: ["not", "!", "-", "no"]
+  answer: 0
+  explain: not invierte un valor lógico. El ! de otros lenguajes no existe en Python.
+
+- level: 1
+  code: |
+    nota = 5.5
+    if 4.0 <= nota {{?}} 7.0:
+        print("Aprobado")
+    else:
+        print("Reprobado")
+  output: "Aprobado"
+  options: ["<=", ">=", "==", ">"]
+  answer: 0
+  explain: Python permite encadenar comparaciones, y 4.0 <= nota <= 7.0 revisa que la nota esté en el rango.
+
+- level: 2
+  code: |
+    for i in range({{?}}):
+        print(i, end=" ")
+  output: "1 3 5 7 9"
+  options: ["1, 10, 2", "1, 10", "0, 10, 2", "1, 9, 2"]
+  answer: 0
+  explain: range(1, 10, 2) parte en 1, avanza de 2 en 2 y se detiene antes de 10.
+
+- level: 2
+  code: |
+    n = 7531
+    suma = 0
+    while {{?}}:
+        suma += n % 10
+        n //= 10
+    print(suma)
+  output: "16"
+  options: ["n > 0", "n > 10", "n < 0", "n > 100"]
+  answer: 0
+  explain: Cada vuelta suma el último dígito y lo quita. 7 + 5 + 3 + 1 = 16.
+
+- level: 2
+  code: |
+    def area(base, altura):
+        {{?}} base * altura / 2
+
+    print(area(6, 4))
+  output: "12.0"
+  options: ["return", "print", "def", "pass"]
+  answer: 0
+  explain: return entrega el resultado a quien llamó la función. Con print se muestra, pero la función devuelve None.
+
+- level: 2
+  code: |
+    def saludar(nombre, saludo={{?}}):
+        return saludo + ", " + nombre
+
+    print(saludar("Ana"))
+  output: "Hola, Ana"
+  options: ['"Hola"', 'Hola', '"hola"', "'Hola' + ' '"]
+  answer: 0
+  explain: El valor por defecto es lo que toma el parámetro cuando no se indica, y aquí es el texto "Hola".
+
+- level: 2
+  code: |
+    n = 5
+    f = {{?}}
+    for i in range(1, n + 1):
+        f *= i
+    print(f)
+  output: "120"
+  options: ["1", "0", "n", "i"]
+  answer: 0
+  explain: Un producto parte en 1. Si parte en 0, el resultado siempre es 0.
+
+- level: 2
+  code: |
+    for i in range(1, 100):
+        if i * i > 50:
+            {{?}}
+    print(i)
+  output: "8"
+  options: ["break", "continue", "pass", "return"]
+  answer: 0
+  explain: break corta el ciclo en la primera vuelta que cumple la condición, y 8 * 8 ya es 64.
+
+- level: 2
+  code: |
+    def doble(x):
+        return x * 2
+
+    def suma_dobles(a, b):
+        return {{?}}
+
+    print(suma_dobles(3, 4))
+  output: "14"
+  options: ["doble(a) + doble(b)", "doble(a + b) * 2", "doble(a) + b", "a + b"]
+  answer: 0
+  explain: Se duplica cada número por separado y después se suman. 6 + 8 = 14.
+
+- level: 2
+  code: |
+    cuenta = 0
+    for n in range(1, 21):
+        if {{?}}:
+            cuenta += 1
+    print(cuenta)
+  output: "6"
+  options: ["n % 3 == 0", "n // 3 == 0", "n % 3 == 1", "n / 3 == 0"]
+  answer: 0
+  explain: Los múltiplos de 3 hasta 20 son 3, 6, 9, 12, 15 y 18.
+
+- level: 2
+  code: |
+    saldo = 1000
+    meses = 0
+    while saldo < 2000:
+        saldo = {{?}}
+        meses += 1
+    print(meses)
+  output: "8"
+  options: ["saldo * 1.1", "saldo + 100", "saldo * 2", "saldo * 1.5"]
+  answer: 0
+  explain: Crecer un 10 % es multiplicar por 1.1, y el saldo pasa de 2000 en el octavo mes.
+
+- level: 2
+  code: |
+    def es_primo(n):
+        for d in range(2, n):
+            if n % d == 0:
+                return {{?}}
+        return True
+
+    print(es_primo(7), es_primo(9))
+  output: "True False"
+  options: ["False", "True", "d", "n"]
+  answer: 0
+  explain: Si aparece un divisor, el número no es primo y la función responde False de inmediato.
+
+- level: 3
+  code: |
+    s = "programar"
+    print(s[{{?}}])
+  output: "gram"
+  options: ["3:7", "3:6", "4:8", "2:6"]
+  answer: 0
+  explain: El corte [3:7] toma desde el índice 3 hasta el 6, sin incluir el 7.
+
+- level: 3
+  code: |
+    v = [3, 1, 2]
+    v.{{?}}
+    print(v)
+  output: "[1, 2, 3]"
+  options: ["sort()", "reverse()", "append(3)", "pop()"]
+  answer: 0
+  explain: sort() ordena la lista de menor a mayor y cambia la original.
+
+- level: 3
+  code: |
+    palabras = ["hola", "que", "tal"]
+    print({{?}})
+  output: "hola-que-tal"
+  options: ['"-".join(palabras)', 'palabras.join("-")', '"-" + palabras', '"".join(palabras)']
+  answer: 0
+  explain: join es un método del texto que va entre los elementos, y une la lista con él.
+
+- level: 3
+  code: |
+    punto = (4, 7, 9)
+    x, y, z = punto
+    print({{?}})
+  output: "16"
+  options: ["y + z", "punto[1] + punto[3]", "x + y", "punto[0] + z"]
+  answer: 0
+  explain: y vale 7 y z vale 9. punto[3] no existe, porque los índices van de 0 a 2.
+
+- level: 3
+  code: |
+    nombre = "  ada lovelace  "
+    print(nombre.{{?}})
+  output: "Ada Lovelace"
+  options: ["strip().title()", "title()", "strip().upper()", "strip()"]
+  answer: 0
+  explain: strip quita los espacios de los extremos y title pone en mayúscula la primera letra de cada palabra.
+
+- level: 3
+  code: |
+    notas = [5.5, 3.9, 6.1, 4.0]
+    aprobadas = 0
+    for n in notas:
+        if n {{?}} 4.0:
+            aprobadas += 1
+    print(aprobadas)
+  output: "3"
+  options: [">=", ">", "<", "=="]
+  answer: 0
+  explain: Se aprueba con 4.0 o más, así que el 4.0 también cuenta.
+
+- level: 3
+  code: |
+    texto = "tres tristes tigres"
+    print(texto.{{?}}("t"))
+  output: "4"
+  options: ["count", "find", "index", "split"]
+  answer: 0
+  explain: count cuenta cuántas veces aparece la t. find e index entregan su primera posición.
+
+- level: 3
+  code: |
+    v = [10, 20, 30, 40, 50]
+    print(v[{{?}}])
+  output: "40"
+  options: ["-2", "-1", "4", "3:4"]
+  answer: 0
+  explain: Los índices negativos cuentan desde el final. -1 es el último y -2, el penúltimo.
+
+- level: 3
+  code: |
+    alumnos = [("Ana", 6.5), ("Luis", 5.0)]
+    for {{?}} in alumnos:
+        print(nombre, end=" ")
+  output: "Ana Luis"
+  options: ["nombre, nota", "nombre", "nota, nombre", "(nota)"]
+  answer: 0
+  explain: Cada elemento es una tupla de dos valores, que se reparte en orden entre nombre y nota.
+
+- level: 3
+  code: |
+    palabra = "reconocer"
+    if palabra == palabra{{?}}:
+        print("palíndromo")
+    else:
+        print("no es palíndromo")
+  output: "palíndromo"
+  options: ["[::-1]", "[1:]", "[-1]", ".reverse()"]
+  answer: 0
+  explain: "[::-1] entrega el texto al revés, y un palíndromo se lee igual en los dos sentidos."
