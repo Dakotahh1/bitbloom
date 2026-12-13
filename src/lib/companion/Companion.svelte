@@ -31,6 +31,7 @@
   import { reducedMotion, settings } from '$lib/state/settings.svelte';
   import { progress } from '$lib/state/progress.svelte';
   import { openGlobal } from '$lib/state/nav.svelte';
+  import { openTour } from '$lib/tour/tour.svelte';
   import type { BodyId, LeafId, AccessoryId } from './looks';
 
   let shown = $state('');
@@ -165,6 +166,9 @@
         {/if}
         <button role="menuitem" onclick={() => act(explainCurrentSection)}>
           <Icon name="question" size={16} /> ¿Qué hago aquí?
+        </button>
+        <button role="menuitem" onclick={() => act(() => openTour())}>
+          <Icon name="compass" size={16} /> Muéstrame cómo funciona todo
         </button>
         <button role="menuitem" onclick={() => act(giveTip)}>
           <Icon name="lightbulb" size={16} /> Dame un consejo

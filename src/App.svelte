@@ -21,6 +21,7 @@
   import Companion from '$lib/companion/Companion.svelte';
   import Celebrations from '$lib/shell/Celebrations.svelte';
   import Deferred from '$lib/components/Deferred.svelte';
+  import { tour, openTour } from '$lib/tour/tour.svelte';
 
   initSettings();
   initNav();
@@ -52,6 +53,22 @@
     emit('section:visited', { section, lang, first: false });
   });
 
+  // People who used Bitbloom before the tour existed get one invitation to see it.
+  let invite = $state(false);
+  // Stays mounted once loaded, so the dialog can animate out.
+  let inviteLoaded = $state(false);
+  $effect(() => {
+    if (!ready || !settings.profile.onboarded || settings.profile.toured || tour.open) return;
+    const t = setTimeout(() => (invite = inviteLoaded = true), 1500);
+    return () => clearTimeout(t);
+  });
+
+  function answerInvite(see: boolean) {
+    invite = false;
+    if (see) openTour({ intro: true });
+    else settings.profile.toured = true;
+  }
+
   async function boot() {
     const started = performance.now();
     await Promise.all([loadProgress(), loadDrafts(), loadAttempts()]);
@@ -76,7 +93,7 @@
     {#snippet children(Onboarding)}<Onboarding />{/snippet}
   </Deferred>
 {:else}
-  <div class="app" data-lang={nav.lang} in:fade={{ duration: 260 }}>
+  <div class="app" data-lang={nav.lang} inert={tour.open} in:fade={{ duration: 260 }}>
     <Rail />
     <div class="column">
       <Topbar />
@@ -96,8 +113,19 @@
       </main>
     </div>
   </div>
-  <Companion />
+  {#if tour.open}
+    <Deferred load={() => import('$sections/tour/Tour.svelte')}>
+      {#snippet children(Tour)}<Tour />{/snippet}
+    </Deferred>
+  {:else}
+    <Companion />
+  {/if}
   <Celebrations />
+  {#if inviteLoaded}
+    <Deferred load={() => import('$sections/tour/TourInvite.svelte')}>
+      {#snippet children(TourInvite)}<TourInvite open={invite} onanswer={answerInvite} />{/snippet}
+    </Deferred>
+  {/if}
 {/if}
 
 <Toaster />
