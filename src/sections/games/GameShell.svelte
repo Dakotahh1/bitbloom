@@ -1,24 +1,36 @@
 <script lang="ts">
-  // Common frame for minigames: header with timer and score, and the results screen.
+  // Common frame for minigames: header with level, clock and score, and the results screen
+  // with a review of the round.
   import type { Snippet } from 'svelte';
   import { scale } from 'svelte/transition';
   import Icon from '$lib/components/Icon.svelte';
   import Star from '$lib/components/Star.svelte';
   import Button from '$lib/components/Button.svelte';
   import type { IconName } from '$lib/icons';
+  import { clock, levelName } from './logic';
+  import type { GameLevel } from './record';
 
   interface Props {
     title: string;
     icon: IconName;
+    level: GameLevel;
     score: number;
     combo?: number;
+    /** Seconds left, for games against the clock. */
     timeLeft?: number | null;
     totalTime?: number;
+    /** Seconds played, for games that time you. */
+    elapsed?: number | null;
+    /** The clock is stopped while you read an answer. */
+    holding?: boolean;
     progressLabel?: string;
     finished: boolean;
+    /** Time played in this run, in ms. */
+    ms: number;
     best: number;
     newBest: boolean;
     summary?: Snippet;
+    review?: Snippet;
     children: Snippet;
     onquit: () => void;
     onrestart: () => void;
@@ -26,35 +38,45 @@
   let {
     title,
     icon,
+    level,
     score,
     combo = 0,
     timeLeft = null,
     totalTime = 60,
+    elapsed = null,
+    holding = false,
     progressLabel,
     finished,
+    ms,
     best,
     newBest,
     summary,
+    review,
     children,
     onquit,
     onrestart,
   }: Props = $props();
 
-  const low = $derived(timeLeft !== null && timeLeft <= 10);
+  const low = $derived(timeLeft !== null && timeLeft <= 10 && !holding);
 </script>
 
-<div class="shell" data-pip-calm>
+<div class="shell" data-pip-calm data-pip-hush={!finished || undefined}>
   <header class="bar">
     <button class="quit" onclick={onquit} aria-label="Salir del juego"><Icon name="x" size={18} /></button>
     <h2><Icon name={icon} size={20} /> {title}</h2>
+    <span class="level">{levelName(level)}</span>
     {#if progressLabel && !finished}<span class="prog">{progressLabel}</span>{/if}
     <span class="grow"></span>
     {#if combo > 1 && !finished}
       {#key combo}<span class="combo" in:scale={{ start: 1.6, duration: 250 }}>×{combo}</span>{/key}
     {/if}
-    <span class="score"><Star on size={18} /> {score}</span>
-    {#if timeLeft !== null && !finished}
-      <span class="time" class:low><Icon name="timer" size={16} /> {Math.ceil(timeLeft)}s</span>
+    <span class="score" aria-label="Puntaje: {score}"><Star on size={18} /> {score}</span>
+    {#if !finished && holding}
+      <span class="time held"><Icon name="pause" size={16} /> En pausa</span>
+    {:else if timeLeft !== null && !finished}
+      <span class="time" class:low><Icon name="timer" size={16} /> {Math.ceil(timeLeft)} s</span>
+    {:else if elapsed !== null && !finished}
+      <span class="time"><Icon name="timer" size={16} /> {clock(elapsed)}</span>
     {/if}
   </header>
   {#if timeLeft !== null && !finished}
@@ -67,17 +89,24 @@
     {#if finished}
       <div class="results" in:scale={{ start: 0.9, duration: 250 }}>
         {#if newBest}<p class="record"><Icon name="trophy" size={18} /> ¡Nuevo récord!</p>{/if}
-        <p class="eyebrow">Puntaje</p>
-        <p class="big">{score}</p>
-        <p class="muted">Tu mejor marca: {Math.max(best, score)}</p>
+        <p class="big">{score} <span class="unit">{score === 1 ? 'punto' : 'puntos'}</span></p>
+        <p class="muted">
+          En {clock(ms / 1000)} de juego. Tu récord en {levelName(level)}: {Math.max(best, score)}.
+        </p>
         {#if summary}<div class="summary">{@render summary()}</div>{/if}
         <div class="actions">
           <Button variant="primary" size="lg" icon="arrow-clockwise" onclick={onrestart}>
             Jugar otra vez
           </Button>
-          <Button variant="ghost" size="lg" onclick={onquit}>Volver a los juegos</Button>
+          <Button variant="ghost" size="lg" onclick={onquit}>Cambiar nivel</Button>
         </div>
       </div>
+      {#if review}
+        <section class="review" aria-labelledby="review-title">
+          <h3 id="review-title">Repasa la partida</h3>
+          {@render review()}
+        </section>
+      {/if}
     {:else}
       {@render children()}
     {/if}
@@ -94,13 +123,14 @@
   .bar {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     padding: 12px var(--sp-5);
     border-bottom: var(--bw) solid var(--line);
   }
   .quit {
     width: 34px;
     height: 34px;
+    flex: none;
     border-radius: 50%;
     display: grid;
     place-items: center;
@@ -119,9 +149,17 @@
     align-items: center;
     gap: 8px;
     font-size: var(--text-lg);
+    white-space: nowrap;
   }
   h2 :global(svg) {
     color: var(--accent);
+  }
+  .level {
+    padding: 4px 10px;
+    border-radius: var(--r-pill);
+    font: 700 var(--text-xs) / 1.2 var(--font-display);
+    color: var(--ink-2);
+    background: var(--surface-2);
   }
   .prog {
     font: 700 var(--text-xs) / 1 var(--font-display);
@@ -144,6 +182,7 @@
     border-radius: var(--r-pill);
     font: 800 var(--text-md) / 1 var(--font-display);
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
   .score {
     background: var(--sun-soft);
@@ -157,6 +196,14 @@
   }
   .time :global(svg) {
     color: var(--sky-text);
+  }
+  .time.held {
+    background: var(--surface-2);
+    box-shadow: inset 0 0 0 var(--bw) var(--line);
+    font-size: var(--text-sm);
+  }
+  .time.held :global(svg) {
+    color: var(--ink-2);
   }
   .time.low :global(svg) {
     color: inherit;
@@ -181,7 +228,7 @@
     height: 100%;
     background: var(--accent);
     transform-origin: left;
-    transition: transform 0.25s linear;
+    transition: transform 0.1s linear;
   }
   .timebar span.low {
     background: var(--pink);
@@ -214,8 +261,19 @@
     color: var(--sun-text);
   }
   .big {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
     font: 800 72px / 1 var(--font-display);
     color: var(--accent-text);
+    font-variant-numeric: tabular-nums;
+  }
+  .unit {
+    font-size: var(--text-lg);
+    color: var(--ink-2);
+  }
+  .muted {
+    text-wrap: balance;
   }
   .summary {
     width: 100%;
@@ -227,5 +285,26 @@
     flex-wrap: wrap;
     justify-content: center;
     margin-top: 12px;
+  }
+  .review {
+    max-width: 760px;
+    margin: var(--sp-8) auto 0;
+    display: grid;
+    gap: 10px;
+  }
+  .review h3 {
+    font-size: var(--text-lg);
+  }
+  @media (max-width: 640px) {
+    .bar {
+      flex-wrap: wrap;
+      padding: 10px var(--sp-4);
+    }
+    h2 {
+      font-size: var(--text-md);
+    }
+    .big {
+      font-size: 56px;
+    }
   }
 </style>
