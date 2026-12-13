@@ -64,8 +64,17 @@ export async function loadLesson(lang: LangId, id: string): Promise<Lesson | und
 export function loadGames(lang: LangId): Promise<GamesData> {
   return once(`games:${lang}`, async () => {
     const loader = gameLoaders[`../../generated/${lang}/games.json`];
-    if (!loader) return { outputRush: [], bugHunt: [], parsons: [], typing: [] };
-    return loader();
+    const empty: GamesData = {
+      outputRush: [],
+      bugHunt: [],
+      parsons: [],
+      typing: [],
+      trace: [],
+      fill: [],
+      pairs: [],
+      pairsContext: {},
+    };
+    return { ...empty, ...(loader ? await loader() : {}) };
   });
 }
 

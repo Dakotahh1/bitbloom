@@ -103,6 +103,19 @@ export interface GameSnippet {
   /** Input used when the content checker runs the snippet. */
   input?: string;
   level?: 1 | 2 | 3;
+  /** Traza: the exact output to type. Completa: what the program prints once filled in. */
+  output?: string;
+}
+
+/** Parejas: an expression and the value it prints. */
+export interface GamePair {
+  id: string;
+  level?: 1 | 2 | 3;
+  expr: string;
+  /** What printing the expression shows. */
+  value: string;
+  /** C only: the printf format the value is printed with, when it is not %d. */
+  fmt?: string;
 }
 
 export interface GamesData {
@@ -110,6 +123,11 @@ export interface GamesData {
   bugHunt: GameSnippet[];
   parsons: GameSnippet[];
   typing: GameSnippet[];
+  trace: GameSnippet[];
+  fill: GameSnippet[];
+  pairs: GamePair[];
+  /** Code shown above the boards of a level ("1" to "3"); its expressions use it. */
+  pairsContext?: Record<string, string>;
 }
 
 export interface CourseIndex {

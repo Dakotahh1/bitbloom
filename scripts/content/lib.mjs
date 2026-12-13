@@ -7,7 +7,7 @@
 //   <NN-module>/<NN-topic>/<NN-lesson>.md         lesson (frontmatter: title, minutes)
 //   <NN-module>/<NN-topic>/ejercicios/<NN-x>.md   exercise (see docs/CONTENT_GUIDE.md)
 //   desafios/<NN-challenge>/challenge.yaml + ejercicios/*.md
-//   juegos/{output-rush,bug-hunt,parsons,typing}.yaml
+//   juegos/{output-rush,bug-hunt,parsons,typing,traza,completa,parejas}.yaml
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, basename } from 'node:path';
 import * as yaml from 'js-yaml';
@@ -238,17 +238,38 @@ export function loadCourse(root, lang) {
     bugHunt: readYaml(join(gBase, 'bug-hunt.yaml'), []),
     parsons: readYaml(join(gBase, 'parsons.yaml'), []),
     typing: readYaml(join(gBase, 'typing.yaml'), []),
+    trace: readYaml(join(gBase, 'traza.yaml'), []),
+    fill: readYaml(join(gBase, 'completa.yaml'), []),
+    pairs: readYaml(join(gBase, 'parejas.yaml'), []),
   };
+  // parejas.yaml is a list of pairs, or { contexto, parejas } when some levels share code that
+  // every expression of the level uses.
+  const pairsFile = Array.isArray(games.pairs) ? { parejas: games.pairs } : (games.pairs ?? {});
+  games.pairs = pairsFile.parejas ?? [];
   const trimEnd = (t) => String(t ?? '').replace(/\s+$/, '');
   for (const [k, list] of Object.entries(games)) {
-    games[k] = list.map((g, i) => ({
-      id: `${k}-${i + 1}`,
-      ...g,
-      code: trimEnd(g.code),
-      ...(g.options ? { options: g.options.map(trimEnd) } : {}),
-      ...(g.fix !== undefined ? { fix: trimEnd(g.fix) } : {}),
-    }));
+    games[k] = list.map((g, i) =>
+      k === 'pairs'
+        ? {
+            id: `pairs-${i + 1}`,
+            level: g.level,
+            expr: String(g.expr ?? '').trim(),
+            value: String(g.value ?? ''),
+            ...(g.fmt ? { fmt: String(g.fmt) } : {}),
+          }
+        : {
+            id: `${k}-${i + 1}`,
+            ...g,
+            code: trimEnd(g.code),
+            ...(g.options ? { options: g.options.map(trimEnd) } : {}),
+            ...(g.fix !== undefined ? { fix: trimEnd(g.fix) } : {}),
+            ...(g.output !== undefined ? { output: trimEnd(g.output) } : {}),
+          },
+    );
   }
+  games.pairsContext = Object.fromEntries(
+    Object.entries(pairsFile.contexto ?? {}).map(([level, code]) => [String(level), trimEnd(code)]),
+  );
 
   const index = {
     lang,
