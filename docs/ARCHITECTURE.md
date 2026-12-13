@@ -1,8 +1,9 @@
 # Arquitectura
 
 Bitbloom es una aplicación de una sola página, sin servidor. Todo lo que hace (mostrar el curso, compilar,
-ejecutar y corregir código, guardar el progreso) ocurre en el navegador del estudiante. Este documento
-explica cómo se organizan las piezas y por qué.
+ejecutar y corregir código, guardar el progreso) ocurre en el navegador del estudiante. La única excepción
+es el ranking, que es opcional y vive aparte (ver [Ranking](#ranking)). Este documento explica cómo se
+organizan las piezas y por qué.
 
 ```
                       build                                   navegador
@@ -139,9 +140,11 @@ recientes quedan en un caché pequeño, para no recompilar el mismo código al c
 | Borradores de código                | IndexedDB                 | `state/drafts.ts`            |
 | Historial de intentos               | IndexedDB                 | `state/attempts.ts`          |
 | Navegación de cada lenguaje         | memoria y hash de la URL  | `state/nav.svelte.ts`        |
+| Apodo del ranking                   | localStorage              | `ranking/ranking.svelte.ts`  |
 
 Las escrituras en IndexedDB se agrupan con un pequeño retardo y se vacían al ocultar o cerrar la página.
-El progreso se puede exportar e importar como JSON desde Ajustes.
+El progreso se puede exportar e importar como JSON desde Ajustes. El respaldo incluye el apodo del ranking,
+para seguir con los mismos resultados en otro equipo.
 
 Los récords de los juegos se guardan por lenguaje, juego y nivel (`c:trace:2`), con el mejor puntaje y, para
 desempatar, el menor tiempo. Los récords anteriores a los niveles (`c:trace`) pasan al nivel 1 al cargar o
@@ -163,6 +166,31 @@ Las secciones no llaman directamente al sistema de XP ni al compañero: emiten e
   conversación se descarta. Su cuerpo es un SVG animado que crece con el nivel del estudiante.
 
 Así, sumar una sección nueva no obliga a tocar la gamificación: basta con emitir los eventos.
+
+## Ranking
+
+El ranking es opcional en dos sentidos: la app lo muestra solo si se compiló con `VITE_RANKING_URL` (la
+publicación en Pages la toma de la variable `RANKING_URL` del repositorio), y cuenta a un estudiante solo
+después de que elige un apodo en Ajustes o en el mismo panel del ranking.
+
+- **Servidor** (`ranking/`): un Cloudflare Worker con una base D1. Guarda el apodo, el hash de una clave que
+  solo conoce el navegador y el mejor resultado de cada jugador por tablero, de la semana (ISO, hora de
+  Chile) y de siempre. Su guía, con la API y cómo publicarlo, está en `ranking/README.md`.
+- **Tableros:** uno por lenguaje, juego y nivel (`game:c:trace:2`) y uno por desafío
+  (`challenge:python:control-3`). En los juegos gana el puntaje y desempata el menor tiempo; en los desafíos,
+  los ejercicios resueltos y luego el tiempo al estilo ICPC: la suma de los momentos en que se resolvió cada
+  uno más 5 minutos por cada comprobación fallida antes, sin contar las que no compilan.
+- **Partidas:** al empezar una ronda (`GameShell`) o un desafío (`Challenges.svelte`), la app pide al
+  servidor una partida, que guarda la hora de inicio y sirve para un solo resultado. La partida de un
+  desafío se guarda en su estado, así que sobrevive a recargar la página. `ChallengeRun` anota cuándo se
+  resolvió cada ejercicio y cuántas comprobaciones fallaron, y `rankResult` (`run.ts`) arma lo que se envía.
+- **Qué se revisa:** el servidor no puede repetir una partida, así que solo descarta lo imposible: un
+  puntaje mayor al máximo del tablero, un tiempo fuera de lo que permite el reloj, una ronda más corta de lo
+  que alguien puede jugarla o un desafío con más ejercicios de los que tiene. Esos límites están en
+  `ranking/src/rules.json`, generado desde el contenido por `npm run ranking:rules`; una prueba falla si
+  quedó desactualizado.
+- **Sin conexión:** si el servidor no responde, la pantalla de resultados lo dice en una línea y todo lo
+  demás sigue igual. Si el servidor ya no reconoce al jugador, la app olvida el apodo y ofrece elegir otro.
 
 ## Sin conexión
 

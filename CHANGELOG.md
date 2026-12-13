@@ -24,6 +24,11 @@ Todos los cambios relevantes del proyecto se registran aquí. El formato sigue
 - Cinco desafíos nuevos de Python, todos de 90 minutos: el Control 3, una forma B de cada certamen y un
   certamen global con seis preguntas de todo el curso. Traen 18 ejercicios nuevos, como validar tarjetas con
   el algoritmo de Luhn, la constante de Kaprekar, una sopa de letras o comparar dos formas de contar votos.
+- Un ranking global en los juegos y desafíos, opcional: con un apodo, tu mejor resultado en cada nivel y en
+  cada desafío entra a un ranking semanal y a uno histórico. En los juegos gana el puntaje y desempata el
+  tiempo; en los desafíos, los ejercicios resueltos y luego el tiempo al estilo ICPC, con 5 minutos por
+  cada comprobación fallida. Muestra a los diez primeros y a quienes van justo antes y después de ti, y se
+  puede salir en cualquier momento borrando todo del servidor.
 
 ### Cambiado
 

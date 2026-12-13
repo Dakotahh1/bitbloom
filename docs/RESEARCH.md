@@ -140,6 +140,32 @@ de leerse: cada paso trae una versión en miniatura de su sección para probar. 
 fin, se puede volver a ver desde Ajustes o desde el menú de Pip, y convive con la ayuda en contexto: Pip
 explica la sección en que estás cuando se lo preguntas y guarda una pista cuando algo falla.
 
+## 9. ¿Cómo armar un ranking que no desanime?
+
+Quienes probaron la 1.1 pidieron un ranking global en los juegos y desafíos, ordenado por tiempo. Un
+ranking motiva a quienes van arriba, pero los estudios advierten sobre el resto:
+
+- Una tabla absoluta, con la posición de todos, puede desanimar a quienes van más abajo. En clases en
+  línea de universidades de Hong Kong, quienes iban al medio y abajo de una tabla así dijeron sentir más
+  presión de sus compañeros, y una tabla relativa les pesó menos y los ayudó a fijarse metas propias
+  (Bai y Hew).
+
+Por eso el ranking de Bitbloom es opcional (nadie aparece sin elegir un apodo), muestra solo a los diez
+primeros y tu propio puesto, que solo ves tú, y tiene una tabla semanal que empieza de cero cada lunes
+además de la histórica.
+
+Para los desafíos se usa el orden del [ICPC](https://icpc.global), la competencia universitaria de
+programación: gana quien resuelve más y, si empatan, el menor tiempo total, que suma el momento en que se
+aceptó cada problema más una penalización por cada envío rechazado antes de resolverlo. En el ICPC son 20
+minutos por envío, no cuentan los errores de compilación ni los problemas sin resolver (NAC, 2024). Como
+un desafío de Bitbloom dura 90 minutos y no cinco horas, la penalización es de 5 minutos.
+
+El servidor es un Cloudflare Worker con una base D1. El plan gratuito permite 5 millones de filas leídas
+y 100 mil escritas al día, con 5 GB de espacio; desde septiembre de 2026, al pasarse, las consultas fallan
+hasta el día siguiente (Cloudflare). Un resultado escribe unas pocas filas y una tabla lee unas pocas por
+jugador, así que alcanza para miles de partidas diarias. Si falla, la app avisa que ese resultado no se
+envió y todo lo demás sigue igual.
+
 ## Fuentes
 
 - Sailer, M. y Homner, L. (2020). The Gamification of Learning: a Meta-analysis. *Educational Psychology
@@ -169,3 +195,10 @@ explica la sección en que estás cuando se lo preguntas y guarda una pista cuan
 - Atkinson Hyperlegible. Braille Institute. https://www.brailleinstitute.org/freefont/
 - Recursive. Arrow Type. https://github.com/arrowtype/recursive
 - WCAG 2.2, criterio 1.4.3 (contraste mínimo). https://www.w3.org/TR/WCAG22/#contrast-minimum
+- Bai, S. y Hew, K. F. Examining the effects of absolute and relative leaderboards in fully online classes.
+  HKU Scholars Hub. https://hub.hku.hk/bitstream/10722/368255/1/content.pdf
+- ICPC North America Championship (2024). Judging Notes.
+  https://image.icpc.global/nac2024/doc/Judging-Notes-NAC2024.pdf
+- Cloudflare. D1 pricing. https://developers.cloudflare.com/d1/platform/pricing/
+- Cloudflare (2026). D1 free tier limit enforcement.
+  https://developers.cloudflare.com/changelog/post/2026-09-01-d1-free-tier-limit-enforcement/

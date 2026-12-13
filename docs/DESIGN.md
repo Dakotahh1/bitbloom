@@ -236,6 +236,22 @@ solo botón para jugar.
 - **Teclado:** en Predice la salida y Completa, los números del 1 al 4 eligen la opción; Enter confirma y
   pasa a la siguiente ronda, y en la antesala las flechas cambian de nivel.
 
+## Ranking
+
+El ranking aparece solo donde ya se mira un resultado, para no sumar ruido:
+
+- **Antesala de cada juego:** un botón "Ranking" junto a "Jugar", para el nivel elegido.
+- **Tarjeta de cada desafío:** un botón con el ícono del podio junto a "Empezar".
+- **Resultados:** una línea, "Vas en el puesto 3 de 41 esta semana", con un enlace al tablero. Si el
+  resultado no se pudo enviar, la misma línea dice por qué.
+
+El tablero es una tabla corta: los diez primeros y, si no estás entre ellos, quien va justo antes de ti, tú
+y quien va justo después, separados por una línea punteada cuando hay un salto de puestos. Compararse con
+los que están cerca motiva más que ver solo a los mejores (ver `RESEARCH.md`). Los tres primeros puestos
+llevan los colores del podio con pétalos: sol, cielo y mandarina. Tu fila va resaltada con el acento del
+lenguaje. Debajo, una frase explica cómo se ordena. Quien no eligió un apodo ve el mismo tablero con una
+invitación corta al final, nunca una ventana que interrumpa.
+
 ## Sonido
 
 Todo se sintetiza al momento: la app no descarga ningún archivo de audio. El volumen se ajusta en Ajustes.
