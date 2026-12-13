@@ -15,6 +15,12 @@ describe('themes and backgrounds', () => {
     }
   });
 
+  it('explains the themes that change on their own', () => {
+    for (const id of ['floracion', 'cielo', 'aurora']) {
+      expect(THEMES.find((t) => t.id === id)?.note).toBeTruthy();
+    }
+  });
+
   it('gives every background a name and a way to unlock it', () => {
     const backdrops = UNLOCKS.filter((u) => u.kind === 'backdrop').map((u) => u.id);
     expect(backdrops).toEqual([...BACKDROP_IDS]);

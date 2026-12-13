@@ -22,9 +22,11 @@
   import Celebrations from '$lib/shell/Celebrations.svelte';
   import Deferred from '$lib/components/Deferred.svelte';
   import Backdrop from '$lib/ui/Backdrop.svelte';
+  import { initLiveThemes } from '$lib/ui/live-themes.svelte';
   import { tour, openTour } from '$lib/tour/tour.svelte';
 
   initSettings();
+  initLiveThemes();
   initNav();
   initProgressPersistence();
 

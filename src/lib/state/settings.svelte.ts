@@ -1,7 +1,17 @@
 import { lsGet, lsSet, plain } from './persist';
 import { isBackdrop, type BackdropId } from '$lib/ui/backdrops';
 
-export const THEME_IDS = ['auto', 'noche', 'dia', 'contraste', 'neon', 'bosque'] as const;
+export const THEME_IDS = [
+  'auto',
+  'noche',
+  'dia',
+  'contraste',
+  'neon',
+  'bosque',
+  'floracion',
+  'cielo',
+  'aurora',
+] as const;
 export type ThemeId = (typeof THEME_IDS)[number];
 export type CodeFont = 'atkinson' | 'recursive' | 'casual' | 'monocraft' | 'system';
 export type Personality = 'tranquilo' | 'entusiasta' | 'bromista';

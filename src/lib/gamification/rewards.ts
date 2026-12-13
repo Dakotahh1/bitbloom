@@ -18,6 +18,9 @@ const ach = (id: string) => (p: Progress) => !!p.achievements[id];
 export const UNLOCKS: Unlock[] = [
   { kind: 'theme', id: 'neon', name: 'Neón', how: 'Llega al nivel 5', test: lvl(5) },
   { kind: 'theme', id: 'bosque', name: 'Bosque', how: 'Logro Jardinero', test: ach('jardinero') },
+  { kind: 'theme', id: 'floracion', name: 'Floración', how: 'Llega al nivel 7', test: lvl(7) },
+  { kind: 'theme', id: 'cielo', name: 'Cielo', how: 'Llega al nivel 11', test: lvl(11) },
+  { kind: 'theme', id: 'aurora', name: 'Aurora', how: 'Llega al nivel 15', test: lvl(15) },
 
   { kind: 'backdrop', id: 'liso', name: 'Liso', how: 'Desde el inicio', test: () => true },
   { kind: 'backdrop', id: 'petalos', name: 'Pétalos', how: 'Desde el inicio', test: () => true },
