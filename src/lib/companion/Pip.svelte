@@ -13,6 +13,16 @@
     accessory?: AccessoryId;
     track?: boolean;
     title?: string;
+    /** Feet step and arms swing (the dock moves Pip; this only animates the body). */
+    walking?: boolean;
+    /** Held by the pointer: feet dangle and arms go up. */
+    dangling?: boolean;
+    /** Something else is moving Pip, so mood jumps are skipped. */
+    busy?: boolean;
+    /** A small idle gesture: look, stretch, twirl, hop or wiggle. */
+    fidget?: string;
+    /** Where the pupils point on purpose; null follows the pointer. */
+    lookAt?: { x: number; y: number } | null;
   }
 
   let {
@@ -25,6 +35,11 @@
     accessory = 'ninguno',
     track = true,
     title = 'Pip',
+    walking = false,
+    dangling = false,
+    busy = false,
+    fidget = '',
+    lookAt = null,
   }: Props = $props();
 
   const c = $derived(BODIES[body] ?? BODIES.lima);
@@ -77,13 +92,18 @@
 
   const eyesClosed = $derived(mood === 'sleep');
   const happyEyes = $derived(mood === 'happy' || mood === 'celebrate');
-  const pupil = $derived(mood === 'thinking' ? { x: 3, y: -5 } : mood === 'sad' ? { x: 0, y: 3 } : look);
+  const pupil = $derived(
+    lookAt ?? (mood === 'thinking' ? { x: 3, y: -5 } : mood === 'sad' ? { x: 0, y: 3 } : look),
+  );
 </script>
 
 <svg
   bind:this={svg}
-  class="pip mood-{mood}"
+  class="pip mood-{mood} {fidget ? `fidget-${fidget}` : ''}"
   class:talking
+  class:walking
+  class:dangling
+  class:busy
   width={size}
   height={size * 1.1}
   viewBox="0 0 200 220"
@@ -103,8 +123,8 @@
   <g class="bob">
     <g class="squash">
       <!-- feet -->
-      <ellipse cx="80" cy="201" rx="15" ry="9" fill={c.deep} stroke={INK} stroke-width="5" />
-      <ellipse cx="120" cy="201" rx="15" ry="9" fill={c.deep} stroke={INK} stroke-width="5" />
+      <ellipse class="foot l" cx="80" cy="201" rx="15" ry="9" fill={c.deep} stroke={INK} stroke-width="5" />
+      <ellipse class="foot r" cx="120" cy="201" rx="15" ry="9" fill={c.deep} stroke={INK} stroke-width="5" />
 
       <!-- arms -->
       {#if showArms}
@@ -666,6 +686,169 @@
       transform: scale(1.15) rotate(20deg);
     }
   }
+
+  /* ---------- On the move (driven by motion.svelte.ts) ---------- */
+  .foot {
+    transform-box: view-box;
+  }
+  .foot.l {
+    transform-origin: 80px 206px;
+  }
+  .foot.r {
+    transform-origin: 120px 206px;
+  }
+  .walking .bob,
+  .dangling .bob,
+  .busy .squash {
+    animation: none;
+  }
+  .walking .foot.l,
+  .walking .foot.r {
+    animation: step 0.34s ease-in-out infinite;
+  }
+  .walking .foot.r {
+    animation-delay: -0.17s;
+  }
+  .walking .arm.left {
+    animation: swing-l 0.34s ease-in-out infinite alternate;
+  }
+  .walking .arm.right {
+    animation: swing-r 0.34s ease-in-out infinite alternate;
+  }
+  .dangling .foot.l {
+    animation: dangle 0.7s ease-in-out infinite alternate;
+  }
+  .dangling .foot.r {
+    animation: dangle 0.7s ease-in-out infinite alternate-reverse;
+  }
+  .dangling .arm.left {
+    transform: rotate(48deg);
+  }
+  .dangling .arm.right {
+    transform: rotate(-48deg);
+  }
+  .arm {
+    transition: transform 0.25s var(--ease-spring, ease);
+  }
+  @keyframes step {
+    0%,
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-8px) rotate(-8deg);
+    }
+  }
+  @keyframes swing-l {
+    from {
+      transform: rotate(10deg);
+    }
+    to {
+      transform: rotate(-12deg);
+    }
+  }
+  @keyframes swing-r {
+    from {
+      transform: rotate(12deg);
+    }
+    to {
+      transform: rotate(-10deg);
+    }
+  }
+  @keyframes dangle {
+    from {
+      transform: translateY(2px) rotate(-14deg);
+    }
+    to {
+      transform: translateY(4px) rotate(14deg);
+    }
+  }
+
+  /* ---------- Idle gestures ---------- */
+  .fidget-stretch .squash {
+    animation: stretch 1.2s var(--ease-in-out, ease-in-out) 1;
+  }
+  .fidget-stretch .arm.left {
+    animation: reach-l 1.2s var(--ease-in-out, ease-in-out) 1;
+  }
+  .fidget-stretch .arm.right {
+    animation: reach-r 1.2s var(--ease-in-out, ease-in-out) 1;
+  }
+  .fidget-twirl .sprout {
+    animation: twirl 0.9s ease-in-out 1;
+  }
+  .fidget-hop .squash {
+    animation: hop 0.6s var(--ease-spring, ease) 1;
+  }
+  .fidget-wiggle .squash {
+    animation: wiggle 0.85s ease-in-out 1;
+  }
+  @keyframes stretch {
+    0%,
+    100% {
+      transform: scale(1, 1);
+    }
+    30% {
+      transform: scale(0.92, 1.12);
+    }
+    55% {
+      transform: scale(0.93, 1.1);
+    }
+    78% {
+      transform: scale(1.07, 0.94);
+    }
+  }
+  @keyframes reach-l {
+    0%,
+    100% {
+      transform: rotate(0deg);
+    }
+    35%,
+    60% {
+      transform: rotate(70deg);
+    }
+  }
+  @keyframes reach-r {
+    0%,
+    100% {
+      transform: rotate(0deg);
+    }
+    35%,
+    60% {
+      transform: rotate(-70deg);
+    }
+  }
+  /* The leaf spins on its stem like a little propeller. */
+  @keyframes twirl {
+    0%,
+    50%,
+    100% {
+      transform: scaleX(1);
+    }
+    25%,
+    75% {
+      transform: scaleX(-1);
+    }
+  }
+  @keyframes wiggle {
+    0%,
+    100% {
+      transform: rotate(0deg);
+    }
+    20% {
+      transform: rotate(-7deg);
+    }
+    40% {
+      transform: rotate(6deg);
+    }
+    60% {
+      transform: rotate(-4deg);
+    }
+    80% {
+      transform: rotate(2deg);
+    }
+  }
+
   :global([data-motion='reduced']) .pip * {
     animation: none !important;
   }
