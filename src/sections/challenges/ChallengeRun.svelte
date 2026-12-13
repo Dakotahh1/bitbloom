@@ -83,7 +83,7 @@
   }
 </script>
 
-<div class="run" data-pip-calm>
+<div class="run" data-pip-calm data-pip-hush>
   <header class="bar">
     <div class="name">
       <span class="kind">{KIND[challenge.kind]}</span>
