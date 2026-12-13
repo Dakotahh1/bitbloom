@@ -34,7 +34,7 @@ export default defineConfig({
     port: 5173,
   },
   test: {
-    include: ['src/**/*.test.ts', 'scripts/**/*.test.mjs'],
+    include: ['src/**/*.test.ts', 'scripts/**/*.test.mjs', 'ranking/src/**/*.test.ts'],
     environment: 'node',
   },
 });

@@ -6,7 +6,7 @@ import svelteConfig from './svelte.config.js';
 
 export default ts.config(
   {
-    ignores: ['dist/', 'node_modules/', 'src/generated/', 'coverage/'],
+    ignores: ['dist/', 'node_modules/', 'src/generated/', 'coverage/', 'ranking/.wrangler/'],
   },
   js.configs.recommended,
   ...ts.configs.recommended,

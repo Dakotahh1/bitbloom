@@ -1,0 +1,331 @@
+{
+  "boards": {
+    "game:c:outputRush:1": {
+      "kind": "game",
+      "maxScore": 330,
+      "minMs": 3000,
+      "maxMs": 60000
+    },
+    "game:c:outputRush:2": {
+      "kind": "game",
+      "maxScore": 330,
+      "minMs": 3000,
+      "maxMs": 60000
+    },
+    "game:c:outputRush:3": {
+      "kind": "game",
+      "maxScore": 330,
+      "minMs": 3000,
+      "maxMs": 60000
+    },
+    "game:c:fill:1": {
+      "kind": "game",
+      "maxScore": 300,
+      "minMs": 3000,
+      "maxMs": 60000
+    },
+    "game:c:fill:2": {
+      "kind": "game",
+      "maxScore": 300,
+      "minMs": 3000,
+      "maxMs": 60000
+    },
+    "game:c:fill:3": {
+      "kind": "game",
+      "maxScore": 300,
+      "minMs": 3000,
+      "maxMs": 60000
+    },
+    "game:c:bugHunt:1": {
+      "kind": "game",
+      "maxScore": 180,
+      "minMs": 3000,
+      "maxMs": 90000
+    },
+    "game:c:bugHunt:2": {
+      "kind": "game",
+      "maxScore": 180,
+      "minMs": 3000,
+      "maxMs": 90000
+    },
+    "game:c:bugHunt:3": {
+      "kind": "game",
+      "maxScore": 200,
+      "minMs": 3000,
+      "maxMs": 90000
+    },
+    "game:c:trace:1": {
+      "kind": "game",
+      "maxScore": 180,
+      "minMs": 6000,
+      "maxMs": 3600000
+    },
+    "game:c:trace:2": {
+      "kind": "game",
+      "maxScore": 180,
+      "minMs": 6000,
+      "maxMs": 3600000
+    },
+    "game:c:trace:3": {
+      "kind": "game",
+      "maxScore": 180,
+      "minMs": 6000,
+      "maxMs": 3600000
+    },
+    "game:c:parsons:1": {
+      "kind": "game",
+      "maxScore": 125,
+      "minMs": 5000,
+      "maxMs": 3600000
+    },
+    "game:c:parsons:2": {
+      "kind": "game",
+      "maxScore": 125,
+      "minMs": 5000,
+      "maxMs": 3600000
+    },
+    "game:c:parsons:3": {
+      "kind": "game",
+      "maxScore": 125,
+      "minMs": 5000,
+      "maxMs": 3600000
+    },
+    "game:c:pairs:1": {
+      "kind": "game",
+      "maxScore": 300,
+      "minMs": 4000,
+      "maxMs": 7200000
+    },
+    "game:c:pairs:2": {
+      "kind": "game",
+      "maxScore": 300,
+      "minMs": 4000,
+      "maxMs": 7200000
+    },
+    "game:c:pairs:3": {
+      "kind": "game",
+      "maxScore": 300,
+      "minMs": 4000,
+      "maxMs": 7200000
+    },
+    "game:c:typing:1": {
+      "kind": "game",
+      "maxScore": 300,
+      "minMs": 3000,
+      "maxMs": 3600000
+    },
+    "game:c:typing:2": {
+      "kind": "game",
+      "maxScore": 300,
+      "minMs": 3000,
+      "maxMs": 3600000
+    },
+    "game:c:typing:3": {
+      "kind": "game",
+      "maxScore": 300,
+      "minMs": 3000,
+      "maxMs": 3600000
+    },
+    "challenge:c:control-1": {
+      "kind": "challenge",
+      "exercises": 3,
+      "limitMs": 1800000
+    },
+    "challenge:c:certamen-1": {
+      "kind": "challenge",
+      "exercises": 3,
+      "limitMs": 5400000
+    },
+    "challenge:c:control-2": {
+      "kind": "challenge",
+      "exercises": 2,
+      "limitMs": 2400000
+    },
+    "challenge:c:certamen-2": {
+      "kind": "challenge",
+      "exercises": 3,
+      "limitMs": 5400000
+    },
+    "challenge:c:certamen-3": {
+      "kind": "challenge",
+      "exercises": 3,
+      "limitMs": 5400000
+    },
+    "game:python:outputRush:1": {
+      "kind": "game",
+      "maxScore": 330,
+      "minMs": 3000,
+      "maxMs": 60000
+    },
+    "game:python:outputRush:2": {
+      "kind": "game",
+      "maxScore": 330,
+      "minMs": 3000,
+      "maxMs": 60000
+    },
+    "game:python:outputRush:3": {
+      "kind": "game",
+      "maxScore": 330,
+      "minMs": 3000,
+      "maxMs": 60000
+    },
+    "game:python:fill:1": {
+      "kind": "game",
+      "maxScore": 300,
+      "minMs": 3000,
+      "maxMs": 60000
+    },
+    "game:python:fill:2": {
+      "kind": "game",
+      "maxScore": 300,
+      "minMs": 3000,
+      "maxMs": 60000
+    },
+    "game:python:fill:3": {
+      "kind": "game",
+      "maxScore": 300,
+      "minMs": 3000,
+      "maxMs": 60000
+    },
+    "game:python:bugHunt:1": {
+      "kind": "game",
+      "maxScore": 180,
+      "minMs": 3000,
+      "maxMs": 90000
+    },
+    "game:python:bugHunt:2": {
+      "kind": "game",
+      "maxScore": 200,
+      "minMs": 3000,
+      "maxMs": 90000
+    },
+    "game:python:bugHunt:3": {
+      "kind": "game",
+      "maxScore": 180,
+      "minMs": 3000,
+      "maxMs": 90000
+    },
+    "game:python:trace:1": {
+      "kind": "game",
+      "maxScore": 180,
+      "minMs": 6000,
+      "maxMs": 3600000
+    },
+    "game:python:trace:2": {
+      "kind": "game",
+      "maxScore": 180,
+      "minMs": 6000,
+      "maxMs": 3600000
+    },
+    "game:python:trace:3": {
+      "kind": "game",
+      "maxScore": 180,
+      "minMs": 6000,
+      "maxMs": 3600000
+    },
+    "game:python:parsons:1": {
+      "kind": "game",
+      "maxScore": 125,
+      "minMs": 5000,
+      "maxMs": 3600000
+    },
+    "game:python:parsons:2": {
+      "kind": "game",
+      "maxScore": 125,
+      "minMs": 5000,
+      "maxMs": 3600000
+    },
+    "game:python:parsons:3": {
+      "kind": "game",
+      "maxScore": 125,
+      "minMs": 5000,
+      "maxMs": 3600000
+    },
+    "game:python:pairs:1": {
+      "kind": "game",
+      "maxScore": 300,
+      "minMs": 4000,
+      "maxMs": 7200000
+    },
+    "game:python:pairs:2": {
+      "kind": "game",
+      "maxScore": 300,
+      "minMs": 4000,
+      "maxMs": 7200000
+    },
+    "game:python:pairs:3": {
+      "kind": "game",
+      "maxScore": 300,
+      "minMs": 4000,
+      "maxMs": 7200000
+    },
+    "game:python:typing:1": {
+      "kind": "game",
+      "maxScore": 300,
+      "minMs": 3000,
+      "maxMs": 3600000
+    },
+    "game:python:typing:2": {
+      "kind": "game",
+      "maxScore": 300,
+      "minMs": 3000,
+      "maxMs": 3600000
+    },
+    "game:python:typing:3": {
+      "kind": "game",
+      "maxScore": 300,
+      "minMs": 3000,
+      "maxMs": 3600000
+    },
+    "challenge:python:control-1": {
+      "kind": "challenge",
+      "exercises": 3,
+      "limitMs": 1800000
+    },
+    "challenge:python:certamen-1": {
+      "kind": "challenge",
+      "exercises": 3,
+      "limitMs": 5400000
+    },
+    "challenge:python:certamen-1b": {
+      "kind": "challenge",
+      "exercises": 3,
+      "limitMs": 5400000
+    },
+    "challenge:python:control-2": {
+      "kind": "challenge",
+      "exercises": 2,
+      "limitMs": 2400000
+    },
+    "challenge:python:certamen-2": {
+      "kind": "challenge",
+      "exercises": 3,
+      "limitMs": 5400000
+    },
+    "challenge:python:certamen-2b": {
+      "kind": "challenge",
+      "exercises": 3,
+      "limitMs": 5400000
+    },
+    "challenge:python:control-3": {
+      "kind": "challenge",
+      "exercises": 3,
+      "limitMs": 5400000
+    },
+    "challenge:python:certamen-3": {
+      "kind": "challenge",
+      "exercises": 3,
+      "limitMs": 5400000
+    },
+    "challenge:python:certamen-3b": {
+      "kind": "challenge",
+      "exercises": 3,
+      "limitMs": 5400000
+    },
+    "challenge:python:certamen-global": {
+      "kind": "challenge",
+      "exercises": 6,
+      "limitMs": 5400000
+    }
+  }
+}
