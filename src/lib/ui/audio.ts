@@ -53,14 +53,15 @@ export function sfx(name: Sfx) {
       [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, i * 0.07, 0.22, 'triangle', 0.18));
       break;
     case 'fail':
-      tone(220, 0, 0.16, 'square', 0.06);
-      tone(185, 0.12, 0.22, 'square', 0.05);
+      // A soft falling "oh-oh" instead of a buzzer: mistakes are part of learning.
+      tone(392, 0, 0.16, 'triangle', 0.11);
+      tone(311.13, 0.13, 0.26, 'triangle', 0.1);
       break;
     case 'pop':
       tone(880, 0, 0.06, 'sine', 0.12);
       break;
     case 'tick':
-      tone(1400, 0, 0.03, 'square', 0.03);
+      tone(1175, 0, 0.035, 'sine', 0.05);
       break;
     case 'start':
       tone(392, 0, 0.1, 'triangle', 0.12);

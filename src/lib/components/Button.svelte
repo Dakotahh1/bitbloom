@@ -51,25 +51,33 @@
 </button>
 
 <style>
+  /*
+   * Toy-like keys: a colored face standing on a darker base of the same color,
+   * the way the logo's petals do. Pressing pushes the face down onto its base.
+   */
   .btn {
-    --b-bg: var(--surface-2);
+    --b-bg: var(--surface-1);
     --b-fg: var(--ink);
-    --b-depth: var(--shadow-hard);
-    --b-border: var(--line-strong);
+    --b-deep: var(--shadow-hard);
+    --b-ring: var(--line);
+    --b-shine: rgb(255 255 255 / 0);
+    --b-base: var(--base-md);
     position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5em;
-    border: var(--bw) solid var(--b-border);
+    border: none;
     border-radius: var(--r-md);
     background: var(--b-bg);
     color: var(--b-fg);
     font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: 0.005em;
+    font-weight: 750;
     white-space: nowrap;
-    box-shadow: 0 4px 0 var(--b-depth);
+    box-shadow:
+      inset 0 0 0 var(--bw) var(--b-ring),
+      inset 0 2px 0 var(--b-shine),
+      0 var(--b-base) 0 var(--b-deep);
     transform: translateY(0);
     transition:
       transform var(--dur-1) var(--ease-out),
@@ -81,22 +89,23 @@
   }
 
   .sm {
+    --b-base: var(--base-sm);
     height: 34px;
-    padding: 0 0.85rem;
+    padding: 0 0.9rem;
     font-size: var(--text-sm);
     border-radius: var(--r-sm);
-    box-shadow: 0 3px 0 var(--b-depth);
   }
   .md {
     height: 42px;
-    padding: 0 1.1rem;
+    padding: 0 1.15rem;
     font-size: var(--text-md);
   }
   .lg {
+    --b-base: var(--base-lg);
     height: 52px;
-    padding: 0 1.5rem;
+    padding: 0 1.6rem;
     font-size: var(--text-lg);
-    border-radius: var(--r-lg);
+    border-radius: 18px;
   }
   .icon-only.sm {
     width: 34px;
@@ -114,34 +123,33 @@
     width: 100%;
   }
 
-  .primary {
-    --b-bg: var(--lime);
-    --b-fg: var(--lime-ink);
-    --b-depth: var(--lime-deep);
-    --b-border: var(--lime-deep);
-  }
+  .primary,
   .accent {
     --b-bg: var(--accent);
     --b-fg: var(--accent-ink);
-    --b-depth: var(--accent-deep);
-    --b-border: var(--accent-deep);
+    --b-deep: var(--accent-deep);
+    --b-ring: transparent;
+    --b-shine: rgb(255 255 255 / 0.32);
   }
   .danger {
     --b-bg: var(--pink);
-    --b-fg: #fff;
-    --b-depth: var(--pink-deep);
-    --b-border: var(--pink-deep);
+    --b-fg: var(--pink-ink);
+    --b-deep: var(--pink-deep);
+    --b-ring: transparent;
+    --b-shine: rgb(255 255 255 / 0.3);
   }
   .success {
-    --b-bg: var(--success);
-    --b-fg: #04210f;
-    --b-depth: color-mix(in srgb, var(--success) 60%, black);
-    --b-border: color-mix(in srgb, var(--success) 60%, black);
+    --b-bg: var(--lime);
+    --b-fg: var(--lime-ink);
+    --b-deep: var(--lime-deep);
+    --b-ring: transparent;
+    --b-shine: rgb(255 255 255 / 0.35);
   }
   .ghost {
     --b-bg: transparent;
-    --b-border: transparent;
-    --b-depth: transparent;
+    --b-ring: transparent;
+    --b-deep: transparent;
+    --b-base: 0px;
     color: var(--ink-2);
   }
   .ghost:hover:not(:disabled) {
@@ -149,13 +157,20 @@
     color: var(--ink);
   }
 
-  .btn:hover:not(:disabled) {
-    filter: brightness(1.06);
+  .btn:hover:not(:disabled):not(.ghost) {
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 0 0 var(--bw) var(--b-ring),
+      inset 0 2px 0 var(--b-shine),
+      0 calc(var(--b-base) + 1px) 0 var(--b-deep);
   }
 
   .btn:active:not(:disabled) {
-    transform: translateY(3px);
-    box-shadow: 0 1px 0 var(--b-depth);
+    transform: translateY(var(--b-base));
+    box-shadow:
+      inset 0 0 0 var(--bw) var(--b-ring),
+      inset 0 2px 0 var(--b-shine),
+      0 0 0 var(--b-deep);
   }
 
   .ghost:active:not(:disabled) {
@@ -164,7 +179,6 @@
 
   .btn:disabled {
     opacity: 0.5;
-    box-shadow: 0 2px 0 var(--b-depth);
   }
 
   .loading:disabled {

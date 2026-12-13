@@ -1,9 +1,11 @@
 import { lsGet, lsSet, plain } from './persist';
 
 export type ThemeId = 'auto' | 'noche' | 'dia' | 'contraste' | 'neon' | 'bosque';
-export type CodeFont = 'jetbrains' | 'monocraft' | 'system';
+export type CodeFont = 'recursive' | 'casual' | 'monocraft' | 'system';
 export type Personality = 'tranquilo' | 'entusiasta' | 'bromista';
 export type Chattiness = 'poco' | 'normal' | 'mucho';
+/** How Pip's voice sounds: a round blip, a music-box bell or a soft whistle. */
+export type Timbre = 'burbuja' | 'campanita' | 'silbido';
 
 export interface Settings {
   version: 1;
@@ -33,6 +35,7 @@ export interface Settings {
     leaf: string;
     accessory: string;
     voice: boolean;
+    timbre: Timbre;
     pitch: number;
     speed: number;
     personality: Personality;
@@ -40,6 +43,8 @@ export interface Settings {
     side: 'right' | 'left';
     /** Small, peeking version of the companion that stays out of the way. */
     mini: boolean;
+    /** Pip walks around, peeks in from the edges and hops onto cards now and then. */
+    roam: boolean;
   };
   learning: {
     dailyGoal: number;
@@ -64,7 +69,7 @@ export const defaultSettings = (): Settings => ({
   sound: true,
   volume: 0.7,
   editor: {
-    font: 'jetbrains',
+    font: 'recursive',
     fontSize: 15,
     lineHeight: 1.6,
     tabSize: 4,
@@ -82,12 +87,14 @@ export const defaultSettings = (): Settings => ({
     leaf: 'hoja',
     accessory: 'ninguno',
     voice: true,
+    timbre: 'burbuja',
     pitch: 1,
     speed: 1,
     personality: 'entusiasta',
     chattiness: 'normal',
     side: 'right',
     mini: false,
+    roam: true,
   },
   learning: {
     dailyGoal: 40,
@@ -114,8 +121,11 @@ function merge(base: Settings, saved: Partial<Settings> | null): Settings {
   };
   // Early builds stored the daily goal in exercises; it is XP now.
   if (s.learning.dailyGoal < 10) s.learning.dailyGoal = base.learning.dailyGoal;
+  // JetBrains Mono was the code font until 1.1; Recursive Mono replaced it.
+  if (!['recursive', 'casual', 'monocraft', 'system'].includes(s.editor.font)) s.editor.font = 'recursive';
   if (!['tranquilo', 'entusiasta', 'bromista'].includes(s.companion.personality))
     s.companion.personality = 'entusiasta';
+  if (!['burbuja', 'campanita', 'silbido'].includes(s.companion.timbre)) s.companion.timbre = 'burbuja';
   return s;
 }
 
@@ -124,8 +134,9 @@ export const settings = $state<Settings>(
 );
 
 const CODE_FONTS: Record<CodeFont, string> = {
-  jetbrains: "'JetBrains Mono Variable', ui-monospace, monospace",
-  monocraft: "'Monocraft', 'JetBrains Mono Variable', monospace",
+  recursive: "'Recursive Mono', 'Cascadia Code', ui-monospace, monospace",
+  casual: "'Recursive Mono Casual', 'Recursive Mono', ui-monospace, monospace",
+  monocraft: "'Monocraft', 'Recursive Mono', monospace",
   system: "ui-monospace, 'Cascadia Code', Consolas, monospace",
 };
 

@@ -529,7 +529,7 @@
       {#if errorCount}<span class="st err"><Icon name="x-circle" size={13} /> {errorCount}</span>{/if}
       {#if warnCount}<span class="st warn"><Icon name="warning" size={13} /> {warnCount}</span>{/if}
       <span class="grow"></span>
-      <span>{lang === 'c' ? 'C17 · Clang 22' : 'Python 3.14'}</span>
+      <span>{lang === 'c' ? 'C17 con Clang 22' : 'Python 3.14'}</span>
     </div>
   </section>
 {/snippet}
@@ -651,7 +651,7 @@
     padding: 6px 10px 7px;
   }
   .count {
-    font: 700 var(--text-2xs) / 1 var(--font-mono);
+    font: 700 var(--text-2xs) / 1 var(--font-display);
     padding: 3px 6px;
     border-radius: var(--r-pill);
     background: var(--surface-3);
@@ -688,9 +688,9 @@
   .exam-note {
     margin-top: 10px;
     padding: 8px 10px;
-    border-radius: var(--r-sm);
-    border-left: 3px solid var(--sun);
-    background: color-mix(in oklab, var(--sun) 10%, transparent);
+    border-radius: 12px;
+    background: var(--sun-soft);
+    box-shadow: inset 0 0 0 var(--bw) var(--sun-line);
     color: var(--ink-2);
   }
   .hints {
@@ -713,10 +713,8 @@
     background: transparent;
   }
   .hint-n {
-    font: 800 var(--text-2xs) / 1 var(--font-mono);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--sun);
+    font: 800 var(--text-xs) / 1 var(--font-display);
+    color: var(--sun-text);
   }
   .hint .muted {
     display: flex;
@@ -808,7 +806,7 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font: 700 var(--text-2xs) / 1 var(--font-mono);
+    font: 700 var(--text-2xs) / 1 var(--font-display);
     color: var(--info);
   }
   .rt.error {

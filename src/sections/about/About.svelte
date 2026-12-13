@@ -1,9 +1,12 @@
 <script lang="ts">
   import Icon from '$lib/components/Icon.svelte';
+  import Bloom from '$lib/components/Bloom.svelte';
+  import Button from '$lib/components/Button.svelte';
   import Logo from '$lib/brand/Logo.svelte';
   import { closeGlobal } from '$lib/state/nav.svelte';
   import { languages, languageOrder } from '$lib/languages/registry';
-  import type { IconName } from '$lib/icons';
+  import { install, isAppleMobile, promptInstall } from '$lib/install.svelte';
+  import { toast } from '$lib/ui/toast.svelte';
 
   const AUTHOR = 'Dakotahh1';
   const REPO = 'https://github.com/Dakotahh1/bitbloom';
@@ -12,36 +15,23 @@
     month: 'long',
     year: 'numeric',
   });
+  const apple = isAppleMobile();
 
-  const FEATURES: { icon: IconName; title: string; text: string }[] = [
-    {
-      icon: 'cube',
-      title: 'Compiladores reales',
-      text: 'C se compila con Clang y Python corre en CPython, los dos dentro de tu navegador gracias a WebAssembly.',
-    },
-    {
-      icon: 'wifi-slash',
-      title: 'Funciona sin conexión',
-      text: 'Después de la primera visita puedes instalar la app y practicar sin internet.',
-    },
-    {
-      icon: 'lock-simple',
-      title: 'Privado por diseño',
-      text: 'No hay cuentas ni servidores: tu código y tu progreso se guardan solo en este equipo.',
-    },
-    {
-      icon: 'puzzle-piece',
-      title: 'Listo para crecer',
-      text: 'Cada lenguaje es un módulo con su contenido y su ejecutor. Agregar uno nuevo no toca el resto.',
-    },
-  ];
+  async function installApp() {
+    if (await promptInstall())
+      toast({
+        title: 'Bitbloom quedó instalada',
+        message: 'Ya la puedes abrir como cualquier app.',
+        tone: 'success',
+      });
+  }
 
   const CREDITS: { name: string; what: string; license: string; url: string }[] = [
     { name: 'Svelte', what: 'Interfaz reactiva', license: 'MIT', url: 'https://svelte.dev' },
     { name: 'CodeMirror 6', what: 'Editor de código', license: 'MIT', url: 'https://codemirror.net' },
     {
       name: 'YoWASP Clang',
-      what: 'Clang/LLVM compilado a WebAssembly',
+      what: 'Clang y LLVM compilados a WebAssembly',
       license: 'Apache-2.0 WITH LLVM-exception',
       url: 'https://yowasp.org',
     },
@@ -55,22 +45,10 @@
     { name: 'Lezer', what: 'Resaltado de sintaxis', license: 'MIT', url: 'https://lezer.codemirror.net' },
     { name: 'Phosphor Icons', what: 'Íconos', license: 'MIT', url: 'https://phosphoricons.com' },
     {
-      name: 'Bricolage Grotesque',
-      what: 'Tipografía de títulos',
+      name: 'Recursive',
+      what: 'Tipografía de títulos, texto y código',
       license: 'OFL-1.1',
-      url: 'https://github.com/ateliertriay/bricolage',
-    },
-    {
-      name: 'Atkinson Hyperlegible Next',
-      what: 'Tipografía de lectura',
-      license: 'OFL-1.1',
-      url: 'https://www.brailleinstitute.org/freefont/',
-    },
-    {
-      name: 'JetBrains Mono',
-      what: 'Tipografía de código',
-      license: 'OFL-1.1',
-      url: 'https://www.jetbrains.com/lp/mono/',
+      url: 'https://github.com/arrowtype/recursive',
     },
     {
       name: 'Monocraft',
@@ -79,12 +57,14 @@
       url: 'https://github.com/IdreesInc/Monocraft',
     },
     {
-      name: 'marked · js-yaml · idb-keyval',
+      name: 'marked, js-yaml e idb-keyval',
       what: 'Contenido y almacenamiento',
       license: 'MIT',
       url: 'https://github.com/markedjs/marked',
     },
   ];
+
+  const BITS = ['sky', 'sun', 'lime', 'tangerine', 'grape', 'sky'];
 </script>
 
 <div class="about">
@@ -96,48 +76,93 @@
       <div>
         <h1>Bitbloom</h1>
         <p class="tagline">Aprende C y Python, un bit a la vez.</p>
-        <p class="ver"><span>v{__APP_VERSION__}</span> compilada el {built}</p>
+        <p class="ver"><span>Versión {__APP_VERSION__}</span> compilada el {built}</p>
       </div>
     </header>
 
-    <section class="credit">
-      <span class="avatar" aria-hidden="true">D</span>
+    <section class="credit" aria-label="Créditos" data-pip-perch>
+      <span class="bits" aria-hidden="true">
+        {#each BITS as c, i (i)}<i class="b{i}" style="--c: var(--{c}); --cd: var(--{c}-deep)"></i>{/each}
+      </span>
+      <div class="mono" aria-hidden="true">
+        <Bloom value={1} max={1} size={112}><span class="d">D</span></Bloom>
+      </div>
       <div class="who">
-        <p class="eyebrow">Hecho por</p>
-        <strong>{AUTHOR}</strong>
-        <p class="muted">Estudiante de Ingeniería Civil Informática en la PUCV.</p>
+        <p class="by">Hecho por</p>
+        <strong class="name">{AUTHOR}</strong>
       </div>
       <div class="links">
-        <a href="https://github.com/{AUTHOR}" target="_blank" rel="noopener noreferrer">
+        <a class="toy c-sky" href="https://github.com/{AUTHOR}" target="_blank" rel="noopener noreferrer">
           <Icon name="github-logo" size={18} /> Perfil
         </a>
-        <a href={REPO} target="_blank" rel="noopener noreferrer">
+        <a class="toy c-sun" href={REPO} target="_blank" rel="noopener noreferrer">
           <Icon name="code" size={18} /> Código fuente
         </a>
-        <a href="{REPO}/issues/new/choose" target="_blank" rel="noopener noreferrer">
+        <a class="toy c-lime" href="{REPO}/issues/new/choose" target="_blank" rel="noopener noreferrer">
           <Icon name="chat-circle-dots" size={18} /> Sugerencias
         </a>
       </div>
     </section>
 
-    <section class="features">
-      {#each FEATURES as f (f.title)}
-        <article>
-          <span class="fi"><Icon name={f.icon} size={22} /></span>
-          <h3>{f.title}</h3>
-          <p class="muted">{f.text}</p>
-        </article>
-      {/each}
+    <section class="card">
+      <h2>Preguntas frecuentes</h2>
+      <dl class="faq">
+        <div class="c-lime">
+          <dt><span class="petal"><Icon name="download-simple" size={18} /></span>¿Se puede descargar?</dt>
+          <dd>
+            {#if install.installed}
+              Ya la tienes instalada: se abre en su propia ventana y funciona sin internet.
+            {:else}
+              Sí. Bitbloom se instala como una app desde el navegador, sin pasar por una tienda, y después
+              funciona sin internet.
+              {#if apple}
+                En iPhone o iPad, ábrela en Safari, toca Compartir y elige Agregar a inicio.
+              {:else}
+                En Chrome o Edge usa el botón de abajo o el ícono de instalar de la barra de direcciones; en
+                el celular, busca Instalar app en el menú del navegador.
+              {/if}
+              {#if install.available}
+                <span class="act">
+                  <Button size="sm" icon="download-simple" onclick={installApp}>Instalar Bitbloom</Button>
+                </span>
+              {/if}
+            {/if}
+          </dd>
+        </div>
+        <div class="c-sky">
+          <dt><span class="petal"><Icon name="cube" size={18} /></span>¿El código corre de verdad?</dt>
+          <dd>
+            Sí. C se compila con Clang y Python corre en CPython, los dos dentro de tu navegador gracias a
+            WebAssembly. Ningún servidor ve tu código.
+          </dd>
+        </div>
+        <div class="c-pink">
+          <dt><span class="petal"><Icon name="lock-simple" size={18} /></span>¿Dónde queda mi progreso?</dt>
+          <dd>
+            En este equipo. No hay cuentas: si cambias de computador, exporta tu progreso en Ajustes y cárgalo
+            en el otro.
+          </dd>
+        </div>
+        <div class="c-grape">
+          <dt>
+            <span class="petal"><Icon name="puzzle-piece" size={18} /></span>¿Van a llegar más lenguajes?
+          </dt>
+          <dd>
+            Esa es la idea. Cada lenguaje es un módulo con su contenido y su ejecutor, así que sumar uno no
+            toca el resto.
+          </dd>
+        </div>
+      </dl>
     </section>
 
     <section class="card">
       <h2>Lenguajes disponibles</h2>
       <ul class="langs">
         {#each languageOrder as l (l)}
-          <li>
-            <span class="badge" data-lang={l}>{languages[l].badge}</span><strong>
-              {languages[l].name}
-            </strong><span class="muted">{languages[l].runtimeLabel}</span>
+          <li class={l === 'c' ? 'c-sky' : 'c-sun'}>
+            <span class="badge">{languages[l].badge}</span>
+            <strong>{languages[l].name}</strong>
+            <span class="rt">{languages[l].runtimeLabel}</span>
           </li>
         {/each}
         <li class="soon"><span class="badge">+</span><strong>Más lenguajes próximamente…</strong></li>
@@ -165,7 +190,7 @@
     </section>
 
     <p class="foot">
-      Hecho en Valparaíso, Chile · {new Date().getFullYear()} ·
+      Hecho en Valparaíso, Chile, en {new Date().getFullYear()}.
       <a href={REPO} target="_blank" rel="noopener noreferrer">github.com/{AUTHOR}/bitbloom</a>
     </p>
   </div>
@@ -191,23 +216,25 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-weight: 600;
-    font-size: var(--text-sm);
+    font: 700 var(--text-sm) / 1 var(--font-display);
     color: var(--ink-3);
-    padding: 6px 8px;
+    padding: 8px 10px;
     border-radius: var(--r-sm);
   }
   .back:hover {
     color: var(--ink);
     background: var(--surface-2);
   }
+
   .hero {
     display: flex;
     align-items: center;
     gap: var(--sp-6);
   }
   h1 {
-    font-size: 56px;
+    font-size: var(--text-5xl);
+    font-weight: 900;
+    letter-spacing: -0.03em;
     line-height: 1;
   }
   .tagline {
@@ -216,174 +243,312 @@
     margin-top: 6px;
   }
   .ver {
-    margin-top: 10px;
-    font: 600 var(--text-xs) / 1 var(--font-mono);
+    margin-top: 12px;
+    font-size: var(--text-xs);
     color: var(--ink-3);
     display: flex;
     gap: 8px;
     align-items: center;
   }
   .ver span {
-    padding: 4px 8px;
+    padding: 5px 10px;
     border-radius: var(--r-pill);
-    background: var(--accent);
-    color: var(--accent-ink, #0b1015);
-    font-weight: 800;
+    background: var(--grape-soft);
+    color: var(--grape-text);
+    font: 800 var(--text-xs) / 1 var(--font-display);
   }
+
+  /* ---------- Credits: a pink sticker with the logo's petals scattered around ---------- */
   .credit {
-    display: flex;
+    --plum: var(--pink-ink);
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      'mono who'
+      'mono links';
+    column-gap: var(--sp-6);
+    row-gap: var(--sp-4);
     align-items: center;
-    gap: var(--sp-5);
-    padding: var(--sp-5);
+    padding: var(--sp-6) var(--sp-8) calc(var(--sp-6) + 4px) var(--sp-6);
     border-radius: var(--r-xl);
-    border: var(--bw) solid var(--outline);
-    background: var(--accent);
-    color: var(--accent-ink, #0b1015);
-    box-shadow: 0 6px 0 var(--shadow-hard);
-    flex-wrap: wrap;
+    background: var(--pink);
+    color: var(--plum);
+    box-shadow:
+      inset 0 0 0 2px color-mix(in oklab, var(--plum) 70%, transparent),
+      inset 0 -7px 0 var(--pink-deep);
   }
-  .avatar {
-    width: 64px;
-    height: 64px;
-    border-radius: 18px;
+
+  .bits i {
+    position: absolute;
+    z-index: -1;
+    width: var(--s, 56px);
+    height: var(--s, 56px);
+    border-radius: 32%;
+    background: var(--c);
+    box-shadow: 0 5px 0 var(--cd);
+    rotate: 45deg;
+    animation: drift 7s ease-in-out infinite alternate;
+  }
+  .b0 {
+    --s: 92px;
+    top: -38px;
+    right: 18%;
+  }
+  .b1 {
+    --s: 70px;
+    bottom: -30px;
+    right: -16px;
+    animation-delay: -2s;
+  }
+  .b2 {
+    --s: 34px;
+    top: 22px;
+    right: 6%;
+    animation-delay: -4s;
+  }
+  .b3 {
+    --s: 46px;
+    bottom: -18px;
+    left: 34%;
+    animation-delay: -1s;
+  }
+  .b4 {
+    --s: 26px;
+    top: 16px;
+    left: 42%;
+    animation-delay: -3s;
+  }
+  .b5 {
+    --s: 30px;
+    bottom: 30px;
+    right: 26%;
+    animation-delay: -5s;
+  }
+  @keyframes drift {
+    from {
+      translate: 0 0;
+      rotate: 38deg;
+    }
+    to {
+      translate: 0 -7px;
+      rotate: 54deg;
+    }
+  }
+
+  .mono {
+    grid-area: mono;
     display: grid;
     place-items: center;
-    background: #0b1015;
-    color: var(--accent);
-    font: 800 32px / 1 var(--font-display);
-    transform: rotate(-5deg);
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--plum) 16%, var(--pink));
+    animation: spin-in 900ms var(--ease-spring) both;
   }
+  .mono :global(.bloom) {
+    --stroke: var(--plum);
+  }
+  .mono :global(.line),
+  .mono :global(.center) {
+    stroke: var(--plum) !important;
+  }
+  .mono :global(.center) {
+    fill: #fff;
+  }
+  .d {
+    font: 900 26px / 1 var(--font-display);
+    color: var(--plum);
+  }
+  @keyframes spin-in {
+    from {
+      transform: rotate(-120deg) scale(0.5);
+      opacity: 0;
+    }
+  }
+
   .who {
-    flex: 1;
-    min-width: 200px;
+    grid-area: who;
+    align-self: end;
   }
-  .who .eyebrow,
-  .who .muted {
-    color: inherit;
-    opacity: 0.75;
+  .by {
+    font: 750 var(--text-md) / 1 var(--font-display);
+    opacity: 0.85;
+    margin-bottom: 6px;
   }
-  .who strong {
-    font: 800 var(--text-3xl) / 1.1 var(--font-display);
+  /* White face, plum outline and depth, and a sun echo behind. */
+  .name {
+    display: block;
+    font: 900 clamp(2.5rem, 7vw, 4.2rem) / 1 var(--font-display);
+    letter-spacing: -0.02em;
+    color: #fff;
+    text-shadow:
+      -2px -2px 0 var(--plum),
+      0 -2px 0 var(--plum),
+      2px -2px 0 var(--plum),
+      2px 0 0 var(--plum),
+      -2px 0 0 var(--plum),
+      -2px 2px 0 var(--plum),
+      0 2px 0 var(--plum),
+      2px 2px 0 var(--plum),
+      3px 4px 0 var(--plum),
+      4px 5px 0 var(--plum),
+      5px 6px 0 var(--plum),
+      9px 9px 0 var(--sun);
   }
+
   .links {
+    grid-area: links;
+    align-self: start;
     display: flex;
-    gap: 8px;
+    gap: 10px;
     flex-wrap: wrap;
   }
-  .links a {
+  .toy {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 8px 12px;
-    border-radius: var(--r-pill);
-    background: #0b1015;
-    color: #eef4f7;
-    font-weight: 700;
-    font-size: var(--text-sm);
+    gap: 7px;
+    padding: 10px 16px;
+    border-radius: 14px;
+    background: var(--petal);
+    color: var(--petal-ink);
+    font: 750 var(--text-sm) / 1 var(--font-display);
     text-decoration: none;
-    transition: transform var(--dur-1) var(--ease-out);
+    box-shadow:
+      inset 0 0 0 2px var(--plum),
+      0 4px 0 var(--plum);
+    transition:
+      transform var(--dur-1) var(--ease-out),
+      box-shadow var(--dur-1);
   }
-  .links a:hover {
+  .toy:hover {
     transform: translateY(-2px);
+    box-shadow:
+      inset 0 0 0 2px var(--plum),
+      0 6px 0 var(--plum);
   }
-  .features {
+  .toy:active {
+    transform: translateY(4px);
+    box-shadow: inset 0 0 0 2px var(--plum);
+  }
+
+  /* ---------- Cards ---------- */
+  .card {
+    padding: var(--sp-6);
+    border-radius: var(--r-lg);
+    background: var(--surface-1);
+    box-shadow: 0 0 0 var(--bw) var(--line);
+    display: grid;
+    gap: 14px;
+  }
+  h2 {
+    font-size: var(--text-xl);
+    font-weight: 850;
+  }
+
+  .faq {
+    margin: 0;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
   }
-  .features article {
+  .faq > div {
     padding: var(--sp-4);
-    border-radius: var(--r-lg);
-    border: var(--bw) solid var(--line);
-    background: var(--surface-1);
-    display: grid;
-    gap: 6px;
+    border-radius: 18px;
+    background: var(--petal-soft);
   }
-  .fi {
-    width: 40px;
-    height: 40px;
-    display: grid;
-    place-items: center;
-    border-radius: 12px;
-    background: var(--accent-soft);
-    color: var(--accent);
+  .faq > div:first-child {
+    grid-column: 1 / -1;
   }
-  h3 {
-    font-size: var(--text-md);
+  dt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font: 800 var(--text-lg) / 1.2 var(--font-display);
+    margin-bottom: 8px;
   }
-  .features .muted {
+  dt .petal {
+    width: 38px;
+    height: 38px;
+  }
+  dd {
+    margin: 0;
     font-size: var(--text-sm);
+    color: var(--ink-2);
   }
-  .card {
-    padding: var(--sp-5);
-    border-radius: var(--r-xl);
-    border: var(--bw) solid var(--line);
-    background: var(--surface-1);
-    box-shadow: 0 4px 0 var(--shadow-hard);
-    display: grid;
-    gap: 12px;
+  .act {
+    display: block;
+    margin-top: 12px;
   }
-  h2 {
-    font-size: var(--text-xl);
-  }
+
   .langs {
     list-style: none;
     padding: 0;
     margin: 0;
     display: grid;
-    gap: 8px;
+    gap: 10px;
   }
   .langs li {
     display: flex;
     align-items: center;
     gap: 12px;
   }
+  .langs strong {
+    font-family: var(--font-display);
+    font-weight: 800;
+  }
+  .rt {
+    margin-left: auto;
+    font-size: var(--text-xs);
+    color: var(--petal-text);
+    font-weight: 650;
+  }
   .langs .soon {
     color: var(--ink-3);
   }
-  .langs .muted {
-    margin-left: auto;
-    font: 600 var(--text-xs) / 1 var(--font-mono);
-  }
   .badge {
-    width: 32px;
-    height: 32px;
-    border-radius: 9px;
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
     display: grid;
     place-items: center;
-    font: 800 var(--text-sm) / 1 var(--font-mono);
-    background: var(--surface-3);
+    font: 900 var(--text-sm) / 1 var(--font-display);
+    background: var(--petal, var(--surface-3));
+    color: var(--petal-ink, var(--ink-2));
+    box-shadow: inset 0 -3px 0 var(--petal-deep, transparent);
   }
-  .badge[data-lang='c'] {
-    background: var(--sky);
-    color: #0b1015;
-  }
-  .badge[data-lang='python'] {
-    background: var(--sun);
-    color: #0b1015;
-  }
+
   .credits {
     list-style: none;
     padding: 0;
     margin: 0;
     display: grid;
-    gap: 2px;
   }
   .credits li {
     display: grid;
     grid-template-columns: 220px 1fr auto;
     gap: 12px;
-    padding: 8px 0;
+    padding: 9px 0;
     border-bottom: 1px solid var(--line);
     font-size: var(--text-sm);
     align-items: baseline;
   }
+  .credits li:last-child {
+    border-bottom: none;
+  }
   .credits a {
-    font-weight: 700;
+    font-family: var(--font-display);
+    font-weight: 750;
     color: var(--ink);
   }
+  .credits a:hover {
+    color: var(--accent-text);
+  }
   .lic {
-    font: 600 var(--text-2xs) / 1 var(--font-mono);
+    font-size: var(--text-2xs);
+    font-weight: 650;
     color: var(--ink-3);
   }
   .small {
@@ -395,8 +560,10 @@
     color: var(--ink-3);
   }
   .foot a {
-    color: var(--accent);
+    color: var(--pink-text);
+    font-weight: 650;
   }
+
   @media (max-width: 700px) {
     .hero {
       flex-direction: column;
@@ -405,12 +572,29 @@
     .ver {
       justify-content: center;
     }
-    .features {
+    .credit {
+      grid-template-columns: 1fr;
+      grid-template-areas: 'mono' 'who' 'links';
+      justify-items: center;
+      text-align: center;
+      padding: var(--sp-6) var(--sp-5);
+    }
+    .links {
+      justify-content: center;
+    }
+    .faq {
       grid-template-columns: 1fr;
     }
     .credits li {
       grid-template-columns: 1fr;
       gap: 2px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bits i,
+    .mono {
+      animation: none;
     }
   }
 </style>

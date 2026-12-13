@@ -235,9 +235,7 @@
     gap: 4px;
   }
   .lbl {
-    font: 700 var(--text-2xs) / 1.4 var(--font-mono);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    font: 750 var(--text-xs) / 1.4 var(--font-display);
     color: var(--ink-3);
     margin-top: 6px;
   }
@@ -273,20 +271,20 @@
     display: flex;
     gap: 14px;
     font-size: var(--text-2xs);
-    font-family: var(--font-mono);
+    font-family: var(--font-display);
   }
   .legend .del {
-    color: var(--pink);
+    color: var(--pink-text);
   }
   .legend .add {
-    color: var(--sky);
+    color: var(--sky-text);
   }
   .why {
     font-size: var(--text-sm);
     color: var(--ink-2);
   }
   .link {
-    color: var(--accent);
+    color: var(--accent-text);
     text-decoration: underline;
     font-weight: 700;
     margin-left: 4px;

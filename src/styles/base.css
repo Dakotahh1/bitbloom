@@ -14,11 +14,12 @@ body {
   margin: 0;
   min-height: 100dvh;
   background-color: var(--bg);
-  background-image: radial-gradient(var(--bg-dots) 1px, transparent 1.2px);
-  background-size: 22px 22px;
+  background-image: var(--bg-texture);
+  background-size: 180px 180px;
   color: var(--ink);
   font-family: var(--font-body);
   font-size: var(--text-md);
+  font-weight: 420;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -34,9 +35,9 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.015em;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.012em;
   margin: 0;
   text-wrap: balance;
 }
@@ -44,6 +45,11 @@ h4 {
 p {
   margin: 0;
   text-wrap: pretty;
+}
+
+b,
+strong {
+  font-weight: 700;
 }
 
 a {
@@ -126,12 +132,11 @@ svg {
   border: 0;
 }
 
+/* A quiet caption above or under a heading: sentence case, the reading font, no tracking. */
 .eyebrow {
-  font-family: var(--font-mono);
-  font-size: var(--text-2xs);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--ink-3);
 }
 
@@ -154,14 +159,117 @@ svg {
 
 kbd {
   display: inline-block;
-  padding: 0 0.4em;
-  border: 1px solid var(--line-strong);
-  border-bottom-width: 3px;
-  border-radius: 6px;
+  padding: 0 0.45em;
+  border-radius: 7px;
   font-size: 0.8em;
   line-height: 1.6;
   background: var(--surface-2);
   color: var(--ink-2);
+  box-shadow:
+    inset 0 0 0 1px var(--line-strong),
+    0 2px 0 var(--line-strong);
+}
+
+/*
+ * Petal badge: an icon on a rounded diamond, the shape of the logo's petals.
+ * Set --petal (fill), --petal-deep (base) and --petal-ink (icon) on the element.
+ */
+/* Takes its colors from the nearest petal family (.c-sky, .c-sun...), or the world's accent. */
+.petal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  color: var(--petal-ink, var(--accent-ink));
+  isolation: isolate;
+}
+
+.petal::before {
+  content: '';
+  position: absolute;
+  inset: 14%;
+  z-index: -1;
+  border-radius: 32%;
+  background: var(--petal, var(--accent));
+  box-shadow: 0 var(--base-sm) 0 var(--petal-deep, var(--accent-deep));
+  transform: rotate(45deg);
+  transition: transform var(--dur-3) var(--ease-spring);
+}
+
+/* Petal families for badges, cards and chips. */
+.c-lime {
+  --petal: var(--lime);
+  --petal-deep: var(--lime-deep);
+  --petal-ink: var(--lime-ink);
+  --petal-text: var(--lime-text);
+  --petal-soft: var(--lime-soft);
+  --petal-line: var(--lime-line);
+}
+.c-sky {
+  --petal: var(--sky);
+  --petal-deep: var(--sky-deep);
+  --petal-ink: var(--sky-ink);
+  --petal-text: var(--sky-text);
+  --petal-soft: var(--sky-soft);
+  --petal-line: var(--sky-line);
+}
+.c-sun {
+  --petal: var(--sun);
+  --petal-deep: var(--sun-deep);
+  --petal-ink: var(--sun-ink);
+  --petal-text: var(--sun-text);
+  --petal-soft: var(--sun-soft);
+  --petal-line: var(--sun-line);
+}
+.c-tangerine {
+  --petal: var(--tangerine);
+  --petal-deep: var(--tangerine-deep);
+  --petal-ink: var(--tangerine-ink);
+  --petal-text: var(--tangerine-text);
+  --petal-soft: var(--tangerine-soft);
+  --petal-line: var(--tangerine-line);
+}
+.c-pink {
+  --petal: var(--pink);
+  --petal-deep: var(--pink-deep);
+  --petal-ink: var(--pink-ink);
+  --petal-text: var(--pink-text);
+  --petal-soft: var(--pink-soft);
+  --petal-line: var(--pink-line);
+}
+.c-grape {
+  --petal: var(--grape);
+  --petal-deep: var(--grape-deep);
+  --petal-ink: var(--grape-ink);
+  --petal-text: var(--grape-text);
+  --petal-soft: var(--grape-soft);
+  --petal-line: var(--grape-line);
+}
+.c-accent {
+  --petal: var(--accent);
+  --petal-deep: var(--accent-deep);
+  --petal-ink: var(--accent-ink);
+  --petal-text: var(--accent-text);
+  --petal-soft: var(--accent-soft);
+  --petal-line: var(--accent-line);
+}
+
+/*
+ * Scalloped bottom edge: a row of round bumps, like petals side by side.
+ * Used only on big moments (hero blocks, credits, celebrations).
+ */
+.scallop-b {
+  padding-bottom: calc(var(--scallop) * 2);
+  -webkit-mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--scallop)) no-repeat,
+    radial-gradient(circle var(--scallop) at 50% 0, #000 98%, #0000 101%) bottom left /
+      calc(var(--scallop) * 2) var(--scallop) repeat-x;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--scallop)) no-repeat,
+    radial-gradient(circle var(--scallop) at 50% 0, #000 98%, #0000 101%) bottom left /
+      calc(var(--scallop) * 2) var(--scallop) repeat-x;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -173,14 +281,14 @@ kbd {
   }
 }
 
-/* View transitions between sections. Clicks pass through while a transition runs. */
+/* View transitions between sections: a short crossfade. Clicks pass through meanwhile. */
 ::view-transition {
   pointer-events: none;
 }
 
 ::view-transition-old(main-view),
 ::view-transition-new(main-view) {
-  animation-duration: var(--dur-3);
+  animation-duration: var(--dur-2);
   animation-timing-function: var(--ease-out);
 }
 
@@ -195,13 +303,76 @@ kbd {
 @keyframes vt-out {
   to {
     opacity: 0;
-    transform: translateY(-6px) scale(0.995);
   }
 }
 
 @keyframes vt-in {
   from {
     opacity: 0;
-    transform: translateY(10px) scale(0.995);
+    transform: scale(0.996);
   }
+}
+
+/* Sliders: a soft track and a round key in the world's accent. */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 24px;
+  background: transparent;
+  cursor: pointer;
+}
+input[type='range']::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 8px;
+  background: var(--surface-3);
+}
+input[type='range']::-moz-range-track {
+  height: 8px;
+  border-radius: 8px;
+  background: var(--surface-3);
+}
+input[type='range']::-moz-range-progress {
+  height: 8px;
+  border-radius: 8px;
+  background: var(--accent);
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow:
+    inset 0 -3px 0 var(--accent-deep),
+    0 0 0 3px var(--surface-1);
+  transition: transform var(--dur-1) var(--ease-out);
+}
+input[type='range']::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow:
+    inset 0 -3px 0 var(--accent-deep),
+    0 0 0 3px var(--surface-1);
+}
+input[type='range']:active::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+input[type='range']:focus-visible {
+  outline: none;
+}
+input[type='range']:focus-visible::-webkit-slider-thumb {
+  box-shadow:
+    inset 0 -3px 0 var(--accent-deep),
+    0 0 0 3px var(--surface-1),
+    0 0 0 6px var(--accent-line);
+}
+input[type='range']:focus-visible::-moz-range-thumb {
+  box-shadow:
+    inset 0 -3px 0 var(--accent-deep),
+    0 0 0 3px var(--surface-1),
+    0 0 0 6px var(--accent-line);
 }

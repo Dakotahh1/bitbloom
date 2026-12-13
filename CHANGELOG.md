@@ -6,6 +6,37 @@ Todos los cambios relevantes del proyecto se registran aquí. El formato sigue
 
 ## [Sin publicar]
 
+## [1.1.0] - 2026-12-12
+
+Bitbloom cambia de cara: nueva identidad visual, una voz nueva para Pip y Pip paseando por la pantalla.
+
+### Cambiado
+
+- Nueva identidad visual: cada sección y cada juego toma uno de seis colores (lima, cielo, sol, mandarina,
+  rosa y uva) en varias tonalidades, con superficies planas y botones que se apoyan en una base de su mismo
+  color.
+- La tipografía pasa a ser Recursive, servida desde la propia app, en lugar de tres familias distintas.
+- Los títulos de sección son insignias de color en lugar de etiquetas en mayúsculas.
+- Los créditos de Acerca de son más llamativos y muestran solo el perfil del autor.
+- La voz de Pip canta una nota suave por sílaba, con una melodía que sigue la frase y su ánimo. Sus picos
+  quedan entre 7 y 16 dB más bajos y casi no tiene agudos ásperos.
+- Los sonidos de error y de cuenta regresiva son más suaves.
+- La acción de GitHub que prepara Node pasa a la versión 7.
+
+### Agregado
+
+- Botón "Instalar Bitbloom" en Acerca de, para instalarla como app y usarla sin conexión.
+- Tres timbres para la voz de Pip: Burbuja, Campanita y Silbido. El tono, la velocidad y la personalidad
+  se mantienen.
+- Pip pasea por la pantalla: camina por el borde inferior, se sube a las tarjetas, se asoma por los bordes,
+  se deja arrastrar y lanzar, da una voltereta con pétalos al celebrar y hace gestos pequeños mientras
+  espera. Se apaga con "Pasear por la pantalla" en Ajustes, y desde su menú se le puede pedir que dé una
+  vuelta.
+
+### Corregido
+
+- Los números de línea del editor tienen un contraste de al menos 4,5:1 en ambos temas.
+
 ## [1.0.1] - 2026-12-12
 
 Versión de mantenimiento: la app funciona igual.
@@ -46,6 +77,7 @@ Primera versión pública.
 - Aplicación instalable que funciona sin conexión, con aviso cuando hay una versión nueva.
 - La interfaz carga unos 84 kB comprimidos al inicio; el resto se descarga a medida que se usa.
 
-[Sin publicar]: https://github.com/Dakotahh1/bitbloom/compare/v1.0.1...HEAD
+[Sin publicar]: https://github.com/Dakotahh1/bitbloom/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/Dakotahh1/bitbloom/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/Dakotahh1/bitbloom/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/Dakotahh1/bitbloom/releases/tag/v1.0.0

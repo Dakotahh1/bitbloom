@@ -8,7 +8,7 @@ import { levelFromXp, stageForLevel, STAGES } from '$lib/gamification/levels';
 import { ACHIEVEMENTS } from '$lib/gamification/achievements';
 import { dayKey, daysBetween } from '$lib/gamification/dates';
 import type { Mood } from './looks';
-import { charDelay, speak, stopVoice } from './voice';
+import { speak, stopVoice, typing } from './voice';
 import * as P from './phrases';
 
 interface Line {
@@ -18,6 +18,8 @@ interface Line {
 }
 
 export const companion = $state({
+  /** Grows with every new line, so the same text said twice still restarts the typing. */
+  line: 0,
   text: '',
   mood: 'idle' as Mood,
   talking: false,
@@ -67,13 +69,12 @@ function show(line: Line) {
   clearTimeout(moodTimer);
   current = line;
   companion.sleeping = false;
+  companion.line += 1;
   companion.text = line.text;
   companion.mood = line.mood;
   companion.visible = true;
   companion.talking = true;
-  const spoken = speak(line.text);
-  const typing = line.text.length * charDelay();
-  const dur = Math.max(spoken, typing);
+  const dur = Math.max(speak(line.text, line.mood), typing(line.text).total);
   talkTimer = setTimeout(() => {
     companion.talking = false;
     moodTimer = setTimeout(() => (companion.mood = 'idle'), 2500);

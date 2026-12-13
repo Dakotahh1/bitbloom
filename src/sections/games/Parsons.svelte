@@ -193,7 +193,7 @@
             <p class="ok">
               <Icon name="check-circle" size={18} /> ¡Correcto{tries === 1 ? ' al primer intento' : ''}!
             </p>
-            <Button variant="primary" iconRight="arrow-right" onclick={next}>
+            <Button variant="primary" iconRight="caret-right" onclick={next}>
               {index + 1 >= deck.length ? 'Ver resultado' : 'Siguiente'}
             </Button>
           {:else}
@@ -242,10 +242,8 @@
     border-color: var(--success);
   }
   h3 {
-    font: 700 var(--text-2xs) / 1 var(--font-mono);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-3);
+    font: 800 var(--text-sm) / 1 var(--font-display);
+    color: var(--ink-2);
     margin-bottom: 10px;
   }
   .bank,
@@ -263,8 +261,10 @@
     border-radius: var(--r-sm);
   }
   .ans li.wrong .piece {
-    border-color: var(--danger);
-    background: color-mix(in oklab, var(--danger) 12%, var(--surface-1));
+    background: var(--pink-soft);
+    box-shadow:
+      inset 0 0 0 2px var(--pink),
+      0 3px 0 var(--pink-deep);
   }
   .ln {
     width: 22px;
@@ -277,21 +277,24 @@
     width: 100%;
     text-align: left;
     padding: 7px 10px;
-    border-radius: var(--r-sm);
-    border: var(--bw) solid var(--line);
+    border-radius: 10px;
     background: var(--surface-1);
     font-family: var(--font-code);
     font-size: var(--text-sm);
     white-space: pre;
     overflow: hidden;
-    box-shadow: 0 2px 0 var(--shadow-hard);
+    box-shadow:
+      inset 0 0 0 var(--bw) var(--line),
+      0 3px 0 var(--line);
     transition:
       transform var(--dur-1) var(--ease-out),
-      border-color var(--dur-1);
+      box-shadow var(--dur-1);
   }
   .piece:hover {
     transform: translateY(-1px);
-    border-color: var(--line-strong);
+    box-shadow:
+      inset 0 0 0 var(--bw) var(--line-strong),
+      0 4px 0 var(--line-strong);
   }
   .arrows {
     display: flex;

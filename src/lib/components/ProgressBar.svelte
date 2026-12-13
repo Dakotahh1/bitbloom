@@ -31,7 +31,6 @@
     border-radius: var(--r-pill);
     background: var(--surface-3);
     overflow: hidden;
-    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--line-strong) 50%, transparent);
   }
 
   .fill {
@@ -39,11 +38,12 @@
     height: 100%;
     border-radius: inherit;
     background: var(--f);
-    box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.18);
+    box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.35);
     transition: width var(--dur-4) var(--ease-spring);
   }
 
-  .lime {
+  .lime,
+  .success {
     --f: var(--lime);
   }
   .sun {
@@ -55,12 +55,9 @@
   .pink {
     --f: var(--pink);
   }
-  .success {
-    --f: var(--success);
-  }
 
   .striped {
-    background-image: repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.22) 0 8px, transparent 8px 16px);
+    background-image: repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.25) 0 8px, transparent 8px 16px);
     background-color: var(--f);
     background-size: 22px 22px;
     animation: slide 1s linear infinite;

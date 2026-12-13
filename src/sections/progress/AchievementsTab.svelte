@@ -1,7 +1,7 @@
 <script lang="ts">
   import Icon from '$lib/components/Icon.svelte';
   import Pip from '$lib/companion/Pip.svelte';
-  import { ACHIEVEMENTS, TIER_COLOR, type Tier } from '$lib/gamification/achievements';
+  import { ACHIEVEMENTS, TIER_PETAL, type Tier } from '$lib/gamification/achievements';
   import { UNLOCKS, type Unlock } from '$lib/gamification/rewards';
   import { progress } from '$lib/state/progress.svelte';
   import { settings, type ThemeId } from '$lib/state/settings.svelte';
@@ -63,7 +63,9 @@
       </div>
       <div class="filters" role="group" aria-label="Filtrar por nivel">
         {#each ['todos', 'bronce', 'plata', 'oro'] as f (f)}
-          <button class:on={filter === f} onclick={() => (filter = f as typeof filter)}>{f}</button>
+          <button class:on={filter === f} onclick={() => (filter = f as typeof filter)}>
+            {f.charAt(0).toUpperCase() + f.slice(1)}
+          </button>
         {/each}
       </div>
     </header>
@@ -71,12 +73,12 @@
     <ul class="grid">
       {#each list as { a, at } (a.id)}
         {@const hidden = a.secret && !at}
-        <li class="ach" class:got={!!at} style="--tier: {TIER_COLOR[a.tier]}">
+        <li class="ach c-{TIER_PETAL[a.tier]}" class:got={!!at}>
           <span class="medal"><Icon name={hidden ? 'question' : a.icon} size={24} /></span>
           <span class="txt">
             <strong>{hidden ? 'Logro secreto' : a.title}</strong>
             <span class="muted">{hidden ? 'Sigue explorando para descubrirlo.' : a.description}</span>
-            {#if at}<span class="date">{fmt(at)}</span>{:else}<span class="tier">{a.tier}</span>{/if}
+            {#if at}<span class="date">{fmt(at)}</span>{:else}<span class="tier">Logro de {a.tier}</span>{/if}
           </span>
         </li>
       {/each}
@@ -140,10 +142,9 @@
   }
   .card {
     background: var(--surface-1);
-    border: var(--bw) solid var(--line);
-    border-radius: var(--r-xl);
+    border-radius: var(--r-lg);
     padding: var(--sp-5);
-    box-shadow: 0 4px 0 var(--shadow-hard);
+    box-shadow: 0 0 0 var(--bw) var(--line);
   }
   .card header {
     display: flex;
@@ -164,18 +165,16 @@
     gap: 4px;
   }
   .filters button {
-    padding: 6px 12px;
+    padding: 7px 13px;
     border-radius: var(--r-pill);
-    font-size: var(--text-xs);
-    font-weight: 700;
-    text-transform: capitalize;
+    font: 750 var(--text-xs) / 1 var(--font-display);
     color: var(--ink-2);
-    border: 1.5px solid var(--line);
+    background: var(--surface-2);
   }
   .filters button.on {
-    background: var(--accent);
-    color: var(--accent-ink, #0b1015);
-    border-color: var(--outline);
+    background: var(--pink);
+    color: var(--pink-ink);
+    box-shadow: inset 0 -2px 0 var(--pink-deep);
   }
   .bar {
     height: 8px;
@@ -187,7 +186,8 @@
   .bar span {
     display: block;
     height: 100%;
-    background: linear-gradient(90deg, var(--tangerine), var(--sun));
+    border-radius: inherit;
+    background: var(--pink);
   }
   .grid {
     list-style: none;
@@ -201,32 +201,37 @@
     display: flex;
     gap: 12px;
     padding: 12px;
-    border-radius: var(--r-md);
-    border: var(--bw) dashed var(--line);
-    opacity: 0.75;
+    border-radius: 16px;
+    background: var(--surface-2);
   }
   .ach.got {
-    border-style: solid;
-    border-color: color-mix(in oklab, var(--tier) 60%, var(--line));
-    background: color-mix(in oklab, var(--tier) 7%, transparent);
-    opacity: 1;
+    background: var(--petal-soft);
   }
   .medal {
+    position: relative;
     flex: none;
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
+    width: 50px;
+    height: 50px;
     display: grid;
     place-items: center;
-    background: var(--surface-3);
     color: var(--ink-3);
-    border: 2.5px solid var(--line-strong);
+    isolation: isolate;
+  }
+  .medal::before {
+    content: '';
+    position: absolute;
+    inset: 13%;
+    z-index: -1;
+    border-radius: 30%;
+    background: var(--surface-3);
+    transform: rotate(45deg);
   }
   .got .medal {
-    background: var(--tier);
-    color: #0b1015;
-    border-color: var(--outline);
-    box-shadow: inset 0 -5px 0 rgb(0 0 0 / 0.15);
+    color: var(--petal-ink);
+  }
+  .got .medal::before {
+    background: var(--petal);
+    box-shadow: 0 var(--base-sm) 0 var(--petal-deep);
   }
   .txt {
     display: grid;
@@ -235,25 +240,23 @@
   }
   .txt strong {
     font-family: var(--font-display);
+    font-weight: 800;
   }
   .txt .muted {
     font-size: var(--text-xs);
   }
   .date,
   .tier {
-    font: 600 var(--text-2xs) / 1.4 var(--font-mono);
+    font: 650 var(--text-2xs) / 1.4 var(--font-body);
     color: var(--ink-3);
-    text-transform: uppercase;
   }
   .got .date {
-    color: var(--tier);
+    color: var(--petal-text);
   }
   .group {
-    font: 700 var(--text-2xs) / 1 var(--font-mono);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-3);
-    margin: var(--sp-4) 0 10px;
+    font: 800 var(--text-md) / 1 var(--font-display);
+    color: var(--ink-2);
+    margin: var(--sp-5) 0 12px;
   }
   .unlocks {
     display: grid;
@@ -265,21 +268,23 @@
     justify-items: center;
     gap: 4px;
     padding: 12px 8px 10px;
-    border-radius: var(--r-md);
-    border: var(--bw) solid var(--line);
+    border-radius: 16px;
     background: var(--surface-2);
     text-align: center;
+    box-shadow: 0 var(--base-sm) 0 var(--line);
     transition:
       transform var(--dur-1) var(--ease-out),
-      border-color var(--dur-1);
+      box-shadow var(--dur-1);
   }
   .unlock:hover {
     transform: translateY(-2px);
-    border-color: var(--line-strong);
+    box-shadow: 0 calc(var(--base-sm) + 2px) 0 var(--line-strong);
   }
   .unlock.active {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-soft);
+    background: var(--pink-soft);
+    box-shadow:
+      inset 0 0 0 2px var(--pink),
+      0 var(--base-sm) 0 var(--pink-deep);
   }
   .preview {
     position: relative;
@@ -300,16 +305,16 @@
     place-items: center;
     border-radius: 50%;
     background: var(--surface-1);
-    border: 2px solid var(--line-strong);
+    box-shadow: 0 0 0 2px var(--line-strong);
     color: var(--ink-2);
   }
   .swatch {
     display: flex;
     width: 64px;
     height: 44px;
-    border-radius: 10px;
+    border-radius: 12px;
     overflow: hidden;
-    border: 2px solid var(--outline);
+    border: 2px solid color-mix(in oklab, var(--ink) 25%, transparent);
   }
   .swatch span {
     flex: 1;
@@ -326,7 +331,7 @@
     line-height: 1.3;
   }
   .active .how {
-    color: var(--accent);
-    font-weight: 700;
+    color: var(--pink-text);
+    font-weight: 750;
   }
 </style>

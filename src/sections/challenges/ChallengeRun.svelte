@@ -83,7 +83,7 @@
   }
 </script>
 
-<div class="run">
+<div class="run" data-pip-calm>
   <header class="bar">
     <div class="name">
       <span class="kind">{KIND[challenge.kind]}</span>
@@ -182,10 +182,8 @@
     flex: none;
   }
   .kind {
-    font: 700 var(--text-2xs) / 1 var(--font-mono);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--sun);
+    font: 750 var(--text-sm) / 1 var(--font-display);
+    color: var(--sun-text);
   }
   .name strong {
     font: 800 var(--text-md) / 1.2 var(--font-display);
@@ -228,12 +226,12 @@
     border-radius: 50%;
     display: grid;
     place-items: center;
-    font: 800 var(--text-xs) / 1 var(--font-mono);
+    font: 800 var(--text-xs) / 1 var(--font-display);
     background: var(--surface-3);
   }
   .done .n {
-    background: var(--success);
-    color: #0b1015;
+    background: var(--lime);
+    color: var(--lime-ink);
   }
   .t {
     overflow: hidden;
@@ -244,19 +242,19 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 6px 12px;
+    padding: 7px 13px;
     border-radius: var(--r-pill);
-    border: var(--bw) solid var(--line-strong);
-    font: 800 var(--text-md) / 1 var(--font-mono);
+    background: var(--surface-2);
+    font: 800 var(--text-md) / 1 var(--font-display);
     font-variant-numeric: tabular-nums;
   }
   .clock.warn {
-    color: var(--sun);
-    border-color: var(--sun);
+    color: var(--sun-ink);
+    background: var(--sun);
   }
   .clock.crit {
-    color: var(--danger);
-    border-color: var(--danger);
+    color: var(--pink-ink);
+    background: var(--pink);
     animation: pulse 0.6s ease-in-out infinite alternate;
   }
   @keyframes pulse {

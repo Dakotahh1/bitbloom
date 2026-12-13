@@ -111,7 +111,7 @@
   onrestart={start}
 >
   {#snippet summary()}
-    <p class="muted">{right} correctas · {wrong} incorrectas</p>
+    <p class="muted">{right} correctas y {wrong} incorrectas</p>
   {/snippet}
   {#if card}
     {#key card.id}
@@ -171,18 +171,21 @@
     align-items: flex-start;
     gap: 12px;
     padding: 12px 14px;
-    border-radius: var(--r-md);
-    border: var(--bw) solid var(--line);
+    border-radius: 16px;
     background: var(--surface-1);
     text-align: left;
-    box-shadow: 0 3px 0 var(--shadow-hard);
+    box-shadow:
+      inset 0 0 0 var(--bw) var(--line),
+      0 var(--base-sm) 0 var(--line);
     transition:
       transform var(--dur-1) var(--ease-out),
-      border-color var(--dur-1);
+      box-shadow var(--dur-1);
   }
   .opt:hover:not(:disabled) {
     transform: translateY(-2px);
-    border-color: var(--line-strong);
+    box-shadow:
+      inset 0 0 0 var(--bw) var(--sky-line),
+      0 calc(var(--base-sm) + 2px) 0 var(--sky-line);
   }
   .opt pre {
     margin: 0;
@@ -198,24 +201,28 @@
     border-radius: 7px;
     display: grid;
     place-items: center;
-    font: 800 var(--text-xs) / 1 var(--font-mono);
+    font: 800 var(--text-xs) / 1 var(--font-display);
     background: var(--surface-3);
   }
   .opt.right {
-    border-color: var(--success);
-    background: color-mix(in oklab, var(--success) 16%, var(--surface-1));
+    background: var(--lime-soft);
+    box-shadow:
+      inset 0 0 0 2px var(--lime),
+      0 var(--base-sm) 0 var(--lime-deep);
     animation: bump 0.3s var(--ease-spring);
   }
   .opt.wrong {
-    border-color: var(--danger);
-    background: color-mix(in oklab, var(--danger) 14%, var(--surface-1));
+    background: var(--pink-soft);
+    box-shadow:
+      inset 0 0 0 2px var(--pink),
+      0 var(--base-sm) 0 var(--pink-deep);
     animation: shake 0.35s;
   }
   .explain {
     padding: 10px 14px;
-    border-radius: var(--r-md);
-    border-left: 4px solid var(--sky);
-    background: var(--surface-2);
+    border-radius: 14px;
+    background: var(--sky-soft);
+    box-shadow: inset 0 0 0 var(--bw) var(--sky-line);
     font-size: var(--text-sm);
   }
   @keyframes bump {
