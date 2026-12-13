@@ -228,6 +228,62 @@ for (const lang of LANGS) {
   }
 }
 
+// Tour: every example prints exactly what the app shows, and an empty blank fails with the
+// error the app shows.
+if (!only || only === 'tour') {
+  const tour = JSON.parse(readFileSync(join(root, 'src/sections/tour/examples.json'), 'utf8'));
+  const fill = (code, key, value) => code.replaceAll(`{{${key}}}`, value);
+  const same = (where, got, want) => {
+    if (normalize(got) !== normalize(want))
+      fail(where, `la salida no coincide\n    esperada: ${JSON.stringify(want)}\n    salida:   ${JSON.stringify(got)}`);
+  };
+  const failsWith = async (where, lang, code, message) => {
+    const r = await runOne(lang, code, { input: '1\n' });
+    if (!r.failed) fail(where, 'debía fallar y terminó bien');
+    else if (!String(r.error ?? r.stderr).includes(message))
+      fail(where, `el error no coincide\n    esperado: ${message}\n    error:    ${String(r.error).slice(0, 300)}`);
+  };
+
+  for (const lang of LANGS) {
+    const intro = tour.intro[lang];
+    checked++;
+    const r0 = await runOne(lang, intro.code, { input: '' });
+    if (r0.failed) fail(`tour/intro/${lang}`, String(r0.error).slice(0, 300));
+    else same(`tour/intro/${lang}`, r0.stdout, intro.output);
+
+    const learn = tour.learn[lang];
+    for (const v of [learn.sample, '0', '7', '150']) {
+      checked++;
+      const r = await runOne(lang, fill(learn.code, 'v', v), { input: '' });
+      if (r.failed) fail(`tour/learn/${lang} (${v})`, String(r.error).slice(0, 300));
+      else same(`tour/learn/${lang} (${v})`, r.stdout, fill(learn.output, 'v', v));
+    }
+    checked++;
+    await failsWith(`tour/learn/${lang} (vacío)`, lang, fill(learn.code, 'v', ''), learn.error);
+
+    const practice = tour.practice[lang];
+    // The tour shows n * k for whatever k you type, so check a wrong k too.
+    for (const k of [practice.answer, '3']) {
+      for (const [n, expected] of practice.tests) {
+        checked++;
+        const r = await runOne(lang, fill(practice.code, 'k', k), { input: `${n}\n` });
+        const want = k === practice.answer ? expected : n * Number(k);
+        if (r.failed) fail(`tour/practice/${lang} (k=${k}, n=${n})`, String(r.error).slice(0, 300));
+        else same(`tour/practice/${lang} (k=${k}, n=${n})`, r.stdout, String(want));
+      }
+    }
+    checked++;
+    await failsWith(`tour/practice/${lang} (vacío)`, lang, fill(practice.code, 'k', ''), practice.error);
+
+    const game = tour.game[lang];
+    checked++;
+    if (new Set(game.options).size !== game.options.length) fail(`tour/game/${lang}`, 'hay opciones repetidas');
+    const rg = await runOne(lang, game.code, { input: '' });
+    if (rg.failed) fail(`tour/game/${lang}`, String(rg.error).slice(0, 300));
+    else same(`tour/game/${lang}`, rg.stdout, game.options[game.answer]);
+  }
+}
+
 const secs = ((Date.now() - t0) / 1000).toFixed(1);
 console.log(
   `[content] ${checked} tests revisados en ${secs}s, ${failures} fallas, ${warnings} avisos${FILL ? `, ${filled} salidas escritas` : ''}`,

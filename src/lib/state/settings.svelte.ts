@@ -53,6 +53,8 @@ export interface Settings {
   profile: {
     name: string;
     onboarded: boolean;
+    /** Saw the guided tour, or chose to skip it. */
+    toured: boolean;
     createdAt: string;
   };
 }
@@ -99,6 +101,7 @@ export const defaultSettings = (): Settings => ({
   profile: {
     name: '',
     onboarded: false,
+    toured: false,
     createdAt: new Date().toISOString(),
   },
 });

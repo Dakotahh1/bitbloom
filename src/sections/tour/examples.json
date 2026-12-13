@@ -1,0 +1,63 @@
+{
+  "_": "Programas del recorrido. scripts/content/validate.mjs los ejecuta con los compiladores reales y comprueba cada salida y cada error que muestra la app.",
+  "intro": {
+    "c": {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Hola, mundo\\n\");\n    return 0;\n}",
+      "output": "Hola, mundo"
+    },
+    "python": {
+      "code": "print(\"Hola, mundo\")",
+      "output": "Hola, mundo"
+    }
+  },
+  "learn": {
+    "c": {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int edad = {{v}};\n    printf(\"Tengo %d años\\n\", edad);\n    return 0;\n}",
+      "output": "Tengo {{v}} años",
+      "sample": "19",
+      "error": "main.c:4:16: error: expected expression"
+    },
+    "python": {
+      "code": "edad = {{v}}\nprint(\"Tengo\", edad, \"años\")",
+      "output": "Tengo {{v}} años",
+      "sample": "19",
+      "error": "SyntaxError: invalid syntax"
+    }
+  },
+  "practice": {
+    "c": {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n    printf(\"%d\\n\", n * {{k}});\n    return 0;\n}",
+      "answer": "2",
+      "tests": [
+        [3, 6],
+        [5, 10],
+        [0, 0]
+      ],
+      "error": "main.c:6:24: error: expected expression"
+    },
+    "python": {
+      "code": "n = int(input())\nprint(n * {{k}})",
+      "answer": "2",
+      "tests": [
+        [3, 6],
+        [5, 10],
+        [0, 0]
+      ],
+      "error": "SyntaxError: invalid syntax"
+    }
+  },
+  "game": {
+    "c": {
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int puntos = 10;\n    puntos = puntos * 2 + 1;\n    printf(\"%d\\n\", puntos);\n    return 0;\n}",
+      "options": ["21", "30", "12"],
+      "answer": 0,
+      "explain": "Primero se multiplica y después se suma: 10 * 2 + 1 da 21."
+    },
+    "python": {
+      "code": "puntos = 10\npuntos = puntos * 2 + 1\nprint(puntos)",
+      "options": ["21", "30", "12"],
+      "answer": 0,
+      "explain": "Primero se multiplica y después se suma: 10 * 2 + 1 da 21."
+    }
+  }
+}
