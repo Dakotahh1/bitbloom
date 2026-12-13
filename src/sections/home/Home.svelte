@@ -1,23 +1,19 @@
 <script lang="ts">
-  // Personal dashboard: what to do next, today's goal, the week and the agenda.
-  // Navigation lives in the rail; this page only shows things that are about *you*.
+  // Personal dashboard, kept short on purpose: what to do next, today's goal and, when
+  // something is coming, the agenda. Stats, the week and achievements live in Progreso.
   import Icon from '$lib/components/Icon.svelte';
-  import Button from '$lib/components/Button.svelte';
   import Bloom from '$lib/components/Bloom.svelte';
-  import Difficulty from '$lib/components/Difficulty.svelte';
   import Ticket from '$lib/components/Ticket.svelte';
   import Pip from '$lib/companion/Pip.svelte';
   import type { Difficulty as Level, LangId } from '$lib/content/types';
   import { courses, loadCourse } from '$lib/content/loader.svelte';
-  import { languages, languageOrder, comingSoon } from '$lib/languages/registry';
-  import { go, nav, openExercise, openLesson, setLang } from '$lib/state/nav.svelte';
-  import { progress, solvedCount } from '$lib/state/progress.svelte';
+  import { languages } from '$lib/languages/registry';
+  import { go, nav, openExercise, openLesson } from '$lib/state/nav.svelte';
+  import { progress } from '$lib/state/progress.svelte';
   import { settings } from '$lib/state/settings.svelte';
   import { dueReviews } from '$lib/gamification/engine.svelte';
   import { levelInfo, STAGES, stageForLevel } from '$lib/gamification/levels';
-  import { visibleStreak } from '$lib/gamification/streak';
-  import { addDays, dayKey, daysBetween, parseDay } from '$lib/gamification/dates';
-  import { ACHIEVEMENTS } from '$lib/gamification/achievements';
+  import { dayKey, daysBetween, parseDay } from '$lib/gamification/dates';
   import type { AccessoryId, BodyId, LeafId } from '$lib/companion/looks';
   import type { IconName } from '$lib/icons';
 
@@ -35,7 +31,6 @@
   const today = $derived(dayKey());
   const day = $derived(progress.activity[today] ?? { xp: 0, solved: 0, runs: 0, minutes: 0 });
   const goal = $derived(settings.learning.dailyGoal);
-  const streak = $derived(visibleStreak(progress.streak, today));
   const lvl = $derived(levelInfo(progress.xp));
   const stage = $derived(stageForLevel(lvl.level));
   const nextStage = $derived(STAGES[stage.index + 1]);
@@ -166,25 +161,9 @@
         color: 'c-grape',
       },
     ];
-    for (const e of extras) if (rest.length < 3) rest.push(e);
-    return rest;
+    for (const e of extras) if (rest.length < 2) rest.push(e);
+    return rest.slice(0, 2);
   });
-
-  const week = $derived.by(() =>
-    Array.from({ length: 7 }, (_, i) => {
-      const k = addDays(today, i - 6);
-      const a = progress.activity[k];
-      return {
-        k,
-        xp: a?.xp ?? 0,
-        label: parseDay(k).toLocaleDateString('es-CL', { weekday: 'narrow' }).toUpperCase(),
-        isToday: k === today,
-        met: (a?.xp ?? 0) >= goal,
-      };
-    }),
-  );
-  const weekMax = $derived(Math.max(goal * 1.25, ...week.map((d) => d.xp)));
-  const weekXp = $derived(week.reduce((n, d) => n + d.xp, 0));
 
   const agenda = $derived(
     progress.agenda
@@ -193,22 +172,6 @@
       .slice(0, 3)
       .map((e) => ({ ...e, days: daysBetween(today, e.date) })),
   );
-
-  const recent = $derived(
-    Object.entries(progress.achievements)
-      .sort((a, b) => b[1].localeCompare(a[1]))
-      .slice(0, 4)
-      .map(([id]) => ACHIEVEMENTS.find((a) => a.id === id))
-      .filter((a) => !!a),
-  );
-
-  function langStats(l: LangId) {
-    const c = courses[l];
-    if (!c) return null;
-    const ids = Object.keys(c.exercises).filter((id) => !id.startsWith('desafio-'));
-    const solved = solvedCount(l, ids);
-    return { solved, total: ids.length, pct: ids.length ? Math.round((solved / ids.length) * 100) : 0 };
-  }
 
   function openAgenda() {
     nav.worlds[lang].progress.tab = 'agenda';
@@ -236,51 +199,50 @@
           onclick={s0.go}
         >
           <span>{s0.sub}</span>
-          {#if s0.difficulty}<Difficulty level={s0.difficulty} />{/if}
           {#if s0.xp}<span class="xp">{s0.xp} XP</span>{/if}
-          {#if s0.minutes}<span>{s0.minutes} min</span>{/if}
         </Ticket>
       {/if}
     </div>
 
-    <div class="garden" aria-label="Tu jardín: etapa {stage.name}, nivel {lvl.level}">
-      <div class="stages">
-        {#each STAGES as s (s.index)}
-          <div class="stage" class:current={s.index === stage.index} class:locked={s.index > stage.index}>
-            <div class="pot">
-              <Pip
-                size={s.index === stage.index ? 78 : 42}
-                stage={s.index}
-                mood={s.index === stage.index ? 'happy' : 'idle'}
-                body={settings.companion.body as BodyId}
-                leaf={settings.companion.leaf as LeafId}
-                accessory={s.index === stage.index
-                  ? (settings.companion.accessory as AccessoryId)
-                  : 'ninguno'}
-                track={s.index === stage.index}
-              />
-            </div>
-            <span class="sname">{s.name}</span>
-            <span class="slvl">nivel {s.fromLevel}</span>
-          </div>
-        {/each}
+    <div class="garden">
+      <div class="pot">
+        <Pip
+          size={92}
+          stage={stage.index}
+          mood="happy"
+          body={settings.companion.body as BodyId}
+          leaf={settings.companion.leaf as LeafId}
+          accessory={settings.companion.accessory as AccessoryId}
+          track
+        />
       </div>
-      <div class="lvl-row">
-        <span class="lvl">Nivel {lvl.level}</span>
-        <span class="lvl-bar"><span style="width: {Math.round(lvl.progress * 100)}%"></span></span>
-        <span class="lvl-xp">{lvl.current} de {lvl.needed} XP</span>
+      <div class="grow">
+        <p class="sname">{stage.name}, nivel {lvl.level}</p>
+        <div class="lvl-row">
+          <span
+            class="lvl-bar"
+            role="progressbar"
+            aria-label="Experiencia para el nivel {lvl.level + 1}"
+            aria-valuemin={0}
+            aria-valuemax={lvl.needed}
+            aria-valuenow={lvl.current}
+          >
+            <span style="width: {Math.round(lvl.progress * 100)}%"></span>
+          </span>
+          <span class="lvl-xp">{lvl.current} de {lvl.needed} XP</span>
+        </div>
+        {#if nextStage}
+          <p class="next-stage">
+            {settings.companion.name} será {nextStage.name} en el nivel {nextStage.fromLevel}.
+          </p>
+        {/if}
       </div>
-      {#if nextStage}
-        <p class="next-stage">
-          {settings.companion.name} será {nextStage.name} en el nivel {nextStage.fromLevel}.
-        </p>
-      {/if}
     </div>
   </section>
 
   <div class="grid">
     <section class="card next" data-pip-perch>
-      <header><h2>Siguientes pasos</h2></header>
+      <header><h2>Después</h2></header>
       {#if !course}
         <p class="muted">Cargando…</p>
       {:else}
@@ -291,12 +253,7 @@
                 <span class="petal {s.color}"><Icon name={s.icon} size={18} /></span>
                 <span class="st">
                   <strong>{s.title}</strong>
-                  <span class="st-meta">
-                    <span>{s.sub}</span>
-                    {#if s.difficulty}<Difficulty level={s.difficulty} />{/if}
-                    {#if s.xp}<span class="xp">{s.xp} XP</span>{/if}
-                    {#if s.minutes}<span>{s.minutes} min</span>{/if}
-                  </span>
+                  <span class="st-meta">{s.sub}</span>
                 </span>
                 {#if s.tag}<span class="tag">{s.tag}</span>{/if}
               </button>
@@ -312,73 +269,28 @@
         <button class="link" onclick={() => go('progreso')}>Ver progreso</button>
       </header>
       <div class="today-body">
-        <Bloom value={day.xp} max={goal} size={108} label="Meta de hoy">
+        <Bloom value={day.xp} max={goal} size={96} label="Meta de hoy">
           {#if day.xp >= goal}<Icon name="check" size={16} />{/if}
         </Bloom>
         <div class="today-xp">
           <strong>{day.xp}<small> XP</small></strong>
-          <span>de {goal} para la meta</span>
+          <span>
+            {#if day.xp >= goal}
+              Meta cumplida. Lo que hagas ahora suma extra.
+            {:else}
+              Te faltan {goal - day.xp} para tu meta de {goal}.
+            {/if}
+          </span>
         </div>
-      </div>
-      <ul class="facts">
-        <li class="c-tangerine">
-          <Icon name="fire" size={18} /> <b>{streak}</b>
-          {streak === 1 ? 'día' : 'días'} de racha
-          {#if progress.streak.freezes > 0}<span class="shield" title="Escudos de racha">
-              <Icon name="snowflake" size={13} />
-              {progress.streak.freezes}
-            </span>{/if}
-        </li>
-        <li class="c-lime">
-          <Icon name="check-circle" size={18} /> <b>{day.solved}</b> ejercicios resueltos
-        </li>
-        <li class="c-sky"><Icon name="timer" size={18} /> <b>{Math.round(day.minutes)}</b> min de estudio</li>
-      </ul>
-      <p class="goal-msg">
-        {#if day.xp >= goal}
-          Meta cumplida. Todo lo que hagas ahora suma extra.
-        {:else}
-          Te faltan <b>{goal - day.xp} XP</b> para la meta: más o menos {Math.max(
-            1,
-            Math.ceil((goal - day.xp) / 15),
-          )} ejercicio{Math.ceil((goal - day.xp) / 15) > 1 ? 's' : ''}.
-        {/if}
-      </p>
-    </section>
-
-    <section class="card week">
-      <header>
-        <h2>Tu semana</h2>
-        <span class="faint small">{weekXp} XP</span>
-      </header>
-      <div class="bars" role="img" aria-label="XP de los últimos 7 días">
-        <span class="goal-line" style="bottom: {(goal / weekMax) * 100}%" title="Meta diaria"></span>
-        {#each week as d (d.k)}
-          <div class="bar-col" class:today={d.isToday}>
-            <span
-              class="bar"
-              class:met={d.met}
-              style="height: {Math.max(4, (d.xp / weekMax) * 100)}%"
-              title="{d.xp} XP"
-            ></span>
-            <span class="dl">{d.label}</span>
-          </div>
-        {/each}
       </div>
     </section>
 
-    <section class="card agenda c-grape" data-pip-perch>
-      <header>
-        <h2>Agenda</h2>
-        <button class="link" onclick={openAgenda}>Abrir</button>
-      </header>
-      {#if agenda.length === 0}
-        <div class="empty">
-          <span class="petal c-grape"><Icon name="calendar-plus" size={20} /></span>
-          <p>Anota tus controles y certámenes y te aviso cuando se acerquen.</p>
-          <Button size="sm" icon="plus" onclick={openAgenda}>Agregar evento</Button>
-        </div>
-      {:else}
+    {#if agenda.length > 0}
+      <section class="card agenda c-grape" data-pip-perch>
+        <header>
+          <h2>Se viene</h2>
+          <button class="link" onclick={openAgenda}>Agenda</button>
+        </header>
         <ul class="events">
           {#each agenda as e (e.id)}
             <li class="ev {e.kind}" class:soon={e.days <= 2}>
@@ -398,63 +310,8 @@
             </li>
           {/each}
         </ul>
-      {/if}
-    </section>
-
-    <section class="card achievements c-pink" data-pip-perch>
-      <header>
-        <h2>Logros recientes</h2>
-        <button
-          class="link"
-          onclick={() => {
-            nav.worlds[lang].progress.tab = 'logros';
-            go('progreso');
-          }}
-        >
-          Ver todos
-        </button>
-      </header>
-      {#if recent.length === 0}
-        <p class="muted">Resuelve tu primer ejercicio para ganar el primero.</p>
-      {:else}
-        <ul class="ach">
-          {#each recent as a (a.id)}
-            <li title={a.description}>
-              <span class="medal tier-{a.tier}"><Icon name={a.icon} size={18} /></span>
-              <span>{a.title}</span>
-            </li>
-          {/each}
-        </ul>
-      {/if}
-    </section>
-
-    <section class="card langs">
-      <header><h2>Lenguajes disponibles</h2></header>
-      <div class="lang-list">
-        {#each languageOrder as l (l)}
-          {@const st = langStats(l)}
-          <button
-            class="lang {l === 'c' ? 'c-sky' : 'c-sun'}"
-            class:current={l === lang}
-            onclick={() => setLang(l)}
-          >
-            <span class="badge">{languages[l].badge}</span>
-            <span class="lt">
-              <strong>{languages[l].name}</strong><span>{languages[l].course}</span>
-            </span>
-            {#if st}<span class="pct" title="Ejercicios resueltos">{st.pct}%</span>{/if}
-          </button>
-        {/each}
-        <div class="lang soon">
-          <span class="badge">+</span>
-          <span class="lt">
-            <strong>Más lenguajes próximamente…</strong><span>
-              {comingSoon.map((c) => c.name).join(', ')}
-            </span>
-          </span>
-        </div>
-      </div>
-    </section>
+      </section>
+    {/if}
   </div>
 </div>
 
@@ -468,10 +325,6 @@
     max-width: 1180px;
     margin-inline: auto;
   }
-  .small {
-    font-size: var(--text-xs);
-  }
-
   /* ---------- Hero: a block of the language's petal with a scalloped edge ---------- */
   .hero {
     display: grid;
@@ -490,19 +343,19 @@
   }
   .hello h1 {
     font-size: clamp(2.1rem, 3.6vw, var(--text-5xl));
-    font-weight: 900;
-    letter-spacing: -0.025em;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
     margin: 2px 0 var(--sp-5);
     line-height: 1;
   }
 
   .st-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 4px 12px;
     font-size: var(--text-sm);
     color: var(--ink-2);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .xp {
     font-family: var(--font-display);
@@ -510,55 +363,28 @@
     color: var(--lime-text);
   }
 
-  /* ---------- Garden: Pip's five stages on a strip of soil ---------- */
+  /* ---------- Garden: Pip as it is now and how far the next level is ---------- */
   .garden {
-    display: grid;
-    gap: 10px;
-  }
-  .stages {
     display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 4px;
-    padding: 8px 6px 0;
-    border-bottom: 5px solid var(--accent-deep);
-    border-radius: 0 0 4px 4px;
+    align-items: center;
+    gap: var(--sp-5);
   }
-  .stage {
+  .pot {
+    flex: none;
+  }
+  .grow {
+    flex: 1;
     display: grid;
-    justify-items: center;
-    gap: 1px;
-    padding-bottom: 7px;
-  }
-  .stage.locked .pot {
-    filter: grayscale(1) brightness(0.3) contrast(0.9);
-    opacity: 0.45;
-  }
-  .stage.current .pot {
-    animation: sway-in 900ms var(--ease-spring);
-  }
-  @keyframes sway-in {
-    from {
-      transform: translateY(14px) scale(0.85);
-    }
+    gap: 8px;
+    min-width: 0;
   }
   .sname {
-    font: 800 var(--text-xs) / 1.1 var(--font-display);
-  }
-  .locked .sname {
-    opacity: 0.6;
-  }
-  .slvl {
-    font-size: var(--text-2xs);
-    opacity: 0.72;
+    font: 800 var(--text-lg) / 1.1 var(--font-display);
   }
   .lvl-row {
     display: flex;
     align-items: center;
     gap: 10px;
-  }
-  .lvl {
-    font: 850 var(--text-sm) / 1 var(--font-display);
   }
   .lvl-bar {
     flex: 1;
@@ -585,10 +411,25 @@
   }
 
   /* ---------- Cards ---------- */
+  /* The suggestions get the wide column; today and the agenda stack beside them. */
   .grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      'next today'
+      'next agenda';
     gap: var(--sp-5);
+    align-items: start;
+  }
+  .next {
+    grid-area: next;
+  }
+  .today {
+    grid-area: today;
+  }
+  .agenda {
+    grid-area: agenda;
   }
   .card {
     background: var(--surface-1);
@@ -623,10 +464,6 @@
     text-underline-offset: 3px;
   }
 
-  .next {
-    grid-column: span 2;
-    grid-row: span 2;
-  }
   .steps {
     list-style: none;
     padding: 0;
@@ -689,8 +526,9 @@
     gap: 2px;
   }
   .today-xp strong {
-    font: 900 var(--text-4xl) / 0.95 var(--font-display);
-    letter-spacing: -0.03em;
+    font: 800 var(--text-3xl) / 0.95 var(--font-display);
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
   }
   .today-xp small {
     font-size: var(--text-lg);
@@ -700,106 +538,9 @@
   .today-xp span {
     font-size: var(--text-sm);
     color: var(--ink-2);
-  }
-  .facts {
-    list-style: none;
-    padding: 0;
-    margin: var(--sp-4) 0 0;
-    display: grid;
-    gap: 8px;
-    font-size: var(--text-sm);
-  }
-  .facts li {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--ink-2);
-  }
-  .facts b {
-    color: var(--ink);
-    font-family: var(--font-display);
-    font-weight: 800;
-  }
-  .facts :global(svg) {
-    color: var(--petal-text);
-  }
-  .shield {
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-    font: 750 var(--text-2xs) / 1 var(--font-display);
-    color: var(--sky-text);
-    background: var(--sky-soft);
-    border-radius: var(--r-pill);
-    padding: 3px 7px;
-  }
-  .shield :global(svg) {
-    color: inherit;
-  }
-  .goal-msg {
-    margin-top: var(--sp-4);
-    font-size: var(--text-sm);
-    color: var(--ink-2);
+    text-wrap: pretty;
   }
 
-  .bars {
-    position: relative;
-    height: 150px;
-    display: flex;
-    align-items: stretch;
-    gap: 8px;
-    padding-bottom: 22px;
-  }
-  .goal-line {
-    position: absolute;
-    left: 0;
-    right: 0;
-    border-top: 2px dashed var(--lime-line);
-    margin-bottom: 22px;
-    pointer-events: none;
-  }
-  .bar-col {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    align-items: center;
-    position: relative;
-  }
-  .bar {
-    width: 100%;
-    max-width: 30px;
-    border-radius: 10px 10px 4px 4px;
-    background: var(--surface-3);
-    transition: height var(--dur-3) var(--ease-out);
-  }
-  .bar.met {
-    background: var(--lime);
-    box-shadow: inset 0 -4px 0 var(--lime-deep);
-  }
-  .today .bar:not(.met) {
-    background: var(--accent);
-    box-shadow: inset 0 -4px 0 var(--accent-deep);
-  }
-  .dl {
-    position: absolute;
-    bottom: -22px;
-    font: 700 var(--text-xs) / 1 var(--font-display);
-    color: var(--ink-3);
-  }
-  .today .dl {
-    color: var(--ink);
-  }
-
-  .empty {
-    display: grid;
-    justify-items: center;
-    text-align: center;
-    gap: 10px;
-    padding: 4px 0;
-    color: var(--ink-2);
-    font-size: var(--text-sm);
-  }
   .events {
     list-style: none;
     padding: 0;
@@ -868,132 +609,12 @@
     color: var(--k-text);
   }
 
-  .ach {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    gap: 10px;
-  }
-  .ach li {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-family: var(--font-display);
-    font-weight: 750;
-    font-size: var(--text-sm);
-  }
-  .medal {
-    --m: var(--tangerine);
-    --m-deep: var(--tangerine-deep);
-    --m-ink: var(--tangerine-ink);
-    position: relative;
-    width: 38px;
-    height: 38px;
-    display: grid;
-    place-items: center;
-    flex: none;
-    color: var(--m-ink);
-    isolation: isolate;
-  }
-  .medal::before {
-    content: '';
-    position: absolute;
-    inset: 14%;
-    z-index: -1;
-    border-radius: 32%;
-    background: var(--m);
-    box-shadow: 0 var(--base-sm) 0 var(--m-deep);
-    transform: rotate(45deg);
-  }
-  .medal.tier-plata {
-    --m: var(--sky);
-    --m-deep: var(--sky-deep);
-    --m-ink: var(--sky-ink);
-  }
-  .medal.tier-oro {
-    --m: var(--sun);
-    --m-deep: var(--sun-deep);
-    --m-ink: var(--sun-ink);
-  }
-
-  .langs {
-    grid-column: 1 / -1;
-  }
-  .lang-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 12px;
-  }
-  .lang {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 16px 12px 12px;
-    border-radius: 18px;
-    background: var(--petal-soft, var(--surface-2));
-    text-align: left;
-    transition:
-      transform var(--dur-1) var(--ease-out),
-      box-shadow var(--dur-1);
-  }
-  button.lang:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 var(--base-sm) 0 var(--petal-line);
-  }
-  .lang.current {
-    box-shadow: inset 0 0 0 2px var(--petal);
-  }
-  .lang.soon {
-    background: transparent;
-    box-shadow: inset 0 0 0 var(--bw) var(--line-strong);
-    color: var(--ink-3);
-  }
-  .badge {
-    width: 42px;
-    height: 42px;
-    display: grid;
-    place-items: center;
-    border-radius: 13px;
-    font: 900 var(--text-md) / 1 var(--font-display);
-    background: var(--petal, var(--surface-3));
-    color: var(--petal-ink, var(--ink-2));
-    box-shadow: inset 0 -3px 0 var(--petal-deep, var(--line));
-    flex: none;
-  }
-  .soon .badge {
-    background: var(--surface-3);
-    box-shadow: none;
-  }
-  .lt {
-    flex: 1;
-    display: grid;
-    min-width: 0;
-  }
-  .lt strong {
-    font-family: var(--font-display);
-    font-weight: 850;
-    font-size: var(--text-lg);
-  }
-  .lt span {
-    font-size: var(--text-xs);
-    color: var(--ink-2);
-  }
-  .pct {
-    font: 850 var(--text-md) / 1 var(--font-display);
-    color: var(--petal-text);
-  }
-
-  @media (max-width: 1100px) {
-    .grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .next {
-      grid-column: 1 / -1;
-      grid-row: auto;
-    }
-  }
   @media (max-width: 860px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+      grid-template-areas: 'next' 'today' 'agenda';
+    }
     .hero {
       grid-template-columns: 1fr;
       padding: var(--sp-5) var(--sp-5) calc(var(--sp-5) + var(--scallop) * 2);
@@ -1002,9 +623,6 @@
   @media (max-width: 700px) {
     .home {
       padding: var(--sp-2) var(--sp-3) var(--sp-16);
-    }
-    .grid {
-      grid-template-columns: 1fr;
     }
   }
 </style>
