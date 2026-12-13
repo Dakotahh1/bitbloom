@@ -399,3 +399,12 @@
   --accent-soft: var(--sun-soft);
   --accent-line: var(--sun-line);
 }
+
+[data-lang='datos'] {
+  --accent: var(--grape);
+  --accent-deep: var(--grape-deep);
+  --accent-ink: var(--grape-ink);
+  --accent-text: var(--grape-text);
+  --accent-soft: var(--grape-soft);
+  --accent-line: var(--grape-line);
+}

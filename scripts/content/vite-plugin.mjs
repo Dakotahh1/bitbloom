@@ -18,6 +18,9 @@ export function contentPlugin() {
         timer = setTimeout(() => {
           try {
             buildContent(root);
+            // The build replaces src/generated wholesale, which the file watcher can miss on
+            // Windows: drop every cached module so the reload serves the new content.
+            server.moduleGraph.invalidateAll();
             server.ws.send({ type: 'full-reload' });
           } catch (e) {
             server.config.logger.error(`[content] ${e.message}`);

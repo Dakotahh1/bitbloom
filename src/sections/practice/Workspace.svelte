@@ -17,6 +17,7 @@
   import { loadExercise } from '$lib/content/loader.svelte';
   import { checkCode, preload, runCode, runtimeState, stop } from '$lib/runtimes/manager.svelte';
   import { languages } from '$lib/languages/registry';
+  import { nextStatus, type PackagesStatus } from '$lib/workspace/packages-note';
   import { checkExercise, type CheckReport } from '$lib/runtimes/judge';
   import type { Diagnostic, RunOutcome } from '$lib/runtimes/types';
   import { getDraft, setDraft } from '$lib/state/drafts';
@@ -51,6 +52,7 @@
   const sampleFiles = $derived(exercise?.tests.find((t) => !t.hidden)?.files);
   let live = $state('');
   let running = $state(false);
+  let packages = $state<PackagesStatus | null>(null);
   let report = $state<CheckReport | null>(null);
   let checking = $state(false);
   let checkProgress = $state({ done: 0, total: 0 });
@@ -150,12 +152,14 @@
     if (narrow) mobileView = 'salida';
     running = true;
     live = '';
+    packages = null;
     if (fresh) outcome = null;
     const result = await runCode(lang, code, {
       input: withNewline(input) + typed.join(''),
       files: sampleFiles,
       timeoutMs: Math.max(exercise.timeoutMs, 8000),
       onOutput: (c) => (live += c),
+      onPackages: (names, step) => (packages = nextStatus(packages, names, step)),
     });
     running = false;
     outcome = result;
@@ -567,6 +571,8 @@
               live = '';
             }}
             ongotoline={gotoLine}
+            tables={languages[lang].tables}
+            {packages}
           />
         {:else}
           <TestsPanel

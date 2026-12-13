@@ -163,6 +163,37 @@ const BOLD = [
   'grid-four',
   'memory',
   'package',
+  // Ranking.
+  'ranking',
+  'sign-out',
+  // Data world (topics and saved images).
+  'file-image',
+  'chart-scatter',
+  'chart-pie-slice',
+  'chart-line',
+  'table',
+  'funnel',
+  'broom',
+  'intersect',
+  'arrows-merge',
+  'sigma',
+  'calculator',
+  'columns',
+  'rows',
+  'stack',
+  // Java world (topics).
+  'coffee',
+  'cube',
+  'tree-structure',
+  'shield-warning',
+  'list-dashes',
+  'brackets-angle',
+  'function',
+  'graph',
+  'shapes',
+  'database',
+  'files',
+  'key',
 ];
 
 const lines = [

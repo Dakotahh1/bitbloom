@@ -1,17 +1,99 @@
-# Runs inside Pyodide before any student code. Defines how input(), files and
-# errors behave so the app can show a terminal-like transcript.
+# Runs inside Pyodide before any student code. Defines how input(), files, figures
+# and errors behave so the app can show a terminal-like transcript.
+import base64
 import builtins
+import importlib
 import io
 import json
 import linecache
 import os
 import shutil
+import struct
 import sys
 import traceback
+import warnings
 
 import js
 
 _WORK = "/home/pyodide/work"
+_LIB = "/home/pyodide/bb"
+_WARNINGS = warnings.filters[:]
+_PNG = b"\x89PNG\r\n\x1a\n"
+
+# Matplotlib backend that hands every figure shown to the app, the way a notebook shows it
+# below the cell. Written to a file so it is only imported by programs that draw.
+_MPL_BACKEND = """
+import base64, io, struct, sys
+
+import js
+from matplotlib.backend_bases import FigureManagerBase
+from matplotlib.backends.backend_agg import FigureCanvasAgg
+
+MAX = 20
+DPI = 144
+shown = 0
+
+
+def show_all():
+    global shown
+    import matplotlib.pyplot as plt
+
+    try:
+        sys.stdout.flush()
+    except Exception:
+        pass
+    for num in plt.get_fignums():
+        if shown >= MAX:
+            break
+        fig = plt.figure(num)
+        buf = io.BytesIO()
+        fig.savefig(buf, format="png", dpi=DPI, bbox_inches="tight")
+        data = buf.getvalue()
+        width, height = struct.unpack(">II", data[16:24])
+        js.bbFigure(base64.b64encode(data).decode("ascii"), width, height, "", 100 / DPI, title(fig))
+        shown += 1
+    plt.close("all")
+
+
+def title(fig):
+    sup = getattr(fig, "_suptitle", None)
+    texts = [sup.get_text()] if sup is not None else []
+    texts += [ax.get_title() for ax in fig.axes]
+    texts += [t.get_text() for t in fig.texts]
+    return next((t for t in texts if t and t.strip()), "")
+
+
+class FigureManager(FigureManagerBase):
+    @classmethod
+    def pyplot_show(cls, *, block=None):
+        show_all()
+
+
+class FigureCanvas(FigureCanvasAgg):
+    manager_class = FigureManager
+"""
+
+os.makedirs(_LIB, exist_ok=True)
+with open(os.path.join(_LIB, "_bb_mpl.py"), "w", encoding="utf-8") as _f:
+    _f.write(_MPL_BACKEND)
+if _LIB not in sys.path:
+    sys.path.append(_LIB)
+os.environ["MPLBACKEND"] = "module://_bb_mpl"
+
+# NumPy's documented print defaults, restored before every program.
+_NUMPY_PRINT = {
+    "precision": 8,
+    "threshold": 1000,
+    "edgeitems": 3,
+    "linewidth": 75,
+    "suppress": False,
+    "nanstr": "nan",
+    "infstr": "inf",
+    "sign": "-",
+    "floatmode": "maxprec",
+    "formatter": None,
+    "legacy": False,
+}
 
 
 class _BBStdin(io.TextIOBase):
@@ -93,6 +175,91 @@ def _bb_exception(e):
     }
 
 
+def _bb_imports(code):
+    """Top-level modules a program imports, so the worker can fetch the libraries first."""
+    try:
+        from pyodide.code import find_imports
+
+        return json.dumps(find_imports(code))
+    except SyntaxError:
+        return "[]"
+
+
+def _bb_warm_plotnine():
+    # The first plot plotnine draws takes seconds (themes, fonts, scales); later ones do not.
+    import pandas as pd
+    import matplotlib.pyplot as plt
+    from plotnine import aes, geom_point, ggplot
+
+    fig = (ggplot(pd.DataFrame({"x": [0, 1], "y": [0, 1]}), aes("x", "y")) + geom_point()).draw()
+    fig.savefig(io.BytesIO(), format="png")
+    plt.close(fig)
+
+
+# What to load ahead for each library a program uses: the first import of pandas or pyplot
+# takes seconds that are not the program's, so it happens before its clock starts.
+_WARM = {
+    "numpy": ["numpy"],
+    "pandas": ["pandas"],
+    "matplotlib": ["matplotlib.pyplot"],
+    "plotnine": ["plotnine", _bb_warm_plotnine],
+    "scipy": ["scipy"],
+    "statsmodels": ["statsmodels.api"],
+    "sklearn": ["sklearn"],
+}
+
+
+def _bb_warm(imports_json):
+    """Loads ahead the big libraries a program uses."""
+    for name in json.loads(imports_json):
+        for step in _WARM.get(name, []):
+            try:
+                if callable(step):
+                    step()
+                elif step not in sys.modules:
+                    importlib.import_module(step)
+            except Exception:  # noqa: BLE001 - the program itself will report it
+                pass
+
+
+def _bb_reset_libs():
+    """Options and figures a program left behind must not leak into the next one."""
+    warnings.filters[:] = _WARNINGS
+    mods = sys.modules
+    steps = []
+    if "matplotlib.pyplot" in mods:
+        steps.append(lambda: mods["matplotlib.pyplot"].close("all"))
+        steps.append(lambda: mods["matplotlib"].rc_file_defaults())
+    if "_bb_mpl" in mods:
+        steps.append(lambda: setattr(mods["_bb_mpl"], "shown", 0))
+    if "pandas" in mods:
+        # Only how things print: other option groups have side effects (plotting backends).
+        steps.append(lambda: mods["pandas"].reset_option("^display"))
+    if "numpy" in mods:
+        steps.append(lambda: mods["numpy"].set_printoptions(**_NUMPY_PRINT))
+    for step in steps:
+        try:
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                step()
+        except Exception:  # noqa: BLE001 - a reset that fails must not stop the program
+            pass
+
+
+def _bb_show_leftover_figures():
+    """Figures still open when the program ends are shown, as a notebook would."""
+    plt = sys.modules.get("matplotlib.pyplot")
+    if plt is not None and plt.get_fignums():
+        import _bb_mpl
+
+        _bb_mpl.show_all()
+
+
+def _bb_send_png(data, name):
+    width, height = struct.unpack(">II", data[16:24])
+    js.bbFigure(base64.b64encode(data).decode("ascii"), width, height, name, 1)
+
+
 def _bb_prepare(files):
     os.chdir("/home/pyodide")
     shutil.rmtree(_WORK, ignore_errors=True)
@@ -106,16 +273,25 @@ def _bb_prepare(files):
 def _bb_collect():
     out = {}
     for name in sorted(os.listdir(".")):
-        if os.path.isfile(name):
-            try:
-                with open(name, encoding="utf-8", errors="replace") as f:
-                    out[name] = f.read()
-            except OSError:
-                pass
+        if not os.path.isfile(name):
+            continue
+        try:
+            with open(name, "rb") as f:
+                data = f.read()
+        except OSError:
+            continue
+        if data.startswith(_PNG) and len(data) > 24:
+            _bb_send_png(data, name)
+        elif b"\x00" in data:
+            out[name] = f"(archivo binario de {len(data)} bytes)"
+        else:
+            text = data.decode("utf-8", errors="replace")
+            out[name] = text.replace("\r\n", "\n").replace("\r", "\n")
     return out
 
 
 def _bb_run(code, stdin_text, files_json):
+    _bb_reset_libs()
     _bb_prepare(json.loads(files_json))
     linecache.cache["main.py"] = (len(code), None, code.splitlines(True), "main.py")
     sys.stdin = _BBStdin(stdin_text)
@@ -141,6 +317,12 @@ def _bb_run(code, stdin_text, files_json):
         result["error"] = _bb_exception(e)
         result["exit"] = 1
     finally:
+        try:
+            _bb_show_leftover_figures()
+        except Exception as e:  # noqa: BLE001 - a figure that cannot be drawn is an error too
+            if result["error"] is None:
+                result["error"] = _bb_exception(e)
+                result["exit"] = 1
         try:
             sys.stdout.flush()
             sys.stderr.flush()

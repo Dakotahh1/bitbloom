@@ -1,7 +1,7 @@
 // Single entry point to compile, run and check code in any language.
 // Each language runs in Web Workers so the interface never freezes.
 import type { LangId, RuntimeId } from '$lib/content/types';
-import { runtimeOf } from '$lib/languages/registry';
+import { languages, runtimeOf } from '$lib/languages/registry';
 import type { Diagnostic, RunOptions, RunOutcome, RuntimeState } from './types';
 import { explainTrap, parseClang } from './c/diagnostics';
 import { explainPython, type PyError } from './python/errors';
@@ -14,11 +14,15 @@ export const runtimes = $state<Record<RuntimeId, RuntimeState>>({
 
 const IDLE_MS = 10 * 60 * 1000;
 const DEFAULT_TIMEOUT = 4000;
+/** Longest wait for libraries to download before a program starts. */
+const PACKAGE_WAIT = 180_000;
 
 type Handler = {
   resolve: (v: any) => void;
   reject: (e: Error) => void;
   onOutput?: (chunk: string) => void;
+  /** Any other message about this call (the program started, libraries loading...). */
+  onMessage?: (msg: any) => void;
 };
 
 class WorkerClient {
@@ -49,7 +53,8 @@ class WorkerClient {
       } else if (msg.type === 'failed' && h) {
         this.pending.delete(msg.id);
         h.reject(new Error(msg.message));
-      } else this.onEvent(msg);
+      } else if (h) h.onMessage?.(msg);
+      else this.onEvent(msg);
     };
     w.onerror = (e) => {
       e.preventDefault();
@@ -64,12 +69,15 @@ class WorkerClient {
     this.touch();
   }
 
-  call<T>(msg: object, opts: { onOutput?: (c: string) => void; transfer?: Transferable[] } = {}): Promise<T> {
+  call<T>(
+    msg: object,
+    opts: { onOutput?: (c: string) => void; onMessage?: (m: any) => void; transfer?: Transferable[] } = {},
+  ): Promise<T> {
     const id = ++this.seq;
     const w = this.ensure();
     this.touch();
     return new Promise<T>((resolve, reject) => {
-      this.pending.set(id, { resolve, reject, onOutput: opts.onOutput });
+      this.pending.set(id, { resolve, reject, onOutput: opts.onOutput, onMessage: opts.onMessage });
       w.postMessage({ ...msg, id }, opts.transfer ?? []);
     });
   }
@@ -100,22 +108,35 @@ class StoppedError extends Error {}
 const STOPPED = { title: 'Ejecución detenida', detail: 'Detuviste el programa.', raw: 'stopped' };
 
 function withTimeout<T>(p: Promise<T>, ms: number, onTimeout: () => void): Promise<T> {
-  return new Promise<T>((resolve, reject) => {
-    const t = setTimeout(() => {
+  return timed(p, ms, onTimeout).promise;
+}
+
+/** Like withTimeout, and `restart(ms)` sets a new limit counted from now. */
+function timed<T>(p: Promise<T>, ms: number, onTimeout: () => void) {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let fail: (e: Error) => void = () => {};
+  const restart = (limit: number) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
       onTimeout();
-      reject(new TimeoutError('timeout'));
-    }, ms);
+      fail(new TimeoutError('timeout'));
+    }, limit);
+  };
+  const promise = new Promise<T>((resolve, reject) => {
+    fail = reject;
+    restart(ms);
     p.then(
       (v) => {
-        clearTimeout(t);
+        clearTimeout(timer);
         resolve(v);
       },
       (e) => {
-        clearTimeout(t);
+        clearTimeout(timer);
         reject(e);
       },
     );
   });
+  return { promise, restart };
 }
 
 function emptyOutcome(partial: Partial<RunOutcome>): RunOutcome {
@@ -128,6 +149,7 @@ function emptyOutcome(partial: Partial<RunOutcome>): RunOutcome {
     exitCode: null,
     diagnostics: [],
     files: {},
+    figures: [],
     ms: 0,
     ...partial,
   };
@@ -274,6 +296,8 @@ async function runC(code: string, opts: RunOptions): Promise<RunOutcome> {
 // ---------------------------------------------------------------- Python
 
 let pyReady = false;
+/** Worlds whose usual libraries the current Python worker was asked to fetch. */
+const prefetched = new Set<LangId>();
 const py = new WorkerClient(
   () => new Worker(new URL('./python/python.worker.ts', import.meta.url), { type: 'module' }),
   (msg) => {
@@ -290,6 +314,8 @@ const py = new WorkerClient(
 
 function ensurePython() {
   if (pyReady || runtimes.python.phase === 'loading') return;
+  // A new worker starts without any library.
+  prefetched.clear();
   setState('python', { phase: 'loading', progress: -1, message: 'Cargando Python' });
   py.send({ type: 'load' });
 }
@@ -314,22 +340,39 @@ async function runPython(code: string, opts: RunOptions): Promise<RunOutcome> {
     live += chunk;
     opts.onOutput?.(chunk);
   };
-  // The first run also waits for Pyodide to load; only the program itself is timed.
-  const loadWait = pyReady ? 0 : 60000;
+  // Before the program starts, Pyodide may still be loading and the libraries it imports may be
+  // downloading; only the program itself is timed, from the moment it starts.
+  const runMs = opts.timeoutMs ?? DEFAULT_TIMEOUT;
+  const loadWait = (pyReady ? 0 : 60000) + PACKAGE_WAIT;
+  let clock: { restart: (ms: number) => void } | undefined;
+  const onMessage = (m: { type: string; names?: string[]; step?: 'download' | 'import' }) => {
+    if (m.type === 'packages') opts.onPackages?.(m.names ?? [], m.step ?? 'download');
+    else if (m.type === 'started') clock?.restart(runMs);
+  };
   try {
-    const msg = await withTimeout(
-      py.call<{ result: any }>(
-        { type: 'run', code, input: opts.input ?? '', files: plainFiles(opts.files) },
-        { onOutput },
-      ),
-      (opts.timeoutMs ?? DEFAULT_TIMEOUT) + loadWait,
-      () => {
-        py.kill();
-        pyReady = false;
-        setState('python', { phase: 'idle', progress: 0, message: 'Python se reinició' });
-      },
+    const call = py.call<{ result: any }>(
+      { type: 'run', code, input: opts.input ?? '', files: plainFiles(opts.files) },
+      { onOutput, onMessage },
     );
+    const run = timed(call, runMs + loadWait, () => {
+      py.kill();
+      pyReady = false;
+      setState('python', { phase: 'idle', progress: 0, message: 'Python se reinició' });
+    });
+    clock = run;
+    const msg = await run.promise;
     const r = msg.result;
+    if (r.packageError) {
+      return emptyOutcome({
+        status: 'internal-error',
+        error: {
+          title: 'No se pudo descargar una librería',
+          detail:
+            'Las librerías se descargan la primera vez que las importas y después quedan guardadas. Revisa tu conexión e intenta de nuevo.',
+          raw: r.packageError,
+        },
+      });
+    }
     const err: PyError | null = r.error;
     const base = {
       stdout: r.stdout,
@@ -338,6 +381,7 @@ async function runPython(code: string, opts: RunOptions): Promise<RunOutcome> {
       eofAt: r.eofAt,
       exitCode: r.exitCode,
       files: r.files,
+      figures: r.figures ?? [],
       ms: r.ms,
     };
     if (r.limited) {
@@ -395,7 +439,16 @@ function internalError(e: unknown) {
 
 /** Starts downloading a runtime in the background so the first run feels instant. */
 export function preload(lang: LangId) {
-  if (runtimeOf(lang) === 'python') return ensurePython();
+  if (runtimeOf(lang) === 'python') {
+    ensurePython();
+    // A world's usual libraries follow once Python is up.
+    const packages = languages[lang].prefetch;
+    if (packages?.length && !prefetched.has(lang)) {
+      prefetched.add(lang);
+      py.send({ type: 'prefetch', packages });
+    }
+    return;
+  }
   if (runtimes.c.phase === 'ready' || runtimes.c.phase === 'loading') return;
   setState('c', { phase: 'loading', progress: -1, message: 'Preparando el compilador de C' });
   cCompiler.send({ type: 'load' });

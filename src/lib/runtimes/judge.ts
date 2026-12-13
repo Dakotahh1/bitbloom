@@ -5,7 +5,17 @@ import { runCode } from './manager.svelte';
 import type { RunOutcome } from './types';
 
 export type TestKind =
-  'ok' | 'ok-prompts' | 'format' | 'case' | 'wrong' | 'empty' | 'files' | 'error' | 'timeout' | 'skipped';
+  | 'ok'
+  | 'ok-prompts'
+  | 'format'
+  | 'case'
+  | 'wrong'
+  | 'empty'
+  | 'files'
+  | 'figures'
+  | 'error'
+  | 'timeout'
+  | 'skipped';
 
 export interface TestResult {
   index: number;
@@ -90,12 +100,19 @@ export async function checkExercise(
       else if (normalize(got) !== normalize(want))
         fileIssues.push(`El contenido de ${name} no es el esperado.`);
     }
+    const missingCharts = (test.figures ?? 0) - outcome.figures.filter((f) => !f.name).length;
+    if (missingCharts > 0)
+      fileIssues.push(
+        test.figures === 1
+          ? 'El programa no mostró el gráfico. Si lo armaste con plotnine, muéstralo con p.show().'
+          : `El programa debía mostrar ${test.figures} gráficos y mostró ${test.figures! - missingCharts}.`,
+      );
     const pass = cmp.pass && fileIssues.length === 0;
     results.push({
       index,
       test,
       pass,
-      kind: cmp.pass && fileIssues.length ? 'files' : cmp.kind,
+      kind: cmp.pass && fileIssues.length ? (missingCharts > 0 ? 'figures' : 'files') : cmp.kind,
       outcome,
       actual: cmp.compared,
       fileIssues,

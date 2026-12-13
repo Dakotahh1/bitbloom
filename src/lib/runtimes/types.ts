@@ -21,6 +21,21 @@ export interface Echo {
   text: string;
 }
 
+/** A chart the program showed (plt.show(), p.show()) or an image it saved. */
+export interface Figure {
+  /** Index in stdout where the program showed it. */
+  at: number;
+  /** The PNG as a data URL. */
+  src: string;
+  /** Size to show it at, in CSS pixels. */
+  width: number;
+  height: number;
+  /** File name, when the program saved the image instead of showing it. */
+  name?: string;
+  /** The chart's title, for people who cannot see it. */
+  title?: string;
+}
+
 export type RunStatus =
   'ok' | 'compile-error' | 'runtime-error' | 'timeout' | 'output-limit' | 'stopped' | 'internal-error';
 
@@ -42,6 +57,7 @@ export interface RunOutcome {
   diagnostics: Diagnostic[];
   error?: RunError;
   files: Record<string, string>;
+  figures: Figure[];
   ms: number;
 }
 
@@ -53,6 +69,8 @@ export interface RunOptions {
   judge?: boolean;
   /** Live output while the program runs. */
   onOutput?: (chunk: string) => void;
+  /** Libraries being downloaded, or imported for the first time, before the program starts. */
+  onPackages?: (names: string[], step: 'download' | 'import') => void;
 }
 
 export interface RuntimeState {

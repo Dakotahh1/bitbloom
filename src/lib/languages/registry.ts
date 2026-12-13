@@ -29,6 +29,12 @@ export interface LanguageDef {
   runtimeSize: string;
   defaultCode: string;
   editorLanguage: () => Promise<Extension>;
+  /** Libraries fetched in the background when the world opens (Python worlds). */
+  prefetch?: string[];
+  /** Output is mostly tables: long lines scroll sideways instead of wrapping. */
+  tables?: boolean;
+  /** Time limit for the examples in lessons, in milliseconds (default 4000). */
+  snippetTimeoutMs?: number;
 }
 
 export const languages: Record<LangId, LanguageDef> = {
@@ -68,9 +74,31 @@ export const languages: Record<LangId, LanguageDef> = {
     defaultCode: 'nombre = input()\nprint(f"Hola, {nombre}")\n',
     editorLanguage: async () => (await import('@codemirror/lang-python')).python(),
   },
+  datos: {
+    id: 'datos',
+    runtime: 'python',
+    petal: 'grape',
+    name: 'Python para datos',
+    badge: 'pd',
+    course: 'Análisis Inteligente de Datos',
+    tagline: 'Del dato crudo al gráfico que lo explica.',
+    description:
+      'NumPy, pandas, matplotlib y plotnine: arreglos, tablas, limpieza, agrupaciones y gráficos que aparecen junto a la salida de tu programa.',
+    fileName: 'analisis.py',
+    icon: 'chart-bar',
+    runtimeLabel: 'Python 3.14 con NumPy, pandas, matplotlib y plotnine (Pyodide)',
+    engineNote: 'Python 3.14 con pandas',
+    runtimeSize: '≈ 25 MB con NumPy, pandas y matplotlib; plotnine suma otros 24 MB',
+    defaultCode:
+      'import pandas as pd\n\nnotas = pd.Series([5.5, 6.2, 4.8, 7.0], index=["Ana", "Benja", "Cami", "Dani"])\nprint(notas.describe())\n',
+    editorLanguage: async () => (await import('@codemirror/lang-python')).python(),
+    prefetch: ['numpy', 'pandas'],
+    tables: true,
+    snippetTimeoutMs: 10000,
+  },
 };
 
-export const languageOrder: LangId[] = ['c', 'python'];
+export const languageOrder: LangId[] = ['c', 'python', 'datos'];
 
 export const isLang = (v: unknown): v is LangId => languageOrder.includes(v as LangId);
 

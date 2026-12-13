@@ -9,9 +9,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as yaml from 'js-yaml';
-import { codeLang, loadCourse, LANGS, splitFrontmatter } from './lib.mjs';
+import { codeLang, loadCourse, LANGS, runnerOf, splitFrontmatter } from './lib.mjs';
 import { compareOutput, normalize, sameOutput } from '../../src/lib/runtimes/judge-core.js';
 import { runC, compileC } from './run-c.mjs';
+import { runPyodide } from './run-pyodide.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const argv = process.argv.slice(2);
@@ -49,6 +50,7 @@ async function runOne(lang, code, test) {
     const failed = r.trap !== null || (r.exitCode ?? 0) !== 0;
     return { stdout: r.stdout, failed, error: r.trap?.message ?? r.stderr, files: r.files };
   }
+  if (runnerOf(lang) === 'pyodide') return runPyodide(code, test.input, test.files);
   return runPython(code, test.input, test.files);
 }
 
@@ -93,6 +95,16 @@ for (const lang of LANGS) {
         failures++;
         console.error(`  FALLA  ${where} test ${test.name}: la solución terminó con error\n${String(r.error).slice(0, 600)}`);
         continue;
+      }
+      // Charts: the solution shows exactly the ones the test asks for, and runs well within
+      // the time limit (the browser may be slower than this machine).
+      if (r.charts !== undefined && r.charts !== (test.figures ?? 0)) {
+        failures++;
+        console.error(`  FALLA  ${where} test ${test.name}: la solución muestra ${r.charts} gráficos y el test pide ${test.figures ?? 0}`);
+      }
+      if (r.ms !== undefined && r.ms > ex.timeoutMs / 2) {
+        failures++;
+        console.error(`  FALLA  ${where} test ${test.name}: la solución tarda ${Math.round(r.ms)} ms; el límite es ${ex.timeoutMs} ms`);
       }
       // Expected files listed without content (`name: null`) are written by --fill, like `out`.
       for (const [name, want] of Object.entries(test.expectedFiles ?? {})) {
@@ -172,6 +184,7 @@ async function runGame(lang, code, input = '') {
     const failed = r.trap !== null || (r.exitCode ?? 0) !== 0;
     return { stdout: r.stdout, failed, error: r.trap?.message ?? r.stderr, warnings: countWarnings(r.diagnostics), diagnostics: r.diagnostics };
   }
+  if (runnerOf(lang) === 'pyodide') return { ...(await runPyodide(code, input)), warnings: 0 };
   return { ...runPython(code, input), warnings: 0 };
 }
 
@@ -208,6 +221,29 @@ async function checkPairs(lang, pairs, where, ctx) {
     else if (r.warnings) fail(where(p), `compila con advertencias\n${cut(r.diagnostics)}`);
     else if (normalize(r.stdout) !== p.value)
       fail(where(p), `el valor no coincide\n    valor:  ${JSON.stringify(p.value)}\n    salida: ${JSON.stringify(r.stdout)}`);
+  }
+}
+
+// Lessons of worlds checked with Pyodide: every runnable snippet runs without errors (unless
+// marked `error`), and an `output` block right after one shows exactly what it prints.
+for (const lang of LANGS) {
+  if (runnerOf(lang) !== 'pyodide' || (only && only !== lang && only !== 'lecciones')) continue;
+  for (const { id, file } of loadCourse(root, lang).lessonFiles) {
+    const { body } = splitFrontmatter(readFileSync(file, 'utf8').replace(/\r\n/g, '\n'), file);
+    const blocks = [...body.matchAll(/```(\S+)([^\n]*)\n([\s\S]*?)```(?:\n\s*```output\n([\s\S]*?)```)?/g)];
+    for (const [n, [, language, rest, code, shown]] of blocks.entries()) {
+      const flags = rest.trim().split(/\s+/);
+      if (!flags.includes('run')) continue;
+      const where = `${lang}/${id} (bloque ${n + 1}, ${language})`;
+      checked++;
+      const r = await runPyodide(code);
+      if (flags.includes('error')) {
+        if (!r.failed) fail(where, 'debía terminar con error y terminó bien');
+      } else if (r.failed) fail(where, `el ejemplo terminó con error\n${cut(r.error)}`);
+      else if (r.ms > 4000) fail(where, `el ejemplo tarda ${Math.round(r.ms)} ms`);
+      if (shown !== undefined && !r.failed && normalize(r.stdout) !== normalize(shown))
+        fail(where, `la salida mostrada no coincide\n    mostrada: ${JSON.stringify(shown)}\n    salida:   ${JSON.stringify(r.stdout)}`);
+    }
   }
 }
 

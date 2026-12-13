@@ -22,6 +22,7 @@
     wrong: 'Salida distinta',
     empty: 'No mostró nada',
     files: 'Archivo incorrecto',
+    figures: 'Falta el gráfico',
     error: 'Error al ejecutar',
     timeout: 'Tiempo agotado',
     skipped: 'No se ejecutó',

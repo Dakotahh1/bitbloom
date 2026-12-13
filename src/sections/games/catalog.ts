@@ -145,4 +145,9 @@ export const LEVEL_TOPICS: Record<LangId, Record<GameLevel, string>> = {
     2: 'Ciclos y funciones',
     3: 'Listas, tuplas y cadenas',
   },
+  datos: {
+    1: 'Arreglos de NumPy y operaciones vectorizadas',
+    2: 'Series y DataFrames: seleccionar, filtrar y ordenar',
+    3: 'Limpiar, agrupar y combinar tablas',
+  },
 };

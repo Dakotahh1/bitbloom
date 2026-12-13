@@ -14,12 +14,16 @@ import * as yaml from 'js-yaml';
 import { createRenderer, toText } from './markdown.mjs';
 
 /** Every world and the language its code is written in (worlds may share one). */
+// `timeout` is the default time limit of an exercise, in milliseconds. `runner` is what the
+// validator checks solutions with: Pyodide when they use libraries only the app's Python has.
 export const WORLDS = {
-  c: { code: 'c' },
-  python: { code: 'python' },
+  c: { code: 'c', timeout: 3000, runner: 'c' },
+  python: { code: 'python', timeout: 3000, runner: 'python' },
+  datos: { code: 'python', timeout: 10000, runner: 'pyodide' },
 };
 export const LANGS = Object.keys(WORLDS);
 export const codeLang = (lang) => WORLDS[lang]?.code ?? lang;
+export const runnerOf = (lang) => WORLDS[lang]?.runner ?? codeLang(lang);
 
 const TEMPLATES = {
   c: '#include <stdio.h>\n\nint main(void) {\n    \n    return 0;\n}\n',
@@ -92,6 +96,7 @@ export function parseTests(meta, file) {
     hidden: !!t.hidden,
     files: t.files ?? undefined,
     expectedFiles: t.expectedFiles ?? undefined,
+    figures: Number.isInteger(t.figures) && t.figures > 0 ? t.figures : undefined,
   }));
 }
 
@@ -120,7 +125,7 @@ export function loadExerciseFile(path, { lang, id, topicId, moduleId, render }) 
       typeof h === 'string' ? { after: 1, html: render(h) } : { after: Number(h.after ?? 1), html: render(String(h.text ?? '')) },
     ),
     tests: parseTests(meta, path),
-    timeoutMs: Number(meta.timeout ?? 3000),
+    timeoutMs: Number(meta.timeout ?? WORLDS[lang]?.timeout ?? 3000),
     check: ['exact', 'tokens', 'numbers'].includes(meta.check) ? meta.check : 'exact',
     _file: path,
   };
@@ -151,6 +156,7 @@ export function loadCourse(root, lang) {
   const exercises = {};
   const exerciseTopic = {};
   const allExercises = [];
+  const lessonFiles = [];
   let lessonCount = 0;
 
   for (const modDir of dirs(base).filter((d) => /^\d/.test(d))) {
@@ -169,6 +175,7 @@ export function loadCourse(root, lang) {
         const path = join(topicPath, f);
         const { meta, body } = splitFrontmatter(readFileSync(path, 'utf8'), path);
         const html = render(body);
+        lessonFiles.push({ id: `${topicId}/${stripNum(f)}`, file: path });
         return {
           id: `${topicId}/${stripNum(f)}`,
           title: String(meta.title ?? stripNum(f)),
@@ -292,7 +299,7 @@ export function loadCourse(root, lang) {
     counts: { lessons: lessonCount, exercises: Object.keys(exercises).length, challenges: challenges.length },
   };
 
-  return { index, bundles, games, allExercises };
+  return { index, bundles, games, allExercises, lessonFiles };
 }
 
 function metaOf(ex) {

@@ -5,6 +5,9 @@
   import type { RunOutcome } from '$lib/runtimes/types';
   import { runCode, preload } from '$lib/runtimes/manager.svelte';
   import { buildTranscript } from '$lib/workspace/transcript';
+  import Output from '$lib/workspace/Output.svelte';
+  import { nextStatus, packagesNote, type PackagesStatus } from '$lib/workspace/packages-note';
+  import { languages } from '$lib/languages/registry';
   import { emit } from '$lib/events';
 
   interface Props {
@@ -19,9 +22,21 @@
   let typed = $state<string[]>([]);
   let eofSent = $state(false);
   let line = $state('');
+  let packages = $state<PackagesStatus | null>(null);
 
   const waiting = $derived(!!outcome && outcome.eofAt >= 0 && !eofSent && outcome.status !== 'timeout');
-  const segments = $derived(outcome ? buildTranscript(outcome.stdout, outcome.echoes, waiting ? outcome.eofAt : -1) : []);
+  const segments = $derived(
+    outcome
+      ? buildTranscript(
+          outcome.stdout,
+          outcome.echoes,
+          waiting ? outcome.eofAt : -1,
+          outcome.figures.filter((f) => !f.name),
+        )
+      : [],
+  );
+  const charts = $derived(outcome?.figures.length ?? 0);
+  const images = $derived(outcome?.figures.filter((f) => f.name) ?? []);
 
   async function run(fresh = true) {
     if (running) return;
@@ -30,7 +45,12 @@
       eofSent = false;
     }
     running = true;
-    outcome = await runCode(lang, code, { input: typed.join(''), timeoutMs: 4000 });
+    packages = null;
+    outcome = await runCode(lang, code, {
+      input: typed.join(''),
+      timeoutMs: languages[lang].snippetTimeoutMs ?? 4000,
+      onPackages: (names, step) => (packages = nextStatus(packages, names, step)),
+    });
     running = false;
     emit('code:ran', { lang, ok: outcome.status === 'ok', where: 'lesson' });
   }
@@ -59,14 +79,17 @@
     {/if}
     <span class="hint">Puedes editar el ejemplo</span>
   </div>
+  {#if running && packages}
+    <p class="loading">{packagesNote(packages)}</p>
+  {/if}
   {#if outcome}
-    <div class="out" class:bad={outcome.status !== 'ok'}>
+    <div class="out" class:bad={outcome.status !== 'ok'} class:charts={charts > 0}>
       {#if outcome.status === 'compile-error'}
         {#each outcome.diagnostics.filter((d) => d.severity === 'error') as d, i (i)}
           <p class="err">Línea {d.line}: {d.message}</p>
         {/each}
       {:else}
-        <pre>{#each segments as s, i (i)}{#if s.kind === 'in'}<span class="echo">{s.text}</span>{:else}{s.text}{/if}{/each}</pre>
+        <Output {segments} tables={languages[lang].tables} />
         {#if waiting}
           <form class="ask" onsubmit={submit}>
             <Icon name="caret-right" size={14} />
@@ -81,6 +104,12 @@
           <div class="file">
             <p class="file-name">{name}</p>
             <pre>{text || '(vacío)'}</pre>
+          </div>
+        {/each}
+        {#each images as f (f.name)}
+          <div class="file">
+            <p class="file-name">{f.name}</p>
+            <img class="file-img" src={f.src} width={f.width} height={f.height} alt="Imagen guardada en {f.name}" />
           </div>
         {/each}
       {/if}
@@ -143,14 +172,20 @@
     max-height: 260px;
     overflow: auto;
   }
+  /* Room for a chart without scrolling inside the lesson. */
+  .out.charts {
+    max-height: 640px;
+  }
+  .loading {
+    border-top: 2px solid var(--line);
+    padding: 8px 14px;
+    color: var(--ink-3);
+    font: 600 var(--text-xs) / 1.4 var(--font-body);
+  }
   pre {
     margin: 0;
     white-space: pre-wrap;
     font: inherit;
-  }
-  .echo {
-    color: var(--accent-text);
-    font-weight: 700;
   }
   .err {
     color: var(--danger);
@@ -189,5 +224,12 @@
     font-family: var(--font-mono);
     font-size: 0.78rem;
     color: var(--ink-3);
+  }
+  .file-img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #fff;
   }
 </style>
