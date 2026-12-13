@@ -138,7 +138,7 @@ Los números de línea también superan 4,5:1.
 Las curvas son `ease-out` para lo que entra, `ease-in-out` para lo que cambia de lugar y una curva con
 rebote (`--ease-spring`) solo para recompensas. Los cambios de sección usan la View Transitions API cuando
 el navegador la soporta. Con "Animaciones: reducidas", o si el sistema pide reducir el movimiento, todas
-las duraciones bajan a 1 ms.
+las duraciones bajan a 1 ms y Pip se queda quieto en su esquina.
 
 ## Marca
 
@@ -156,8 +156,38 @@ pantalla y reacciona a los aciertos y errores.
   personalidad: tranquila, entusiasta o bromista.
 - **Voz:** Pip canta cada sílaba de lo que dice como una nota corta, sintetizada con Web Audio y sin
   grabaciones (ver abajo). Se puede silenciar y cambiar de timbre, tono y velocidad.
-- **Discreto:** tiene un modo mini, una opción para que hable menos y una cola que evita que sus mensajes
-  se pisen.
+- **Discreto:** tiene un modo mini, una opción para que hable menos, otra para que no pasee y una cola que
+  evita que sus mensajes se pisen.
+
+### Pip por la pantalla
+
+Pip no se queda pegado a su esquina:
+
+- **Pasea** por el borde inferior con pasos alternados, mira alrededor y vuelve.
+- **Se sube a una tarjeta:** salta en arco hasta su borde superior, mira un rato y se baja. Si la página se
+  desplaza, viaja con la tarjeta; si la tarjeta sale de la vista, pierde el equilibrio y cae.
+- **Se asoma:** se hunde en el suelo, aparece de lado por el borde de la pantalla, mira y vuelve a brotar
+  en su esquina.
+- **Se deja tomar:** se puede arrastrar, y cuelga balanceándose; al soltarlo con impulso sale lanzado,
+  rebota en el suelo y en los bordes, y vuelve caminando.
+- **Celebra** con una voltereta y una lluvia de pétalos de los seis colores cuando resuelves un ejercicio,
+  haces un récord, subes de nivel o cumples la meta del día.
+- **Espera** con gestos pequeños: mira a los lados, se estira, gira la hoja como una hélice, da un saltito
+  o se menea.
+
+El primer paseo llega entre 12 y 20 segundos después de abrir la app y los siguientes cada 30 a 70
+segundos; los gestos, cada 7 a 15. Si Pip tiene algo que decir mientras está fuera, vuelve corriendo y el
+globo aparece en su esquina. Desde su menú también se le puede pedir que dé una vuelta.
+
+No sale solo de su esquina en la versión pequeña, mientras habla o tiene el menú abierto, ni con "Pasear
+por la pantalla" apagado. Tampoco pasea ni hace gestos en los 8 segundos que siguen a una tecla (si estaba
+fuera, vuelve), con un diálogo abierto ni en los desafíos con tiempo y los juegos, aunque sí celebra. Con
+las animaciones reducidas o en pantallas de menos de 360 px no se mueve en absoluto.
+
+Todo el movimiento es una transformación sobre su esquina, calculada en
+`src/lib/companion/motion.svelte.ts` con `requestAnimationFrame` solo mientras algo se mueve; el dibujo de
+Pip no cambia. Las tarjetas donde puede subirse llevan `data-pip-perch` y las pantallas donde debe quedarse
+quieto, `data-pip-calm`.
 
 ## Sonido
 
@@ -189,8 +219,8 @@ Sonaba áspera y daba ganas de bajar el volumen. La voz actual sigue tres ideas:
 
 Medido en un render sin conexión de la misma frase, con el volumen al máximo, los tres timbres quedan a
 unos -28 dB ponderados A, igual que el sonido de acierto. Sus picos quedan entre 7 y 16 dB más bajos que
-los de la voz anterior, y su energía sobre 4 kHz es al menos cinco veces menor. El texto del globo aparece al mismo ritmo que la
-voz y se detiene un instante en las comas y los puntos.
+los de la voz anterior, y su energía sobre 4 kHz es al menos cinco veces menor. El texto del globo aparece
+al mismo ritmo que la voz y se detiene un instante en las comas y los puntos.
 
 Los efectos de error y de cuenta regresiva también dejaron la onda cuadrada: el error es una tercera
 descendente suave y el tic es un seno corto.
