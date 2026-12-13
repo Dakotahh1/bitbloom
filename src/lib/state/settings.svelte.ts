@@ -63,7 +63,7 @@ export const defaultSettings = (): Settings => ({
   uiScale: 1,
   density: 'comfortable',
   motion: 'auto',
-  texture: true,
+  texture: false,
   sound: true,
   volume: 0.7,
   editor: {
@@ -125,6 +125,8 @@ function merge(base: Settings, saved: Partial<Settings> | null): Settings {
     s.companion.chattiness = old === 'mucho' ? 'normal' : 'poco';
     // Recursive Mono was the default code font: move people on the old default to the new one.
     if (saved.editor?.font === 'recursive') s.editor.font = 'atkinson';
+    // The dotted background was on by default and people found the screens too busy.
+    s.texture = false;
   }
   if (!['nunca', 'poco', 'normal'].includes(s.companion.chattiness)) s.companion.chattiness = 'poco';
   // Early builds stored the daily goal in exercises; it is XP now.
