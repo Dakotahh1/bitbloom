@@ -6,6 +6,10 @@ Todos los cambios relevantes del proyecto se registran aquí. El formato sigue
 
 ## [Sin publicar]
 
+## [1.1.0] - 2026-12-12
+
+Bitbloom cambia de cara: nueva identidad visual, una voz nueva para Pip y Pip paseando por la pantalla.
+
 ### Cambiado
 
 - Nueva identidad visual: cada sección y cada juego toma uno de seis colores (lima, cielo, sol, mandarina,
@@ -73,6 +77,7 @@ Primera versión pública.
 - Aplicación instalable que funciona sin conexión, con aviso cuando hay una versión nueva.
 - La interfaz carga unos 84 kB comprimidos al inicio; el resto se descarga a medida que se usa.
 
-[Sin publicar]: https://github.com/Dakotahh1/bitbloom/compare/v1.0.1...HEAD
+[Sin publicar]: https://github.com/Dakotahh1/bitbloom/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/Dakotahh1/bitbloom/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/Dakotahh1/bitbloom/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/Dakotahh1/bitbloom/releases/tag/v1.0.0
