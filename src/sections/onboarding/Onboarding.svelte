@@ -351,6 +351,7 @@
     gap: 14px;
   }
   .welcome h1 {
+    font-family: var(--font-brand);
     font-size: 68px;
     font-weight: 900;
     line-height: 1;

@@ -105,9 +105,10 @@ con series usando funciones propias, sin `math`), con problemas originales.
 
 ## 6. Legibilidad y accesibilidad
 
-- La fuente es [Recursive](https://github.com/arrowtype/recursive): la versión Linear para leer, con letras
-  abiertas y una altura x generosa, y la Mono para el código, donde los caracteres parecidos (0 y O; l, I
-  y 1) se distinguen bien.
+- La fuente es [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/), del Braille
+  Institute, pensada para lectores con baja visión: cada letra tiene una forma propia, así que los
+  caracteres parecidos (0 y O; l, I y 1) no se confunden. La versión Mono hace lo mismo en el código. La
+  versión Next (2025) agrega pesos variables de 200 a 800.
 - Todos los temas cumplen el contraste AA de WCAG 2.2 para el texto y para cada color de sintaxis (detalle
   en [DESIGN.md](DESIGN.md)).
 - Las animaciones respetan `prefers-reduced-motion` y se pueden reducir desde Ajustes.
@@ -139,5 +140,6 @@ depende de grabaciones de terceros.
 - PWA checklist. web.dev. https://web.dev/pwa-checklist/
 - Plan de estudios de Ingeniería en Informática, PUCV.
   https://www.pucv.cl/pucv/site/docs/20210830/20210830165011/ingenieria_en_informatica.pdf
+- Atkinson Hyperlegible. Braille Institute. https://www.brailleinstitute.org/freefont/
 - Recursive. Arrow Type. https://github.com/arrowtype/recursive
 - WCAG 2.2, criterio 1.4.3 (contraste mínimo). https://www.w3.org/TR/WCAG22/#contrast-minimum

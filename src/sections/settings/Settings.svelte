@@ -299,6 +299,7 @@ int main(void) {
                 size="sm"
                 bind:value={settings.editor.font}
                 options={[
+                  { value: 'atkinson', label: 'Atkinson' },
                   { value: 'recursive', label: 'Recursive' },
                   { value: 'casual', label: 'A mano' },
                   { value: 'monocraft', label: 'Monocraft' },

@@ -121,7 +121,7 @@
   }
 
   .word {
-    font-family: var(--font-display);
+    font-family: var(--font-brand);
     font-weight: 900;
     font-size: 1.42rem;
     letter-spacing: -0.035em;

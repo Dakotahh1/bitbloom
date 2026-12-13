@@ -4,23 +4,25 @@
  */
 
 /*
- * Recursive, fixed in four styles that keep only the weight axis
- * (built by scripts/fonts/build-recursive.py, SIL OFL 1.1, see public/fonts/recursive/LICENSE.txt).
+ * Atkinson Hyperlegible Next and Mono (Braille Institute), designed so similar characters such
+ * as l, I and 1 or O and 0 never get confused. Built by scripts/fonts/build-fonts.py,
+ * SIL OFL 1.1, see public/fonts/atkinson/LICENSE.txt.
  */
 @font-face {
-  font-family: 'Recursive Casual';
-  src: url('/fonts/recursive/recursive-casual.woff2') format('woff2');
-  font-weight: 300 1000;
+  font-family: 'Atkinson Hyperlegible Next';
+  src: url('/fonts/atkinson/atkinson-next.woff2') format('woff2');
+  font-weight: 200 800;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Recursive Linear';
-  src: url('/fonts/recursive/recursive-linear.woff2') format('woff2');
-  font-weight: 300 1000;
+  font-family: 'Atkinson Hyperlegible Mono';
+  src: url('/fonts/atkinson/atkinson-mono.woff2') format('woff2');
+  font-weight: 200 800;
   font-display: swap;
 }
 
+/* Recursive (SIL OFL 1.1, see public/fonts/recursive/LICENSE.txt): optional code fonts and the wordmark. */
 @font-face {
   font-family: 'Recursive Mono';
   src: url('/fonts/recursive/recursive-mono.woff2') format('woff2');
@@ -33,6 +35,14 @@
   src: url('/fonts/recursive/recursive-mono-casual.woff2') format('woff2');
   font-weight: 300 1000;
   font-display: swap;
+}
+
+/* Only the letters of "Bitbloom", in Recursive Casual Black: the name next to the logo. */
+@font-face {
+  font-family: 'Bitbloom Wordmark';
+  src: url('/fonts/recursive/recursive-wordmark.woff2') format('woff2');
+  font-weight: 900;
+  font-display: block;
 }
 
 /* Optional pixel-style code font (SIL OFL 1.1, see public/fonts/monocraft/LICENSE.txt) */
@@ -51,11 +61,12 @@
 }
 
 :root {
-  /* Typography: one family, three voices. Casual talks, linear explains, mono is code. */
-  --font-display: 'Recursive Casual', 'Segoe UI', system-ui, sans-serif;
-  --font-body: 'Recursive Linear', 'Segoe UI', system-ui, sans-serif;
-  --font-mono: 'Recursive Mono', 'Cascadia Code', ui-monospace, monospace;
+  /* Typography: one legible family for everything you read, its monospaced sibling for code. */
+  --font-display: 'Atkinson Hyperlegible Next', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Atkinson Hyperlegible Next', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Atkinson Hyperlegible Mono', 'Cascadia Code', ui-monospace, monospace;
   --font-code: var(--font-mono);
+  --font-brand: 'Bitbloom Wordmark', 'Atkinson Hyperlegible Next', system-ui, sans-serif;
 
   --ui-scale: 1;
   --code-size: 15px;
