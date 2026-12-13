@@ -81,15 +81,39 @@ de carga) el acento es rosa.
 | **Contraste** | Máxima legibilidad: negro, blanco y acentos puros, sin tintes decorativos. | Disponible desde el inicio                 |
 | **Neón**      | Morado eléctrico con rosados.                                              | Se desbloquea en el nivel 5                |
 | **Bosque**    | Verdes tranquilos para sesiones largas.                                    | Logro Jardinero (10 ejercicios resueltos) |
+| **Floración** | Claro. Pasa de verde menta a crema, durazno y rosa a medida que cumples la meta del día. | Nivel 7 |
+| **Cielo**     | Oscuro, con el color del cielo de esa hora: añil de noche, rosa al amanecer, azul a mediodía, vino al atardecer. | Nivel 11 |
+| **Aurora**    | Casi negro, con tinte y contornos que van de verde a violeta y magenta, y vuelven, cada diez minutos. | Nivel 15 |
 
-La opción "Según el sistema" alterna entre Noche y Día según la preferencia del equipo. El fondo es liso
-por defecto; la trama de pétalos pequeños se puede encender en Ajustes.
+La opción "Según el sistema" alterna entre Noche y Día según la preferencia del equipo.
+
+Floración, Cielo y Aurora cambian de color solos. La idea sale de los fondos dinámicos de macOS, que
+siguen la hora del día, y de aplicaciones como Forest, donde algo crece mientras estudias. Están definidos
+en OKLCH y dentro de cada uno solo se mueve el tono (en Cielo, también un poco la luminosidad), así que el
+contraste es el mismo en todo momento. El cambio es tan gradual que no se ve pasar y se detiene mientras
+escribes código.
+
+### Fondos
+
+Detrás del contenido puede ir un fondo, elegido en Ajustes. Es suave a propósito (16 % de opacidad en los
+temas oscuros, 22 % en Día) y usa los colores del tema: los pétalos en los oscuros y su base más oscura en
+los claros. Alto contraste no muestra fondos.
+
+| Fondo                 | Qué es                                                                    | Cómo se obtiene |
+| --------------------- | ------------------------------------------------------------------------- | --------------- |
+| **Liso**              | Nada detrás del contenido.                                                | Desde el inicio |
+| **Pétalos**           | Pétalos pequeños y sueltos, los mismos cuadrados redondeados del logo.    | Desde el inicio |
+| **Símbolos**          | Llaves, corchetes, punto y coma y otros signos del código, a trazo suave. | Nivel 3         |
+| **Hojas**             | Hojas en lima, sol y mandarina.                                           | Nivel 6         |
+| **Bits en flor**      | Flores de píxeles.                                                        | Nivel 9         |
+| **Pétalos al viento** | Pétalos que caen muy despacio. Se quedan quietos mientras escribes código y con animaciones reducidas. | Nivel 13 |
+| **Jardín**            | Una franja de flores como la del logo, brotes y pasto al pie de la pantalla. | Nivel 17     |
 
 ### Contraste
 
 Los tonos `-text` cumplen 4,5:1 sobre el fondo, las superficies y las mezclas suaves de su propia familia
-en Noche y Día. Los colores base de los pétalos se usan para rellenos, nunca para texto sobre las
-superficies claras.
+en todos los temas, y en Floración, Cielo y Aurora en cada momento de su ciclo. Los colores base de los
+pétalos se usan para rellenos, nunca para texto sobre las superficies claras.
 
 El editor, los bloques de las lecciones y los juegos usan la misma paleta de resaltado, definida por tema.
 Contraste mínimo de cualquier color de sintaxis contra el fondo del editor, según WCAG 2.2:
@@ -101,8 +125,12 @@ Contraste mínimo de cualquier color de sintaxis contra el fondo del editor, seg
 | Contraste | 10,5:1            | 21,0:1          |
 | Neón      | 5,4:1 comentarios | 17,5:1          |
 | Bosque    | 5,9:1 comentarios | 16,0:1          |
+| Floración | 4,9:1 comentarios | 15,8:1          |
+| Cielo     | 6,0:1 comentarios | 15,8:1          |
+| Aurora    | 6,5:1 comentarios | 17,7:1          |
 
-Los números de línea también superan 4,5:1.
+En los temas que cambian solos es el peor valor de todo su ciclo. Los números de línea también superan
+4,5:1.
 
 ## Forma
 

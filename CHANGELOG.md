@@ -24,6 +24,13 @@ Todos los cambios relevantes del proyecto se registran aquí. El formato sigue
 - Cinco desafíos nuevos de Python, todos de 90 minutos: el Control 3, una forma B de cada certamen y un
   certamen global con seis preguntas de todo el curso. Traen 18 ejercicios nuevos, como validar tarjetas con
   el algoritmo de Luhn, la constante de Kaprekar, una sopa de letras o comparar dos formas de contar votos.
+- Tres temas que cambian de color solos y se desbloquean subiendo de nivel: Floración (nivel 7) pasa de
+  verde menta a rosa a medida que cumples tu meta del día, Cielo (nivel 11) toma el color del cielo según
+  la hora y Aurora (nivel 15) va de verde a violeta y magenta cada diez minutos. El contraste es el mismo en
+  todo momento y no cambian mientras escribes código.
+- Seis fondos para elegir en Ajustes, en vez del interruptor de la textura: Pétalos, Símbolos (nivel 3),
+  Hojas (nivel 6), Bits en flor (nivel 9), Pétalos al viento (nivel 13), que caen muy despacio, y Jardín
+  (nivel 17), una franja de flores al pie de la pantalla. Cada uno toma los colores del tema.
 - Un ranking global en los juegos y desafíos, opcional: con un apodo, tu mejor resultado en cada nivel y en
   cada desafío entra a un ranking semanal y a uno histórico. En los juegos gana el puntaje y desempata el
   tiempo; en los desafíos, los ejercicios resueltos y luego el tiempo al estilo ICPC, con 5 minutos por

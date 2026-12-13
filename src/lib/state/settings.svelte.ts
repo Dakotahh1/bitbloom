@@ -1,6 +1,18 @@
 import { lsGet, lsSet, plain } from './persist';
+import { isBackdrop, type BackdropId } from '$lib/ui/backdrops';
 
-export type ThemeId = 'auto' | 'noche' | 'dia' | 'contraste' | 'neon' | 'bosque';
+export const THEME_IDS = [
+  'auto',
+  'noche',
+  'dia',
+  'contraste',
+  'neon',
+  'bosque',
+  'floracion',
+  'cielo',
+  'aurora',
+] as const;
+export type ThemeId = (typeof THEME_IDS)[number];
 export type CodeFont = 'atkinson' | 'recursive' | 'casual' | 'monocraft' | 'system';
 export type Personality = 'tranquilo' | 'entusiasta' | 'bromista';
 /**
@@ -15,7 +27,8 @@ export interface Settings {
   uiScale: number;
   density: 'comfortable' | 'compact';
   motion: 'auto' | 'full' | 'reduced';
-  texture: boolean;
+  /** The background behind the content (see ui/Backdrop.svelte). */
+  backdrop: BackdropId;
   sound: boolean;
   volume: number;
   editor: {
@@ -65,7 +78,7 @@ export const defaultSettings = (): Settings => ({
   uiScale: 1,
   density: 'comfortable',
   motion: 'auto',
-  texture: false,
+  backdrop: 'liso',
   sound: true,
   volume: 0.7,
   editor: {
@@ -128,9 +141,15 @@ function merge(base: Settings, saved: Partial<Settings> | null): Settings {
     s.companion.chattiness = old === 'mucho' ? 'normal' : 'poco';
     // Recursive Mono was the default code font: move people on the old default to the new one.
     if (saved.editor?.font === 'recursive') s.editor.font = 'atkinson';
-    // The dotted background was on by default and people found the screens too busy.
-    s.texture = false;
   }
+  // Until 1.2 the only background was a switch for the petals. It was on by default in 1.0 and
+  // people found the screens too busy, so it only carries over if someone turned it on later.
+  if (!isBackdrop(saved.backdrop)) {
+    const petals = (saved as { texture?: boolean }).texture === true && (saved.version ?? 1) >= 2;
+    s.backdrop = petals ? 'petalos' : 'liso';
+  }
+  delete (s as { texture?: boolean }).texture;
+  if (!THEME_IDS.includes(s.theme)) s.theme = 'auto';
   if (!['nunca', 'poco', 'normal'].includes(s.companion.chattiness)) s.companion.chattiness = 'poco';
   // Early builds stored the daily goal in exercises; it is XP now.
   if (s.learning.dailyGoal < 10) s.learning.dailyGoal = base.learning.dailyGoal;
@@ -167,7 +186,6 @@ export function applySettings(s: Settings = settings) {
   const theme = resolvedTheme(s.theme);
   root.dataset.theme = theme;
   root.dataset.density = s.density;
-  root.dataset.texture = s.texture ? 'on' : 'off';
   root.dataset.ligatures = s.editor.ligatures ? 'on' : 'off';
   if (s.motion === 'auto') delete root.dataset.motion;
   else root.dataset.motion = s.motion;
@@ -175,8 +193,14 @@ export function applySettings(s: Settings = settings) {
   root.style.setProperty('--code-size', `${s.editor.fontSize}px`);
   root.style.setProperty('--code-line-height', String(s.editor.lineHeight));
   root.style.setProperty('--font-code', CODE_FONTS[s.editor.font]);
+  syncThemeColor();
+}
+
+/** Gives the browser's title bar the color of the background, also while a live theme moves. */
+export function syncThemeColor() {
   const meta = document.querySelector('meta[name="theme-color"]');
-  meta?.setAttribute('content', getComputedStyle(root).getPropertyValue('--bg').trim() || '#0b1015');
+  const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  meta?.setAttribute('content', bg || '#0b1015');
 }
 
 export function reducedMotion(): boolean {

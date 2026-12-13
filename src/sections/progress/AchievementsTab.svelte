@@ -8,6 +8,9 @@
   import { companionStage } from '$lib/companion/brain.svelte';
   import type { AccessoryId, BodyId, LeafId } from '$lib/companion/looks';
   import { toast } from '$lib/ui/toast.svelte';
+  import Backdrop from '$lib/ui/Backdrop.svelte';
+  import type { BackdropId } from '$lib/ui/backdrops';
+  import { THEMES } from '$lib/ui/themes';
 
   const unlockedCount = $derived(ACHIEVEMENTS.filter((a) => progress.achievements[a.id]).length);
   const stage = $derived((void progress.xp, companionStage()));
@@ -28,10 +31,12 @@
     { kind: 'leaf', title: 'Lo que crece en su cabeza' },
     { kind: 'accessory', title: 'Accesorios' },
     { kind: 'theme', title: 'Temas de la app' },
+    { kind: 'backdrop', title: 'Fondos' },
   ];
 
   function isActive(u: Unlock) {
     if (u.kind === 'theme') return settings.theme === u.id;
+    if (u.kind === 'backdrop') return settings.backdrop === u.id;
     if (u.kind === 'body') return settings.companion.body === u.id;
     if (u.kind === 'leaf') return settings.companion.leaf === u.id;
     return settings.companion.accessory === u.id;
@@ -43,15 +48,13 @@
       return;
     }
     if (u.kind === 'theme') settings.theme = u.id as ThemeId;
+    else if (u.kind === 'backdrop') settings.backdrop = u.id as BackdropId;
     else if (u.kind === 'body') settings.companion.body = u.id;
     else if (u.kind === 'leaf') settings.companion.leaf = u.id;
     else settings.companion.accessory = u.id;
   }
 
-  const THEME_SWATCH: Record<string, string[]> = {
-    neon: ['#0a0612', '#ff3df2', '#3df2ff'],
-    bosque: ['#0e1a14', '#7ed957', '#e8c26b'],
-  };
+  const swatch = (id: string) => THEMES.find((t) => t.id === id)?.colors ?? [];
 </script>
 
 <div class="ach-tab">
@@ -107,9 +110,10 @@
             <span class="preview">
               {#if u.kind === 'theme'}
                 <span class="swatch">
-                  {#each THEME_SWATCH[u.id] ?? ['#111', '#888', '#eee'] as c (c)}<span style="background: {c}"
-                    ></span>{/each}
+                  {#each swatch(u.id) as c (c)}<span style="background: {c}"></span>{/each}
                 </span>
+              {:else if u.kind === 'backdrop'}
+                <span class="swatch bd"><Backdrop id={u.id as BackdropId} preview /></span>
               {:else}
                 <Pip
                   size={52}
@@ -318,6 +322,12 @@
   }
   .swatch span {
     flex: 1;
+  }
+  .swatch.bd {
+    position: relative;
+    width: 96px;
+    height: 52px;
+    background: var(--bg);
   }
   .locked .swatch {
     filter: grayscale(1) brightness(0.5);

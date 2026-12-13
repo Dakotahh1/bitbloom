@@ -13,7 +13,10 @@
   import { clearDrafts } from '$lib/state/drafts';
   import { clearAttempts } from '$lib/state/attempts';
   import { closeGlobal } from '$lib/state/nav.svelte';
-  import { isUnlocked, UNLOCKS } from '$lib/gamification/rewards';
+  import { isUnlocked, UNLOCKS, type Unlock } from '$lib/gamification/rewards';
+  import Backdrop from '$lib/ui/Backdrop.svelte';
+  import type { BackdropId } from '$lib/ui/backdrops';
+  import { THEMES } from '$lib/ui/themes';
   import { highlightCode } from '$lib/editor/highlight';
   import { toast } from '$lib/ui/toast.svelte';
   import { sfx } from '$lib/ui/audio';
@@ -41,14 +44,8 @@
   ];
   const GROUPS = ALL_GROUPS.filter((g) => rankingAvailable || g.id !== 'ranking');
 
-  const THEMES: { id: ThemeId; name: string; colors: string[] }[] = [
-    { id: 'auto', name: 'Automático', colors: ['#17111e', '#ecf2f5', '#ff5c8a'] },
-    { id: 'noche', name: 'Noche', colors: ['#17111e', '#2a2134', '#ff5c8a'] },
-    { id: 'dia', name: 'Día', colors: ['#ecf2f5', '#ffffff', '#3cc8f5'] },
-    { id: 'contraste', name: 'Alto contraste', colors: ['#000000', '#ffffff', '#ffe600'] },
-    { id: 'neon', name: 'Neón', colors: ['#0a0612', '#ff3df2', '#3df2ff'] },
-    { id: 'bosque', name: 'Bosque', colors: ['#0e1a14', '#7ed957', '#e8c26b'] },
-  ];
+  const BACKDROPS = UNLOCKS.filter((u) => u.kind === 'backdrop');
+  const themeNote = $derived(THEMES.find((t) => t.id === settings.theme)?.note);
 
   const stage = $derived((void progress.xp, companionStage()));
   const sample = `#include <stdio.h>
@@ -83,16 +80,24 @@ int main(void) {
   }
 
   function setTheme(id: ThemeId) {
-    if ((id === 'neon' || id === 'bosque') && !isUnlocked(progress, 'theme', id)) {
+    if (!isUnlocked(progress, 'theme', id)) {
       toast({
         title: 'Tema bloqueado',
-        message: UNLOCKS.find((u) => u.id === id)?.how ?? '',
+        message: UNLOCKS.find((u) => u.kind === 'theme' && u.id === id)?.how ?? '',
         tone: 'info',
         icon: 'lock-simple',
       });
       return;
     }
     settings.theme = id;
+  }
+
+  function setBackdrop(u: Unlock) {
+    if (!u.test(progress)) {
+      toast({ title: 'Fondo bloqueado', message: u.how, tone: 'info', icon: 'lock-simple' });
+      return;
+    }
+    settings.backdrop = u.id as BackdropId;
   }
 
   function pick(kind: 'body' | 'leaf' | 'accessory', id: string) {
@@ -276,11 +281,12 @@ int main(void) {
         <p class="label">Tema</p>
         <div class="themes">
           {#each THEMES as t (t.id)}
-            {@const locked = (t.id === 'neon' || t.id === 'bosque') && !isUnlocked(progress, 'theme', t.id)}
+            {@const locked = !isUnlocked(progress, 'theme', t.id)}
             <button
               class="theme"
               class:on={settings.theme === t.id}
               class:locked
+              aria-pressed={settings.theme === t.id}
               onclick={() => setTheme(t.id)}
             >
               <span class="sw">
@@ -293,6 +299,7 @@ int main(void) {
             </button>
           {/each}
         </div>
+        {#if themeNote}<p class="hint note">{themeNote}</p>{/if}
         <div class="field">
           <div class="ft">
             <span>Tamaño de la interfaz</span><span class="val">{Math.round(settings.uiScale * 100)}%</span>
@@ -331,11 +338,29 @@ int main(void) {
             label="Animaciones"
           />
         </div>
-        <Switch
-          bind:checked={settings.texture}
-          label="Textura de fondo"
-          description="Pétalos pequeños y suaves detrás del contenido."
-        />
+        <p class="label">Fondo</p>
+        <div class="themes">
+          {#each BACKDROPS as u (u.id)}
+            {@const locked = !u.test(progress)}
+            <button
+              class="theme"
+              class:on={settings.backdrop === u.id}
+              class:locked
+              aria-pressed={settings.backdrop === u.id}
+              title={locked ? u.how : undefined}
+              onclick={() => setBackdrop(u)}
+            >
+              <span class="sw bd"><Backdrop id={u.id as BackdropId} preview /></span>
+              <span class="tn">
+                {#if locked}<Icon name="lock-simple" size={13} />{/if}
+                {u.name}
+              </span>
+            </button>
+          {/each}
+        </div>
+        {#if settings.theme === 'contraste' && settings.backdrop !== 'liso'}
+          <p class="hint">Alto contraste no muestra fondos, para que nada compita con el texto.</p>
+        {/if}
       </section>
 
       <section class="card" id="set-editor">
@@ -826,6 +851,13 @@ int main(void) {
   }
   .sw span {
     flex: 1;
+  }
+  .sw.bd {
+    position: relative;
+    background: var(--bg);
+  }
+  .note {
+    margin-top: 8px;
   }
   .tn {
     display: flex;
