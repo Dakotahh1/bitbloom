@@ -153,7 +153,7 @@
           <div class="grid">
             {#each t.items as ex (ex.id)}
               {@const st = status(ex.id)}
-              <button class="card {st}" onclick={() => openExercise(ex.id, lang)}>
+              <button class="card {st}" onclick={() => openExercise(ex.id, lang)} data-pip-perch>
                 <span
                   class="st"
                   title={st === 'resuelto' ? 'Resuelto' : st === 'intentado' ? 'Intentado' : 'Nuevo'}

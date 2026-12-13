@@ -221,7 +221,7 @@
 </script>
 
 <div class="home">
-  <section class="hero scallop-b">
+  <section class="hero scallop-b" data-pip-perch>
     <div class="hello">
       <p class="hello-date">{dateLabel}</p>
       <h1>{greeting}{settings.profile.name ? `, ${settings.profile.name}` : ''}.</h1>
@@ -279,7 +279,7 @@
   </section>
 
   <div class="grid">
-    <section class="card next">
+    <section class="card next" data-pip-perch>
       <header><h2>Siguientes pasos</h2></header>
       {#if !course}
         <p class="muted">Cargando…</p>
@@ -306,7 +306,7 @@
       {/if}
     </section>
 
-    <section class="card today c-lime">
+    <section class="card today c-lime" data-pip-perch>
       <header>
         <h2>Hoy</h2>
         <button class="link" onclick={() => go('progreso')}>Ver progreso</button>
@@ -367,7 +367,7 @@
       </div>
     </section>
 
-    <section class="card agenda c-grape">
+    <section class="card agenda c-grape" data-pip-perch>
       <header>
         <h2>Agenda</h2>
         <button class="link" onclick={openAgenda}>Abrir</button>
@@ -401,7 +401,7 @@
       {/if}
     </section>
 
-    <section class="card achievements c-pink">
+    <section class="card achievements c-pink" data-pip-perch>
       <header>
         <h2>Logros recientes</h2>
         <button

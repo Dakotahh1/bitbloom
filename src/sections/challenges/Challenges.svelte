@@ -236,7 +236,7 @@
             {#each g.items as c (c.id)}
               {@const rec = records[c.id]}
               {@const mod = index?.modules.find((m) => m.id === c.moduleId)}
-              <article class="card" data-kind={c.kind}>
+              <article class="card" data-kind={c.kind} data-pip-perch>
                 <div class="top">
                   <span class="badge">{KIND_ONE[c.kind]}</span>
                   <div class="mini-stars" aria-label="Mejor resultado: {rec?.stars ?? 0} de 3 estrellas">
