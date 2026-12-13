@@ -23,18 +23,15 @@
   const stage = $derived(stageForLevel(lvl.level));
   const totals = $derived.by(() => {
     const acts = Object.values(progress.activity);
-    const all = [
-      ...Object.values(progress.langs.c.exercises),
-      ...Object.values(progress.langs.python.exercises),
-    ];
+    const worlds = Object.values(progress.langs);
+    const all = worlds.flatMap((l) => Object.values(l.exercises));
     const solved = all.filter((e) => e.status === 'resuelto');
     return {
       minutes: Math.round(acts.reduce((n, a) => n + a.minutes, 0)),
       runs: acts.reduce((n, a) => n + a.runs, 0),
       solved: solved.length,
       firstTry: solved.filter((e) => e.firstTry).length,
-      lessons:
-        Object.keys(progress.langs.c.lessons).length + Object.keys(progress.langs.python.lessons).length,
+      lessons: worlds.reduce((n, l) => n + Object.keys(l.lessons).length, 0),
     };
   });
 

@@ -35,7 +35,7 @@
     aria-expanded={open}
     title="Cambiar de lenguaje"
   >
-    <span class="badge lang-{current.id}">{current.badge}</span>
+    <span class="badge world" data-lang={current.id}>{current.badge}</span>
     {#if expanded}
       <span class="txt">
         <strong>{current.name}</strong>
@@ -51,7 +51,7 @@
       {#each languageOrder as id (id)}
         {@const l = languages[id]}
         <button class="item" role="menuitemradio" aria-checked={nav.lang === id} onclick={() => choose(id)}>
-          <span class="badge lang-{id}">{l.badge}</span>
+          <span class="badge world" data-lang={id}>{l.badge}</span>
           <span class="txt">
             <strong>{l.name}</strong>
             <small>{l.course}</small>
@@ -122,16 +122,11 @@
     font-size: 15px;
   }
 
-  .lang-c {
-    background: var(--sky);
-    color: var(--sky-ink);
-    box-shadow: inset 0 -3px 0 var(--sky-deep);
-  }
-
-  .lang-python {
-    background: var(--sun);
-    color: var(--sun-ink);
-    box-shadow: inset 0 -3px 0 var(--sun-deep);
+  /* Each badge carries its world's petal through data-lang (styles/themes.css). */
+  .badge.world {
+    background: var(--accent);
+    color: var(--accent-ink);
+    box-shadow: inset 0 -3px 0 var(--accent-deep);
   }
 
   .badge.ghost {

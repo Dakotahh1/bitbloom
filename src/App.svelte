@@ -14,6 +14,7 @@
   import { emit } from '$lib/events';
   import { world } from '$lib/state/nav.svelte';
   import { loadCourse } from '$lib/content/loader.svelte';
+  import { languageOrder } from '$lib/languages/registry';
   import { initEngine } from '$lib/gamification/engine.svelte';
   import { initBrain } from '$lib/companion/brain.svelte';
   import { unlockAudioOnGesture, sfx } from '$lib/ui/audio';
@@ -75,8 +76,7 @@
   async function boot() {
     const started = performance.now();
     await Promise.all([loadProgress(), loadDrafts(), loadAttempts()]);
-    loadCourse('c').catch(() => {});
-    loadCourse('python').catch(() => {});
+    for (const lang of languageOrder) loadCourse(lang).catch(() => {});
     // Keep the splash visible just long enough to avoid a flash on fast machines.
     const wait = Math.max(0, 450 - (performance.now() - started));
     setTimeout(() => {

@@ -6,6 +6,7 @@
   import Icon from '$lib/components/Icon.svelte';
   import type { GamePair, LangId } from '$lib/content/types';
   import { highlightCode } from '$lib/editor/highlight';
+  import { runtimeOf } from '$lib/languages/registry';
   import { progress } from '$lib/state/progress.svelte';
   import { sfx } from '$lib/ui/audio';
   import GameShell from './GameShell.svelte';
@@ -168,7 +169,7 @@
     {#key board}
       <div class="round" in:fly={{ x: 40, duration: 220 }}>
         <p class="ask">
-          {lang === 'c'
+          {runtimeOf(lang) === 'c'
             ? 'Une cada expresión con lo que imprime printf. Si la tarjeta no indica otro formato, es %d.'
             : 'Une cada expresión con lo que muestra print.'}
         </p>

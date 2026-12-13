@@ -3,6 +3,7 @@
 import { emit, on } from '$lib/events';
 import type { LangId } from '$lib/content/types';
 import { courses } from '$lib/content/loader.svelte';
+import { languageOrder } from '$lib/languages/registry';
 import { progress, today } from '$lib/state/progress.svelte';
 import { settings } from '$lib/state/settings.svelte';
 import { toast } from '$lib/ui/toast.svelte';
@@ -116,7 +117,7 @@ export function award(amount: number, reason: string, quiet = false) {
 
 function topicsCtx() {
   const list: { lang: LangId; id: string; exercises: string[] }[] = [];
-  for (const lang of ['c', 'python'] as LangId[]) {
+  for (const lang of languageOrder) {
     for (const m of courses[lang]?.modules ?? [])
       for (const t of m.topics) list.push({ lang, id: t.id, exercises: t.exercises });
   }

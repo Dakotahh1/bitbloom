@@ -1,11 +1,13 @@
 // Single entry point to compile, run and check code in any language.
 // Each language runs in Web Workers so the interface never freezes.
-import type { LangId } from '$lib/content/types';
+import type { LangId, RuntimeId } from '$lib/content/types';
+import { runtimeOf } from '$lib/languages/registry';
 import type { Diagnostic, RunOptions, RunOutcome, RuntimeState } from './types';
 import { explainTrap, parseClang } from './c/diagnostics';
 import { explainPython, type PyError } from './python/errors';
 
-export const runtimes = $state<Record<LangId, RuntimeState>>({
+/** Loading state of each engine. Worlds that share an engine share its state. */
+export const runtimes = $state<Record<RuntimeId, RuntimeState>>({
   c: { phase: 'idle', progress: 0, message: '' },
   python: { phase: 'idle', progress: 0, message: '' },
 });
@@ -136,8 +138,11 @@ function plainFiles(files: RunOptions['files']): Record<string, string> {
   return files ? $state.snapshot(files) : {};
 }
 
-function setState(lang: LangId, patch: Partial<RuntimeState>) {
-  Object.assign(runtimes[lang], patch);
+/** The engine state a world shows. */
+export const runtimeState = (lang: LangId): RuntimeState => runtimes[runtimeOf(lang)];
+
+function setState(rt: RuntimeId, patch: Partial<RuntimeState>) {
+  Object.assign(runtimes[rt], patch);
 }
 
 // ---------------------------------------------------------------- C
@@ -390,21 +395,22 @@ function internalError(e: unknown) {
 
 /** Starts downloading a runtime in the background so the first run feels instant. */
 export function preload(lang: LangId) {
-  if (lang === 'python') return ensurePython();
+  if (runtimeOf(lang) === 'python') return ensurePython();
   if (runtimes.c.phase === 'ready' || runtimes.c.phase === 'loading') return;
   setState('c', { phase: 'loading', progress: -1, message: 'Preparando el compilador de C' });
   cCompiler.send({ type: 'load' });
 }
 
 export function runCode(lang: LangId, code: string, opts: RunOptions = {}): Promise<RunOutcome> {
-  return lang === 'c' ? runC(code, opts) : runPython(code, opts);
+  return runtimeOf(lang) === 'c' ? runC(code, opts) : runPython(code, opts);
 }
 
 /** Fast check used while typing: only syntax and compiler warnings, no execution. */
 export async function checkCode(lang: LangId, code: string): Promise<Diagnostic[] | null> {
-  if (runtimes[lang].phase !== 'ready') return null;
+  const rt = runtimeOf(lang);
+  if (runtimes[rt].phase !== 'ready') return null;
   try {
-    if (lang === 'c') {
+    if (rt === 'c') {
       const r = await cCompiler.call<{ diagnostics: string }>({ type: 'syntax', code });
       return parseClang(r.diagnostics);
     }
@@ -417,7 +423,7 @@ export async function checkCode(lang: LangId, code: string): Promise<Diagnostic[
 
 /** Stops whatever is running in that language. */
 export function stop(lang: LangId) {
-  if (lang === 'c') cRunner.kill(new StoppedError('detenido'));
+  if (runtimeOf(lang) === 'c') cRunner.kill(new StoppedError('detenido'));
   else {
     py.kill(new StoppedError('detenido'));
     pyReady = false;

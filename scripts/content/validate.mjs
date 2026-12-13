@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as yaml from 'js-yaml';
-import { loadCourse, LANGS, splitFrontmatter } from './lib.mjs';
+import { codeLang, loadCourse, LANGS, splitFrontmatter } from './lib.mjs';
 import { compareOutput, normalize, sameOutput } from '../../src/lib/runtimes/judge-core.js';
 import { runC, compileC } from './run-c.mjs';
 
@@ -43,7 +43,7 @@ function runPython(code, input, files) {
 }
 
 async function runOne(lang, code, test) {
-  if (lang === 'c') {
+  if (codeLang(lang) === 'c') {
     const r = await runC(code, test.input, test.files);
     if (r.compileError) return { failed: true, error: r.compileError, stdout: '', files: {} };
     const failed = r.trap !== null || (r.exitCode ?? 0) !== 0;
@@ -76,7 +76,7 @@ for (const lang of LANGS) {
     if (only && !LANGS.includes(only) && ex.topicId !== only) continue;
     const where = `${lang}/${ex.id}`;
 
-    if (lang === 'c') {
+    if (codeLang(lang) === 'c') {
       const c = await compileC(ex.solution);
       if (c.ok && /warning:/.test(c.diagnostics)) {
         warnings++;
@@ -166,7 +166,7 @@ const cut = (t) => String(t ?? '').slice(0, 400);
 
 /** Runs a game program and, in C, counts the compiler warnings. */
 async function runGame(lang, code, input = '') {
-  if (lang === 'c') {
+  if (codeLang(lang) === 'c') {
     const r = await runC(code, input);
     if (r.compileError) return { failed: true, error: r.compileError, stdout: '', warnings: 0 };
     const failed = r.trap !== null || (r.exitCode ?? 0) !== 0;
@@ -190,7 +190,8 @@ const cPairsProgram = (pairs, ctx) =>
 const pyPairsProgram = (pairs, ctx) => [...(ctx ? [ctx] : []), ...pairs.map((p) => `print(${p.expr})`)].join('\n');
 
 async function checkPairs(lang, pairs, where, ctx) {
-  const run = (list) => runGame(lang, lang === 'c' ? cPairsProgram(list, ctx) : pyPairsProgram(list, ctx));
+  const program = codeLang(lang) === 'c' ? cPairsProgram : pyPairsProgram;
+  const run = (list) => runGame(lang, program(list, ctx));
   const all = await run(pairs);
   if (!all.failed && !all.warnings) {
     const lines = normalize(all.stdout).split('\n');
@@ -248,7 +249,7 @@ for (const lang of LANGS) {
     if (g.skipDiff) continue;
     const bad = await runOne(lang, g.code, { input: g.input ?? '' });
     let differs = bad.failed || normalize(bad.stdout) !== normalize(good.stdout);
-    if (!differs && lang === 'c') {
+    if (!differs && codeLang(lang) === 'c') {
       const [cb, cg] = [await compileC(g.code), await compileC(fixed)];
       differs = countWarnings(cb.diagnostics) > countWarnings(cg.diagnostics);
     }
@@ -268,7 +269,7 @@ for (const lang of LANGS) {
     const where = `${lang}/juegos/${g.id}`;
     checked++;
     if (/\t/.test(g.code)) fail(where, 'usa tabulaciones; usa espacios');
-    if (lang === 'python') {
+    if (codeLang(lang) === 'python') {
       const err = syntaxPython(g.code);
       if (err) fail(where, `error de sintaxis\n${err.slice(0, 400)}`);
     } else if (/int main/.test(g.code)) {
@@ -335,7 +336,7 @@ for (const lang of LANGS) {
         if (seen[k].has(p[k])) fail(where, `${k} repetido en el nivel ${level}: ${JSON.stringify(p[k])}`);
         seen[k].add(p[k]);
       }
-      if (p.fmt && lang !== 'c') fail(where, 'fmt solo existe en C');
+      if (p.fmt && codeLang(lang) !== 'c') fail(where, 'fmt solo existe en C');
     }
     const ctx = games.pairsContext?.[level];
     if (pairs.length) await checkPairs(lang, pairs, (p) => `${lang}/juegos/${p.id} (${p.expr})`, ctx);
@@ -366,7 +367,8 @@ if (!only || only === 'tour') {
       fail(where, `el error no coincide\n    esperado: ${message}\n    error:    ${String(r.error).slice(0, 300)}`);
   };
 
-  for (const lang of LANGS) {
+  // The tour has examples for some worlds; the others reuse those of their language.
+  for (const lang of Object.keys(tour.intro)) {
     const intro = tour.intro[lang];
     checked++;
     const r0 = await runOne(lang, intro.code, { input: '' });

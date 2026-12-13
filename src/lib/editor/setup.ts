@@ -11,6 +11,7 @@ import {
 import type { Diagnostic as CMDiagnostic } from '@codemirror/lint';
 import type { Text } from '@codemirror/state';
 import type { LangId } from '$lib/content/types';
+import { runtimeOf } from '$lib/languages/registry';
 import type { Diagnostic } from '$lib/runtimes/types';
 
 export const bitbloomTheme = EditorView.theme({
@@ -223,7 +224,7 @@ function source(snippets: Completion[], words: Completion[]) {
 
 export function completions(lang: LangId) {
   const override =
-    lang === 'c'
+    runtimeOf(lang) === 'c'
       ? [source(C_SNIPPETS, C_WORDS), completeAnyWord]
       : [source(PY_SNIPPETS, []), completeAnyWord];
   return autocompletion({ override, icons: false, maxRenderedOptions: 30 });

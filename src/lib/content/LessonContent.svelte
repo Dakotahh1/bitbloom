@@ -4,6 +4,7 @@
   import RunnableSnippet from './RunnableSnippet.svelte';
   import Quiz from './Quiz.svelte';
   import type { LangId } from './types';
+  import { snippetWorld } from '$lib/languages/registry';
 
   interface Props {
     html: string;
@@ -19,7 +20,7 @@
     const comps: Record<string, unknown>[] = [];
     for (const node of root.querySelectorAll<HTMLElement>('.runnable')) {
       const code = node.dataset.code ?? '';
-      const l = (node.dataset.lang === 'python' || node.dataset.lang === 'py' ? 'python' : node.dataset.lang === 'c' ? 'c' : lang) as LangId;
+      const l = snippetWorld(node.dataset.lang, lang);
       node.replaceChildren();
       comps.push(mount(RunnableSnippet, { target: node, props: { lang: l, code } }));
     }

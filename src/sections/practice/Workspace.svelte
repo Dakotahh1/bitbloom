@@ -15,7 +15,8 @@
   import MaterialDrawer from '$lib/workspace/MaterialDrawer.svelte';
   import type { Exercise, LangId } from '$lib/content/types';
   import { loadExercise } from '$lib/content/loader.svelte';
-  import { checkCode, preload, runCode, runtimes, stop } from '$lib/runtimes/manager.svelte';
+  import { checkCode, preload, runCode, runtimeState, stop } from '$lib/runtimes/manager.svelte';
+  import { languages } from '$lib/languages/registry';
   import { checkExercise, type CheckReport } from '$lib/runtimes/judge';
   import type { Diagnostic, RunOutcome } from '$lib/runtimes/types';
   import { getDraft, setDraft } from '$lib/state/drafts';
@@ -85,7 +86,7 @@
       settings.learning.solutionPolicy === 'siempre' ||
       (settings.learning.solutionPolicy === 'intentos' && fails >= 3),
   );
-  const rt = $derived(runtimes[lang]);
+  const rt = $derived(runtimeState(lang));
   const busy = $derived(running || checking);
 
   onMount(() => {
@@ -530,7 +531,7 @@
       {#if errorCount}<span class="st err"><Icon name="x-circle" size={13} /> {errorCount}</span>{/if}
       {#if warnCount}<span class="st warn"><Icon name="warning" size={13} /> {warnCount}</span>{/if}
       <span class="grow"></span>
-      <span>{lang === 'c' ? 'C17 con Clang 22' : 'Python 3.14'}</span>
+      <span>{languages[lang].engineNote}</span>
     </div>
   </section>
 {/snippet}

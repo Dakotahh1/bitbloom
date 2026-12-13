@@ -13,7 +13,17 @@ import { join, basename } from 'node:path';
 import * as yaml from 'js-yaml';
 import { createRenderer, toText } from './markdown.mjs';
 
-export const LANGS = ['c', 'python'];
+/** Every world and the language its code is written in (worlds may share one). */
+export const WORLDS = {
+  c: { code: 'c' },
+  python: { code: 'python' },
+};
+export const LANGS = Object.keys(WORLDS);
+export const codeLang = (lang) => WORLDS[lang]?.code ?? lang;
+
+const TEMPLATES = {
+  c: '#include <stdio.h>\n\nint main(void) {\n    \n    return 0;\n}\n',
+};
 const XP = { facil: 10, media: 20, dificil: 35 };
 const DIFFS = new Set(['facil', 'media', 'dificil']);
 
@@ -103,7 +113,7 @@ export function loadExerciseFile(path, { lang, id, topicId, moduleId, render }) 
     tags: Array.isArray(meta.tags) ? meta.tags.map(String) : [],
     summary: String(meta.summary ?? toText(statementHtml).slice(0, 140)),
     statementHtml,
-    template: parts.template || (lang === 'c' ? '#include <stdio.h>\n\nint main(void) {\n    \n    return 0;\n}\n' : ''),
+    template: parts.template || (TEMPLATES[codeLang(lang)] ?? ''),
     solution: parts.solution,
     explanationHtml: parts.explanation ? render(parts.explanation) : '',
     hints: (meta.hints ?? []).map((h) =>
@@ -134,7 +144,7 @@ function topicIcon(name, file) {
 
 export function loadCourse(root, lang) {
   const base = join(root, 'content', lang);
-  const render = createRenderer(lang).render;
+  const render = createRenderer(codeLang(lang)).render;
   const course = readYaml(join(base, 'course.yaml'));
   const modules = [];
   const bundles = {};

@@ -1,5 +1,7 @@
 // Achievements: small goals that reward steady, varied practice (not grinding).
+import type { LangId } from '$lib/content/types';
 import type { IconName } from '$lib/icons';
+import { runtimeOf } from '$lib/languages/registry';
 import type { Progress } from '$lib/state/progress.svelte';
 import { levelFromXp } from './levels';
 
@@ -18,14 +20,15 @@ export interface Achievement {
 
 export interface Ctx {
   /** Every exercise id of each language that belongs to a regular topic, grouped by topic. */
-  topics: { lang: 'c' | 'python'; id: string; exercises: string[] }[];
+  topics: { lang: LangId; id: string; exercises: string[] }[];
   now: Date;
 }
 
+const worlds = (p: Progress) => Object.values(p.langs);
 const solved = (p: Progress) =>
-  [...Object.values(p.langs.c.exercises), ...Object.values(p.langs.python.exercises)].filter(
-    (e) => e.status === 'resuelto',
-  );
+  worlds(p)
+    .flatMap((l) => Object.values(l.exercises))
+    .filter((e) => e.status === 'resuelto');
 const counter = (p: Progress, k: string) => p.counters[k] ?? 0;
 
 export const ACHIEVEMENTS: Achievement[] = [
@@ -144,12 +147,16 @@ export const ACHIEVEMENTS: Achievement[] = [
   {
     id: 'bilingue',
     title: 'Bilingüe',
-    description: 'Resuelve ejercicios en C y en Python.',
+    description: 'Resuelve ejercicios en dos lenguajes distintos.',
     icon: 'globe-hemisphere-west',
     tier: 'plata',
+    // Two worlds that share a language (Python and Python para datos) count once.
     test: (p) =>
-      Object.values(p.langs.c.exercises).some((e) => e.status === 'resuelto') &&
-      Object.values(p.langs.python.exercises).some((e) => e.status === 'resuelto'),
+      new Set(
+        (Object.keys(p.langs) as LangId[])
+          .filter((l) => Object.values(p.langs[l].exercises).some((e) => e.status === 'resuelto'))
+          .map(runtimeOf),
+      ).size >= 2,
   },
   {
     id: 'lector',
@@ -157,7 +164,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     description: 'Lee 10 lecciones.',
     icon: 'books',
     tier: 'bronce',
-    test: (p) => Object.keys(p.langs.c.lessons).length + Object.keys(p.langs.python.lessons).length >= 10,
+    test: (p) => worlds(p).reduce((n, l) => n + Object.keys(l.lessons).length, 0) >= 10,
   },
   {
     id: 'tema-dominado',
@@ -202,8 +209,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     description: 'Termina un desafío con tiempo.',
     icon: 'timer',
     tier: 'bronce',
-    test: (p) =>
-      Object.values(p.langs.c.challenges).length + Object.values(p.langs.python.challenges).length > 0,
+    test: (p) => worlds(p).some((l) => Object.values(l.challenges).length > 0),
   },
   {
     id: 'perfecto',
@@ -211,10 +217,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     description: 'Consigue 3 estrellas en un desafío.',
     icon: 'crown',
     tier: 'oro',
-    test: (p) =>
-      [...Object.values(p.langs.c.challenges), ...Object.values(p.langs.python.challenges)].some(
-        (c) => c.stars >= 3,
-      ),
+    test: (p) => worlds(p).some((l) => Object.values(l.challenges).some((c) => c.stars >= 3)),
   },
   {
     id: 'curioso',

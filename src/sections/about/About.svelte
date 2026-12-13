@@ -4,7 +4,7 @@
   import Button from '$lib/components/Button.svelte';
   import Logo from '$lib/brand/Logo.svelte';
   import { closeGlobal } from '$lib/state/nav.svelte';
-  import { languages, languageOrder } from '$lib/languages/registry';
+  import { comingSoon, languages, languageOrder } from '$lib/languages/registry';
   import { install, isAppleMobile, promptInstall } from '$lib/install.svelte';
   import { toast } from '$lib/ui/toast.svelte';
 
@@ -165,13 +165,16 @@
       <h2>Lenguajes disponibles</h2>
       <ul class="langs">
         {#each languageOrder as l (l)}
-          <li class={l === 'c' ? 'c-sky' : 'c-sun'}>
+          <li class="c-{languages[l].petal}">
             <span class="badge">{languages[l].badge}</span>
             <strong>{languages[l].name}</strong>
             <span class="rt">{languages[l].runtimeLabel}</span>
           </li>
         {/each}
-        <li class="soon"><span class="badge">+</span><strong>Más lenguajes próximamente…</strong></li>
+        <li class="soon">
+          <span class="badge">+</span><strong>Más lenguajes próximamente…</strong>
+          <span class="rt">{comingSoon.map((c) => c.name).join(', ')}</span>
+        </li>
       </ul>
     </section>
 
