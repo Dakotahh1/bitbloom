@@ -105,24 +105,77 @@ con series usando funciones propias, sin `math`), con problemas originales.
 
 ## 6. Legibilidad y accesibilidad
 
-- La fuente es [Recursive](https://github.com/arrowtype/recursive): la versión Linear para leer, con letras
-  abiertas y una altura x generosa, y la Mono para el código, donde los caracteres parecidos (0 y O; l, I
-  y 1) se distinguen bien.
+- La fuente es [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/), del Braille
+  Institute, pensada para lectores con baja visión: cada letra tiene una forma propia, así que los
+  caracteres parecidos (0 y O; l, I y 1) no se confunden. La versión Mono hace lo mismo en el código. La
+  versión Next (2025) agrega pesos variables de 200 a 800.
 - Todos los temas cumplen el contraste AA de WCAG 2.2 para el texto y para cada color de sintaxis (detalle
   en [DESIGN.md](DESIGN.md)).
 - Las animaciones respetan `prefers-reduced-motion` y se pueden reducir desde Ajustes.
 
 ## 7. La voz del compañero
 
-El estilo "animalese" de algunos videojuegos se suele recrear uniendo grabaciones de cada letra con cambios
-de tono, como hace [animalese.js](https://github.com/Acedio/animalese.js). Bitbloom sintetiza cada sílaba
-con Web Audio a partir de las formantes de las vocales: suena parecido, no descarga archivos de audio y no
-depende de grabaciones de terceros.
+Hasta la versión 1.1, Pip hablaba con una voz al estilo "animalese" de algunos videojuegos, que se suele
+recrear uniendo grabaciones de cada letra con cambios de tono, como hace
+[animalese.js](https://github.com/Acedio/animalese.js). Bitbloom la sintetizaba con Web Audio a partir de las
+formantes de las vocales. La mayoría de quienes probaron la app la silenciaba, así que en la 1.2 se quitó:
+Pip se expresa con texto, caras y movimiento, y habla sin que le pregunten solo en los momentos importantes.
+
+## 8. ¿Cómo enseñar a usar la app?
+
+Quienes probaron la 1.1 pidieron una introducción, porque la app tiene varias secciones. La evidencia
+advierte contra el tutorial clásico de tarjetas que se leen antes de empezar:
+
+- En un estudio con 70 personas y cuatro aplicaciones, quienes leyeron el tutorial resolvieron las tareas
+  igual que quienes lo saltaron (91 % y 94 %, sin diferencia significativa), no fueron más rápidos y las
+  encontraron más difíciles (Kendrick, 2020).
+- Los tutoriales interrumpen, se olvidan pronto y se suelen saltar. Funciona mejor la ayuda en contexto,
+  fácil de cerrar y de volver a encontrar, y destaca un tutorial que pedía hacer la tarea en lugar de solo
+  mostrarla (Laubheimer, 2023).
+- En un estudio cualitativo con 11 personas, los recorridos interactivos funcionaron en general mejor que
+  los estáticos (Behnam y Budiu, 2022).
+
+Por eso la presentación dura unos diez segundos y se salta con un toque, y el recorrido se hace en lugar
+de leerse: cada paso trae una versión en miniatura de su sección para probar. Es opcional de principio a
+fin, se puede volver a ver desde Ajustes o desde el menú de Pip, y convive con la ayuda en contexto: Pip
+explica la sección en que estás cuando se lo preguntas y guarda una pista cuando algo falla.
+
+## 9. ¿Cómo armar un ranking que no desanime?
+
+Quienes probaron la 1.1 pidieron un ranking global en los juegos y desafíos, ordenado por tiempo. Un
+ranking motiva a quienes van arriba, pero los estudios advierten sobre el resto:
+
+- Una tabla absoluta, con la posición de todos, puede desanimar a quienes van más abajo. En clases en
+  línea de universidades de Hong Kong, quienes iban al medio y abajo de una tabla así dijeron sentir más
+  presión de sus compañeros, y una tabla relativa les pesó menos y los ayudó a fijarse metas propias
+  (Bai y Hew, 2025).
+
+Por eso el ranking de Bitbloom es opcional (nadie aparece sin elegir un apodo), muestra solo a los diez
+primeros y tu propio puesto, que solo ves tú, y tiene una tabla semanal que empieza de cero cada lunes
+además de la histórica.
+
+Para los desafíos se usa el orden del [ICPC](https://icpc.global), la competencia universitaria de
+programación: gana quien resuelve más y, si empatan, el menor tiempo total, que suma el momento en que se
+aceptó cada problema más una penalización por cada envío rechazado antes de resolverlo. En el ICPC son 20
+minutos por envío, no cuentan los errores de compilación ni los problemas sin resolver (NAC, 2024). Como
+un desafío de Bitbloom dura 90 minutos y no cinco horas, la penalización es de 5 minutos.
+
+El servidor es un Cloudflare Worker con una base D1. El plan gratuito permite 5 millones de filas leídas
+y 100 mil escritas al día, con 5 GB de espacio; desde septiembre de 2026, al pasarse, las consultas fallan
+hasta el día siguiente (Cloudflare). Un resultado escribe unas pocas filas y una tabla lee unas pocas por
+jugador, así que alcanza para miles de partidas diarias. Si falla, la app avisa que ese resultado no se
+envió y todo lo demás sigue igual.
 
 ## Fuentes
 
 - Sailer, M. y Homner, L. (2020). The Gamification of Learning: a Meta-analysis. *Educational Psychology
   Review*, 32, 77-112. https://link.springer.com/article/10.1007/s10648-019-09498-w
+- Kendrick, A. (2020). Mobile Tutorials: Wasted Effort or Efficiency Boost? Nielsen Norman Group.
+  https://www.nngroup.com/articles/mobile-tutorials/
+- Laubheimer, P. (2023). Onboarding Tutorials vs. Contextual Help. Nielsen Norman Group.
+  https://www.nngroup.com/articles/onboarding-tutorials/
+- Behnam, S. y Budiu, R. (2022). AR-Onboarding Walkthroughs in Mobile Apps. Nielsen Norman Group.
+  https://www.nngroup.com/articles/ar-walkthroughs/
 - Ericson, B., Margulieux, L. y Rick, J. (2017). Solving Parsons Problems versus Fixing and Writing Code.
   *Koli Calling '17*. Resumen y trabajos relacionados en https://par.nsf.gov/servlets/purl/10510497
 - Tauri vs. Electron: performance, bundle size, and the real trade-offs.
@@ -139,5 +192,14 @@ depende de grabaciones de terceros.
 - PWA checklist. web.dev. https://web.dev/pwa-checklist/
 - Plan de estudios de Ingeniería en Informática, PUCV.
   https://www.pucv.cl/pucv/site/docs/20210830/20210830165011/ingenieria_en_informatica.pdf
+- Atkinson Hyperlegible. Braille Institute. https://www.brailleinstitute.org/freefont/
 - Recursive. Arrow Type. https://github.com/arrowtype/recursive
 - WCAG 2.2, criterio 1.4.3 (contraste mínimo). https://www.w3.org/TR/WCAG22/#contrast-minimum
+- Bai, S. y Hew, K. F. (2025). How different gamified leaderboards affect individual students' learning
+  engagement, strategies, performance, and perceptions in online classes. Educational Technology & Society,
+  28(4), 42-61. https://hub.hku.hk/handle/10722/368255
+- ICPC North America Championship (2024). Judging Notes.
+  https://image.icpc.global/nac2024/doc/Judging-Notes-NAC2024.pdf
+- Cloudflare. D1 pricing. https://developers.cloudflare.com/d1/platform/pricing/
+- Cloudflare (2026). D1 free tier limit enforcement.
+  https://developers.cloudflare.com/changelog/post/2026-09-01-d1-free-tier-limit-enforcement/

@@ -3,7 +3,6 @@
   import Difficulty from '$lib/components/Difficulty.svelte';
   import Ticket from '$lib/components/Ticket.svelte';
   import Segmented from '$lib/components/Segmented.svelte';
-  import ProgressBar from '$lib/components/ProgressBar.svelte';
   import type { CourseIndex, ExerciseMeta, LangId } from '$lib/content/types';
   import { moduleColor } from '$lib/content/labels';
   import { nav, openExercise } from '$lib/state/nav.svelte';
@@ -18,6 +17,10 @@
 
   const p = $derived(nav.worlds[lang].practice);
   let query = $state('');
+  // Difficulty and topic live behind "Filtros"; they open by themselves when one is set.
+  let moreFilters = $state(false);
+  const extraActive = $derived((p.difficulty ? 1 : 0) + (p.topic ? 1 : 0));
+  const showExtra = $derived(moreFilters || extraActive > 0);
 
   const total = $derived(Object.keys(course.exercises).filter((id) => !id.startsWith('desafio-')).length);
   const solved = $derived(
@@ -71,14 +74,10 @@
 
 <div class="browser">
   <header class="head">
-    <div>
-      <h1>Ejercicios</h1>
-      <p class="muted">Cada ejercicio se corrige solo, con pruebas. Si fallas, ves exactamente en qué.</p>
-    </div>
-    <div class="overall">
-      <span><strong>{solved}</strong> de {total} resueltos</span>
-      <ProgressBar value={solved} max={Math.max(1, total)} />
-    </div>
+    <h1>Ejercicios</h1>
+    <p class="muted">
+      {solved > 0 ? `Llevas ${solved} de ${total}. ` : ''}Cada uno se corrige solo, con pruebas.
+    </p>
   </header>
 
   {#if resume}
@@ -89,27 +88,22 @@
       onclick={() => openExercise(resume.id, lang)}
     >
       <Difficulty level={resume.difficulty} />
-      <span>{resume.minutes} min</span>
     </Ticket>
   {/if}
 
   <div class="filters">
     <label class="search">
       <Icon name="magnifying-glass" size={16} />
-      <input bind:value={query} placeholder="Buscar por nombre o tema" aria-label="Buscar ejercicios" />
+      <input
+        type="search"
+        name="buscar"
+        bind:value={query}
+        placeholder="Buscar por nombre o tema…"
+        aria-label="Buscar ejercicios"
+        autocomplete="off"
+        spellcheck="false"
+      />
     </label>
-    <Segmented
-      size="sm"
-      label="Dificultad"
-      value={p.difficulty ?? ''}
-      onchange={(v) => (p.difficulty = v || null)}
-      options={[
-        { value: '', label: 'Todas' },
-        { value: 'facil', label: 'Fácil' },
-        { value: 'media', label: 'Media' },
-        { value: 'dificil', label: 'Difícil' },
-      ]}
-    />
     <Segmented
       size="sm"
       label="Estado"
@@ -121,20 +115,52 @@
         { value: 'resueltos', label: 'Resueltos' },
       ]}
     />
-    <select
-      class="topic"
-      value={p.topic ?? ''}
-      onchange={(e) => (p.topic = e.currentTarget.value || null)}
-      aria-label="Tema"
+    <button
+      class="more"
+      class:on={showExtra}
+      aria-expanded={showExtra}
+      aria-controls="more-filters"
+      onclick={() => {
+        if (showExtra && extraActive) {
+          p.difficulty = null;
+          p.topic = null;
+          moreFilters = false;
+        } else moreFilters = !moreFilters;
+      }}
     >
-      <option value="">Todos los temas</option>
-      {#each course.modules as m (m.id)}
-        <optgroup label={m.title}>
-          {#each m.topics as t (t.id)}<option value={t.id}>{t.title}</option>{/each}
-        </optgroup>
-      {/each}
-    </select>
+      <Icon name={showExtra && extraActive ? 'x' : 'sliders'} size={15} />
+      {showExtra && extraActive ? `Quitar filtros (${extraActive})` : 'Filtros'}
+    </button>
   </div>
+  {#if showExtra}
+    <div class="filters extra" id="more-filters">
+      <Segmented
+        size="sm"
+        label="Dificultad"
+        value={p.difficulty ?? ''}
+        onchange={(v) => (p.difficulty = v || null)}
+        options={[
+          { value: '', label: 'Todas' },
+          { value: 'facil', label: 'Fácil' },
+          { value: 'media', label: 'Media' },
+          { value: 'dificil', label: 'Difícil' },
+        ]}
+      />
+      <select
+        class="topic"
+        value={p.topic ?? ''}
+        onchange={(e) => (p.topic = e.currentTarget.value || null)}
+        aria-label="Tema"
+      >
+        <option value="">Todos los temas</option>
+        {#each course.modules as m (m.id)}
+          <optgroup label={m.title}>
+            {#each m.topics as t (t.id)}<option value={t.id}>{t.title}</option>{/each}
+          </optgroup>
+        {/each}
+      </select>
+    </div>
+  {/if}
 
   {#if groups.length === 0}
     <p class="empty">No hay ejercicios con esos filtros.</p>
@@ -164,7 +190,6 @@
                 <span class="sum">{ex.summary}</span>
                 <span class="meta">
                   <Difficulty level={ex.difficulty} />
-                  <span class="mins"><Icon name="timer" size={14} /> {ex.minutes} min</span>
                   <span class="xp">{ex.xp} XP</span>
                 </span>
               </button>
@@ -185,26 +210,13 @@
     gap: var(--sp-5);
   }
   .head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: var(--sp-6);
-    flex-wrap: wrap;
-  }
-  h1 {
-    font-size: var(--text-4xl);
-    font-weight: 900;
-    letter-spacing: -0.025em;
-    margin-bottom: 6px;
-  }
-  .overall {
-    min-width: 240px;
     display: grid;
     gap: 6px;
   }
-  .overall strong {
-    font-family: var(--font-display);
-    font-size: var(--text-xl);
+  h1 {
+    font-size: var(--text-4xl);
+    font-weight: 800;
+    letter-spacing: -0.02em;
   }
   .filters {
     display: flex;
@@ -235,14 +247,40 @@
     font: inherit;
     flex: 1;
   }
+  .search input::-webkit-search-cancel-button {
+    cursor: pointer;
+  }
   .topic {
     padding: 8px 12px;
     border-radius: var(--r-pill);
     border: var(--bw) solid var(--line);
-    background: var(--surface-2);
+    background-color: var(--surface-2);
     color: var(--ink);
     font: inherit;
     font-size: var(--text-sm);
+  }
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: var(--r-pill);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--ink-2);
+    background: var(--surface-2);
+    box-shadow: inset 0 0 0 var(--bw) var(--line);
+    transition:
+      background-color var(--dur-1),
+      color var(--dur-1);
+  }
+  .more:hover,
+  .more.on {
+    color: var(--ink);
+    background: var(--surface-3);
+  }
+  .filters.extra {
+    margin-top: calc(var(--sp-2) * -1);
   }
   .module h2 {
     font-size: var(--text-2xl);
@@ -333,8 +371,8 @@
     font-size: var(--text-sm);
     color: var(--ink-2);
     display: -webkit-box;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
@@ -343,13 +381,6 @@
     align-items: center;
     gap: 12px;
     margin-top: 4px;
-  }
-  .mins {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-size: var(--text-xs);
-    color: var(--ink-3);
   }
   .xp {
     margin-left: auto;

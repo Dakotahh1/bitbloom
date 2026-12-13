@@ -7,7 +7,7 @@ import { progress, today } from '$lib/state/progress.svelte';
 import { settings } from '$lib/state/settings.svelte';
 import { toast } from '$lib/ui/toast.svelte';
 import { ACHIEVEMENTS, type Achievement } from './achievements';
-import { UNLOCKS } from './rewards';
+import { UNLOCKS, type Unlock } from './rewards';
 import { dayKey, addDays } from './dates';
 import { levelFromXp, stageForLevel, XP_BY_DIFFICULTY, XP_FIRST_TRY_BONUS, XP_LESSON } from './levels';
 import { registerGoalDay } from './streak';
@@ -25,25 +25,25 @@ export interface Celebration {
 /** Big moments shown one at a time by the Celebrations overlay. */
 export const celebrations = $state<Celebration[]>([]);
 
-const GAME_XP_PER_DAY = 60;
+export const GAME_XP_PER_DAY = 60;
 const REVIEW_BOXES = [1, 3, 7, 16, 35];
 
 function unlockedNames(): Set<string> {
   return new Set(UNLOCKS.filter((u) => u.test(progress)).map((u) => `${u.kind}:${u.id}`));
 }
 
+const KIND_NAME: Record<Unlock['kind'], string> = {
+  theme: 'Tema',
+  backdrop: 'Fondo',
+  body: 'Color',
+  leaf: 'Hoja',
+  accessory: 'Accesorio',
+};
+
 function describeUnlocks(before: Set<string>): string[] {
-  return UNLOCKS.filter((u) => !before.has(`${u.kind}:${u.id}`) && u.test(progress)).map((u) => {
-    const kind =
-      u.kind === 'theme'
-        ? 'Tema'
-        : u.kind === 'accessory'
-          ? 'Accesorio'
-          : u.kind === 'body'
-            ? 'Color'
-            : 'Hoja';
-    return `${kind}: ${u.name}`;
-  });
+  return UNLOCKS.filter((u) => !before.has(`${u.kind}:${u.id}`) && u.test(progress)).map(
+    (u) => `${KIND_NAME[u.kind]}: ${u.name}`,
+  );
 }
 
 export function award(amount: number, reason: string, quiet = false) {

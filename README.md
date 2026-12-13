@@ -21,7 +21,8 @@
 Bitbloom es una plataforma para aprender a programar en **C** y **Python**, pensada para los primeros ramos
 de programación de la universidad: Fundamentos de Programación (C) y Fundamentos de Algoritmos (Python). Los
 programas se compilan y ejecutan en tu propio equipo, dentro del navegador, con Clang y CPython compilados a
-WebAssembly. No hay servidores, cuentas ni anuncios: tu progreso vive en tu navegador.
+WebAssembly. No hay cuentas ni anuncios: tu progreso vive en tu navegador. Lo único que puede salir de él es
+lo que tú envíes al ranking, si eliges participar con un apodo.
 
 **Lenguajes disponibles:** Python, C, más lenguajes próximamente...
 
@@ -31,11 +32,15 @@ WebAssembly. No hay servidores, cuentas ni anuncios: tu progreso vive en tu nave
 | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Aprender**  | 47 lecciones paso a paso en 28 temas, con ejemplos que se editan y ejecutan en la misma página, preguntas rápidas y avisos sobre los errores más comunes.                                                     |
 | **Practicar** | 104 ejercicios con corrección automática (casos visibles y ocultos), pistas que se desbloquean de a poco, solución y explicación. Los errores se marcan en la línea exacta y se explican en español.         |
-| **Desafíos**  | 10 controles y certámenes con tiempo, con el formato de las evaluaciones del semestre, más un modo examen dentro de cada ejercicio.                                                                           |
-| **Juegos**    | Predice la salida, Caza el bug, Ordena el código (problemas de Parsons) y Teclado veloz, con récords propios.                                                                                                |
+| **Desafíos**  | 15 controles y certámenes con tiempo, con el formato de las evaluaciones del semestre, más un modo examen dentro de cada ejercicio.                                                                           |
+| **Juegos**    | Siete juegos en tres niveles cada uno: Predice la salida, Traza, Completa, Caza el bug, Ordena el código (problemas de Parsons), Parejas y Teclado veloz. El reloj se detiene al responder y al final se repasa cada ronda. |
+| **Ranking**   | Opcional: con un apodo, tu mejor resultado en cada nivel de los juegos y en cada desafío entra a un ranking semanal y a uno histórico. Muestra a los diez primeros y a quienes van justo antes y después de ti. Solo se guardan el apodo y los resultados. |
 | **Progreso**  | XP, niveles, racha diaria, 29 logros, mapa de actividad y una agenda para planificar controles, certámenes y entregas.                                                                                       |
-| **Pip**       | Un compañero que te acompaña en toda la app: explica cada sección, da pistas cuando te atascas, recuerda tomar pausas y celebra tus avances con una voz sintetizada. Su nombre, aspecto y personalidad se pueden cambiar. |
-| **Ajustes**   | Cinco temas (incluido uno de alto contraste) o el del sistema, escala y densidad de la interfaz, animaciones, fuente y tamaño del código, ligaduras, sonido y respaldo del progreso.                                           |
+| **Pip**       | Un compañero que te acompaña en toda la app: explica cada sección, da pistas cuando te atascas, recuerda tomar pausas y celebra tus avances. Habla sin que le preguntes solo cuando importa. Su nombre, aspecto y personalidad se pueden cambiar. |
+| **Ajustes**   | Ocho temas o el del sistema, entre ellos uno de alto contraste y tres que cambian de color solos (con tu meta del día, con la hora y como una aurora), seis fondos, escala y densidad de la interfaz, animaciones, fuente y tamaño del código, ligaduras, sonido y respaldo del progreso. Los temas y fondos más vistosos se desbloquean subiendo de nivel. |
+
+La primera vez, una presentación corta y un recorrido guiado muestran cada sección con un ejemplo que se
+prueba ahí mismo. Se puede saltar y volver a ver desde Ajustes.
 
 Bitbloom se puede instalar como aplicación en el computador o el celular y funciona sin conexión: una vez que
 ejecutaste código en un lenguaje, su compilador queda guardado.
@@ -51,6 +56,7 @@ ejecutaste código en un lenguaje, su compilador queda guardado.
 | Contenido             | Markdown con bloques YAML, validado con los compiladores reales y empaquetado por tema            |
 | Datos del estudiante  | IndexedDB y localStorage, con exportación e importación en JSON                                   |
 | Sin conexión          | Service worker propio, generado en cada build                                                     |
+| Ranking (opcional)    | Un [Cloudflare Worker](https://developers.cloudflare.com/workers/) con una base D1, en `ranking/` |
 
 Algunas decisiones para que la app sea liviana:
 
@@ -88,6 +94,7 @@ npm run dev
 | `npm test`              | Pruebas unitarias con Vitest                                                |
 | `npm run content:check` | Compila y ejecuta cada solución del curso contra sus casos de prueba         |
 | `npm run content:build` | Regenera el contenido empaquetado en `src/generated/`                       |
+| `npm run ranking:rules` | Regenera los límites del ranking a partir de los juegos y desafíos          |
 | `npm run icons`         | Regenera los íconos y la imagen para redes desde `scripts/brand/`          |
 
 ## Estructura
@@ -96,18 +103,20 @@ npm run dev
 content/              Curso en Markdown: lecciones, ejercicios, desafíos y juegos por lenguaje
 docs/                 Arquitectura, guía de contenido, diseño e investigación
 public/               Íconos, manifest y archivos que se publican tal cual
+ranking/              Servidor del ranking: Cloudflare Worker, base D1 y su guía
 scripts/
   brand/              Logo e imagen para redes, dibujados en código
   content/            Compilador y validador del contenido
   pwa/                Plantilla y plugin del service worker
 src/
   lib/
-    companion/        Pip: comportamiento, frases, aspecto y voz
+    companion/        Pip: comportamiento, frases, aspecto y movimiento
     components/       Componentes de interfaz reutilizables
     content/          Carga y presentación de lecciones
     editor/           CodeMirror y resaltado de sintaxis
     gamification/     XP, niveles, rachas, logros y recompensas
     languages/        Registro de lenguajes: el punto de entrada para sumar uno nuevo
+    ranking/          Cliente del ranking, su panel y el formulario del apodo
     runtimes/         Compilación, ejecución y corrección en Web Workers
     shell/            Barra lateral, barra superior y celebraciones
     state/            Ajustes, progreso, navegación y borradores persistentes
@@ -130,8 +139,9 @@ Bitbloom se apoya en proyectos abiertos: [YoWASP Clang](https://yowasp.org) (ISC
 excepción LLVM), [Pyodide](https://pyodide.org) (MPL 2.0), [CodeMirror](https://codemirror.net) (MIT),
 [Svelte](https://svelte.dev) (MIT), [browser_wasi_shim](https://github.com/bjorn3/browser_wasi_shim) (MIT o
 Apache 2.0), [Phosphor Icons](https://phosphoricons.com) (MIT) y las tipografías
+[Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/),
 [Recursive](https://github.com/arrowtype/recursive) y [Monocraft](https://github.com/IdreesInc/Monocraft),
-ambas bajo la SIL Open Font License.
+todas bajo la SIL Open Font License.
 
 ## Licencia
 

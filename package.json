@@ -1,7 +1,7 @@
 {
   "name": "bitbloom",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Plataforma para aprender C y Python con lecciones, ejercicios corregidos en el navegador, desafíos y minijuegos.",
   "author": "Dakotahh1 (https://github.com/Dakotahh1)",
   "license": "MIT",
@@ -21,7 +21,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "check": "svelte-check --tsconfig ./tsconfig.json --threshold error",
+    "check": "svelte-check --tsconfig ./tsconfig.json --threshold error && tsc -p ranking",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -29,6 +29,7 @@
     "test:watch": "vitest",
     "content:build": "node scripts/content/build.mjs",
     "content:check": "node scripts/content/validate.mjs",
+    "ranking:rules": "node scripts/ranking/rules.mjs",
     "icons": "node scripts/make-icons.mjs"
   },
   "dependencies": {
@@ -47,6 +48,8 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@fontsource-variable/atkinson-hyperlegible-mono": "^5.3.1",
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
     "@fontsource-variable/recursive": "^5.3.1",
     "@lezer/cpp": "^1.1.6",
     "@lezer/python": "^1.1.22",

@@ -31,7 +31,8 @@
     active: boolean;
     /** Exam mode (timed challenges): no hints, no solution, no material. */
     exam?: boolean;
-    onchecked?: (passed: boolean) => void;
+    /** After each check. A program that does not compile is not a failed attempt. */
+    onchecked?: (passed: boolean, compileError: boolean) => void;
   }
   let { lang, id, active, exam = false, onchecked }: Props = $props();
 
@@ -223,7 +224,7 @@
       hintsUsed: record.hintsUsed,
       usedPrompts: r.usedPrompts,
     });
-    onchecked?.(r.pass);
+    onchecked?.(r.pass, r.compileError !== null);
   }
 
   function revealHint(i: number) {
@@ -278,7 +279,7 @@
     <p>No encontramos este ejercicio. Puede que haya cambiado de nombre en una actualización.</p>
   </div>
 {:else if !exercise}
-  <div class="state"><span class="spinner"></span> Cargando ejercicio...</div>
+  <div class="state"><span class="spinner"></span> Cargando ejercicio…</div>
 {:else}
   <div class="workspace" class:narrow data-view={mobileView}>
     {#if narrow}

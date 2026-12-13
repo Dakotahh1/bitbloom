@@ -1,5 +1,6 @@
 <script lang="ts">
   // Caza el bug: each program has exactly one wrong line. Click it before time runs out.
+  // The clock stops while the fix is on screen.
   import { onDestroy } from 'svelte';
   import { fly } from 'svelte/transition';
   import Button from '$lib/components/Button.svelte';
@@ -8,59 +9,71 @@
   import { progress } from '$lib/state/progress.svelte';
   import { sfx } from '$lib/ui/audio';
   import GameShell from './GameShell.svelte';
-  import { recordGame, shuffle } from './record';
+  import ReviewItem from './ReviewItem.svelte';
+  import { focusNow, ofLevel, shuffle, startTicker } from './logic';
+  import { recordGame, recordKey, type GameLevel } from './record';
 
   interface Props {
     lang: LangId;
+    level: GameLevel;
     items: GameSnippet[];
     paused?: boolean;
     onquit: () => void;
   }
-  let { lang, items, paused = false, onquit }: Props = $props();
+  let { lang, level, items, paused = false, onquit }: Props = $props();
 
   const TOTAL = 90;
+  type Round = { card: GameSnippet; found: boolean; misses: number };
+
   let deck = $state<GameSnippet[]>([]);
   let index = $state(0);
   let score = $state(0);
-  let found = $state(0);
   let timeLeft = $state(TOTAL);
+  let played = $state(0);
   let finished = $state(false);
   let newBest = $state(false);
   let misses = $state<number[]>([]);
   let solved = $state(false);
   let gotIt = $state(false);
+  let rounds = $state<Round[]>([]);
   let roundStart = 0;
-  let timer: ReturnType<typeof setInterval> | undefined;
+  let stop: (() => void) | undefined;
 
-  const best = $derived(progress.games[`${lang}:bugHunt`]?.best ?? 0);
+  const best = $derived(progress.games[recordKey(lang, 'bugHunt', level)]?.best ?? 0);
   const card = $derived(deck[index]);
   const lines = $derived(card ? highlightCode(card.code, lang).split('\n') : []);
+  const found = $derived(rounds.filter((r) => r.found).length);
 
   function start() {
-    deck = shuffle(items);
+    deck = shuffle(ofLevel(items, level));
     index = 0;
     score = 0;
-    found = 0;
     misses = [];
     solved = false;
     gotIt = false;
+    rounds = [];
     timeLeft = TOTAL;
+    played = 0;
+    roundStart = 0;
     finished = false;
     newBest = false;
-    roundStart = Date.now();
-    clearInterval(timer);
-    timer = setInterval(() => {
-      if (solved || paused || document.hidden) return;
-      timeLeft -= 0.25;
-      if (timeLeft <= 0) end();
-    }, 250);
+    stop?.();
+    stop = startTicker(
+      (dt) => {
+        timeLeft = Math.max(0, timeLeft - dt);
+        played += dt;
+        if (timeLeft <= 0) end();
+      },
+      () => solved || paused || finished,
+    );
   }
 
   function end() {
-    clearInterval(timer);
+    stop?.();
     if (finished) return;
+    if (card && !solved) rounds.push({ card, found: false, misses: misses.length });
     finished = true;
-    newBest = recordGame(lang, 'bugHunt', score).best;
+    newBest = recordGame(lang, 'bugHunt', level, score, played * 1000).best;
   }
 
   function pick(line: number) {
@@ -68,15 +81,16 @@
     if (line === card.bugLine) {
       solved = true;
       gotIt = true;
-      found += 1;
-      const fast = (Date.now() - roundStart) / 1000 < 12;
-      score += 15 + (fast ? 5 : 0) - misses.length * 5;
+      const fast = played - roundStart < 12;
+      score += Math.max(5, 15 + (fast ? 5 : 0) - misses.length * 5);
+      rounds.push({ card, found: true, misses: misses.length });
       sfx('success');
     } else if (!misses.includes(line)) {
       misses = [...misses, line];
       sfx('fail');
       if (misses.length >= 2) {
         solved = true;
+        rounds.push({ card, found: false, misses: misses.length });
       }
     }
   }
@@ -87,28 +101,48 @@
     misses = [];
     solved = false;
     gotIt = false;
-    roundStart = Date.now();
+    roundStart = played;
   }
 
   start();
-  onDestroy(() => clearInterval(timer));
+  onDestroy(() => stop?.());
 </script>
 
 <GameShell
+  {lang}
+  game="bugHunt"
   title="Caza el bug"
   icon="bug"
+  {level}
   {score}
   {timeLeft}
   totalTime={TOTAL}
-  progressLabel="{index + 1}/{deck.length}"
+  holding={solved}
+  progressLabel="{index + 1} de {deck.length}"
   {finished}
+  ms={played * 1000}
   {best}
   {newBest}
   {onquit}
   onrestart={start}
 >
   {#snippet summary()}
-    <p class="muted">Encontraste {found} de {Math.min(deck.length, index + 1)} bugs</p>
+    <p class="muted">Encontraste {found} de {rounds.length} {rounds.length === 1 ? 'error' : 'errores'}.</p>
+  {/snippet}
+  {#snippet review()}
+    {#each rounds as r, i (i)}
+      <ReviewItem
+        {lang}
+        ok={r.found}
+        code={r.card.code}
+        mark={r.card.bugLine}
+        summary={r.found
+          ? `Programa ${i + 1}: lo encontraste en la línea ${r.card.bugLine}`
+          : `Programa ${i + 1}: el error estaba en la línea ${r.card.bugLine}`}
+        rows={r.card.fix ? [{ label: 'Corrección', value: r.card.fix.trim() }] : []}
+        explain={r.card.explain}
+      />
+    {/each}
   {/snippet}
   {#if card}
     {#key card.id}
@@ -138,7 +172,7 @@
                 <span class="fix">Corrección: <code>{@html highlightCode(card.fix.trim(), lang)}</code></span>
               {/if}
             </p>
-            <Button variant="primary" iconRight="caret-right" onclick={next}>
+            <Button variant="primary" onclick={next} {@attach focusNow}>
               {index + 1 >= deck.length ? 'Ver resultado' : 'Siguiente'}
             </Button>
           </div>
@@ -160,7 +194,7 @@
   }
   .code {
     display: grid;
-    padding: 10px 0;
+    padding: 10px 8px;
     border-radius: var(--r-lg);
     background: var(--code-bg, var(--surface-2));
     border: var(--bw) solid var(--line);
@@ -170,16 +204,15 @@
     display: flex;
     gap: 14px;
     padding: 1px 16px 1px 0;
+    border-radius: 8px;
     text-align: left;
     font-family: var(--font-code);
     font-size: var(--code-size);
     line-height: var(--code-line-height);
-    border-left: 3px solid transparent;
     white-space: pre;
   }
   .line:hover:not(:disabled) {
-    background: color-mix(in oklab, var(--accent) 10%, transparent);
-    border-left-color: var(--accent);
+    background: color-mix(in oklab, var(--accent) 12%, transparent);
     cursor: crosshair;
   }
   .ln {
@@ -190,13 +223,13 @@
     flex: none;
   }
   .line.miss {
-    background: color-mix(in oklab, var(--danger) 14%, transparent);
-    border-left-color: var(--danger);
+    background: var(--pink-soft);
+    box-shadow: inset 0 0 0 var(--bw) var(--pink-line);
     animation: shake 0.3s;
   }
   .line.bug {
-    background: color-mix(in oklab, var(--success) 18%, transparent);
-    border-left-color: var(--success);
+    background: var(--lime-soft);
+    box-shadow: inset 0 0 0 var(--bw) var(--lime-line);
   }
   .reveal {
     display: flex;

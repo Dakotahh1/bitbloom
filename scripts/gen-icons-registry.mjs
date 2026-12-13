@@ -35,6 +35,7 @@ const BOLD = [
   'pencil-simple',
   'note-pencil',
   'lightbulb',
+  'hand-pointing',
   'eye',
   'eye-slash',
   'lock-simple',

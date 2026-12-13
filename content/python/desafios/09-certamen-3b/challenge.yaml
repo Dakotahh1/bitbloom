@@ -1,0 +1,6 @@
+title: Certamen 3, forma B
+description: Listas, tuplas y cadenas, con tres preguntas nuevas.
+module: colecciones
+kind: certamen
+timeLimit: 90
+difficulty: dificil

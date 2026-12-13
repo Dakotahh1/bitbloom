@@ -3,22 +3,33 @@
   // going, like a real test); finishing records stars and grants XP.
   import { fly, scale } from 'svelte/transition';
   import Button from '$lib/components/Button.svelte';
-  import Chip from '$lib/components/Chip.svelte';
   import Icon from '$lib/components/Icon.svelte';
   import Star from '$lib/components/Star.svelte';
   import Modal from '$lib/components/Modal.svelte';
   import type { ChallengeMeta, CourseIndex, LangId } from '$lib/content/types';
   import { loadCourse } from '$lib/content/loader.svelte';
-  import { DIFFICULTY } from '$lib/content/labels';
+  import Difficulty from '$lib/components/Difficulty.svelte';
   import { emit } from '$lib/events';
   import { nav, openExercise } from '$lib/state/nav.svelte';
   import { progress } from '$lib/state/progress.svelte';
   import { languages } from '$lib/languages/registry';
   import { sfx } from '$lib/ui/audio';
+  import RankLine from '$lib/ranking/RankLine.svelte';
+  import RankingPanel from '$lib/ranking/RankingPanel.svelte';
+  import {
+    challengeBoard,
+    openRun,
+    rankingAvailable,
+    rankingMessage,
+    rankingOn,
+    submitChallenge,
+    type Standings,
+  } from '$lib/ranking/ranking.svelte';
   import ChallengeRun from './ChallengeRun.svelte';
   import {
     formatClock,
     loadRun,
+    rankResult,
     saveRun,
     starsFor,
     type ChallengeResult,
@@ -35,7 +46,7 @@
   const KIND_LABEL = { control: 'Controles', certamen: 'Certámenes', reto: 'Retos' } as const;
   const KIND_ONE = { control: 'Control', certamen: 'Certamen', reto: 'Reto' } as const;
   const KIND_TEXT = {
-    control: 'Pruebas cortas de un tema o dos, como las de cada semana.',
+    control: 'Pruebas de uno o dos temas, como las del semestre.',
     certamen: 'Simulacros largos que mezclan varios temas.',
     reto: 'Problemas más abiertos para cuando quieras exigirte.',
   } as const;
@@ -46,6 +57,11 @@
   let run = $state<ChallengeRunState | null>(loadRun(lang));
   let pending = $state<ChallengeMeta | null>(null);
   let result = $state<ChallengeResult | null>(null);
+  let standing = $state<Standings | null>(null);
+  let rankFailed = $state('');
+  /** The challenge whose ranking is open. */
+  let boardOf = $state<ChallengeMeta | null>(null);
+  let boardOpen = $state(false);
 
   $effect(() => {
     loadCourse(lang).then((i) => (index = i));
@@ -58,6 +74,9 @@
     ),
   );
   const records = $derived(progress.langs[lang].challenges);
+  const resultMeta = $derived(
+    result && index ? index.challenges.find((c) => c.id === result!.id) : undefined,
+  );
 
   // The closest control or exam in the agenda for this language, if any is coming.
   const upcoming = $derived.by(() => {
@@ -90,6 +109,38 @@
     pending = null;
     result = null;
     sfx('start');
+    if (rankingOn()) {
+      const started = run;
+      openRun(challengeBoard(lang, c.id))
+        .then(
+          (id) => (started.rankRun = id),
+          (e) => (started.rankError = rankingMessage(e)),
+        )
+        .then(() => {
+          if (run === started) saveRun(lang, run);
+        });
+    }
+  }
+
+  // Sends a finished run to the ranking, when it opened one there.
+  function sendToRanking(r: ChallengeRunState, exercises: string[], solved: number) {
+    standing = null;
+    rankFailed = '';
+    if (solved === 0) return;
+    if (r.rankError) {
+      rankFailed = r.rankError;
+      return;
+    }
+    if (!r.rankRun) return;
+    const { solvedAt, fails } = rankResult(r, exercises);
+    submitChallenge(r.rankRun, solvedAt, fails)
+      .then((s) => (standing = s))
+      .catch((e) => (rankFailed = rankingMessage(e)));
+  }
+
+  function showBoard(c: ChallengeMeta) {
+    boardOf = c;
+    boardOpen = true;
   }
 
   function finish(timedOut: boolean) {
@@ -125,6 +176,7 @@
       })),
     };
     emit('challenge:finished', { id: challenge.id, lang, solved, total, stars });
+    sendToRanking($state.snapshot(run), challenge.exercises, solved);
     run = null;
     saveRun(lang, null);
     nav.worlds[lang].challenges.active = null;
@@ -173,9 +225,17 @@
         </div>
         <h2>{result.solved} de {result.total} resueltos</h2>
         <p class="muted">
-          Tiempo: {minutes(result.seconds)}
-          {#if result.best}· <strong class="rec">mejor resultado</strong>{/if}
+          Tiempo: {minutes(result.seconds)}{#if result.best}, <strong class="rec">
+              tu mejor resultado
+            </strong>{/if}.
         </p>
+        <RankLine
+          {standing}
+          failed={rankFailed}
+          board={challengeBoard(lang, result.id)}
+          subtitle={resultMeta ? modalTitle(resultMeta) : ''}
+          exercises={result.total}
+        />
         <ul class="ex-list">
           {#each result.exercises as e (e.id)}
             <li class:ok={e.solved}>
@@ -238,33 +298,41 @@
               {@const mod = index?.modules.find((m) => m.id === c.moduleId)}
               <article class="card" data-kind={c.kind} data-pip-perch>
                 <div class="top">
-                  <span class="badge">{KIND_ONE[c.kind]}</span>
+                  <h3>{c.title}</h3>
                   <div class="mini-stars" aria-label="Mejor resultado: {rec?.stars ?? 0} de 3 estrellas">
-                    {#each [1, 2, 3] as s (s)}<Star on={s <= (rec?.stars ?? 0)} size={18} />{/each}
+                    {#each [1, 2, 3] as s (s)}<Star on={s <= (rec?.stars ?? 0)} size={16} />{/each}
                   </div>
                 </div>
-                <h3>{c.title}</h3>
-                <p class="muted desc">{c.description}</p>
-                <div class="chips">
-                  <Chip size="sm" icon="timer">{c.timeLimitMin} min</Chip>
-                  <Chip size="sm" icon="list-checks">{c.exercises.length} ejercicios</Chip>
-                  <Chip size="sm" tone={DIFFICULTY[c.difficulty].tone}>{DIFFICULTY[c.difficulty].label}</Chip>
-                </div>
-                {#if mod}<p class="mod">{mod.title}</p>{/if}
+                <p class="muted desc" title={mod?.title}>{c.description}</p>
+                <p class="meta">
+                  <span>{c.exercises.length} ejercicios en {c.timeLimitMin} min</span>
+                  <Difficulty level={c.difficulty} />
+                </p>
                 <div class="foot">
                   <span class="muted small">
                     {#if rec}
                       Tu mejor: {rec.best} de {c.exercises.length}{rec.bestTimeS !== null
                         ? ` en ${minutes(rec.bestTimeS)}`
-                        : ''}, con {rec.attempts}
-                      {rec.attempts === 1 ? 'intento' : 'intentos'}
+                        : ''}
                     {:else}
                       Sin intentos todavía
                     {/if}
                   </span>
-                  <Button variant="primary" size="sm" icon="play" onclick={() => (pending = c)}>
-                    {rec ? 'Reintentar' : 'Empezar'}
-                  </Button>
+                  <span class="btns">
+                    {#if rankingAvailable}
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        icon="ranking"
+                        title="Ranking"
+                        aria-label="Ranking de {c.title}"
+                        onclick={() => showBoard(c)}
+                      />
+                    {/if}
+                    <Button variant="primary" size="sm" icon="play" onclick={() => (pending = c)}>
+                      {rec ? 'Reintentar' : 'Empezar'}
+                    </Button>
+                  </span>
                 </div>
               </article>
             {/each}
@@ -274,6 +342,15 @@
     </div>
   {/if}
 </div>
+
+{#if rankingAvailable && boardOf}
+  <RankingPanel
+    bind:open={boardOpen}
+    board={challengeBoard(lang, boardOf.id)}
+    subtitle={modalTitle(boardOf)}
+    exercises={boardOf.exercises.length}
+  />
+{/if}
 
 <Modal
   open={pending !== null}
@@ -338,24 +415,24 @@
   .exam-banner {
     display: flex;
     align-items: center;
-    gap: 14px;
-    padding: 14px 18px;
+    gap: 12px;
+    padding: 10px 14px;
     margin-bottom: var(--sp-5);
-    border-radius: 20px;
-    background: var(--sun);
-    color: var(--sun-ink);
-    box-shadow: inset 0 -5px 0 var(--sun-deep);
+    border-radius: 16px;
+    background: var(--sun-soft);
+    box-shadow: inset 0 0 0 var(--bw) var(--sun-line);
+    font-size: var(--text-sm);
   }
   .cal {
-    width: 42px;
-    height: 42px;
+    width: 34px;
+    height: 34px;
     flex: none;
     display: grid;
     place-items: center;
-    border-radius: 13px;
-    background: var(--surface-1);
-    color: var(--sun-text);
-    box-shadow: 0 3px 0 var(--sun-deep);
+    border-radius: 11px;
+    background: var(--sun);
+    color: var(--sun-ink);
+    box-shadow: inset 0 -3px 0 var(--sun-deep);
   }
   .empty {
     display: grid;
@@ -417,34 +494,32 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-  }
-  .badge {
-    font: 800 var(--text-xs) / 1 var(--font-display);
-    padding: 6px 11px 7px;
-    border-radius: var(--r-pill);
-    background: var(--k);
-    color: var(--k-ink);
-    box-shadow: inset 0 -2px 0 var(--k-deep);
+    gap: 10px;
   }
   .mini-stars {
     display: flex;
     gap: 1px;
+    flex: none;
   }
   h3 {
     font-size: var(--text-xl);
-    font-weight: 850;
+    font-weight: 800;
   }
   .desc {
     font-size: var(--text-sm);
-    flex: 1;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
   }
-  .chips {
+  .meta {
     display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-  .mod {
-    font: 700 var(--text-xs) / 1 var(--font-display);
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: var(--text-xs);
+    font-weight: 600;
     color: var(--ink-3);
   }
   .foot {
@@ -452,8 +527,15 @@
     align-items: center;
     justify-content: space-between;
     gap: 10px;
+    margin-top: auto;
     padding-top: 10px;
     border-top: 1px solid var(--line);
+  }
+  .btns {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
   }
   .small {
     font-size: var(--text-xs);

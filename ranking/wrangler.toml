@@ -1,0 +1,13 @@
+# Bitbloom ranking Worker. See README.md for how to create the database and deploy it.
+name = "bitbloom-ranking"
+main = "src/index.ts"
+compatibility_date = "2025-12-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://dakotahh1.github.io,http://localhost:5173,http://localhost:4173"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bitbloom-ranking"
+# The id that `npx wrangler d1 create bitbloom-ranking` printed. A fork creates its own.
+database_id = "b838ce60-7af7-4106-b2c8-1215d73d8d02"

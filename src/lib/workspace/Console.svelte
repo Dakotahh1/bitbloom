@@ -50,7 +50,7 @@
   );
 
   const statusText = $derived.by(() => {
-    if (running) return 'Ejecutando...';
+    if (running) return 'Ejecutando…';
     if (!outcome) return '';
     if (waiting) return 'Esperando datos';
     const ms = outcome.ms < 1 ? 'menos de 1 ms' : `${Math.round(outcome.ms)} ms`;

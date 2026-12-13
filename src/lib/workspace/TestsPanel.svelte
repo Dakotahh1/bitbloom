@@ -41,7 +41,7 @@
 <div class="tests">
   {#if checking}
     <div class="checking">
-      <p>Revisando prueba {Math.min(progress.done + 1, progress.total)} de {progress.total}...</p>
+      <p>Revisando prueba {Math.min(progress.done + 1, progress.total)} de {progress.total}…</p>
       <ProgressBar value={progress.done} max={progress.total} striped />
     </div>
   {:else if report?.compileError}

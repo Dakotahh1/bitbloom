@@ -33,6 +33,7 @@ import i_trash from '@phosphor-icons/core/assets/bold/trash-bold.svg?raw';
 import i_pencil_simple from '@phosphor-icons/core/assets/bold/pencil-simple-bold.svg?raw';
 import i_note_pencil from '@phosphor-icons/core/assets/bold/note-pencil-bold.svg?raw';
 import i_lightbulb from '@phosphor-icons/core/assets/bold/lightbulb-bold.svg?raw';
+import i_hand_pointing from '@phosphor-icons/core/assets/bold/hand-pointing-bold.svg?raw';
 import i_eye from '@phosphor-icons/core/assets/bold/eye-bold.svg?raw';
 import i_eye_slash from '@phosphor-icons/core/assets/bold/eye-slash-bold.svg?raw';
 import i_lock_simple from '@phosphor-icons/core/assets/bold/lock-simple-bold.svg?raw';
@@ -59,6 +60,8 @@ import i_copy from '@phosphor-icons/core/assets/bold/copy-bold.svg?raw';
 import i_confetti from '@phosphor-icons/core/assets/bold/confetti-bold.svg?raw';
 import i_medal from '@phosphor-icons/core/assets/bold/medal-bold.svg?raw';
 import i_crown from '@phosphor-icons/core/assets/bold/crown-bold.svg?raw';
+import i_ranking from '@phosphor-icons/core/assets/bold/ranking-bold.svg?raw';
+import i_sign_out from '@phosphor-icons/core/assets/bold/sign-out-bold.svg?raw';
 import i_target from '@phosphor-icons/core/assets/bold/target-bold.svg?raw';
 import i_bug from '@phosphor-icons/core/assets/bold/bug-bold.svg?raw';
 import i_puzzle_piece from '@phosphor-icons/core/assets/bold/puzzle-piece-bold.svg?raw';
@@ -192,6 +195,7 @@ export const icons = {
   'pencil-simple': i_pencil_simple,
   'note-pencil': i_note_pencil,
   lightbulb: i_lightbulb,
+  'hand-pointing': i_hand_pointing,
   eye: i_eye,
   'eye-slash': i_eye_slash,
   'lock-simple': i_lock_simple,
@@ -218,6 +222,8 @@ export const icons = {
   confetti: i_confetti,
   medal: i_medal,
   crown: i_crown,
+  ranking: i_ranking,
+  'sign-out': i_sign_out,
   target: i_target,
   bug: i_bug,
   'puzzle-piece': i_puzzle_piece,

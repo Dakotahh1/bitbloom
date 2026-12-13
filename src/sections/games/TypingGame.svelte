@@ -5,15 +5,17 @@
   import { progress } from '$lib/state/progress.svelte';
   import { sfx } from '$lib/ui/audio';
   import GameShell from './GameShell.svelte';
-  import { recordGame, shuffle } from './record';
+  import { ofLevel, shuffle } from './logic';
+  import { recordGame, recordKey, type GameLevel } from './record';
 
   interface Props {
     lang: LangId;
+    level: GameLevel;
     items: GameSnippet[];
     paused?: boolean;
     onquit: () => void;
   }
-  let { lang, items, paused = false, onquit }: Props = $props();
+  let { lang, level, items, paused = false, onquit }: Props = $props();
 
   let target = $state('');
   let typed = $state('');
@@ -26,7 +28,8 @@
   let input = $state<HTMLTextAreaElement>();
   let clock: ReturnType<typeof setInterval> | undefined;
 
-  const best = $derived(progress.games[`${lang}:typing`]?.best ?? 0);
+  const best = $derived(progress.games[recordKey(lang, 'typing', level)]?.best ?? 0);
+  const ms = $derived(startedAt ? now - startedAt : 0);
   const elapsedMin = $derived(startedAt ? Math.max(1 / 60, (now - startedAt) / 60000) : 0);
   const correctChars = $derived([...typed].filter((ch, i) => ch === target[i]).length);
   const wpm = $derived(startedAt ? Math.round(correctChars / 5 / elapsedMin) : 0);
@@ -41,7 +44,7 @@
   }
 
   async function start() {
-    const pick = shuffle(items)[0];
+    const pick = shuffle(ofLevel(items, level))[0];
     target = (pick?.code ?? '').replace(/\t/g, '    ').replace(/\s+$/, '');
     typed = '';
     errors = 0;
@@ -94,7 +97,7 @@
     now = Date.now();
     finished = true;
     score = Math.round(wpm * accuracy);
-    newBest = recordGame(lang, 'typing', score).best;
+    newBest = recordGame(lang, 'typing', level, score, ms).best;
   }
 
   function onkeydown(e: KeyboardEvent) {
@@ -122,10 +125,14 @@
 </script>
 
 <GameShell
+  {lang}
+  game="typing"
   title="Teclado veloz"
   icon="keyboard"
+  {level}
   {score}
   {finished}
+  {ms}
   {best}
   {newBest}
   {onquit}

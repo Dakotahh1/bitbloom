@@ -4,9 +4,9 @@
 // and at home it fidgets: looks around, stretches, spins its leaf.
 //
 // Everything is a transform on top of Pip's home spot (the `pose`), animated with
-// requestAnimationFrame only while something moves. Pip stays home with reduced motion, in
-// the mini version, while it talks or its menu is open, while the person types, and inside
-// anything marked data-pip-calm (timed challenges and games).
+// requestAnimationFrame only while something moves. The mini version moves just like the
+// full one. Pip stays home with reduced motion, while it talks or its menu is open, while
+// the person types, and inside anything marked data-pip-calm (timed challenges and games).
 import { reducedMotion, settings } from '$lib/state/settings.svelte';
 import { companion } from './brain.svelte';
 
@@ -432,11 +432,16 @@ function canMove(): boolean {
   );
 }
 
-/** While the person types, takes a timed challenge or has a dialog open, Pip keeps still. */
+/**
+ * While the person types, plays, takes a timed challenge or has a dialog open, Pip keeps still.
+ * A game left paused in a hidden section does not count.
+ */
 function calm(): boolean {
   return (
     Date.now() - lastKey < 8000 ||
-    !!document.querySelector('[data-pip-calm], [aria-modal="true"], dialog[open]')
+    [...document.querySelectorAll('[data-pip-calm], [aria-modal="true"], dialog[open]')].some(
+      (el) => !el.closest('[hidden]'),
+    )
   );
 }
 
@@ -452,7 +457,7 @@ function canFidget(): boolean {
 }
 
 function canRoam(): boolean {
-  return canFidget() && settings.companion.roam && !settings.companion.mini && !companion.visible;
+  return canFidget() && settings.companion.roam && !companion.visible;
 }
 
 const FIDGET_MS: Record<Exclude<Fidget, ''>, number> = {
@@ -569,14 +574,16 @@ export function homeNow() {
 
 /** A flip in the air with a burst of petals, for achievements and level ups. */
 export function celebrate() {
-  if (!canMove() || settings.companion.mini) return;
+  if (!canMove()) return;
   const my = ++token;
   void (async () => {
     actor.fidget = '';
     if (isAway() && !(await goHome(my))) return;
     actor.action = 'flip';
     actor.burst++;
-    if (await jumpTo({ x: 0, y: 0 }, my, { height: 70, spin: 1 })) settle();
+    // About one Pip high: the small one jumps lower, so it looks just as springy.
+    const height = clamp(homeRect().height * 0.9, 44, 70);
+    if (await jumpTo({ x: 0, y: 0 }, my, { height, spin: 1 })) settle();
   })();
 }
 
@@ -584,7 +591,7 @@ let dragged = false;
 
 /** Lets the pointer pick Pip up. A press without movement stays a click. */
 export function grab(e: PointerEvent, el: HTMLElement) {
-  if (!canMove() || settings.companion.mini || e.button !== 0) return;
+  if (!canMove() || e.button !== 0) return;
   const start = { x: e.clientX, y: e.clientY, px: pose.x, py: pose.y };
   const trail: { t: number; x: number; y: number }[] = [];
   let dragging = false;

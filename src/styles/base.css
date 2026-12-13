@@ -14,8 +14,6 @@ body {
   margin: 0;
   min-height: 100dvh;
   background-color: var(--bg);
-  background-image: var(--bg-texture);
-  background-size: 180px 180px;
   color: var(--ink);
   font-family: var(--font-body);
   font-size: var(--text-md);
@@ -24,10 +22,6 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow: hidden;
-}
-
-:root[data-texture='off'] body {
-  background-image: none;
 }
 
 h1,
@@ -76,6 +70,19 @@ button {
 
 button:disabled {
   cursor: not-allowed;
+}
+
+/* No double-tap zoom delay on anything you tap. */
+a,
+button,
+input,
+select,
+label,
+summary,
+[role='button'],
+[role='tab'],
+[role='menuitem'] {
+  touch-action: manipulation;
 }
 
 code,

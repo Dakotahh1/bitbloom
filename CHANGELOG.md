@@ -6,6 +6,65 @@ Todos los cambios relevantes del proyecto se registran aquí. El formato sigue
 
 ## [Sin publicar]
 
+## [1.2.0] - 2026-12-13
+
+### Agregado
+
+- Una presentación corta la primera vez que se abre Bitbloom y un recorrido guiado por cada sección, con
+  un ejemplo que se prueba ahí mismo: ejecutar una lección, completar un ejercicio hasta que pasen las
+  pruebas, entregar un simulacro, jugar una ronda y más. Se puede saltar en cualquier momento y volver a ver
+  desde Ajustes o desde el menú de Pip.
+- Quienes ya usaban Bitbloom reciben una sola invitación para verlo.
+- Tres juegos nuevos: Traza (escribir exactamente lo que imprime un programa), Completa (elegir la pieza
+  que falta para que imprima lo pedido) y Parejas (unir expresiones con sus valores contra el reloj).
+- Cada juego tiene tres niveles que siguen el curso, con un récord propio por nivel. Los récords
+  anteriores quedan en el nivel Fácil.
+- Al terminar una partida se repasa cada ronda con su código; las falladas vienen abiertas, con la
+  respuesta correcta y su explicación.
+- Más rondas en los juegos que ya existían, por lenguaje: 13 más en Predice la salida, 15 en Caza el bug,
+  9 programas en Ordena el código y uno en Teclado veloz.
+- Cinco desafíos nuevos de Python, todos de 90 minutos: el Control 3, una forma B de cada certamen y un
+  certamen global con seis preguntas de todo el curso. Traen 18 ejercicios nuevos, como validar tarjetas con
+  el algoritmo de Luhn, la constante de Kaprekar, una sopa de letras o comparar dos formas de contar votos.
+- Tres temas que cambian de color solos y se desbloquean subiendo de nivel: Floración (nivel 7) pasa de
+  verde menta a rosa a medida que cumples tu meta del día, Cielo (nivel 11) toma el color del cielo según
+  la hora y Aurora (nivel 15) va de verde a violeta y magenta cada diez minutos. El contraste es el mismo en
+  todo momento y no cambian mientras escribes código.
+- Seis fondos para elegir en Ajustes, en vez del interruptor de la textura: Pétalos, Símbolos (nivel 3),
+  Hojas (nivel 6), Bits en flor (nivel 9), Pétalos al viento (nivel 13), que caen muy despacio, y Jardín
+  (nivel 17), una franja de flores al pie de la pantalla. Cada uno toma los colores del tema.
+- Un ranking global en los juegos y desafíos, opcional: con un apodo, tu mejor resultado en cada nivel y en
+  cada desafío entra a un ranking semanal y a uno histórico. En los juegos gana el puntaje y desempata el
+  tiempo; en los desafíos, los ejercicios resueltos y luego el tiempo al estilo ICPC, con 5 minutos por
+  cada comprobación fallida. Muestra a los diez primeros y a quienes van justo antes y después de ti, y se
+  puede salir en cualquier momento borrando todo del servidor.
+
+### Cambiado
+
+- Pip habla sin que le preguntes solo cuando importa: al subir de nivel, ganar un logro, cumplir la meta, hacer un récord o terminar un desafío. "Cuánto habla" pasa a ser "Cuándo habla", con "Si le hablo", "Lo importante" (por defecto) y "Seguido".
+- Durante una ronda de un juego o un desafío con tiempo, Pip no interrumpe: lo importante lo dice al
+  terminar.
+- En los juegos, el reloj se detiene al responder para leer la explicación con calma, y sigue al pulsar
+  "Siguiente".
+- La sala de juegos agrupa los juegos por lo que se practica y cada uno abre una antesala con sus reglas,
+  los niveles y el récord de cada nivel.
+- Los botones ya no terminan en una flecha.
+- En un desafío con más de cuatro ejercicios, las pestañas muestran solo el número y la abierta, el título.
+- Las pistas sobre un error ya no interrumpen: aparece una ampolleta junto a Pip y la pista queda en su menú.
+- La versión pequeña de Pip pasea, se deja tomar y celebra igual que la normal.
+- La letra de la interfaz y del código pasa a ser Atkinson Hyperlegible, pensada para que ninguna letra se
+  confunda con otra. El logo conserva su letra.
+- Las secciones muestran menos a la vez: la barra superior queda en tres indicadores compactos, Inicio se
+  reduce a lo siguiente que conviene hacer, la meta de hoy y la agenda cuando hay algo próximo, y las
+  tarjetas de temas, ejercicios y desafíos muestran solo lo necesario.
+- En Practicar, la dificultad y el tema quedan detrás de "Filtros".
+- El fondo es liso por defecto, y la trama de pétalos pasa a ser uno de los fondos de Ajustes.
+- Los indicadores vacíos se distinguen mejor en los temas oscuros.
+
+### Eliminado
+
+- La voz de Pip, con sus ajustes de timbre, tono y velocidad.
+
 ## [1.1.0] - 2026-12-12
 
 Bitbloom cambia de cara: nueva identidad visual, una voz nueva para Pip y Pip paseando por la pantalla.
@@ -77,7 +136,8 @@ Primera versión pública.
 - Aplicación instalable que funciona sin conexión, con aviso cuando hay una versión nueva.
 - La interfaz carga unos 84 kB comprimidos al inicio; el resto se descarga a medida que se usa.
 
-[Sin publicar]: https://github.com/Dakotahh1/bitbloom/compare/v1.1.0...HEAD
+[Sin publicar]: https://github.com/Dakotahh1/bitbloom/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/Dakotahh1/bitbloom/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/Dakotahh1/bitbloom/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/Dakotahh1/bitbloom/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/Dakotahh1/bitbloom/releases/tag/v1.0.0

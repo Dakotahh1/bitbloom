@@ -6,3 +6,4 @@ content/
 package-lock.json
 public/fonts/
 *.md
+ranking/.wrangler/

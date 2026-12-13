@@ -1,0 +1,93 @@
+# Parejas (Python). `value` es lo que muestra print(expr); el verificador lo comprueba. Dentro de
+# un nivel no se repiten valores ni expresiones, para que cada tablero tenga una sola solución.
+# `contexto` es el código que usan las expresiones de un nivel; el juego lo muestra sobre el tablero.
+# level: 1 variables, operadores y decisiones; 2 ciclos y funciones; 3 listas, tuplas y cadenas.
+
+contexto:
+  2: |
+    def doble(x):
+        return 2 * x
+
+    def cifras(n):
+        return len(str(n))
+
+    def suma_hasta(n):
+        return sum(range(1, n + 1))
+  3: |
+    v = [3, 1, 4, 1, 5, 9]
+    t = (2, 7, 1, 8)
+    s = "python"
+
+parejas:
+  - { level: 1, expr: "7 // 2", value: "3" }
+  - { level: 1, expr: "7 % 2", value: "1" }
+  - { level: 1, expr: "-9 // 2", value: "-5" }
+  - { level: 1, expr: "7 / 2", value: "3.5" }
+  - { level: 1, expr: "2 ** 3", value: "8" }
+  - { level: 1, expr: "2 ** 3 ** 2", value: "512" }
+  - { level: 1, expr: "-2 ** 2", value: "-4" }
+  - { level: 1, expr: "10 / 5", value: "2.0" }
+  - { level: 1, expr: "17 % 6", value: "5" }
+  - { level: 1, expr: '"ab" * 3', value: "ababab" }
+  - { level: 1, expr: '"3" + "4"', value: "34" }
+  - { level: 1, expr: 'int("3") + 4', value: "7" }
+  - { level: 1, expr: "3 > 2 > 1", value: "True" }
+  - { level: 1, expr: "1 < 3 > 5", value: "False" }
+  - { level: 1, expr: "True + True", value: "2" }
+  - { level: 1, expr: "round(2.567, 1)", value: "2.6" }
+  - { level: 1, expr: "abs(-11)", value: "11" }
+  - { level: 1, expr: "int(-3.9)", value: "-3" }
+  - { level: 1, expr: "float(7)", value: "7.0" }
+  - { level: 1, expr: "str(10) * 2", value: "1010" }
+  - { level: 1, expr: "max(3, 9, 4)", value: "9" }
+  - { level: 1, expr: "min(3, -1, 4)", value: "-1" }
+  - { level: 1, expr: "10 - 3 * 2", value: "4" }
+  - { level: 1, expr: "(10 - 3) * 2", value: "14" }
+
+  - { level: 2, expr: "doble(7)", value: "14" }
+  - { level: 2, expr: "doble(doble(2))", value: "8" }
+  - { level: 2, expr: "suma_hasta(3)", value: "6" }
+  - { level: 2, expr: "suma_hasta(10)", value: "55" }
+  - { level: 2, expr: "cifras(2024)", value: "4" }
+  - { level: 2, expr: "cifras(doble(50))", value: "3" }
+  - { level: 2, expr: "list(range(3))", value: "[0, 1, 2]" }
+  - { level: 2, expr: "list(range(1, 10, 4))", value: "[1, 5, 9]" }
+  - { level: 2, expr: "list(range(5, 0, -2))", value: "[5, 3, 1]" }
+  - { level: 2, expr: "sum(range(6))", value: "15" }
+  - { level: 2, expr: "len(range(0, 20, 3))", value: "7" }
+  - { level: 2, expr: "max(range(10))", value: "9" }
+  - { level: 2, expr: "doble(suma_hasta(3))", value: "12" }
+  - { level: 2, expr: "suma_hasta(doble(3))", value: "21" }
+  - { level: 2, expr: "cifras(7)", value: "1" }
+  - { level: 2, expr: "list(range(0))", value: "[]" }
+  - { level: 2, expr: 'doble("ja")', value: "jaja" }
+  - { level: 2, expr: "doble([1])", value: "[1, 1]" }
+  - { level: 2, expr: "sum(range(1, 10, 2))", value: "25" }
+  - { level: 2, expr: "min(range(-2, 3))", value: "-2" }
+  - { level: 2, expr: "len(range(10))", value: "10" }
+  - { level: 2, expr: "doble(3) == 6", value: "True" }
+  - { level: 2, expr: "cifras(-5)", value: "2" }
+
+  - { level: 3, expr: "v[3]", value: "1" }
+  - { level: 3, expr: "v[-1]", value: "9" }
+  - { level: 3, expr: "v[1:3]", value: "[1, 4]" }
+  - { level: 3, expr: "v[::2]", value: "[3, 4, 5]" }
+  - { level: 3, expr: "len(v)", value: "6" }
+  - { level: 3, expr: "v.count(1)", value: "2" }
+  - { level: 3, expr: "v.index(9)", value: "5" }
+  - { level: 3, expr: "sorted(v)[:3]", value: "[1, 1, 3]" }
+  - { level: 3, expr: "t[1]", value: "7" }
+  - { level: 3, expr: "t[-2:]", value: "(1, 8)" }
+  - { level: 3, expr: "len(t)", value: "4" }
+  - { level: 3, expr: "sum(t)", value: "18" }
+  - { level: 3, expr: "t + (0,)", value: "(2, 7, 1, 8, 0)" }
+  - { level: 3, expr: "s[0]", value: "p" }
+  - { level: 3, expr: "s[-3:]", value: "hon" }
+  - { level: 3, expr: "s.upper()", value: "PYTHON" }
+  - { level: 3, expr: "s[::-1]", value: "nohtyp" }
+  - { level: 3, expr: 's.find("h")', value: "3" }
+  - { level: 3, expr: '"y" in s', value: "True" }
+  - { level: 3, expr: 's.replace("p", "j")', value: "jython" }
+  - { level: 3, expr: "len(s * 2)", value: "12" }
+  - { level: 3, expr: "list(s[:2])", value: "['p', 'y']" }
+  - { level: 3, expr: "max(v) - min(v)", value: "8" }

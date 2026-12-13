@@ -10,7 +10,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as yaml from 'js-yaml';
 import { loadCourse, LANGS, splitFrontmatter } from './lib.mjs';
-import { compareOutput, normalize } from '../../src/lib/runtimes/judge-core.js';
+import { compareOutput, normalize, sameOutput } from '../../src/lib/runtimes/judge-core.js';
 import { runC, compileC } from './run-c.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
@@ -162,6 +162,56 @@ const fail = (where, msg) => {
   failures++;
   console.error(`  FALLA  ${where}: ${msg}`);
 };
+const cut = (t) => String(t ?? '').slice(0, 400);
+
+/** Runs a game program and, in C, counts the compiler warnings. */
+async function runGame(lang, code, input = '') {
+  if (lang === 'c') {
+    const r = await runC(code, input);
+    if (r.compileError) return { failed: true, error: r.compileError, stdout: '', warnings: 0 };
+    const failed = r.trap !== null || (r.exitCode ?? 0) !== 0;
+    return { stdout: r.stdout, failed, error: r.trap?.message ?? r.stderr, warnings: countWarnings(r.diagnostics), diagnostics: r.diagnostics };
+  }
+  return { ...runPython(code, input), warnings: 0 };
+}
+
+// The value of each pair is what printing its expression shows. In C every expression goes into
+// one program, a printf per line, so one compile covers a whole language.
+const C_INCLUDES = ['#include <stdio.h>', '#include <string.h>', '#include <ctype.h>', '#include <stdlib.h>', ''];
+const cPairsProgram = (pairs, ctx) =>
+  [
+    ...C_INCLUDES,
+    ...(ctx ? [ctx, ''] : []),
+    'int main(void) {',
+    ...pairs.map((p) => `    printf("${p.fmt ?? '%d'}\\n", ${p.expr});`),
+    '    return 0;',
+    '}',
+  ].join('\n');
+const pyPairsProgram = (pairs, ctx) => [...(ctx ? [ctx] : []), ...pairs.map((p) => `print(${p.expr})`)].join('\n');
+
+async function checkPairs(lang, pairs, where, ctx) {
+  const run = (list) => runGame(lang, lang === 'c' ? cPairsProgram(list, ctx) : pyPairsProgram(list, ctx));
+  const all = await run(pairs);
+  if (!all.failed && !all.warnings) {
+    const lines = normalize(all.stdout).split('\n');
+    pairs.forEach((p, i) => {
+      if (lines[i] !== p.value)
+        fail(where(p), `el valor no coincide\n    valor:  ${JSON.stringify(p.value)}\n    salida: ${JSON.stringify(lines[i])}`);
+    });
+    return;
+  }
+  // Something failed: run the pairs one by one to say which.
+  for (const p of pairs) {
+    const r = await run([p]);
+    if (r.failed) fail(where(p), `la expresión falla\n${cut(r.error)}`);
+    else if (r.warnings) fail(where(p), `compila con advertencias\n${cut(r.diagnostics)}`);
+    else if (normalize(r.stdout) !== p.value)
+      fail(where(p), `el valor no coincide\n    valor:  ${JSON.stringify(p.value)}\n    salida: ${JSON.stringify(r.stdout)}`);
+  }
+}
+
+/** Fewest items a level needs so a full round never runs short. */
+const GAME_MIN = { outputRush: 10, bugHunt: 8, parsons: 5, typing: 3, trace: 8, fill: 10, pairs: 18 };
 
 for (const lang of LANGS) {
   if (only && only !== lang && only !== 'juegos') continue;
@@ -225,6 +275,134 @@ for (const lang of LANGS) {
       const c = await compileC(g.code);
       if (!c.ok) fail(where, `no compila\n${c.diagnostics.slice(0, 400)}`);
     }
+  }
+
+  // Traza: the answer is the real output, on one line so it fits the answer field.
+  for (const g of games.trace) {
+    const where = `${lang}/juegos/${g.id}`;
+    checked++;
+    if (typeof g.output !== 'string' || !g.output.trim()) {
+      fail(where, 'falta output');
+      continue;
+    }
+    if (g.output.trim().includes('\n')) fail(where, 'output debe caber en una línea');
+    const r = await runGame(lang, g.code, g.input);
+    if (r.failed) fail(where, `el programa terminó con error\n${cut(r.error)}`);
+    else if (!sameOutput(r.stdout, g.output))
+      fail(where, `output no coincide\n    output: ${JSON.stringify(g.output)}\n    salida: ${JSON.stringify(r.stdout)}`);
+    else if (r.warnings) fail(where, `compila con advertencias\n${cut(r.diagnostics)}`);
+  }
+
+  // Completa: only the right piece makes the program print the output; every other piece
+  // prints something else or fails.
+  for (const g of games.fill) {
+    const where = `${lang}/juegos/${g.id}`;
+    checked++;
+    if (g.code.split('{{?}}').length !== 2) {
+      fail(where, 'el código debe tener un solo {{?}}');
+      continue;
+    }
+    if (!Array.isArray(g.options) || g.options.length !== 4 || !(g.answer >= 0 && g.answer < 4)) {
+      fail(where, 'se esperan 4 opciones y una respuesta válida');
+      continue;
+    }
+    if (new Set(g.options).size !== 4) fail(where, 'hay opciones repetidas');
+    if (typeof g.output !== 'string' || !g.output.trim()) {
+      fail(where, 'falta output');
+      continue;
+    }
+    for (const [i, opt] of g.options.entries()) {
+      const r = await runGame(lang, g.code.replace('{{?}}', () => opt), g.input);
+      const prints = !r.failed && normalize(r.stdout) === normalize(g.output);
+      if (i !== g.answer) {
+        if (prints) fail(where, `la opción ${JSON.stringify(opt)} también imprime lo pedido`);
+      } else if (r.failed) fail(where, `con la respuesta, el programa falla\n${cut(r.error)}`);
+      else if (!prints)
+        fail(where, `con la respuesta no imprime output\n    output: ${JSON.stringify(g.output)}\n    salida: ${JSON.stringify(r.stdout)}`);
+      else if (r.warnings) fail(where, `con la respuesta compila con advertencias\n${cut(r.diagnostics)}`);
+    }
+  }
+
+  // Parejas: no value or expression repeats within a level, so every board has one answer.
+  for (const level of [1, 2, 3]) {
+    const pairs = games.pairs.filter((p) => (p.level ?? 1) === level);
+    checked += pairs.length;
+    const seen = { expr: new Set(), value: new Set() };
+    for (const p of pairs) {
+      const where = `${lang}/juegos/${p.id}`;
+      if (!p.expr || !p.value || p.value.includes('\n')) fail(where, 'expr o value vacíos, o value con saltos de línea');
+      for (const k of ['expr', 'value']) {
+        if (seen[k].has(p[k])) fail(where, `${k} repetido en el nivel ${level}: ${JSON.stringify(p[k])}`);
+        seen[k].add(p[k]);
+      }
+      if (p.fmt && lang !== 'c') fail(where, 'fmt solo existe en C');
+    }
+    const ctx = games.pairsContext?.[level];
+    if (pairs.length) await checkPairs(lang, pairs, (p) => `${lang}/juegos/${p.id} (${p.expr})`, ctx);
+  }
+
+  for (const [k, min] of Object.entries(GAME_MIN)) {
+    for (const g of games[k]) if (g.level !== undefined && ![1, 2, 3].includes(g.level)) fail(`${lang}/juegos/${g.id}`, 'level debe ser 1, 2 o 3');
+    for (const level of [1, 2, 3]) {
+      const n = games[k].filter((g) => (g.level ?? 1) === level).length;
+      if (n < min) fail(`${lang}/juegos/${k}`, `el nivel ${level} tiene ${n}; se esperan al menos ${min}`);
+    }
+  }
+}
+
+// Tour: every example prints exactly what the app shows, and an empty blank fails with the
+// error the app shows.
+if (!only || only === 'tour') {
+  const tour = JSON.parse(readFileSync(join(root, 'src/sections/tour/examples.json'), 'utf8'));
+  const fill = (code, key, value) => code.replaceAll(`{{${key}}}`, value);
+  const same = (where, got, want) => {
+    if (normalize(got) !== normalize(want))
+      fail(where, `la salida no coincide\n    esperada: ${JSON.stringify(want)}\n    salida:   ${JSON.stringify(got)}`);
+  };
+  const failsWith = async (where, lang, code, message) => {
+    const r = await runOne(lang, code, { input: '1\n' });
+    if (!r.failed) fail(where, 'debía fallar y terminó bien');
+    else if (!String(r.error ?? r.stderr).includes(message))
+      fail(where, `el error no coincide\n    esperado: ${message}\n    error:    ${String(r.error).slice(0, 300)}`);
+  };
+
+  for (const lang of LANGS) {
+    const intro = tour.intro[lang];
+    checked++;
+    const r0 = await runOne(lang, intro.code, { input: '' });
+    if (r0.failed) fail(`tour/intro/${lang}`, String(r0.error).slice(0, 300));
+    else same(`tour/intro/${lang}`, r0.stdout, intro.output);
+
+    const learn = tour.learn[lang];
+    for (const v of [learn.sample, '0', '7', '150']) {
+      checked++;
+      const r = await runOne(lang, fill(learn.code, 'v', v), { input: '' });
+      if (r.failed) fail(`tour/learn/${lang} (${v})`, String(r.error).slice(0, 300));
+      else same(`tour/learn/${lang} (${v})`, r.stdout, fill(learn.output, 'v', v));
+    }
+    checked++;
+    await failsWith(`tour/learn/${lang} (vacío)`, lang, fill(learn.code, 'v', ''), learn.error);
+
+    const practice = tour.practice[lang];
+    // The tour shows n * k for whatever k you type, so check a wrong k too.
+    for (const k of [practice.answer, '3']) {
+      for (const [n, expected] of practice.tests) {
+        checked++;
+        const r = await runOne(lang, fill(practice.code, 'k', k), { input: `${n}\n` });
+        const want = k === practice.answer ? expected : n * Number(k);
+        if (r.failed) fail(`tour/practice/${lang} (k=${k}, n=${n})`, String(r.error).slice(0, 300));
+        else same(`tour/practice/${lang} (k=${k}, n=${n})`, r.stdout, String(want));
+      }
+    }
+    checked++;
+    await failsWith(`tour/practice/${lang} (vacío)`, lang, fill(practice.code, 'k', ''), practice.error);
+
+    const game = tour.game[lang];
+    checked++;
+    if (new Set(game.options).size !== game.options.length) fail(`tour/game/${lang}`, 'hay opciones repetidas');
+    const rg = await runOne(lang, game.code, { input: '' });
+    if (rg.failed) fail(`tour/game/${lang}`, String(rg.error).slice(0, 300));
+    else same(`tour/game/${lang}`, rg.stdout, game.options[game.answer]);
   }
 }
 

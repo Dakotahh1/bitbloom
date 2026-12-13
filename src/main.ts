@@ -15,7 +15,7 @@ initInstall();
 
 console.info(
   `%cbitbloom%c v${__APP_VERSION__}, hecho por Dakotahh1: https://github.com/Dakotahh1/bitbloom`,
-  'font: 800 15px "Recursive Casual", system-ui, sans-serif; color: #ff5c8a; background: #17111e; padding: 3px 8px; border-radius: 6px',
+  'font: 800 15px system-ui, sans-serif; color: #ff5c8a; background: #17111e; padding: 3px 8px; border-radius: 6px',
   'color: inherit',
 );
 

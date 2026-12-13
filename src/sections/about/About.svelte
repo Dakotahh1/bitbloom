@@ -45,8 +45,14 @@
     { name: 'Lezer', what: 'Resaltado de sintaxis', license: 'MIT', url: 'https://lezer.codemirror.net' },
     { name: 'Phosphor Icons', what: 'Íconos', license: 'MIT', url: 'https://phosphoricons.com' },
     {
+      name: 'Atkinson Hyperlegible',
+      what: 'Tipografía de la interfaz y del código',
+      license: 'OFL-1.1',
+      url: 'https://www.brailleinstitute.org/freefont/',
+    },
+    {
       name: 'Recursive',
-      what: 'Tipografía de títulos, texto y código',
+      what: 'Logo y tipografías de código opcionales',
       license: 'OFL-1.1',
       url: 'https://github.com/arrowtype/recursive',
     },
@@ -184,8 +190,8 @@
         {/each}
       </ul>
       <p class="muted small">
-        El compañero Pip, el logo y todas las ilustraciones son originales de este proyecto. La voz de Pip se
-        sintetiza en el momento; no usa grabaciones.
+        El compañero Pip, el logo y todas las ilustraciones son originales de este proyecto. Los sonidos se
+        sintetizan en el momento; no hay grabaciones.
       </p>
     </section>
 
@@ -232,6 +238,7 @@
     gap: var(--sp-6);
   }
   h1 {
+    font-family: var(--font-brand);
     font-size: var(--text-5xl);
     font-weight: 900;
     letter-spacing: -0.03em;

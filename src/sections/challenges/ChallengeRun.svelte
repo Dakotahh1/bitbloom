@@ -1,12 +1,12 @@
 <script lang="ts">
   // A challenge in progress: one tab per exercise, a wall-clock countdown and exam mode
   // (no hints, no solutions). Workspaces stay mounted, so switching exercises loses nothing.
-  import { onDestroy } from 'svelte';
+  import { onDestroy, onMount } from 'svelte';
   import Button from '$lib/components/Button.svelte';
   import Icon from '$lib/components/Icon.svelte';
   import Modal from '$lib/components/Modal.svelte';
   import type { ChallengeMeta, ExerciseMeta, LangId } from '$lib/content/types';
-  import { say } from '$lib/companion/brain.svelte';
+  import { clearForRound, say } from '$lib/companion/brain.svelte';
   import { sfx } from '$lib/ui/audio';
   import { focusMode } from '$lib/state/focus.svelte';
   import Workspace from '$sections/practice/Workspace.svelte';
@@ -31,6 +31,8 @@
   let warned1 = run.deadline - Date.now() <= 60_000;
   let ended = false;
 
+  onMount(clearForRound);
+
   const left = $derived(run.deadline - now);
   const total = $derived(challenge.timeLimitMin * 60_000);
   const allSolved = $derived(challenge.exercises.every((id) => run.solved.includes(id)));
@@ -40,12 +42,12 @@
     const ms = run.deadline - now;
     if (!warned5 && ms <= 5 * 60_000) {
       warned5 = true;
-      say('Quedan 5 minutos. Asegura lo que ya funciona antes de seguir.', 'surprised', 4);
+      say('Quedan 5 minutos. Asegura lo que ya funciona antes de seguir.', 'surprised', 4, 'moment');
     }
     if (!warned1 && ms <= 60_000) {
       warned1 = true;
       sfx('tick');
-      say('¡Último minuto!', 'surprised', 5);
+      say('¡Último minuto!', 'surprised', 5, 'moment');
     }
     if (ms <= 0) finish(true);
   }, 500);
@@ -61,12 +63,20 @@
     saveRun(lang, run);
   }
 
-  function checked(id: string, pass: boolean) {
-    if (!pass || run.solved.includes(id)) return;
+  function checked(id: string, pass: boolean, compileError: boolean) {
+    if (run.solved.includes(id)) return;
+    if (!pass) {
+      if (!compileError) {
+        run.fails = { ...run.fails, [id]: (run.fails?.[id] ?? 0) + 1 };
+        saveRun(lang, run);
+      }
+      return;
+    }
     run.solved = [...run.solved, id];
+    run.solvedAt = { ...run.solvedAt, [id]: Date.now() - run.startedAt };
     saveRun(lang, run);
     const rest = challenge.exercises.filter((x) => !run.solved.includes(x));
-    if (rest.length === 0) say('¡Resolviste todo! Entrega cuando quieras.', 'celebrate', 4);
+    if (rest.length === 0) say('¡Resolviste todo! Entrega cuando quieras.', 'celebrate', 4, 'moment');
     else say(`Listo uno. Te ${rest.length === 1 ? 'queda 1' : `quedan ${rest.length}`}.`, 'happy', 2);
   }
 
@@ -83,19 +93,22 @@
   }
 </script>
 
-<div class="run" data-pip-calm>
+<div class="run" data-pip-calm data-pip-hush>
   <header class="bar">
     <div class="name">
       <span class="kind">{KIND[challenge.kind]}</span>
       <strong>{challenge.title}</strong>
     </div>
-    <nav class="tabs" aria-label="Ejercicios del desafío">
+    <!-- With many exercises, only the open one shows its title; the rest show their number. -->
+    <nav class="tabs" class:compact={challenge.exercises.length > 4} aria-label="Ejercicios del desafío">
       {#each challenge.exercises as id, i (id)}
         <button
           class:on={run.current === id}
           class:done={run.solved.includes(id)}
           onclick={() => open(id)}
           title={title(id)}
+          aria-label="{i + 1}. {title(id)}{run.solved.includes(id) ? ', resuelto' : ''}"
+          aria-current={run.current === id ? 'step' : undefined}
         >
           <span class="n">
             {#if run.solved.includes(id)}<Icon name="check" size={12} />{:else}{i + 1}{/if}
@@ -137,7 +150,7 @@
             {id}
             active={active && run.current === id}
             exam
-            onchecked={(p) => checked(id, p)}
+            onchecked={(p, compileError) => checked(id, p, compileError)}
           />
         </div>
       {/if}
@@ -237,6 +250,13 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+  .compact button:not(.on) {
+    flex: none;
+    padding: 6px;
+  }
+  .compact button:not(.on) .t {
+    display: none;
   }
   .clock {
     display: inline-flex;

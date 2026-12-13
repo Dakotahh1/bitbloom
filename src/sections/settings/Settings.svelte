@@ -8,34 +8,44 @@
   import Pip from '$lib/companion/Pip.svelte';
   import { BODIES, type AccessoryId, type BodyId, type LeafId } from '$lib/companion/looks';
   import { companionStage, say } from '$lib/companion/brain.svelte';
-  import { settings, resetSettings, type ThemeId } from '$lib/state/settings.svelte';
+  import { settings, resetSettings, type Chattiness, type ThemeId } from '$lib/state/settings.svelte';
   import { progress, exportProgress, importProgress, resetProgress } from '$lib/state/progress.svelte';
   import { clearDrafts } from '$lib/state/drafts';
   import { clearAttempts } from '$lib/state/attempts';
   import { closeGlobal } from '$lib/state/nav.svelte';
-  import { isUnlocked, UNLOCKS } from '$lib/gamification/rewards';
+  import { isUnlocked, UNLOCKS, type Unlock } from '$lib/gamification/rewards';
+  import Backdrop from '$lib/ui/Backdrop.svelte';
+  import type { BackdropId } from '$lib/ui/backdrops';
+  import { THEMES } from '$lib/ui/themes';
   import { highlightCode } from '$lib/editor/highlight';
   import { toast } from '$lib/ui/toast.svelte';
   import { sfx } from '$lib/ui/audio';
+  import { openTour } from '$lib/tour/tour.svelte';
   import type { IconName } from '$lib/icons';
+  import NicknameForm from '$lib/ranking/NicknameForm.svelte';
+  import {
+    leaveRanking,
+    ranking,
+    rankingAvailable,
+    rankingBackup,
+    RankingError,
+    restoreRanking,
+  } from '$lib/ranking/ranking.svelte';
 
-  const GROUPS: { id: string; label: string; icon: IconName }[] = [
+  const ALL_GROUPS: { id: string; label: string; icon: IconName }[] = [
     { id: 'apariencia', label: 'Apariencia', icon: 'palette' },
     { id: 'editor', label: 'Editor', icon: 'code' },
     { id: 'companero', label: 'Compañero', icon: 'plant' },
     { id: 'aprendizaje', label: 'Aprendizaje', icon: 'graduation-cap' },
     { id: 'sonido', label: 'Sonido', icon: 'speaker-high' },
+    { id: 'ayuda', label: 'Ayuda', icon: 'question' },
+    { id: 'ranking', label: 'Ranking', icon: 'ranking' },
     { id: 'datos', label: 'Perfil y datos', icon: 'user-circle' },
   ];
+  const GROUPS = ALL_GROUPS.filter((g) => rankingAvailable || g.id !== 'ranking');
 
-  const THEMES: { id: ThemeId; name: string; colors: string[] }[] = [
-    { id: 'auto', name: 'Automático', colors: ['#17111e', '#ecf2f5', '#ff5c8a'] },
-    { id: 'noche', name: 'Noche', colors: ['#17111e', '#2a2134', '#ff5c8a'] },
-    { id: 'dia', name: 'Día', colors: ['#ecf2f5', '#ffffff', '#3cc8f5'] },
-    { id: 'contraste', name: 'Alto contraste', colors: ['#000000', '#ffffff', '#ffe600'] },
-    { id: 'neon', name: 'Neón', colors: ['#0a0612', '#ff3df2', '#3df2ff'] },
-    { id: 'bosque', name: 'Bosque', colors: ['#0e1a14', '#7ed957', '#e8c26b'] },
-  ];
+  const BACKDROPS = UNLOCKS.filter((u) => u.kind === 'backdrop');
+  const themeNote = $derived(THEMES.find((t) => t.id === settings.theme)?.note);
 
   const stage = $derived((void progress.xp, companionStage()));
   const sample = `#include <stdio.h>
@@ -70,16 +80,24 @@ int main(void) {
   }
 
   function setTheme(id: ThemeId) {
-    if ((id === 'neon' || id === 'bosque') && !isUnlocked(progress, 'theme', id)) {
+    if (!isUnlocked(progress, 'theme', id)) {
       toast({
         title: 'Tema bloqueado',
-        message: UNLOCKS.find((u) => u.id === id)?.how ?? '',
+        message: UNLOCKS.find((u) => u.kind === 'theme' && u.id === id)?.how ?? '',
         tone: 'info',
         icon: 'lock-simple',
       });
       return;
     }
     settings.theme = id;
+  }
+
+  function setBackdrop(u: Unlock) {
+    if (!u.test(progress)) {
+      toast({ title: 'Fondo bloqueado', message: u.how, tone: 'info', icon: 'lock-simple' });
+      return;
+    }
+    settings.backdrop = u.id as BackdropId;
   }
 
   function pick(kind: 'body' | 'leaf' | 'accessory', id: string) {
@@ -95,11 +113,18 @@ int main(void) {
     settings.companion[kind] = id;
   }
 
-  function testVoice() {
+  const TALK_NOTE: Record<Chattiness, string> = {
+    nunca: 'Solo responde cuando le haces clic. Si tiene una pista, aparece una ampolleta a su lado.',
+    poco: 'Te avisa cuando subes de nivel, ganas un logro o cumples la meta. Las pistas esperan a que las pidas.',
+    normal: 'Además comenta de vez en cuando lo que haces, sin repetirse más de una vez cada minuto y medio.',
+  };
+
+  function previewPip() {
     say(
-      `Hola${settings.profile.name ? `, ${settings.profile.name}` : ''}. Así sueno ahora. ¿Te gusta?`,
+      `Hola${settings.profile.name ? `, ${settings.profile.name}` : ''}. Así voy a hablarte. ¿Te gusta?`,
       'happy',
       5,
+      'asked',
     );
   }
 
@@ -132,7 +157,7 @@ int main(void) {
   const mb = (n: number) => `${(n / 1024 / 1024).toFixed(n > 1024 * 1024 * 100 ? 0 : 1)} MB`;
 
   function download() {
-    const blob = new Blob([exportProgress()], { type: 'application/json' });
+    const blob = new Blob([exportProgress({ ranking: rankingBackup() })], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = `bitbloom-progreso-${new Date().toISOString().slice(0, 10)}.json`;
@@ -150,7 +175,9 @@ int main(void) {
     const input = e.currentTarget as HTMLInputElement;
     const file = input.files?.[0];
     if (!file) return;
-    const ok = importProgress(await file.text());
+    const text = await file.text();
+    const ok = importProgress(text);
+    if (ok) restoreRanking(JSON.parse(text).ranking);
     toast(
       ok
         ? {
@@ -195,6 +222,40 @@ int main(void) {
   }
 
   const NAMES: Record<string, string> = Object.fromEntries(UNLOCKS.map((u) => [`${u.kind}:${u.id}`, u.name]));
+
+  let confirmLeave = $state(false);
+  let leaving = $state(false);
+  let leaveError = $state('');
+
+  function joined(nickname: string, wasIn: boolean) {
+    toast({
+      title: wasIn ? 'Apodo guardado' : 'Ya estás en el ranking',
+      message: wasIn
+        ? `Ahora apareces como ${nickname}.`
+        : `Tus próximos resultados en juegos y desafíos entran como ${nickname}.`,
+      tone: 'success',
+      icon: 'ranking',
+    });
+  }
+
+  async function leave() {
+    leaving = true;
+    leaveError = '';
+    try {
+      await leaveRanking();
+      confirmLeave = false;
+      toast({
+        title: 'Saliste del ranking',
+        message: 'Tu apodo y tus resultados se borraron del servidor.',
+        tone: 'info',
+        icon: 'sign-out',
+      });
+    } catch (e) {
+      leaveError = e instanceof RankingError ? e.message : 'No se pudo salir del ranking. Prueba más tarde.';
+    } finally {
+      leaving = false;
+    }
+  }
 </script>
 
 <div class="settings">
@@ -220,11 +281,12 @@ int main(void) {
         <p class="label">Tema</p>
         <div class="themes">
           {#each THEMES as t (t.id)}
-            {@const locked = (t.id === 'neon' || t.id === 'bosque') && !isUnlocked(progress, 'theme', t.id)}
+            {@const locked = !isUnlocked(progress, 'theme', t.id)}
             <button
               class="theme"
               class:on={settings.theme === t.id}
               class:locked
+              aria-pressed={settings.theme === t.id}
               onclick={() => setTheme(t.id)}
             >
               <span class="sw">
@@ -237,6 +299,7 @@ int main(void) {
             </button>
           {/each}
         </div>
+        {#if themeNote}<p class="hint note">{themeNote}</p>{/if}
         <div class="field">
           <div class="ft">
             <span>Tamaño de la interfaz</span><span class="val">{Math.round(settings.uiScale * 100)}%</span>
@@ -275,11 +338,29 @@ int main(void) {
             label="Animaciones"
           />
         </div>
-        <Switch
-          bind:checked={settings.texture}
-          label="Textura de fondo"
-          description="Pétalos pequeños y suaves detrás del contenido."
-        />
+        <p class="label">Fondo</p>
+        <div class="themes">
+          {#each BACKDROPS as u (u.id)}
+            {@const locked = !u.test(progress)}
+            <button
+              class="theme"
+              class:on={settings.backdrop === u.id}
+              class:locked
+              aria-pressed={settings.backdrop === u.id}
+              title={locked ? u.how : undefined}
+              onclick={() => setBackdrop(u)}
+            >
+              <span class="sw bd"><Backdrop id={u.id as BackdropId} preview /></span>
+              <span class="tn">
+                {#if locked}<Icon name="lock-simple" size={13} />{/if}
+                {u.name}
+              </span>
+            </button>
+          {/each}
+        </div>
+        {#if settings.theme === 'contraste' && settings.backdrop !== 'liso'}
+          <p class="hint">Alto contraste no muestra fondos, para que nada compita con el texto.</p>
+        {/if}
       </section>
 
       <section class="card" id="set-editor">
@@ -292,6 +373,7 @@ int main(void) {
                 size="sm"
                 bind:value={settings.editor.font}
                 options={[
+                  { value: 'atkinson', label: 'Atkinson' },
                   { value: 'recursive', label: 'Recursive' },
                   { value: 'casual', label: 'A mano' },
                   { value: 'monocraft', label: 'Monocraft' },
@@ -418,50 +500,6 @@ int main(void) {
           label="Mostrar a {settings.companion.name || 'Pip'}"
           description="Te acompaña en todas las secciones con consejos y avisos."
         />
-        <Switch
-          bind:checked={settings.companion.voice}
-          label="Voz"
-          description="Una voz inventada que canta cada sílaba, como en los videojuegos. No se descarga nada."
-        />
-        <div class="field row">
-          <span>Timbre</span>
-          <Segmented
-            size="sm"
-            bind:value={settings.companion.timbre}
-            options={[
-              { value: 'burbuja', label: 'Burbuja' },
-              { value: 'campanita', label: 'Campanita' },
-              { value: 'silbido', label: 'Silbido' },
-            ]}
-            label="Timbre de la voz"
-          />
-        </div>
-        <div class="field">
-          <div class="ft">
-            <span>Tono de voz</span><span class="val">{settings.companion.pitch.toFixed(1)}×</span>
-          </div>
-          <input
-            type="range"
-            min="0.6"
-            max="1.6"
-            step="0.1"
-            bind:value={settings.companion.pitch}
-            aria-label="Tono de voz"
-          />
-        </div>
-        <div class="field">
-          <div class="ft">
-            <span>Velocidad al hablar</span><span class="val">{settings.companion.speed.toFixed(1)}×</span>
-          </div>
-          <input
-            type="range"
-            min="0.6"
-            max="1.6"
-            step="0.1"
-            bind:value={settings.companion.speed}
-            aria-label="Velocidad al hablar"
-          />
-        </div>
         <div class="field row">
           <span>Personalidad</span>
           <Segmented
@@ -476,18 +514,19 @@ int main(void) {
           />
         </div>
         <div class="field row">
-          <span>Cuánto habla</span>
+          <span>Cuándo habla</span>
           <Segmented
             size="sm"
             bind:value={settings.companion.chattiness}
             options={[
-              { value: 'poco', label: 'Poco' },
-              { value: 'normal', label: 'Normal' },
-              { value: 'mucho', label: 'Mucho' },
+              { value: 'nunca', label: 'Si le hablo' },
+              { value: 'poco', label: 'Lo importante' },
+              { value: 'normal', label: 'Seguido' },
             ]}
-            label="Cuánto habla"
+            label="Cuándo habla"
           />
         </div>
+        <p class="hint">{TALK_NOTE[settings.companion.chattiness]}</p>
         <div class="field row">
           <span>Lado de la pantalla</span>
           <Segmented
@@ -510,7 +549,9 @@ int main(void) {
           label="Pasear por la pantalla"
           description="De vez en cuando camina, se asoma por los bordes o se sube a una tarjeta. Nunca mientras escribes."
         />
-        <div class="actions"><Button icon="speaker-high" onclick={testVoice}>Probar voz</Button></div>
+        <div class="actions">
+          <Button icon="chat-circle-dots" onclick={previewPip}>Que diga algo</Button>
+        </div>
       </section>
 
       <section class="card" id="set-aprendizaje">
@@ -564,7 +605,7 @@ int main(void) {
         <Switch
           bind:checked={settings.sound}
           label="Sonidos"
-          description="Efectos al resolver, fallar o desbloquear algo, y la voz del compañero."
+          description="Efectos al resolver, fallar o desbloquear algo."
         />
         <div class="field">
           <div class="ft">
@@ -583,6 +624,52 @@ int main(void) {
         </div>
       </section>
 
+      <section class="card" id="set-ayuda">
+        <h2><Icon name="question" size={20} /> Ayuda</h2>
+        <div class="action-row">
+          <div>
+            <strong>Recorrido por Bitbloom</strong>
+            <p class="muted">Cada sección con un ejemplo que puedes probar ahí mismo.</p>
+          </div>
+          <Button icon="compass" onclick={() => openTour()}>Ver el recorrido</Button>
+        </div>
+        <div class="action-row">
+          <div>
+            <strong>Presentación</strong>
+            <p class="muted">La animación del comienzo, seguida del recorrido.</p>
+          </div>
+          <Button variant="ghost" icon="play" onclick={() => openTour({ intro: true })}>
+            Verla de nuevo
+          </Button>
+        </div>
+      </section>
+
+      {#if rankingAvailable}
+        <section class="card" id="set-ranking">
+          <h2><Icon name="ranking" size={20} /> Ranking</h2>
+          {#if ranking.me}
+            <p class="muted">
+              Participas como <b>{ranking.me.nickname}</b>. Tu mejor resultado en cada nivel de los juegos y
+              en cada desafío entra al ranking de la semana y al histórico.
+            </p>
+            <NicknameForm onsaved={(n) => joined(n, true)} />
+            <div class="danger soft">
+              <div>
+                <strong>Salir del ranking</strong>
+                <p class="muted">Borra tu apodo y tus resultados del servidor. Tu progreso aquí no cambia.</p>
+              </div>
+              <Button variant="ghost" icon="sign-out" onclick={() => (confirmLeave = true)}>Salir</Button>
+            </div>
+          {:else}
+            <p class="muted">
+              Compite con otros estudiantes en los juegos y desafíos. Solo se guardan un apodo y tus mejores
+              resultados, nada más sobre ti.
+            </p>
+            <NicknameForm onsaved={(n) => joined(n, false)} />
+          {/if}
+        </section>
+      {/if}
+
       <section class="card" id="set-datos">
         <h2><Icon name="user-circle" size={20} /> Perfil y datos</h2>
         <label class="text-field">
@@ -590,8 +677,9 @@ int main(void) {
           <input bind:value={settings.profile.name} maxlength="24" placeholder="¿Cómo te llamamos?" />
         </label>
         <p class="hint">
-          Tu progreso vive solo en este navegador: no hay cuentas ni servidores. Exporta un respaldo para
-          pasarlo a otro equipo.
+          Tu progreso vive solo en este navegador, sin cuentas. Exporta un respaldo para pasarlo a otro equipo{ranking.me
+            ? '; incluye tu apodo del ranking'
+            : ''}.
         </p>
         <div class="actions">
           <Button icon="download-simple" onclick={download}>Exportar progreso</Button>
@@ -635,6 +723,15 @@ int main(void) {
     </div>
   </div>
 </div>
+
+<Modal bind:open={confirmLeave} title="¿Salir del ranking?" width="440px">
+  <p>Se borrarán tu apodo y todos tus resultados del ranking. Si vuelves, empiezas desde cero.</p>
+  {#if leaveError}<p class="leave-error" role="alert">{leaveError}</p>{/if}
+  {#snippet footer()}
+    <Button variant="ghost" onclick={() => (confirmLeave = false)}>Cancelar</Button>
+    <Button variant="danger" icon="sign-out" loading={leaving} onclick={leave}>Sí, salir</Button>
+  {/snippet}
+</Modal>
 
 <Modal bind:open={confirmReset} title="¿Reiniciar todo el progreso?" width="440px">
   <p>
@@ -754,6 +851,13 @@ int main(void) {
   }
   .sw span {
     flex: 1;
+  }
+  .sw.bd {
+    position: relative;
+    background: var(--bg);
+  }
+  .note {
+    margin-top: 8px;
   }
   .tn {
     display: flex;
@@ -935,6 +1039,23 @@ int main(void) {
   }
   .danger .muted {
     font-size: var(--text-sm);
+  }
+  .action-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 14px;
+    border-radius: var(--r-md);
+    border: var(--bw) solid var(--line);
+  }
+  .action-row .muted {
+    font-size: var(--text-sm);
+  }
+  .leave-error {
+    margin-top: 8px;
+    color: var(--danger);
   }
   @media (max-width: 860px) {
     .settings {

@@ -48,7 +48,11 @@
     {
       icon: 'fire',
       value: String(visibleStreak(progress.streak, today)),
-      label: `días de racha, tu mejor fue ${progress.streak.best}`,
+      label:
+        `días de racha, tu mejor fue ${progress.streak.best}` +
+        (progress.streak.freezes > 0
+          ? `. Tienes ${progress.streak.freezes} ${progress.streak.freezes === 1 ? 'escudo' : 'escudos'}`
+          : ''),
       tone: 'c-tangerine',
     },
     {

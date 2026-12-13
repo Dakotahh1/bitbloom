@@ -1,6 +1,8 @@
 <script lang="ts">
   // Ordena el código (Parsons problems): put the shuffled lines back in order.
-  // Click a line to move it between the bank and the answer; arrows reorder it.
+  // Click a line to move it between the bank and the answer; arrows reorder it. The clock
+  // times the round and stops while a solved program is on screen.
+  import { onDestroy } from 'svelte';
   import { flip } from 'svelte/animate';
   import { fly } from 'svelte/transition';
   import Button from '$lib/components/Button.svelte';
@@ -10,14 +12,17 @@
   import { progress } from '$lib/state/progress.svelte';
   import { sfx } from '$lib/ui/audio';
   import GameShell from './GameShell.svelte';
-  import { recordGame, shuffle } from './record';
+  import { focusNow, ofLevel, shuffle, startTicker } from './logic';
+  import { recordGame, recordKey, type GameLevel } from './record';
 
   interface Props {
     lang: LangId;
+    level: GameLevel;
     items: GameSnippet[];
+    paused?: boolean;
     onquit: () => void;
   }
-  let { lang, items, onquit }: Props = $props();
+  let { lang, level, items, paused = false, onquit }: Props = $props();
 
   const ROUND = 5;
   type Piece = { id: number; text: string; html: string };
@@ -33,8 +38,10 @@
   let finished = $state(false);
   let newBest = $state(false);
   let perfect = $state(0);
+  let played = $state(0);
+  let stop: (() => void) | undefined;
 
-  const best = $derived(progress.games[`${lang}:parsons`]?.best ?? 0);
+  const best = $derived(progress.games[recordKey(lang, 'parsons', level)]?.best ?? 0);
   const card = $derived(deck[index]);
 
   function setup() {
@@ -53,13 +60,19 @@
   }
 
   function start() {
-    deck = shuffle(items).slice(0, ROUND);
+    deck = shuffle(ofLevel(items, level)).slice(0, ROUND);
     index = 0;
     score = 0;
     perfect = 0;
+    played = 0;
     finished = false;
     newBest = false;
     setup();
+    stop?.();
+    stop = startTicker(
+      (dt) => (played += dt),
+      () => solved || paused || finished,
+    );
   }
 
   function toAnswer(p: Piece) {
@@ -116,8 +129,9 @@
 
   function next() {
     if (index + 1 >= deck.length) {
+      stop?.();
       finished = true;
-      newBest = recordGame(lang, 'parsons', score).best;
+      newBest = recordGame(lang, 'parsons', level, score, played * 1000).best;
       return;
     }
     index += 1;
@@ -125,21 +139,28 @@
   }
 
   start();
+  onDestroy(() => stop?.());
 </script>
 
 <GameShell
+  {lang}
+  game="parsons"
   title="Ordena el código"
   icon="puzzle-piece"
+  {level}
   {score}
-  progressLabel="{index + 1}/{deck.length}"
+  elapsed={played}
+  holding={solved}
+  progressLabel="{index + 1} de {deck.length}"
   {finished}
+  ms={played * 1000}
   {best}
   {newBest}
   {onquit}
   onrestart={start}
 >
   {#snippet summary()}
-    <p class="muted">{perfect} de {deck.length} ordenados al primer intento</p>
+    <p class="muted">{perfect} de {deck.length} ordenados al primer intento.</p>
   {/snippet}
   {#if card}
     {#key card.id}
@@ -193,7 +214,7 @@
             <p class="ok">
               <Icon name="check-circle" size={18} /> ¡Correcto{tries === 1 ? ' al primer intento' : ''}!
             </p>
-            <Button variant="primary" iconRight="caret-right" onclick={next}>
+            <Button variant="primary" onclick={next} {@attach focusNow}>
               {index + 1 >= deck.length ? 'Ver resultado' : 'Siguiente'}
             </Button>
           {:else}

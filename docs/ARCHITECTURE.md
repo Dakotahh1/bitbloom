@@ -1,8 +1,9 @@
 # Arquitectura
 
 Bitbloom es una aplicación de una sola página, sin servidor. Todo lo que hace (mostrar el curso, compilar,
-ejecutar y corregir código, guardar el progreso) ocurre en el navegador del estudiante. Este documento
-explica cómo se organizan las piezas y por qué.
+ejecutar y corregir código, guardar el progreso) ocurre en el navegador del estudiante. La única excepción
+es el ranking, que es opcional y vive aparte (ver [Ranking](#ranking)). Este documento explica cómo se
+organizan las piezas y por qué.
 
 ```
                       build                                   navegador
@@ -31,10 +32,28 @@ explica cómo se organizan las piezas y por qué.
   carga la primera vez que se visita y desde entonces solo se oculta, así que cambiar de pestaña conserva el
   editor, el scroll, la consola y el código a medio escribir (`src/lib/shell/World.svelte`).
 - **Carga bajo demanda.** Fuera del inicio, cada sección y cada pantalla global (ajustes, acerca de,
-  recorrido inicial) es su propio chunk, cargado con `Deferred.svelte`. El chunk inicial pesa unos 84 kB
+  bienvenida, recorrido guiado) es su propio chunk, cargado con `Deferred.svelte`. El chunk inicial pesa unos 84 kB
   comprimidos; CodeMirror y los parsers solo llegan al abrir algo que los use.
 - **Transiciones** con la View Transitions API cuando el navegador la soporta, respetando
   `prefers-reduced-motion` y el ajuste de animaciones.
+- **Recorrido guiado** (`src/sections/tour/`). Cada paso es una versión en miniatura de su sección, hecha
+  con los mismos componentes pero sin compilador: el código, las salidas, los errores y las pruebas salen de
+  `examples.json`. Así el recorrido abre al instante y no descarga nada. Mientras está abierto, la app de
+  fondo queda `inert` y Pip se aparta; al cerrarlo, el foco vuelve a donde estaba.
+- **Juegos** (`src/sections/games/`). La sala (`Games.svelte`) lista los juegos de `catalog.ts` y abre una
+  antesala por juego para elegir el nivel. Cada juego se monta dentro de `GameShell.svelte`, que pone el
+  encabezado, el reloj, los resultados y el repaso de la partida; `logic.ts` reúne lo que comparten
+  (barajar, filtrar por nivel, armar tableros, el reloj que se detiene). El reloj se pausa mientras se lee
+  una respuesta y cuando la pestaña queda oculta. Traza compara la salida escrita con el mismo
+  `sameOutput` del corrector (`src/lib/runtimes/judge-core.js`), que ignora espacios de más.
+- **Temas que cambian solos.** Floración, Cielo y Aurora toman su color de tres variables en la raíz
+  (`--live-l`, `--live-c` y `--live-h`) que escribe `src/lib/ui/live-themes.svelte.ts`: cada minuto en
+  Floración (según la XP del día) y en Cielo (según la hora), y cada 2 segundos en Aurora. La cuenta está en
+  `live-colors.ts`, con pruebas. No escribe nada mientras el editor tiene el foco ni con la pestaña oculta,
+  y cada cambio cuesta un solo recálculo de estilos.
+- **Fondos** (`src/lib/ui/Backdrop.svelte`). Un SVG en línea, fijo detrás de todo, que repite un dibujo
+  hecho con los colores del tema, así que cada tema tiene su versión sin imágenes aparte. Pétalos al viento
+  se mueve con una transformación, que compone la GPU sin volver a pintar la página.
 
 ## Contenido
 
@@ -63,7 +82,11 @@ corresponde. Esconderlos de verdad exigiría un servidor, y en una herramienta d
   (`src/lib/runtimes/judge-core.js`);
 - revisa los archivos que el programa debe crear;
 - comprueba que los ejemplos de salida del enunciado coincidan con algún caso;
-- revisa que el código de los juegos compile.
+- revisa que el código de los juegos compile sin advertencias, que cada nivel tenga rondas suficientes y que
+  las respuestas sean correctas: la salida de Traza, la única opción de Completa que imprime lo pedido y el
+  valor de cada pareja;
+- ejecuta los ejemplos del recorrido guiado y comprueba la salida que muestran, el error que aparece con
+  el espacio vacío y la respuesta correcta del juego.
 
 Con `--fill`, escribe las salidas esperadas que falten a partir de la solución. La integración continua
 corre la validación completa en cada pull request.
@@ -125,9 +148,15 @@ recientes quedan en un caché pequeño, para no recompilar el mismo código al c
 | Borradores de código                | IndexedDB                 | `state/drafts.ts`            |
 | Historial de intentos               | IndexedDB                 | `state/attempts.ts`          |
 | Navegación de cada lenguaje         | memoria y hash de la URL  | `state/nav.svelte.ts`        |
+| Apodo del ranking                   | localStorage              | `ranking/ranking.svelte.ts`  |
 
 Las escrituras en IndexedDB se agrupan con un pequeño retardo y se vacían al ocultar o cerrar la página.
-El progreso se puede exportar e importar como JSON desde Ajustes.
+El progreso se puede exportar e importar como JSON desde Ajustes. El respaldo incluye el apodo del ranking,
+para seguir con los mismos resultados en otro equipo.
+
+Los récords de los juegos se guardan por lenguaje, juego y nivel (`c:trace:2`), con el mejor puntaje y, para
+desempatar, el menor tiempo. Los récords anteriores a los niveles (`c:trace`) pasan al nivel 1 al cargar o
+importar el progreso (`state/game-records.ts`).
 
 ## Eventos, gamificación y Pip
 
@@ -138,10 +167,38 @@ Las secciones no llaman directamente al sistema de XP ni al compañero: emiten e
   dificultad), subir de nivel, mantener la racha diaria, revisar la meta del día y desbloquear logros y
   recompensas. A su vez emite `xp:gained`, `level:up` o `achievement:unlocked`.
 - **Pip** (`src/lib/companion/`): escucha todo lo anterior y decide qué decir según la situación, su
-  personalidad y cuánto habló hace poco. Su cuerpo es un SVG animado que crece con el nivel del estudiante,
-  y su voz se sintetiza letra por letra con Web Audio (`voice.ts`), sin archivos de audio.
+  personalidad y el ajuste "Cuándo habla". Cada frase es una pregunta respondida (`asked`), un momento
+  importante (`moment`) o conversación (`chat`); la ayuda sobre un error queda guardada como una ampolleta
+  hasta que se pide. Mientras se juega una ronda o se rinde un desafío con tiempo (zonas marcadas con
+  `data-pip-hush`), no dice nada sin que se lo pidan: el momento más importante espera a que termine y la
+  conversación se descarta. Su cuerpo es un SVG animado que crece con el nivel del estudiante.
 
 Así, sumar una sección nueva no obliga a tocar la gamificación: basta con emitir los eventos.
+
+## Ranking
+
+El ranking es opcional en dos sentidos: la app lo muestra solo si se compiló con `VITE_RANKING_URL` (la
+publicación en Pages la toma de la variable `RANKING_URL` del repositorio), y cuenta a un estudiante solo
+después de que elige un apodo en Ajustes o en el mismo panel del ranking.
+
+- **Servidor** (`ranking/`): un Cloudflare Worker con una base D1. Guarda el apodo, el hash de una clave que
+  solo conoce el navegador y el mejor resultado de cada jugador por tablero, de la semana (ISO, hora de
+  Chile) y de siempre. Su guía, con la API y cómo publicarlo, está en `ranking/README.md`.
+- **Tableros:** uno por lenguaje, juego y nivel (`game:c:trace:2`) y uno por desafío
+  (`challenge:python:control-3`). En los juegos gana el puntaje y desempata el menor tiempo; en los desafíos,
+  los ejercicios resueltos y luego el tiempo al estilo ICPC: la suma de los momentos en que se resolvió cada
+  uno más 5 minutos por cada comprobación fallida antes, sin contar las que no compilan.
+- **Partidas:** al empezar una ronda (`GameShell`) o un desafío (`Challenges.svelte`), la app pide al
+  servidor una partida, que guarda la hora de inicio y sirve para un solo resultado. La partida de un
+  desafío se guarda en su estado, así que sobrevive a recargar la página. `ChallengeRun` anota cuándo se
+  resolvió cada ejercicio y cuántas comprobaciones fallaron, y `rankResult` (`run.ts`) arma lo que se envía.
+- **Qué se revisa:** el servidor no puede repetir una partida, así que solo descarta lo imposible: un
+  puntaje mayor al máximo del tablero, un tiempo fuera de lo que permite el reloj, una ronda más corta de lo
+  que alguien puede jugarla o un desafío con más ejercicios de los que tiene. Esos límites están en
+  `ranking/src/rules.json`, generado desde el contenido por `npm run ranking:rules`; una prueba falla si
+  quedó desactualizado.
+- **Sin conexión:** si el servidor no responde, la pantalla de resultados lo dice en una línea y todo lo
+  demás sigue igual. Si el servidor ya no reconoce al jugador, la app olvida el apodo y ofrece elegir otro.
 
 ## Sin conexión
 
