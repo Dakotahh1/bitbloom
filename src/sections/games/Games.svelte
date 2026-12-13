@@ -9,6 +9,8 @@
   import { progress } from '$lib/state/progress.svelte';
   import { dayKey } from '$lib/gamification/dates';
   import { GAME_XP_PER_DAY } from '$lib/gamification/engine.svelte';
+  import RankingPanel from '$lib/ranking/RankingPanel.svelte';
+  import { gameBoard, rankingAvailable } from '$lib/ranking/ranking.svelte';
   import OutputRush from './OutputRush.svelte';
   import BugHunt from './BugHunt.svelte';
   import Parsons from './Parsons.svelte';
@@ -39,6 +41,7 @@
 
   /** The game whose row takes the focus when you come back from its lobby. */
   let returnTo: GameId | null = null;
+  let boardOpen = $state(false);
 
   const levelOf = (id: GameId): GameLevel => asLevel(world.levels[id]);
   const rec = (id: GameId, level: GameLevel) => progress.games[recordKey(lang, id, level)];
@@ -152,10 +155,22 @@
           >
             {data ? `Jugar en ${levelName(level)}` : 'Cargando…'}
           </Button>
+          {#if rankingAvailable}
+            <Button variant="ghost" size="lg" icon="ranking" onclick={() => (boardOpen = true)}>
+              Ranking
+            </Button>
+          {/if}
           <span class="muted"><Icon name="timer" size={16} /> {lobby.format}</span>
         </div>
       </div>
     </div>
+    {#if rankingAvailable}
+      <RankingPanel
+        bind:open={boardOpen}
+        board={gameBoard(lang, lobby.id, level)}
+        subtitle="{lobby.name}, nivel {levelName(level)}"
+      />
+    {/if}
   {:else}
     <div class="hub">
       <header class="head">

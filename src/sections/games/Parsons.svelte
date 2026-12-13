@@ -143,6 +143,8 @@
 </script>
 
 <GameShell
+  {lang}
+  game="parsons"
   title="Ordena el código"
   icon="puzzle-piece"
   {level}

@@ -137,6 +137,8 @@
 <svelte:window onkeydown={onkey} />
 
 <GameShell
+  {lang}
+  game="fill"
   title="Completa"
   icon="pencil-simple"
   {level}

@@ -227,6 +227,11 @@ El número de la carpeta solo ordena la lista: el identificador no lo incluye, a
 renumerar para intercalar otro sin perder los récords. Un desafío puede tener los ejercicios que haga falta;
 con más de cuatro, sus pestañas muestran el número y solo la abierta muestra el título.
 
+Cada desafío y cada nivel de juego tiene su tablero en el ranking, con límites calculados desde el
+contenido. Después de agregar o quitar desafíos, ejercicios de un desafío o rondas de un juego, corre
+`npm run ranking:rules` y publica el Worker de nuevo (ver `ranking/README.md`). Si se olvida, `npm test`
+lo avisa.
+
 ## Juegos
 
 Hay siete juegos y cada uno tiene tres niveles que siguen el orden del curso:

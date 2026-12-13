@@ -1,16 +1,28 @@
 <script lang="ts">
   // Common frame for minigames: header with level, clock and score, and the results screen
-  // with a review of the round.
-  import type { Snippet } from 'svelte';
+  // with a review of the round. When you are in the ranking, each round is sent there too.
+  import { untrack, type Snippet } from 'svelte';
   import { scale } from 'svelte/transition';
   import Icon from '$lib/components/Icon.svelte';
   import Star from '$lib/components/Star.svelte';
   import Button from '$lib/components/Button.svelte';
   import type { IconName } from '$lib/icons';
+  import type { LangId } from '$lib/content/types';
+  import RankLine from '$lib/ranking/RankLine.svelte';
+  import {
+    gameBoard,
+    openRun,
+    rankingMessage,
+    rankingOn,
+    submitGame,
+    type Standings,
+  } from '$lib/ranking/ranking.svelte';
   import { clock, levelName } from './logic';
-  import type { GameLevel } from './record';
+  import type { GameId, GameLevel } from './record';
 
   interface Props {
+    lang: LangId;
+    game: GameId;
     title: string;
     icon: IconName;
     level: GameLevel;
@@ -36,6 +48,8 @@
     onrestart: () => void;
   }
   let {
+    lang,
+    game,
     title,
     icon,
     level,
@@ -58,6 +72,34 @@
   }: Props = $props();
 
   const low = $derived(timeLeft !== null && timeLeft <= 10 && !holding);
+
+  const board = $derived(gameBoard(lang, game, level));
+  let run: Promise<string> | null = null;
+  let standing = $state<Standings | null>(null);
+  let rankFailed = $state('');
+
+  // Starting a round opens a run in the ranking; finishing it sends the result.
+  $effect(() => {
+    const done = finished;
+    untrack(() => {
+      if (!done) {
+        standing = null;
+        rankFailed = '';
+        run = rankingOn() ? openRun(board) : null;
+        // A round you leave halfway never sends anything.
+        run?.catch(() => {});
+        return;
+      }
+      const pending = run;
+      run = null;
+      if (!pending || score <= 0) return;
+      const result = { score, ms };
+      pending
+        .then((id) => submitGame(id, result.score, result.ms))
+        .then((s) => (standing = s))
+        .catch((e) => (rankFailed = rankingMessage(e)));
+    });
+  });
 </script>
 
 <div class="shell" data-pip-calm data-pip-hush={!finished || undefined}>
@@ -93,6 +135,7 @@
         <p class="muted">
           En {clock(ms / 1000)} de juego. Tu récord en {levelName(level)}: {Math.max(best, score)}.
         </p>
+        <RankLine {standing} failed={rankFailed} {board} subtitle="{title}, nivel {levelName(level)}" />
         {#if summary}<div class="summary">{@render summary()}</div>{/if}
         <div class="actions">
           <Button variant="primary" size="lg" icon="arrow-clockwise" onclick={onrestart}>

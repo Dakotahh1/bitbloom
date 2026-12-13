@@ -21,7 +21,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "check": "svelte-check --tsconfig ./tsconfig.json --threshold error",
+    "check": "svelte-check --tsconfig ./tsconfig.json --threshold error && tsc -p ranking",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -29,6 +29,7 @@
     "test:watch": "vitest",
     "content:build": "node scripts/content/build.mjs",
     "content:check": "node scripts/content/validate.mjs",
+    "ranking:rules": "node scripts/ranking/rules.mjs",
     "icons": "node scripts/make-icons.mjs"
   },
   "dependencies": {

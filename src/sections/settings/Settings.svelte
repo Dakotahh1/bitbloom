@@ -19,16 +19,27 @@
   import { sfx } from '$lib/ui/audio';
   import { openTour } from '$lib/tour/tour.svelte';
   import type { IconName } from '$lib/icons';
+  import NicknameForm from '$lib/ranking/NicknameForm.svelte';
+  import {
+    leaveRanking,
+    ranking,
+    rankingAvailable,
+    rankingBackup,
+    RankingError,
+    restoreRanking,
+  } from '$lib/ranking/ranking.svelte';
 
-  const GROUPS: { id: string; label: string; icon: IconName }[] = [
+  const ALL_GROUPS: { id: string; label: string; icon: IconName }[] = [
     { id: 'apariencia', label: 'Apariencia', icon: 'palette' },
     { id: 'editor', label: 'Editor', icon: 'code' },
     { id: 'companero', label: 'Compañero', icon: 'plant' },
     { id: 'aprendizaje', label: 'Aprendizaje', icon: 'graduation-cap' },
     { id: 'sonido', label: 'Sonido', icon: 'speaker-high' },
     { id: 'ayuda', label: 'Ayuda', icon: 'question' },
+    { id: 'ranking', label: 'Ranking', icon: 'ranking' },
     { id: 'datos', label: 'Perfil y datos', icon: 'user-circle' },
   ];
+  const GROUPS = ALL_GROUPS.filter((g) => rankingAvailable || g.id !== 'ranking');
 
   const THEMES: { id: ThemeId; name: string; colors: string[] }[] = [
     { id: 'auto', name: 'Automático', colors: ['#17111e', '#ecf2f5', '#ff5c8a'] },
@@ -141,7 +152,7 @@ int main(void) {
   const mb = (n: number) => `${(n / 1024 / 1024).toFixed(n > 1024 * 1024 * 100 ? 0 : 1)} MB`;
 
   function download() {
-    const blob = new Blob([exportProgress()], { type: 'application/json' });
+    const blob = new Blob([exportProgress({ ranking: rankingBackup() })], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = `bitbloom-progreso-${new Date().toISOString().slice(0, 10)}.json`;
@@ -159,7 +170,9 @@ int main(void) {
     const input = e.currentTarget as HTMLInputElement;
     const file = input.files?.[0];
     if (!file) return;
-    const ok = importProgress(await file.text());
+    const text = await file.text();
+    const ok = importProgress(text);
+    if (ok) restoreRanking(JSON.parse(text).ranking);
     toast(
       ok
         ? {
@@ -204,6 +217,40 @@ int main(void) {
   }
 
   const NAMES: Record<string, string> = Object.fromEntries(UNLOCKS.map((u) => [`${u.kind}:${u.id}`, u.name]));
+
+  let confirmLeave = $state(false);
+  let leaving = $state(false);
+  let leaveError = $state('');
+
+  function joined(nickname: string, wasIn: boolean) {
+    toast({
+      title: wasIn ? 'Apodo guardado' : 'Ya estás en el ranking',
+      message: wasIn
+        ? `Ahora apareces como ${nickname}.`
+        : `Tus próximos resultados en juegos y desafíos entran como ${nickname}.`,
+      tone: 'success',
+      icon: 'ranking',
+    });
+  }
+
+  async function leave() {
+    leaving = true;
+    leaveError = '';
+    try {
+      await leaveRanking();
+      confirmLeave = false;
+      toast({
+        title: 'Saliste del ranking',
+        message: 'Tu apodo y tus resultados se borraron del servidor.',
+        tone: 'info',
+        icon: 'sign-out',
+      });
+    } catch (e) {
+      leaveError = e instanceof RankingError ? e.message : 'No se pudo salir del ranking. Prueba más tarde.';
+    } finally {
+      leaving = false;
+    }
+  }
 </script>
 
 <div class="settings">
@@ -572,6 +619,32 @@ int main(void) {
         </div>
       </section>
 
+      {#if rankingAvailable}
+        <section class="card" id="set-ranking">
+          <h2><Icon name="ranking" size={20} /> Ranking</h2>
+          {#if ranking.me}
+            <p class="muted">
+              Participas como <b>{ranking.me.nickname}</b>. Tu mejor resultado en cada nivel de los juegos y
+              en cada desafío entra al ranking de la semana y al histórico.
+            </p>
+            <NicknameForm onsaved={(n) => joined(n, true)} />
+            <div class="danger soft">
+              <div>
+                <strong>Salir del ranking</strong>
+                <p class="muted">Borra tu apodo y tus resultados del servidor. Tu progreso aquí no cambia.</p>
+              </div>
+              <Button variant="ghost" icon="sign-out" onclick={() => (confirmLeave = true)}>Salir</Button>
+            </div>
+          {:else}
+            <p class="muted">
+              Compite con otros estudiantes en los juegos y desafíos. Solo se guardan un apodo y tus mejores
+              resultados, nada más sobre ti.
+            </p>
+            <NicknameForm onsaved={(n) => joined(n, false)} />
+          {/if}
+        </section>
+      {/if}
+
       <section class="card" id="set-datos">
         <h2><Icon name="user-circle" size={20} /> Perfil y datos</h2>
         <label class="text-field">
@@ -579,8 +652,9 @@ int main(void) {
           <input bind:value={settings.profile.name} maxlength="24" placeholder="¿Cómo te llamamos?" />
         </label>
         <p class="hint">
-          Tu progreso vive solo en este navegador: no hay cuentas ni servidores. Exporta un respaldo para
-          pasarlo a otro equipo.
+          Tu progreso vive solo en este navegador, sin cuentas. Exporta un respaldo para pasarlo a otro equipo{ranking.me
+            ? '; incluye tu apodo del ranking'
+            : ''}.
         </p>
         <div class="actions">
           <Button icon="download-simple" onclick={download}>Exportar progreso</Button>
@@ -624,6 +698,15 @@ int main(void) {
     </div>
   </div>
 </div>
+
+<Modal bind:open={confirmLeave} title="¿Salir del ranking?" width="440px">
+  <p>Se borrarán tu apodo y todos tus resultados del ranking. Si vuelves, empiezas desde cero.</p>
+  {#if leaveError}<p class="leave-error" role="alert">{leaveError}</p>{/if}
+  {#snippet footer()}
+    <Button variant="ghost" onclick={() => (confirmLeave = false)}>Cancelar</Button>
+    <Button variant="danger" icon="sign-out" loading={leaving} onclick={leave}>Sí, salir</Button>
+  {/snippet}
+</Modal>
 
 <Modal bind:open={confirmReset} title="¿Reiniciar todo el progreso?" width="440px">
   <p>
@@ -937,6 +1020,10 @@ int main(void) {
   }
   .action-row .muted {
     font-size: var(--text-sm);
+  }
+  .leave-error {
+    margin-top: 8px;
+    color: var(--danger);
   }
   @media (max-width: 860px) {
     .settings {

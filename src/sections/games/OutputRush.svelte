@@ -116,6 +116,8 @@
 <svelte:window onkeydown={onkey} />
 
 <GameShell
+  {lang}
+  game="outputRush"
   title="Predice la salida"
   icon="eye"
   {level}

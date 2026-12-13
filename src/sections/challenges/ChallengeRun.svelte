@@ -61,9 +61,17 @@
     saveRun(lang, run);
   }
 
-  function checked(id: string, pass: boolean) {
-    if (!pass || run.solved.includes(id)) return;
+  function checked(id: string, pass: boolean, compileError: boolean) {
+    if (run.solved.includes(id)) return;
+    if (!pass) {
+      if (!compileError) {
+        run.fails = { ...run.fails, [id]: (run.fails?.[id] ?? 0) + 1 };
+        saveRun(lang, run);
+      }
+      return;
+    }
     run.solved = [...run.solved, id];
+    run.solvedAt = { ...run.solvedAt, [id]: Date.now() - run.startedAt };
     saveRun(lang, run);
     const rest = challenge.exercises.filter((x) => !run.solved.includes(x));
     if (rest.length === 0) say('¡Resolviste todo! Entrega cuando quieras.', 'celebrate', 4, 'moment');
@@ -140,7 +148,7 @@
             {id}
             active={active && run.current === id}
             exam
-            onchecked={(p) => checked(id, p)}
+            onchecked={(p, compileError) => checked(id, p, compileError)}
           />
         </div>
       {/if}

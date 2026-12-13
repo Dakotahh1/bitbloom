@@ -122,6 +122,8 @@
 </script>
 
 <GameShell
+  {lang}
+  game="pairs"
   title="Parejas"
   icon="equals"
   {level}
