@@ -1,12 +1,12 @@
 <script lang="ts">
   // A challenge in progress: one tab per exercise, a wall-clock countdown and exam mode
   // (no hints, no solutions). Workspaces stay mounted, so switching exercises loses nothing.
-  import { onDestroy } from 'svelte';
+  import { onDestroy, onMount } from 'svelte';
   import Button from '$lib/components/Button.svelte';
   import Icon from '$lib/components/Icon.svelte';
   import Modal from '$lib/components/Modal.svelte';
   import type { ChallengeMeta, ExerciseMeta, LangId } from '$lib/content/types';
-  import { say } from '$lib/companion/brain.svelte';
+  import { clearForRound, say } from '$lib/companion/brain.svelte';
   import { sfx } from '$lib/ui/audio';
   import { focusMode } from '$lib/state/focus.svelte';
   import Workspace from '$sections/practice/Workspace.svelte';
@@ -30,6 +30,8 @@
   let warned5 = run.deadline - Date.now() <= 5 * 60_000;
   let warned1 = run.deadline - Date.now() <= 60_000;
   let ended = false;
+
+  onMount(clearForRound);
 
   const left = $derived(run.deadline - now);
   const total = $derived(challenge.timeLimitMin * 60_000);

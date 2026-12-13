@@ -9,6 +9,7 @@
   import type { IconName } from '$lib/icons';
   import type { LangId } from '$lib/content/types';
   import RankLine from '$lib/ranking/RankLine.svelte';
+  import { clearForRound } from '$lib/companion/brain.svelte';
   import {
     gameBoard,
     openRun,
@@ -77,6 +78,11 @@
   let run: Promise<string> | null = null;
   let standing = $state<Standings | null>(null);
   let rankFailed = $state('');
+
+  // A new round clears Pip's bubble off the board.
+  $effect(() => {
+    if (!finished) untrack(clearForRound);
+  });
 
   // Starting a round opens a run in the ranking; finishing it sends the result.
   $effect(() => {
