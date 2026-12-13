@@ -92,6 +92,13 @@
     position: relative;
     flex: none;
     --stroke: #0b1015;
+    --empty: var(--surface-3);
+  }
+  /* On dark themes the outline is darker than the page, so empty petals need a lighter fill to read. */
+  :global([data-theme='noche']) .bloom,
+  :global([data-theme='neon']) .bloom,
+  :global([data-theme='bosque']) .bloom {
+    --empty: var(--line-strong);
   }
 
   svg {
@@ -99,13 +106,13 @@
   }
 
   .deep {
-    fill: var(--surface-3);
+    fill: var(--empty);
   }
   .deep.on {
     fill: var(--c);
   }
   .empty {
-    fill: var(--surface-3);
+    fill: var(--empty);
   }
   .fill {
     fill: var(--c);

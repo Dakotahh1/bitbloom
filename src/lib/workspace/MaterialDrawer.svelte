@@ -100,7 +100,7 @@
     <div class="body" bind:this={body}>
       {#if query.trim().length > 1}
         {#if !all}
-          <p class="muted">Buscando...</p>
+          <p class="muted">Buscando…</p>
         {:else if results.length === 0}
           <p class="muted">No hay lecciones con "{query}".</p>
         {:else}
@@ -109,7 +109,7 @@
               <li>
                 <button onclick={() => show(r.lesson)}>
                   <strong>{r.lesson.title}</strong>
-                  <span>...{r.snippet}...</span>
+                  <span>…{r.snippet}…</span>
                 </button>
               </li>
             {/each}

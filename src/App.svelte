@@ -116,7 +116,7 @@
   }
 
   .splash-word {
-    font: 900 1.7rem / 1 var(--font-display);
+    font: 900 1.7rem / 1 var(--font-brand);
     letter-spacing: -0.035em;
     animation: word-in 500ms var(--ease-spring) 250ms both;
   }

@@ -1,7 +1,6 @@
 <script lang="ts">
   // Course overview: modules as a path, topics as cards with reading and practice progress.
   import Icon from '$lib/components/Icon.svelte';
-  import Bloom from '$lib/components/Bloom.svelte';
   import Ticket from '$lib/components/Ticket.svelte';
   import type { CourseIndex, LangId, TopicMeta } from '$lib/content/types';
   import { moduleColor } from '$lib/content/labels';
@@ -47,27 +46,18 @@
     return { lessons, lessonsRead, topics: topics.length };
   });
 
-  const STATE_LABEL = { nuevo: 'Nuevo', curso: 'En curso', completo: 'Completado' } as const;
+  const STATE_LABEL = { curso: 'En curso', completo: 'Completado' } as const;
 </script>
 
 <div class="map">
   <header class="head">
-    <div>
-      <h1>{course.course}</h1>
-      <p class="muted">
-        {totals.topics} temas en orden. Cada lección trae ejemplos que puedes editar y ejecutar sin salir de la
-        página.
-      </p>
-    </div>
-    <div class="overall">
-      <Bloom
-        value={totals.lessonsRead}
-        max={Math.max(1, totals.lessons)}
-        size={76}
-        label="Lecciones leídas"
-      />
-      <span><strong>{totals.lessonsRead}</strong> de {totals.lessons} lecciones leídas</span>
-    </div>
+    <h1>{course.course}</h1>
+    <p class="muted">
+      {totals.topics} temas, en orden.
+      {totals.lessonsRead > 0
+        ? `Llevas ${totals.lessonsRead} de ${totals.lessons} lecciones.`
+        : 'Cada lección trae ejemplos que puedes editar y ejecutar.'}
+    </p>
   </header>
 
   {#if resume}
@@ -88,10 +78,7 @@
       <li class="module {moduleColor(mi)}">
         <div class="module-head">
           <span class="petal num">{mi + 1}</span>
-          <div>
-            <h2>{m.title}</h2>
-            {#if m.summary}<p class="muted">{m.summary}</p>{/if}
-          </div>
+          <h2 title={m.summary}>{m.title}</h2>
           <span class="mprog">{mt} de {mtotal}</span>
         </div>
         <div class="topics">
@@ -102,22 +89,24 @@
               <span class="tbody">
                 <span class="trow">
                   <span class="ttitle">{t.title}</span>
-                  <span class="badge {s.state}">
-                    {#if s.state === 'completo'}<Icon name="check" size={12} />{/if}
-                    {STATE_LABEL[s.state]}
-                  </span>
+                  {#if s.state !== 'nuevo'}
+                    <span class="badge {s.state}">
+                      {#if s.state === 'completo'}<Icon name="check" size={12} />{/if}
+                      {STATE_LABEL[s.state]}
+                    </span>
+                  {/if}
                 </span>
                 <span class="tsum">{t.summary}</span>
                 <span class="tmeta">
-                  <span>
-                    <Icon name="book-open-text" size={14} />
-                    {s.lessonsRead} de {t.lessons.length} lecciones
+                  {t.lessons.length}
+                  {t.lessons.length === 1 ? 'lección' : 'lecciones'} y {t.exercises.length}
+                  {t.exercises.length === 1 ? 'ejercicio' : 'ejercicios'}
+                </span>
+                {#if s.state === 'curso'}
+                  <span class="bar">
+                    <span style="width: {s.total ? (s.done / s.total) * 100 : 0}%"></span>
                   </span>
-                  <span><Icon name="code" size={14} /> {s.solved} de {t.exercises.length} ejercicios</span>
-                </span>
-                <span class="bar">
-                  <span style="width: {s.total ? (s.done / s.total) * 100 : 0}%"></span>
-                </span>
+                {/if}
               </span>
             </button>
           {/each}
@@ -136,36 +125,13 @@
     gap: var(--sp-6);
   }
   .head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: var(--sp-6);
-    flex-wrap: wrap;
+    display: grid;
+    gap: 6px;
   }
   h1 {
     font-size: var(--text-4xl);
-    font-weight: 900;
-    letter-spacing: -0.025em;
-    margin-bottom: 6px;
-  }
-  .head .muted {
-    max-width: 60ch;
-  }
-  .overall {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: var(--ink-2);
-    font-size: var(--text-sm);
-  }
-  .overall span {
-    max-width: 12ch;
-    line-height: 1.25;
-  }
-  .overall strong {
-    display: block;
-    font: 900 var(--text-2xl) / 1 var(--font-display);
-    color: var(--ink);
+    font-weight: 800;
+    letter-spacing: -0.02em;
   }
 
   .modules {
@@ -182,16 +148,14 @@
     margin-bottom: 14px;
   }
   .num {
-    width: 52px;
-    height: 52px;
-    font: 900 var(--text-xl) / 1 var(--font-display);
-  }
-  .module-head > div {
-    flex: 1;
+    width: 44px;
+    height: 44px;
+    font: 800 var(--text-lg) / 1 var(--font-display);
   }
   h2 {
+    flex: 1;
     font-size: var(--text-2xl);
-    font-weight: 850;
+    font-weight: 800;
   }
   .mprog {
     font: 800 var(--text-sm) / 1 var(--font-display);
@@ -250,6 +214,8 @@
     display: grid;
     gap: 6px;
     min-width: 0;
+    /* Cards in a row share one height; the rows must not stretch or a clamped summary shows its next line. */
+    align-content: start;
   }
   .trow {
     display: flex;
@@ -284,19 +250,16 @@
   .tsum {
     font-size: var(--text-sm);
     color: var(--ink-2);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
   }
   .tmeta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 14px;
     font-size: var(--text-xs);
     font-weight: 600;
     color: var(--ink-3);
-  }
-  .tmeta span {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
   }
   .bar {
     height: 7px;
@@ -318,9 +281,6 @@
     }
     .module-head {
       flex-wrap: wrap;
-    }
-    .mprog {
-      margin-left: 68px;
     }
     h1 {
       font-size: var(--text-3xl);

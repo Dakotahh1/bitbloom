@@ -78,6 +78,19 @@ button:disabled {
   cursor: not-allowed;
 }
 
+/* No double-tap zoom delay on anything you tap. */
+a,
+button,
+input,
+select,
+label,
+summary,
+[role='button'],
+[role='tab'],
+[role='menuitem'] {
+  touch-action: manipulation;
+}
+
 code,
 kbd,
 pre,

@@ -66,7 +66,7 @@
             <span class="badge ghost">{s.badge}</span>{s.name}
           </span>
         {/each}
-        <span class="soon-item more">y más lenguajes...</span>
+        <span class="soon-item more">y más lenguajes…</span>
       </div>
     </div>
   {/if}

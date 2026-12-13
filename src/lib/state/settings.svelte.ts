@@ -1,7 +1,7 @@
 import { lsGet, lsSet, plain } from './persist';
 
 export type ThemeId = 'auto' | 'noche' | 'dia' | 'contraste' | 'neon' | 'bosque';
-export type CodeFont = 'recursive' | 'casual' | 'monocraft' | 'system';
+export type CodeFont = 'atkinson' | 'recursive' | 'casual' | 'monocraft' | 'system';
 export type Personality = 'tranquilo' | 'entusiasta' | 'bromista';
 /**
  * When Pip talks without being asked: never ('nunca'), only for things that matter
@@ -63,11 +63,11 @@ export const defaultSettings = (): Settings => ({
   uiScale: 1,
   density: 'comfortable',
   motion: 'auto',
-  texture: true,
+  texture: false,
   sound: true,
   volume: 0.7,
   editor: {
-    font: 'recursive',
+    font: 'atkinson',
     fontSize: 15,
     lineHeight: 1.6,
     tabSize: 4,
@@ -123,12 +123,18 @@ function merge(base: Settings, saved: Partial<Settings> | null): Settings {
   if ((saved.version ?? 1) < 2) {
     const old = String(saved.companion?.chattiness ?? 'normal');
     s.companion.chattiness = old === 'mucho' ? 'normal' : 'poco';
+    // Recursive Mono was the default code font: move people on the old default to the new one.
+    if (saved.editor?.font === 'recursive') s.editor.font = 'atkinson';
+    // The dotted background was on by default and people found the screens too busy.
+    s.texture = false;
   }
   if (!['nunca', 'poco', 'normal'].includes(s.companion.chattiness)) s.companion.chattiness = 'poco';
   // Early builds stored the daily goal in exercises; it is XP now.
   if (s.learning.dailyGoal < 10) s.learning.dailyGoal = base.learning.dailyGoal;
-  // JetBrains Mono was the code font until 1.1; Recursive Mono replaced it.
-  if (!['recursive', 'casual', 'monocraft', 'system'].includes(s.editor.font)) s.editor.font = 'recursive';
+  // JetBrains Mono was the code font in 1.0 and Recursive Mono in 1.1; the default is Atkinson
+  // Hyperlegible Mono now, and Recursive stays as a choice.
+  if (!['atkinson', 'recursive', 'casual', 'monocraft', 'system'].includes(s.editor.font))
+    s.editor.font = 'atkinson';
   if (!['tranquilo', 'entusiasta', 'bromista'].includes(s.companion.personality))
     s.companion.personality = 'entusiasta';
   return s;
@@ -139,6 +145,7 @@ export const settings = $state<Settings>(
 );
 
 const CODE_FONTS: Record<CodeFont, string> = {
+  atkinson: "'Atkinson Hyperlegible Mono', 'Cascadia Code', ui-monospace, monospace",
   recursive: "'Recursive Mono', 'Cascadia Code', ui-monospace, monospace",
   casual: "'Recursive Mono Casual', 'Recursive Mono', ui-monospace, monospace",
   monocraft: "'Monocraft', 'Recursive Mono', monospace",

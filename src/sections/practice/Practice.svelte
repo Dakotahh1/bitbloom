@@ -54,7 +54,7 @@
     {#if error}
       <p class="msg">No se pudo cargar el curso. Recarga la página.</p>
     {:else if !course}
-      <p class="msg">Cargando...</p>
+      <p class="msg">Cargando…</p>
     {:else}
       <div class="view scroll-area" hidden={p.active !== null}>
         <ExerciseBrowser {lang} {course} />

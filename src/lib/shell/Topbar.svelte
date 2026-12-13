@@ -55,30 +55,34 @@
       class="stat goal"
       class:done={goalDone}
       onclick={() => go('progreso')}
-      title="Meta diaria: {todayXp} de {goal} XP"
+      title="Meta de hoy: {todayXp} de {goal} XP"
+      aria-label="Meta de hoy: {Math.min(todayXp, goal)} de {goal} XP. Ver progreso"
     >
-      <Bloom value={todayXp} max={goal} size={38} label="Meta de hoy">
-        {#if goalDone}<Icon name="check" size={12} />{/if}
+      <Bloom value={todayXp} max={goal} size={30} label="Meta de hoy">
+        {#if goalDone}<Icon name="check" size={11} />{/if}
       </Bloom>
-      <span class="txt"><b>{Math.min(todayXp, goal)} de {goal}</b><small>XP de hoy</small></span>
+      <b class="num">{Math.min(todayXp, goal)}<small>/{goal}</small></b>
     </button>
 
     <button
       class="stat streak"
       class:alive={streak > 0}
       onclick={() => go('progreso')}
-      title="Racha de días cumpliendo la meta"
+      title="Racha: {streak} {streak === 1 ? 'día' : 'días'} cumpliendo la meta"
+      aria-label="Racha de {streak} {streak === 1 ? 'día' : 'días'}. Ver progreso"
     >
-      <span class="flame"><Icon name="fire" size={20} /></span>
-      <span class="txt"><b>{streak}</b><small>{streak === 1 ? 'día' : 'días'}</small></span>
+      <span class="flame"><Icon name="fire" size={17} /></span>
+      <b class="num">{streak}</b>
     </button>
 
-    <button class="stat level" onclick={() => go('progreso')} title="Nivel {lvl.level}, etapa {stage.name}">
+    <button
+      class="stat level"
+      onclick={() => go('progreso')}
+      title="Nivel {lvl.level}, {stage.name}: {Math.round(lvl.progress * 100)}% para el siguiente"
+      aria-label="Nivel {lvl.level}, etapa {stage.name}. Ver progreso"
+      style:--p={lvl.progress}
+    >
       <span class="lvl-badge">{lvl.level}</span>
-      <span class="txt">
-        <b>{stage.name}</b>
-        <span class="bar"><span style:width="{Math.round(lvl.progress * 100)}%"></span></span>
-      </span>
     </button>
   </div>
 </header>
@@ -134,15 +138,15 @@
   .stats {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
   }
 
   .stat {
     display: flex;
     align-items: center;
-    gap: 9px;
-    height: 46px;
-    padding: 0 14px 0 5px;
+    gap: 7px;
+    height: 40px;
+    padding: 0 12px 0 5px;
     border-radius: var(--r-pill);
     background: var(--surface-1);
     color: var(--ink);
@@ -166,21 +170,14 @@
     box-shadow: inset 0 0 0 var(--bw) var(--line-strong);
   }
 
-  .txt {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    line-height: 1.05;
+  .num {
+    font: 800 var(--text-md) / 1 var(--font-display);
+    font-variant-numeric: tabular-nums;
   }
 
-  .txt b {
-    font-family: var(--font-display);
-    font-size: var(--text-md);
-    font-weight: 800;
-  }
-
-  .txt small {
-    font-size: var(--text-2xs);
+  .num small {
+    font-size: var(--text-xs);
+    font-weight: 700;
     color: var(--ink-3);
   }
 
@@ -191,8 +188,8 @@
   .flame {
     display: grid;
     place-items: center;
-    width: 36px;
-    height: 36px;
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
     color: var(--ink-3);
     background: var(--surface-3);
@@ -204,74 +201,33 @@
     box-shadow: inset 0 -3px 0 var(--tangerine-deep);
   }
 
-  .streak.alive .flame :global(svg) {
-    animation: flicker 2.4s ease-in-out infinite;
-  }
-
-  @keyframes flicker {
-    0%,
-    100% {
-      transform: scale(1) rotate(0);
-    }
-    40% {
-      transform: scale(1.1) rotate(-5deg);
-    }
-    70% {
-      transform: scale(0.96) rotate(4deg);
-    }
+  /* The level number inside a ring that fills up with the XP to the next level. */
+  .level {
+    padding: 0 5px;
   }
 
   .lvl-badge {
     display: grid;
     place-items: center;
-    width: 36px;
-    height: 36px;
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
-    background: var(--lime);
+    background:
+      radial-gradient(closest-side, var(--lime) 74%, transparent 76%),
+      conic-gradient(var(--lime-deep) calc(var(--p) * 1turn), var(--surface-3) 0);
     color: var(--lime-ink);
-    font-family: var(--font-display);
-    font-weight: 900;
-    box-shadow: inset 0 -3px 0 var(--lime-deep);
-  }
-
-  .bar {
-    display: block;
-    width: 74px;
-    height: 6px;
-    margin-top: 5px;
-    border-radius: 6px;
-    background: var(--surface-3);
-    overflow: hidden;
-  }
-
-  .bar span {
-    display: block;
-    height: 100%;
-    background: var(--lime);
-    border-radius: inherit;
-    transition: width var(--dur-4) var(--ease-spring);
-  }
-
-  :global([data-theme='dia']) .bar span {
-    background: var(--lime-deep);
-  }
-
-  @media (max-width: 980px) {
-    .txt small,
-    .goal .txt {
-      display: none;
-    }
+    font: 800 var(--text-sm) / 1 var(--font-display);
   }
 
   @media (max-width: 760px) {
     .topbar {
       padding: 0 var(--sp-4);
     }
-    .level .txt {
-      display: none;
-    }
     .title {
       font-size: var(--text-xl);
+    }
+    .num small {
+      display: none;
     }
   }
 </style>

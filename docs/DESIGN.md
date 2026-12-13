@@ -22,23 +22,33 @@ que un tema nuevo es solo un bloque de CSS.
 5. **Movimiento con propósito.** Las animaciones explican qué cambió o celebran algo, y se pueden reducir
    o apagar.
 6. **Sin emojis.** Los íconos son de Phosphor, siempre en el mismo grosor.
+7. **Menos en pantalla.** Cada sección abre con su título, una línea y lo que conviene hacer ahora. Los
+   números viven en Progreso, los filtros poco usados aparecen cuando se piden y las etiquetas de estado
+   solo salen cuando dicen algo ("En curso", no "Nuevo" en todas partes).
 
 ## Tipografía
 
-Una sola familia, [Recursive](https://github.com/arrowtype/recursive) (SIL OFL 1.1), en tres voces:
+Dos familias con licencia SIL OFL 1.1, servidas desde el propio sitio:
 
-| Uso               | Estilo                | Por qué                                                                                   |
-| ----------------- | --------------------- | ----------------------------------------------------------------------------------------- |
-| Títulos y números | Recursive Casual      | Trazo redondeado y algo manual, que le da a la app una voz cálida y reconocible.          |
-| Texto             | Recursive Linear      | La versión sobria de la misma familia, cómoda en lecturas largas.                          |
-| Código            | Recursive Mono        | Comparte proporciones con el resto, así que el código no se siente pegado desde otra app. |
-| Código, opcional  | Recursive Mono Casual | La opción "A mano" del editor.                                                             |
-| Código, opcional  | Monocraft             | Fuente pixelada para quien prefiera un aire de videojuego.                                 |
+| Uso                      | Fuente                     | Por qué                                                                |
+| ------------------------ | -------------------------- | ---------------------------------------------------------------------- |
+| Títulos, texto y números | Atkinson Hyperlegible Next | Ninguna letra se confunde con otra: la I, la l y el 1 son distintas.   |
+| Código                   | Atkinson Hyperlegible Mono | La misma idea en ancho fijo, donde `l` contra `1` importa todavía más. |
+| Código, opcional         | Recursive Mono             | Más estrecha y con más carácter, para quien la prefiera.               |
+| Código, opcional         | Recursive Mono Casual      | La opción "A mano" del editor.                                         |
+| Código, opcional         | Monocraft                  | Fuente pixelada para quien prefiera un aire de videojuego.             |
 
-`scripts/fonts/build-recursive.py` fija los ejes de estilo de la fuente variable y conserva solo el peso,
-así que los cuatro archivos pesan unos 280 KB en total y se sirven desde el propio sitio. Las ligaduras del
-editor vienen apagadas para que quien empieza vea `!=` y no `≠`. Toda la interfaz se puede agrandar o
-achicar desde Ajustes.
+[Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/) es del Braille Institute, que la
+diseñó para lectores con baja visión. Antes toda la interfaz usaba Recursive; a quienes probaron la app la
+letra les pareció mejorable, y Atkinson se lee con menos esfuerzo en pantallas chicas. El nombre
+"bitbloom" del logo se sigue escribiendo con Recursive Casual en peso 900, recortada a las siete letras
+que usa, así que ese archivo pesa menos de 2 KB.
+
+`scripts/fonts/build-fonts.py` copia Atkinson (solo caracteres latinos, peso variable de 200 a 800) desde
+los paquetes de Fontsource y prepara Recursive: fija sus ejes de estilo, conserva el peso y genera el
+recorte del logo. La fuente del texto y la del logo se precargan para que la primera pantalla no cambie de
+letra mientras carga. Las ligaduras del editor vienen apagadas para que quien empieza vea `!=` y no `≠`.
+Toda la interfaz se puede agrandar o achicar desde Ajustes.
 
 ## Color
 
@@ -72,8 +82,8 @@ de carga) el acento es rosa.
 | **Neón**      | Morado eléctrico con rosados.                                              | Se desbloquea en el nivel 5                |
 | **Bosque**    | Verdes tranquilos para sesiones largas.                                    | Logro Jardinero (10 ejercicios resueltos) |
 
-La opción "Según el sistema" alterna entre Noche y Día según la preferencia del equipo. El fondo lleva una
-trama de pétalos pequeños y suaves que se puede apagar.
+La opción "Según el sistema" alterna entre Noche y Día según la preferencia del equipo. El fondo es liso
+por defecto; la trama de pétalos pequeños se puede encender en Ajustes.
 
 ### Contraste
 
@@ -110,7 +120,7 @@ Los números de línea también superan 4,5:1.
 
 | Componente   | Qué hace                                                                                  |
 | ------------ | ----------------------------------------------------------------------------------------- |
-| `Bloom`      | Una flor de cinco pétalos que se llena pétalo a pétalo. Mide la meta del día y las lecciones. |
+| `Bloom`      | Una flor de cinco pétalos que se llena pétalo a pétalo. Mide la meta del día.             |
 | `Ticket`     | La tarjeta para retomar algo: ícono en un pétalo, qué es, título y un botón redondo de jugar. |
 | `Difficulty` | De una a tres hojas en lima, sol o rosa.                                                   |
 | `Star`       | Estrella rellena con borde más oscuro, legible en los dos temas.                           |
