@@ -21,6 +21,9 @@ Todos los cambios relevantes del proyecto se registran aquí. El formato sigue
   respuesta correcta y su explicación.
 - Más rondas en los juegos que ya existían, por lenguaje: 13 más en Predice la salida, 15 en Caza el bug,
   9 programas en Ordena el código y uno en Teclado veloz.
+- Cinco desafíos nuevos de Python, todos de 90 minutos: el Control 3, una forma B de cada certamen y un
+  certamen global con seis preguntas de todo el curso. Traen 18 ejercicios nuevos, como validar tarjetas con
+  el algoritmo de Luhn, la constante de Kaprekar, una sopa de letras o comparar dos formas de contar votos.
 
 ### Cambiado
 
@@ -32,6 +35,7 @@ Todos los cambios relevantes del proyecto se registran aquí. El formato sigue
 - La sala de juegos agrupa los juegos por lo que se practica y cada uno abre una antesala con sus reglas,
   los niveles y el récord de cada nivel.
 - Los botones ya no terminan en una flecha.
+- En un desafío con más de cuatro ejercicios, las pestañas muestran solo el número y la abierta, el título.
 - Las pistas sobre un error ya no interrumpen: aparece una ampolleta junto a Pip y la pista queda en su menú.
 - La versión pequeña de Pip pasea, se deja tomar y celebra igual que la normal.
 - La letra de la interfaz y del código pasa a ser Atkinson Hyperlegible, pensada para que ninguna letra se

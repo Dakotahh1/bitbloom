@@ -223,6 +223,10 @@ difficulty: media
 Sus ejercicios van en `ejercicios/` con el mismo formato de siempre, y su identificador empieza con
 `desafio-` (por ejemplo, `desafio-certamen-1/coseno`).
 
+El número de la carpeta solo ordena la lista: el identificador no lo incluye, así que un desafío se puede
+renumerar para intercalar otro sin perder los récords. Un desafío puede tener los ejercicios que haga falta;
+con más de cuatro, sus pestañas muestran el número y solo la abierta muestra el título.
+
 ## Juegos
 
 Hay siete juegos y cada uno tiene tres niveles que siguen el orden del curso:
