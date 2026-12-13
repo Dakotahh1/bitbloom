@@ -109,6 +109,8 @@
 </script>
 
 <GameShell
+  {lang}
+  game="bugHunt"
   title="Caza el bug"
   icon="bug"
   {level}

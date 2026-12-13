@@ -60,6 +60,8 @@ import i_copy from '@phosphor-icons/core/assets/bold/copy-bold.svg?raw';
 import i_confetti from '@phosphor-icons/core/assets/bold/confetti-bold.svg?raw';
 import i_medal from '@phosphor-icons/core/assets/bold/medal-bold.svg?raw';
 import i_crown from '@phosphor-icons/core/assets/bold/crown-bold.svg?raw';
+import i_ranking from '@phosphor-icons/core/assets/bold/ranking-bold.svg?raw';
+import i_sign_out from '@phosphor-icons/core/assets/bold/sign-out-bold.svg?raw';
 import i_target from '@phosphor-icons/core/assets/bold/target-bold.svg?raw';
 import i_bug from '@phosphor-icons/core/assets/bold/bug-bold.svg?raw';
 import i_puzzle_piece from '@phosphor-icons/core/assets/bold/puzzle-piece-bold.svg?raw';
@@ -220,6 +222,8 @@ export const icons = {
   confetti: i_confetti,
   medal: i_medal,
   crown: i_crown,
+  ranking: i_ranking,
+  'sign-out': i_sign_out,
   target: i_target,
   bug: i_bug,
   'puzzle-piece': i_puzzle_piece,

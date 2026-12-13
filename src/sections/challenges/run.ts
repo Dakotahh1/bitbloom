@@ -9,6 +9,14 @@ export interface ChallengeRunState {
   deadline: number;
   solved: string[];
   current: string;
+  /** When each exercise was solved, in ms since the start. */
+  solvedAt?: Record<string, number>;
+  /** Failed checks per exercise. A program that does not compile does not count. */
+  fails?: Record<string, number>;
+  /** The ranking run that will carry the result, when you are in the ranking. */
+  rankRun?: string;
+  /** Why the ranking run could not open. */
+  rankError?: string;
 }
 
 export interface ChallengeResult {
@@ -30,6 +38,21 @@ export function loadRun(lang: LangId): ChallengeRunState | null {
 
 export function saveRun(lang: LangId, run: ChallengeRunState | null) {
   lsSet(key(lang), run);
+}
+
+/**
+ * What the ranking needs, ICPC style: for each solved exercise, in challenge order, when it was
+ * solved and how many checks failed before. Failed checks on unsolved exercises cost nothing.
+ */
+export function rankResult(
+  run: ChallengeRunState,
+  exercises: string[],
+): { solvedAt: number[]; fails: number[] } {
+  const solved = exercises.filter((id) => run.solved.includes(id));
+  return {
+    solvedAt: solved.map((id) => run.solvedAt?.[id] ?? run.deadline - run.startedAt),
+    fails: solved.map((id) => run.fails?.[id] ?? 0),
+  };
 }
 
 /** 3 stars: everything solved. 2: at least 60 %. 1: at least one exercise. */

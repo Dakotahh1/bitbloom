@@ -14,10 +14,22 @@
   import { progress } from '$lib/state/progress.svelte';
   import { languages } from '$lib/languages/registry';
   import { sfx } from '$lib/ui/audio';
+  import RankLine from '$lib/ranking/RankLine.svelte';
+  import RankingPanel from '$lib/ranking/RankingPanel.svelte';
+  import {
+    challengeBoard,
+    openRun,
+    rankingAvailable,
+    rankingMessage,
+    rankingOn,
+    submitChallenge,
+    type Standings,
+  } from '$lib/ranking/ranking.svelte';
   import ChallengeRun from './ChallengeRun.svelte';
   import {
     formatClock,
     loadRun,
+    rankResult,
     saveRun,
     starsFor,
     type ChallengeResult,
@@ -45,6 +57,11 @@
   let run = $state<ChallengeRunState | null>(loadRun(lang));
   let pending = $state<ChallengeMeta | null>(null);
   let result = $state<ChallengeResult | null>(null);
+  let standing = $state<Standings | null>(null);
+  let rankFailed = $state('');
+  /** The challenge whose ranking is open. */
+  let boardOf = $state<ChallengeMeta | null>(null);
+  let boardOpen = $state(false);
 
   $effect(() => {
     loadCourse(lang).then((i) => (index = i));
@@ -57,6 +74,9 @@
     ),
   );
   const records = $derived(progress.langs[lang].challenges);
+  const resultMeta = $derived(
+    result && index ? index.challenges.find((c) => c.id === result!.id) : undefined,
+  );
 
   // The closest control or exam in the agenda for this language, if any is coming.
   const upcoming = $derived.by(() => {
@@ -89,6 +109,38 @@
     pending = null;
     result = null;
     sfx('start');
+    if (rankingOn()) {
+      const started = run;
+      openRun(challengeBoard(lang, c.id))
+        .then(
+          (id) => (started.rankRun = id),
+          (e) => (started.rankError = rankingMessage(e)),
+        )
+        .then(() => {
+          if (run === started) saveRun(lang, run);
+        });
+    }
+  }
+
+  // Sends a finished run to the ranking, when it opened one there.
+  function sendToRanking(r: ChallengeRunState, exercises: string[], solved: number) {
+    standing = null;
+    rankFailed = '';
+    if (solved === 0) return;
+    if (r.rankError) {
+      rankFailed = r.rankError;
+      return;
+    }
+    if (!r.rankRun) return;
+    const { solvedAt, fails } = rankResult(r, exercises);
+    submitChallenge(r.rankRun, solvedAt, fails)
+      .then((s) => (standing = s))
+      .catch((e) => (rankFailed = rankingMessage(e)));
+  }
+
+  function showBoard(c: ChallengeMeta) {
+    boardOf = c;
+    boardOpen = true;
   }
 
   function finish(timedOut: boolean) {
@@ -124,6 +176,7 @@
       })),
     };
     emit('challenge:finished', { id: challenge.id, lang, solved, total, stars });
+    sendToRanking($state.snapshot(run), challenge.exercises, solved);
     run = null;
     saveRun(lang, null);
     nav.worlds[lang].challenges.active = null;
@@ -176,6 +229,13 @@
               tu mejor resultado
             </strong>{/if}.
         </p>
+        <RankLine
+          {standing}
+          failed={rankFailed}
+          board={challengeBoard(lang, result.id)}
+          subtitle={resultMeta ? modalTitle(resultMeta) : ''}
+          exercises={result.total}
+        />
         <ul class="ex-list">
           {#each result.exercises as e (e.id)}
             <li class:ok={e.solved}>
@@ -258,9 +318,21 @@
                       Sin intentos todavía
                     {/if}
                   </span>
-                  <Button variant="primary" size="sm" icon="play" onclick={() => (pending = c)}>
-                    {rec ? 'Reintentar' : 'Empezar'}
-                  </Button>
+                  <span class="btns">
+                    {#if rankingAvailable}
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        icon="ranking"
+                        title="Ranking"
+                        aria-label="Ranking de {c.title}"
+                        onclick={() => showBoard(c)}
+                      />
+                    {/if}
+                    <Button variant="primary" size="sm" icon="play" onclick={() => (pending = c)}>
+                      {rec ? 'Reintentar' : 'Empezar'}
+                    </Button>
+                  </span>
                 </div>
               </article>
             {/each}
@@ -270,6 +342,15 @@
     </div>
   {/if}
 </div>
+
+{#if rankingAvailable && boardOf}
+  <RankingPanel
+    bind:open={boardOpen}
+    board={challengeBoard(lang, boardOf.id)}
+    subtitle={modalTitle(boardOf)}
+    exercises={boardOf.exercises.length}
+  />
+{/if}
 
 <Modal
   open={pending !== null}
@@ -449,6 +530,12 @@
     margin-top: auto;
     padding-top: 10px;
     border-top: 1px solid var(--line);
+  }
+  .btns {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
   }
   .small {
     font-size: var(--text-xs);

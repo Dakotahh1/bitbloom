@@ -31,7 +31,8 @@
     active: boolean;
     /** Exam mode (timed challenges): no hints, no solution, no material. */
     exam?: boolean;
-    onchecked?: (passed: boolean) => void;
+    /** After each check. A program that does not compile is not a failed attempt. */
+    onchecked?: (passed: boolean, compileError: boolean) => void;
   }
   let { lang, id, active, exam = false, onchecked }: Props = $props();
 
@@ -223,7 +224,7 @@
       hintsUsed: record.hintsUsed,
       usedPrompts: r.usedPrompts,
     });
-    onchecked?.(r.pass);
+    onchecked?.(r.pass, r.compileError !== null);
   }
 
   function revealHint(i: number) {

@@ -91,6 +91,8 @@
 </script>
 
 <GameShell
+  {lang}
+  game="trace"
   title="Traza"
   icon="path"
   {level}

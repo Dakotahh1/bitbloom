@@ -125,6 +125,8 @@
 </script>
 
 <GameShell
+  {lang}
+  game="typing"
   title="Teclado veloz"
   icon="keyboard"
   {level}
