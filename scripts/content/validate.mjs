@@ -12,6 +12,7 @@ import * as yaml from 'js-yaml';
 import { codeLang, loadCourse, LANGS, runnerOf, splitFrontmatter } from './lib.mjs';
 import { compareOutput, normalize, sameOutput } from '../../src/lib/runtimes/judge-core.js';
 import { runC, compileC } from './run-c.mjs';
+import { cleanJdk, compileJava, jdk, runJavaChecked } from './run-java.mjs';
 import { runPyodide } from './run-pyodide.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
@@ -44,6 +45,7 @@ function runPython(code, input, files) {
 }
 
 async function runOne(lang, code, test) {
+  if (runnerOf(lang) === 'java') return runJavaChecked(code, test.input, test.files);
   if (codeLang(lang) === 'c') {
     const r = await runC(code, test.input, test.files);
     if (r.compileError) return { failed: true, error: r.compileError, stdout: '', files: {} };
@@ -70,6 +72,17 @@ let warnings = 0;
 let checked = 0;
 let filled = 0;
 const t0 = Date.now();
+
+// Java content runs in the browser's engine and on a real JDK, and both must agree. CI installs
+// one; on a machine without it, only the engine is checked.
+const checksJava = !only || only === 'java' || !LANGS.includes(only);
+if (checksJava && !jdk) {
+  if (process.env.CI) {
+    console.error('  FALLA  java: no hay un JDK para comparar (instala uno o define JAVA_HOME)');
+    process.exit(1);
+  }
+  console.warn('  aviso  java: no hay un JDK, así que Java se revisa solo con el motor del navegador');
+}
 
 for (const lang of LANGS) {
   if (only && LANGS.includes(only) && only !== lang) continue;
@@ -198,6 +211,7 @@ async function runGame(lang, code, input = '') {
     return { stdout: r.stdout, failed, error: r.trap?.message ?? r.stderr, warnings: countWarnings(r.diagnostics), diagnostics: r.diagnostics };
   }
   if (runnerOf(lang) === 'pyodide') return { ...(await runPyodide(code, input)), warnings: 0 };
+  if (runnerOf(lang) === 'java') return { ...(await runJavaChecked(code, input)), warnings: 0 };
   return { ...runPython(code, input), warnings: 0 };
 }
 
@@ -214,9 +228,22 @@ const cPairsProgram = (pairs, ctx) =>
     '}',
   ].join('\n');
 const pyPairsProgram = (pairs, ctx) => [...(ctx ? [ctx] : []), ...pairs.map((p) => `print(${p.expr})`)].join('\n');
+// In Java the context is statements of main (declarations the expressions use).
+const javaPairsProgram = (pairs, ctx) =>
+  [
+    'import java.util.*;',
+    '',
+    'public class Main {',
+    '    public static void main(String[] args) {',
+    ...(ctx ? ctx.split('\n').map((l) => `        ${l}`) : []),
+    ...pairs.map((p) => `        System.out.println(${p.expr});`),
+    '    }',
+    '}',
+  ].join('\n');
+const PAIRS_PROGRAM = { c: cPairsProgram, python: pyPairsProgram, java: javaPairsProgram };
 
 async function checkPairs(lang, pairs, where, ctx) {
-  const program = codeLang(lang) === 'c' ? cPairsProgram : pyPairsProgram;
+  const program = PAIRS_PROGRAM[codeLang(lang)];
   const run = (list) => runGame(lang, program(list, ctx));
   const all = await run(pairs);
   if (!all.failed && !all.warnings) {
@@ -237,10 +264,15 @@ async function checkPairs(lang, pairs, where, ctx) {
   }
 }
 
-// Lessons of worlds checked with Pyodide: every runnable snippet runs without errors (unless
+// Lessons of the Pyodide and Java worlds: every runnable snippet runs without errors (unless
 // marked `error`), and an `output` block right after one shows exactly what it prints.
+const lessonRunners = {
+  pyodide: (code, files) => runPyodide(code, '', files),
+  java: (code, files) => runJavaChecked(code, '', files),
+};
 for (const lang of LANGS) {
-  if (runnerOf(lang) !== 'pyodide' || (only && only !== lang && only !== 'lecciones')) continue;
+  const runSnippet = lessonRunners[runnerOf(lang)];
+  if (!runSnippet || (only && only !== lang && only !== 'lecciones')) continue;
   for (const { id, file } of loadCourse(root, lang).lessonFiles) {
     const { body } = splitFrontmatter(readFileSync(file, 'utf8').replace(/\r\n/g, '\n'), file);
     const blocks = [...body.matchAll(/```(\S+)([^\n]*)\n([\s\S]*?)```(?:\n\s*```output\n([\s\S]*?)```)?/g)];
@@ -255,7 +287,7 @@ for (const lang of LANGS) {
       if (!flags.includes('run')) continue;
       const where = `${lang}/${id} (bloque ${n + 1}, ${language})`;
       checked++;
-      const r = await runPyodide(code, '', files);
+      const r = await runSnippet(code, files);
       if (flags.includes('error')) {
         if (!r.failed) fail(where, 'debía terminar con error y terminó bien');
       } else if (r.failed) fail(where, `el ejemplo terminó con error\n${cut(r.error)}`);
@@ -327,6 +359,11 @@ for (const lang of LANGS) {
     if (codeLang(lang) === 'python') {
       const err = syntaxPython(g.code);
       if (err) fail(where, `error de sintaxis\n${err.slice(0, 400)}`);
+    } else if (codeLang(lang) === 'java') {
+      if (/static\s+void\s+main/.test(g.code)) {
+        const c = await compileJava(g.code);
+        if (!c.ok) fail(where, `no compila\n${cut(c.missing ?? c.crash ?? c.diagnostics.map((d) => d.message).join('\n'))}`);
+      }
     } else if (/int main/.test(g.code)) {
       const c = await compileC(g.code);
       if (!c.ok) fail(where, `no compila\n${c.diagnostics.slice(0, 400)}`);
@@ -463,6 +500,7 @@ if (!only || only === 'tour') {
   }
 }
 
+cleanJdk();
 const secs = ((Date.now() - t0) / 1000).toFixed(1);
 console.log(
   `[content] ${checked} tests revisados en ${secs}s, ${failures} fallas, ${warnings} avisos${FILL ? `, ${filled} salidas escritas` : ''}`,
