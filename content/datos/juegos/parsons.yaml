@@ -1,0 +1,147 @@
+# Ordena el código (Python para datos). La sangría es parte de cada pieza.
+# `swap` agrupa líneas (desde 1) que pueden ir en cualquier orden entre sí.
+# level: 1 arreglos de NumPy; 2 Series y DataFrames: elegir, filtrar y ordenar; 3 limpiar, agrupar
+# y combinar tablas.
+
+- level: 1
+  prompt: Ordena el programa para que muestre cuántos días pasaron de 25 grados y la máxima de esos días.
+  code: |
+    import numpy as np
+    t = np.array([22.5, 27.1, 25.4, 19.8, 30.2])
+    calor = t[t > 25]
+    print("Días de calor:", len(calor))
+    print("Máxima:", calor.max())
+  swap: [[4, 5]]
+
+- level: 1
+  prompt: Ordena el programa para que calcule el promedio de cada estudiante en una tabla de notas.
+  code: |
+    import numpy as np
+    notas = np.array([[5.5, 6.0], [4.0, 3.5], [6.8, 7.0]])
+    promedios = notas.mean(axis=1)
+    print(np.round(promedios, 2))
+
+- level: 1
+  prompt: Ordena el programa para que aplique un 10 % de descuento solo a los precios sobre 5000.
+  code: |
+    import numpy as np
+    precios = np.array([3990, 8500, 12000, 4500])
+    caros = precios > 5000
+    precios = np.where(caros, precios * 0.9, precios)
+    print(precios)
+
+- level: 1
+  prompt: Ordena el programa para que muestre el día con más ventas, contando desde 1, y cuánto se vendió.
+  code: |
+    import numpy as np
+    ventas = np.array([120, 95, 140, 160, 152])
+    mejor = ventas.argmax()
+    print("Día", mejor + 1)
+    print("Ventas:", ventas[mejor])
+  swap: [[4, 5]]
+
+- level: 1
+  prompt: Ordena el programa para que convierta temperaturas de Celsius a Fahrenheit sin usar ciclos.
+  code: |
+    import numpy as np
+    celsius = np.array([0, 15, 30, 100])
+    fahrenheit = celsius * 9 / 5 + 32
+    print(fahrenheit)
+
+- level: 2
+  prompt: Ordena el programa para que muestre quiénes aprobaron, de la mejor nota a la peor.
+  code: |
+    import pandas as pd
+    df = pd.DataFrame({"nombre": ["Ana", "Beto", "Caro"], "nota": [5.5, 3.9, 6.2]})
+    aprobados = df[df["nota"] >= 4]
+    aprobados = aprobados.sort_values("nota", ascending=False)
+    print(aprobados["nombre"].tolist())
+
+- level: 2
+  prompt: Ordena el programa para que cuente las personas de cada comuna y cuántas comunas hay.
+  code: |
+    import pandas as pd
+    comunas = pd.Series(["Viña", "Valpo", "Viña", "Quilpué"])
+    conteo = comunas.value_counts()
+    print(conteo)
+    print("Comunas distintas:", comunas.nunique())
+  swap: [[4, 5]]
+
+- level: 2
+  prompt: Ordena el programa para que muestre el producto más caro y su precio.
+  code: |
+    import pandas as pd
+    df = pd.DataFrame({"producto": ["pan", "queso", "leche"], "precio": [1200, 4590, 990]})
+    fila = df["precio"].idxmax()
+    print(df.loc[fila, "producto"])
+    print(df.loc[fila, "precio"])
+  swap: [[4, 5]]
+
+- level: 2
+  prompt: Ordena el programa para que muestre las columnas a y c de las dos primeras filas.
+  code: |
+    import pandas as pd
+    df = pd.DataFrame({"a": [1, 2, 3], "b": [4, 5, 6], "c": [7, 8, 9]})
+    parte = df[["a", "c"]]
+    parte = parte.iloc[:2]
+    print(parte)
+
+- level: 2
+  prompt: Ordena el programa para que muestre las ventas de entre 1000 y 5000 pesos y su total.
+  code: |
+    import pandas as pd
+    ventas = pd.Series([800, 1500, 4200, 7300, 2600])
+    medianas = ventas[ventas.between(1000, 5000)]
+    print(medianas.tolist())
+    print("Total:", medianas.sum())
+  swap: [[4, 5]]
+
+- level: 3
+  prompt: Ordena el programa para que limpie los nombres y cuente cuántas personas distintas hay.
+  code: |
+    import pandas as pd
+    nombres = pd.Series([" Ana", "ana ", "Beto"])
+    nombres = nombres.str.strip()
+    nombres = nombres.str.lower()
+    print(nombres.nunique())
+  swap: [[3, 4]]
+
+- level: 3
+  prompt: Ordena el programa para que rellene las notas que faltan con el promedio de las demás.
+  code: |
+    import pandas as pd
+    notas = pd.Series([5.5, None, 6.1, None])
+    promedio = notas.mean()
+    notas = notas.fillna(promedio)
+    print(notas.tolist())
+
+- level: 3
+  prompt: Ordena el programa para que sume las ventas de cada local y muestre el que más vendió.
+  code: |
+    import pandas as pd
+    ventas = pd.DataFrame({"local": ["A", "B", "A"], "monto": [10, 25, 20]})
+    por_local = ventas.groupby("local")["monto"].sum()
+    print(por_local)
+    print("Mejor:", por_local.idxmax())
+  swap: [[4, 5]]
+
+- level: 3
+  prompt: Ordena el programa para que agregue a cada venta el nombre de su producto.
+  code: |
+    import pandas as pd
+    productos = pd.DataFrame({"codigo": ["P1", "P2"], "nombre": ["pan", "leche"]})
+    ventas = pd.DataFrame({"codigo": ["P2", "P1", "P2"], "unidades": [3, 5, 1]})
+    tabla = ventas.merge(productos, on="codigo", how="left")
+    print(tabla)
+  swap: [[2, 3]]
+
+- level: 3
+  prompt: Ordena el programa para que junte los inscritos de dos meses y cuente cuántas personas distintas hay.
+  code: |
+    import pandas as pd
+    marzo = pd.DataFrame({"rut": [11, 12]})
+    abril = pd.DataFrame({"rut": [12, 13]})
+    todos = pd.concat([marzo, abril], ignore_index=True)
+    todos = todos.drop_duplicates()
+    print(len(todos))
+  swap: [[2, 3]]

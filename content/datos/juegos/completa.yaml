@@ -1,0 +1,373 @@
+# Completa (Python para datos). El programa tiene un hueco {{?}} y debe imprimir `output`.
+# `answer` es el índice (desde 0) de la opción que lo logra. El verificador prueba las cuatro: solo
+# la respuesta puede imprimir `output`; las demás deben imprimir otra cosa o fallar.
+# level: 1 arreglos de NumPy; 2 Series y DataFrames: elegir, filtrar y ordenar; 3 limpiar, agrupar
+# y combinar tablas.
+
+- level: 1
+  code: |
+    import numpy as np
+
+    a = np.array([4, 8, 15, 16])
+    print(a.{{?}}())
+  output: "43"
+  options: ["sum", "mean", "max", "size"]
+  answer: 0
+  explain: sum suma los elementos. size no lleva paréntesis porque es un dato del arreglo y no una función.
+
+- level: 1
+  code: |
+    import numpy as np
+
+    print(np.arange({{?}}))
+  output: "[1 2 3 4]"
+  options: ["1, 5", "4", "1, 4", "5"]
+  answer: 0
+  explain: arange(1, 5) parte en 1 y se detiene antes de 5. arange(4) partiría en 0.
+
+- level: 1
+  code: |
+    import numpy as np
+
+    m = np.array([[1, 2, 3], [4, 5, 6]])
+    print(m{{?}})
+  output: "[2 5]"
+  options: ["[:, 1]", "[1, :]", "[1]", "[:, 2]"]
+  answer: 0
+  explain: "[:, 1] toma todas las filas de la columna 1. [1, :] y [1] son la fila 1 completa."
+
+- level: 1
+  code: |
+    import numpy as np
+
+    notas = np.array([3.5, 6.0, 4.5, 2.0])
+    print(notas[notas {{?}} 4])
+  output: "[6.  4.5]"
+  options: [">", "<", "==", "<="]
+  answer: 0
+  explain: La máscara notas > 4 deja las notas mayores que 4.
+
+- level: 1
+  code: |
+    import numpy as np
+
+    m = np.array([[1, 2], [3, 4]])
+    print(m.sum(axis={{?}}))
+  output: "[3 7]"
+  options: ["1", "0", "None", "-2"]
+  answer: 0
+  explain: Con axis=1 se suma a lo ancho de cada fila, 1 + 2 y 3 + 4. Con axis=0, o -2 que es el mismo eje, se suma cada columna.
+
+- level: 1
+  code: |
+    import numpy as np
+
+    t = np.array([12, 28, 31, 19])
+    print(np.where({{?}}, "calor", "-"))
+  output: "['-' 'calor' 'calor' '-']"
+  options: ["t > 25", "t < 25", "t == 28", "t >= 31"]
+  answer: 0
+  explain: Solo 28 y 31 superan 25, que son la segunda y la tercera posición.
+
+- level: 1
+  code: |
+    import numpy as np
+
+    a = np.array([2.0, np.nan, 6.0])
+    print(np.{{?}}(a))
+  output: "4.0"
+  options: ["nanmean", "mean", "nanmax", "nansum"]
+  answer: 0
+  explain: nanmean promedia sin el valor faltante. mean daría nan.
+
+- level: 1
+  code: |
+    import numpy as np
+
+    a = np.arange(6).reshape({{?}})
+    print(a[0])
+  output: "[0 1 2]"
+  options: ["2, 3", "3, 2", "6, 1", "1, 6"]
+  answer: 0
+  explain: Con dos filas de tres columnas, la primera fila es 0, 1 y 2.
+
+- level: 1
+  code: |
+    import numpy as np
+
+    a = np.array([10, 20, 30])
+    b = a{{?}}
+    b[0] = 0
+    print(a[0])
+  output: "10"
+  options: [".copy()", "[:]", "[0:3]", "[0:]"]
+  answer: 0
+  explain: Un corte mira los mismos datos que el arreglo original, así que cambiarlo cambia a. Solo copy() crea datos nuevos.
+
+- level: 1
+  code: |
+    import numpy as np
+
+    a = np.array([1.234, 5.678])
+    print(np.round(a, {{?}}))
+  output: "[1.2 5.7]"
+  options: ["1", "2", "0", "-1"]
+  answer: 0
+  explain: El segundo argumento de round es la cantidad de decimales.
+
+- level: 1
+  code: |
+    import numpy as np
+
+    a = np.array([3, 1, 2])
+    print(a.{{?}}())
+  output: "[3 4 6]"
+  options: ["cumsum", "sum", "argmax", "max"]
+  answer: 0
+  explain: cumsum entrega la suma acumulada, 3, 3 + 1 y 3 + 1 + 2.
+
+- level: 2
+  code: |
+    import pandas as pd
+
+    s = pd.Series([5, 9, 2], index=["a", "b", "c"])
+    print(s{{?}})
+  output: "9"
+  options: ['["b"]', ".iloc[0]", '["c"]', ".iloc[2]"]
+  answer: 0
+  explain: El 9 tiene la etiqueta b, y está en la posición 1.
+
+- level: 2
+  code: |
+    import pandas as pd
+
+    df = pd.DataFrame({"nombre": ["Ana", "Beto", "Caro"], "nota": [5.5, 3.9, 6.2]})
+    print(df{{?}}.tolist())
+  output: "['Ana', 'Caro']"
+  options: ['[df["nota"] >= 4]["nombre"]', '[df["nota"] < 4]["nombre"]', '["nombre"]', '[df["nota"] > 6]["nombre"]']
+  answer: 0
+  explain: La máscara deja las filas aprobadas y después se elige la columna nombre.
+
+- level: 2
+  code: |
+    import pandas as pd
+
+    s = pd.Series([10, 20, 30, 40])
+    print(s.{{?}}[1:3].tolist())
+  output: "[20, 30, 40]"
+  options: ["loc", "iloc", "index", "head"]
+  answer: 0
+  explain: Con loc, el corte usa etiquetas e incluye la 3. Con iloc se detendría antes de la posición 3.
+
+- level: 2
+  code: |
+    import pandas as pd
+
+    df = pd.DataFrame({"x": [3, 1, 2], "y": ["c", "a", "b"]})
+    print(df.sort_values("x", ascending={{?}})["y"].tolist())
+  output: "['c', 'b', 'a']"
+  options: ["False", "True", "[True]", '"no"']
+  answer: 0
+  explain: ascending=False ordena de mayor a menor, 3, 2 y 1.
+
+- level: 2
+  code: |
+    import pandas as pd
+
+    df = pd.DataFrame({"a": [1, 2], "b": [3, 4]})
+    print(df.{{?}})
+  output: "(2, 2)"
+  options: ["shape", "size", "ndim", "columns"]
+  answer: 0
+  explain: shape entrega (filas, columnas). size sería la cantidad total de celdas.
+
+- level: 2
+  code: |
+    import pandas as pd
+
+    s = pd.Series([4, 8, 15, 16, 23])
+    print(s[(s > 5) {{?}} (s < 16)].tolist())
+  output: "[8, 15]"
+  options: ["&", "|", "and", "or"]
+  answer: 0
+  explain: Con & se cumplen las dos condiciones. and y or no sirven con Series y terminan en error.
+
+- level: 2
+  code: |
+    import pandas as pd
+
+    c = pd.Series(["Viña", "Valpo", "Viña", "Limache"])
+    print(c.{{?}}())
+  output: "3"
+  options: ["nunique", "count", "value_counts", "describe"]
+  answer: 0
+  explain: nunique cuenta los valores distintos. count cuenta todos los que no faltan.
+
+- level: 2
+  code: |
+    import pandas as pd
+
+    df = pd.DataFrame({"p": ["pan", "té", "café", "jugo"], "precio": [1200, 900, 3990, 1490]})
+    print(df.{{?}}(2, "precio")["p"].tolist())
+  output: "['café', 'jugo']"
+  options: ["nlargest", "nsmallest", "head", "tail"]
+  answer: 0
+  explain: nlargest(2, "precio") deja las dos filas más caras. head y tail no reciben una columna.
+
+- level: 2
+  code: |
+    import pandas as pd
+
+    df = pd.DataFrame({"x": [10, 20, 30]}, index=["a", "b", "c"])
+    print(df.{{?}}[1, 0])
+  output: "20"
+  options: ["iloc", "loc", "index", "columns"]
+  answer: 0
+  explain: Las etiquetas son letras, así que la fila 1 y la columna 0 solo existen como posiciones, con iloc.
+
+- level: 2
+  code: |
+    import pandas as pd
+
+    s = pd.Series([2, 5, 8, 11])
+    print(s.between({{?}}).sum())
+  output: "2"
+  options: ["5, 8", "2, 11", "6, 7", "1, 3"]
+  answer: 0
+  explain: between incluye los extremos, así que entre 5 y 8 quedan justo 5 y 8.
+
+- level: 2
+  code: |
+    import pandas as pd
+
+    df = pd.DataFrame({"n": ["Ana", "Beto"], "c": ["Viña", "Valpo"]})
+    print(df[df["c"].{{?}}(["Viña", "Quilpué"])]["n"].tolist())
+  output: "['Ana']"
+  options: ["isin", "between", "str.contains", "str.startswith"]
+  answer: 0
+  explain: isin revisa si cada valor está en la lista. Los métodos de str esperan un texto, no una lista.
+
+- level: 3
+  code: |
+    import pandas as pd
+
+    s = pd.Series([3, None, 5])
+    print(s.{{?}}().tolist())
+  output: "[3.0, 5.0]"
+  options: ["dropna", "isna", "notna", "fillna"]
+  answer: 0
+  explain: dropna quita los valores faltantes. isna y notna entregan True o False por cada fila.
+
+- level: 3
+  code: |
+    import pandas as pd
+
+    s = pd.Series([4.0, None, 8.0])
+    print(s.fillna({{?}}).tolist())
+  output: "[4.0, 6.0, 8.0]"
+  options: ["s.mean()", "0", "s.max()", "s.min()"]
+  answer: 0
+  explain: El promedio de 4 y 8 es 6, y fillna lo pone donde faltaba el valor.
+
+- level: 3
+  code: |
+    import pandas as pd
+
+    edades = pd.Series(["20", "treinta", "41"])
+    print(pd.to_numeric(edades, errors={{?}}).isna().sum())
+  output: "1"
+  options: ['"coerce"', '"raise"', '"ignore"', '"skip"']
+  answer: 0
+  explain: Con "coerce", treinta pasa a NaN y queda un valor faltante. Con "raise" el programa se detiene con un error.
+
+- level: 3
+  code: |
+    import pandas as pd
+
+    s = pd.Series(["  Viña", "viña ", "VIÑA"])
+    print(s.str.strip().str.{{?}}().nunique())
+  output: "1"
+  options: ["upper", "strip", "split", "lstrip"]
+  answer: 0
+  explain: Sin espacios y en mayúsculas, las tres quedan como VIÑA.
+
+- level: 3
+  code: |
+    import pandas as pd
+
+    df = pd.DataFrame({"rut": [11, 12, 11, 13]})
+    print(df["rut"].{{?}}().sum())
+  output: "1"
+  options: ["duplicated", "isna", "nunique", "value_counts"]
+  answer: 0
+  explain: duplicated marca con True cada valor que ya apareció antes. Solo el segundo 11 lo está.
+
+- level: 3
+  code: |
+    import pandas as pd
+
+    ventas = pd.DataFrame({"local": ["A", "B", "A"], "monto": [10, 5, 20]})
+    print(ventas.groupby("local")["monto"].{{?}}().tolist())
+  output: "[30, 5]"
+  options: ["sum", "max", "count", "mean"]
+  answer: 0
+  explain: El local A suma 10 + 20 y el B solo tiene 5.
+
+- level: 3
+  code: |
+    import pandas as pd
+
+    df = pd.DataFrame({"c": ["A", "B", "A", "A"]})
+    print(df.groupby("c").{{?}}().tolist())
+  output: "[3, 1]"
+  options: ["size", "sum", "count", "nunique"]
+  answer: 0
+  explain: size cuenta las filas de cada grupo. Las otras entregan una tabla, que no tiene tolist.
+
+- level: 3
+  code: |
+    import pandas as pd
+
+    a = pd.DataFrame({"id": [1, 2, 3], "x": [5, 6, 7]})
+    b = pd.DataFrame({"id": [3, 4, 5, 6], "y": [1, 2, 3, 4]})
+    print(len(a.merge(b, on="id", how={{?}})))
+  output: "3"
+  options: ['"left"', '"inner"', '"outer"', '"right"']
+  answer: 0
+  explain: how="left" conserva las tres filas de a. inner dejaría solo el id 3, outer los seis y right las cuatro filas de b.
+
+- level: 3
+  code: |
+    import pandas as pd
+
+    marzo = pd.DataFrame({"x": [1, 2]})
+    abril = pd.DataFrame({"x": [3]})
+    print(pd.concat([marzo, abril], {{?}}).index.tolist())
+  output: "[0, 1, 2]"
+  options: ["ignore_index=True", "ignore_index=False", "axis=1", "axis=0"]
+  answer: 0
+  explain: ignore_index=True numera de nuevo las filas. Sin él, el índice de abril vuelve a partir en 0.
+
+- level: 3
+  code: |
+    import pandas as pd
+
+    df = pd.DataFrame({"local": ["A", "A", "B"], "dia": ["lun", "mar", "lun"], "u": [3, 4, 5]})
+    t = pd.pivot_table(df, values="u", index="local", columns="dia", aggfunc="sum", fill_value={{?}})
+    print(t.loc["B", "mar"])
+  output: "0"
+  options: ["0", "None", "-1", '"-"']
+  answer: 0
+  explain: B no vendió el martes, y fill_value decide qué va en esa celda vacía. Con None quedaría NaN.
+
+- level: 3
+  code: |
+    import pandas as pd
+
+    df = pd.DataFrame({"carrera": ["Inf", "Inf", "Civil"], "nota": [6.0, 4.0, 5.5]})
+    r = df.groupby("carrera")["nota"].agg({{?}})
+    print(r.loc["Inf"].tolist())
+  output: "[5.0, 2.0]"
+  options: ['["mean", "count"]', '["sum", "count"]', '["mean", "max"]', '["min", "max"]']
+  answer: 0
+  explain: Inf tiene dos notas con promedio 5.0. Al leer la fila completa, la cantidad también se muestra con decimales.
