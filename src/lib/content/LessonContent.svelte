@@ -18,13 +18,17 @@
     void html;
     if (!interactive) return;
     const comps: Record<string, unknown>[] = [];
+    // Data files the lesson shows are in the folder of every one of its snippets.
+    const files: Record<string, string> = {};
+    for (const node of root.querySelectorAll<HTMLElement>('[data-file]'))
+      files[node.dataset.file!] = node.dataset.content ?? '';
     for (const node of root.querySelectorAll<HTMLElement>('.runnable')) {
       const code = node.dataset.code ?? '';
       const l = snippetWorld(node.dataset.lang, lang);
       // The snippet takes the color of the world it runs in.
       node.dataset.lang = l;
       node.replaceChildren();
-      comps.push(mount(RunnableSnippet, { target: node, props: { lang: l, code } }));
+      comps.push(mount(RunnableSnippet, { target: node, props: { lang: l, code, files } }));
     }
     for (const node of root.querySelectorAll<HTMLElement>('.quiz')) {
       try {

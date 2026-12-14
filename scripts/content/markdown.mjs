@@ -98,6 +98,14 @@ export function createRenderer(defaultLang) {
           return `<div class="code-block plain ${language}">${label ? `<span class="code-lang">${label}</span>` : ''}<pre><code>${escapeHtml(text)}</code></pre></div>\n`;
         }
 
+        // A data file of the lesson (```csv file=ventas.csv): shown as is, and every runnable
+        // snippet of the lesson finds it in its folder.
+        const file = [...flags].find((f) => f.startsWith('file='))?.slice(5);
+        if (file) {
+          if (!/^[\w.-]+$/.test(file)) throw new Error(`nombre de archivo inválido: ${file}`);
+          return `<div class="code-block data-file" data-file="${escapeHtml(file)}" data-content="${escapeHtml(text)}"><span class="code-lang">${escapeHtml(file)}</span><pre><code>${escapeHtml(text)}</code></pre></div>\n`;
+        }
+
         if (flags.has('run')) {
           return `<div class="runnable" data-lang="${escapeHtml(language)}" data-code="${escapeHtml(text)}"><pre><code>${highlight(text, language)}</code></pre></div>\n`;
         }

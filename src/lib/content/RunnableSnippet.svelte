@@ -13,8 +13,10 @@
   interface Props {
     lang: LangId;
     code: string;
+    /** Data files of the lesson, in the program's folder. */
+    files?: Record<string, string>;
   }
-  let { lang, code: original }: Props = $props();
+  let { lang, code: original, files = {} }: Props = $props();
 
   let code = $state(original);
   let outcome = $state<RunOutcome | null>(null);
@@ -48,6 +50,7 @@
     packages = null;
     outcome = await runCode(lang, code, {
       input: typed.join(''),
+      files,
       timeoutMs: languages[lang].snippetTimeoutMs ?? 4000,
       onPackages: (names, step) => (packages = nextStatus(packages, names, step)),
     });
@@ -100,7 +103,7 @@
         {#if outcome.error && !waiting}
           <p class="err"><strong>{outcome.error.title}.</strong> {outcome.error.detail}</p>
         {/if}
-        {#each Object.entries(outcome.files ?? {}) as [name, text] (name)}
+        {#each Object.entries(outcome.files ?? {}).filter(([name, text]) => files[name] !== text) as [name, text] (name)}
           <div class="file">
             <p class="file-name">{name}</p>
             <pre>{text || '(vacío)'}</pre>

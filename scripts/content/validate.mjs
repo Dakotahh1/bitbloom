@@ -150,7 +150,20 @@ for (const lang of LANGS) {
         console.error(`  FALLA  ${where}: un ejemplo del enunciado no coincide con ningún test\n${sample.replace(/^/gm, '         ')}`);
       }
     }
+    // A data file shown in the statement is the one the program gets when it runs.
+    for (const { name, text } of statementFiles(ex._file)) {
+      if (!ex.tests.some((t) => t.files?.[name] !== undefined && normalize(t.files[name]) === normalize(text))) {
+        failures++;
+        console.error(`  FALLA  ${where}: el archivo ${name} del enunciado no coincide con el de ningún test`);
+      }
+    }
   }
+}
+
+function statementFiles(file) {
+  const { body } = splitFrontmatter(readFileSync(file, 'utf8').replace(/\r\n/g, '\n'), file);
+  const statement = body.split('<!-- plantilla -->')[0];
+  return [...statement.matchAll(/```\S+[^\n]*\bfile=([\w.-]+)[^\n]*\n([\s\S]*?)```/g)].map((m) => ({ name: m[1], text: m[2] }));
 }
 
 function statementSamples(file) {
@@ -231,12 +244,18 @@ for (const lang of LANGS) {
   for (const { id, file } of loadCourse(root, lang).lessonFiles) {
     const { body } = splitFrontmatter(readFileSync(file, 'utf8').replace(/\r\n/g, '\n'), file);
     const blocks = [...body.matchAll(/```(\S+)([^\n]*)\n([\s\S]*?)```(?:\n\s*```output\n([\s\S]*?)```)?/g)];
+    // The lesson's data files (```csv file=ventas.csv) are in the folder of every snippet.
+    const files = {};
+    for (const [, , rest, text] of blocks) {
+      const name = rest.trim().split(/\s+/).find((f) => f.startsWith('file='))?.slice(5);
+      if (name) files[name] = text;
+    }
     for (const [n, [, language, rest, code, shown]] of blocks.entries()) {
       const flags = rest.trim().split(/\s+/);
       if (!flags.includes('run')) continue;
       const where = `${lang}/${id} (bloque ${n + 1}, ${language})`;
       checked++;
-      const r = await runPyodide(code);
+      const r = await runPyodide(code, '', files);
       if (flags.includes('error')) {
         if (!r.failed) fail(where, 'debía terminar con error y terminó bien');
       } else if (r.failed) fail(where, `el ejemplo terminó con error\n${cut(r.error)}`);
