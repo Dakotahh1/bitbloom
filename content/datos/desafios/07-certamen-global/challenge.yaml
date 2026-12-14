@@ -1,0 +1,6 @@
+title: "Certamen global"
+description: "Todo el ramo: NumPy, pandas, agrupar y combinar, gráficos y análisis exploratorio. Cinco preguntas de dificultad creciente."
+module: exploracion
+kind: certamen
+timeLimit: 120
+difficulty: dificil

@@ -1,0 +1,6 @@
+title: "Control 4"
+description: "Gráficos con matplotlib y plotnine. Cada ejercicio pide un resultado impreso y un gráfico que lo acompañe."
+module: plotnine
+kind: control
+timeLimit: 45
+difficulty: media

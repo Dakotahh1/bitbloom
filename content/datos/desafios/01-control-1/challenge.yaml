@@ -1,0 +1,6 @@
+title: "Control 1"
+description: "Arreglos, índices, máscaras y cálculos sin ciclos. Tres ejercicios solo con NumPy, sin pandas."
+module: numpy
+kind: control
+timeLimit: 40
+difficulty: facil

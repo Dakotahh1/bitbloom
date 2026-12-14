@@ -1,0 +1,6 @@
+title: "Control 2"
+description: "Series y DataFrames: elegir, filtrar, ordenar y limpiar datos. Tres ejercicios con pandas, sin agrupar ni combinar tablas."
+module: pandas
+kind: control
+timeLimit: 45
+difficulty: media

@@ -1,0 +1,6 @@
+title: "Control 5"
+description: "Análisis exploratorio: atípicos, correlación y preparar datos para un modelo."
+module: exploracion
+kind: control
+timeLimit: 45
+difficulty: media
