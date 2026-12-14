@@ -7,6 +7,7 @@ import io
 import json
 import linecache
 import os
+import re
 import shutil
 import struct
 import sys
@@ -175,14 +176,26 @@ def _bb_exception(e):
     }
 
 
+# Libraries pandas imports by itself for some calls, so the program's import lines do not show
+# them: rank correlations come from SciPy and .plot() draws with matplotlib.
+_IMPLIED = [
+    ("pandas", re.compile(r"\b(?:spearman|kendall)\b"), "scipy"),
+    ("pandas", re.compile(r"\.(?:plot|plotting|hist|boxplot)\b"), "matplotlib"),
+]
+
+
 def _bb_imports(code):
-    """Top-level modules a program imports, so the worker can fetch the libraries first."""
+    """Top-level modules a program uses, so the worker can fetch the libraries first."""
     try:
         from pyodide.code import find_imports
 
-        return json.dumps(find_imports(code))
+        names = find_imports(code)
     except SyntaxError:
         return "[]"
+    for module, pattern, needed in _IMPLIED:
+        if module in names and needed not in names and pattern.search(code):
+            names.append(needed)
+    return json.dumps(names)
 
 
 def _bb_warm_plotnine():
@@ -196,23 +209,51 @@ def _bb_warm_plotnine():
     plt.close(fig)
 
 
+def _bb_pandas_display():
+    # Plain Python counts as a terminal for pandas, which then cuts wide tables to fit 80
+    # columns. Here, as with print() in a notebook, every column shows and long rows wrap.
+    pd = sys.modules["pandas"]
+    pd.reset_option("^display")
+    pd.set_option("display.max_columns", 20)
+
+
 # What to load ahead for each library a program uses: the first import of pandas or pyplot
 # takes seconds that are not the program's, so it happens before its clock starts.
 _WARM = {
     "numpy": ["numpy"],
-    "pandas": ["pandas"],
+    "pandas": ["pandas", _bb_pandas_display],
     "matplotlib": ["matplotlib.pyplot"],
     "plotnine": ["plotnine", _bb_warm_plotnine],
     "scipy": ["scipy"],
+    "scipy.stats": ["scipy.stats"],
     "statsmodels": ["statsmodels.api"],
     "sklearn": ["sklearn"],
 }
 
+# Slow parts loaded ahead only when the code uses them: plotnine's regression lines come from
+# statsmodels, and scipy.stats alone takes longer to import than all of pandas.
+_WARM_WHEN = [
+    ("plotnine", re.compile(r"\b(?:geom|stat)_smooth\b"), "statsmodels"),
+    ("scipy", re.compile(r"\bstats\b"), "scipy.stats"),
+    ("pandas", re.compile(r"\b(?:spearman|kendall)\b"), "scipy.stats"),
+]
 
-def _bb_warm(imports_json):
-    """Loads ahead the big libraries a program uses."""
-    for name in json.loads(imports_json):
-        for step in _WARM.get(name, []):
+_WARMED = set()
+
+
+def _bb_cold(imports_json, code):
+    """The libraries a program uses that still have to be loaded ahead."""
+    names = json.loads(imports_json)
+    for module, pattern, part in _WARM_WHEN:
+        if module in names and pattern.search(code):
+            names.append(part)
+    return json.dumps([n for n in dict.fromkeys(names) if n in _WARM and n not in _WARMED])
+
+
+def _bb_warm(names_json):
+    """Loads ahead the libraries _bb_cold named."""
+    for name in json.loads(names_json):
+        for step in _WARM[name]:
             try:
                 if callable(step):
                     step()
@@ -220,6 +261,7 @@ def _bb_warm(imports_json):
                     importlib.import_module(step)
             except Exception:  # noqa: BLE001 - the program itself will report it
                 pass
+        _WARMED.add(name)
 
 
 def _bb_reset_libs():
@@ -234,7 +276,7 @@ def _bb_reset_libs():
         steps.append(lambda: setattr(mods["_bb_mpl"], "shown", 0))
     if "pandas" in mods:
         # Only how things print: other option groups have side effects (plotting backends).
-        steps.append(lambda: mods["pandas"].reset_option("^display"))
+        steps.append(_bb_pandas_display)
     if "numpy" in mods:
         steps.append(lambda: mods["numpy"].set_printoptions(**_NUMPY_PRINT))
     for step in steps:

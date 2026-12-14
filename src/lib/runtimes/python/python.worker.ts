@@ -63,8 +63,6 @@ g.bbFigure = (b64: string, width: number, height: number, name: string, scale: n
   });
 
 const extrasDone = new Set<string>();
-const WARM = new Set(['numpy', 'pandas', 'matplotlib', 'plotnine', 'scipy', 'statsmodels', 'sklearn']);
-const warmed = new Set<string>();
 /** Libraries being fetched in the background for the current world, if any. */
 let prefetching: { names: string[]; done: Promise<unknown> } | null = null;
 
@@ -96,13 +94,14 @@ async function ensurePackages(py: Pyodide, code: string, id: number): Promise<st
       await prefetching.done;
     }
     for (const p of extraPackagesFor(imports)) await installExtra(py, p, announce);
-    await py.loadPackagesFromImports(code, { messageCallback: announce });
+    // From the list and not the code: it also names what pandas imports by itself.
+    const lines = imports.map((name) => `import ${name}`).join('\n');
+    await py.loadPackagesFromImports(lines, { messageCallback: announce });
     // First import of each big library, before the program's clock starts.
-    const warm = imports.filter((n) => WARM.has(n) && !warmed.has(n));
-    if (warm.length) {
-      post({ type: 'packages', id, names: warm, step: 'import' });
-      py.globals.get('_bb_warm')(JSON.stringify(warm));
-      for (const n of warm) warmed.add(n);
+    const cold: string[] = JSON.parse(py.globals.get('_bb_cold')(JSON.stringify(imports), code));
+    if (cold.length) {
+      post({ type: 'packages', id, names: cold, step: 'import' });
+      py.globals.get('_bb_warm')(JSON.stringify(cold));
     }
     return null;
   } catch (e) {
