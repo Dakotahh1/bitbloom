@@ -202,6 +202,24 @@ export async function runJavaChecked(code, input = '', files = {}) {
   return r;
 }
 
+/**
+ * Compiles without running, in the engine and with javac: for examples that wait for the
+ * student to type data.
+ * @param {string} code
+ */
+export async function compileJavaChecked(code) {
+  const c = await compileJava(code);
+  if (!c.ok) {
+    const why = c.missing ?? c.crash ?? c.diagnostics.map((d) => `${c.fileName}:${d.line}: ${d.message}`).join('\n');
+    return { ok: false, error: why };
+  }
+  if (jdk) {
+    const build = buildJdk(code);
+    if (build.error) return { ok: false, error: `javac no lo acepta:\n${build.error}` };
+  }
+  return { ok: true, error: null };
+}
+
 /** Removes the JDK builds left in the temporary folder. */
 export function cleanJdk() {
   for (const b of jdkBuilds.values()) rmSync(b.dir, { recursive: true, force: true });

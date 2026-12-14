@@ -12,7 +12,7 @@ import * as yaml from 'js-yaml';
 import { codeLang, loadCourse, LANGS, runnerOf, splitFrontmatter } from './lib.mjs';
 import { compareOutput, normalize, sameOutput } from '../../src/lib/runtimes/judge-core.js';
 import { runC, compileC } from './run-c.mjs';
-import { cleanJdk, compileJava, jdk, runJavaChecked } from './run-java.mjs';
+import { cleanJdk, compileJava, compileJavaChecked, jdk, runJavaChecked } from './run-java.mjs';
 import { runPyodide } from './run-pyodide.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
@@ -287,6 +287,13 @@ for (const lang of LANGS) {
       if (!flags.includes('run')) continue;
       const where = `${lang}/${id} (bloque ${n + 1}, ${language})`;
       checked++;
+      // A Java example that reads from the keyboard waits for the student in the app: here it
+      // only has to compile, unless an output block shows what it prints.
+      if (runnerOf(lang) === 'java' && shown === undefined && /System\s*\.\s*in\b/.test(code)) {
+        const c = await compileJavaChecked(code);
+        if (!c.ok) fail(where, `el ejemplo no compila\n${cut(c.error)}`);
+        continue;
+      }
       const r = await runSnippet(code, files);
       if (flags.includes('error')) {
         if (!r.failed) fail(where, 'debía terminar con error y terminó bien');
