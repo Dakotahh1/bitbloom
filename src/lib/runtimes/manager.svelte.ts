@@ -5,17 +5,31 @@ import { languages, runtimeOf } from '$lib/languages/registry';
 import type { Diagnostic, RunOptions, RunOutcome, RuntimeState } from './types';
 import { explainTrap, parseClang } from './c/diagnostics';
 import { explainPython, type PyError } from './python/errors';
+import {
+  explainCrash,
+  explainException,
+  explainJavaTrap,
+  explainMissing,
+  javaTrace,
+  studentLine,
+  toDiagnostics,
+  type JavacDiagnostic,
+  type JavaException,
+} from './java/diagnostics';
 
 /** Loading state of each engine. Worlds that share an engine share its state. */
 export const runtimes = $state<Record<RuntimeId, RuntimeState>>({
   c: { phase: 'idle', progress: 0, message: '' },
   python: { phase: 'idle', progress: 0, message: '' },
+  java: { phase: 'idle', progress: 0, message: '' },
 });
 
 const IDLE_MS = 10 * 60 * 1000;
 const DEFAULT_TIMEOUT = 4000;
 /** Longest wait for libraries to download before a program starts. */
 const PACKAGE_WAIT = 180_000;
+/** Longest wait for Java's runner to start a program (the first time it loads from the CDN). */
+const JAVA_START_WAIT = 60_000;
 
 type Handler = {
   resolve: (v: any) => void;
@@ -418,6 +432,194 @@ async function runPython(code: string, opts: RunOptions): Promise<RunOutcome> {
   }
 }
 
+// ---------------------------------------------------------------- Java
+
+interface JavaBuild {
+  ok: boolean;
+  wasm: Uint8Array | null;
+  diagnostics: Diagnostic[];
+  raw: string;
+  /** The file javac expects the program in, named after its public class. */
+  fileName: string;
+}
+
+interface JavaRun {
+  stdout: string;
+  stderr: string;
+  echoes: RunOutcome['echoes'];
+  eofAt: number;
+  exitCode: number;
+  exception: JavaException | null;
+  trap: { message: string; frames: { cls: string; method: string; line: number }[] } | null;
+  limited: boolean;
+  files: Record<string, string>;
+  ms: number;
+}
+
+const javaCache = new Map<string, JavaBuild>();
+
+const javaCompiler = new WorkerClient(
+  () => new Worker(new URL('./java/compiler.worker.ts', import.meta.url), { type: 'module' }),
+  (msg) => {
+    if (msg.type === 'progress') {
+      setState('java', {
+        phase: 'loading',
+        progress: msg.total ? Math.min(1, msg.done / msg.total) : -1,
+        message: 'Descargando el compilador de Java',
+      });
+    } else if (msg.type === 'ready')
+      setState('java', { phase: 'ready', progress: 1, message: 'Compilador listo' });
+    else if (msg.type === 'load-failed')
+      setState('java', { phase: 'error', message: 'No se pudo cargar Java. Revisa tu conexión.' });
+    else if (msg.type === 'idle-unloaded') setState('java', { phase: 'idle', progress: 0, message: '' });
+  },
+  IDLE_MS,
+);
+const javaRunner = new WorkerClient(
+  () => new Worker(new URL('./java/runner.worker.ts', import.meta.url), { type: 'module' }),
+);
+
+type JavacReply = {
+  ok: boolean;
+  wasm: Uint8Array | null;
+  diagnostics: JavacDiagnostic[];
+  missing?: string;
+  crash?: string;
+  fileName: string;
+};
+
+function javaDiagnostics(r: JavacReply): Diagnostic[] {
+  if (r.missing) return [explainMissing(r.missing)];
+  const list = toDiagnostics(r.diagnostics);
+  if (r.crash && !list.some((d) => d.severity === 'error')) list.push(explainCrash(r.crash));
+  return list;
+}
+
+async function compileJava(code: string): Promise<JavaBuild> {
+  const cached = javaCache.get(code);
+  if (cached) return cached;
+  if (runtimes.java.phase !== 'ready')
+    setState('java', { phase: 'loading', progress: -1, message: 'Preparando el compilador de Java' });
+  try {
+    const r = await javaCompiler.call<JavacReply>({ type: 'compile', code });
+    setState('java', { phase: 'ready', progress: 1, message: 'Compilador listo' });
+    const diagnostics = javaDiagnostics(r);
+    const result: JavaBuild = {
+      ok: r.ok && !!r.wasm,
+      wasm: r.wasm,
+      diagnostics,
+      raw: r.crash ?? diagnostics.map((d) => `${d.line}:${d.col}: ${d.raw}`).join('\n'),
+      fileName: r.fileName,
+    };
+    // A crash may be the engine's and not the program's: try again next time.
+    if (!r.crash) {
+      javaCache.set(code, result);
+      if (javaCache.size > 24) javaCache.delete(javaCache.keys().next().value!);
+    }
+    return result;
+  } catch (e) {
+    setState('java', { phase: 'error', message: 'No se pudo cargar el compilador. Revisa tu conexión.' });
+    throw e;
+  }
+}
+
+async function runJava(code: string, opts: RunOptions): Promise<RunOutcome> {
+  let c: JavaBuild;
+  try {
+    c = await compileJava(code);
+  } catch (e) {
+    return emptyOutcome({ status: 'internal-error', error: internalError(e) });
+  }
+  if (!c.ok || !c.wasm) {
+    return emptyOutcome({ status: 'compile-error', diagnostics: c.diagnostics, stderr: c.raw });
+  }
+  let live = '';
+  const onOutput = (chunk: string) => {
+    live += chunk;
+    opts.onOutput?.(chunk);
+  };
+  // The first run loads the runner from the CDN: only the program itself is timed.
+  const runMs = opts.timeoutMs ?? DEFAULT_TIMEOUT;
+  let clock: { restart: (ms: number) => void } | undefined;
+  try {
+    const call = javaRunner.call<{ result: JavaRun }>(
+      {
+        wasm: c.wasm,
+        input: opts.input ?? '',
+        files: plainFiles(opts.files),
+        tokens: !!opts.judge,
+      },
+      {
+        onOutput,
+        onMessage: (m: { type: string }) => {
+          if (m.type === 'started') clock?.restart(runMs);
+        },
+      },
+    );
+    const run = timed(call, runMs + JAVA_START_WAIT, () => javaRunner.kill());
+    clock = run;
+    const r = (await run.promise).result;
+    const base = {
+      stdout: r.stdout,
+      stderr: r.stderr,
+      echoes: r.echoes,
+      eofAt: r.eofAt,
+      exitCode: r.exitCode,
+      diagnostics: c.diagnostics,
+      files: r.files,
+      ms: r.ms,
+    };
+    if (r.limited) {
+      const t = explainTrap('output-limit', '');
+      return emptyOutcome({
+        ...base,
+        status: 'output-limit',
+        error: { title: t.title, detail: t.detail, raw: '' },
+      });
+    }
+    const { fileName } = c;
+    if (r.exception) {
+      const e = r.exception;
+      const ex = explainException(e);
+      return emptyOutcome({
+        ...base,
+        status: 'runtime-error',
+        error: {
+          title: ex.title,
+          detail: ex.detail,
+          line: studentLine(e.frames),
+          raw: javaTrace(e.cls, e.message, e.frames, fileName, e.cause),
+        },
+      });
+    }
+    if (r.trap) {
+      const t = explainJavaTrap(r.trap.message, r.trap.frames);
+      return emptyOutcome({
+        ...base,
+        status: 'runtime-error',
+        error: {
+          title: t.title,
+          detail: t.detail,
+          line: studentLine(r.trap.frames),
+          raw: javaTrace(t.cls, '', r.trap.frames, fileName),
+        },
+      });
+    }
+    return emptyOutcome({ ...base, status: 'ok' });
+  } catch (e) {
+    if (e instanceof StoppedError) return emptyOutcome({ status: 'stopped', stdout: live, error: STOPPED });
+    if (e instanceof TimeoutError) {
+      return emptyOutcome({
+        status: 'timeout',
+        stdout: live,
+        diagnostics: c.diagnostics,
+        error: timeoutError(opts),
+      });
+    }
+    return emptyOutcome({ status: 'internal-error', error: internalError(e) });
+  }
+}
+
 // ---------------------------------------------------------------- shared
 
 function timeoutError(opts: RunOptions) {
@@ -439,7 +641,14 @@ function internalError(e: unknown) {
 
 /** Starts downloading a runtime in the background so the first run feels instant. */
 export function preload(lang: LangId) {
-  if (runtimeOf(lang) === 'python') {
+  const rt = runtimeOf(lang);
+  if (rt === 'java') {
+    if (runtimes.java.phase === 'ready' || runtimes.java.phase === 'loading') return;
+    setState('java', { phase: 'loading', progress: -1, message: 'Preparando el compilador de Java' });
+    javaCompiler.send({ type: 'load' });
+    return;
+  }
+  if (rt === 'python') {
     ensurePython();
     // A world's usual libraries follow once Python is up.
     const packages = languages[lang].prefetch;
@@ -455,7 +664,10 @@ export function preload(lang: LangId) {
 }
 
 export function runCode(lang: LangId, code: string, opts: RunOptions = {}): Promise<RunOutcome> {
-  return runtimeOf(lang) === 'c' ? runC(code, opts) : runPython(code, opts);
+  const rt = runtimeOf(lang);
+  if (rt === 'c') return runC(code, opts);
+  if (rt === 'java') return runJava(code, opts);
+  return runPython(code, opts);
 }
 
 /** Fast check used while typing: only syntax and compiler warnings, no execution. */
@@ -467,6 +679,10 @@ export async function checkCode(lang: LangId, code: string): Promise<Diagnostic[
       const r = await cCompiler.call<{ diagnostics: string }>({ type: 'syntax', code });
       return parseClang(r.diagnostics);
     }
+    if (rt === 'java') {
+      const r = await javaCompiler.call<JavacReply>({ type: 'syntax', code });
+      return javaDiagnostics(r);
+    }
     const r = await py.call<{ error: PyError | null }>({ type: 'syntax', code });
     return r.error ? [pyDiagnostic(r.error)] : [];
   } catch {
@@ -476,7 +692,9 @@ export async function checkCode(lang: LangId, code: string): Promise<Diagnostic[
 
 /** Stops whatever is running in that language. */
 export function stop(lang: LangId) {
-  if (runtimeOf(lang) === 'c') cRunner.kill(new StoppedError('detenido'));
+  const rt = runtimeOf(lang);
+  if (rt === 'c') cRunner.kill(new StoppedError('detenido'));
+  else if (rt === 'java') javaRunner.kill(new StoppedError('detenido'));
   else {
     py.kill(new StoppedError('detenido'));
     pyReady = false;

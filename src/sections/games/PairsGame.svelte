@@ -171,7 +171,9 @@
         <p class="ask">
           {runtimeOf(lang) === 'c'
             ? 'Une cada expresión con lo que imprime printf. Si la tarjeta no indica otro formato, es %d.'
-            : 'Une cada expresión con lo que muestra print.'}
+            : runtimeOf(lang) === 'java'
+              ? 'Une cada expresión con lo que muestra System.out.println.'
+              : 'Une cada expresión con lo que muestra print.'}
         </p>
         {#if context}
           <pre class="context" aria-label="Código que usan las expresiones"><code>{@html contextHtml}</code

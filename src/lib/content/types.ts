@@ -1,9 +1,9 @@
 // Shapes of the course content generated from /content by scripts/content/build.mjs.
 
 /** A world: a course with its own content, progress and colors. */
-export type LangId = 'c' | 'python' | 'datos';
+export type LangId = 'c' | 'python' | 'java' | 'datos';
 /** The engine that runs a world's code. Several worlds may share one. */
-export type RuntimeId = 'c' | 'python';
+export type RuntimeId = 'c' | 'python' | 'java';
 export type Difficulty = 'facil' | 'media' | 'dificil';
 
 export interface TestCase {

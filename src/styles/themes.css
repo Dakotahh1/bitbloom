@@ -400,6 +400,15 @@
   --accent-line: var(--sun-line);
 }
 
+[data-lang='java'] {
+  --accent: var(--tangerine);
+  --accent-deep: var(--tangerine-deep);
+  --accent-ink: var(--tangerine-ink);
+  --accent-text: var(--tangerine-text);
+  --accent-soft: var(--tangerine-soft);
+  --accent-line: var(--tangerine-line);
+}
+
 [data-lang='datos'] {
   --accent: var(--grape);
   --accent-deep: var(--grape-deep);

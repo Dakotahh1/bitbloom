@@ -74,6 +74,25 @@ export const languages: Record<LangId, LanguageDef> = {
     defaultCode: 'nombre = input()\nprint(f"Hola, {nombre}")\n',
     editorLanguage: async () => (await import('@codemirror/lang-python')).python(),
   },
+  java: {
+    id: 'java',
+    runtime: 'java',
+    petal: 'tangerine',
+    name: 'Java',
+    badge: 'J',
+    course: 'Programación Avanzada',
+    tagline: 'Modela el problema con clases y objetos.',
+    description:
+      'Clases y objetos, encapsulamiento, colecciones, herencia, interfaces, excepciones y archivos. Compilado con javac dentro de tu navegador.',
+    fileName: 'Main.java',
+    icon: 'coffee',
+    runtimeLabel: 'javac de OpenJDK 25 y TeaVM (WebAssembly)',
+    engineNote: 'Java 25 con javac',
+    runtimeSize: '≈ 8 MB, se descarga una sola vez',
+    defaultCode:
+      'public class Main {\n    public static void main(String[] args) {\n        System.out.println("Hola, mundo");\n    }\n}\n',
+    editorLanguage: async () => (await import('@codemirror/lang-java')).java(),
+  },
   datos: {
     id: 'datos',
     runtime: 'python',
@@ -98,7 +117,7 @@ export const languages: Record<LangId, LanguageDef> = {
   },
 };
 
-export const languageOrder: LangId[] = ['c', 'python', 'datos'];
+export const languageOrder: LangId[] = ['c', 'python', 'java', 'datos'];
 
 export const isLang = (v: unknown): v is LangId => languageOrder.includes(v as LangId);
 

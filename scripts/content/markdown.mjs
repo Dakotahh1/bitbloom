@@ -1,15 +1,16 @@
 // Markdown -> HTML for lessons and statements, rendered at build time.
 // - Code blocks are highlighted with the same Lezer parsers the editor uses.
-// - ```c run / ```python run blocks become runnable snippets (hydrated in the app).
+// - ```c run / ```python run / ```java run blocks become runnable snippets (hydrated in the app).
 // - ```quiz blocks become quick check questions.
 // - GitHub style alerts (> [!TIP]) become callouts.
 import { Marked } from 'marked';
 import * as yaml from 'js-yaml';
 import { highlightCode, classHighlighter } from '@lezer/highlight';
 import { parser as cppParser } from '@lezer/cpp';
+import { parser as javaParser } from '@lezer/java';
 import { parser as pythonParser } from '@lezer/python';
 
-const PARSERS = { c: cppParser, cpp: cppParser, python: pythonParser, py: pythonParser };
+const PARSERS = { c: cppParser, cpp: cppParser, python: pythonParser, py: pythonParser, java: javaParser };
 
 export function escapeHtml(s) {
   return String(s)
@@ -110,7 +111,14 @@ export function createRenderer(defaultLang) {
           return `<div class="runnable" data-lang="${escapeHtml(language)}" data-code="${escapeHtml(text)}"><pre><code>${highlight(text, language)}</code></pre></div>\n`;
         }
 
-        const name = language === 'c' ? 'C' : language === 'python' || language === 'py' ? 'Python' : language;
+        const name =
+          language === 'c'
+            ? 'C'
+            : language === 'python' || language === 'py'
+              ? 'Python'
+              : language === 'java'
+                ? 'Java'
+                : language;
         return `<div class="code-block"><span class="code-lang">${escapeHtml(name)}</span><pre><code>${highlight(text, language)}</code></pre></div>\n`;
       },
 
