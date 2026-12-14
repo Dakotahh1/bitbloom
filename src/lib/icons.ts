@@ -162,23 +162,17 @@ import i_package from '@phosphor-icons/core/assets/bold/package-bold.svg?raw';
 import i_ranking from '@phosphor-icons/core/assets/bold/ranking-bold.svg?raw';
 import i_sign_out from '@phosphor-icons/core/assets/bold/sign-out-bold.svg?raw';
 import i_file_image from '@phosphor-icons/core/assets/bold/file-image-bold.svg?raw';
-import i_chart_scatter from '@phosphor-icons/core/assets/bold/chart-scatter-bold.svg?raw';
-import i_chart_pie_slice from '@phosphor-icons/core/assets/bold/chart-pie-slice-bold.svg?raw';
-import i_chart_line from '@phosphor-icons/core/assets/bold/chart-line-bold.svg?raw';
+import i_brackets_square from '@phosphor-icons/core/assets/bold/brackets-square-bold.svg?raw';
+import i_calculator from '@phosphor-icons/core/assets/bold/calculator-bold.svg?raw';
 import i_table from '@phosphor-icons/core/assets/bold/table-bold.svg?raw';
 import i_funnel from '@phosphor-icons/core/assets/bold/funnel-bold.svg?raw';
 import i_broom from '@phosphor-icons/core/assets/bold/broom-bold.svg?raw';
 import i_intersect from '@phosphor-icons/core/assets/bold/intersect-bold.svg?raw';
-import i_arrows_merge from '@phosphor-icons/core/assets/bold/arrows-merge-bold.svg?raw';
+import i_chart_line from '@phosphor-icons/core/assets/bold/chart-line-bold.svg?raw';
+import i_chart_scatter from '@phosphor-icons/core/assets/bold/chart-scatter-bold.svg?raw';
+import i_grid_nine from '@phosphor-icons/core/assets/bold/grid-nine-bold.svg?raw';
 import i_sigma from '@phosphor-icons/core/assets/bold/sigma-bold.svg?raw';
-import i_calculator from '@phosphor-icons/core/assets/bold/calculator-bold.svg?raw';
-import i_shield_warning from '@phosphor-icons/core/assets/bold/shield-warning-bold.svg?raw';
-import i_list_dashes from '@phosphor-icons/core/assets/bold/list-dashes-bold.svg?raw';
-import i_brackets_angle from '@phosphor-icons/core/assets/bold/brackets-angle-bold.svg?raw';
-import i_graph from '@phosphor-icons/core/assets/bold/graph-bold.svg?raw';
-import i_shapes from '@phosphor-icons/core/assets/bold/shapes-bold.svg?raw';
-import i_database from '@phosphor-icons/core/assets/bold/database-bold.svg?raw';
-import i_files from '@phosphor-icons/core/assets/bold/files-bold.svg?raw';
+import i_sliders_horizontal from '@phosphor-icons/core/assets/bold/sliders-horizontal-bold.svg?raw';
 
 export const icons = {
   house: i_house,
@@ -342,23 +336,17 @@ export const icons = {
   ranking: i_ranking,
   'sign-out': i_sign_out,
   'file-image': i_file_image,
-  'chart-scatter': i_chart_scatter,
-  'chart-pie-slice': i_chart_pie_slice,
-  'chart-line': i_chart_line,
+  'brackets-square': i_brackets_square,
+  calculator: i_calculator,
   table: i_table,
   funnel: i_funnel,
   broom: i_broom,
   intersect: i_intersect,
-  'arrows-merge': i_arrows_merge,
+  'chart-line': i_chart_line,
+  'chart-scatter': i_chart_scatter,
+  'grid-nine': i_grid_nine,
   sigma: i_sigma,
-  calculator: i_calculator,
-  'shield-warning': i_shield_warning,
-  'list-dashes': i_list_dashes,
-  'brackets-angle': i_brackets_angle,
-  graph: i_graph,
-  shapes: i_shapes,
-  database: i_database,
-  files: i_files,
+  'sliders-horizontal': i_sliders_horizontal,
 } as const;
 
 export type IconName = keyof typeof icons;
