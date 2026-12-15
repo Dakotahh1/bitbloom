@@ -6,6 +6,8 @@ Todos los cambios relevantes del proyecto se registran aquí. El formato sigue
 
 ## [Sin publicar]
 
+## [1.4.0] - 2026-12-15
+
 ### Cambiado
 
 - Los ejercicios de Java apuntan a aprender el lenguaje y la programación orientada a objetos. Los de
@@ -199,7 +201,8 @@ Primera versión pública.
 - Aplicación instalable que funciona sin conexión, con aviso cuando hay una versión nueva.
 - La interfaz carga unos 84 kB comprimidos al inicio; el resto se descarga a medida que se usa.
 
-[Sin publicar]: https://github.com/Dakotahh1/bitbloom/compare/v1.3.1...HEAD
+[Sin publicar]: https://github.com/Dakotahh1/bitbloom/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/Dakotahh1/bitbloom/compare/v1.3.1...v1.4.0
 [1.3.1]: https://github.com/Dakotahh1/bitbloom/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/Dakotahh1/bitbloom/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/Dakotahh1/bitbloom/compare/v1.1.0...v1.2.0
