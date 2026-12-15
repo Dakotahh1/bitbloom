@@ -99,6 +99,39 @@ El archivo `ramos.txt` tiene un ramo por línea: su sigla, su cupo y la sigla de
 
 Una inscripción se rechaza, revisando en este orden, si el ramo no existe (`no existe el ramo sigla`), si el estudiante ya lo aprobó (`estudiante ya aprobó sigla`), si ya está en el ramo (`estudiante ya está en sigla`), si no aprobó el prerrequisito (`estudiante necesita haber aprobado prerrequisito`) o si no quedan cupos (`sigla no tiene cupos`). Los rechazos se muestran después de `Error: `. Al terminar, escribe `inscripciones.txt` con una línea `sigla estudiante` por inscripción, ordenadas por sigla y después por estudiante, y muestra cuántas son.
 
+Organiza el programa como en este diagrama, con una excepción propia para los rechazos:
+
+```text
++----------------------------------------------------------+            +-----------+
+| Universidad                                              |            | Exception |
++----------------------------------------------------------+            +-----------+
+| - ramos: TreeMap<String,Ramo>                            |                  ^
+| - aprobados: HashSet<String>                             |                  |
++----------------------------------------------------------+      +----------------------+
+| + cargar(archivoRamos: String, archivoAprobados: String) |      | InscripcionException |
+| + ramo(sigla: String): Ramo                              |      +----------------------+
+| + inscribir(estudiante: String, sigla: String)           |
+| + retirar(estudiante: String, sigla: String)             |
+| + guardar(archivo: String): int                          |
++----------------------------------------------------------+
+                             <> 1
+                             |
+                             | *
+           +-----------------------------------+
+           | Ramo                              |
+           +-----------------------------------+
+           | - sigla: String                   |
+           | - cupo: int                       |
+           | - prerrequisito: String           |
+           | - inscritos: TreeSet<String>      |
+           +-----------------------------------+
+           | + getPrerrequisito(): String      |
+           | + tieneCupo(): boolean            |
+           | + getInscritos(): TreeSet<String> |
+           | + toString(): String              |
+           +-----------------------------------+
+```
+
 Con estos archivos:
 
 ```txt file=ramos.txt

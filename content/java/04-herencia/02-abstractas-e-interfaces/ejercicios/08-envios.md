@@ -53,7 +53,53 @@ Una empresa envía paquetes a tres zonas, con estas tarifas base: `NORTE`, $5000
 - express: el doble de lo que costaría normal;
 - frágil: lo que costaría normal más $2500 de seguro.
 
-Escribe un `enum Zona`, una clase abstracta `Envio` y una subclase por tipo. Lee envíos hasta que se acabe la entrada, cada uno como `tipo código peso zona`. Muéstralos del más caro al más barato, y si cuestan lo mismo, por código; después, el total de cada zona en el orden en que se declararon.
+Escribe un `enum Zona`, una clase abstracta `Envio` y una subclase por tipo.
+
+El diagrama de clases es:
+
+```text
+                     +------------------+
+                     | <<enum>>         |
+                     | Zona             |
+                     +------------------+
+                     | NORTE            |
+                     | CENTRO           |
+                     | SUR              |
+                     +------------------+
+                     | - base: int      |
+                     +------------------+
+                     | + getBase(): int |
+                     +------------------+
+                              | 1
+                              |
+                              | *
+               +------------------------------+
+               | Envio {abstracta}            |
+               +------------------------------+
+               | - codigo: String             |
+               | - peso: int                  |
+               | - zona: Zona                 |
+               +------------------------------+
+               | + getCodigo(): String        |
+               | + getZona(): Zona            |
+               | # costoNormal(): int         |
+               | + costo(): int {abstracto}   |
+               | + tipo(): String {abstracto} |
+               | + toString(): String         |
+               +------------------------------+
+                               ^
+                               |
+         +---------------------+---------------------+
+         |                     |                     |
++------------------+  +------------------+  +------------------+
+| Normal           |  | Express          |  | Fragil           |
++------------------+  +------------------+  +------------------+
+| + costo(): int   |  | + costo(): int   |  | + costo(): int   |
+| + tipo(): String |  | + tipo(): String |  | + tipo(): String |
++------------------+  +------------------+  +------------------+
+```
+
+Lee envíos hasta que se acabe la entrada, cada uno como `tipo código peso zona`. Muéstralos del más caro al más barato, y si cuestan lo mismo, por código; después, el total de cada zona en el orden en que se declararon.
 
 Con esta entrada:
 

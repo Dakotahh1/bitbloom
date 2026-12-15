@@ -87,6 +87,37 @@ Una clase abstracta no es solo una lista de métodos pendientes. Puede tener atr
 
 Ese patrón es muy común: la clase abstracta escribe el procedimiento general y deja huecos que cada subclase llena.
 
+## En un diagrama
+
+En un diagrama de clases, una clase abstracta lleva `{abstracta}` junto a su nombre, y cada método abstracto lleva `{abstracto}` al final. Las subclases se unen a ella con la misma flecha de la herencia:
+
+```text
+       +-----------------------------------+
+       | Figura {abstracta}                |
+       +-----------------------------------+
+       | - nombre: String                  |
+       +-----------------------------------+
+       | + area(): double {abstracto}      |
+       | + perimetro(): double {abstracto} |
+       | + describir(): String             |
+       +-----------------------------------+
+                         ^
+                         |
+            +------------+-------------+
+            |                          |
++-----------------------+  +-----------------------+
+| Circulo               |  | Rectangulo            |
++-----------------------+  +-----------------------+
+| - radio: double       |  | - ancho: double       |
++-----------------------+  | - alto: double        |
+| + area(): double      |  +-----------------------+
+| + perimetro(): double |  | + area(): double      |
++-----------------------+  | + perimetro(): double |
+                           +-----------------------+
+```
+
+Las subclases repiten `area` y `perimetro` porque los escriben ellas. `describir` aparece solo en `Figura`, porque lo heredan tal cual.
+
 ## ¿Cuándo hacer una clase abstracta?
 
 Cuando la superclase es una idea que no tiene sentido crear sola, y quieres obligar a cada subclase a definir ciertos métodos. En el módulo anterior, un `Empleado` común sí existía; una `Figura` cualquiera, no.

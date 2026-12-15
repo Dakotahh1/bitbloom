@@ -49,7 +49,53 @@ Una empresa tiene tres tipos de empleados, cada uno de un departamento:
 - ventas: recibe un sueldo base y un bono del 5 % de lo que vendió, con división entera;
 - jefe: recibe su sueldo y un bono de $50000 por cada persona a su cargo.
 
-Escribe una clase abstracta `Empleado`, con nombre, departamento y un método abstracto para el sueldo base, y una interfaz `Bonificable` con un método `bono()`, que implementan solo los vendedores y los jefes. Lee empleados hasta que se acabe la entrada, cada uno como `planta nombre depto sueldo`, `ventas nombre depto base ventas` o `jefe nombre depto sueldo personas`.
+Escribe una clase abstracta `Empleado`, con nombre, departamento y un método abstracto para el sueldo base, y una interfaz `Bonificable` con un método `bono()`, que implementan solo los vendedores y los jefes.
+
+El diagrama de clases es:
+
+```text
+                   +---------------------------------+
+                   | Empleado {abstracta}            |
+                   +---------------------------------+
+                   | - nombre: String                |
+                   | - depto: String                 |
+                   +---------------------------------+
+                   | + getNombre(): String           |
+                   | + getDepto(): String            |
+                   | + sueldoBase(): int {abstracto} |
+                   | + total(): int                  |
+                   | + toString(): String            |
+                   +---------------------------------+
+                                    ^
+                                    |
+           +------------------------+------------------------+
+           |                        |                        |
++---------------------+  +---------------------+  +---------------------+
+| Planta              |  | Vendedor            |  | Jefe                |
++---------------------+  +---------------------+  +---------------------+
+| - sueldo: int       |  | - base: int         |  | - sueldo: int       |
++---------------------+  | - ventas: int       |  | - personas: int     |
+| + sueldoBase(): int |  +---------------------+  +---------------------+
++---------------------+  | + sueldoBase(): int |  | + sueldoBase(): int |
+                         | + bono(): int       |  | + bono(): int       |
+                         +---------------------+  +---------------------+
+
+    +---------------+
+    | <<interfaz>>  |
+    | Bonificable   |
+    +---------------+
+    | + bono(): int |
+    +---------------+
+            ^
+            :
+     +......+......+
+     :             :
++----------+  +----------+
+| Vendedor |  | Jefe     |
++----------+  +----------+
+```
+
+Lee empleados hasta que se acabe la entrada, cada uno como `planta nombre depto sueldo`, `ventas nombre depto base ventas` o `jefe nombre depto sueldo personas`.
 
 Muestra cada empleado con lo que recibe en total, de mayor a menor y por nombre si empatan; después, el total de cada departamento en orden alfabético, y al final cuánto se pagó en bonos.
 

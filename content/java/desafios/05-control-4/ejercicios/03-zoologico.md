@@ -53,7 +53,48 @@ Un zoológico tiene tres especies, y cada una come una cantidad distinta de kilo
 - un elefante come el 5 % de su peso y no es peligroso;
 - una serpiente come un kilo por cada metro de largo, y su peligro es 3 más su largo, sin pasar de 10.
 
-Escribe una clase abstracta `Animal`, con nombre y un método abstracto para la comida, una interfaz `Peligroso` con un método `nivelPeligro()`, y una subclase por especie. Solo los leones y las serpientes implementan `Peligroso`. Lee animales hasta que se acabe la entrada: `leon nombre`, `elefante nombre peso` o `serpiente nombre metros`. Muestra la comida de cada uno, el total, y los peligrosos del más peligroso al menos, por nombre si empatan. Si no hay peligrosos, muestra `Peligrosos: ninguno`.
+Escribe una clase abstracta `Animal`, con nombre y un método abstracto para la comida, una interfaz `Peligroso` con un método `nivelPeligro()`, y una subclase por especie. Solo los leones y las serpientes implementan `Peligroso`.
+
+El diagrama de clases es:
+
+```text
+                     +------------------------------------+
+                     | Animal {abstracta}                 |
+                     +------------------------------------+
+                     | - nombre: String                   |
+                     +------------------------------------+
+                     | + getNombre(): String              |
+                     | + kilosDeComida(): int {abstracto} |
+                     +------------------------------------+
+                                        ^
+                                        |
+            +---------------------------+---------------------------+
+            |                           |                           |
++------------------------+  +------------------------+  +------------------------+
+| Leon                   |  | Elefante               |  | Serpiente              |
++------------------------+  +------------------------+  +------------------------+
+| + kilosDeComida(): int |  | - peso: int            |  | - metros: int          |
+| + nivelPeligro(): int  |  +------------------------+  +------------------------+
++------------------------+  | + kilosDeComida(): int |  | + kilosDeComida(): int |
+                            +------------------------+  | + nivelPeligro(): int  |
+                                                        +------------------------+
+
++-----------------------+
+| <<interfaz>>          |
+| Peligroso             |
++-----------------------+
+| + nivelPeligro(): int |
++-----------------------+
+            ^
+            :
+     +......+.......+
+     :              :
++----------+  +-----------+
+| Leon     |  | Serpiente |
++----------+  +-----------+
+```
+
+Lee animales hasta que se acabe la entrada: `leon nombre`, `elefante nombre peso` o `serpiente nombre metros`. Muestra la comida de cada uno, el total, y los peligrosos del más peligroso al menos, por nombre si empatan. Si no hay peligrosos, muestra `Peligrosos: ninguno`.
 
 Con esta entrada:
 

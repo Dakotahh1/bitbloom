@@ -63,7 +63,26 @@ tests:
       Promedio: 5.0
 ---
 
-Escribe una clase `Alumno`, con nombre y nota, y una clase `Curso` que guarde sus alumnos en un `ArrayList` privado. Lee órdenes hasta `fin`:
+Escribe una clase `Alumno`, con nombre y nota, y una clase `Curso` que guarde sus alumnos en un `ArrayList` privado.
+
+El diagrama de clases es:
+
+```text
++----------------------------------------------------+          +-----------------------+
+| Curso                                              |          | Alumno                |
++----------------------------------------------------+ 1      * +-----------------------+
+| - alumnos: ArrayList<Alumno>                       |----------| - nombre: String      |
++----------------------------------------------------+          | - nota: double        |
+| - posicion(nombre: String): int                    |          +-----------------------+
+| + inscribir(nombre: String, nota: double): boolean |          | + getNombre(): String |
+| + retirar(nombre: String): boolean                 |          | + getNota(): double   |
+| + estaVacio(): boolean                             |          | + toString(): String  |
+| + promedio(): double                               |          +-----------------------+
+| + mostrar()                                        |
++----------------------------------------------------+
+```
+
+Lee órdenes hasta `fin`:
 
 - `inscribir nombre nota`: muestra `Inscrito nombre`, o `nombre ya está inscrito` si ya estaba, sin cambiar su nota.
 - `retirar nombre`: muestra `Retirado nombre`, o `nombre no está inscrito`.

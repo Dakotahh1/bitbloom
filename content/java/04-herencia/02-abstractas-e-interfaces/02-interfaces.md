@@ -114,6 +114,34 @@ Resta: 8
 
 La lambda `(a, b) -> a + b` es un objeto que implementa `Operacion`: su método `aplicar` devuelve `a + b`. Java deduce los tipos de `a` y `b` a partir de la interfaz. Así se pueden guardar comportamientos en variables y pasarlos a métodos, como hiciste con los comparadores.
 
+## En un diagrama
+
+Una interfaz lleva `<<interfaz>>` sobre su nombre. Las clases que la implementan se unen a ella con una línea punteada y la misma punta de la herencia:
+
+```text
+         +---------------------+
+         | <<interfaz>>        |
+         | Pagable             |
+         +---------------------+
+         | + monto(): int      |
+         | + detalle(): String |
+         +---------------------+
+                    ^
+                    :
+         +..........+..........+
+         :                     :
++----------------+  +---------------------+
+| Factura        |  | Multa               |
++----------------+  +---------------------+
+| - neto: int    |  | - valor: int        |
++----------------+  +---------------------+
+| + monto(): int |  | + monto(): int      |
++----------------+  | + detalle(): String |
+                    +---------------------+
+```
+
+`Multa` también escribe su propio `detalle`, así que lo muestra; `Factura` usa el `default` de la interfaz. Cuando una clase hereda de otra e implementa una interfaz, el diagrama tiene las dos líneas: la continua hacia la superclase y la punteada hacia la interfaz. Si se cruzan demasiado, se suele dibujar la interfaz aparte, con las clases que la implementan en cajas solo con su nombre.
+
 ## ¿Clase abstracta o interfaz?
 
 | | Clase abstracta | Interfaz |

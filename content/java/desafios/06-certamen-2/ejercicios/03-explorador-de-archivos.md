@@ -50,6 +50,35 @@ tests:
 
 Escribe una clase abstracta `Elemento`, con nombre y un método abstracto `tamano()`, y dos subclases: `Archivo`, que tiene su propio tamaño, y `Carpeta`, que guarda una lista de elementos y cuyo tamaño es la suma de lo que contiene. Una carpeta puede contener otras carpetas.
 
+El diagrama de clases es:
+
+```text
+            +----------------------------------------+
+            | Elemento {abstracta}                   |
+            +----------------------------------------+
+            | - nombre: String                       |
+            +----------------------------------------+
+            | + getNombre(): String                  |
+            | + tamano(): int {abstracto}            |
+            | + mostrar(sangria: String) {abstracto} |
+            +----------------------------------------+
+                                 ^
+                                 |
+              +------------------+------------------+
+              |                                     |
++----------------------------+  +---------------------------------------+
+| Archivo                    |  | Carpeta                               |
++----------------------------+  +---------------------------------------+
+| - tamano: int              |  | - hijos: ArrayList<Elemento>          |
++----------------------------+  +---------------------------------------+
+| + tamano(): int            |  | + agregar(e: Elemento)                |
+| + mostrar(sangria: String) |  | + subcarpeta(nombre: String): Carpeta |
++----------------------------+  | + getHijos(): ArrayList<Elemento>     |
+                                | + tamano(): int                       |
+                                | + mostrar(sangria: String)            |
+                                +---------------------------------------+
+```
+
 Todo parte en una carpeta raíz llamada `/`. Lee órdenes hasta que se acabe la entrada:
 
 - `carpeta ruta`: crea una carpeta;

@@ -268,3 +268,24 @@ public class Main {
 
 <!-- explicacion -->
 El PIN se lee y se compara como texto, porque una clave como `0420` perdería su cero si se convirtiera en número. `Cajero` aplica todas las reglas y anota los movimientos, y `main` solo conversa con el usuario. Los archivos se escriben una sola vez al final: si la tarjeta se bloquea, el `return` termina el programa antes y nada cambia.
+
+Este es el diagrama de clases de la solución:
+
+```text
+                                                      +-----------+
+                                                      | Exception |
+                                                      +-----------+
+                                                            ^
+                                                            |
++---------------------------------------+  lanza   +-----------------+
+| Cajero                                |--------->| CajeroException |
++---------------------------------------+          +-----------------+
+| - saldo: int                          |
+| - movimientos: ArrayList<String>      |
++---------------------------------------+
+| + getSaldo(): int                     |
+| + getMovimientos(): ArrayList<String> |
+| + girar(monto: int)                   |
+| + depositar(monto: int)               |
++---------------------------------------+
+```

@@ -49,6 +49,32 @@ tests:
 
 Una tienda vende productos a precio normal, con un porcentaje de descuento, o en pack del tipo "lleva n y paga m". Escribe una clase `Producto` y una subclase por cada tipo de oferta, de modo que el total de una compra se calcule siempre con el mismo método.
 
+El diagrama de clases es:
+
+```text
+                +-----------------------------+
+                | Producto                    |
+                +-----------------------------+
+                | - nombre: String            |
+                | # precio: int               |
+                +-----------------------------+
+                | + getNombre(): String       |
+                | + total(cantidad: int): int |
+                +-----------------------------+
+                               ^
+                               |
+               +---------------+----------------+
+               |                                |
++-----------------------------+  +-----------------------------+
+| ConDescuento                |  | EnPack                      |
++-----------------------------+  +-----------------------------+
+| - porcentaje: int           |  | - lleva: int                |
++-----------------------------+  | - paga: int                 |
+| + total(cantidad: int): int |  +-----------------------------+
++-----------------------------+  | + total(cantidad: int): int |
+                                 +-----------------------------+
+```
+
 Lee la definición de los productos y después las compras, hasta que se acabe la entrada:
 
 - `normal nombre precio`

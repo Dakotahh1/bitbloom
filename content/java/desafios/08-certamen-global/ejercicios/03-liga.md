@@ -63,7 +63,37 @@ tests:
 
 El archivo `partidos.txt` tiene un partido por línea: el equipo local, sus goles, el equipo visitante y sus goles. Un triunfo da 3 puntos, un empate 1 y una derrota 0. Una línea se rechaza, revisando en este orden, si no tiene cuatro partes (`faltan datos`), si los goles no son enteros (`los goles deben ser enteros`), si algún gol es negativo (`goles negativos`) o si un equipo juega contra sí mismo (`un equipo no puede jugar contra sí mismo`). Por cada línea rechazada, muestra `Línea N: ` y el motivo.
 
-Escribe una clase `Equipo` que implemente `Comparable` con el orden de la tabla: más puntos primero, después mejor diferencia de goles, después más goles a favor y, al final, el nombre en orden alfabético. Escribe `tabla.txt` con una línea por equipo: su posición, su nombre, sus puntos, los partidos jugados, ganados, empatados y perdidos, los goles a favor y en contra, y la diferencia, separados por un espacio. Al final, muestra cuántos partidos fueron válidos y el campeón.
+Escribe una clase `Equipo` que implemente `Comparable` con el orden de la tabla: más puntos primero, después mejor diferencia de goles, después más goles a favor y, al final, el nombre en orden alfabético.
+
+El diagrama de clases es:
+
+```text
+          +--------------------+
+          | <<interfaz>>       |                        +-----------+
+          | Comparable<Equipo> |                        | Exception |
+          +--------------------+                        +-----------+
+                     ^                                        ^
+                     :                                        |
++----------------------------------------+  lanza   +------------------+
+| Equipo                                 |--------->| PartidoException |
++----------------------------------------+          +------------------+
+| - nombre: String                       |
+| - ganados: int                         |
+| - empatados: int                       |
+| - perdidos: int                        |
+| - aFavor: int                          |
+| - enContra: int                        |
++----------------------------------------+
+| + getNombre(): String                  |
+| + registrar(propios: int, ajenos: int) |
+| + puntos(): int                        |
+| + diferencia(): int                    |
+| + compareTo(otro: Equipo): int         |
+| + toString(): String                   |
++----------------------------------------+
+```
+
+Escribe `tabla.txt` con una línea por equipo: su posición, su nombre, sus puntos, los partidos jugados, ganados, empatados y perdidos, los goles a favor y en contra, y la diferencia, separados por un espacio. Al final, muestra cuántos partidos fueron válidos y el campeón.
 
 Con este archivo:
 

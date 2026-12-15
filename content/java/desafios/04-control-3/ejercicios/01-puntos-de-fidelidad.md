@@ -51,6 +51,22 @@ Una tienda da 1 punto por cada $1000 completos de una compra: una de $15990 da 1
 
 Escribe una clase `Cliente`, con su nombre y sus puntos, que sepa sumar los puntos de una compra, y una clase `Tienda` que guarde a sus clientes en un mapa, del nombre al `Cliente`. La tienda registra cada compra y entrega el ranking: una lista de clientes ordenada de más a menos puntos y, si empatan, por nombre.
 
+El diagrama de clases es:
+
+```text
++-----------------------------------------+          +-----------------------+
+| Tienda                                  |          | Cliente               |
++-----------------------------------------+ 1      * +-----------------------+
+| - clientes: TreeMap<String,Cliente>     |<>--------| - nombre: String      |
++-----------------------------------------+          | - puntos: int         |
+| + registrar(nombre: String, monto: int) |          +-----------------------+
+| + ranking(): ArrayList<Cliente>         |          | + comprar(monto: int) |
+| + puntosEntregados(): int               |          | + getNombre(): String |
++-----------------------------------------+          | + getPuntos(): int    |
+                                                     | + toString(): String  |
+                                                     +-----------------------+
+```
+
 Muestra el ranking numerado, con `punto` o `puntos` según corresponda, y al final el total de puntos entregados.
 
 Con esta entrada:

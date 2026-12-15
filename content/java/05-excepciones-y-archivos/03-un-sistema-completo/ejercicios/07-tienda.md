@@ -353,3 +353,40 @@ public class Main {
 
 <!-- explicacion -->
 El carro guarda solo códigos y cantidades, y el catálogo sabe todo lo demás: así un precio vive en un único lugar. `detalle` arma las líneas en un `StringBuilder` para que `carro` y la boleta usen exactamente el mismo formato. El stock se descuenta después de escribir la boleta: si el archivo no se pudiera escribir, la venta no habría ocurrido y el inventario seguiría intacto.
+
+Este es el diagrama de clases de la solución:
+
+```text
++----------------------------------------------------+         +-----------+
+| Tienda                                             |         | Exception |
++----------------------------------------------------+         +-----------+
+| - catalogo: TreeMap<String,Producto>               |               ^
+| - carro: LinkedHashMap<String,Integer>             |               |
++----------------------------------------------------+      +-----------------+
+| + cargar(archivo: String)                          |      | TiendaException |
+| + guardar(archivo: String)                         |      +-----------------+
+| - buscar(codigo: String): Producto                 |
+| + agregar(codigo: String, cantidad: int): Producto |
+| + quitar(codigo: String): Producto                 |
+| + carroVacio(): boolean                            |
+| + detalle(lineas: StringBuilder): int              |
+| + pagar(archivo: String): int                      |
++----------------------------------------------------+
+                          <> 1
+                          |
+                          | *
+            +----------------------------+
+            | Producto                   |
+            +----------------------------+
+            | - codigo: String           |
+            | - nombre: String           |
+            | - precio: int              |
+            | - stock: int               |
+            +----------------------------+
+            | + getNombre(): String      |
+            | + getPrecio(): int         |
+            | + getStock(): int          |
+            | + descontar(cantidad: int) |
+            | + aCsv(): String           |
+            +----------------------------+
+```
