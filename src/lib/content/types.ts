@@ -1,6 +1,9 @@
 // Shapes of the course content generated from /content by scripts/content/build.mjs.
 
-export type LangId = 'c' | 'python';
+/** A world: a course with its own content, progress and colors. */
+export type LangId = 'c' | 'python' | 'java' | 'datos';
+/** The engine that runs a world's code. Several worlds may share one. */
+export type RuntimeId = 'c' | 'python' | 'java';
 export type Difficulty = 'facil' | 'media' | 'dificil';
 
 export interface TestCase {
@@ -12,6 +15,8 @@ export interface TestCase {
   files?: Record<string, string>;
   /** Files the program must create; their content is compared too. */
   expectedFiles?: Record<string, string>;
+  /** Charts the program must show at least (data world). */
+  figures?: number;
 }
 
 export interface Hint {
@@ -55,6 +60,8 @@ export interface Exercise extends ExerciseMeta {
   timeoutMs: number;
   /** How output is compared: exact (default, prompts ignored), tokens or numbers. */
   check: 'exact' | 'tokens' | 'numbers';
+  /** Rules of restrictions.js this exercise may break, because its statement asks for it. */
+  allow?: string[];
 }
 
 export interface TopicMeta {

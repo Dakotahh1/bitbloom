@@ -26,7 +26,14 @@ content/
       output-rush.yaml  bug-hunt.yaml  parsons.yaml  typing.yaml
   python/
     ...
+  java/
+    ...
+  datos/                              Python con NumPy, pandas, matplotlib y plotnine
+    ...
 ```
+
+Cada carpeta es un mundo. El mundo `datos` se escribe en Python, pero corre con sus librerías y tiene su
+propio progreso, color y ruta.
 
 - El prefijo numérico (`01-`, `02-`) solo fija el orden y se quita del identificador: el tema
   `04-ciclos` se llama `ciclos` y el ejercicio `ejercicios/01-tabla.md` es `ciclos/tabla`.
@@ -78,7 +85,20 @@ int main(void) {
 ```
 ````
 
-Usa `python run` para Python. Un bloque sin `run` se muestra resaltado, pero no se ejecuta.
+Usa `python run` para Python y `java run` para Java. En el mundo de datos, un bloque `python run` tiene
+NumPy, pandas, matplotlib y plotnine, y muestra los gráficos en la consola. Un bloque sin `run` se muestra
+resaltado, pero no se ejecuta. Si el ejemplo está hecho para fallar, como uno que muestra una excepción,
+márcalo con `error` (`java run error`) para que el validador espere el error.
+
+**Archivo de datos.** Un bloque con `file=` se muestra como archivo, y cada ejemplo ejecutable de la
+lección lo encuentra en su carpeta:
+
+````markdown
+```csv file=ventas.csv
+fecha,local,producto,unidades,precio
+2026-03-02,Centro,pan,12,1200
+```
+````
 
 **Salida esperada**, con el estilo de la consola:
 
@@ -181,7 +201,8 @@ No hace falta otra variable: la multiplicación se puede hacer dentro del mismo 
 | `hints`      | no          | Pistas en orden. `after` indica cuántos intentos fallidos se necesitan para verla.     |
 | `tests`      | sí          | Casos de prueba (ver abajo).                                                           |
 | `check`      | no          | Cómo comparar la salida: `exact` (por defecto), `tokens` o `numbers`.                  |
-| `timeout`    | no          | Milisegundos por caso antes de detener el programa. Por defecto, 3000.                 |
+| `timeout`    | no          | Milisegundos por caso antes de detener el programa. Por defecto, 3000 (10000 en datos). |
+| `allow`      | no          | Reglas de [restricción](#restricciones) que este ejercicio puede saltarse.             |
 
 ### Casos de prueba
 
@@ -192,6 +213,7 @@ No hace falta otra variable: la multiplicación se puede hacer dentro del mismo 
 | `hidden`        | `true` para que el estudiante no vea el caso hasta comprobar.                                    |
 | `files`         | Archivos que existen antes de ejecutar: `{ nombre: contenido }`.                                  |
 | `expectedFiles` | Archivos que el programa debe dejar escritos. Con valor `null`, `--fill` los completa.            |
+| `figures`       | Gráficos que el programa debe mostrar (mundo de datos). Sin ellos, el caso no pasa.              |
 
 Cada ejercicio debe tener al menos un caso visible. Los ocultos cubren los bordes: el cero, los negativos,
 la lista vacía, el empate.
@@ -202,9 +224,37 @@ la lista vacía, el empate.
   ejemplo. Cada bloque `output` del enunciado debe ser idéntico a la salida de algún caso de prueba; el
   validador lo comprueba.
 - **`<!-- plantilla -->`**: el código con el que parte el estudiante. Si falta, se usa un `main` vacío.
-- **`<!-- solucion -->`**: obligatoria. Es la solución de referencia que se valida contra los casos.
+- **`<!-- solucion -->`**: obligatoria. Es la solución de referencia que se valida contra los casos. El
+  estudiante la ve después de resolver el ejercicio, así que debe ser la forma que el curso enseña en ese
+  punto, no la más corta.
 - **`<!-- explicacion -->`**: por qué funciona la solución, qué detalle era fácil pasar por alto y, si
   aplica, cómo se compara con el otro lenguaje.
+
+En el mundo de datos, si el enunciado muestra un archivo con `file=`, debe ser idéntico al que usa algún
+caso de prueba en `files`; el validador lo comprueba.
+
+## Restricciones
+
+Los cursos avanzan módulo a módulo y cada ejercicio usa solo lo que se vio hasta él:
+
+- un ejercicio de práctica, lo enseñado hasta su tema, incluido;
+- un control o certamen, lo que enseñan su módulo y los anteriores;
+- el examen final, todo el curso.
+
+Las reglas están en `src/lib/content/restrictions.js`: cada una dice qué detecta (`for`, `split`, `struct`,
+`ArrayList`, `groupby`...) y el tema que lo enseña, o `null` si el curso nunca lo usa (en Python, por
+ejemplo, `lambda` o las comprensiones). La app revisa el código del estudiante cuando pasa las pruebas, y
+el validador revisa cada solución de referencia.
+
+Si un enunciado pide justo algo que se ve más adelante, el ejercicio lo declara con `allow`, usando el `id`
+de la regla:
+
+```yaml
+allow:
+  - import # el enunciado pide math.pi
+```
+
+Úsalo poco: si un ejercicio necesita varias reglas de más adelante, probablemente va en otro tema.
 
 ## Desafíos
 
@@ -236,11 +286,14 @@ lo avisa.
 
 Hay siete juegos y cada uno tiene tres niveles que siguen el orden del curso:
 
-| Nivel     | C                                    | Python                             |
-| --------- | ------------------------------------ | ---------------------------------- |
-| 1 Fácil   | Variables, operadores y decisiones   | Variables, operadores y decisiones |
-| 2 Media   | Ciclos, funciones y arreglos         | Ciclos y funciones                 |
-| 3 Difícil | Punteros, cadenas, structs y memoria | Listas, tuplas y cadenas           |
+| Mundo             | 1 Fácil                                      | 2 Media                                             | 3 Difícil                            |
+| ----------------- | -------------------------------------------- | --------------------------------------------------- | ------------------------------------ |
+| C                 | Variables, operadores y decisiones           | Ciclos, funciones y arreglos                        | Punteros, cadenas, structs y memoria |
+| Python            | Variables, operadores y decisiones           | Ciclos y funciones                                  | Listas, tuplas y cadenas             |
+| Java              | Tipos, decisiones, ciclos y arreglos         | Clases, objetos y colecciones                       | Herencia, interfaces y excepciones   |
+| Python para datos | Arreglos de NumPy y operaciones vectorizadas | Series y DataFrames: seleccionar, filtrar y ordenar | Limpiar, agrupar y combinar tablas   |
+
+Los temas de cada nivel están en `src/sections/games/catalog.ts`.
 
 Cada archivo de `juegos/` es una lista YAML y cada ronda dice su `level`. Un nivel necesita al menos 10
 rondas de Predice la salida y de Completa, 8 de Caza el bug y de Traza, 5 de Ordena el código, 3 de
@@ -314,8 +367,9 @@ parejas:
 ```
 
 En C cada expresión se imprime con `printf("%d\n", ...)`; si necesita otro formato, se indica con `fmt`
-(por ejemplo `fmt: '%c'`) y la tarjeta lo muestra. Dentro de un nivel no se repiten expresiones ni valores,
-para que cada tablero tenga una sola solución.
+(por ejemplo `fmt: '%c'`) y la tarjeta lo muestra. En Java se imprime con `System.out.println(...)` dentro
+de un `main` que importa `java.util.*`, y en Python con `print(...)`. Dentro de un nivel no se repiten
+expresiones ni valores, para que cada tablero tenga una sola solución.
 
 `input` es opcional en los juegos con código: es la entrada que se usa al ejecutarlo. El validador revisa
 que cada ronda compile, en C sin advertencias, y además:
@@ -338,6 +392,11 @@ que cada ronda compile, en C sin advertencias, y además:
   conviene que estén bien desde el principio. Si algo es confuso, reescríbelo; no agregues párrafos que
   corrijan lo anterior.
 - **En C, piensa en wasm32.** `long` mide 32 bits: para números grandes usa `long long` y `%lld`.
+- **En Java, una clase `Main`.** Los programas se escriben en una clase pública `Main` y leen el teclado
+  con un solo `Scanner`. Los decimales de `printf` y `String.format` salen con punto: el motor usa el
+  formato de en_GB y el validador corre la JVM con el mismo.
+- **En datos, archivos que se revisen a mano.** El CSV de un ejercicio cabe en el enunciado (hasta unas 25
+  filas), y los casos ocultos cubren los bordes, como el archivo que trae solo el encabezado.
 - **Cuida los bordes del redondeo.** Evita casos donde un promedio quede justo en el límite de una
   condición, como 3,95 frente a 4,0.
 
@@ -351,5 +410,8 @@ npm run content:check -- --only=ciclos --fill # escribe las salidas que falten
 ```
 
 El validador compila cada solución en C con el mismo Clang de la app y ejecuta cada solución en Python con
-CPython (necesitas Python 3 instalado). Informa cada caso que falla con la salida esperada y la obtenida.
+CPython (necesitas Python 3 instalado). Las del mundo de datos corren en Pyodide bajo Node, y las de Java en
+el motor de la app y, si `JAVA_HOME` apunta a un JDK 25 o `javac` está en el `PATH`, también en la JVM. En
+los mundos de Java y de datos revisa además los ejemplos de las lecciones. Informa cada caso que falla con
+la salida esperada y la obtenida, y cada solución que use algo que el curso todavía no enseña.
 Con `npm run dev` abierto, la app se recarga sola cuando guardas un archivo de `content/`.

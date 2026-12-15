@@ -8,6 +8,10 @@
     "python": {
       "code": "print(\"Hola, mundo\")",
       "output": "Hola, mundo"
+    },
+    "java": {
+      "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Hola, mundo\");\n    }\n}",
+      "output": "Hola, mundo"
     }
   },
   "learn": {
@@ -22,6 +26,12 @@
       "output": "Tengo {{v}} años",
       "sample": "19",
       "error": "SyntaxError: invalid syntax"
+    },
+    "java": {
+      "code": "public class Main {\n    public static void main(String[] args) {\n        int edad = {{v}};\n        System.out.println(\"Tengo \" + edad + \" años\");\n    }\n}",
+      "output": "Tengo {{v}} años",
+      "sample": "19",
+      "error": "Main.java:3: error: illegal start of expression"
     }
   },
   "practice": {
@@ -44,6 +54,16 @@
         [0, 0]
       ],
       "error": "SyntaxError: invalid syntax"
+    },
+    "java": {
+      "code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        System.out.println(n * {{k}});\n    }\n}",
+      "answer": "2",
+      "tests": [
+        [3, 6],
+        [5, 10],
+        [0, 0]
+      ],
+      "error": "Main.java:7: error: illegal start of expression"
     }
   },
   "game": {
@@ -55,6 +75,12 @@
     },
     "python": {
       "code": "puntos = 10\npuntos = puntos * 2 + 1\nprint(puntos)",
+      "options": ["21", "30", "12"],
+      "answer": 0,
+      "explain": "Primero se multiplica y después se suma: 10 * 2 + 1 da 21."
+    },
+    "java": {
+      "code": "public class Main {\n    public static void main(String[] args) {\n        int puntos = 10;\n        puntos = puntos * 2 + 1;\n        System.out.println(puntos);\n    }\n}",
       "options": ["21", "30", "12"],
       "answer": 0,
       "explain": "Primero se multiplica y después se suma: 10 * 2 + 1 da 21."

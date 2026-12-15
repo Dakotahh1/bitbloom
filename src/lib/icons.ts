@@ -60,8 +60,6 @@ import i_copy from '@phosphor-icons/core/assets/bold/copy-bold.svg?raw';
 import i_confetti from '@phosphor-icons/core/assets/bold/confetti-bold.svg?raw';
 import i_medal from '@phosphor-icons/core/assets/bold/medal-bold.svg?raw';
 import i_crown from '@phosphor-icons/core/assets/bold/crown-bold.svg?raw';
-import i_ranking from '@phosphor-icons/core/assets/bold/ranking-bold.svg?raw';
-import i_sign_out from '@phosphor-icons/core/assets/bold/sign-out-bold.svg?raw';
 import i_target from '@phosphor-icons/core/assets/bold/target-bold.svg?raw';
 import i_bug from '@phosphor-icons/core/assets/bold/bug-bold.svg?raw';
 import i_puzzle_piece from '@phosphor-icons/core/assets/bold/puzzle-piece-bold.svg?raw';
@@ -161,6 +159,20 @@ import i_git_fork from '@phosphor-icons/core/assets/bold/git-fork-bold.svg?raw';
 import i_grid_four from '@phosphor-icons/core/assets/bold/grid-four-bold.svg?raw';
 import i_memory from '@phosphor-icons/core/assets/bold/memory-bold.svg?raw';
 import i_package from '@phosphor-icons/core/assets/bold/package-bold.svg?raw';
+import i_ranking from '@phosphor-icons/core/assets/bold/ranking-bold.svg?raw';
+import i_sign_out from '@phosphor-icons/core/assets/bold/sign-out-bold.svg?raw';
+import i_file_image from '@phosphor-icons/core/assets/bold/file-image-bold.svg?raw';
+import i_brackets_square from '@phosphor-icons/core/assets/bold/brackets-square-bold.svg?raw';
+import i_calculator from '@phosphor-icons/core/assets/bold/calculator-bold.svg?raw';
+import i_table from '@phosphor-icons/core/assets/bold/table-bold.svg?raw';
+import i_funnel from '@phosphor-icons/core/assets/bold/funnel-bold.svg?raw';
+import i_broom from '@phosphor-icons/core/assets/bold/broom-bold.svg?raw';
+import i_intersect from '@phosphor-icons/core/assets/bold/intersect-bold.svg?raw';
+import i_chart_line from '@phosphor-icons/core/assets/bold/chart-line-bold.svg?raw';
+import i_chart_scatter from '@phosphor-icons/core/assets/bold/chart-scatter-bold.svg?raw';
+import i_grid_nine from '@phosphor-icons/core/assets/bold/grid-nine-bold.svg?raw';
+import i_sigma from '@phosphor-icons/core/assets/bold/sigma-bold.svg?raw';
+import i_sliders_horizontal from '@phosphor-icons/core/assets/bold/sliders-horizontal-bold.svg?raw';
 
 export const icons = {
   house: i_house,
@@ -222,8 +234,6 @@ export const icons = {
   confetti: i_confetti,
   medal: i_medal,
   crown: i_crown,
-  ranking: i_ranking,
-  'sign-out': i_sign_out,
   target: i_target,
   bug: i_bug,
   'puzzle-piece': i_puzzle_piece,
@@ -323,6 +333,20 @@ export const icons = {
   'grid-four': i_grid_four,
   memory: i_memory,
   package: i_package,
+  ranking: i_ranking,
+  'sign-out': i_sign_out,
+  'file-image': i_file_image,
+  'brackets-square': i_brackets_square,
+  calculator: i_calculator,
+  table: i_table,
+  funnel: i_funnel,
+  broom: i_broom,
+  intersect: i_intersect,
+  'chart-line': i_chart_line,
+  'chart-scatter': i_chart_scatter,
+  'grid-nine': i_grid_nine,
+  sigma: i_sigma,
+  'sliders-horizontal': i_sliders_horizontal,
 } as const;
 
 export type IconName = keyof typeof icons;

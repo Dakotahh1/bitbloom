@@ -6,8 +6,9 @@
   import Icon from '$lib/components/Icon.svelte';
   import Star from '$lib/components/Star.svelte';
   import Modal from '$lib/components/Modal.svelte';
-  import type { ChallengeMeta, CourseIndex, LangId } from '$lib/content/types';
-  import { loadCourse } from '$lib/content/loader.svelte';
+  import type { ChallengeMeta, CourseIndex, Exercise, LangId } from '$lib/content/types';
+  import { loadCourse, loadExercise } from '$lib/content/loader.svelte';
+  import CodeEditor from '$lib/editor/CodeEditor.svelte';
   import Difficulty from '$lib/components/Difficulty.svelte';
   import { emit } from '$lib/events';
   import { nav, openExercise } from '$lib/state/nav.svelte';
@@ -56,6 +57,10 @@
   // svelte-ignore state_referenced_locally
   let run = $state<ChallengeRunState | null>(loadRun(lang));
   let pending = $state<ChallengeMeta | null>(null);
+  // Reference solutions after a challenge: shown right away for what you solved, and on request
+  // for what you did not.
+  let solutionOf = $state<Exercise | null>(null);
+  let revealed = $state(false);
   let result = $state<ChallengeResult | null>(null);
   let standing = $state<Standings | null>(null);
   let rankFailed = $state('');
@@ -192,6 +197,19 @@
     }
   });
 
+  async function openSolution(id: string, solved: boolean) {
+    const ex = await loadExercise(lang, id);
+    if (!ex) return;
+    revealed = solved;
+    solutionOf = ex;
+  }
+
+  function practiceInstead(id: string) {
+    solutionOf = null;
+    result = null;
+    openExercise(id, lang);
+  }
+
   function review(r: ChallengeResult) {
     const missing = r.exercises.filter((e) => !e.solved);
     for (const e of missing.length ? missing : r.exercises) openExercise(e.id, lang);
@@ -240,14 +258,17 @@
           {#each result.exercises as e (e.id)}
             <li class:ok={e.solved}>
               <Icon name={e.solved ? 'check-circle' : 'x-circle'} size={18} />
-              {e.title}
+              <span class="ex-title">{e.title}</span>
+              <button class="sol-link" onclick={() => openSolution(e.id, e.solved)}>
+                <Icon name="key" size={15} /> Solución
+              </button>
             </li>
           {/each}
         </ul>
         <p class="muted small">
           {result.stars === 3
-            ? 'Todo resuelto. Si quieres, inténtalo de nuevo para bajar tu tiempo.'
-            : 'En Práctica puedes revisar los ejercicios que faltaron, con pistas y la solución.'}
+            ? 'Todo resuelto. Compara tus programas con las soluciones de referencia o inténtalo de nuevo para bajar tu tiempo.'
+            : 'Cada ejercicio tiene una solución de referencia. Los que faltaron también puedes intentarlos otra vez en Práctica, con pistas.'}
         </p>
         <div class="actions">
           <Button variant="primary" icon="code" onclick={() => review(result!)}>
@@ -351,6 +372,40 @@
     exercises={boardOf.exercises.length}
   />
 {/if}
+
+<Modal
+  open={solutionOf !== null}
+  onclose={() => (solutionOf = null)}
+  title={solutionOf?.title ?? ''}
+  width={revealed ? '760px' : '480px'}
+>
+  {#if solutionOf}
+    {#if revealed}
+      <p class="muted small">
+        Una solución posible, escrita solo con la materia que permite este desafío. Hay muchas formas
+        correctas: compárala con la tuya.
+      </p>
+      <div class="sol-code">
+        <CodeEditor value={solutionOf.solution} {lang} readonly compact label="Solución de referencia" />
+      </div>
+      {#if solutionOf.explanationHtml}
+        <h3 class="sol-h">Por qué funciona</h3>
+        <div class="prose">{@html solutionOf.explanationHtml}</div>
+      {/if}
+    {:else}
+      <p>
+        Este ejercicio quedó sin resolver. Puedes intentarlo otra vez en Práctica, con pistas, o ver la
+        solución ahora.
+      </p>
+      <div class="actions">
+        <Button variant="primary" icon="code" onclick={() => practiceInstead(solutionOf!.id)}>
+          Intentarlo en Práctica
+        </Button>
+        <Button variant="ghost" icon="key" onclick={() => (revealed = true)}>Ver la solución</Button>
+      </div>
+    {/if}
+  {/if}
+</Modal>
 
 <Modal
   open={pending !== null}
@@ -609,11 +664,42 @@
     background: var(--surface-2);
     color: var(--ink-2);
   }
-  .ex-list li :global(svg) {
+  .ex-list li > :global(svg) {
+    flex: none;
     color: var(--danger);
   }
-  .ex-list li.ok :global(svg) {
+  .ex-list li.ok > :global(svg) {
     color: var(--success);
+  }
+  .ex-title {
+    flex: 1;
+  }
+  .sol-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border: var(--bw) solid var(--line-strong);
+    border-radius: var(--r-pill);
+    background: var(--surface-1);
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .sol-link:hover {
+    background: var(--surface-3);
+  }
+  .sol-code {
+    margin: 12px 0 16px;
+    border: var(--bw) solid var(--line-strong);
+    border-radius: var(--r-md);
+    overflow: hidden;
+  }
+  .sol-h {
+    margin: 0 0 6px;
+    font-size: var(--text-md);
   }
   .actions {
     display: flex;

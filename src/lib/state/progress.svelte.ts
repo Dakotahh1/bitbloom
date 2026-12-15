@@ -1,6 +1,7 @@
 // Learning progress, persisted in IndexedDB. Pure data plus small mutation helpers;
 // rewards and side effects live in src/lib/gamification/engine.ts.
 import type { LangId } from '$lib/content/types';
+import { perWorld } from '$lib/languages/registry';
 import { migrateGameRecords } from './game-records';
 import { dayKey } from '$lib/gamification/dates';
 import type { StreakState } from '$lib/gamification/streak';
@@ -93,7 +94,7 @@ export const emptyProgress = (): Progress => ({
   streak: { current: 0, best: 0, lastDay: null, freezes: 0 },
   achievements: {},
   games: {},
-  langs: { c: emptyLang(), python: emptyLang() },
+  langs: perWorld(() => emptyLang()),
   agenda: [],
   notes: {},
   counters: {},
@@ -112,10 +113,7 @@ export async function loadProgress() {
     Object.assign(progress, base, saved, {
       games: migrateGameRecords(saved.games),
       streak: { ...base.streak, ...saved.streak },
-      langs: {
-        c: { ...emptyLang(), ...saved.langs?.c },
-        python: { ...emptyLang(), ...saved.langs?.python },
-      },
+      langs: perWorld((l) => ({ ...emptyLang(), ...saved.langs?.[l] })),
     });
   }
   progressStatus.ready = true;

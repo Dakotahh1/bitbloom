@@ -13,7 +13,32 @@ import { join, basename } from 'node:path';
 import * as yaml from 'js-yaml';
 import { createRenderer, toText } from './markdown.mjs';
 
-export const LANGS = ['c', 'python'];
+/** Every world and the language its code is written in (worlds may share one). */
+// `timeout` is the default time limit of an exercise, in milliseconds. `runner` is what the
+// validator checks solutions with: Pyodide when they use libraries only the app's Python has.
+export const WORLDS = {
+  c: { code: 'c', timeout: 3000, runner: 'c' },
+  python: { code: 'python', timeout: 3000, runner: 'python' },
+  java: { code: 'java', timeout: 3000, runner: 'java' },
+  datos: { code: 'python', timeout: 10000, runner: 'pyodide' },
+};
+export const LANGS = Object.keys(WORLDS);
+export const codeLang = (lang) => WORLDS[lang]?.code ?? lang;
+export const runnerOf = (lang) => WORLDS[lang]?.runner ?? codeLang(lang);
+
+const TEMPLATES = {
+  c: '#include <stdio.h>\n\nint main(void) {\n    \n    return 0;\n}\n',
+  java: 'public class Main {\n    public static void main(String[] args) {\n        \n    }\n}\n',
+};
+/** In Java, an exercise that reads data starts with the Scanner already made. */
+const JAVA_INPUT_TEMPLATE =
+  'import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}\n';
+
+function defaultTemplate(lang, tests) {
+  const code = codeLang(lang);
+  if (code === 'java' && tests.some((t) => t.input)) return JAVA_INPUT_TEMPLATE;
+  return TEMPLATES[code] ?? '';
+}
 const XP = { facil: 10, media: 20, dificil: 35 };
 const DIFFS = new Set(['facil', 'media', 'dificil']);
 
@@ -82,6 +107,7 @@ export function parseTests(meta, file) {
     hidden: !!t.hidden,
     files: t.files ?? undefined,
     expectedFiles: t.expectedFiles ?? undefined,
+    figures: Number.isInteger(t.figures) && t.figures > 0 ? t.figures : undefined,
   }));
 }
 
@@ -92,6 +118,7 @@ export function loadExerciseFile(path, { lang, id, topicId, moduleId, render }) 
   const difficulty = String(meta.difficulty ?? 'media');
   if (!DIFFS.has(difficulty)) throw new Error(`${path}: dificultad inválida "${difficulty}"`);
   const statementHtml = render(parts.statement);
+  const tests = parseTests(meta, path);
   return {
     id,
     title: String(meta.title ?? stripNum(basename(path))),
@@ -103,15 +130,18 @@ export function loadExerciseFile(path, { lang, id, topicId, moduleId, render }) 
     tags: Array.isArray(meta.tags) ? meta.tags.map(String) : [],
     summary: String(meta.summary ?? toText(statementHtml).slice(0, 140)),
     statementHtml,
-    template: parts.template || (lang === 'c' ? '#include <stdio.h>\n\nint main(void) {\n    \n    return 0;\n}\n' : ''),
+    template: parts.template || defaultTemplate(lang, tests),
     solution: parts.solution,
     explanationHtml: parts.explanation ? render(parts.explanation) : '',
     hints: (meta.hints ?? []).map((h) =>
       typeof h === 'string' ? { after: 1, html: render(h) } : { after: Number(h.after ?? 1), html: render(String(h.text ?? '')) },
     ),
-    tests: parseTests(meta, path),
-    timeoutMs: Number(meta.timeout ?? 3000),
+    tests,
+    timeoutMs: Number(meta.timeout ?? WORLDS[lang]?.timeout ?? 3000),
     check: ['exact', 'tokens', 'numbers'].includes(meta.check) ? meta.check : 'exact',
+    // Constructs this exercise may use before the course teaches them (see restrictions.js),
+    // because the statement asks for them.
+    ...(Array.isArray(meta.allow) && meta.allow.length ? { allow: meta.allow.map(String) } : {}),
     _file: path,
   };
 }
@@ -134,13 +164,14 @@ function topicIcon(name, file) {
 
 export function loadCourse(root, lang) {
   const base = join(root, 'content', lang);
-  const render = createRenderer(lang).render;
+  const render = createRenderer(codeLang(lang)).render;
   const course = readYaml(join(base, 'course.yaml'));
   const modules = [];
   const bundles = {};
   const exercises = {};
   const exerciseTopic = {};
   const allExercises = [];
+  const lessonFiles = [];
   let lessonCount = 0;
 
   for (const modDir of dirs(base).filter((d) => /^\d/.test(d))) {
@@ -159,6 +190,7 @@ export function loadCourse(root, lang) {
         const path = join(topicPath, f);
         const { meta, body } = splitFrontmatter(readFileSync(path, 'utf8'), path);
         const html = render(body);
+        lessonFiles.push({ id: `${topicId}/${stripNum(f)}`, file: path });
         return {
           id: `${topicId}/${stripNum(f)}`,
           title: String(meta.title ?? stripNum(f)),
@@ -282,7 +314,7 @@ export function loadCourse(root, lang) {
     counts: { lessons: lessonCount, exercises: Object.keys(exercises).length, challenges: challenges.length },
   };
 
-  return { index, bundles, games, allExercises };
+  return { index, bundles, games, allExercises, lessonFiles };
 }
 
 function metaOf(ex) {

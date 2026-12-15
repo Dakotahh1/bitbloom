@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Bitbloom · Aprende C y Python",
+  "name": "Bitbloom · Aprende a programar",
   "short_name": "Bitbloom",
-  "description": "Lecciones, ejercicios corregidos al instante, desafíos con tiempo y minijuegos para aprender C y Python. Funciona sin conexión.",
+  "description": "Lecciones, ejercicios corregidos al instante, desafíos con tiempo y minijuegos para aprender C, Python, Java y análisis de datos. Funciona sin conexión.",
   "lang": "es",
   "dir": "ltr",
   "start_url": "./",

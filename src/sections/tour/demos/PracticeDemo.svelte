@@ -4,7 +4,7 @@
   import Icon from '$lib/components/Icon.svelte';
   import TourCode from '../TourCode.svelte';
   import TourConsole from '../TourConsole.svelte';
-  import examples from '../examples.json';
+  import { tourExample } from '../examples';
   import { reducedMotion } from '$lib/state/settings.svelte';
   import type { LangId } from '$lib/content/types';
 
@@ -14,7 +14,7 @@
   }
   let { lang, ondone }: Props = $props();
 
-  const ex = $derived(examples.practice[lang]);
+  const ex = $derived(tourExample('practice', lang));
   let k = $state('');
   let checking = $state(false);
   let error = $state<string | null>(null);

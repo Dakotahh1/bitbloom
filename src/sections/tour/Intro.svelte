@@ -19,7 +19,10 @@
   let { cta = 'Empezar', onfinish }: Props = $props();
 
   const CAPTIONS = [
-    { title: 'Escribe código de verdad', text: 'C y Python corren en tu navegador, sin instalar nada.' },
+    {
+      title: 'Escribe código de verdad',
+      text: 'C, Python y Java corren en tu navegador, sin instalar nada.',
+    },
     {
       title: 'Cada ejercicio se revisa solo',
       text: 'Unas pruebas te dicen en segundos si funciona y, si no, qué falló.',
@@ -161,7 +164,7 @@
     <div class="title" bind:this={titleEl} in:fade={{ duration: still ? 0 : 300 }}>
       <Logo size={128} animated={!still} />
       <h1>bitbloom</h1>
-      <p class="tagline">Aprende C y Python, un bit a la vez.</p>
+      <p class="tagline">Aprende a programar, un bit a la vez.</p>
       <Button variant="primary" size="lg" icon="plant" onclick={onfinish}>{cta}</Button>
       <p class="muted small">Sin cuentas: todo se guarda en este equipo.</p>
     </div>

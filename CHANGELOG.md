@@ -6,6 +6,43 @@ Todos los cambios relevantes del proyecto se registran aquí. El formato sigue
 
 ## [Sin publicar]
 
+## [1.3.0] - 2026-12-15
+
+### Agregado
+
+- El mundo de Java, para Programación Avanzada: cinco módulos (fundamentos, clases y objetos,
+  colecciones, herencia y polimorfismo, y excepciones y archivos) con 31 lecciones en 13 temas, 104
+  ejercicios, cinco controles, dos certámenes y un certamen global. El código se compila con javac de
+  OpenJDK 25 y corre con TeaVM, dentro del navegador, y los errores se explican en español con la línea
+  donde ocurrieron.
+- El mundo de Python para datos, para Análisis Inteligente de Datos: NumPy, pandas, matplotlib y plotnine
+  (el ggplot de Python), con 27 lecciones en 14 temas, 112 ejercicios, cinco controles, un certamen y un
+  certamen global. Los gráficos aparecen en la consola en el orden en que el programa los muestra, y los
+  ejercicios pueden leer archivos CSV y pedir gráficos.
+- Los siete juegos en Java y en datos, con sus tres niveles y sus tableros en el ranking.
+- Cada mundo tiene su color: mandarina para Java y uva para datos.
+- Restricciones por módulo, como en los ramos: un ejercicio de práctica solo puede usar lo que el curso
+  enseñó hasta su tema, y un control o certamen, lo de su módulo y los anteriores. Si las pruebas pasan
+  pero el código usa algo de más adelante, el ejercicio no cuenta como resuelto y el panel de pruebas dice
+  qué quitar y en qué tema se ve.
+- La solución de referencia después de resolver un ejercicio, escrita solo con lo que se vio hasta ese
+  punto. Al terminar un desafío, los resultados muestran la de cada ejercicio y piden confirmación antes de
+  mostrar las de los que quedaron sin resolver.
+- Más ejercicios en C y en Python: cada tema tiene ahora al menos ocho, de dificultad variada, y la
+  práctica de los dos cursos pasa de 104 a 225 ejercicios.
+
+### Cambiado
+
+- La presentación, el título de la página y la imagen para redes dicen "Aprende a programar" en lugar de
+  nombrar solo C y Python. La imagen para redes va sobre un fondo plano y muestra un color por mundo.
+- Acerca de explica cómo corre cada lenguaje y suma los créditos de javac, TeaVM y las librerías de datos.
+- Los lenguajes que vienen son C++, SQL y JavaScript.
+
+### Corregido
+
+- Abrir el material del tema desde un ejercicio dejaba la página congelada.
+- Siglas y letras, del Certamen 3 de Python, dice "1 vez" en vez de "1 veces".
+
 ## [1.2.0] - 2026-12-13
 
 ### Agregado
@@ -136,7 +173,8 @@ Primera versión pública.
 - Aplicación instalable que funciona sin conexión, con aviso cuando hay una versión nueva.
 - La interfaz carga unos 84 kB comprimidos al inicio; el resto se descarga a medida que se usa.
 
-[Sin publicar]: https://github.com/Dakotahh1/bitbloom/compare/v1.2.0...HEAD
+[Sin publicar]: https://github.com/Dakotahh1/bitbloom/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/Dakotahh1/bitbloom/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/Dakotahh1/bitbloom/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/Dakotahh1/bitbloom/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/Dakotahh1/bitbloom/compare/v1.0.0...v1.0.1

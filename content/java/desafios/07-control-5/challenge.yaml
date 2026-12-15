@@ -1,0 +1,6 @@
+title: Control 5
+description: Excepciones propias, archivos de texto y CSV, y un pequeño sistema que carga y guarda sus datos. Tres ejercicios con todo lo visto hasta el último módulo.
+module: excepciones-y-archivos
+kind: control
+timeLimit: 45
+difficulty: media

@@ -3,6 +3,7 @@
 // sections stay mounted after the first visit, so switching tabs never resets your work.
 import { flushSync } from 'svelte';
 import type { LangId } from '$lib/content/types';
+import { isLang, languageOrder, perWorld } from '$lib/languages/registry';
 import { lsGet, lsSet, plain } from './persist';
 
 export type SectionId = 'inicio' | 'aprender' | 'practicar' | 'desafios' | 'juegos' | 'progreso';
@@ -52,15 +53,12 @@ function restoreWorld(saved: Partial<WorldNav> | undefined): WorldNav {
 
 function restore(): NavState {
   const saved = lsGet<Partial<NavState> | null>('nav', null);
-  const base: NavState = { lang: 'c', global: null, worlds: { c: defaultWorld(), python: defaultWorld() } };
+  const base: NavState = { lang: languageOrder[0], global: null, worlds: perWorld(() => defaultWorld()) };
   if (!saved) return base;
   return {
-    lang: saved.lang === 'python' ? 'python' : 'c',
+    lang: isLang(saved.lang) ? saved.lang : languageOrder[0],
     global: null,
-    worlds: {
-      c: restoreWorld(saved.worlds?.c),
-      python: restoreWorld(saved.worlds?.python),
-    },
+    worlds: perWorld((l) => restoreWorld(saved.worlds?.[l])),
   };
 }
 
@@ -69,7 +67,7 @@ export const nav = $state<NavState>(restore());
 /** Sections that have been opened at least once (they stay mounted afterwards). */
 export const mounted = $state<{ worlds: LangId[]; sections: Record<LangId, SectionId[]> }>({
   worlds: [nav.lang],
-  sections: { c: [nav.worlds.c.section], python: [nav.worlds.python.section] },
+  sections: perWorld((l) => [nav.worlds[l].section]),
 });
 
 export const world = () => nav.worlds[nav.lang];
@@ -185,7 +183,7 @@ function fromHash(hash: string) {
     nav.global = parts[0];
     return;
   }
-  const lang = parts[0] === 'python' ? 'python' : parts[0] === 'c' ? 'c' : null;
+  const lang = isLang(parts[0]) ? parts[0] : null;
   if (!lang) return;
   nav.global = null;
   nav.lang = lang;

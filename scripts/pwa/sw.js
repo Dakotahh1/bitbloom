@@ -8,7 +8,8 @@ const APP_CACHE = `bitbloom-app-${VERSION}`;
 // The compilers are large and their URLs carry the version, so they get a cache of their own
 // that survives app updates. Settings can clear it: it looks for "runtime" in the name.
 const RUNTIME_CACHE = 'bitbloom-runtime-v1';
-const RUNTIME_HOSTS = new Set(['cdn.jsdelivr.net']);
+// files.pythonhosted.org serves the few Python wheels Pyodide does not ship (pinned by hash).
+const RUNTIME_HOSTS = new Set(['cdn.jsdelivr.net', 'files.pythonhosted.org']);
 
 const scope = new URL(self.registration.scope);
 

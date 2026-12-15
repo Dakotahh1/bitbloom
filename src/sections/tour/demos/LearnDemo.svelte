@@ -4,7 +4,7 @@
   import Button from '$lib/components/Button.svelte';
   import TourCode from '../TourCode.svelte';
   import TourConsole from '../TourConsole.svelte';
-  import examples from '../examples.json';
+  import { tourExample } from '../examples';
   import { reducedMotion } from '$lib/state/settings.svelte';
   import type { LangId } from '$lib/content/types';
 
@@ -14,8 +14,8 @@
   }
   let { lang, ondone }: Props = $props();
 
-  const ex = $derived(examples.learn[lang]);
-  let value = $state(untrack(() => examples.learn[lang].sample));
+  const ex = $derived(tourExample('learn', lang));
+  let value = $state(untrack(() => tourExample('learn', lang).sample));
   let output = $state<string | null>(null);
   let error = $state<string | null>(null);
   let running = $state(false);

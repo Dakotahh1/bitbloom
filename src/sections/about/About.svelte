@@ -4,7 +4,7 @@
   import Button from '$lib/components/Button.svelte';
   import Logo from '$lib/brand/Logo.svelte';
   import { closeGlobal } from '$lib/state/nav.svelte';
-  import { languages, languageOrder } from '$lib/languages/registry';
+  import { comingSoon, languages, languageOrder } from '$lib/languages/registry';
   import { install, isAppleMobile, promptInstall } from '$lib/install.svelte';
   import { toast } from '$lib/ui/toast.svelte';
 
@@ -42,6 +42,18 @@
       url: 'https://github.com/bjorn3/browser_wasi_shim',
     },
     { name: 'Pyodide', what: 'CPython en WebAssembly', license: 'MPL-2.0', url: 'https://pyodide.org' },
+    {
+      name: 'NumPy, pandas, matplotlib y plotnine',
+      what: 'Análisis de datos y gráficos en Python',
+      license: 'BSD-3-Clause, PSF y MIT',
+      url: 'https://pandas.pydata.org',
+    },
+    {
+      name: 'java-wasm de LiveCodes',
+      what: 'javac de OpenJDK y TeaVM compilados a WebAssembly',
+      license: 'Apache-2.0 y GPL-2.0 con Classpath Exception',
+      url: 'https://github.com/live-codes/java',
+    },
     { name: 'Lezer', what: 'Resaltado de sintaxis', license: 'MIT', url: 'https://lezer.codemirror.net' },
     { name: 'Phosphor Icons', what: 'Íconos', license: 'MIT', url: 'https://phosphoricons.com' },
     {
@@ -81,7 +93,7 @@
       <Logo size={96} animated />
       <div>
         <h1>Bitbloom</h1>
-        <p class="tagline">Aprende C y Python, un bit a la vez.</p>
+        <p class="tagline">Aprende a programar, un bit a la vez.</p>
         <p class="ver"><span>Versión {__APP_VERSION__}</span> compilada el {built}</p>
       </div>
     </header>
@@ -138,8 +150,9 @@
         <div class="c-sky">
           <dt><span class="petal"><Icon name="cube" size={18} /></span>¿El código corre de verdad?</dt>
           <dd>
-            Sí. C se compila con Clang y Python corre en CPython, los dos dentro de tu navegador gracias a
-            WebAssembly. Ningún servidor ve tu código.
+            Sí. C se compila con Clang, Python corre en CPython y Java se compila con javac y TeaVM, todo
+            dentro de tu navegador gracias a WebAssembly. El mundo de datos suma NumPy, pandas, matplotlib y
+            plotnine. Ningún servidor ve tu código.
           </dd>
         </div>
         <div class="c-pink">
@@ -154,8 +167,8 @@
             <span class="petal"><Icon name="puzzle-piece" size={18} /></span>¿Van a llegar más lenguajes?
           </dt>
           <dd>
-            Esa es la idea. Cada lenguaje es un módulo con su contenido y su ejecutor, así que sumar uno no
-            toca el resto.
+            Esa es la idea: después de Java y Python para datos vienen C++, SQL y JavaScript. Cada lenguaje es
+            un módulo con su contenido y su ejecutor, así que sumar uno no toca el resto.
           </dd>
         </div>
       </dl>
@@ -165,13 +178,16 @@
       <h2>Lenguajes disponibles</h2>
       <ul class="langs">
         {#each languageOrder as l (l)}
-          <li class={l === 'c' ? 'c-sky' : 'c-sun'}>
+          <li class="c-{languages[l].petal}">
             <span class="badge">{languages[l].badge}</span>
             <strong>{languages[l].name}</strong>
             <span class="rt">{languages[l].runtimeLabel}</span>
           </li>
         {/each}
-        <li class="soon"><span class="badge">+</span><strong>Más lenguajes próximamente…</strong></li>
+        <li class="soon">
+          <span class="badge">+</span><strong>Más lenguajes próximamente…</strong>
+          <span class="rt">{comingSoon.map((c) => c.name).join(', ')}</span>
+        </li>
       </ul>
     </section>
 

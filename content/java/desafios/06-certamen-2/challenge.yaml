@@ -1,0 +1,6 @@
+title: Certamen 2
+description: Problemas largos con herencia, clases abstractas, interfaces y colecciones juntas. Todo lo de los cuatro primeros módulos, sin excepciones ni archivos.
+module: herencia
+kind: certamen
+timeLimit: 90
+difficulty: dificil

@@ -421,15 +421,10 @@
     background: var(--surface-3);
     flex: none;
   }
-  .lang[data-lang='c'] .badge {
-    background: var(--sky);
-    color: var(--sky-ink);
-    box-shadow: inset 0 -3px 0 var(--sky-deep);
-  }
-  .lang[data-lang='python'] .badge {
-    background: var(--sun);
-    color: var(--sun-ink);
-    box-shadow: inset 0 -3px 0 var(--sun-deep);
+  .lang[data-lang] .badge {
+    background: var(--accent);
+    color: var(--accent-ink);
+    box-shadow: inset 0 -3px 0 var(--accent-deep);
   }
   .lt {
     flex: 1;

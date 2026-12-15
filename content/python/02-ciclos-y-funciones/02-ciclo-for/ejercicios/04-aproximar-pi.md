@@ -1,4 +1,6 @@
 ---
+allow:
+  - import
 title: Aproximar pi
 difficulty: dificil
 minutes: 15

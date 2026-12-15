@@ -25,14 +25,14 @@ Resultado medido:
 
 | Medida                                     | App de referencia (Electron) | Bitbloom                     |
 | ------------------------------------------ | ---------------------------- | ---------------------------- |
-| Instalación o descarga inicial             | 777 MB                       | 3 MB (84 kB para empezar)    |
+| Instalación o descarga inicial             | 777 MB                       | 6 MB (98 kB para empezar)    |
 | Con los compiladores de C y Python         | incluido                     | 121 MB en el caché, opcional |
 | Datos del estudiante                       | archivo local                | menos de 0,1 MB en IndexedDB |
 
 El build usa rutas relativas, así que el mismo resultado podría empaquetarse más adelante con Tauri si
 hiciera falta una versión de escritorio.
 
-## 2. ¿Cómo ejecutar C y Python sin un servidor?
+## 2. ¿Cómo ejecutar el código sin un servidor?
 
 Un servicio de compilación remoto obliga a mantener servidores, agrega latencia, tiene cuotas y no funciona
 sin internet. Se descartó desde el principio.
@@ -58,8 +58,31 @@ diferencia de las reimplementaciones de Python en JavaScript, se comporta exacta
 instala en el computador, con los mismos mensajes de error. Cursos gratuitos como
 [futurecoder](https://futurecoder.io) muestran que enseñar Python sobre Pyodide funciona a escala.
 
-En ambos casos el código corre en Web Workers, para que un ciclo infinito no congele la interfaz y se pueda
-detener.
+### Java
+
+| Alternativa                                   | Evaluación                                                                                                         |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| [CheerpJ](https://cheerpj.com)                | Una JVM completa en WebAssembly, capaz de correr el JDK real. Es gratis para proyectos sin fines comerciales si se carga desde la CDN de Leaning Technologies; alojarlo aparte exige una licencia comercial, y está hecho para el navegador, así que el validador no podría usar el mismo motor. |
+| Un servicio de compilación remoto             | Descartado por las mismas razones que en C.                                                                        |
+| **[java-wasm de LiveCodes](https://github.com/live-codes/java)** | javac de OpenJDK 25 y TeaVM compilados a WebAssembly, publicados en npm con versiones fijas (cerca de 8 MB), con licencias abiertas: Apache-2.0 y GPL-2.0 con Classpath Exception. TeaVM no trae la biblioteca completa del JDK, pero sí lo que usa un curso de programación orientada a objetos. |
+
+**Decisión: javac y TeaVM, en la versión de LiveCodes.** javac es el compilador real, así que los errores de
+compilación son los del laboratorio. La ejecución pasa por TeaVM, que traduce las clases a WebAssembly; como
+no es la JVM, el validador corre cada programa del curso en el motor y en un JDK 25 y exige que los dos
+impriman lo mismo. Las diferencias que aparecieron (un `Scanner` que lee toda la entrada de una vez, la
+falta de `System.exit`, abrir archivos por nombre) se resolvieron con clases pequeñas que se compilan junto
+al programa del estudiante.
+
+### Python para datos
+
+**Decisión: el mismo Pyodide.** Pyodide trae NumPy, pandas y matplotlib compilados a WebAssembly, y suman
+cerca de 25 MB. El ggplot de Python es [plotnine](https://plotnine.org), que no viene con Pyodide pero está
+escrito en Python puro: se instala desde PyPI junto a mizani, con la URL y el hash SHA-256 fijos, y con
+SciPy y statsmodels suma otros 24 MB. Todo se descarga solo cuando un programa lo importa y queda en el
+caché.
+
+En todos los casos el código corre en Web Workers, para que un ciclo infinito no congele la interfaz y se
+pueda detener.
 
 ## 3. ¿Qué editor de código?
 
@@ -86,19 +109,28 @@ reutilizan en el build para resaltar el código de las lecciones sin costo en el
 - **Retroalimentación inmediata y gradual.** Cada ejercicio se corrige al instante con casos visibles y
   ocultos, y las pistas se desbloquean de a poco según los intentos, para que pedir ayuda no regale la
   solución.
-- **Errores explicados.** Los mensajes de Clang y de Python se traducen al español, se marcan en la línea
+- **Errores explicados.** Los mensajes de Clang, de Python y de javac se traducen al español, se marcan en la línea
   exacta y se acompañan de una sugerencia. El tema "Errores frecuentes" de Python enseña a leer un error.
 
 ## 5. ¿Qué cubren los ramos?
 
-Los dos cursos corresponden a ramos de primer año del plan de estudios de Ingeniería en Informática de la
-PUCV, y el orden de los temas sigue el material de estudio de esos ramos:
+Los cursos corresponden a ramos del plan de estudios de Ingeniería en Informática de la PUCV. En C y en
+Python, el orden de los temas sigue el material de estudio de esos ramos:
 
 - **Fundamentos de Programación (C):** tipos, entrada y salida, decisiones, ciclos, funciones,
   recursividad, punteros, arreglos, matrices, structs, ordenamiento y búsqueda, memoria dinámica, cadenas y
   archivos.
 - **Fundamentos de Algoritmos (Python):** entrada y salida, operadores, decisiones, errores frecuentes,
   ciclos, descomposición numérica, funciones, listas, tuplas y cadenas.
+- **Programación Avanzada (Java):** la clase `Main`, tipos, decisiones, ciclos, métodos y arreglos; clases,
+  objetos y encapsulamiento; colecciones; herencia, clases abstractas, interfaces y `enum`; excepciones y
+  archivos, y un sistema completo que junta todo.
+- **Análisis Inteligente de Datos (Python):** arreglos de NumPy, Series y DataFrames de pandas, limpiar,
+  agrupar y combinar tablas, gráficos con matplotlib y con plotnine, y análisis exploratorio: estadística
+  descriptiva, correlación y preparación de datos.
+
+Cada curso avanza por módulos y cada ejercicio usa solo lo que se vio hasta él; los controles y certámenes,
+lo de su módulo y los anteriores, y el examen final, todo.
 
 Los controles y certámenes imitan el formato de las evaluaciones del ramo (por ejemplo, aproximar funciones
 con series usando funciones propias, sin `math`), con problemas originales.
@@ -188,6 +220,10 @@ envió y todo lo demás sigue igual.
   https://dev.to/avinashkori/how-i-run-a-real-c-compiler-in-the-browser-with-webassembly-5375
 - YoWASP. https://yowasp.org
 - Pyodide. https://pyodide.org
+- java-wasm (javac y TeaVM en WebAssembly). LiveCodes. https://github.com/live-codes/java
+- TeaVM. https://teavm.org
+- CheerpJ. Leaning Technologies. https://cheerpj.com
+- plotnine. https://plotnine.org
 - futurecoder. https://futurecoder.io
 - PWA checklist. web.dev. https://web.dev/pwa-checklist/
 - Plan de estudios de Ingeniería en Informática, PUCV.

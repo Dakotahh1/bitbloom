@@ -9,9 +9,12 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as yaml from 'js-yaml';
-import { loadCourse, LANGS, splitFrontmatter } from './lib.mjs';
+import { codeLang, loadCourse, LANGS, runnerOf, splitFrontmatter } from './lib.mjs';
 import { compareOutput, normalize, sameOutput } from '../../src/lib/runtimes/judge-core.js';
+import { breaches, describeBreaches, RULES, topicOrder } from '../../src/lib/content/restrictions.js';
 import { runC, compileC } from './run-c.mjs';
+import { cleanJdk, compileJava, compileJavaChecked, jdk, runJavaChecked } from './run-java.mjs';
+import { runPyodide } from './run-pyodide.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const argv = process.argv.slice(2);
@@ -43,12 +46,14 @@ function runPython(code, input, files) {
 }
 
 async function runOne(lang, code, test) {
-  if (lang === 'c') {
+  if (runnerOf(lang) === 'java') return runJavaChecked(code, test.input, test.files);
+  if (codeLang(lang) === 'c') {
     const r = await runC(code, test.input, test.files);
     if (r.compileError) return { failed: true, error: r.compileError, stdout: '', files: {} };
     const failed = r.trap !== null || (r.exitCode ?? 0) !== 0;
     return { stdout: r.stdout, failed, error: r.trap?.message ?? r.stderr, files: r.files };
   }
+  if (runnerOf(lang) === 'pyodide') return runPyodide(code, test.input, test.files);
   return runPython(code, test.input, test.files);
 }
 
@@ -66,17 +71,38 @@ function fillFile(file, outputs, fileOutputs) {
 let failures = 0;
 let warnings = 0;
 let checked = 0;
+const fail = (where, msg) => {
+  failures++;
+  console.error(`  FALLA  ${where}: ${msg}`);
+};
 let filled = 0;
 const t0 = Date.now();
 
+// Java content runs in the browser's engine and on a real JDK, and both must agree. CI installs
+// one; on a machine without it, only the engine is checked.
+const checksJava = !only || only === 'java' || !LANGS.includes(only);
+if (checksJava && !jdk) {
+  if (process.env.CI) {
+    console.error('  FALLA  java: no hay un JDK para comparar (instala uno o define JAVA_HOME)');
+    process.exit(1);
+  }
+  console.warn('  aviso  java: no hay un JDK, así que Java se revisa solo con el motor del navegador');
+}
+
 for (const lang of LANGS) {
   if (only && LANGS.includes(only) && only !== lang) continue;
-  const { allExercises } = loadCourse(root, lang);
+  const { allExercises, index } = loadCourse(root, lang);
+  const order = topicOrder(index.modules);
+  const ruleIds = new Set((RULES[lang] ?? []).map((r) => r.id));
   for (const ex of allExercises) {
     if (only && !LANGS.includes(only) && ex.topicId !== only) continue;
     const where = `${lang}/${ex.id}`;
+    // The reference solution only uses what the course has taught by then (see restrictions.js).
+    for (const id of ex.allow ?? []) if (!ruleIds.has(id)) fail(where, `allow nombra una regla que no existe: ${id}`);
+    const broken = breaches(lang, ex.solution, ex, order);
+    if (broken.length) fail(where, `la solución usa materia que todavía no se ve. ${describeBreaches(broken)}`);
 
-    if (lang === 'c') {
+    if (codeLang(lang) === 'c') {
       const c = await compileC(ex.solution);
       if (c.ok && /warning:/.test(c.diagnostics)) {
         warnings++;
@@ -93,6 +119,16 @@ for (const lang of LANGS) {
         failures++;
         console.error(`  FALLA  ${where} test ${test.name}: la solución terminó con error\n${String(r.error).slice(0, 600)}`);
         continue;
+      }
+      // Charts: the solution shows exactly the ones the test asks for, and runs well within
+      // the time limit (the browser may be slower than this machine).
+      if (r.charts !== undefined && r.charts !== (test.figures ?? 0)) {
+        failures++;
+        console.error(`  FALLA  ${where} test ${test.name}: la solución muestra ${r.charts} gráficos y el test pide ${test.figures ?? 0}`);
+      }
+      if (r.ms !== undefined && r.ms > ex.timeoutMs / 2) {
+        failures++;
+        console.error(`  FALLA  ${where} test ${test.name}: la solución tarda ${Math.round(r.ms)} ms; el límite es ${ex.timeoutMs} ms`);
       }
       // Expected files listed without content (`name: null`) are written by --fill, like `out`.
       for (const [name, want] of Object.entries(test.expectedFiles ?? {})) {
@@ -138,7 +174,20 @@ for (const lang of LANGS) {
         console.error(`  FALLA  ${where}: un ejemplo del enunciado no coincide con ningún test\n${sample.replace(/^/gm, '         ')}`);
       }
     }
+    // A data file shown in the statement is the one the program gets when it runs.
+    for (const { name, text } of statementFiles(ex._file)) {
+      if (!ex.tests.some((t) => t.files?.[name] !== undefined && normalize(t.files[name]) === normalize(text))) {
+        failures++;
+        console.error(`  FALLA  ${where}: el archivo ${name} del enunciado no coincide con el de ningún test`);
+      }
+    }
   }
+}
+
+function statementFiles(file) {
+  const { body } = splitFrontmatter(readFileSync(file, 'utf8').replace(/\r\n/g, '\n'), file);
+  const statement = body.split('<!-- plantilla -->')[0];
+  return [...statement.matchAll(/```\S+[^\n]*\bfile=([\w.-]+)[^\n]*\n([\s\S]*?)```/g)].map((m) => ({ name: m[1], text: m[2] }));
 }
 
 function statementSamples(file) {
@@ -158,20 +207,18 @@ function syntaxPython(code) {
 }
 
 const countWarnings = (d) => (String(d ?? '').match(/warning:/g) ?? []).length;
-const fail = (where, msg) => {
-  failures++;
-  console.error(`  FALLA  ${where}: ${msg}`);
-};
 const cut = (t) => String(t ?? '').slice(0, 400);
 
 /** Runs a game program and, in C, counts the compiler warnings. */
 async function runGame(lang, code, input = '') {
-  if (lang === 'c') {
+  if (codeLang(lang) === 'c') {
     const r = await runC(code, input);
     if (r.compileError) return { failed: true, error: r.compileError, stdout: '', warnings: 0 };
     const failed = r.trap !== null || (r.exitCode ?? 0) !== 0;
     return { stdout: r.stdout, failed, error: r.trap?.message ?? r.stderr, warnings: countWarnings(r.diagnostics), diagnostics: r.diagnostics };
   }
+  if (runnerOf(lang) === 'pyodide') return { ...(await runPyodide(code, input)), warnings: 0 };
+  if (runnerOf(lang) === 'java') return { ...(await runJavaChecked(code, input)), warnings: 0 };
   return { ...runPython(code, input), warnings: 0 };
 }
 
@@ -188,9 +235,23 @@ const cPairsProgram = (pairs, ctx) =>
     '}',
   ].join('\n');
 const pyPairsProgram = (pairs, ctx) => [...(ctx ? [ctx] : []), ...pairs.map((p) => `print(${p.expr})`)].join('\n');
+// In Java the context is statements of main (declarations the expressions use).
+const javaPairsProgram = (pairs, ctx) =>
+  [
+    'import java.util.*;',
+    '',
+    'public class Main {',
+    '    public static void main(String[] args) {',
+    ...(ctx ? ctx.split('\n').map((l) => `        ${l}`) : []),
+    ...pairs.map((p) => `        System.out.println(${p.expr});`),
+    '    }',
+    '}',
+  ].join('\n');
+const PAIRS_PROGRAM = { c: cPairsProgram, python: pyPairsProgram, java: javaPairsProgram };
 
 async function checkPairs(lang, pairs, where, ctx) {
-  const run = (list) => runGame(lang, lang === 'c' ? cPairsProgram(list, ctx) : pyPairsProgram(list, ctx));
+  const program = PAIRS_PROGRAM[codeLang(lang)];
+  const run = (list) => runGame(lang, program(list, ctx));
   const all = await run(pairs);
   if (!all.failed && !all.warnings) {
     const lines = normalize(all.stdout).split('\n');
@@ -207,6 +268,50 @@ async function checkPairs(lang, pairs, where, ctx) {
     else if (r.warnings) fail(where(p), `compila con advertencias\n${cut(r.diagnostics)}`);
     else if (normalize(r.stdout) !== p.value)
       fail(where(p), `el valor no coincide\n    valor:  ${JSON.stringify(p.value)}\n    salida: ${JSON.stringify(r.stdout)}`);
+  }
+}
+
+// Lessons of the Pyodide and Java worlds: every runnable snippet runs without errors (unless
+// marked `error`), and an `output` block right after one shows exactly what it prints.
+const lessonRunners = {
+  pyodide: (code, files) => runPyodide(code, '', files),
+  java: (code, files) => runJavaChecked(code, '', files),
+};
+// --only=<tema> checks that topic's lessons too.
+const onlyTopic = only && !LANGS.includes(only) && !['lecciones', 'juegos', 'tour'].includes(only) ? only : null;
+for (const lang of LANGS) {
+  const runSnippet = lessonRunners[runnerOf(lang)];
+  if (!runSnippet || (only && only !== lang && only !== 'lecciones' && !onlyTopic)) continue;
+  for (const { id, file } of loadCourse(root, lang).lessonFiles) {
+    if (onlyTopic && !id.startsWith(`${onlyTopic}/`)) continue;
+    const { body } = splitFrontmatter(readFileSync(file, 'utf8').replace(/\r\n/g, '\n'), file);
+    const blocks = [...body.matchAll(/```(\S+)([^\n]*)\n([\s\S]*?)```(?:\n\s*```output\n([\s\S]*?)```)?/g)];
+    // The lesson's data files (```csv file=ventas.csv) are in the folder of every snippet.
+    const files = {};
+    for (const [, , rest, text] of blocks) {
+      const name = rest.trim().split(/\s+/).find((f) => f.startsWith('file='))?.slice(5);
+      if (name) files[name] = text;
+    }
+    for (const [n, [, language, rest, code, shown]] of blocks.entries()) {
+      const flags = rest.trim().split(/\s+/);
+      if (!flags.includes('run')) continue;
+      const where = `${lang}/${id} (bloque ${n + 1}, ${language})`;
+      checked++;
+      // A Java example that reads from the keyboard waits for the student in the app: here it
+      // only has to compile, unless an output block shows what it prints.
+      if (runnerOf(lang) === 'java' && shown === undefined && /System\s*\.\s*in\b/.test(code)) {
+        const c = await compileJavaChecked(code);
+        if (!c.ok) fail(where, `el ejemplo no compila\n${cut(c.error)}`);
+        continue;
+      }
+      const r = await runSnippet(code, files);
+      if (flags.includes('error')) {
+        if (!r.failed) fail(where, 'debía terminar con error y terminó bien');
+      } else if (r.failed) fail(where, `el ejemplo terminó con error\n${cut(r.error)}`);
+      else if (r.ms > 4000) fail(where, `el ejemplo tarda ${Math.round(r.ms)} ms`);
+      if (shown !== undefined && !r.failed && normalize(r.stdout) !== normalize(shown))
+        fail(where, `la salida mostrada no coincide\n    mostrada: ${JSON.stringify(shown)}\n    salida:   ${JSON.stringify(r.stdout)}`);
+    }
   }
 }
 
@@ -248,7 +353,7 @@ for (const lang of LANGS) {
     if (g.skipDiff) continue;
     const bad = await runOne(lang, g.code, { input: g.input ?? '' });
     let differs = bad.failed || normalize(bad.stdout) !== normalize(good.stdout);
-    if (!differs && lang === 'c') {
+    if (!differs && codeLang(lang) === 'c') {
       const [cb, cg] = [await compileC(g.code), await compileC(fixed)];
       differs = countWarnings(cb.diagnostics) > countWarnings(cg.diagnostics);
     }
@@ -268,9 +373,14 @@ for (const lang of LANGS) {
     const where = `${lang}/juegos/${g.id}`;
     checked++;
     if (/\t/.test(g.code)) fail(where, 'usa tabulaciones; usa espacios');
-    if (lang === 'python') {
+    if (codeLang(lang) === 'python') {
       const err = syntaxPython(g.code);
       if (err) fail(where, `error de sintaxis\n${err.slice(0, 400)}`);
+    } else if (codeLang(lang) === 'java') {
+      if (/static\s+void\s+main/.test(g.code)) {
+        const c = await compileJava(g.code);
+        if (!c.ok) fail(where, `no compila\n${cut(c.missing ?? c.crash ?? c.diagnostics.map((d) => d.message).join('\n'))}`);
+      }
     } else if (/int main/.test(g.code)) {
       const c = await compileC(g.code);
       if (!c.ok) fail(where, `no compila\n${c.diagnostics.slice(0, 400)}`);
@@ -335,7 +445,7 @@ for (const lang of LANGS) {
         if (seen[k].has(p[k])) fail(where, `${k} repetido en el nivel ${level}: ${JSON.stringify(p[k])}`);
         seen[k].add(p[k]);
       }
-      if (p.fmt && lang !== 'c') fail(where, 'fmt solo existe en C');
+      if (p.fmt && codeLang(lang) !== 'c') fail(where, 'fmt solo existe en C');
     }
     const ctx = games.pairsContext?.[level];
     if (pairs.length) await checkPairs(lang, pairs, (p) => `${lang}/juegos/${p.id} (${p.expr})`, ctx);
@@ -366,7 +476,8 @@ if (!only || only === 'tour') {
       fail(where, `el error no coincide\n    esperado: ${message}\n    error:    ${String(r.error).slice(0, 300)}`);
   };
 
-  for (const lang of LANGS) {
+  // The tour has examples for some worlds; the others reuse those of their language.
+  for (const lang of Object.keys(tour.intro)) {
     const intro = tour.intro[lang];
     checked++;
     const r0 = await runOne(lang, intro.code, { input: '' });
@@ -406,6 +517,7 @@ if (!only || only === 'tour') {
   }
 }
 
+cleanJdk();
 const secs = ((Date.now() - t0) / 1000).toFixed(1);
 console.log(
   `[content] ${checked} tests revisados en ${secs}s, ${failures} fallas, ${warnings} avisos${FILL ? `, ${filled} salidas escritas` : ''}`,
