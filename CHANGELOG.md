@@ -6,12 +6,15 @@ Todos los cambios relevantes del proyecto se registran aquí. El formato sigue
 
 ## [Sin publicar]
 
+## [1.3.0] - 2026-12-15
+
 ### Agregado
 
 - El mundo de Java, para Programación Avanzada: cinco módulos (fundamentos, clases y objetos,
   colecciones, herencia y polimorfismo, y excepciones y archivos) con 31 lecciones en 13 temas, 104
-  ejercicios, cinco controles, dos certámenes y un certamen global. El código se compila con javac de OpenJDK 25 y corre con TeaVM, dentro
-  del navegador, y los errores se explican en español con la línea donde ocurrieron.
+  ejercicios, cinco controles, dos certámenes y un certamen global. El código se compila con javac de
+  OpenJDK 25 y corre con TeaVM, dentro del navegador, y los errores se explican en español con la línea
+  donde ocurrieron.
 - El mundo de Python para datos, para Análisis Inteligente de Datos: NumPy, pandas, matplotlib y plotnine
   (el ggplot de Python), con 27 lecciones en 14 temas, 112 ejercicios, cinco controles, un certamen y un
   certamen global. Los gráficos aparecen en la consola en el orden en que el programa los muestra, y los
@@ -170,7 +173,8 @@ Primera versión pública.
 - Aplicación instalable que funciona sin conexión, con aviso cuando hay una versión nueva.
 - La interfaz carga unos 84 kB comprimidos al inicio; el resto se descarga a medida que se usa.
 
-[Sin publicar]: https://github.com/Dakotahh1/bitbloom/compare/v1.2.0...HEAD
+[Sin publicar]: https://github.com/Dakotahh1/bitbloom/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/Dakotahh1/bitbloom/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/Dakotahh1/bitbloom/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/Dakotahh1/bitbloom/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/Dakotahh1/bitbloom/compare/v1.0.0...v1.0.1
