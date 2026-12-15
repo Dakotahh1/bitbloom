@@ -6,7 +6,7 @@ tags:
   - archivos
   - texto
   - TreeMap
-summary: Cuenta las palabras de un archivo y escribe sus frecuencias.
+summary: Escribe una clase que cuenta las palabras de un archivo y entrega sus frecuencias.
 tests:
   - files:
       texto.txt: |
@@ -71,7 +71,16 @@ tests:
 
 El archivo `texto.txt` tiene un texto con puntuación. Una palabra es una secuencia de letras seguidas, y todo lo que no es letra separa palabras; las mayúsculas cuentan como minúsculas.
 
-Muestra cuántas palabras tiene el texto, cuántas distintas, las tres más frecuentes con su cantidad, de la más a la menos frecuente y en orden alfabético si empatan, y la palabra más larga; si hay varias, la primera que aparece. Escribe además `frecuencias.txt`, con cada palabra distinta y su cantidad, en orden alfabético.
+Escribe una clase `Vocabulario` que cuente las palabras de un texto, con estos métodos:
+
+- `agregarLinea(linea)` separa la línea en palabras y las cuenta;
+- `total()` y `distintas()` dicen cuántas palabras hay en total y cuántas distintas;
+- `vecesDe(palabra)` dice cuántas veces aparece una palabra;
+- `masFrecuentes(k)` devuelve una lista con las `k` palabras más frecuentes, de la más a la menos frecuente y en orden alfabético si empatan, o todas si hay menos de `k`;
+- `getMasLarga()` entrega la palabra más larga; si hay varias, la primera que apareció;
+- `escribir(nombre)` crea un archivo con cada palabra distinta y su cantidad, en orden alfabético, y deja pasar el `FileNotFoundException`.
+
+En el `main`, agrega cada línea de `texto.txt` al vocabulario, escribe `frecuencias.txt` y muestra el total, las distintas, las tres más frecuentes con su cantidad y la más larga.
 
 Con este archivo:
 
@@ -111,54 +120,95 @@ import java.util.ArrayList;
 import java.util.Scanner;
 import java.util.TreeMap;
 
+class Vocabulario {
+    private TreeMap<String, Integer> frecuencia = new TreeMap<>();
+    private int total;
+    private String masLarga = "";
+
+    public void agregarLinea(String linea) {
+        String texto = linea.toLowerCase() + " ";
+        StringBuilder palabra = new StringBuilder();
+        for (int i = 0; i < texto.length(); i++) {
+            char c = texto.charAt(i);
+            if (Character.isLetter(c)) {
+                palabra.append(c);
+            } else if (palabra.length() > 0) {
+                contar(palabra.toString());
+                palabra = new StringBuilder();
+            }
+        }
+    }
+
+    private void contar(String p) {
+        frecuencia.put(p, frecuencia.getOrDefault(p, 0) + 1);
+        total++;
+        if (p.length() > masLarga.length()) {
+            masLarga = p;
+        }
+    }
+
+    public int total() {
+        return total;
+    }
+
+    public int distintas() {
+        return frecuencia.size();
+    }
+
+    public int vecesDe(String palabra) {
+        return frecuencia.getOrDefault(palabra, 0);
+    }
+
+    public ArrayList<String> masFrecuentes(int k) {
+        ArrayList<String> orden = new ArrayList<>(frecuencia.keySet());
+        orden.sort((a, b) -> Integer.compare(frecuencia.get(b), frecuencia.get(a)));
+        ArrayList<String> primeras = new ArrayList<>();
+        for (int i = 0; i < k && i < orden.size(); i++) {
+            primeras.add(orden.get(i));
+        }
+        return primeras;
+    }
+
+    public String getMasLarga() {
+        return masLarga;
+    }
+
+    public void escribir(String nombre) throws FileNotFoundException {
+        try (PrintWriter salida = new PrintWriter(nombre)) {
+            for (String p : frecuencia.keySet()) {
+                salida.println(p + " " + frecuencia.get(p));
+            }
+        }
+    }
+}
+
 public class Main {
     public static void main(String[] args) {
-        TreeMap<String, Integer> frecuencia = new TreeMap<>();
-        int total = 0;
-        String masLarga = "";
+        Vocabulario vocabulario = new Vocabulario();
         try (Scanner archivo = new Scanner(new File("texto.txt"))) {
             while (archivo.hasNextLine()) {
-                String linea = archivo.nextLine().toLowerCase() + " ";
-                StringBuilder palabra = new StringBuilder();
-                for (int i = 0; i < linea.length(); i++) {
-                    char c = linea.charAt(i);
-                    if (Character.isLetter(c)) {
-                        palabra.append(c);
-                    } else if (palabra.length() > 0) {
-                        String p = palabra.toString();
-                        frecuencia.put(p, frecuencia.getOrDefault(p, 0) + 1);
-                        total++;
-                        if (p.length() > masLarga.length()) {
-                            masLarga = p;
-                        }
-                        palabra.setLength(0);
-                    }
-                }
+                vocabulario.agregarLinea(archivo.nextLine());
             }
         } catch (FileNotFoundException e) {
             System.out.println("No existe texto.txt");
             return;
         }
-        try (PrintWriter salida = new PrintWriter("frecuencias.txt")) {
-            for (String p : frecuencia.keySet()) {
-                salida.println(p + " " + frecuencia.get(p));
-            }
+        try {
+            vocabulario.escribir("frecuencias.txt");
         } catch (FileNotFoundException e) {
             System.out.println("No pude escribir frecuencias.txt");
             return;
         }
-        ArrayList<String> orden = new ArrayList<>(frecuencia.keySet());
-        orden.sort((a, b) -> frecuencia.get(b) - frecuencia.get(a));
-        System.out.println("Palabras: " + total);
-        System.out.println("Distintas: " + frecuencia.size());
+        System.out.println("Palabras: " + vocabulario.total());
+        System.out.println("Distintas: " + vocabulario.distintas());
         System.out.println("Más frecuentes:");
-        for (int i = 0; i < 3 && i < orden.size(); i++) {
-            System.out.println("  " + orden.get(i) + ": " + frecuencia.get(orden.get(i)));
+        for (String p : vocabulario.masFrecuentes(3)) {
+            System.out.println("  " + p + ": " + vocabulario.vecesDe(p));
         }
-        System.out.println("Más larga: " + masLarga);
+        System.out.println("Más larga: " + vocabulario.getMasLarga());
     }
 }
 ```
 
 <!-- explicacion -->
-Las palabras se arman letra a letra y se cierran al encontrar cualquier otra cosa; el espacio que se agrega al final de cada línea cierra la última palabra. La lista de palabras sale del `TreeMap` en orden alfabético, y como `sort` es estable, al ordenar solo por frecuencia los empates conservan ese orden. Escribir el comparador completo, con el desempate por nombre, también es correcto y más explícito.
+Las palabras se arman letra a letra y se cierran al encontrar cualquier otra cosa; el espacio que se agrega al final de cada línea cierra la última palabra. `contar` es privado porque es un paso interno: desde afuera, el vocabulario solo recibe líneas. La lista sale del `TreeMap` en orden alfabético, y como `sort` es estable, al ordenar solo por frecuencia los empates conservan ese orden. Escribir el comparador completo, con el desempate por nombre, también es correcto y más explícito.

@@ -1,16 +1,17 @@
 ---
 title: Menú de conversiones
 difficulty: facil
-minutes: 12
+minutes: 15
 tags:
   - menús
-  - métodos
-summary: Un menú que convierte distancias, temperaturas y pesos.
+  - interfaces
+  - polimorfismo
+summary: Un menú de conversiones donde cada opción es un objeto que implementa la misma interfaz.
 hints:
-  - Escribe un método por conversión, que reciba el valor y muestre la línea con printf.
-  - text: Antes de leer la opción, pregunta con hasNextInt(). Si no es un entero, sácala con next() y muestra el aviso.
+  - Cada conversión es una clase que implementa Conversion. La plantilla trae KmAMillas como modelo.
+  - text: Guarda las conversiones en un HashMap<Integer, Conversion>, de la opción al objeto. Si get devuelve null, la opción no existe.
     after: 2
-  - text: Con la opción 0, muestra el mensaje y sal del ciclo con break, aunque queden datos en la entrada.
+  - text: Antes de leer la opción, pregunta con hasNextInt(). Si no es un entero, sácala con next() y muestra el aviso. Con el 0, sal del ciclo con break.
     after: 3
 tests:
   - in: |-
@@ -49,7 +50,9 @@ tests:
 
 Escribe un conversor con tres opciones: `1` convierte kilómetros a millas, multiplicando por 0.621371; `2` convierte grados Celsius a Fahrenheit, con °F = °C × 9 / 5 + 32, y `3` convierte kilos a libras, multiplicando por 2.20462. La opción `0` muestra `Hasta luego` y termina.
 
-Lee opciones hasta que se acabe la entrada o llegue el `0`. Después de las opciones 1, 2 y 3 viene el valor a convertir. Muestra los dos valores con dos decimales. Si la opción es otro número, muestra `Opción inválida: ` y el número; si no es un número, muestra el dato y `no es una opción`. No muestres el menú ni mensajes para pedir datos.
+La plantilla trae la interfaz `Conversion` y la clase `KmAMillas`, que la implementa. Escribe `CelsiusAFahrenheit` y `KilosALibras`, y un `main` que guarde las tres conversiones en un mapa, de la opción al objeto, y las use sin un `switch`.
+
+Lee opciones hasta que se acabe la entrada o llegue el `0`. Después de las opciones 1, 2 y 3 viene el valor a convertir. Muestra los dos valores con dos decimales y sus unidades. Si la opción es otro número, muestra `Opción inválida: ` y el número; si no es un número, muestra el dato y `no es una opción`. No muestres el menú ni mensajes para pedir datos.
 
 Con esta entrada:
 
@@ -74,24 +77,101 @@ x no es una opción
 Hasta luego
 ```
 
-<!-- solucion -->
+<!-- plantilla -->
 ```java
+import java.util.HashMap;
 import java.util.Scanner;
 
+interface Conversion {
+    double convertir(double valor);
+
+    String desde();
+
+    String hacia();
+}
+
+class KmAMillas implements Conversion {
+    public double convertir(double km) {
+        return km * 0.621371;
+    }
+
+    public String desde() {
+        return "km";
+    }
+
+    public String hacia() {
+        return "mi";
+    }
+}
+
 public class Main {
-    static void kilometros(double km) {
-        System.out.printf("%.2f km = %.2f mi%n", km, km * 0.621371);
-    }
-
-    static void celsius(double c) {
-        System.out.printf("%.2f °C = %.2f °F%n", c, c * 9 / 5 + 32);
-    }
-
-    static void kilos(double kg) {
-        System.out.printf("%.2f kg = %.2f lb%n", kg, kg * 2.20462);
-    }
-
     public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+    }
+}
+```
+
+<!-- solucion -->
+```java
+import java.util.HashMap;
+import java.util.Scanner;
+
+interface Conversion {
+    double convertir(double valor);
+
+    String desde();
+
+    String hacia();
+}
+
+class KmAMillas implements Conversion {
+    public double convertir(double km) {
+        return km * 0.621371;
+    }
+
+    public String desde() {
+        return "km";
+    }
+
+    public String hacia() {
+        return "mi";
+    }
+}
+
+class CelsiusAFahrenheit implements Conversion {
+    public double convertir(double c) {
+        return c * 9 / 5 + 32;
+    }
+
+    public String desde() {
+        return "°C";
+    }
+
+    public String hacia() {
+        return "°F";
+    }
+}
+
+class KilosALibras implements Conversion {
+    public double convertir(double kg) {
+        return kg * 2.20462;
+    }
+
+    public String desde() {
+        return "kg";
+    }
+
+    public String hacia() {
+        return "lb";
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        HashMap<Integer, Conversion> menu = new HashMap<>();
+        menu.put(1, new KmAMillas());
+        menu.put(2, new CelsiusAFahrenheit());
+        menu.put(3, new KilosALibras());
         Scanner sc = new Scanner(System.in);
         while (sc.hasNext()) {
             if (!sc.hasNextInt()) {
@@ -103,18 +183,12 @@ public class Main {
                 System.out.println("Hasta luego");
                 break;
             }
-            switch (opcion) {
-                case 1:
-                    kilometros(sc.nextDouble());
-                    break;
-                case 2:
-                    celsius(sc.nextDouble());
-                    break;
-                case 3:
-                    kilos(sc.nextDouble());
-                    break;
-                default:
-                    System.out.println("Opción inválida: " + opcion);
+            Conversion c = menu.get(opcion);
+            if (c == null) {
+                System.out.println("Opción inválida: " + opcion);
+            } else {
+                double valor = sc.nextDouble();
+                System.out.printf("%.2f %s = %.2f %s%n", valor, c.desde(), c.convertir(valor), c.hacia());
             }
         }
     }
@@ -122,4 +196,4 @@ public class Main {
 ```
 
 <!-- explicacion -->
-Cada conversión vive en su propio método, así que el ciclo principal solo decide qué método llamar. Revisar con `hasNextInt()` antes de leer evita la excepción, y el `next()` saca el dato malo para que el ciclo pueda seguir. El `break` sale del `while` en cuanto llega el `0`, y por eso el `1 5` del final nunca se procesa.
+El `main` no sabe qué conversión está usando: le pide a cualquier `Conversion` que convierta y diga sus unidades, y cada clase responde a su manera. Eso es polimorfismo. Agregar una cuarta opción es escribir una clase nueva y una línea `menu.put`, sin tocar el ciclo. Revisar con `hasNextInt()` antes de leer evita la excepción, y el `break` sale del `while` en cuanto llega el `0`, por eso el `1 5` del final nunca se procesa.
