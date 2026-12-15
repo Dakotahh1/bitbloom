@@ -113,6 +113,8 @@ JUPITER: 151.8 kg
 - El constructor no lleva `public`: solo Java lo llama, una vez por cada valor, al cargar el enum.
 - Los atributos suelen ser `final`, porque los datos de un valor no cambian.
 
+En un diagrama de clases, un enum lleva `<<enum>>` sobre su nombre, y sus valores van en una sección propia, antes de los atributos.
+
 ```quiz
 question: Un enum Dia tiene el valor LUNES. ¿Qué pasa con Dia d = Dia.valueOf("lunes");?
 options:

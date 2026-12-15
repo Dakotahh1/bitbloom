@@ -71,7 +71,34 @@ tests:
       Quedan 3
 ---
 
-Una oficina atiende por orden de llegada. El archivo `pendientes.txt`, si existe, tiene a las personas que quedaron esperando el día anterior, una por línea y en orden: la fila parte con ellas. Escribe una excepción propia `FilaException` y lee órdenes hasta que se acabe la entrada:
+Una oficina atiende por orden de llegada. El archivo `pendientes.txt`, si existe, tiene a las personas que quedaron esperando el día anterior, una por línea y en orden: la fila parte con ellas. Escribe una excepción propia `FilaException`.
+
+Organiza el programa como en este diagrama, con una clase `Fila` que lanza la excepción:
+
+```text
+                                                  +-----------+
+                                                  | Exception |
+                                                  +-----------+
+                                                        ^
+                                                        |
++------------------------------------+  lanza   +---------------+
+| Fila                               |--------->| FilaException |
++------------------------------------+          +---------------+
+| - personas: ArrayDeque<String>     |
++------------------------------------+
+| + cargar(archivo: String)          |
+| + guardar(archivo: String)         |
+| - revisarQueNoEste(nombre: String) |
+| + llega(nombre: String): int       |
+| + urgente(nombre: String)          |
+| + atender(): String                |
+| + sale(nombre: String)             |
+| + tamano(): int                    |
+| + toString(): String               |
++------------------------------------+
+```
+
+Lee órdenes hasta que se acabe la entrada:
 
 - `llega nombre`: la persona se pone al final y se muestra `nombre se forma en el lugar N`.
 - `urgente nombre`: la persona pasa adelante de todos y se muestra `nombre pasa primero`.

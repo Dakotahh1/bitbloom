@@ -376,6 +376,131 @@
   answer: 0
   explain: La lambda da un número negativo cuando a es más corta que b, así que las palabras quedan de la más corta a la más larga.
 
+
+- level: 2
+  code: |
+    class Ficha {
+        String nombre;
+        int puntos;
+        boolean activa;
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Ficha f = new Ficha();
+            System.out.println(f.nombre + " " + f.puntos + " " + f.activa);
+        }
+    }
+  options: ["null 0 false", " 0 false", "null 0 true", "0 0 false"]
+  answer: 0
+  explain: Los atributos que nadie asigna reciben un valor inicial. Es null en los de tipo objeto, como un String, 0 en los números y false en los boolean.
+
+- level: 2
+  code: |
+    class Marcador {
+        int goles;
+    }
+
+    public class Main {
+        static void anotar(Marcador m, int n) {
+            m.goles++;
+            n++;
+        }
+
+        public static void main(String[] args) {
+            Marcador m = new Marcador();
+            int n = 0;
+            anotar(m, n);
+            anotar(m, n);
+            System.out.println(m.goles + " " + n);
+        }
+    }
+  options: ["2 0", "2 2", "0 0", "1 1"]
+  answer: 0
+  explain: El método recibe una copia de la referencia, que apunta al mismo marcador, así que goles sí cambia. n es una copia del int, y sumarle 1 no toca la variable de main.
+
+- level: 2
+  code: |
+    class Punto {
+        int x, y;
+
+        Punto(int x, int y) {
+            this.x = x;
+            this.y = y;
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Punto a = new Punto(1, 2);
+            Punto b = new Punto(1, 2);
+            Punto c = a;
+            System.out.println((a == b) + " " + a.equals(b) + " " + (a == c));
+        }
+    }
+  options: ["false false true", "true true true", "false true true", "false false false"]
+  answer: 0
+  explain: a y b son dos objetos distintos, aunque tengan los mismos datos. En una clase propia, equals compara igual que ==, si son el mismo objeto. c sí es el mismo objeto que a.
+
+- level: 2
+  code: |
+    import java.util.ArrayList;
+
+    class Item {
+        String nombre;
+        int cantidad;
+
+        Item(String nombre, int cantidad) {
+            this.nombre = nombre;
+            this.cantidad = cantidad;
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            ArrayList<Item> carro = new ArrayList<>();
+            carro.add(new Item("pan", 2));
+            carro.add(new Item("té", 1));
+            Item primero = carro.get(0);
+            primero.cantidad += 3;
+            System.out.println(carro.get(0).cantidad + " " + carro.size());
+        }
+    }
+  options: ["5 2", "2 2", "5 3", "2 3"]
+  answer: 0
+  explain: get entrega una referencia al objeto que está en la lista, no una copia. Cambiar primero cambia el ítem de la lista, y la lista sigue con dos.
+
+- level: 2
+  code: |
+    import java.util.ArrayList;
+
+    class Carta {
+        private int valor;
+        private char palo;
+
+        Carta(int valor, char palo) {
+            this.valor = valor;
+            this.palo = palo;
+        }
+
+        @Override
+        public String toString() {
+            return valor + "" + palo;
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            ArrayList<Carta> mano = new ArrayList<>();
+            mano.add(new Carta(7, 'C'));
+            mano.add(new Carta(12, 'E'));
+            System.out.println(mano);
+        }
+    }
+  options: ["[7C, 12E]", "[74, 81]", "7C 12E", "[Carta, Carta]"]
+  answer: 0
+  explain: Una lista se muestra con el toString de cada elemento, entre corchetes y separados por coma. El "" del medio hace que valor y palo se unan como texto; sin él, el char se sumaría como número.
+
 - level: 3
   code: |
     class Animal {

@@ -319,6 +319,110 @@
   output: "{a=3, b=1, n=2}"
   explain: Cuenta cada letra; getOrDefault parte en 0 la primera vez. TreeMap ordena las letras.
 
+
+- level: 2
+  code: |
+    class Caja {
+        int v;
+
+        Caja(int v) {
+            this.v = v;
+        }
+    }
+
+    public class Main {
+        static void cambiar(Caja c) {
+            c.v = 7;
+            c = new Caja(9);
+            c.v = 11;
+        }
+
+        public static void main(String[] args) {
+            Caja a = new Caja(1);
+            cambiar(a);
+            System.out.println(a.v);
+        }
+    }
+  output: "7"
+  explain: c parte apuntando a la misma caja que a, así que c.v = 7 la cambia. Después c apunta a una caja nueva, y lo que se haga con ella ya no toca a a.
+
+- level: 2
+  code: |
+    import java.util.ArrayList;
+
+    class Linea {
+        int precio, cantidad;
+
+        Linea(int precio, int cantidad) {
+            this.precio = precio;
+            this.cantidad = cantidad;
+        }
+
+        int subtotal() {
+            return precio * cantidad;
+        }
+    }
+
+    class Boleta {
+        ArrayList<Linea> lineas = new ArrayList<>();
+
+        void agregar(int precio, int cantidad) {
+            lineas.add(new Linea(precio, cantidad));
+        }
+
+        int total() {
+            int t = 0;
+            for (Linea l : lineas) {
+                t += l.subtotal();
+            }
+            return t;
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Boleta b = new Boleta();
+            b.agregar(1000, 3);
+            b.agregar(500, 2);
+            b.lineas.get(0).cantidad = 1;
+            System.out.println(b.total() + " " + b.lineas.size());
+        }
+    }
+  output: "2000 2"
+  explain: total suma los subtotales en el momento en que se llama. Para entonces la primera línea ya tiene cantidad 1, así que es 1000 + 1000, y la boleta sigue con dos líneas.
+
+- level: 2
+  code: |
+    import java.util.ArrayList;
+    import java.util.Collections;
+
+    class Corredor implements Comparable<Corredor> {
+        String nombre;
+        int segundos;
+
+        Corredor(String nombre, int segundos) {
+            this.nombre = nombre;
+            this.segundos = segundos;
+        }
+
+        public int compareTo(Corredor otro) {
+            return Integer.compare(segundos, otro.segundos);
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            ArrayList<Corredor> c = new ArrayList<>();
+            c.add(new Corredor("Ana", 62));
+            c.add(new Corredor("Beto", 58));
+            c.add(new Corredor("Cata", 60));
+            Collections.sort(c);
+            System.out.println(c.get(0).nombre + " " + c.get(2).nombre);
+        }
+    }
+  output: "Beto Ana"
+  explain: Collections.sort usa el compareTo de Corredor, que ordena de menos a más segundos. Queda Beto, Cata y Ana.
+
 - level: 3
   code: |
     class A {

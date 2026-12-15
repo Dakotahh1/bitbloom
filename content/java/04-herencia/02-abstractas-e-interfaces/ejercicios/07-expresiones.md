@@ -188,3 +188,36 @@ public class Main {
 
 <!-- explicacion -->
 Cada operación guarda dos expresiones que pueden ser números u otras operaciones, así que el árbol puede crecer sin límite. `valor()` y `texto()` son recursivos sin que se note: una operación les pide lo mismo a sus dos partes, y los números terminan la cadena. `Operacion` es abstracta y escribe una sola vez lo común, y cada subclase solo aporta su símbolo y su cuenta. Así funcionan las calculadoras y los compiladores por dentro.
+
+Este es el diagrama de clases de la solución:
+
+```text
+           +-------------------------------+
+           | Expr {abstracta}              |
+           +-------------------------------+
+           | + valor(): int {abstracto}    |
+           | + texto(): String {abstracto} |
+           +-------------------------------+
+                           ^
+                           |
+          +----------------+-----------------+
+          |                                  |
++-------------------+  +-------------------------------------------+
+| Numero            |  | Operacion {abstracta}                     |
++-------------------+  +-------------------------------------------+
+| - n: int          |  | - izq: Expr                               |
++-------------------+  | - der: Expr                               |
+| + valor(): int    |  +-------------------------------------------+
+| + texto(): String |  | # simbolo(): String {abstracto}           |
++-------------------+  | # operar(a: int, b: int): int {abstracto} |
+                       | + valor(): int                            |
+                       | + texto(): String                         |
+                       +-------------------------------------------+
+                                             ^
+                                             |
+                               +-------------+-------------+
+                               |             |             |
+                          +----------+  +----------+  +----------+
+                          | Suma     |  | Resta    |  | Producto |
+                          +----------+  +----------+  +----------+
+```

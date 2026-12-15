@@ -3,13 +3,15 @@ title: Notas por ramo
 difficulty: media
 minutes: 12
 tags:
-  - TreeMap
+  - TreeMap en atributos
   - listas como valores
-summary: Agrupa las notas de cada ramo y calcula sus promedios.
+summary: Escribe una libreta que agrupa las notas de cada ramo en un mapa de listas.
 hints:
-  - Usa un TreeMap<String, ArrayList<Double>>. La primera vez que aparece un ramo, créale su lista vacía.
-  - text: Después, recorre las claves y calcula el promedio de cada lista.
+  - El atributo es un TreeMap<String, ArrayList<Double>>. La primera vez que aparece un ramo, créale su lista vacía con put.
+  - text: notas.get(ramo) entrega la lista misma, no una copia, así que notas.get(ramo).add(nota) agrega dentro del mapa.
     after: 2
+  - text: mostrar recorre las claves y usa promedio(ramo), el otro método de la clase.
+    after: 3
 tests:
   - in: |-
       Calculo 5.5
@@ -38,7 +40,13 @@ tests:
       C: 1 nota, promedio 5.5
 ---
 
-Lee pares de ramo, una palabra, y nota hasta que se acabe la entrada. Muestra cada ramo en orden alfabético con cuántas notas tiene y su promedio con un decimal.
+Escribe una clase `Libreta` que guarde las notas de cada ramo en un `TreeMap` privado, de cada ramo a la lista de sus notas, con estos métodos:
+
+- `anotar(ramo, nota)` agrega la nota a la lista del ramo;
+- `promedio(ramo)` devuelve el promedio de ese ramo;
+- `mostrar()` muestra cada ramo, en orden alfabético, con cuántas notas tiene y su promedio con un decimal.
+
+Después, lee pares de ramo, una palabra, y nota hasta que se acabe la entrada, y muestra la libreta.
 
 Con esta entrada:
 
@@ -65,30 +73,47 @@ import java.util.ArrayList;
 import java.util.Scanner;
 import java.util.TreeMap;
 
+class Libreta {
+    private TreeMap<String, ArrayList<Double>> notas = new TreeMap<>();
+
+    public void anotar(String ramo, double nota) {
+        if (!notas.containsKey(ramo)) {
+            notas.put(ramo, new ArrayList<>());
+        }
+        notas.get(ramo).add(nota);
+    }
+
+    public double promedio(String ramo) {
+        ArrayList<Double> lista = notas.get(ramo);
+        double suma = 0;
+        for (double n : lista) {
+            suma += n;
+        }
+        return suma / lista.size();
+    }
+
+    public void mostrar() {
+        for (String ramo : notas.keySet()) {
+            int cantidad = notas.get(ramo).size();
+            String palabra = cantidad == 1 ? "nota" : "notas";
+            System.out.printf("%s: %d %s, promedio %.1f%n", ramo, cantidad, palabra, promedio(ramo));
+        }
+    }
+}
+
 public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        TreeMap<String, ArrayList<Double>> ramos = new TreeMap<>();
+        Libreta libreta = new Libreta();
         while (sc.hasNext()) {
             String ramo = sc.next();
             double nota = sc.nextDouble();
-            if (!ramos.containsKey(ramo)) {
-                ramos.put(ramo, new ArrayList<>());
-            }
-            ramos.get(ramo).add(nota);
+            libreta.anotar(ramo, nota);
         }
-        for (String ramo : ramos.keySet()) {
-            ArrayList<Double> notas = ramos.get(ramo);
-            double suma = 0;
-            for (double n : notas) {
-                suma += n;
-            }
-            String palabra = notas.size() == 1 ? " nota" : " notas";
-            System.out.printf("%s: %d%s, promedio %.1f%n", ramo, notas.size(), palabra, suma / notas.size());
-        }
+        libreta.mostrar();
     }
 }
 ```
 
 <!-- explicacion -->
-Guardar todas las notas en una lista por ramo permite calcular después lo que se necesite: el promedio, la más alta o cuántas son rojas. Si solo te interesara el promedio, bastarían dos mapas, uno con la suma y otro con la cantidad.
+Guardar todas las notas en una lista por ramo permite agregarle a la clase lo que se necesite después, como la nota más alta o cuántas son rojas, sin cambiar el `main`. Dentro de `mostrar`, la llamada `promedio(ramo)` no lleva objeto delante: un método puede llamar a otro del mismo objeto directamente.

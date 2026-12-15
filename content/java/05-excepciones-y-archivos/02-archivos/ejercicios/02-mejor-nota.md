@@ -1,14 +1,17 @@
 ---
 title: La mejor nota
 difficulty: facil
-minutes: 10
+minutes: 12
 tags:
   - leer archivos
-summary: Lee las notas de un curso desde un archivo.
+  - listas de objetos
+summary: Completa un curso que carga sus alumnos desde un archivo y calcula sus estadísticas.
 hints:
-  - Cada línea tiene un nombre y una nota, así que next() y nextDouble() del Scanner del archivo sirven.
-  - text: Guarda el nombre y la nota de la mejor hasta el momento, y cámbialos solo cuando aparezca una mayor.
+  - Cada línea tiene un nombre y una nota, así que next() y nextDouble() del Scanner del archivo sirven. Con cada par crea un Alumno y agrégalo a la lista.
+  - text: Para la mejor nota, parte con alumnos.get(0) y cámbialo solo cuando aparezca una nota mayor.
     after: 2
+  - text: El Alumno ya sabe si aprobó. reprobados cuenta los que no.
+    after: 3
 tests:
   - files:
       notas.txt: |
@@ -35,9 +38,14 @@ tests:
       No se encontró notas.txt
 ---
 
-El archivo `notas.txt` tiene una línea por estudiante, con su nombre y su nota. Muestra quién tuvo la mejor nota, el promedio del curso con dos decimales y cuántos reprobaron, con nota menor que 4.0. Si dos tienen la mejor nota, muestra al primero. Si el archivo no existe, muestra `No se encontró notas.txt`.
+El archivo `notas.txt` tiene una línea por estudiante, con su nombre y su nota. El `main` y la clase `Alumno` ya están escritos. Completa la clase `Curso`:
 
-Con este archivo:
+- `cargar(nombreArchivo)` crea un `Alumno` por cada línea del archivo y lo guarda en la lista; si el archivo no existe, deja pasar el `FileNotFoundException`;
+- `mejor()` devuelve el alumno con la mejor nota; si hay empate, el primero;
+- `promedio()` devuelve el promedio del curso;
+- `reprobados()` cuenta los que tienen nota menor que 4.0.
+
+Si el archivo no existe, el `main` muestra `No se encontró notas.txt`. Con este archivo:
 
 ```txt file=notas.txt
 Ana 6.5
@@ -55,36 +63,150 @@ Promedio: 5.26
 Reprobados: 1
 ```
 
+<!-- plantilla -->
+```java
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.ArrayList;
+import java.util.Scanner;
+
+class Alumno {
+    private String nombre;
+    private double nota;
+
+    public Alumno(String nombre, double nota) {
+        this.nombre = nombre;
+        this.nota = nota;
+    }
+
+    public double getNota() {
+        return nota;
+    }
+
+    public boolean aprobo() {
+        return nota >= 4.0;
+    }
+
+    @Override
+    public String toString() {
+        return nombre + " (" + nota + ")";
+    }
+}
+
+class Curso {
+    private ArrayList<Alumno> alumnos = new ArrayList<>();
+
+    public void cargar(String nombreArchivo) throws FileNotFoundException {
+    }
+
+    public Alumno mejor() {
+        return null;
+    }
+
+    public double promedio() {
+        return 0;
+    }
+
+    public int reprobados() {
+        return 0;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Curso curso = new Curso();
+        try {
+            curso.cargar("notas.txt");
+            System.out.println("Mejor nota: " + curso.mejor());
+            System.out.printf("Promedio: %.2f%n", curso.promedio());
+            System.out.println("Reprobados: " + curso.reprobados());
+        } catch (FileNotFoundException e) {
+            System.out.println("No se encontró notas.txt");
+        }
+    }
+}
+```
+
 <!-- solucion -->
 ```java
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.util.ArrayList;
 import java.util.Scanner;
 
-public class Main {
-    public static void main(String[] args) {
-        try (Scanner archivo = new Scanner(new File("notas.txt"))) {
-            String mejor = "";
-            double mejorNota = -1;
-            double suma = 0;
-            int cantidad = 0;
-            int reprobados = 0;
+class Alumno {
+    private String nombre;
+    private double nota;
+
+    public Alumno(String nombre, double nota) {
+        this.nombre = nombre;
+        this.nota = nota;
+    }
+
+    public double getNota() {
+        return nota;
+    }
+
+    public boolean aprobo() {
+        return nota >= 4.0;
+    }
+
+    @Override
+    public String toString() {
+        return nombre + " (" + nota + ")";
+    }
+}
+
+class Curso {
+    private ArrayList<Alumno> alumnos = new ArrayList<>();
+
+    public void cargar(String nombreArchivo) throws FileNotFoundException {
+        try (Scanner archivo = new Scanner(new File(nombreArchivo))) {
             while (archivo.hasNext()) {
                 String nombre = archivo.next();
                 double nota = archivo.nextDouble();
-                if (nota > mejorNota) {
-                    mejorNota = nota;
-                    mejor = nombre;
-                }
-                if (nota < 4.0) {
-                    reprobados++;
-                }
-                suma += nota;
-                cantidad++;
+                alumnos.add(new Alumno(nombre, nota));
             }
-            System.out.println("Mejor nota: " + mejor + " (" + mejorNota + ")");
-            System.out.printf("Promedio: %.2f%n", suma / cantidad);
-            System.out.println("Reprobados: " + reprobados);
+        }
+    }
+
+    public Alumno mejor() {
+        Alumno mejor = alumnos.get(0);
+        for (Alumno a : alumnos) {
+            if (a.getNota() > mejor.getNota()) {
+                mejor = a;
+            }
+        }
+        return mejor;
+    }
+
+    public double promedio() {
+        double suma = 0;
+        for (Alumno a : alumnos) {
+            suma += a.getNota();
+        }
+        return suma / alumnos.size();
+    }
+
+    public int reprobados() {
+        int cuenta = 0;
+        for (Alumno a : alumnos) {
+            if (!a.aprobo()) {
+                cuenta++;
+            }
+        }
+        return cuenta;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Curso curso = new Curso();
+        try {
+            curso.cargar("notas.txt");
+            System.out.println("Mejor nota: " + curso.mejor());
+            System.out.printf("Promedio: %.2f%n", curso.promedio());
+            System.out.println("Reprobados: " + curso.reprobados());
         } catch (FileNotFoundException e) {
             System.out.println("No se encontró notas.txt");
         }
@@ -93,4 +215,4 @@ public class Main {
 ```
 
 <!-- explicacion -->
-Todo el trabajo ocurre en un solo recorrido del archivo: la mejor nota, la suma y los reprobados se van actualizando línea a línea. Empezar `mejorNota` en -1 asegura que la primera nota del archivo siempre la reemplace.
+Cada línea del archivo se convierte en un objeto apenas se lee, y desde ahí el programa trabaja con alumnos, no con textos. Por eso `reprobados` le pregunta a cada alumno `aprobo()` en vez de comparar notas: la regla del 4.0 vive en un solo lugar. Si el archivo no existe, `cargar` se detiene en la primera línea y el `main` salta directo al `catch`, sin llegar a pedir la mejor nota de una lista vacía.

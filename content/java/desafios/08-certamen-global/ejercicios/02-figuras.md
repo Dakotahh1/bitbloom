@@ -74,6 +74,43 @@ El archivo `figuras.txt` tiene una figura por línea: `circulo radio`, `rectangu
 4. que todas sean positivas: `las medidas deben ser positivas`;
 5. en un triángulo, que cada lado sea menor que la suma de los otros dos: `los lados no forman un triángulo`.
 
+El diagrama de clases es:
+
+```text
+                     +-----------------------------------+
+                     | Figura {abstracta}                |
+                     +-----------------------------------+
+                     | - nombre: String                  |
+                     +-----------------------------------+
+                     | + area(): double {abstracto}      |
+                     | + perimetro(): double {abstracto} |
+                     | + toString(): String              |
+                     +-----------------------------------+
+                                       ^
+                                       |
+            +--------------------------+--------------------------+
+            |                          |                          |
++-----------------------+  +-----------------------+  +-----------------------+
+| Circulo               |  | Rectangulo            |  | Triangulo             |
++-----------------------+  +-----------------------+  +-----------------------+
+| - r: double           |  | - ancho: double       |  | - a: double           |
++-----------------------+  | - alto: double        |  | - b: double           |
+| + area(): double      |  +-----------------------+  | - c: double           |
+| + perimetro(): double |  | + area(): double      |  +-----------------------+
++-----------------------+  | + perimetro(): double |  | + area(): double      |
+                           +-----------------------+  | + perimetro(): double |
+                                                      +-----------------------+
+
+   +-----------+
+   | Exception |
+   +-----------+
+         ^
+         |
++-----------------+
+| FiguraException |
++-----------------+
+```
+
 Por cada línea que falle, muestra `Línea N: ` y el motivo. Después, muestra las figuras válidas de la de mayor a la de menor área, como `Nombre: área A, perímetro P`, con dos decimales y los nombres `Círculo`, `Rectángulo` y `Triángulo`, y escribe esas mismas líneas en `areas.txt`. Al final, muestra el área total con dos decimales. El área del triángulo se calcula con la fórmula de Herón.
 
 Con este archivo:

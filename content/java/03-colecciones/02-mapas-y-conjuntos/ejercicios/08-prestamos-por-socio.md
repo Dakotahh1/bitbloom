@@ -5,12 +5,13 @@ minutes: 20
 tags:
   - mapas
   - listas como valores
-summary: Lleva qué libros tiene cada socio de una biblioteca, con un máximo por persona.
+  - diagrama de clases
+summary: Implementa una biblioteca que lleva con dos mapas qué libros tiene cada socio y quién tiene cada libro.
 hints:
-  - Un TreeMap<String, ArrayList<String>> guarda los libros de cada socio, y un HashMap<String, String> guarda quién tiene cada libro.
-  - text: Al prestar, revisa en el segundo mapa si el libro ya está prestado, y en el primero cuántos libros tiene el socio.
+  - porSocio va de cada socio a la lista de sus libros, y quienLoTiene, de cada libro a su socio. Cada préstamo y cada devolución cambian los dos.
+  - text: quienTiene es un get del segundo mapa. puedePedir es verdadero si el socio no está en el primero o tiene menos de 3 libros.
     after: 2
-  - text: Cuando un socio devuelve su último libro, quítalo del primer mapa para que no aparezca en el reporte.
+  - text: remove de un mapa devuelve el valor que quitó, o null si la clave no estaba. Cuando un socio devuelve su último libro, quítalo de porSocio para que no aparezca en el reporte.
     after: 3
 tests:
   - in: |-
@@ -61,11 +62,31 @@ tests:
       zoe: [Dos]
 ---
 
-Una biblioteca presta hasta 3 libros por socio, y cada libro se identifica por un título de una palabra. Lee órdenes hasta `fin`:
+Una biblioteca presta hasta 3 libros por socio, y cada libro se identifica por un título de una palabra. Implementa este diagrama:
+
+```text
++--------------------------------------------------+
+| Biblioteca                                       |
++--------------------------------------------------+
+| - porSocio: TreeMap<String, ArrayList<String>>   |
+| - quienLoTiene: HashMap<String, String>          |
++--------------------------------------------------+
+| + quienTiene(libro: String): String              |
+| + puedePedir(socio: String): boolean             |
+| + prestar(socio: String, libro: String)          |
+| + devolver(libro: String): String                |
+| + estaVacia(): boolean                           |
+| + mostrar()                                      |
++--------------------------------------------------+
+```
+
+`quienTiene` devuelve el socio que tiene el libro, o `null`; `devolver` devuelve el socio que lo tenía, o `null` si no estaba prestado. `mostrar` muestra cada socio con libros, en orden alfabético, con sus libros en el orden en que los pidió.
+
+Lee órdenes hasta `fin`:
 
 - `prestar socio libro`: muestra `Prestado libro a socio`. Si el libro ya está prestado, muestra `libro lo tiene` y el socio que lo tiene; si el socio ya tiene 3 libros, `socio ya tiene 3 libros`.
 - `devolver libro`: muestra `socio devolvió libro`, o `libro no está prestado`.
-- `reporte`: muestra cada socio con libros, en orden alfabético, con sus libros en el orden en que los pidió, o `Sin préstamos`.
+- `reporte`: muestra la biblioteca, o `Sin préstamos`.
 
 Con esta entrada:
 
@@ -104,46 +125,79 @@ import java.util.HashMap;
 import java.util.Scanner;
 import java.util.TreeMap;
 
+class Biblioteca {
+    private TreeMap<String, ArrayList<String>> porSocio = new TreeMap<>();
+    private HashMap<String, String> quienLoTiene = new HashMap<>();
+
+    public String quienTiene(String libro) {
+        return quienLoTiene.get(libro);
+    }
+
+    public boolean puedePedir(String socio) {
+        return !porSocio.containsKey(socio) || porSocio.get(socio).size() < 3;
+    }
+
+    public void prestar(String socio, String libro) {
+        if (!porSocio.containsKey(socio)) {
+            porSocio.put(socio, new ArrayList<>());
+        }
+        porSocio.get(socio).add(libro);
+        quienLoTiene.put(libro, socio);
+    }
+
+    public String devolver(String libro) {
+        String socio = quienLoTiene.remove(libro);
+        if (socio != null) {
+            ArrayList<String> libros = porSocio.get(socio);
+            libros.remove(libro);
+            if (libros.isEmpty()) {
+                porSocio.remove(socio);
+            }
+        }
+        return socio;
+    }
+
+    public boolean estaVacia() {
+        return porSocio.isEmpty();
+    }
+
+    public void mostrar() {
+        for (String socio : porSocio.keySet()) {
+            System.out.println(socio + ": " + porSocio.get(socio));
+        }
+    }
+}
+
 public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        TreeMap<String, ArrayList<String>> porSocio = new TreeMap<>();
-        HashMap<String, String> quienLoTiene = new HashMap<>();
+        Biblioteca biblioteca = new Biblioteca();
         String orden = sc.next();
         while (!orden.equals("fin")) {
             if (orden.equals("prestar")) {
                 String socio = sc.next();
                 String libro = sc.next();
-                ArrayList<String> libros = porSocio.getOrDefault(socio, new ArrayList<>());
-                if (quienLoTiene.containsKey(libro)) {
-                    System.out.println(libro + " lo tiene " + quienLoTiene.get(libro));
-                } else if (libros.size() == 3) {
+                String duenio = biblioteca.quienTiene(libro);
+                if (duenio != null) {
+                    System.out.println(libro + " lo tiene " + duenio);
+                } else if (!biblioteca.puedePedir(socio)) {
                     System.out.println(socio + " ya tiene 3 libros");
                 } else {
-                    libros.add(libro);
-                    porSocio.put(socio, libros);
-                    quienLoTiene.put(libro, socio);
+                    biblioteca.prestar(socio, libro);
                     System.out.println("Prestado " + libro + " a " + socio);
                 }
             } else if (orden.equals("devolver")) {
                 String libro = sc.next();
-                String socio = quienLoTiene.remove(libro);
+                String socio = biblioteca.devolver(libro);
                 if (socio == null) {
                     System.out.println(libro + " no está prestado");
                 } else {
-                    ArrayList<String> libros = porSocio.get(socio);
-                    libros.remove(libro);
-                    if (libros.isEmpty()) {
-                        porSocio.remove(socio);
-                    }
                     System.out.println(socio + " devolvió " + libro);
                 }
-            } else if (porSocio.isEmpty()) {
+            } else if (biblioteca.estaVacia()) {
                 System.out.println("Sin préstamos");
             } else {
-                for (String socio : porSocio.keySet()) {
-                    System.out.println(socio + ": " + porSocio.get(socio));
-                }
+                biblioteca.mostrar();
             }
             orden = sc.next();
         }
@@ -152,4 +206,4 @@ public class Main {
 ```
 
 <!-- explicacion -->
-Los dos mapas responden dos preguntas distintas con rapidez: qué libros tiene un socio, y quién tiene un libro. El precio es mantenerlos de acuerdo, por eso cada préstamo y cada devolución actualizan los dos. `remove` en un mapa devuelve el valor que quitó, o `null` si la clave no estaba, y así una sola línea sirve para quitar y preguntar.
+Los dos mapas responden dos preguntas distintas con rapidez: qué libros tiene un socio, y quién tiene un libro. El precio es mantenerlos de acuerdo, y para eso sirve la clase: como los mapas son privados, solo `prestar` y `devolver` los cambian, y los dos se actualizan siempre juntos. El `main` nunca puede dejar un libro anotado en un mapa y olvidado en el otro.

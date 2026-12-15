@@ -5,10 +5,10 @@ minutes: 10
 tags:
   - escribir archivos
   - PrintWriter
-summary: Copia un archivo en otro, con las líneas numeradas y en mayúsculas.
+summary: Completa una clase que carga las líneas de un archivo y las guarda en otro, numeradas y en mayúsculas.
 hints:
-  - Abre los dos archivos en el mismo try con recursos, separados por punto y coma.
-  - text: Escribe cada línea con salida.println(numero + ". " + linea.toUpperCase()).
+  - cargar recorre el archivo con hasNextLine y agrega cada línea a la lista.
+  - text: guardarEnMayusculas abre un PrintWriter con new PrintWriter(nombreArchivo) en un try con recursos y escribe cada línea con salida.println((i + 1) + ". " + lineas.get(i).toUpperCase()).
     after: 2
 tests:
   - files:
@@ -46,9 +46,13 @@ tests:
       Líneas copiadas: 3
 ---
 
-Copia el archivo `entrada.txt` en un archivo nuevo, `salida.txt`, con cada línea en mayúsculas y precedida por su número y un punto. Al final, muestra cuántas líneas copiaste.
+El `main` ya está escrito. Completa la clase `Texto`, que guarda las líneas de un archivo en una lista:
 
-Con este archivo:
+- `cargar(nombreArchivo)` lee el archivo y guarda sus líneas;
+- `guardarEnMayusculas(nombreArchivo)` crea ese archivo con cada línea en mayúsculas, precedida por su número y un punto;
+- `cantidadDeLineas()` dice cuántas líneas tiene.
+
+Los dos primeros métodos dejan pasar el `FileNotFoundException`. Con este archivo `entrada.txt`:
 
 ```txt file=entrada.txt
 hola mundo
@@ -70,23 +74,81 @@ y `salida.txt` queda así:
 3. ÑANDÚ Y ACCIÓN
 ```
 
+<!-- plantilla -->
+```java
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.PrintWriter;
+import java.util.ArrayList;
+import java.util.Scanner;
+
+class Texto {
+    private ArrayList<String> lineas = new ArrayList<>();
+
+    public void cargar(String nombreArchivo) throws FileNotFoundException {
+    }
+
+    public void guardarEnMayusculas(String nombreArchivo) throws FileNotFoundException {
+    }
+
+    public int cantidadDeLineas() {
+        return 0;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Texto texto = new Texto();
+        try {
+            texto.cargar("entrada.txt");
+            texto.guardarEnMayusculas("salida.txt");
+            System.out.println("Líneas copiadas: " + texto.cantidadDeLineas());
+        } catch (FileNotFoundException e) {
+            System.out.println("No pude abrir los archivos");
+        }
+    }
+}
+```
+
 <!-- solucion -->
 ```java
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.PrintWriter;
+import java.util.ArrayList;
 import java.util.Scanner;
+
+class Texto {
+    private ArrayList<String> lineas = new ArrayList<>();
+
+    public void cargar(String nombreArchivo) throws FileNotFoundException {
+        try (Scanner archivo = new Scanner(new File(nombreArchivo))) {
+            while (archivo.hasNextLine()) {
+                lineas.add(archivo.nextLine());
+            }
+        }
+    }
+
+    public void guardarEnMayusculas(String nombreArchivo) throws FileNotFoundException {
+        try (PrintWriter salida = new PrintWriter(nombreArchivo)) {
+            for (int i = 0; i < lineas.size(); i++) {
+                salida.println((i + 1) + ". " + lineas.get(i).toUpperCase());
+            }
+        }
+    }
+
+    public int cantidadDeLineas() {
+        return lineas.size();
+    }
+}
 
 public class Main {
     public static void main(String[] args) {
-        try (Scanner entrada = new Scanner(new File("entrada.txt"));
-                PrintWriter salida = new PrintWriter("salida.txt")) {
-            int numero = 0;
-            while (entrada.hasNextLine()) {
-                numero++;
-                salida.println(numero + ". " + entrada.nextLine().toUpperCase());
-            }
-            System.out.println("Líneas copiadas: " + numero);
+        Texto texto = new Texto();
+        try {
+            texto.cargar("entrada.txt");
+            texto.guardarEnMayusculas("salida.txt");
+            System.out.println("Líneas copiadas: " + texto.cantidadDeLineas());
         } catch (FileNotFoundException e) {
             System.out.println("No pude abrir los archivos");
         }
@@ -95,4 +157,4 @@ public class Main {
 ```
 
 <!-- explicacion -->
-El try con recursos cierra los dos archivos al terminar, y ese cierre es el que termina de escribir `salida.txt`. `toUpperCase()` también convierte las letras con tilde y la ñ.
+Separar la lectura de la escritura permite usar la clase de otras formas: cargar un archivo y guardarlo dos veces, o guardar sin haber cargado nada. Cada `try` con recursos cierra su archivo al terminar, y ese cierre es el que termina de escribir `salida.txt`. `toUpperCase()` también convierte las letras con tilde y la ñ.

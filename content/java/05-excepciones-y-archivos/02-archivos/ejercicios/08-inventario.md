@@ -263,3 +263,35 @@ public class Main {
 
 <!-- explicacion -->
 `Inventario` es el único que sabe cómo se guardan los productos y qué reglas tienen; `main` solo lee órdenes y muestra resultados. Leer todo el archivo al principio y reescribirlo al final es la forma más simple de persistir datos: el archivo queda igual a lo que había en memoria. El `LinkedHashMap` es clave, porque un `HashMap` no conservaría el orden original al guardar.
+
+Este es el diagrama de clases de la solución:
+
+```text
++--------------------------------------------------------+           +-----------+
+| Inventario                                             |           | Exception |
++--------------------------------------------------------+           +-----------+
+| - productos: LinkedHashMap<String,Producto>            |                 ^
++--------------------------------------------------------+                 |
+| + cargar(archivo: String)                              |      +---------------------+
+| + guardar(archivo: String)                             |      | InventarioException |
+| - buscar(codigo: String): Producto                     |      +---------------------+
+| + entrada(codigo: String, cantidad: int): Producto     |
+| + salida(codigo: String, cantidad: int): Producto      |
+| + nuevo(codigo: String, nombre: String, cantidad: int) |
++--------------------------------------------------------+
+                            <> 1
+                            |
+                            | *
+            +-------------------------------+
+            | Producto                      |
+            +-------------------------------+
+            | - codigo: String              |
+            | - nombre: String              |
+            | - stock: int                  |
+            +-------------------------------+
+            | + getNombre(): String         |
+            | + getStock(): int             |
+            | + cambiarStock(cantidad: int) |
+            | + toString(): String          |
+            +-------------------------------+
+```

@@ -44,6 +44,33 @@ tests:
 
 Una empresa paga de tres formas: un sueldo fijo; por hora, con las horas trabajadas por el valor de la hora; o como vendedor, con un sueldo base más un porcentaje de lo que vendió, calculado con división entera. Escribe una clase `Empleado` y una subclase por cada forma de pago que lo necesite.
 
+El diagrama de clases es:
+
+```text
+        +-----------------------+
+        | Empleado              |
+        +-----------------------+
+        | - nombre: String      |
+        | - sueldoFijo: int     |
+        +-----------------------+
+        | + getNombre(): String |
+        | + sueldo(): int       |
+        | + toString(): String  |
+        +-----------------------+
+                    ^
+                    |
+         +----------+-----------+
+         |                      |
++------------------+  +-------------------+
+| PorHora          |  | Vendedor          |
++------------------+  +-------------------+
+| - horas: int     |  | - ventas: int     |
+| - valorHora: int |  | - porcentaje: int |
++------------------+  +-------------------+
+| + sueldo(): int  |  | + sueldo(): int   |
++------------------+  +-------------------+
+```
+
 Lee empleados hasta que se acabe la entrada, cada uno en una línea: `fijo nombre sueldo`, `hora nombre horas valor` o `vendedor nombre base ventas porcentaje`. Muestra el sueldo de cada uno, el total de la planilla y quién gana más; si hay empate, el primero que llegó.
 
 Con esta entrada:

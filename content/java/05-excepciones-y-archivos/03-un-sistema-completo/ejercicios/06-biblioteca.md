@@ -83,7 +83,39 @@ tests:
       Préstamos vigentes: 2
 ---
 
-El archivo `libros.txt` tiene un libro por línea, con su código, su título y su autor separados por punto y coma. Escribe un modelo `Libro`, una clase `Biblioteca` con la lógica y una excepción propia `BibliotecaException`. Lee órdenes hasta que se acabe la entrada:
+El archivo `libros.txt` tiene un libro por línea, con su código, su título y su autor separados por punto y coma. Escribe un modelo `Libro`, una clase `Biblioteca` con la lógica y una excepción propia `BibliotecaException`.
+
+El diagrama de clases es:
+
+```text
++-------------------------------------------------+          +---------------------------+
+| Biblioteca                                      |          | Libro                     |
++-------------------------------------------------+          +---------------------------+
+| - libros: TreeMap<String,Libro>                 |          | - codigo: String          |
++-------------------------------------------------+ 1      * | - titulo: String          |
+| + cargar(archivo: String)                       |<>--------| - autor: String           |
+| - buscar(codigo: String): Libro                 |          | - prestadoA: String       |
+| + librosDe(socio: String): ArrayList<Libro>     |          +---------------------------+
+| + prestar(codigo: String, socio: String): Libro |          | + getCodigo(): String     |
+| + devolver(codigo: String): Libro               |          | + getTitulo(): String     |
+| + disponibles(): ArrayList<Libro>               |          | + getPrestadoA(): String  |
+| + guardarPrestamos(archivo: String): int        |          | + estaPrestado(): boolean |
++-------------------------------------------------+          | + prestar(socio: String)  |
+                                                             | + devolver()              |
+                                                             | + toString(): String      |
+                                                             +---------------------------+
+
+     +-----------+
+     | Exception |
+     +-----------+
+           ^
+           |
++---------------------+
+| BibliotecaException |
++---------------------+
+```
+
+Lee órdenes hasta que se acabe la entrada:
 
 - `prestar código socio`: muestra `Prestado: título a socio`. Se rechaza si el libro ya está prestado, con `título ya está prestado`, o si el socio ya tiene dos libros, con `socio ya tiene 2 libros`.
 - `devolver código`: muestra `Devuelto: ` y el título. Se rechaza si el libro no está prestado, con `título no está prestado`.

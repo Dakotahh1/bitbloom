@@ -396,6 +396,104 @@
   answer: 0
   explain: keySet entrega las claves, en orden en un TreeMap. values entrega los valores.
 
+
+- level: 2
+  code: |
+    import java.util.ArrayList;
+
+    class Ampolleta {
+        private boolean encendida;
+
+        void encender() {
+            encendida = true;
+        }
+
+        boolean estaEncendida() {
+            return encendida;
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            ArrayList<Ampolleta> casa = new ArrayList<>();
+            for (int i = 0; i < 3; i++) {
+                casa.add(new Ampolleta());
+            }
+            casa.get(1).encender();
+            int apagadas = 0;
+            for (Ampolleta a : casa) {
+                if ({{?}}) {
+                    apagadas++;
+                }
+            }
+            System.out.println(apagadas);
+        }
+    }
+  output: "2"
+  options: ["!a.estaEncendida()", "a.estaEncendida()", "!a.encendida", "!Ampolleta.estaEncendida()"]
+  answer: 0
+  explain: El atributo es private, así que desde main se pregunta con el método, y a cada ampolleta por separado. Solo la segunda está encendida.
+
+- level: 2
+  code: |
+    class Pedido {
+        private static int siguiente = 1;
+        private int numero;
+
+        Pedido() {
+            numero = {{?}};
+        }
+
+        int getNumero() {
+            return numero;
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Pedido a = new Pedido();
+            Pedido b = new Pedido();
+            Pedido c = new Pedido();
+            System.out.println(a.getNumero() + " " + c.getNumero());
+        }
+    }
+  output: "1 3"
+  options: ["siguiente++", "++siguiente", "siguiente", "siguiente + 1"]
+  answer: 0
+  explain: siguiente es static, uno solo para todos los pedidos. siguiente++ entrega su valor y después le suma 1, así que los pedidos reciben 1, 2 y 3.
+
+- level: 2
+  code: |
+    class Cuenta {
+        private int saldo;
+
+        Cuenta(int saldo) {
+            this.saldo = saldo;
+        }
+
+        void transferir(Cuenta destino, int monto) {
+            saldo -= monto;
+            {{?}} += monto;
+        }
+
+        int getSaldo() {
+            return saldo;
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Cuenta a = new Cuenta(1000);
+            Cuenta b = new Cuenta(200);
+            a.transferir(b, 300);
+            System.out.println(a.getSaldo() + " " + b.getSaldo());
+        }
+    }
+  output: "700 500"
+  options: ["destino.saldo", "saldo", "this.saldo", "b.saldo"]
+  answer: 0
+  explain: Dentro de Cuenta se puede usar el atributo private de cualquier cuenta, también el de destino. saldo a secas es el de la cuenta que transfiere, y b no existe dentro de la clase.
+
 - level: 3
   code: |
     class Animal {

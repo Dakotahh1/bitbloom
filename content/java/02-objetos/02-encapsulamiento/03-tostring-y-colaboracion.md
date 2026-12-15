@@ -140,7 +140,7 @@ Antes de programar un sistema, se suele dibujar un **diagrama de clases UML**. C
 +------------------------------+
 ```
 
-La línea entre las cajas dice que un curso tiene muchos alumnos: el `1` en un extremo y el `*` en el otro. Vas a leer y dibujar diagramas como este durante todo el ramo.
+La línea entre las cajas dice que un curso tiene muchos alumnos: el `1` en un extremo y el `*` en el otro. Un atributo o un método `static` lleva `{static}` al final, porque es de la clase y no de cada objeto. Vas a leer y dibujar diagramas como este durante todo el ramo.
 
 ```quiz
 question: Una clase Pedido tiene private Producto[] items = new Producto[10]; private int cantidad;. ¿Por qué el ciclo que suma el total recorre hasta cantidad y no hasta items.length?

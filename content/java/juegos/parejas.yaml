@@ -10,6 +10,17 @@ contexto:
     String s = "Valparaiso";
     int[] v = {3, 1, 4, 1, 5, 9};
   2: |
+    class Cuenta {
+        private int saldo;
+        Cuenta(int s) { saldo = s; }
+        void depositar(int m) { saldo += m; }
+        int getSaldo() { return saldo; }
+        public String toString() { return "Cuenta $" + saldo; }
+    }
+    Cuenta c = new Cuenta(100);
+    Cuenta d = c;
+    d.depositar(7);
+    Cuenta otra = new Cuenta(100);
     int[] datos = {4, 8, 15, 16, 23, 42};
     ArrayList<Integer> v = new ArrayList<>();
     for (int x : datos) {
@@ -19,9 +30,6 @@ contexto:
     stock.put("pan", 20);
     stock.put("leche", 12);
     stock.put("queso", 5);
-    ArrayDeque<String> pila = new ArrayDeque<>();
-    pila.push("x");
-    pila.push("z");
   3: |
     class Animal { String sonido() { return "..."; } }
     class Gato extends Animal { String sonido() { return "Miau"; } }
@@ -80,9 +88,11 @@ parejas:
   - { level: 2, expr: 'v.get(1) * stock.get("queso")', value: "40" }
   - { level: 2, expr: 'stock.get("leche") + v.get(3)', value: "28" }
   - { level: 2, expr: "new ArrayList<>(stock.keySet()).get(1)", value: "pan" }
-  - { level: 2, expr: "pila.peek()", value: "z" }
-  - { level: 2, expr: "pila.size()", value: "2" }
-  - { level: 2, expr: "pila", value: "[z, x]" }
+  - { level: 2, expr: "c.getSaldo()", value: "107" }
+  - { level: 2, expr: "otra.getSaldo()", value: "100" }
+  - { level: 2, expr: "c", value: "Cuenta $107" }
+  - { level: 2, expr: "new Cuenta(5)", value: "Cuenta $5" }
+  - { level: 2, expr: "c.getSaldo() - otra.getSaldo()", value: "7" }
   - { level: 3, expr: "a.sonido()", value: "MIAU!" }
   - { level: 3, expr: "new Gato().sonido()", value: "Miau" }
   - { level: 3, expr: "new Animal().sonido()", value: "..." }

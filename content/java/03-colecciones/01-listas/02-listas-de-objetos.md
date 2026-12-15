@@ -114,6 +114,24 @@ PRG200 [Martina]
 - `remove(x)` devuelve `true` si encontró y quitó algo, así que `retirar` puede avisar si el alumno no estaba.
 - `getAlumnos` no entrega la lista de adentro, sino una copia: `new ArrayList<>(alumnos)` crea una lista nueva con los mismos elementos. Si devolviera la original, cualquiera podría agregar o quitar alumnos sin pasar por `inscribir`, y el encapsulamiento se perdería. Por eso el "Intruso" no entró al curso.
 
+## En un diagrama
+
+Cuando una clase guarda en una lista objetos que son parte de ella, el diagrama de clases marca la relación con un rombo `<>` del lado de la clase que los contiene. Esa relación se llama **composición**. El `1` y el `*` dicen que un pedido tiene muchos ítems:
+
+```text
++--------------------------+          +--------------------+
+| Pedido                   |          | Item               |
++--------------------------+          +--------------------+
+| - numero: int            | 1      * | - producto: String |
+| - items: ArrayList<Item> |<>--------| - cantidad: int    |
++--------------------------+          | - precio: int      |
+| + agregar(item: Item)    |          +--------------------+
+| + total(): int           |          | + subtotal(): int  |
++--------------------------+          +--------------------+
+```
+
+Un ítem no tiene sentido sin su pedido: si el pedido se borra, sus ítems también. Cuando las partes pueden existir solas, como los alumnos de un curso, el diagrama usa una línea simple, como la del diagrama de `Curso` y `Alumno` del módulo de objetos.
+
 ## Quitar mientras recorres
 
 Si quitas elementos de una lista dentro de un for-each, Java detiene el programa con un `ConcurrentModificationException`: la lista cambió mientras se recorría. Una forma segura es recorrer con un índice desde el final, porque al quitar un elemento solo se corren los que ya revisaste:

@@ -59,7 +59,38 @@ Una biblioteca presta tres tipos de material, cada uno con su plazo y su multa p
 | revista | 7 días | $100 |
 | película | 3 días | $500 |
 
-Escribe una clase abstracta `Material`, con código, título y si está prestado, y una subclase por tipo. Lee materiales, cada uno como `tipo código título` con un título de una palabra, hasta la primera orden de préstamo o `fin`. Después, lee órdenes hasta `fin`, con el día como un número:
+Escribe una clase abstracta `Material`, con título, si está prestado y el día del préstamo, y una subclase por tipo.
+
+El diagrama de clases es:
+
+```text
+                   +----------------------------------+
+                   | Material {abstracta}             |
+                   +----------------------------------+
+                   | - titulo: String                 |
+                   | - prestado: boolean              |
+                   | - diaPrestamo: int               |
+                   +----------------------------------+
+                   | + getTitulo(): String            |
+                   | + estaPrestado(): boolean        |
+                   | + plazo(): int {abstracto}       |
+                   | + multaDiaria(): int {abstracto} |
+                   | + prestar(dia: int)              |
+                   | + devolver(dia: int): int        |
+                   +----------------------------------+
+                                     ^
+                                     |
+           +-------------------------+-------------------------+
+           |                         |                         |
++----------------------+  +----------------------+  +----------------------+
+| Libro                |  | Revista              |  | Pelicula             |
++----------------------+  +----------------------+  +----------------------+
+| + plazo(): int       |  | + plazo(): int       |  | + plazo(): int       |
+| + multaDiaria(): int |  | + multaDiaria(): int |  | + multaDiaria(): int |
++----------------------+  +----------------------+  +----------------------+
+```
+
+Lee materiales, cada uno como `tipo código título` con un título de una palabra, hasta la primera orden de préstamo o `fin`. Después, lee órdenes hasta `fin`, con el día como un número:
 
 - `prestar código día`: muestra `Prestado título`, o `título ya está prestado`.
 - `devolver código día`: si se pasó del plazo, muestra `título con N días de atraso: $multa`; si no, `título devuelto a tiempo`. Si no estaba prestado, `título no está prestado`.

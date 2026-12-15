@@ -77,7 +77,33 @@ tests:
       Contactos guardados: 1
 ---
 
-El archivo `contactos.txt` tiene un contacto por línea, con su nombre y su teléfono. Si no existe, la agenda parte vacía. Escribe una clase `Agenda` con la lógica y una excepción propia `AgendaException`, y lee órdenes hasta que se acabe la entrada:
+El archivo `contactos.txt` tiene un contacto por línea, con su nombre y su teléfono. Si no existe, la agenda parte vacía. Escribe una clase `Agenda` con la lógica y una excepción propia `AgendaException`.
+
+El diagrama de clases es:
+
+```text
+                                                            +-----------+
+                                                            | Exception |
+                                                            +-----------+
+                                                                  ^
+                                                                  |
++---------------------------------------------+  lanza   +-----------------+
+| Agenda                                      |--------->| AgendaException |
++---------------------------------------------+          +-----------------+
+| - contactos: TreeMap<String,String>         |
++---------------------------------------------+
+| + cargar(archivo: String)                   |
+| + guardar(archivo: String)                  |
+| - revisarQueExista(nombre: String)          |
+| + buscar(nombre: String): String            |
+| + agregar(nombre: String, telefono: String) |
+| + cambiar(nombre: String, telefono: String) |
+| + borrar(nombre: String)                    |
+| + getContactos(): TreeMap<String,String>    |
++---------------------------------------------+
+```
+
+Lee órdenes hasta que se acabe la entrada:
 
 - `buscar nombre`: muestra `nombre: teléfono`.
 - `agregar nombre teléfono`: muestra `Agregado ` y el nombre. Si ya existe, el error es `nombre ya está en la agenda`.
