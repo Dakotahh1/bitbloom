@@ -1,0 +1,710 @@
+# Caza el bug (Java). `bugLine` es la línea (desde 1) con el error y `fix` la línea corregida.
+# El verificador comprueba que la versión corregida funcione y que la original se comporte distinto:
+# que no compile, que se detenga o que muestre otra cosa.
+# level: 1 tipos, decisiones, ciclos y arreglos; 2 clases, objetos y colecciones;
+# 3 herencia, interfaces y excepciones.
+
+- level: 1
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            String clave = sc.next();
+            if (clave == "bitbloom") {
+                System.out.println("Bienvenido");
+            } else {
+                System.out.println("Clave incorrecta");
+            }
+        }
+    }
+  input: "bitbloom"
+  bugLine: 7
+  fix: '        if (clave.equals("bitbloom")) {'
+  explain: Con textos, == pregunta si son el mismo objeto, no si tienen las mismas letras. El texto leído es un objeto nuevo, así que la comparación da false. Los textos se comparan con equals.
+
+- level: 1
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            int suma = 17;
+            int cantidad = 4;
+            double promedio = suma / cantidad;
+            System.out.println(promedio);
+        }
+    }
+  bugLine: 5
+  fix: "        double promedio = (double) suma / cantidad;"
+  explain: suma / cantidad es una división entre enteros y da 4; guardarla en un double no recupera los decimales. Hay que convertir antes de dividir.
+
+- level: 1
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            int[] v = {4, 8, 15, 16};
+            int suma = 0;
+            for (int i = 0; i <= v.length; i++) {
+                suma += v[i];
+            }
+            System.out.println(suma);
+        }
+    }
+  bugLine: 5
+  fix: "        for (int i = 0; i < v.length; i++) {"
+  explain: Las posiciones van de 0 a v.length - 1. Con <=, la última vuelta pide v[4], que no existe, y el programa se detiene.
+
+- level: 1
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            int nota = 7;
+            if (nota = 7) {
+                System.out.println("Nota máxima");
+            }
+        }
+    }
+  bugLine: 4
+  fix: "        if (nota == 7) {"
+  explain: Un solo = asigna. En Java ni siquiera compila, porque el if necesita un boolean y nota = 7 es un int.
+
+- level: 1
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int edad = sc.nextInt();
+            if (edad < 18 && edad > 65) {
+                System.out.println("Entrada con descuento");
+            } else {
+                System.out.println("Entrada general");
+            }
+        }
+    }
+  input: "70"
+  bugLine: 7
+  fix: "        if (edad < 18 || edad > 65) {"
+  explain: Nadie es menor de 18 y mayor de 65 a la vez, así que con && la condición nunca se cumple. Basta con una de las dos, y eso es ||.
+
+- level: 1
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            String nombre = "Ana";
+            if (nombre.charAt(0) == "A") {
+                System.out.println("Empieza con A");
+            }
+        }
+    }
+  bugLine: 4
+  fix: "        if (nombre.charAt(0) == 'A') {"
+  explain: charAt entrega un char, que va entre comillas simples. "A" es un String, y Java no deja comparar un char con un String.
+
+- level: 1
+  code: |
+    public class Main {
+        static int mayor(int a, int b) {
+            if (a > b) {
+                return a;
+            }
+            return a;
+        }
+
+        public static void main(String[] args) {
+            System.out.println(mayor(3, 8));
+        }
+    }
+  bugLine: 6
+  fix: "        return b;"
+  explain: Si a no es mayor que b, el mayor es b. El método devolvía a en los dos casos.
+
+- level: 1
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            int n = 5;
+            int f = 0;
+            for (int i = 1; i <= n; i++) {
+                f *= i;
+            }
+            System.out.println(f);
+        }
+    }
+  bugLine: 4
+  fix: "        int f = 1;"
+  explain: Un producto que parte en 0 se queda en 0. Para multiplicar se parte en 1, como para sumar se parte en 0.
+
+- level: 1
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            String s = "hola";
+            s.toUpperCase();
+            System.out.println(s);
+        }
+    }
+  bugLine: 4
+  fix: "        s = s.toUpperCase();"
+  explain: Los String no cambian. toUpperCase entrega un texto nuevo, y si no lo guardas, se pierde.
+
+- level: 1
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            int[] v = {3, 9, 4};
+            int ultimo = v[v.length];
+            System.out.println(ultimo);
+        }
+    }
+  bugLine: 4
+  fix: "        int ultimo = v[v.length - 1];"
+  explain: Con 3 valores, las posiciones son 0, 1 y 2. La última es v.length - 1.
+
+- level: 1
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int edad = sc.nextInt();
+            String nombre = sc.nextLine();
+            System.out.println(nombre + " tiene " + edad);
+        }
+    }
+  input: "20\nAna Pérez"
+  bugLine: 6
+  fix: "        int edad = Integer.parseInt(sc.nextLine());"
+  explain: nextInt deja el salto de línea, y el nextLine siguiente lee ese resto vacío. Leer la línea completa y convertirla evita la trampa.
+
+- level: 2
+  code: |
+    class Producto {
+        private String nombre;
+        private int precio;
+
+        public Producto(String nombre, int precio) {
+            nombre = nombre;
+            this.precio = precio;
+        }
+
+        public String getNombre() {
+            return nombre;
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Producto p = new Producto("Café", 2500);
+            System.out.println(p.getNombre());
+        }
+    }
+  bugLine: 6
+  fix: "        this.nombre = nombre;"
+  explain: Dentro del constructor, nombre es el parámetro. nombre = nombre lo asigna a sí mismo y el atributo queda en null. this.nombre es el del objeto.
+
+- level: 2
+  code: |
+    class Punto {
+        int x;
+        int y;
+
+        public void Punto(int x, int y) {
+            this.x = x;
+            this.y = y;
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Punto p = new Punto(2, 3);
+            System.out.println(p.x + p.y);
+        }
+    }
+  bugLine: 5
+  fix: "    public Punto(int x, int y) {"
+  explain: Un constructor no tiene tipo de retorno. Con void pasa a ser un método común que se llama Punto, y la clase se queda sin un constructor que reciba dos enteros.
+
+- level: 2
+  code: |
+    import java.util.ArrayList;
+
+    public class Main {
+        public static void main(String[] args) {
+            int[] datos = {4, -1, -2, 7, -3};
+            ArrayList<Integer> l = new ArrayList<>();
+            for (int d : datos) {
+                l.add(d);
+            }
+            for (int i = 0; i < l.size(); i++) {
+                if (l.get(i) < 0) {
+                    l.remove(i);
+                }
+            }
+            System.out.println(l);
+        }
+    }
+  bugLine: 10
+  fix: "        for (int i = l.size() - 1; i >= 0; i--) {"
+  explain: Al quitar un elemento, los siguientes se corren una posición y el ciclo se salta el que quedó en su lugar. Recorriendo desde el final, quitar no mueve lo que falta por revisar.
+
+- level: 2
+  code: |
+    import java.util.ArrayList;
+
+    public class Main {
+        public static void main(String[] args) {
+            ArrayList<Integer> a = new ArrayList<>();
+            a.add(1000);
+            a.add(1000);
+            if (a.get(0) == a.get(1)) {
+                System.out.println("Iguales");
+            } else {
+                System.out.println("Distintos");
+            }
+        }
+    }
+  bugLine: 8
+  fix: "        if (a.get(0).equals(a.get(1))) {"
+  explain: La lista guarda objetos Integer, y == pregunta si son el mismo objeto. Con números grandes son dos objetos distintos. Los valores se comparan con equals.
+
+- level: 2
+  code: |
+    import java.util.TreeMap;
+
+    public class Main {
+        public static void main(String[] args) {
+            String[] palabras = {"sol", "mar", "sol"};
+            TreeMap<String, Integer> cuenta = new TreeMap<>();
+            for (String p : palabras) {
+                cuenta.put(p, cuenta.get(p) + 1);
+            }
+            System.out.println(cuenta);
+        }
+    }
+  bugLine: 8
+  fix: "            cuenta.put(p, cuenta.getOrDefault(p, 0) + 1);"
+  explain: La primera vez que aparece una palabra, get entrega null, y null + 1 detiene el programa. getOrDefault entrega 0 cuando la palabra todavía no está.
+
+- level: 2
+  code: |
+    class Mascota {
+        private String nombre;
+
+        public Mascota(String nombre) {
+            this.nombre = nombre;
+        }
+
+        @Override
+        public String tostring() {
+            return "Mascota " + nombre;
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            System.out.println(new Mascota("Luna"));
+        }
+    }
+  bugLine: 9
+  fix: "    public String toString() {"
+  explain: El método se llama toString, con S mayúscula. Gracias a @Override el error se nota al compilar; sin él, println mostraría algo como Mascota@1b6d3586.
+
+- level: 2
+  code: |
+    class Ticket {
+        private int creados = 0;
+        private int numero;
+
+        public Ticket() {
+            creados++;
+            numero = creados;
+        }
+
+        public int getNumero() {
+            return numero;
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Ticket a = new Ticket();
+            Ticket b = new Ticket();
+            Ticket c = new Ticket();
+            System.out.println(a.getNumero() + " " + b.getNumero() + " " + c.getNumero());
+        }
+    }
+  bugLine: 2
+  fix: "    private static int creados = 0;"
+  explain: Sin static, cada ticket tiene su propio contador, que siempre parte en 0. Con static hay uno solo, compartido por todos.
+
+- level: 2
+  code: |
+    import java.util.ArrayList;
+
+    public class Main {
+        public static void main(String[] args) {
+            ArrayList<String> original = new ArrayList<>();
+            original.add("a");
+            original.add("b");
+            ArrayList<String> copia = original;
+            copia.add("c");
+            System.out.println(original.size() + " " + copia.size());
+        }
+    }
+  bugLine: 8
+  fix: "        ArrayList<String> copia = new ArrayList<>(original);"
+  explain: copia = original copia la referencia, no la lista. Las dos variables apuntan a la misma lista, así que agregar a una también cambia la otra.
+
+- level: 2
+  code: |
+    import java.util.ArrayList;
+    import java.util.Collections;
+
+    class Jugador implements Comparable<Jugador> {
+        String nombre;
+        int puntos;
+
+        Jugador(String nombre, int puntos) {
+            this.nombre = nombre;
+            this.puntos = puntos;
+        }
+
+        // Ranking: de más a menos puntos
+        @Override
+        public int compareTo(Jugador otro) {
+            return puntos - otro.puntos;
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            ArrayList<Jugador> l = new ArrayList<>();
+            l.add(new Jugador("Ana", 30));
+            l.add(new Jugador("Luis", 50));
+            l.add(new Jugador("Rosa", 40));
+            Collections.sort(l);
+            System.out.println("Primero: " + l.get(0).nombre);
+        }
+    }
+  bugLine: 16
+  fix: "        return otro.puntos - puntos;"
+  explain: puntos - otro.puntos ordena de menor a mayor. Para que el que tiene más quede primero, se invierte la resta.
+
+- level: 2
+  code: |
+    import java.util.ArrayList;
+
+    class Carro {
+        private ArrayList<String> items;
+
+        public void agregar(String item) {
+            items.add(item);
+        }
+
+        public int cantidad() {
+            return items.size();
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Carro c = new Carro();
+            c.agregar("pan");
+            c.agregar("leche");
+            System.out.println(c.cantidad());
+        }
+    }
+  bugLine: 4
+  fix: "    private ArrayList<String> items = new ArrayList<>();"
+  explain: "Declarar el atributo no crea la lista: queda en null, y items.add detiene el programa. Hay que crearla con new."
+
+- level: 2
+  code: |
+    import java.util.ArrayList;
+
+    public class Main {
+        public static void main(String[] args) {
+            ArrayList<Integer> l = new ArrayList<>();
+            l.add(5);
+            l.add(10);
+            l.add(15);
+            // Quita el valor 5
+            l.remove(5);
+            System.out.println(l);
+        }
+    }
+  bugLine: 10
+  fix: "        l.remove(Integer.valueOf(5));"
+  explain: Con un int, remove quita por posición, y la posición 5 no existe. Para quitar el valor 5 hay que pasarle un Integer.
+
+- level: 3
+  code: |
+    class Animal {
+        protected String nombre;
+
+        public Animal(String nombre) {
+            this.nombre = nombre;
+        }
+    }
+
+    class Perro extends Animal {
+        public Perro(String nombre) {
+            super();
+        }
+
+        public String ladrar() {
+            return nombre + ": guau";
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            System.out.println(new Perro("Toby").ladrar());
+        }
+    }
+  bugLine: 11
+  fix: "        super(nombre);"
+  explain: Animal no tiene un constructor sin parámetros, así que super() no compila. Hay que pasarle el nombre al constructor de Animal.
+
+- level: 3
+  code: |
+    class Figura {
+        public double area() {
+            return 0;
+        }
+    }
+
+    class Cuadrado extends Figura {
+        private double lado;
+
+        public Cuadrado(double lado) {
+            this.lado = lado;
+        }
+
+        public double Area() {
+            return lado * lado;
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Figura f = new Cuadrado(3);
+            System.out.println(f.area());
+        }
+    }
+  bugLine: 14
+  fix: "    public double area() {"
+  explain: Area, con mayúscula, es un método nuevo y no reemplaza a area. Por eso se ejecuta el de Figura. Con @Override, el compilador lo habría avisado.
+
+- level: 3
+  code: |
+    class SaldoException extends Exception {
+        public SaldoException(String mensaje) {
+            super(mensaje);
+        }
+    }
+
+    class Cuenta {
+        private int saldo = 1000;
+
+        public void retirar(int monto) {
+            if (monto > saldo) {
+                throw new SaldoException("saldo insuficiente");
+            }
+            saldo -= monto;
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Cuenta c = new Cuenta();
+            try {
+                c.retirar(5000);
+            } catch (SaldoException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+  bugLine: 10
+  fix: "    public void retirar(int monto) throws SaldoException {"
+  explain: SaldoException extiende Exception, así que es comprobada. Un método que puede lanzarla tiene que avisarlo con throws.
+
+- level: 3
+  code: |
+    abstract class Figura {
+        public abstract double area();
+    }
+
+    class Cuadrado extends Figura {
+        private double lado;
+
+        public Cuadrado(double lado) {
+            this.lado = lado;
+        }
+
+        @Override
+        public double area() {
+            return lado * lado;
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            // Un cuadrado de lado 2
+            Figura f = new Figura();
+            System.out.println(f.area());
+        }
+    }
+  bugLine: 21
+  fix: "        Figura f = new Cuadrado(2);"
+  explain: Una clase abstracta no se puede crear con new. La variable puede ser de tipo Figura, pero el objeto tiene que ser de una subclase concreta.
+
+- level: 3
+  code: |
+    interface Vendible {
+        int precio();
+    }
+
+    class Libro implements Vendible {
+        int precio() {
+            return 12990;
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Vendible v = new Libro();
+            System.out.println(v.precio());
+        }
+    }
+  bugLine: 6
+  fix: "    public int precio() {"
+  explain: Los métodos de una interfaz son públicos. La clase que la implementa no puede hacerlos menos visibles, así que tiene que declararlos public.
+
+- level: 3
+  code: |
+    import java.io.File;
+    import java.io.FileWriter;
+    import java.io.IOException;
+    import java.io.PrintWriter;
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) throws IOException {
+            try (PrintWriter p = new PrintWriter("diario.txt")) {
+                p.println("lunes: 5 km");
+            }
+            // Agrega una línea sin borrar lo anterior
+            try (PrintWriter p = new PrintWriter(new FileWriter("diario.txt"))) {
+                p.println("martes: 3 km");
+            }
+            try (Scanner sc = new Scanner(new File("diario.txt"))) {
+                while (sc.hasNextLine()) {
+                    System.out.println(sc.nextLine());
+                }
+            }
+        }
+    }
+  bugLine: 13
+  fix: '        try (PrintWriter p = new PrintWriter(new FileWriter("diario.txt", true))) {'
+  explain: Abrir un archivo para escribir lo deja vacío. Para agregar al final, FileWriter recibe true como segundo argumento.
+
+- level: 3
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            String[] datos = {"12", "x", "30"};
+            int suma = 0;
+            for (String d : datos) {
+                try {
+                    suma += Integer.parseInt(d);
+                } catch (ArithmeticException e) {
+                    System.out.println("Salto " + d);
+                }
+            }
+            System.out.println("Suma: " + suma);
+        }
+    }
+  bugLine: 8
+  fix: "            } catch (NumberFormatException e) {"
+  explain: parseInt lanza un NumberFormatException. Un catch de otro tipo no lo atrapa, y el programa se detiene igual.
+
+- level: 3
+  code: |
+    class Empleado {
+        protected int sueldo;
+
+        public Empleado(int sueldo) {
+            this.sueldo = sueldo;
+        }
+    }
+
+    class Gerente extends Empleado {
+        public Gerente(int sueldo) {
+            super(sueldo);
+        }
+
+        public int bono() {
+            return sueldo / 10;
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Empleado g = new Gerente(2000000);
+            System.out.println(g.bono());
+        }
+    }
+  bugLine: 21
+  fix: "        Gerente g = new Gerente(2000000);"
+  explain: Con una variable de tipo Empleado solo se pueden llamar métodos de Empleado, aunque el objeto sea un gerente. bono existe solo en Gerente.
+
+- level: 3
+  code: |
+    enum Dia {
+        LUNES, MARTES, MIERCOLES
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Dia d = Dia.LUNES;
+            if (d == "LUNES") {
+                System.out.println("Inicio de semana");
+            }
+        }
+    }
+  bugLine: 8
+  fix: "        if (d == Dia.LUNES) {"
+  explain: Un enum no es un texto. Se compara con sus valores, Dia.LUNES, y con == porque cada valor existe una sola vez.
+
+- level: 3
+  code: |
+    class Vehiculo {
+        private int ruedas;
+
+        public Vehiculo(int ruedas) {
+            this.ruedas = ruedas;
+        }
+    }
+
+    class Moto extends Vehiculo {
+        public Moto() {
+            super(2);
+        }
+
+        public String describir() {
+            return "Moto de " + ruedas + " ruedas";
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            System.out.println(new Moto().describir());
+        }
+    }
+  bugLine: 2
+  fix: "    protected int ruedas;"
+  explain: Un atributo private solo se ve dentro de su clase, ni siquiera desde una subclase. protected lo deja ver también a las subclases.

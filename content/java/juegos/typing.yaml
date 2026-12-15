@@ -1,0 +1,109 @@
+# Teclado veloz (Java). Programas y fragmentos cortos; la sangría se completa sola al presionar Enter.
+# Los que tienen main se compilan en el verificador.
+# level: 1 tipos, decisiones, ciclos y arreglos; 2 clases, objetos y colecciones;
+# 3 herencia, interfaces y excepciones.
+
+- level: 1
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            System.out.println("Hola, mundo");
+        }
+    }
+
+- level: 1
+  code: |
+    int suma = 0;
+    for (int i = 1; i <= 10; i++) {
+        suma += i;
+    }
+    System.out.println("Suma: " + suma);
+
+- level: 1
+  code: |
+    Scanner sc = new Scanner(System.in);
+    int n = sc.nextInt();
+    if (n % 2 == 0) {
+        System.out.println("Es par");
+    } else {
+        System.out.println("Es impar");
+    }
+
+- level: 1
+  code: |
+    static int mayor(int[] v) {
+        int m = v[0];
+        for (int x : v) {
+            if (x > m) {
+                m = x;
+            }
+        }
+        return m;
+    }
+
+- level: 2
+  code: |
+    class Punto {
+        private int x;
+        private int y;
+
+        public Punto(int x, int y) {
+            this.x = x;
+            this.y = y;
+        }
+    }
+
+- level: 2
+  code: |
+    ArrayList<String> nombres = new ArrayList<>();
+    nombres.add("Ana");
+    nombres.add("Luis");
+    for (String n : nombres) {
+        System.out.println(n);
+    }
+
+- level: 2
+  code: |
+    TreeMap<String, Integer> stock = new TreeMap<>();
+    stock.put("pan", 20);
+    stock.put("leche", 12);
+    System.out.println(stock.get("pan"));
+
+- level: 2
+  code: |
+    @Override
+    public String toString() {
+        return nombre + " (" + edad + ")";
+    }
+
+- level: 3
+  code: |
+    class Gato extends Animal {
+        @Override
+        public String sonido() {
+            return "Miau";
+        }
+    }
+
+- level: 3
+  code: |
+    try {
+        int n = Integer.parseInt(texto);
+        System.out.println(n * 2);
+    } catch (NumberFormatException e) {
+        System.out.println("No es un número");
+    }
+
+- level: 3
+  code: |
+    class SaldoException extends Exception {
+        public SaldoException(String mensaje) {
+            super(mensaje);
+        }
+    }
+
+- level: 3
+  code: |
+    try (PrintWriter salida = new PrintWriter("notas.txt")) {
+        salida.println("Ana 6.5");
+    }

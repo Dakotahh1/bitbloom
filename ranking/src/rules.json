@@ -327,6 +327,172 @@
       "exercises": 6,
       "limitMs": 5400000
     },
+    "game:java:outputRush:1": {
+      "kind": "game",
+      "maxScore": 330,
+      "minMs": 3000,
+      "maxMs": 60000
+    },
+    "game:java:outputRush:2": {
+      "kind": "game",
+      "maxScore": 330,
+      "minMs": 3000,
+      "maxMs": 60000
+    },
+    "game:java:outputRush:3": {
+      "kind": "game",
+      "maxScore": 330,
+      "minMs": 3000,
+      "maxMs": 60000
+    },
+    "game:java:fill:1": {
+      "kind": "game",
+      "maxScore": 360,
+      "minMs": 3000,
+      "maxMs": 60000
+    },
+    "game:java:fill:2": {
+      "kind": "game",
+      "maxScore": 300,
+      "minMs": 3000,
+      "maxMs": 60000
+    },
+    "game:java:fill:3": {
+      "kind": "game",
+      "maxScore": 360,
+      "minMs": 3000,
+      "maxMs": 60000
+    },
+    "game:java:bugHunt:1": {
+      "kind": "game",
+      "maxScore": 220,
+      "minMs": 3000,
+      "maxMs": 90000
+    },
+    "game:java:bugHunt:2": {
+      "kind": "game",
+      "maxScore": 220,
+      "minMs": 3000,
+      "maxMs": 90000
+    },
+    "game:java:bugHunt:3": {
+      "kind": "game",
+      "maxScore": 200,
+      "minMs": 3000,
+      "maxMs": 90000
+    },
+    "game:java:trace:1": {
+      "kind": "game",
+      "maxScore": 180,
+      "minMs": 6000,
+      "maxMs": 3600000
+    },
+    "game:java:trace:2": {
+      "kind": "game",
+      "maxScore": 180,
+      "minMs": 6000,
+      "maxMs": 3600000
+    },
+    "game:java:trace:3": {
+      "kind": "game",
+      "maxScore": 180,
+      "minMs": 6000,
+      "maxMs": 3600000
+    },
+    "game:java:parsons:1": {
+      "kind": "game",
+      "maxScore": 125,
+      "minMs": 5000,
+      "maxMs": 3600000
+    },
+    "game:java:parsons:2": {
+      "kind": "game",
+      "maxScore": 125,
+      "minMs": 5000,
+      "maxMs": 3600000
+    },
+    "game:java:parsons:3": {
+      "kind": "game",
+      "maxScore": 125,
+      "minMs": 5000,
+      "maxMs": 3600000
+    },
+    "game:java:pairs:1": {
+      "kind": "game",
+      "maxScore": 300,
+      "minMs": 4000,
+      "maxMs": 7200000
+    },
+    "game:java:pairs:2": {
+      "kind": "game",
+      "maxScore": 300,
+      "minMs": 4000,
+      "maxMs": 7200000
+    },
+    "game:java:pairs:3": {
+      "kind": "game",
+      "maxScore": 300,
+      "minMs": 4000,
+      "maxMs": 7200000
+    },
+    "game:java:typing:1": {
+      "kind": "game",
+      "maxScore": 300,
+      "minMs": 3000,
+      "maxMs": 3600000
+    },
+    "game:java:typing:2": {
+      "kind": "game",
+      "maxScore": 300,
+      "minMs": 3000,
+      "maxMs": 3600000
+    },
+    "game:java:typing:3": {
+      "kind": "game",
+      "maxScore": 300,
+      "minMs": 3000,
+      "maxMs": 3600000
+    },
+    "challenge:java:control-1": {
+      "kind": "challenge",
+      "exercises": 3,
+      "limitMs": 2400000
+    },
+    "challenge:java:control-2": {
+      "kind": "challenge",
+      "exercises": 3,
+      "limitMs": 2700000
+    },
+    "challenge:java:certamen-1": {
+      "kind": "challenge",
+      "exercises": 3,
+      "limitMs": 5400000
+    },
+    "challenge:java:control-3": {
+      "kind": "challenge",
+      "exercises": 3,
+      "limitMs": 2700000
+    },
+    "challenge:java:control-4": {
+      "kind": "challenge",
+      "exercises": 3,
+      "limitMs": 2700000
+    },
+    "challenge:java:certamen-2": {
+      "kind": "challenge",
+      "exercises": 3,
+      "limitMs": 5400000
+    },
+    "challenge:java:control-5": {
+      "kind": "challenge",
+      "exercises": 3,
+      "limitMs": 2700000
+    },
+    "challenge:java:certamen-global": {
+      "kind": "challenge",
+      "exercises": 5,
+      "limitMs": 7200000
+    },
     "game:datos:outputRush:1": {
       "kind": "game",
       "maxScore": 360,
