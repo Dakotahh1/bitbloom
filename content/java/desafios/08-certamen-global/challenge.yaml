@@ -1,0 +1,6 @@
+title: Certamen global
+description: El ramo completo. Cinco problemas que mezclan texto, colecciones, clases, herencia, interfaces, excepciones y archivos.
+module: excepciones-y-archivos
+kind: certamen
+timeLimit: 120
+difficulty: dificil
