@@ -1,14 +1,15 @@
 ---
 title: Mediciones con errores
 difficulty: media
-minutes: 18
+minutes: 20
 tags:
   - leer archivos
   - excepciones
-summary: Separa las líneas buenas de las malas y promedia por sensor.
+  - diagrama de clases
+summary: Implementa una medición que se construye desde una línea de texto y una clase que separa las líneas buenas de las malas.
 hints:
-  - Corta cada línea con trim() y split("\\s+"). Una línea sirve si tiene exactamente dos partes y la segunda es un número.
-  - text: Convierte la segunda parte con Double.parseDouble dentro de un try, y en el catch de NumberFormatException informa la línea.
+  - desdeLinea corta la línea con trim() y split("\\s+"). Si no hay exactamente dos partes, lanza un NumberFormatException; si la segunda no es un número, Double.parseDouble lo lanza solo.
+  - text: procesar llama a desdeLinea dentro de un try. En el catch muestra la línea ignorada; si no falló, escribe la medición en el archivo limpio y pásasela a agregar.
     after: 2
   - text: Para los promedios, dos TreeMap por sensor, uno con la suma y otro con la cantidad.
     after: 3
@@ -68,9 +69,28 @@ tests:
       C: 11.17
 ---
 
-El archivo `mediciones.txt` tiene una medición por línea: el nombre de un sensor y un valor. Algunas líneas vienen dañadas. Una línea sirve si tiene exactamente dos partes y la segunda es un número.
+El archivo `mediciones.txt` tiene una medición por línea: el nombre de un sensor y un valor. Algunas líneas vienen dañadas: una línea sirve solo si tiene exactamente dos partes y la segunda es un número. Implementa este diagrama:
 
-Por cada línea dañada, muestra `Línea`, su número, `ignorada:` y su contenido. Escribe las líneas buenas en `limpio.txt`, con el valor con un decimal. Al final, muestra el promedio de cada sensor con dos decimales, en orden alfabético.
+```text
++---------------------------------------------+     +-----------------------------------+
+| Sensores                                    |     | Medicion                          |
++---------------------------------------------+     +-----------------------------------+
+| - suma: TreeMap<String, Double>             |     | - sensor: String                  |
+| - cantidad: TreeMap<String, Integer>        |     | - valor: double                   |
++---------------------------------------------+     +-----------------------------------+
+| + procesar(entrada: String, salida: String) |     | + desdeLinea(l: String): Medicion |
+| + agregar(m: Medicion)                      |     | + getSensor(): String             |
+| + mostrarPromedios()                        |     | + getValor(): double              |
++---------------------------------------------+     | + toString(): String              |
+                                                    +-----------------------------------+
+```
+
+- `Medicion.desdeLinea` es `static`: convierte una línea en una medición, o lanza un `NumberFormatException` si la línea está dañada, igual que `Double.parseDouble` con un texto que no es número.
+- Una medición se muestra como el sensor y el valor con un decimal: `S2 18.0`.
+- `Sensores.procesar` lee el archivo de entrada. Por cada línea dañada muestra `Línea`, su número, `ignorada:` y su contenido; cada línea buena la escribe en el archivo de salida y la pasa a `agregar`. Deja pasar el `FileNotFoundException`.
+- `mostrarPromedios` muestra el promedio de cada sensor con dos decimales, en orden alfabético.
+
+En el `main`, procesa `mediciones.txt` hacia `limpio.txt` y muestra los promedios. Si el archivo no existe, muestra `No existe mediciones.txt`.
 
 Con este archivo:
 
@@ -113,41 +133,84 @@ import java.io.PrintWriter;
 import java.util.Scanner;
 import java.util.TreeMap;
 
-public class Main {
-    public static void main(String[] args) {
-        TreeMap<String, Double> suma = new TreeMap<>();
-        TreeMap<String, Integer> cantidad = new TreeMap<>();
-        try (Scanner archivo = new Scanner(new File("mediciones.txt"));
-                PrintWriter limpio = new PrintWriter("limpio.txt")) {
+class Medicion {
+    private String sensor;
+    private double valor;
+
+    public Medicion(String sensor, double valor) {
+        this.sensor = sensor;
+        this.valor = valor;
+    }
+
+    public static Medicion desdeLinea(String linea) {
+        String[] partes = linea.trim().split("\\s+");
+        if (partes.length != 2) {
+            throw new NumberFormatException("La línea no tiene dos partes");
+        }
+        return new Medicion(partes[0], Double.parseDouble(partes[1]));
+    }
+
+    public String getSensor() {
+        return sensor;
+    }
+
+    public double getValor() {
+        return valor;
+    }
+
+    @Override
+    public String toString() {
+        return String.format("%s %.1f", sensor, valor);
+    }
+}
+
+class Sensores {
+    private TreeMap<String, Double> suma = new TreeMap<>();
+    private TreeMap<String, Integer> cantidad = new TreeMap<>();
+
+    public void procesar(String entrada, String salida) throws FileNotFoundException {
+        try (Scanner archivo = new Scanner(new File(entrada));
+                PrintWriter limpio = new PrintWriter(salida)) {
             int numero = 0;
             while (archivo.hasNextLine()) {
                 String linea = archivo.nextLine();
                 numero++;
-                String[] partes = linea.trim().split("\\s+");
-                double valor;
                 try {
-                    if (partes.length != 2) {
-                        throw new NumberFormatException();
-                    }
-                    valor = Double.parseDouble(partes[1]);
+                    Medicion m = Medicion.desdeLinea(linea);
+                    limpio.println(m);
+                    agregar(m);
                 } catch (NumberFormatException e) {
                     System.out.println("Línea " + numero + " ignorada: " + linea);
-                    continue;
                 }
-                limpio.printf("%s %.1f%n", partes[0], valor);
-                suma.put(partes[0], suma.getOrDefault(partes[0], 0.0) + valor);
-                cantidad.put(partes[0], cantidad.getOrDefault(partes[0], 0) + 1);
             }
+        }
+    }
+
+    public void agregar(Medicion m) {
+        String s = m.getSensor();
+        suma.put(s, suma.getOrDefault(s, 0.0) + m.getValor());
+        cantidad.put(s, cantidad.getOrDefault(s, 0) + 1);
+    }
+
+    public void mostrarPromedios() {
+        for (String s : suma.keySet()) {
+            System.out.printf("%s: %.2f%n", s, suma.get(s) / cantidad.get(s));
+        }
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Sensores sensores = new Sensores();
+        try {
+            sensores.procesar("mediciones.txt", "limpio.txt");
+            sensores.mostrarPromedios();
         } catch (FileNotFoundException e) {
             System.out.println("No existe mediciones.txt");
-            return;
-        }
-        for (String sensor : suma.keySet()) {
-            System.out.printf("%s: %.2f%n", sensor, suma.get(sensor) / cantidad.get(sensor));
         }
     }
 }
 ```
 
 <!-- explicacion -->
-Las dos formas de que una línea falle terminan en el mismo `catch`: la solución lanza ella misma un `NumberFormatException` cuando la línea no tiene dos partes, para no repetir el mensaje. También estaría bien revisar la cantidad de partes con un `if` aparte. El `continue` salta al siguiente ciclo, así que una línea dañada no llega al archivo limpio ni a los promedios.
+`desdeLinea` se usa igual que `Double.parseDouble`: entrega el objeto o lanza una excepción, y quien la llama decide qué hacer. Por eso las dos formas de que una línea falle terminan en el mismo `catch`. Es `static` porque todavía no hay una medición a la que pedírselo: el método la crea. Si `desdeLinea` falla, las dos líneas siguientes del `try` no se ejecutan, así que una línea dañada no llega al archivo limpio ni a los promedios.

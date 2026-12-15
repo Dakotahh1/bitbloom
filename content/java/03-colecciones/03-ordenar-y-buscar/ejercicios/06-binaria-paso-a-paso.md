@@ -1,13 +1,14 @@
 ---
 title: Búsqueda binaria paso a paso
 difficulty: media
-minutes: 12
+minutes: 14
 tags:
   - búsqueda binaria
-summary: Muestra las posiciones que revisa una búsqueda binaria.
+  - clases
+summary: Escribe una clase con un arreglo ordenado que muestra las posiciones que revisa al buscar.
 hints:
-  - Usa la búsqueda de la lección, con ini, fin y medio = (ini + fin) / 2, y muestra cada medio que revisas.
-  - text: Cuenta los pasos en una variable que sube en cada vuelta del ciclo.
+  - buscar usa la búsqueda de la lección, con ini, fin y medio = (ini + fin) / 2, y muestra cada medio que revisa.
+  - text: Pon pasos en 0 al empezar cada búsqueda y súmale 1 en cada vuelta del ciclo. getPasos lo devuelve.
     after: 2
 tests:
   - in: |-
@@ -47,7 +48,13 @@ tests:
       Encontrado en la posición 0, en 3 pasos
 ---
 
-Lee un entero `n`, después `n` números ordenados de menor a mayor y al final el número que buscas. Haz una búsqueda binaria y, por cada paso, muestra la posición del medio que revisaste y el valor que tiene. Al final, muestra si lo encontraste y en cuántos pasos.
+Escribe una clase `ListaOrdenada` que guarde, en un arreglo privado, números ordenados de menor a mayor, con estos métodos:
+
+- un constructor que recibe el arreglo;
+- `buscar(x)` hace una búsqueda binaria; por cada paso muestra la posición del medio que revisa y el valor que tiene, y al final devuelve la posición de `x`, o -1 si no está;
+- `getPasos()` dice cuántos pasos dio la última búsqueda.
+
+Después, lee un entero `n`, los `n` números y el número que buscas. Búscalo y muestra si lo encontraste y en cuántos pasos.
 
 Con esta entrada:
 
@@ -71,6 +78,38 @@ Si no está, la última línea es como `No está, después de 3 pasos`.
 ```java
 import java.util.Scanner;
 
+class ListaOrdenada {
+    private int[] valores;
+    private int pasos;
+
+    public ListaOrdenada(int[] valores) {
+        this.valores = valores;
+    }
+
+    public int buscar(int x) {
+        int ini = 0;
+        int fin = valores.length - 1;
+        pasos = 0;
+        while (ini <= fin) {
+            int medio = (ini + fin) / 2;
+            pasos++;
+            System.out.println("Reviso la posición " + medio + ": " + valores[medio]);
+            if (valores[medio] == x) {
+                return medio;
+            } else if (valores[medio] < x) {
+                ini = medio + 1;
+            } else {
+                fin = medio - 1;
+            }
+        }
+        return -1;
+    }
+
+    public int getPasos() {
+        return pasos;
+    }
+}
+
 public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
@@ -79,31 +118,18 @@ public class Main {
         for (int i = 0; i < n; i++) {
             v[i] = sc.nextInt();
         }
-        int x = sc.nextInt();
-        int ini = 0;
-        int fin = n - 1;
-        int pasos = 0;
-        int encontrado = -1;
-        while (ini <= fin && encontrado == -1) {
-            int medio = (ini + fin) / 2;
-            pasos++;
-            System.out.println("Reviso la posición " + medio + ": " + v[medio]);
-            if (v[medio] == x) {
-                encontrado = medio;
-            } else if (v[medio] < x) {
-                ini = medio + 1;
-            } else {
-                fin = medio - 1;
-            }
-        }
-        if (encontrado == -1) {
-            System.out.println("No está, después de " + pasos + (pasos == 1 ? " paso" : " pasos"));
+        ListaOrdenada lista = new ListaOrdenada(v);
+        int posicion = lista.buscar(sc.nextInt());
+        int pasos = lista.getPasos();
+        String palabra = pasos == 1 ? " paso" : " pasos";
+        if (posicion == -1) {
+            System.out.println("No está, después de " + pasos + palabra);
         } else {
-            System.out.println("Encontrado en la posición " + encontrado + ", en " + pasos + (pasos == 1 ? " paso" : " pasos"));
+            System.out.println("Encontrado en la posición " + posicion + ", en " + pasos + palabra);
         }
     }
 }
 ```
 
 <!-- explicacion -->
-En el segundo ejemplo, el 10 no está, y bastan tres preguntas para saberlo entre diez números. La condición `encontrado == -1` detiene el ciclo apenas aparece el número, igual que el `return` de la lección.
+En el segundo ejemplo, el 10 no está, y bastan tres preguntas para saberlo entre diez números. `buscar` devuelve una sola cosa, la posición, y la otra respuesta, los pasos, queda guardada en un atributo que se consulta después con `getPasos`. Como cada búsqueda vuelve `pasos` a 0, la cuenta nunca arrastra pasos de una búsqueda anterior.

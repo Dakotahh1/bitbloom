@@ -1,5 +1,5 @@
 title: Control 1
-description: Scanner, decisiones, ciclos, métodos, arreglos y texto. Tres ejercicios solo con lo del primer módulo, sin crear clases propias.
+description: Scanner, decisiones, ciclos, métodos, arreglos y los objetos de texto de Java, como String, Character y StringBuilder. Tres ejercicios solo con lo del primer módulo, sin crear clases propias.
 module: fundamentos
 kind: control
 timeLimit: 40

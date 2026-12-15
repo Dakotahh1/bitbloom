@@ -5,12 +5,12 @@ minutes: 15
 tags:
   - TreeMap
   - TreeSet
-summary: Arma un índice con las líneas donde aparece cada palabra.
+summary: Escribe una clase que arma un índice con las líneas donde aparece cada palabra.
 hints:
-  - Usa un TreeMap<String, TreeSet<Integer>>: cada palabra guarda el conjunto de líneas donde aparece.
-  - text: Lee línea por línea con hasNextLine y llevando la cuenta de la línea. Separa las palabras con split("\\s+") después de un trim().
+  - El atributo es un TreeMap<String, TreeSet<Integer>>, de cada palabra al conjunto de líneas donde aparece. Un segundo atributo cuenta las líneas.
+  - text: agregarLinea suma 1 al contador y separa la línea con trim() y split("\\s+").
     after: 2
-  - text: Una línea vacía da un arreglo con un texto vacío; sáltate las palabras vacías.
+  - text: Una línea vacía da un arreglo con un texto vacío; sáltate las palabras vacías, pero cuenta la línea igual.
     after: 3
 tests:
   - in: |-
@@ -40,7 +40,14 @@ tests:
       c: [3]
 ---
 
-Lee líneas de texto hasta que se acabe la entrada, numerándolas desde 1. Muestra un índice con cada palabra, en minúsculas y en orden alfabético, y las líneas donde aparece, sin repetir y de menor a mayor. Las palabras están separadas por uno o más espacios y no tienen signos de puntuación.
+Escribe una clase `Indice` con dos métodos:
+
+- `agregarLinea(texto)` agrega una línea de texto al índice; las líneas se numeran desde 1, en el orden en que llegan;
+- `mostrar()` muestra cada palabra, en minúsculas y en orden alfabético, con las líneas donde aparece, sin repetir y de menor a mayor.
+
+El índice lleva su propia cuenta de las líneas, así que nadie le dice qué número tiene cada una. Las palabras están separadas por uno o más espacios y no tienen signos de puntuación.
+
+Después, lee líneas hasta que se acabe la entrada, agrégalas al índice y muéstralo.
 
 Con esta entrada:
 
@@ -68,30 +75,42 @@ import java.util.Scanner;
 import java.util.TreeMap;
 import java.util.TreeSet;
 
+class Indice {
+    private TreeMap<String, TreeSet<Integer>> apariciones = new TreeMap<>();
+    private int lineas = 0;
+
+    public void agregarLinea(String texto) {
+        lineas++;
+        for (String p : texto.trim().split("\\s+")) {
+            if (p.isEmpty()) {
+                continue;
+            }
+            String palabra = p.toLowerCase();
+            if (!apariciones.containsKey(palabra)) {
+                apariciones.put(palabra, new TreeSet<>());
+            }
+            apariciones.get(palabra).add(lineas);
+        }
+    }
+
+    public void mostrar() {
+        for (String palabra : apariciones.keySet()) {
+            System.out.println(palabra + ": " + apariciones.get(palabra));
+        }
+    }
+}
+
 public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        TreeMap<String, TreeSet<Integer>> indice = new TreeMap<>();
-        int numero = 0;
+        Indice indice = new Indice();
         while (sc.hasNextLine()) {
-            numero++;
-            for (String p : sc.nextLine().trim().split("\\s+")) {
-                if (p.isEmpty()) {
-                    continue;
-                }
-                String palabra = p.toLowerCase();
-                if (!indice.containsKey(palabra)) {
-                    indice.put(palabra, new TreeSet<>());
-                }
-                indice.get(palabra).add(numero);
-            }
+            indice.agregarLinea(sc.nextLine());
         }
-        for (String palabra : indice.keySet()) {
-            System.out.println(palabra + ": " + indice.get(palabra));
-        }
+        indice.mostrar();
     }
 }
 ```
 
 <!-- explicacion -->
-Las dos colecciones ordenadas hacen casi todo el trabajo: el `TreeMap` ordena las palabras y cada `TreeSet` ordena sus líneas y descarta las repetidas, como en la línea 3, donde `el` aparece dos veces. Las líneas vacías igual cuentan para la numeración, aunque no aporten palabras.
+Las dos colecciones ordenadas hacen casi todo el trabajo: el `TreeMap` ordena las palabras y cada `TreeSet` ordena sus líneas y descarta las repetidas, como en la línea 3, donde `el` aparece dos veces. Que el índice cuente sus líneas evita que el `main` le pase un número equivocado: el estado vive en un solo lugar. Las líneas vacías igual cuentan, aunque no aporten palabras.

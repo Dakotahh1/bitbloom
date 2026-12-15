@@ -61,7 +61,58 @@ tests:
       Entra C3
 ---
 
-Un estacionamiento cobra por cada bloque de 30 minutos o fracción, con un mínimo de un bloque: $300 por bloque a las motos, $600 a los autos y $900 a las camionetas. Escribe una clase abstracta `Vehiculo`, con su patente, su hora de entrada y un método abstracto con la tarifa por bloque, una subclase por tipo y una excepción propia. Lee órdenes hasta que se acabe la entrada, con las horas en formato `HH:MM` de un mismo día:
+Un estacionamiento cobra por cada bloque de 30 minutos o fracción, con un mínimo de un bloque: $300 por bloque a las motos, $600 a los autos y $900 a las camionetas. Escribe una clase abstracta `Vehiculo`, con su patente, su hora de entrada y un método abstracto con la tarifa por bloque, una subclase por tipo y una excepción propia.
+
+El diagrama de clases, con la clase `Estacionamiento` que guarda los vehículos que están adentro, es:
+
+```text
+               +------------------------------------------------------+
+               | Estacionamiento                                      |
+               +------------------------------------------------------+
+               | - adentro: TreeMap<String,Vehiculo>                  |
+               | - caja: int                                          |
+               +------------------------------------------------------+
+               | + minutos(hora: String): int {static}                |
+               | + entra(patente: String, tipo: String, hora: String) |
+               | + sale(patente: String, hora: String): int[]         |
+               | + patentes(): ArrayList<String>                      |
+               | + getCaja(): int                                     |
+               +------------------------------------------------------+
+                                          | 1
+                                          |
+                                          | *
+                       +--------------------------------------+
+                       | Vehiculo {abstracta}                 |
+                       +--------------------------------------+
+                       | - patente: String                    |
+                       | - entrada: int                       |
+                       +--------------------------------------+
+                       | + getPatente(): String               |
+                       | + getEntrada(): int                  |
+                       | + tarifaPorBloque(): int {abstracto} |
+                       | + cobro(minutos: int): int           |
+                       +--------------------------------------+
+                                           ^
+                                           |
+             +-----------------------------+-----------------------------+
+             |                             |                             |
++--------------------------+  +--------------------------+  +--------------------------+
+| Moto                     |  | Auto                     |  | Camioneta                |
++--------------------------+  +--------------------------+  +--------------------------+
+| + tarifaPorBloque(): int |  | + tarifaPorBloque(): int |  | + tarifaPorBloque(): int |
++--------------------------+  +--------------------------+  +--------------------------+
+
+        +-----------+
+        | Exception |
+        +-----------+
+              ^
+              |
++--------------------------+
+| EstacionamientoException |
++--------------------------+
+```
+
+Lee órdenes hasta que se acabe la entrada, con las horas en formato `HH:MM` de un mismo día:
 
 - `entra patente tipo hora`: muestra `Entra patente`.
 - `sale patente hora`: muestra `Sale patente: N minutos, $monto`.

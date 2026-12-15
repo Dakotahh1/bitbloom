@@ -85,7 +85,30 @@ tests:
       Acta con 2 estudiantes
 ---
 
-Escribe una clase `Curso` con la lógica de un ramo y una excepción propia `CursoException`. Lee órdenes hasta que se acabe la entrada:
+Escribe una clase `Curso` con la lógica de un ramo y una excepción propia `CursoException`.
+
+El diagrama de clases es:
+
+```text
+                                                             +-----------+
+                                                             | Exception |
+                                                             +-----------+
+                                                                   ^
+                                                                   |
++----------------------------------------------+  lanza   +----------------+
+| Curso                                        |--------->| CursoException |
++----------------------------------------------+          +----------------+
+| - notas: TreeMap<String,ArrayList<Double>>   |
++----------------------------------------------+
+| - notasDe(nombre: String): ArrayList<Double> |
+| + inscribir(nombre: String)                  |
+| + agregarNota(nombre: String, nota: double)  |
+| + promedio(nombre: String): double           |
+| + escribirActa(archivo: String): int         |
++----------------------------------------------+
+```
+
+Lee órdenes hasta que se acabe la entrada:
 
 - `inscribir nombre`: muestra `Se inscribió ` y el nombre. Si ya estaba, el error es `nombre ya está en el curso`.
 - `nota nombre valor`: muestra `nombre: nota valor registrada`, con un decimal. Si la nota no está entre 1.0 y 7.0, el error es `la nota debe estar entre 1.0 y 7.0`.

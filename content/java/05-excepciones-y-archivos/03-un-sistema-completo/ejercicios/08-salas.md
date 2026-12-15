@@ -338,3 +338,56 @@ public class Main {
 
 <!-- explicacion -->
 El `enum` hace dos trabajos: rechaza los días que no son hábiles y da el orden de la semana con `ordinal()`, algo que el orden alfabético de los textos no lograría. `compareTo` ordena por sala, después por día y después por hora, y una sola llamada a `sort` sirve para la agenda y para el archivo. La conversión del día está en su propio método, que traduce la excepción de `valueOf` en una de la reserva, con el texto tal como lo escribió el usuario.
+
+Este es el diagrama de clases de la solución:
+
+```text
+                +---------------------+
+                | <<interfaz>>        |
+                | Comparable<Reserva> |
+                +---------------------+
+                           ^
+                           :
++-----------------------------------------------------+          +-----------+
+| Reserva                                             |          | <<enum>>  |
++-----------------------------------------------------+          | Dia       |
+| - sala: String                                      | *      1 +-----------+
+| - dia: Dia                                          |----------| LUNES     |
+| - hora: int                                         |          | MARTES    |
+| - personas: int                                     |          | MIERCOLES |
+| - responsable: String                               |          | JUEVES    |
++-----------------------------------------------------+          | VIERNES   |
+| + getSala(): String                                 |          +-----------+
+| + getResponsable(): String                          |
+| + ocupa(sala: String, dia: Dia, hora: int): boolean |
+| + enAgenda(): String                                |
+| + compareTo(otra: Reserva): int                     |
+| + toString(): String                                |
++-----------------------------------------------------+
+                                      | *
+                                      |
+                                      <> 1
+          +-------------------------------------------------------+
+          | Agenda                                                |
+          +-------------------------------------------------------+
+          | - capacidad: HashMap<String,Integer>                  |
+          | - reservas: ArrayList<Reserva>                        |
+          +-------------------------------------------------------+
+          | + cargar(archivo: String)                             |
+          | + dia(texto: String): Dia {static}                    |
+          | - buscar(sala: String, dia: Dia, hora: int): Reserva  |
+          | + reservar(sala: String, textoDia: String, hora: int, |
+          |            personas: int, responsable: String)        |
+          | + cancelar(sala: String, dia: Dia, hora: int)         |
+          | + ordenadas(): ArrayList<Reserva>                     |
+          +-------------------------------------------------------+
+
+    +-----------+
+    | Exception |
+    +-----------+
+          ^
+          |
++------------------+
+| ReservaException |
++------------------+
+```

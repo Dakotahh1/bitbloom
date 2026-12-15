@@ -6,7 +6,8 @@ tags:
   - CSV
   - excepciones
   - mapas
-summary: Suma los gastos por categoría, salta las líneas dañadas y escribe un resumen.
+  - diagrama de clases
+summary: Implementa un gasto que se valida al crearse y un presupuesto que suma por categoría y escribe un resumen.
 tests:
   - files:
       gastos.csv: |
@@ -61,9 +62,29 @@ tests:
       Mayor gasto: comida
 ---
 
-El archivo `gastos.csv` tiene un encabezado y un gasto por línea, con la fecha, la categoría y el monto. Una línea es válida si tiene los tres campos y el monto es un entero positivo. Por cada línea inválida, muestra `Línea N inválida`, contando las líneas del archivo desde 1, con el encabezado incluido.
+El archivo `gastos.csv` tiene un encabezado y un gasto por línea, con la fecha, la categoría y el monto. Implementa este diagrama:
 
-Escribe `resumen.txt` con el total de cada categoría, de la que más gastó a la que menos; si dos categorías gastaron lo mismo, en orden alfabético. Al final, muestra el total de todos los gastos válidos y la categoría con el mayor gasto.
+```text
++--------------------------------------------+     +------------------------------+
+| Presupuesto                                |     | Gasto                        |
++--------------------------------------------+     +------------------------------+
+| - totales: HashMap<String, Integer>        |     | - categoria: String          |
++--------------------------------------------+     | - monto: int                 |
+| + agregar(g: Gasto)                        |     +------------------------------+
+| + categoriasOrdenadas(): ArrayList<String> |     | + desdeCsv(l: String): Gasto |
+| + escribir(nombre: String)                 |     | + getCategoria(): String     |
+| + total(): int                             |     | + getMonto(): int            |
+| + mayor(): String                          |     +------------------------------+
+| + estaVacio(): boolean                     |
++--------------------------------------------+
+```
+
+- El constructor de `Gasto` lanza un `IllegalArgumentException` si el monto no es positivo.
+- `Gasto.desdeCsv` es `static`: convierte una línea del archivo en un gasto, y también lanza un `IllegalArgumentException` si la línea no tiene los tres campos o si el monto no es un número entero.
+- `Presupuesto.categoriasOrdenadas` entrega las categorías de la que más gastó a la que menos; si dos gastaron lo mismo, en orden alfabético. `mayor` es la primera de esa lista.
+- `Presupuesto.escribir` crea el archivo con una línea por categoría, en ese orden, y deja pasar el `FileNotFoundException`.
+
+En el `main`, lee `gastos.csv` y agrega cada gasto válido al presupuesto. Por cada línea inválida, muestra `Línea N inválida`, contando las líneas del archivo desde 1, con el encabezado incluido. Después escribe `resumen.txt` y muestra el total de todos los gastos válidos y la categoría con el mayor gasto.
 
 Con este archivo:
 
@@ -107,53 +128,108 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Scanner;
 
+class Gasto {
+    private String categoria;
+    private int monto;
+
+    public Gasto(String categoria, int monto) {
+        if (monto <= 0) {
+            throw new IllegalArgumentException("monto no positivo: " + monto);
+        }
+        this.categoria = categoria;
+        this.monto = monto;
+    }
+
+    public static Gasto desdeCsv(String linea) {
+        String[] c = linea.split(",");
+        if (c.length != 3) {
+            throw new IllegalArgumentException("faltan campos");
+        }
+        return new Gasto(c[1], Integer.parseInt(c[2]));
+    }
+
+    public String getCategoria() {
+        return categoria;
+    }
+
+    public int getMonto() {
+        return monto;
+    }
+}
+
+class Presupuesto {
+    private HashMap<String, Integer> totales = new HashMap<>();
+
+    public void agregar(Gasto g) {
+        String cat = g.getCategoria();
+        totales.put(cat, totales.getOrDefault(cat, 0) + g.getMonto());
+    }
+
+    public ArrayList<String> categoriasOrdenadas() {
+        ArrayList<String> lista = new ArrayList<>(totales.keySet());
+        lista.sort((a, b) -> totales.get(a).equals(totales.get(b))
+                ? a.compareTo(b)
+                : Integer.compare(totales.get(b), totales.get(a)));
+        return lista;
+    }
+
+    public void escribir(String nombre) throws FileNotFoundException {
+        try (PrintWriter resumen = new PrintWriter(nombre)) {
+            for (String cat : categoriasOrdenadas()) {
+                resumen.println(cat + " $" + totales.get(cat));
+            }
+        }
+    }
+
+    public int total() {
+        int suma = 0;
+        for (int monto : totales.values()) {
+            suma += monto;
+        }
+        return suma;
+    }
+
+    public String mayor() {
+        return categoriasOrdenadas().get(0);
+    }
+
+    public boolean estaVacio() {
+        return totales.isEmpty();
+    }
+}
+
 public class Main {
     public static void main(String[] args) {
-        HashMap<String, Integer> totales = new HashMap<>();
+        Presupuesto presupuesto = new Presupuesto();
         try (Scanner archivo = new Scanner(new File("gastos.csv"))) {
             archivo.nextLine();
             int numero = 1;
             while (archivo.hasNextLine()) {
-                String[] c = archivo.nextLine().split(",");
+                String linea = archivo.nextLine();
                 numero++;
-                int monto;
                 try {
-                    if (c.length != 3) {
-                        throw new NumberFormatException();
-                    }
-                    monto = Integer.parseInt(c[2]);
-                } catch (NumberFormatException e) {
-                    monto = 0;
-                }
-                if (monto <= 0) {
+                    presupuesto.agregar(Gasto.desdeCsv(linea));
+                } catch (IllegalArgumentException e) {
                     System.out.println("Línea " + numero + " inválida");
-                    continue;
                 }
-                totales.put(c[1], totales.getOrDefault(c[1], 0) + monto);
             }
         } catch (FileNotFoundException e) {
             System.out.println("No existe gastos.csv");
             return;
         }
-        ArrayList<String> categorias = new ArrayList<>(totales.keySet());
-        categorias.sort((a, b) -> totales.get(a).equals(totales.get(b)) ? a.compareTo(b) : totales.get(b) - totales.get(a));
-        int total = 0;
-        try (PrintWriter resumen = new PrintWriter("resumen.txt")) {
-            for (String cat : categorias) {
-                resumen.println(cat + " $" + totales.get(cat));
-                total += totales.get(cat);
-            }
+        try {
+            presupuesto.escribir("resumen.txt");
         } catch (FileNotFoundException e) {
             System.out.println("No pude escribir resumen.txt");
             return;
         }
-        System.out.println("Total: $" + total);
-        if (!categorias.isEmpty()) {
-            System.out.println("Mayor gasto: " + categorias.get(0));
+        System.out.println("Total: $" + presupuesto.total());
+        if (!presupuesto.estaVacio()) {
+            System.out.println("Mayor gasto: " + presupuesto.mayor());
         }
     }
 }
 ```
 
 <!-- explicacion -->
-Las tres formas de que una línea falle, sin los tres campos, con un monto que no es número o con un monto que no es positivo, terminan en el mismo `if`: el `catch` deja el monto en 0, que tampoco es válido. El comparador ordena por total de mayor a menor y desempata por nombre, así que la categoría con el mayor gasto queda primera. Como el orden se decide al ordenar, aquí basta un `HashMap`.
+Las tres formas de que una línea falle terminan en el mismo `catch`: sin los tres campos, `desdeCsv` lanza el `IllegalArgumentException`; con un monto que no es número, `Integer.parseInt` lanza un `NumberFormatException`, que es una subclase de `IllegalArgumentException`; y con un monto que no es positivo, el constructor lo rechaza. Así un `Gasto` inválido nunca llega a existir, y el `Presupuesto` puede sumar sin revisar nada. El comparador ordena por total de mayor a menor y desempata por nombre, por eso basta un `HashMap`.

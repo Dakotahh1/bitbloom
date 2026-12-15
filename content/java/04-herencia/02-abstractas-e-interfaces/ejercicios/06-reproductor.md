@@ -43,6 +43,48 @@ tests:
 
 Escribe dos interfaces: `Reproducible`, con un título, una duración en segundos y un método `default resumen()` que entregue `título (m:ss)`; y `Descargable`, con un tamaño en megas. Las canciones y los videos son reproducibles y descargables; los podcasts solo se reproducen.
 
+El diagrama de clases es:
+
+```text
+                       +---------------------+
+                       | <<interfaz>>        |
+                       | Reproducible        |
+                       +---------------------+
+                       | + titulo(): String  |
+                       | + duracion(): int   |
+                       | + resumen(): String |
+                       +---------------------+
+                                  ^
+                                  :
+          +.......................+.......................+
+          :                       :                       :
++--------------------+  +--------------------+  +--------------------+
+| Cancion            |  | Video              |  | Podcast            |
++--------------------+  +--------------------+  +--------------------+
+| - titulo: String   |  | - titulo: String   |  | - titulo: String   |
+| - segundos: int    |  | - segundos: int    |  | - segundos: int    |
+| - megas: int       |  | - megas: int       |  +--------------------+
++--------------------+  +--------------------+  | + titulo(): String |
+| + titulo(): String |  | + titulo(): String |  | + duracion(): int  |
+| + duracion(): int  |  | + duracion(): int  |  +--------------------+
+| + megas(): int     |  | + megas(): int     |
++--------------------+  +--------------------+
+
+   +----------------+
+   | <<interfaz>>   |
+   | Descargable    |
+   +----------------+
+   | + megas(): int |
+   +----------------+
+            ^
+            :
+     +......+......+
+     :             :
++----------+  +----------+
+| Cancion  |  | Video    |
++----------+  +----------+
+```
+
 Lee contenidos hasta que se acabe la entrada: `cancion título segundos megas`, `podcast título segundos` o `video título segundos megas`. Muestra el resumen de cada uno, la duración total en minutos y segundos, y cuántos megas ocupa descargar todo lo descargable.
 
 Con esta entrada:

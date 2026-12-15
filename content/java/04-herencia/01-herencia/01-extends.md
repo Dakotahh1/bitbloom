@@ -97,6 +97,8 @@ En un diagrama de clases, la herencia se dibuja con una flecha de punta triangul
 +-------------------------+
 ```
 
+En los diagramas, lo `protected` se marca con `#`: es más visible que lo privado, que lleva `-`, y menos que lo público, que lleva `+`.
+
 Java permite heredar de una sola clase. Una clase marcada `final`, como `String`, no se puede extender.
 
 ```quiz

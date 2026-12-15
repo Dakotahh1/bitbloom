@@ -30,6 +30,28 @@ tests:
 
 Escribe una clase `Animal`, con nombre, y las subclases `Perro`, `Gato` y `Vaca`. Cada animal sabe hablar: muestra su nombre, `dice` y su sonido. Un perro dice `guau`, un gato `miau` y una vaca `muu`; cualquier otro animal dice `...`.
 
+El diagrama de clases es:
+
+```text
+                       +--------------------+
+                       | Animal             |
+                       +--------------------+
+                       | - nombre: String   |
+                       +--------------------+
+                       | + sonido(): String |
+                       | + hablar(): String |
+                       +--------------------+
+                                  ^
+                                  |
+          +-----------------------+-----------------------+
+          |                       |                       |
++--------------------+  +--------------------+  +--------------------+
+| Perro              |  | Gato               |  | Vaca               |
++--------------------+  +--------------------+  +--------------------+
+| + sonido(): String |  | + sonido(): String |  | + sonido(): String |
++--------------------+  +--------------------+  +--------------------+
+```
+
 Lee pares de tipo y nombre hasta que se acabe la entrada, guárdalos en una lista de `Animal` y después haz hablar a cada uno. Un tipo que no es `perro`, `gato` ni `vaca` se guarda como un `Animal` común.
 
 Con la entrada `perro Firulais gato Michi vaca Lola pez Nemo`, la salida es:

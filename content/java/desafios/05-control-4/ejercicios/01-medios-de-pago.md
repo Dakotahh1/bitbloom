@@ -43,7 +43,26 @@ Una tienda cobra una comisión según el medio de pago, siempre con división en
 - crédito: el 3 % del monto, pero nunca menos de $200;
 - transferencia: $150 fijos.
 
-Escribe una clase abstracta `MedioPago` con un método abstracto `int comision(int monto)` y una subclase por cada medio. Lee pagos hasta que se acabe la entrada, cada uno con el medio y el monto. Muestra la comisión de cada pago y el total de comisiones.
+Escribe una clase abstracta `MedioPago` con un método abstracto `int comision(int monto)` y una subclase por cada medio.
+
+El diagrama de clases es:
+
+```text
+      +-----------------------------------------+
+      | MedioPago {abstracta}                   |
+      +-----------------------------------------+
+      | + comision(monto: int): int {abstracto} |
+      +-----------------------------------------+
+                           ^
+                           |
+     +-------------+-------+-----+----------------+
+     |             |             |                |
++----------+  +----------+  +----------+  +---------------+
+| Efectivo |  | Debito   |  | Credito  |  | Transferencia |
++----------+  +----------+  +----------+  +---------------+
+```
+
+Lee pagos hasta que se acabe la entrada, cada uno con el medio y el monto. Muestra la comisión de cada pago y el total de comisiones.
 
 Con esta entrada:
 

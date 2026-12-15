@@ -208,6 +208,54 @@
         }
     }
 
+
+- level: 2
+  prompt: Ordena la clase Playlist, que guarda sus canciones en una lista, y el main que la usa. Playlist va antes que Main.
+  code: |
+    import java.util.ArrayList;
+    class Playlist {
+        private ArrayList<String> canciones = new ArrayList<>();
+        public void agregar(String cancion) {
+            canciones.add(cancion);
+        }
+        public int cantidad() {
+            return canciones.size();
+        }
+    }
+    public class Main {
+        public static void main(String[] args) {
+            Playlist p = new Playlist();
+            p.agregar("Intro");
+            p.agregar("Final");
+            System.out.println(p.cantidad());
+        }
+    }
+  swap: [[14, 15]]
+
+- level: 2
+  prompt: Ordena la clase Alcancia, que no acepta montos negativos, y el main que la usa. Alcancia va antes que Main.
+  code: |
+    class Alcancia {
+        private int total;
+        public void echar(int monto) {
+            if (monto > 0) {
+                total += monto;
+            }
+        }
+        public int getTotal() {
+            return total;
+        }
+    }
+    public class Main {
+        public static void main(String[] args) {
+            Alcancia a = new Alcancia();
+            a.echar(500);
+            a.echar(-200);
+            System.out.println(a.getTotal());
+        }
+    }
+  swap: [[15, 16]]
+
 - level: 3
   prompt: Ordena las clases para que el gato maúlle aunque la variable sea de tipo Animal. Animal va primero y Main al final.
   code: |
