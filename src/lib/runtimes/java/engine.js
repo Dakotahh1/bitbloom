@@ -1,7 +1,7 @@
 // Java in the browser: OpenJDK's javac and TeaVM compiled to WebAssembly (the LiveCodes build).
 // javac checks the program and TeaVM turns its classes into a WebAssembly module that runs it.
 // Shared by the compiler and runner workers and by the content validator (Node), like ../c/flags.js.
-import { entradaSource, inicioSource, scannerSource } from './support.js';
+import { archivoSource, entradaSource, inicioSource, salidaSource, scannerSource } from './support.js';
 
 export const JAVA_WASM_VERSION = '0.1.0';
 export const JAVA_CDN = `https://cdn.jsdelivr.net/npm/@live-codes/java-wasm@${JAVA_WASM_VERSION}/dist/teavm/`;
@@ -133,6 +133,35 @@ export function prepareJava(code) {
   }
   find(/(?<![\w$.])(?:java\s*\.\s*lang\s*\.\s*)?System\s*\.\s*in(?![\w$])/g, () => 'BitbloomEntrada.IN');
   find(/(?<![\w$.])(?:java\s*\.\s*lang\s*\.\s*)?System\s*\.\s*exit(?![\w$])/g, () => 'BitbloomInicio.salir');
+  // System.out passed along as a value (not System.out.println, not System.out::println).
+  find(
+    /(?<![\w$.])(?:java\s*\.\s*lang\s*\.\s*)?System\s*\.\s*out(?![\w$])(?!\s*(?:\.|::))/g,
+    () => 'BitbloomSalida.OUT',
+  );
+  // TeaVM's PrintWriter and PrintStream cannot open a file by name: see archivoSource. An
+  // anonymous subclass (new PrintWriter(w) { ... }) keeps its constructor.
+  const opensBody = (paren) => {
+    for (let i = paren, depth = 0; i < masked.length; i++) {
+      if (masked[i] === '(') depth++;
+      else if (masked[i] === ')' && --depth === 0) return /^\s*\{/.test(masked.slice(i + 1));
+    }
+    return false;
+  };
+  for (const [type, method] of [
+    ['PrintWriter', 'printWriter'],
+    ['PrintStream', 'printStream'],
+  ]) {
+    const imported = new RegExp(`\\bimport\\s+java\\s*\\.\\s*io\\s*\\.\\s*(?:${type}|\\*)\\s*;`).test(masked);
+    const re = new RegExp(
+      `\\bnew\\s+(?:java\\s*\\.\\s*io\\s*\\.\\s*)${imported ? '?' : ''}${type}\\s*\\(`,
+      'g',
+    );
+    for (const m of masked.matchAll(re)) {
+      if (!opensBody(m.index + m[0].length - 1)) {
+        edits.push({ at: m.index, len: m[0].length, text: `BitbloomArchivo.${method}(` });
+      }
+    }
+  }
   // The import line also contains a match of the Scanner rule: the edit that starts first wins.
   edits.sort((a, b) => a.at - b.at || b.len - a.len);
   const kept = [];
@@ -158,6 +187,8 @@ export function prepareJava(code) {
 
   const sources = { [fileName]: source, 'BitbloomInicio.java': inicioSource(pkg, mainClass) };
   if (/BitbloomEntrada|BitbloomScanner/.test(source)) sources['BitbloomEntrada.java'] = entradaSource(pkg);
+  if (/BitbloomArchivo/.test(source)) sources['BitbloomArchivo.java'] = archivoSource(pkg);
+  if (/BitbloomSalida/.test(source)) sources['BitbloomSalida.java'] = salidaSource(pkg);
   if (/BitbloomScanner/.test(source)) {
     // Scanning anything but System.in, or changing the delimiter, needs the full class.
     const full =
@@ -185,6 +216,9 @@ export function restoreNames(text) {
     .replace(/BitbloomEntrada\.IN/g, 'System.in')
     .replace(/BitbloomEntrada/g, 'InputStream')
     .replace(/BitbloomInicio\.salir/g, 'System.exit')
+    .replace(/BitbloomSalida\.OUT/g, 'System.out')
+    .replace(/BitbloomArchivo\.printWriter/g, 'new PrintWriter')
+    .replace(/BitbloomArchivo\.printStream/g, 'new PrintStream')
     .replace(/BitbloomScanner/g, 'Scanner');
 }
 

@@ -56,6 +56,82 @@ export const inicioSource = (pkg, main) => `${head(pkg)}final class BitbloomInic
 }
 `;
 
+/**
+ * TeaVM's PrintWriter and PrintStream have no constructor that takes a file name or a File, the
+ * usual way to write a file in a course. In the student's source, `new PrintWriter(...)` and
+ * `new PrintStream(...)` become calls to these methods, which take every argument those
+ * constructors take and throw what they throw.
+ * @param {string} pkg
+ */
+export const archivoSource = (pkg) => `${head(pkg)}final class BitbloomArchivo {
+    private BitbloomArchivo() {}
+
+    static java.io.PrintWriter printWriter(String nombre) throws java.io.FileNotFoundException {
+        return new java.io.PrintWriter(new java.io.FileOutputStream(nombre));
+    }
+
+    static java.io.PrintWriter printWriter(java.io.File archivo) throws java.io.FileNotFoundException {
+        return new java.io.PrintWriter(new java.io.FileOutputStream(archivo));
+    }
+
+    static java.io.PrintWriter printWriter(java.io.Writer destino) {
+        return new java.io.PrintWriter(destino);
+    }
+
+    static java.io.PrintWriter printWriter(java.io.Writer destino, boolean autoFlush) {
+        return new java.io.PrintWriter(destino, autoFlush);
+    }
+
+    static java.io.PrintWriter printWriter(java.io.OutputStream destino) {
+        return new java.io.PrintWriter(destino);
+    }
+
+    static java.io.PrintWriter printWriter(java.io.OutputStream destino, boolean autoFlush) {
+        return new java.io.PrintWriter(destino, autoFlush);
+    }
+
+    static java.io.PrintStream printStream(String nombre) throws java.io.FileNotFoundException {
+        return new java.io.PrintStream(new java.io.FileOutputStream(nombre));
+    }
+
+    static java.io.PrintStream printStream(java.io.File archivo) throws java.io.FileNotFoundException {
+        return new java.io.PrintStream(new java.io.FileOutputStream(archivo));
+    }
+
+    static java.io.PrintStream printStream(java.io.OutputStream destino) {
+        return new java.io.PrintStream(destino);
+    }
+
+    static java.io.PrintStream printStream(java.io.OutputStream destino, boolean autoFlush) {
+        return new java.io.PrintStream(destino, autoFlush);
+    }
+}
+`;
+
+/**
+ * System.out handed to something else (new PrintWriter(System.out), a variable): TeaVM's console
+ * stream fails when another stream flushes it, so it gets this one instead. It writes through to
+ * System.out, which shows every write at once, so flushing has nothing left to do.
+ * @param {string} pkg
+ */
+export const salidaSource = (pkg) => `${head(pkg)}final class BitbloomSalida extends java.io.OutputStream {
+    static final java.io.PrintStream OUT = new java.io.PrintStream(new BitbloomSalida(), true);
+
+    @Override
+    public void write(int b) {
+        System.out.write(b);
+    }
+
+    @Override
+    public void write(byte[] b, int off, int len) {
+        System.out.write(b, off, len);
+    }
+
+    @Override
+    public void flush() {}
+}
+`;
+
 /** System.in with a terminal's line discipline: the host ends each line (or token) with a 0 byte. */
 export const entradaSource = (pkg) => `${head(pkg)}final class BitbloomEntrada extends java.io.InputStream {
     static final BitbloomEntrada IN = new BitbloomEntrada();

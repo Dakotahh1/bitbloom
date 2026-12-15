@@ -101,12 +101,56 @@ describe('prepareJava', () => {
   });
 });
 
+describe('prepareJava and files', () => {
+  it('opens files by name through the helper, when java.io is imported', () => {
+    const code = main(
+      '        PrintWriter a = new PrintWriter("a.txt");\n        PrintStream b = new PrintStream(new File("b.txt"));',
+      'import java.io.*;\n',
+    );
+    const prep = prepareJava(code);
+    const src = prep.sources!['Main.java'];
+    expect(src).toContain('BitbloomArchivo.printWriter("a.txt")');
+    expect(src).toContain('BitbloomArchivo.printStream(new File("b.txt"))');
+    expect(prep.sources!['BitbloomArchivo.java']).toContain('printWriter(String nombre)');
+    expect(src.split('\n')).toHaveLength(code.split('\n').length);
+  });
+
+  it('leaves PrintWriter alone without its import, and in an anonymous subclass', () => {
+    const plain = prepareJava(main('        PrintWriter a = new PrintWriter("a.txt");'));
+    expect(plain.sources!['Main.java']).toContain('new PrintWriter("a.txt")');
+    expect(plain.sources!['BitbloomArchivo.java']).toBeUndefined();
+    const anon = prepareJava(
+      main(
+        '        PrintWriter w = new PrintWriter(new StringWriter()) { };',
+        'import java.io.PrintWriter;\n',
+      ),
+    );
+    expect(anon.sources!['Main.java']).toContain('new PrintWriter(new StringWriter()) { }');
+  });
+
+  it('hands over a safe System.out, and leaves System.out.println and System.out::println alone', () => {
+    const code = main(
+      '        PrintWriter w = new PrintWriter(System.out);\n        System.out.println("x");\n        lista.forEach(System.out::println);',
+      'import java.io.PrintWriter;\n',
+    );
+    const prep = prepareJava(code);
+    const src = prep.sources!['Main.java'];
+    expect(src).toContain('BitbloomArchivo.printWriter(BitbloomSalida.OUT)');
+    expect(src).toContain('System.out.println("x")');
+    expect(src).toContain('System.out::println');
+    expect(prep.sources!['BitbloomSalida.java']).toContain('static final java.io.PrintStream OUT');
+  });
+});
+
 describe('restoreNames', () => {
   it('puts back what the student wrote', () => {
     expect(restoreNames('method nextInteger() location: variable sc of type BitbloomScanner')).toBe(
       'method nextInteger() location: variable sc of type Scanner',
     );
     expect(restoreNames('BitbloomEntrada.IN and BitbloomInicio.salir')).toBe('System.in and System.exit');
+    expect(restoreNames('BitbloomArchivo.printWriter(BitbloomSalida.OUT)')).toBe(
+      'new PrintWriter(System.out)',
+    );
   });
 });
 
