@@ -4,13 +4,13 @@ difficulty: facil
 minutes: 10
 tags:
   - leer archivos
-  - Scanner
-summary: Cuenta las líneas y palabras de un archivo y encuentra la línea más larga.
+  - throws
+summary: Completa una clase que lee un archivo y cuenta sus líneas y palabras.
 hints:
-  - Abre el archivo con new Scanner(new File("texto.txt")) en un try con recursos, y recórrelo con hasNextLine y nextLine.
+  - En leer, abre el archivo con new Scanner(new File(nombreArchivo)) en un try con recursos, y recórrelo con hasNextLine y nextLine. No hace falta un catch, porque leer declara throws.
   - text: 'Para contar las palabras de una línea, usa trim() y split("\\s+"), pero solo si la línea no queda vacía: split de un texto vacío entrega un arreglo con un elemento.'
     after: 2
-  - text: Si el archivo no existe, el catch de FileNotFoundException muestra el mensaje.
+  - text: Si una línea es más larga que masLarga, pasa a ser la nueva masLarga. Con >, en un empate se queda la primera.
     after: 3
 tests:
   - files:
@@ -37,7 +37,12 @@ tests:
       No existe texto.txt
 ---
 
-Lee el archivo `texto.txt` y muestra cuántas líneas y cuántas palabras tiene, y su línea más larga; si hay empate, la primera. Las líneas vacías cuentan como líneas, pero no tienen palabras. Si el archivo no existe, muestra `No existe texto.txt`.
+El `main` ya está escrito. Completa la clase `Documento`:
+
+- `leer(nombreArchivo)` recorre el archivo y cuenta sus líneas y sus palabras, y guarda la línea más larga; si hay empate, la primera. Si el archivo no existe, deja pasar el `FileNotFoundException` hacia quien la llamó;
+- `getLineas()`, `getPalabras()` y `getMasLarga()` entregan lo que contó.
+
+Las líneas vacías cuentan como líneas, pero no tienen palabras. El `main` lee `texto.txt` y, si no existe, muestra `No existe texto.txt`.
 
 Con este archivo:
 
@@ -56,18 +61,61 @@ Palabras: 21
 Más larga: mientras sube el primer ascensor
 ```
 
+<!-- plantilla -->
+```java
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.Scanner;
+
+class Documento {
+    private int lineas;
+    private int palabras;
+    private String masLarga = "";
+
+    public void leer(String nombreArchivo) throws FileNotFoundException {
+    }
+
+    public int getLineas() {
+        return lineas;
+    }
+
+    public int getPalabras() {
+        return palabras;
+    }
+
+    public String getMasLarga() {
+        return masLarga;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Documento documento = new Documento();
+        try {
+            documento.leer("texto.txt");
+            System.out.println("Líneas: " + documento.getLineas());
+            System.out.println("Palabras: " + documento.getPalabras());
+            System.out.println("Más larga: " + documento.getMasLarga());
+        } catch (FileNotFoundException e) {
+            System.out.println("No existe texto.txt");
+        }
+    }
+}
+```
+
 <!-- solucion -->
 ```java
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
 
-public class Main {
-    public static void main(String[] args) {
-        try (Scanner archivo = new Scanner(new File("texto.txt"))) {
-            int lineas = 0;
-            int palabras = 0;
-            String masLarga = "";
+class Documento {
+    private int lineas;
+    private int palabras;
+    private String masLarga = "";
+
+    public void leer(String nombreArchivo) throws FileNotFoundException {
+        try (Scanner archivo = new Scanner(new File(nombreArchivo))) {
             while (archivo.hasNextLine()) {
                 String linea = archivo.nextLine();
                 lineas++;
@@ -79,9 +127,30 @@ public class Main {
                     masLarga = linea;
                 }
             }
-            System.out.println("Líneas: " + lineas);
-            System.out.println("Palabras: " + palabras);
-            System.out.println("Más larga: " + masLarga);
+        }
+    }
+
+    public int getLineas() {
+        return lineas;
+    }
+
+    public int getPalabras() {
+        return palabras;
+    }
+
+    public String getMasLarga() {
+        return masLarga;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Documento documento = new Documento();
+        try {
+            documento.leer("texto.txt");
+            System.out.println("Líneas: " + documento.getLineas());
+            System.out.println("Palabras: " + documento.getPalabras());
+            System.out.println("Más larga: " + documento.getMasLarga());
         } catch (FileNotFoundException e) {
             System.out.println("No existe texto.txt");
         }
@@ -90,4 +159,4 @@ public class Main {
 ```
 
 <!-- explicacion -->
-Leer un archivo línea por línea es igual que leer el teclado, con la diferencia de que el `Scanner` se crea con un `File`. Como la comparación es `>` y no `>=`, una línea igual de larga que la mayor no la reemplaza, y gana la primera.
+Leer un archivo línea por línea es igual que leer el teclado, con la diferencia de que el `Scanner` se crea con un `File`. `leer` no atrapa el `FileNotFoundException`: lo declara con `throws` y deja que el `main` decida qué mostrar. Así la clase sirve en cualquier programa, y cada programa explica el error a su manera. El `try` con recursos de `leer` no tiene `catch`, pero igual cierra el archivo.
