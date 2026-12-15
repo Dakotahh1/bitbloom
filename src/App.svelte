@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { onMount, untrack } from 'svelte';
   import { fade } from 'svelte/transition';
   import Rail from '$lib/shell/Rail.svelte';
   import Topbar from '$lib/shell/Topbar.svelte';
@@ -54,7 +54,8 @@
     if (!ready || !settings.profile.onboarded) return;
     const section = nav.global ?? world().section;
     const lang = nav.lang;
-    emit('section:visited', { section, lang, first: false });
+    // Untracked, so the state its listeners read (like the tips already seen) doesn't re-run it.
+    untrack(() => emit('section:visited', { section, lang, first: false }));
   });
 
   // People who used Bitbloom before the tour existed get one invitation to see it.
