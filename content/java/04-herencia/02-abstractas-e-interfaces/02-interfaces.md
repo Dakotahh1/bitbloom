@@ -1,0 +1,137 @@
+---
+title: Interfaces y lambdas
+minutes: 20
+---
+
+Una factura, una cuota de un crédito y una multa no tienen nada en común como objetos: no tiene sentido que hereden de una misma clase. Pero las tres se pueden pagar, y un programa de pagos quiere tratarlas igual. Para eso existe la **interfaz**: un contrato con los métodos que una clase promete tener.
+
+```java run
+import java.util.ArrayList;
+
+interface Pagable {
+    int monto();
+
+    default String detalle() {
+        return "Pagar $" + monto();
+    }
+}
+
+class Factura implements Pagable {
+    private int neto;
+
+    public Factura(int neto) {
+        this.neto = neto;
+    }
+
+    @Override
+    public int monto() {
+        return neto + neto * 19 / 100;
+    }
+}
+
+class Multa implements Pagable {
+    private int valor;
+
+    public Multa(int valor) {
+        this.valor = valor;
+    }
+
+    @Override
+    public int monto() {
+        return valor;
+    }
+
+    @Override
+    public String detalle() {
+        return "Multa: pagar $" + valor + " antes de 30 días";
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        ArrayList<Pagable> pendientes = new ArrayList<>();
+        pendientes.add(new Factura(10000));
+        pendientes.add(new Multa(35000));
+        int total = 0;
+        for (Pagable p : pendientes) {
+            System.out.println(p.detalle());
+            total += p.monto();
+        }
+        System.out.println("Total: $" + total);
+    }
+}
+```
+
+```output
+Pagar $11900
+Multa: pagar $35000 antes de 30 días
+Total: $46900
+```
+
+- Los métodos de una interfaz son públicos y abstractos sin decirlo: `int monto();` no lleva cuerpo.
+- `implements Pagable` es la promesa. Si la clase no escribe `monto()`, no compila.
+- Una interfaz se usa como tipo, igual que una superclase: la lista de `Pagable` acepta cualquier cosa que se pueda pagar, y el polimorfismo funciona igual.
+- Un método `default` sí tiene cuerpo: es lo que reciben las clases que no lo sobrescriben. `Factura` usa el `detalle` por defecto y `Multa` escribe el suyo.
+
+## Varias interfaces
+
+Una clase hereda de una sola clase, pero puede implementar todas las interfaces que quiera: `class Cancion implements Reproducible, Descargable`. Cada interfaz describe una capacidad, y un objeto puede tener varias.
+
+## Ya las usaste
+
+- `Comparable<T>` es una interfaz con un solo método, `compareTo`. Por eso se escribía `implements`.
+- `List` y `Map` son interfaces, y `ArrayList`, `HashMap` y `TreeMap` las implementan. Al declarar `List<String> nombres = new ArrayList<>();`, el resto del programa solo depende de lo que puede hacer una lista; cambiar a otra implementación es tocar una línea.
+
+## Lambdas
+
+Una interfaz con un solo método abstracto se llama **funcional**, y se puede implementar con una lambda en vez de escribir una clase. `Comparator` es una de ellas, y también puedes crear las tuyas:
+
+```java run
+interface Operacion {
+    int aplicar(int a, int b);
+}
+
+public class Main {
+    static void mostrar(String nombre, Operacion op) {
+        System.out.println(nombre + ": " + op.aplicar(12, 4));
+    }
+
+    public static void main(String[] args) {
+        Operacion suma = (a, b) -> a + b;
+        Operacion maximo = (a, b) -> Math.max(a, b);
+        mostrar("Suma", suma);
+        mostrar("Máximo", maximo);
+        mostrar("Resta", (a, b) -> a - b);
+    }
+}
+```
+
+```output
+Suma: 16
+Máximo: 12
+Resta: 8
+```
+
+La lambda `(a, b) -> a + b` es un objeto que implementa `Operacion`: su método `aplicar` devuelve `a + b`. Java deduce los tipos de `a` y `b` a partir de la interfaz. Así se pueden guardar comportamientos en variables y pasarlos a métodos, como hiciste con los comparadores.
+
+## ¿Clase abstracta o interfaz?
+
+| | Clase abstracta | Interfaz |
+| --- | --- | --- |
+| Relación | "es un": un círculo es una figura | "puede": una factura se puede pagar |
+| Atributos | sí, de cada objeto | solo constantes |
+| Constructores | sí | no |
+| Cuántas | se hereda de una sola | se implementan varias |
+
+Cuando dudes, empieza por una interfaz: es más flexible, porque no ocupa el único `extends` de la clase.
+
+```quiz
+question: ¿Cuál de estas declaraciones compila, si Reproducible y Descargable son interfaces y Archivo es una clase?
+options:
+  - class Cancion extends Reproducible, Descargable
+  - class Cancion implements Archivo
+  - class Cancion extends Archivo implements Reproducible, Descargable
+  - class Cancion implements Reproducible extends Archivo
+answer: 2
+explain: Una clase extiende como máximo una clase e implementa las interfaces que quiera, y el extends va antes del implements.
+```
