@@ -4,7 +4,7 @@ GitHub: https://github.com/Dakotahh1
 Ubicación: Chile
 
 /* AGRADECIMIENTOS */
-A quienes cursan Fundamentos de Algoritmos y Programación en la PUCV: sus certámenes y dudas
+A quienes cursan Fundamentos de Programación y Fundamentos de Algoritmos: sus certámenes y dudas
 inspiraron el orden de los temas y el estilo de los ejercicios.
 
 /* SITIO */
