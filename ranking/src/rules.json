@@ -335,7 +335,7 @@
     },
     "game:java:outputRush:2": {
       "kind": "game",
-      "maxScore": 330,
+      "maxScore": 480,
       "minMs": 3000,
       "maxMs": 60000
     },
@@ -353,7 +353,7 @@
     },
     "game:java:fill:2": {
       "kind": "game",
-      "maxScore": 300,
+      "maxScore": 390,
       "minMs": 3000,
       "maxMs": 60000
     },
@@ -371,7 +371,7 @@
     },
     "game:java:bugHunt:2": {
       "kind": "game",
-      "maxScore": 220,
+      "maxScore": 280,
       "minMs": 3000,
       "maxMs": 90000
     },

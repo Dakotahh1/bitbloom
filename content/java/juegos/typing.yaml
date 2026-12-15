@@ -76,6 +76,21 @@
         return nombre + " (" + edad + ")";
     }
 
+
+- level: 2
+  code: |
+    class Curso {
+        private ArrayList<String> alumnos = new ArrayList<>();
+
+        public void inscribir(String nombre) {
+            alumnos.add(nombre);
+        }
+
+        public int cantidad() {
+            return alumnos.size();
+        }
+    }
+
 - level: 3
   code: |
     class Gato extends Animal {

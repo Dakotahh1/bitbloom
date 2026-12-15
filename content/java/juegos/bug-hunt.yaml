@@ -440,6 +440,87 @@
   fix: "        l.remove(Integer.valueOf(5));"
   explain: Con un int, remove quita por posición, y la posición 5 no existe. Para quitar el valor 5 hay que pasarle un Integer.
 
+
+- level: 2
+  code: |
+    class Cuenta {
+        private int saldo;
+
+        public Cuenta(int saldo) {
+            this.saldo = saldo;
+        }
+
+        public int getSaldo() {
+            return saldo;
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Cuenta c = new Cuenta(5000);
+            System.out.println(c.saldo);
+        }
+    }
+  bugLine: 16
+  fix: "        System.out.println(c.getSaldo());"
+  explain: saldo es private, así que solo se puede usar dentro de Cuenta. Desde afuera se pide con su getter.
+
+- level: 2
+  code: |
+    class Termometro {
+        private double grados;
+
+        public Termometro(double grados) {
+            this.grados = grados;
+        }
+
+        public double enFahrenheit() {
+            return grados * 9 / 5 + 32;
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Termometro t = new Termometro(25);
+            System.out.println(Termometro.enFahrenheit());
+        }
+    }
+  bugLine: 16
+  fix: "        System.out.println(t.enFahrenheit());"
+  explain: enFahrenheit no es static, porque necesita los grados de un termómetro. Se le pide al objeto t, no a la clase.
+
+- level: 2
+  code: |
+    import java.util.ArrayList;
+
+    class Curso {
+        private ArrayList<String> alumnos = new ArrayList<>();
+
+        public void inscribir(String nombre) {
+            if (alumnos.size() < 2) {
+                alumnos.add(nombre);
+            }
+        }
+
+        public ArrayList<String> getAlumnos() {
+            return alumnos;
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Curso c = new Curso();
+            c.inscribir("Ana");
+            c.inscribir("Luis");
+            c.inscribir("Rosa");
+            c.getAlumnos().add("Intruso");
+            System.out.println(c.getAlumnos());
+        }
+    }
+  bugLine: 13
+  fix: "        return new ArrayList<>(alumnos);"
+  explain: El getter entrega la lista de adentro, y desde main se le puede agregar alguien sin pasar por inscribir, que limita el curso a dos. Entregando una copia, la lista del curso solo cambia con sus métodos.
+
 - level: 3
   code: |
     class Animal {
