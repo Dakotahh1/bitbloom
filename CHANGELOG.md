@@ -6,6 +6,16 @@ Todos los cambios relevantes del proyecto se registran aquí. El formato sigue
 
 ## [Sin publicar]
 
+## [1.3.1] - 2026-12-15
+
+Versión de mantenimiento: la app funciona igual.
+
+### Cambiado
+
+- `humans.txt` suma los motores de Java y de datos y sus librerías, corrige la lista de tipografías y
+  agradece a quienes cursan los ramos sin nombrar la institución.
+- `docs/RESEARCH.md` describe los cursos sin nombrar la institución.
+
 ## [1.3.0] - 2026-12-15
 
 ### Agregado
@@ -173,7 +183,8 @@ Primera versión pública.
 - Aplicación instalable que funciona sin conexión, con aviso cuando hay una versión nueva.
 - La interfaz carga unos 84 kB comprimidos al inicio; el resto se descarga a medida que se usa.
 
-[Sin publicar]: https://github.com/Dakotahh1/bitbloom/compare/v1.3.0...HEAD
+[Sin publicar]: https://github.com/Dakotahh1/bitbloom/compare/v1.3.1...HEAD
+[1.3.1]: https://github.com/Dakotahh1/bitbloom/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/Dakotahh1/bitbloom/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/Dakotahh1/bitbloom/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/Dakotahh1/bitbloom/compare/v1.0.1...v1.1.0
