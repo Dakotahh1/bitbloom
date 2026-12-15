@@ -6,6 +6,22 @@ Todos los cambios relevantes del proyecto se registran aquí. El formato sigue
 
 ## [Sin publicar]
 
+### Cambiado
+
+- Los ejercicios de Java apuntan a aprender el lenguaje y la programación orientada a objetos. Los de
+  fundamentos que repetían problemas de C y de Python ahora usan la biblioteca de Java: `String`,
+  `StringBuilder`, `Character`, `Math`, `Arrays` y la sobrecarga de métodos. El control 1 cambia dos
+  ejercicios por un cupón de descuento y un horario de buses.
+- Los ejercicios de colecciones y de archivos se resuelven dentro de clases. Los primeros de cada tema
+  traen una plantilla con la clase que hay que completar, y los últimos piden diseñarla.
+- Los desafíos de Java giran en torno a clases: el control 3 pide clases que guardan colecciones, el
+  conversor usa una interfaz, y gastos y palabras reparten la lógica en clases propias.
+- 21 enunciados traen el diagrama de clases que hay que programar, y cinco ejercicios de diseño libre lo
+  muestran en la explicación, después de resolverlos. Las lecciones explican cómo se dibujan lo
+  `static`, la composición, lo `protected`, las clases abstractas, las interfaces y los enum.
+- Los juegos de Java suman 17 rondas con clases y objetos en el nivel 2, y las parejas de ese nivel
+  trabajan con una clase `Cuenta` en lugar de una pila.
+
 ## [1.3.1] - 2026-12-15
 
 Versión de mantenimiento: la app funciona igual.
