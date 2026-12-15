@@ -78,22 +78,35 @@ export function maskableIcon() {
 
 /** Social preview (1280x640) used by the README and link cards. */
 export function socialCard() {
+  // One chip per world, in the app's colors, then the ones still to come.
+  const chips = [
+    { text: 'C', fill: '#3cc8f5', ink: '#00293b' },
+    { text: 'Python', fill: '#ffc53d', ink: '#3b2700' },
+    { text: 'Java', fill: '#ff8a3d', ink: '#2e1000' },
+    { text: 'Datos', fill: '#a594ff', ink: '#120939' },
+  ];
+  let x = 596;
+  const parts = chips.map((c) => {
+    const w = Math.max(76, c.text.length * 15.6 + 44);
+    const out =
+      `<rect x="${x}" y="420" width="${w}" height="48" rx="12" fill="${c.fill}"/>` +
+      `<text x="${x + w / 2}" y="453" text-anchor="middle" fill="${c.ink}">${c.text}</text>`;
+    x += w + 14;
+    return out;
+  });
+  const more = 'y más';
+  const mw = more.length * 15.6 + 44;
+  parts.push(
+    `<rect x="${x}" y="420" width="${mw}" height="48" rx="12" fill="none" stroke="#3b4b58" stroke-width="3" stroke-dasharray="8 7"/>` +
+      `<text x="${x + mw / 2}" y="453" text-anchor="middle" fill="#6f8392">${more}</text>`,
+  );
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640">
-  <defs>
-    <radialGradient id="sc-bg" cx="20%" cy="10%" r="110%">
-      <stop offset="0" stop-color="#1b2a35"/><stop offset="0.6" stop-color="#0e151c"/><stop offset="1" stop-color="#0b1015"/>
-    </radialGradient>
-    <pattern id="sc-dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="13" cy="13" r="1.7" fill="#fff" fill-opacity="0.06"/></pattern>
-  </defs>
-  <rect width="1280" height="640" fill="url(#sc-bg)"/>
-  <rect width="1280" height="640" fill="url(#sc-dots)"/>
+  <rect width="1280" height="640" fill="#0e151c"/>
   <g transform="translate(90 110) scale(0.82)">${flower()}</g>
   <text x="590" y="300" font-family="Bricolage Grotesque, Segoe UI, sans-serif" font-size="128" font-weight="800" fill="#eaf1f5" letter-spacing="-4">bitbloom</text>
-  <text x="596" y="372" font-family="Atkinson Hyperlegible Next, Segoe UI, sans-serif" font-size="38" fill="#aab9c4">Aprende C y Python, un bit a la vez.</text>
+  <text x="596" y="372" font-family="Atkinson Hyperlegible Next, Segoe UI, sans-serif" font-size="38" fill="#aab9c4">Aprende a programar, un bit a la vez.</text>
   <g font-family="JetBrains Mono, monospace" font-size="26" font-weight="700">
-    <rect x="596" y="420" width="96" height="48" rx="12" fill="#3cc8f5"/><text x="644" y="453" text-anchor="middle" fill="#00222e">C</text>
-    <rect x="708" y="420" width="148" height="48" rx="12" fill="#ffc53d"/><text x="782" y="453" text-anchor="middle" fill="#2b1d00">Python</text>
-    <rect x="872" y="420" width="208" height="48" rx="12" fill="none" stroke="#3b4b58" stroke-width="3" stroke-dasharray="8 7"/><text x="976" y="453" text-anchor="middle" fill="#6f8392">y más...</text>
+    ${parts.join('\n    ')}
   </g>
 </svg>`;
 }
