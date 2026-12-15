@@ -114,8 +114,8 @@ reutilizan en el build para resaltar el código de las lecciones sin costo en el
 
 ## 5. ¿Qué cubren los ramos?
 
-Los cursos corresponden a ramos del plan de estudios de Ingeniería en Informática de la PUCV. En C y en
-Python, el orden de los temas sigue el material de estudio de esos ramos:
+Los cursos corresponden a ramos de Ingeniería en Informática. En C y en Python, el orden de los temas sigue
+el material de estudio de esos ramos:
 
 - **Fundamentos de Programación (C):** tipos, entrada y salida, decisiones, ciclos, funciones,
   recursividad, punteros, arreglos, matrices, structs, ordenamiento y búsqueda, memoria dinámica, cadenas y
@@ -226,8 +226,6 @@ envió y todo lo demás sigue igual.
 - plotnine. https://plotnine.org
 - futurecoder. https://futurecoder.io
 - PWA checklist. web.dev. https://web.dev/pwa-checklist/
-- Plan de estudios de Ingeniería en Informática, PUCV.
-  https://www.pucv.cl/pucv/site/docs/20210830/20210830165011/ingenieria_en_informatica.pdf
 - Atkinson Hyperlegible. Braille Institute. https://www.brailleinstitute.org/freefont/
 - Recursive. Arrow Type. https://github.com/arrowtype/recursive
 - WCAG 2.2, criterio 1.4.3 (contraste mínimo). https://www.w3.org/TR/WCAG22/#contrast-minimum
