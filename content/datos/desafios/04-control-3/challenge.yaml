@@ -1,0 +1,6 @@
+title: "Control 3"
+description: "Agrupar, tablas dinámicas y combinar tablas. Tres ejercicios con groupby, pivot_table y merge."
+module: agrupar-y-combinar
+kind: control
+timeLimit: 45
+difficulty: media

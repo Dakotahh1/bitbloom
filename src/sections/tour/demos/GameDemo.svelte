@@ -4,7 +4,7 @@
   import { highlightCode } from '$lib/editor/highlight';
   import Button from '$lib/components/Button.svelte';
   import Icon from '$lib/components/Icon.svelte';
-  import examples from '../examples.json';
+  import { tourExample } from '../examples';
   import type { LangId } from '$lib/content/types';
 
   interface Props {
@@ -13,7 +13,7 @@
   }
   let { lang, ondone }: Props = $props();
 
-  const ex = $derived(examples.game[lang]);
+  const ex = $derived(tourExample('game', lang));
   const html = $derived(highlightCode(ex.code, lang));
   const LIMIT = 15;
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { onMount, untrack } from 'svelte';
   import { fade } from 'svelte/transition';
   import Rail from '$lib/shell/Rail.svelte';
   import Topbar from '$lib/shell/Topbar.svelte';
@@ -14,6 +14,7 @@
   import { emit } from '$lib/events';
   import { world } from '$lib/state/nav.svelte';
   import { loadCourse } from '$lib/content/loader.svelte';
+  import { languageOrder } from '$lib/languages/registry';
   import { initEngine } from '$lib/gamification/engine.svelte';
   import { initBrain } from '$lib/companion/brain.svelte';
   import { unlockAudioOnGesture, sfx } from '$lib/ui/audio';
@@ -53,7 +54,8 @@
     if (!ready || !settings.profile.onboarded) return;
     const section = nav.global ?? world().section;
     const lang = nav.lang;
-    emit('section:visited', { section, lang, first: false });
+    // Untracked, so the state its listeners read (like the tips already seen) doesn't re-run it.
+    untrack(() => emit('section:visited', { section, lang, first: false }));
   });
 
   // People who used Bitbloom before the tour existed get one invitation to see it.
@@ -75,8 +77,7 @@
   async function boot() {
     const started = performance.now();
     await Promise.all([loadProgress(), loadDrafts(), loadAttempts()]);
-    loadCourse('c').catch(() => {});
-    loadCourse('python').catch(() => {});
+    for (const lang of languageOrder) loadCourse(lang).catch(() => {});
     // Keep the splash visible just long enough to avoid a flash on fast machines.
     const wait = Math.max(0, 450 - (performance.now() - started));
     setTimeout(() => {

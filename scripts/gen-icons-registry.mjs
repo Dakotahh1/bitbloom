@@ -163,6 +163,24 @@ const BOLD = [
   'grid-four',
   'memory',
   'package',
+  // Ranking.
+  'ranking',
+  'sign-out',
+  // Data world (topics and saved images).
+  'file-image',
+  'brackets-square',
+  'calculator',
+  'table',
+  'funnel',
+  'broom',
+  'stack',
+  'intersect',
+  'chart-line',
+  'chart-scatter',
+  'grid-nine',
+  'sigma',
+  'trend-up',
+  'sliders-horizontal',
 ];
 
 const lines = [

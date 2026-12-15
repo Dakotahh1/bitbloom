@@ -2,7 +2,7 @@
 // the companion listen. This keeps features decoupled and easy to extend.
 import type { Difficulty, LangId } from '$lib/content/types';
 
-export type ErrorKind = 'compile' | 'runtime' | 'timeout' | 'wrong' | 'format';
+export type ErrorKind = 'compile' | 'runtime' | 'timeout' | 'wrong' | 'format' | 'restriction';
 
 export interface AppEvents {
   'app:ready': { firstRun: boolean };

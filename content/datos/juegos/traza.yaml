@@ -1,0 +1,251 @@
+# Traza (Python para datos). Se sigue el programa y se escribe lo que imprime, que debe caber en
+# una línea. `output` es esa salida; el verificador ejecuta cada programa y la compara.
+# level: 1 arreglos de NumPy; 2 Series y DataFrames: elegir, filtrar y ordenar; 3 limpiar, agrupar
+# y combinar tablas.
+
+- level: 1
+  code: |
+    import numpy as np
+
+    a = np.array([2, 4, 6, 8])
+    print(a[1:3].sum())
+  output: "10"
+  explain: a[1:3] son las posiciones 1 y 2, es decir 4 y 6.
+
+- level: 1
+  code: |
+    import numpy as np
+
+    a = np.arange(5)
+    print(a[-2:])
+  output: "[3 4]"
+  explain: arange(5) va de 0 a 4, y [-2:] deja los dos últimos.
+
+- level: 1
+  code: |
+    import numpy as np
+
+    m = np.arange(6).reshape(2, 3)
+    print(m[1])
+  output: "[3 4 5]"
+  explain: reshape(2, 3) acomoda 0 a 5 en dos filas de tres. m[1] es la segunda fila.
+
+- level: 1
+  code: |
+    import numpy as np
+
+    a = np.array([1, 2, 3])
+    b = np.array([10, 20, 30])
+    print((a + b).max())
+  output: "33"
+  explain: La suma va posición por posición, 11, 22 y 33, y max se queda con 33.
+
+- level: 1
+  code: |
+    import numpy as np
+
+    notas = np.array([4.5, 6.0, 3.5, 5.0])
+    print((notas >= 4).sum())
+  output: "3"
+  explain: La comparación da un arreglo de True y False, y al sumarlo cada True vale 1.
+
+- level: 1
+  code: |
+    import numpy as np
+
+    a = np.array([5, 1, 4])
+    print(np.sort(a), a)
+  output: "[1 4 5] [5 1 4]"
+  explain: np.sort entrega una copia ordenada y deja a como estaba.
+
+- level: 1
+  code: |
+    import numpy as np
+
+    a = np.array([3, 7, 1, 9])
+    print(a.argmin(), a[a.argmin()])
+  output: "2 1"
+  explain: El mínimo es 1 y está en la posición 2.
+
+- level: 1
+  code: |
+    import numpy as np
+
+    a = np.array([1, 2, 3])
+    print(a ** 2 - a)
+  output: "[0 2 6]"
+  explain: Posición por posición, 1 - 1, 4 - 2 y 9 - 3.
+
+- level: 1
+  code: |
+    import numpy as np
+
+    a = np.linspace(0, 1, 5)
+    print(a[2])
+  output: "0.5"
+  explain: linspace(0, 1, 5) reparte cinco valores parejos entre 0 y 1, 0, 0.25, 0.5, 0.75 y 1, y el del medio es 0.5.
+
+- level: 2
+  code: |
+    import pandas as pd
+
+    s = pd.Series([4, 7, 1], index=["x", "y", "z"])
+    print(s.idxmax(), s.max())
+  output: "y 7"
+  explain: idxmax entrega la etiqueta del mayor y max el valor.
+
+- level: 2
+  code: |
+    import pandas as pd
+
+    df = pd.DataFrame({"a": [1, 2, 3], "b": [10, 20, 30]})
+    print(len(df[df["b"] > 15]))
+  output: "2"
+  explain: Solo las filas con 20 y 30 en b pasan el filtro.
+
+- level: 2
+  code: |
+    import pandas as pd
+
+    df = pd.DataFrame({"nombre": ["Ana", "Beto", "Caro"], "nota": [6.1, 4.3, 5.8]})
+    print(df.loc[df["nota"] > 5, "nombre"].tolist())
+  output: "['Ana', 'Caro']"
+  explain: loc recibe la máscara para las filas y el nombre de la columna que se quiere ver.
+
+- level: 2
+  code: |
+    import pandas as pd
+
+    s = pd.Series([30, 10, 20])
+    print(s.sort_values().index.tolist())
+  output: "[1, 2, 0]"
+  explain: Al ordenar, cada valor lleva su etiqueta. El 10 era la fila 1, el 20 la 2 y el 30 la 0.
+
+- level: 2
+  code: |
+    import pandas as pd
+
+    df = pd.DataFrame({"x": [1, 2, 3, 4]})
+    print(df["x"].iloc[-1], df["x"].iloc[:2].sum())
+  output: "4 3"
+  explain: iloc[-1] es el último valor, e iloc[:2] son los dos primeros, 1 y 2.
+
+- level: 2
+  code: |
+    import pandas as pd
+
+    df = pd.DataFrame({"p": ["pan", "té", "café"], "u": [5, 2, 8]})
+    print(df.sort_values("u", ascending=False)["p"].iloc[0])
+  output: "café"
+  explain: De mayor a menor, la primera fila es la de 8 unidades.
+
+- level: 2
+  code: |
+    import pandas as pd
+
+    s = pd.Series(["Viña", "Valpo", "Viña"])
+    print(s.value_counts()["Viña"], s.nunique())
+  output: "2 2"
+  explain: Viña aparece dos veces, y hay dos comunas distintas.
+
+- level: 2
+  code: |
+    import pandas as pd
+
+    df = pd.DataFrame({"a": [1, 2], "b": [3, 4], "c": [5, 6]})
+    print(list(df[["c", "a"]].columns), df.shape[1])
+  output: "['c', 'a'] 3"
+  explain: Elegir columnas con una lista las deja en el orden de la lista. df no cambia y sigue con tres columnas.
+
+- level: 2
+  code: |
+    import pandas as pd
+
+    df = pd.DataFrame({"x": [3, 6, 9]}, index=[10, 20, 30])
+    print(df.loc[20, "x"], df.iloc[2, 0])
+  output: "6 9"
+  explain: loc[20] busca la etiqueta 20, e iloc[2] la tercera fila, que tiene la etiqueta 30.
+
+- level: 3
+  code: |
+    import pandas as pd
+
+    s = pd.Series([2, None, 4])
+    print(s.sum(), s.count())
+  output: "6.0 2"
+  explain: sum deja fuera el valor faltante, y count cuenta solo los que hay. La columna es de decimales por el NaN.
+
+- level: 3
+  code: |
+    import pandas as pd
+
+    s = pd.Series([" sí", "No ", "SÍ"])
+    print(s.str.strip().str.lower().tolist())
+  output: "['sí', 'no', 'sí']"
+  explain: strip quita los espacios de los bordes y lower pasa todo a minúsculas.
+
+- level: 3
+  code: |
+    import pandas as pd
+
+    df = pd.DataFrame({"g": ["a", "b", "a"], "v": [1, 2, 3]})
+    print(df.groupby("g")["v"].sum()["a"])
+  output: "4"
+  explain: El grupo a tiene las filas con 1 y 3.
+
+- level: 3
+  code: |
+    import pandas as pd
+
+    df = pd.DataFrame({"g": ["a", "b", "a", "a"]})
+    print(df.groupby("g").size().tolist())
+  output: "[3, 1]"
+  explain: size cuenta las filas de cada grupo, y los grupos quedan en orden alfabético.
+
+- level: 3
+  code: |
+    import pandas as pd
+
+    a = pd.DataFrame({"k": [1, 2]})
+    b = pd.DataFrame({"k": [2, 3]})
+    print(pd.concat([a, b], ignore_index=True)["k"].tolist())
+  output: "[1, 2, 2, 3]"
+  explain: concat pone una tabla debajo de la otra sin quitar repetidos.
+
+- level: 3
+  code: |
+    import pandas as pd
+
+    a = pd.DataFrame({"id": [1, 2, 3]})
+    b = pd.DataFrame({"id": [3, 4]})
+    print(len(a.merge(b, on="id")))
+  output: "1"
+  explain: Sin how, merge deja solo los id que están en las dos tablas, y el único es el 3.
+
+- level: 3
+  code: |
+    import pandas as pd
+
+    df = pd.DataFrame({"x": [1, 1, 2, 2, 2]})
+    print(df.drop_duplicates()["x"].tolist())
+  output: "[1, 2]"
+  explain: drop_duplicates deja la primera aparición de cada fila.
+
+- level: 3
+  code: |
+    import pandas as pd
+
+    df = pd.DataFrame({"precio": ["1.200", "990"]})
+    df["precio"] = df["precio"].str.replace(".", "").astype(int)
+    print(df["precio"].sum())
+  output: "2190"
+  explain: Sin el punto de los miles, 1.200 pasa a 1200, y 1200 + 990 es 2190.
+
+- level: 3
+  code: |
+    import pandas as pd
+
+    df = pd.DataFrame({"c": ["A", "B", "A"], "n": [4.0, None, 6.0]})
+    print(df.groupby("c")["n"].mean().tolist())
+  output: "[5.0, nan]"
+  explain: El grupo B solo tiene un valor faltante, así que su promedio es NaN.

@@ -42,5 +42,15 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.14'
+      # Java solutions run in the browser's engine and on a real JDK, and both must agree.
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
       - run: npm ci
+      # The data world is checked in Pyodide, like the app runs it; its libraries download once.
+      - uses: actions/cache@v6
+        with:
+          path: node_modules/.cache/pyodide
+          key: pyodide-${{ hashFiles('package-lock.json', 'src/lib/runtimes/python/packages.js') }}
       - run: npm run content:check

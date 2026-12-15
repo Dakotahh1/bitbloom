@@ -79,6 +79,15 @@ export const WRONG: Pool = {
   bromista: ['Tu programa dijo otra cosa. Muy creativo, pero el corrector es estricto.'],
 };
 
+export const RESTRICTION: Pool = {
+  entusiasta: [
+    'Tu programa funciona, pero usa algo que este tema todavía no enseña. Inténtalo con lo que ya viste: así se practica de verdad.',
+    'Las pruebas pasan. Ahora el desafío es lograrlo solo con la materia vista hasta aquí.',
+  ],
+  tranquilo: ['Funciona, pero usa materia de más adelante. Prueba con lo visto hasta este tema.'],
+  bromista: ['Viajaste al futuro del curso. Vuelve al presente y resuélvelo con lo que hay.'],
+};
+
 export const FORMAT: Pool = {
   entusiasta: ['Los valores están bien, solo cambian espacios o saltos de línea. Detalle fino.'],
   bromista: ['Todo bien menos un espacio rebelde. Los espacios también cuentan.'],

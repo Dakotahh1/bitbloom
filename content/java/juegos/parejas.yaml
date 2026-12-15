@@ -1,0 +1,105 @@
+# Parejas (Java). `value` es lo que muestra System.out.println(expr); el verificador lo comprueba.
+# Dentro de un nivel no se repiten valores ni expresiones, para que cada tablero tenga una sola
+# solución. `contexto` son las líneas de main que usan las expresiones de un nivel; el juego las
+# muestra sobre el tablero.
+# level: 1 tipos, decisiones, ciclos y arreglos; 2 clases, objetos y colecciones;
+# 3 herencia, interfaces y excepciones.
+
+contexto:
+  1: |
+    String s = "Valparaiso";
+    int[] v = {3, 1, 4, 1, 5, 9};
+  2: |
+    int[] datos = {4, 8, 15, 16, 23, 42};
+    ArrayList<Integer> v = new ArrayList<>();
+    for (int x : datos) {
+        v.add(x);
+    }
+    TreeMap<String, Integer> stock = new TreeMap<>();
+    stock.put("pan", 20);
+    stock.put("leche", 12);
+    stock.put("queso", 5);
+    ArrayDeque<String> pila = new ArrayDeque<>();
+    pila.push("x");
+    pila.push("z");
+  3: |
+    class Animal { String sonido() { return "..."; } }
+    class Gato extends Animal { String sonido() { return "Miau"; } }
+    class Leon extends Gato { String sonido() { return super.sonido().toUpperCase() + "!"; } }
+    enum Talla { S, M, L }
+    interface Op { int ap(int x, int y); }
+    Animal a = new Leon();
+    Object o = "texto";
+    Exception e = new IllegalArgumentException("dato malo");
+    Op resta = (x, y) -> x - y;
+
+parejas:
+  - { level: 1, expr: "7 / 2", value: "3" }
+  - { level: 1, expr: "7 % 2", value: "1" }
+  - { level: 1, expr: "-7 / 2", value: "-3" }
+  - { level: 1, expr: "2 + 3 * 4", value: "14" }
+  - { level: 1, expr: "(2 + 3) * 4", value: "20" }
+  - { level: 1, expr: "7.0 / 2", value: "3.5" }
+  - { level: 1, expr: "5 / 2.0", value: "2.5" }
+  - { level: 1, expr: "(int) 4.99", value: "4" }
+  - { level: 1, expr: '1 + 2 + "3"', value: "33" }
+  - { level: 1, expr: '"1" + 2 + 3', value: "123" }
+  - { level: 1, expr: "'a' + 1", value: "98" }
+  - { level: 1, expr: "(char) ('a' + 1)", value: "b" }
+  - { level: 1, expr: "17 % 5 == 2", value: "true" }
+  - { level: 1, expr: "10 > 5 && 3 > 4", value: "false" }
+  - { level: 1, expr: "9 * 2 / 2", value: "9" }
+  - { level: 1, expr: "Math.max(3, 8)", value: "8" }
+  - { level: 1, expr: "Math.pow(2, 3)", value: "8.0" }
+  - { level: 1, expr: "Math.sqrt(16)", value: "4.0" }
+  - { level: 1, expr: "Math.abs(-12)", value: "12" }
+  - { level: 1, expr: "s.length()", value: "10" }
+  - { level: 1, expr: "s.charAt(0)", value: "V" }
+  - { level: 1, expr: "s.substring(0, 4)", value: "Valp" }
+  - { level: 1, expr: 's.indexOf("raiso")', value: "5" }
+  - { level: 1, expr: "s.toUpperCase()", value: "VALPARAISO" }
+  - { level: 1, expr: "v.length", value: "6" }
+  - { level: 1, expr: "v[1] + v[3]", value: "2" }
+  - { level: 2, expr: "v.size()", value: "6" }
+  - { level: 2, expr: "v.get(2)", value: "15" }
+  - { level: 2, expr: "v.indexOf(42)", value: "5" }
+  - { level: 2, expr: "v.indexOf(99)", value: "-1" }
+  - { level: 2, expr: "v.contains(7)", value: "false" }
+  - { level: 2, expr: "v.get(0) + v.get(5)", value: "46" }
+  - { level: 2, expr: "v", value: "[4, 8, 15, 16, 23, 42]" }
+  - { level: 2, expr: "Collections.max(v)", value: "42" }
+  - { level: 2, expr: "Collections.min(v)", value: "4" }
+  - { level: 2, expr: 'stock.get("pan")', value: "20" }
+  - { level: 2, expr: "stock.size()", value: "3" }
+  - { level: 2, expr: 'stock.containsKey("queso")', value: "true" }
+  - { level: 2, expr: 'stock.getOrDefault("te", 0)', value: "0" }
+  - { level: 2, expr: "stock.keySet()", value: "[leche, pan, queso]" }
+  - { level: 2, expr: "stock.values()", value: "[12, 20, 5]" }
+  - { level: 2, expr: "stock", value: "{leche=12, pan=20, queso=5}" }
+  - { level: 2, expr: 'String.join("-", stock.keySet())', value: "leche-pan-queso" }
+  - { level: 2, expr: 'v.get(1) * stock.get("queso")', value: "40" }
+  - { level: 2, expr: 'stock.get("leche") + v.get(3)', value: "28" }
+  - { level: 2, expr: "new ArrayList<>(stock.keySet()).get(1)", value: "pan" }
+  - { level: 2, expr: "pila.peek()", value: "z" }
+  - { level: 2, expr: "pila.size()", value: "2" }
+  - { level: 2, expr: "pila", value: "[z, x]" }
+  - { level: 3, expr: "a.sonido()", value: "MIAU!" }
+  - { level: 3, expr: "new Gato().sonido()", value: "Miau" }
+  - { level: 3, expr: "new Animal().sonido()", value: "..." }
+  - { level: 3, expr: "a instanceof Gato", value: "true" }
+  - { level: 3, expr: "o instanceof Integer", value: "false" }
+  - { level: 3, expr: "((String) o).length()", value: "5" }
+  - { level: 3, expr: "e.getMessage()", value: "dato malo" }
+  - { level: 3, expr: "new Exception().getMessage()", value: "null" }
+  - { level: 3, expr: 'new ArithmeticException("x").getMessage() + "!"', value: "x!" }
+  - { level: 3, expr: "Talla.M.ordinal()", value: "1" }
+  - { level: 3, expr: 'Talla.valueOf("L")', value: "L" }
+  - { level: 3, expr: "Talla.values().length", value: "3" }
+  - { level: 3, expr: "Talla.S.name() + Talla.M", value: "SM" }
+  - { level: 3, expr: 'Integer.parseInt("42") + 1', value: "43" }
+  - { level: 3, expr: 'Integer.parseInt("7") * 2', value: "14" }
+  - { level: 3, expr: 'Double.parseDouble("2.5") * 2', value: "5.0" }
+  - { level: 3, expr: 'Double.parseDouble("3")', value: "3.0" }
+  - { level: 3, expr: '"abc".compareTo("abd")', value: "-1" }
+  - { level: 3, expr: "resta.ap(10, 4)", value: "6" }
+  - { level: 3, expr: "resta.ap(2, 9)", value: "-7" }

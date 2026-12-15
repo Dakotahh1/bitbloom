@@ -11,6 +11,7 @@ import {
 import type { Diagnostic as CMDiagnostic } from '@codemirror/lint';
 import type { Text } from '@codemirror/state';
 import type { LangId } from '$lib/content/types';
+import { runtimeOf } from '$lib/languages/registry';
 import type { Diagnostic } from '$lib/runtimes/types';
 
 export const bitbloomTheme = EditorView.theme({
@@ -213,6 +214,132 @@ const PY_SNIPPETS: Completion[] = [
   snippetCompletion('input(${})', { label: 'input', detail: 'leer texto', type: 'function' }),
 ];
 
+const JAVA_SNIPPETS: Completion[] = [
+  snippetCompletion('public static void main(String[] args) {\n\t${}\n}', {
+    label: 'main',
+    detail: 'método principal',
+    type: 'function',
+  }),
+  snippetCompletion('System.out.println(${});', {
+    label: 'sout',
+    detail: 'mostrar con salto',
+    type: 'function',
+  }),
+  snippetCompletion('System.out.printf("${}%n");', {
+    label: 'printf',
+    detail: 'mostrar con formato',
+    type: 'function',
+  }),
+  snippetCompletion('Scanner ${sc} = new Scanner(System.in);', {
+    label: 'Scanner',
+    detail: 'leer datos',
+    type: 'class',
+  }),
+  snippetCompletion('for (int ${i} = 0; ${i} < ${n}; ${i}++) {\n\t${}\n}', {
+    label: 'for',
+    detail: 'ciclo',
+    type: 'keyword',
+  }),
+  snippetCompletion('for (${String} ${x} : ${lista}) {\n\t${}\n}', {
+    label: 'foreach',
+    detail: 'recorrer',
+    type: 'keyword',
+  }),
+  snippetCompletion('while (${condicion}) {\n\t${}\n}', { label: 'while', detail: 'ciclo', type: 'keyword' }),
+  snippetCompletion('if (${condicion}) {\n\t${}\n}', { label: 'if', detail: 'condición', type: 'keyword' }),
+  snippetCompletion('if (${condicion}) {\n\t${}\n} else {\n\t\n}', {
+    label: 'ifelse',
+    detail: 'if con else',
+    type: 'keyword',
+  }),
+  snippetCompletion('switch (${valor}) {\n\tcase ${1}:\n\t\t${}\n\t\tbreak;\n\tdefault:\n\t\tbreak;\n}', {
+    label: 'switch',
+    detail: 'selección',
+    type: 'keyword',
+  }),
+  snippetCompletion('try {\n\t${}\n} catch (${Exception} e) {\n\t\n}', {
+    label: 'try',
+    detail: 'atrapar excepción',
+    type: 'keyword',
+  }),
+  snippetCompletion('public class ${Nombre} {\n\t${}\n}', {
+    label: 'class',
+    detail: 'clase',
+    type: 'keyword',
+  }),
+  snippetCompletion('List<${String}> ${lista} = new ArrayList<>();', {
+    label: 'ArrayList',
+    detail: 'lista',
+    type: 'class',
+  }),
+  snippetCompletion('Map<${String}, ${Integer}> ${mapa} = new HashMap<>();', {
+    label: 'HashMap',
+    detail: 'mapa',
+    type: 'class',
+  }),
+];
+
+const JAVA_WORDS = [
+  'int',
+  'double',
+  'long',
+  'char',
+  'boolean',
+  'String',
+  'void',
+  'static',
+  'final',
+  'public',
+  'private',
+  'protected',
+  'return',
+  'break',
+  'continue',
+  'else',
+  'case',
+  'default',
+  'new',
+  'this',
+  'super',
+  'extends',
+  'implements',
+  'interface',
+  'abstract',
+  'throws',
+  'throw',
+  'catch',
+  'finally',
+  'null',
+  'true',
+  'false',
+  'import',
+  'Integer',
+  'Double',
+  'Math',
+  'List',
+  'Map',
+  'Set',
+  'TreeMap',
+  'HashSet',
+  'Arrays',
+  'Collections',
+  'BufferedReader',
+  'InputStreamReader',
+  'IOException',
+  'Exception',
+  'Override',
+  'toString',
+  'equals',
+  'length',
+  'charAt',
+  'substring',
+  'nextInt',
+  'nextLine',
+  'nextDouble',
+  'parseInt',
+  'parseDouble',
+].map((label) => ({ label, type: 'keyword' }));
+
 function source(snippets: Completion[], words: Completion[]) {
   return (ctx: CompletionContext): CompletionResult | null => {
     const word = ctx.matchBefore(/#?\w*/);
@@ -222,10 +349,13 @@ function source(snippets: Completion[], words: Completion[]) {
 }
 
 export function completions(lang: LangId) {
+  const rt = runtimeOf(lang);
   const override =
-    lang === 'c'
+    rt === 'c'
       ? [source(C_SNIPPETS, C_WORDS), completeAnyWord]
-      : [source(PY_SNIPPETS, []), completeAnyWord];
+      : rt === 'java'
+        ? [source(JAVA_SNIPPETS, JAVA_WORDS), completeAnyWord]
+        : [source(PY_SNIPPETS, []), completeAnyWord];
   return autocompletion({ override, icons: false, maxRenderedOptions: 30 });
 }
 

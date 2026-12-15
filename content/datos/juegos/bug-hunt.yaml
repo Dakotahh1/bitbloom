@@ -1,0 +1,301 @@
+# Caza el bug (Python para datos). `bugLine` es la línea (desde 1) con el error y `fix` la línea
+# corregida.
+# level: 1 arreglos de NumPy; 2 Series y DataFrames: elegir, filtrar y ordenar; 3 limpiar, agrupar
+# y combinar tablas.
+
+- level: 1
+  code: |
+    import numpy as np
+
+    notas = np.array([5.5, 6.0, 4.5])
+    promedio = notas.sum() / notas.size()
+    print(round(promedio, 1))
+  bugLine: 4
+  fix: "promedio = notas.sum() / notas.size"
+  explain: size es un dato del arreglo, no una función, así que va sin paréntesis.
+
+- level: 1
+  code: |
+    import numpy as np
+
+    a = np.array([3, 8, 1, 6])
+    mayores = a[a > 5]
+    print("Mayores que 5:", mayores)
+    print("Cuántos:", mayores.sum())
+  bugLine: 6
+  fix: 'print("Cuántos:", mayores.size)'
+  explain: sum suma los valores, 8 + 6. Para contar cuántos hay se usa size o len.
+
+- level: 1
+  code: |
+    import numpy as np
+
+    m = np.array([[1, 2, 3], [4, 5, 6]])
+    # Suma de cada fila
+    print(m.sum(axis=0))
+  bugLine: 5
+  fix: "print(m.sum(axis=1))"
+  explain: axis=0 deja un resultado por columna. Para uno por fila se usa axis=1.
+
+- level: 1
+  code: |
+    import numpy as np
+
+    original = np.array([10, 20, 30])
+    ajustado = original
+    ajustado[0] = 0
+    print("Original:", original[0])
+  bugLine: 4
+  fix: "ajustado = original.copy()"
+  explain: Asignar no copia. Las dos variables son el mismo arreglo, así que cambiar uno cambia el otro.
+
+- level: 1
+  code: |
+    import numpy as np
+
+    edades = np.array([17, 25, 33, 15, 41])
+    adultos = edades[edades >= 18 and edades < 40]
+    print(adultos)
+  bugLine: 4
+  fix: "adultos = edades[(edades >= 18) & (edades < 40)]"
+  explain: and no sirve con arreglos. Las condiciones se unen con &, cada una entre paréntesis.
+
+- level: 1
+  code: |
+    import numpy as np
+
+    datos = np.array([4.0, np.nan, 6.0])
+    print("Promedio:", datos.mean())
+  bugLine: 4
+  fix: 'print("Promedio:", np.nanmean(datos))'
+  explain: Con un NaN en los datos, mean da nan. nanmean promedia sin los valores faltantes.
+
+- level: 1
+  code: |
+    import numpy as np
+
+    # Suma de los números del 1 al 10
+    a = np.arange(1, 10)
+    print(a.sum())
+  bugLine: 4
+  fix: "a = np.arange(1, 11)"
+  explain: arange se detiene antes del final, así que arange(1, 10) llega hasta 9.
+
+- level: 1
+  code: |
+    import numpy as np
+
+    m = np.arange(6).reshape(2, 3)
+    print("Segunda columna:", m[1])
+  bugLine: 4
+  fix: 'print("Segunda columna:", m[:, 1])'
+  explain: m[1] es la segunda fila. Una columna se elige con [:, número].
+
+- level: 1
+  code: |
+    import numpy as np
+
+    ventas = np.array([100, 120, 90])
+    # Cuánto cambió cada mes respecto del anterior, en %
+    cambio = (ventas[1:] - ventas[:-1]) / ventas[1:] * 100
+    print(np.round(cambio, 1))
+  bugLine: 5
+  fix: "cambio = (ventas[1:] - ventas[:-1]) / ventas[:-1] * 100"
+  explain: Un cambio porcentual se mide respecto del valor anterior, que es ventas[:-1].
+
+- level: 2
+  code: |
+    import pandas as pd
+
+    df = pd.DataFrame({"nombre": ["Ana", "Beto", "Caro"], "nota": [5.5, 3.9, 6.2]})
+    aprobados = df[df["nota"] >= 4.0 and df["nota"] <= 7.0]
+    print(aprobados["nombre"].tolist())
+  bugLine: 4
+  fix: 'aprobados = df[(df["nota"] >= 4.0) & (df["nota"] <= 7.0)]'
+  explain: and no sirve con Series. Las condiciones se unen con &, cada una entre paréntesis.
+
+- level: 2
+  code: |
+    import pandas as pd
+
+    df = pd.DataFrame({"producto": ["pan", "queso", "leche"], "precio": [1200, 4590, 990]})
+    df.sort_values("precio", ascending=False)
+    print("Más caro:", df["producto"].iloc[0])
+  bugLine: 4
+  fix: 'df = df.sort_values("precio", ascending=False)'
+  explain: sort_values entrega una tabla nueva y no cambia df. Hay que guardar el resultado.
+
+- level: 2
+  code: |
+    import pandas as pd
+
+    df = pd.DataFrame({"nombre": ["Ana", "Beto", "Caro"], "nota": [3.5, 5.9, 6.2]})
+    aprobados = df[df["nota"] >= 4.0]
+    print("Primer aprobado:", aprobados.loc[0, "nombre"])
+  bugLine: 5
+  fix: 'print("Primer aprobado:", aprobados["nombre"].iloc[0])'
+  explain: Al filtrar, cada fila conserva su etiqueta, y la fila 0 no pasó el filtro. iloc cuenta posiciones.
+
+- level: 2
+  code: |
+    import pandas as pd
+
+    s = pd.Series([10, 20, 30, 40, 50])
+    print("Las tres primeras:", s.iloc[0:2].tolist())
+  bugLine: 4
+  fix: 'print("Las tres primeras:", s.iloc[0:3].tolist())'
+  explain: Un corte con iloc se detiene antes del final, así que [0:2] deja solo dos valores.
+
+- level: 2
+  code: |
+    import pandas as pd
+
+    df = pd.DataFrame({"nombre": ["Ana", "Beto"], "edad": [31, 25], "comuna": ["Viña", "Valpo"]})
+    print(df["nombre", "edad"])
+  bugLine: 4
+  fix: 'print(df[["nombre", "edad"]])'
+  explain: Para elegir varias columnas, sus nombres van en una lista, con doble corchete.
+
+- level: 2
+  code: |
+    import pandas as pd
+
+    df = pd.DataFrame({"comuna": ["Viña", "Valpo", "Viña"], "monto": [10, 20, 30]})
+    vina = df[df["comuna"] = "Viña"]
+    print(vina["monto"].sum())
+  bugLine: 4
+  fix: 'vina = df[df["comuna"] == "Viña"]'
+  explain: Un = asigna. Para comparar se usa ==.
+
+- level: 2
+  code: |
+    import pandas as pd
+
+    df = pd.DataFrame({"comuna": ["Viña", "Valpo", "Quilpué"], "habitantes": [334, 296, 151]})
+    grandes = df[df["habitantes"] > 300]
+    print("Comunas grandes:", len(grandes.columns))
+  bugLine: 5
+  fix: 'print("Comunas grandes:", len(grandes))'
+  explain: len(grandes.columns) cuenta las columnas. len(grandes) cuenta las filas.
+
+- level: 2
+  code: |
+    import pandas as pd
+
+    s = pd.Series([4, 7, 1], index=["x", "y", "z"])
+    print("Etiqueta del mayor:", s.max())
+  bugLine: 4
+  fix: 'print("Etiqueta del mayor:", s.idxmax())'
+  explain: max entrega el valor mayor. idxmax entrega su etiqueta.
+
+- level: 2
+  code: |
+    import pandas as pd
+
+    df = pd.DataFrame({"nombre": ["Ana", "Beto", "Caro"], "comuna": ["Viña", "Valpo", "Limache"]})
+    costa = df[df["comuna"].isin("Viña", "Valpo")]
+    print(costa["nombre"].tolist())
+  bugLine: 4
+  fix: 'costa = df[df["comuna"].isin(["Viña", "Valpo"])]'
+  explain: isin recibe una sola lista con todos los valores buscados.
+
+- level: 3
+  code: |
+    import pandas as pd
+
+    s = pd.Series([4.0, None, 6.0])
+    # Promedio, contando como 0 el valor que falta
+    s.fillna(0)
+    print(s.mean())
+  bugLine: 5
+  fix: "s = s.fillna(0)"
+  explain: fillna entrega una Series nueva y no cambia s. Sin guardarla, mean sigue dejando fuera el faltante.
+
+- level: 3
+  code: |
+    import pandas as pd
+
+    edades = pd.Series(["21", "35", "veinte"])
+    edades = pd.to_numeric(edades)
+    print(edades.mean())
+  bugLine: 4
+  fix: 'edades = pd.to_numeric(edades, errors="coerce")'
+  explain: Sin errors="coerce", el texto veinte detiene el programa. Con él, pasa a NaN.
+
+- level: 3
+  code: |
+    import pandas as pd
+
+    df = pd.DataFrame({"local": ["A", "B", "A"], "monto": [10, 5, 20]})
+    por_local = df.groupby("monto")["local"].sum()
+    print(por_local)
+  bugLine: 4
+  fix: 'por_local = df.groupby("local")["monto"].sum()'
+  explain: Se agrupa por la columna que define los grupos, el local, y se suma la de los valores.
+
+- level: 3
+  code: |
+    import pandas as pd
+
+    nombres = pd.Series(["Ana ", "ana", "Beto"])
+    limpios = nombres.str.lower()
+    print("Personas:", limpios.nunique())
+  bugLine: 4
+  fix: "limpios = nombres.str.strip().str.lower()"
+  explain: El espacio al final hace que "ana " y "ana" sean distintos. strip lo quita.
+
+- level: 3
+  code: |
+    import pandas as pd
+
+    a = pd.DataFrame({"id": [1, 2, 3], "nombre": ["Ana", "Beto", "Caro"]})
+    b = pd.DataFrame({"id": [1, 3], "nota": [6.0, 5.0]})
+    todos = a.merge(b, on="id")
+    print("Sin nota:", todos["nota"].isna().sum())
+  bugLine: 5
+  fix: 'todos = a.merge(b, on="id", how="left")'
+  explain: Sin how, merge deja fuera a quien no tiene nota, y nunca aparece un faltante. Con how="left" quedan todos los de a.
+
+- level: 3
+  code: |
+    import pandas as pd
+
+    marzo = pd.DataFrame({"venta": [10, 20]})
+    abril = pd.DataFrame({"venta": [30]})
+    todo = pd.concat(marzo, abril)
+    print(todo["venta"].sum())
+  bugLine: 5
+  fix: "todo = pd.concat([marzo, abril])"
+  explain: concat recibe las tablas dentro de una lista.
+
+- level: 3
+  code: |
+    import pandas as pd
+
+    df = pd.DataFrame({"rut": [11, 12, 11], "nombre": ["Ana", "Beto", "Ana"]})
+    unicos = df.drop_duplicates
+    print(len(unicos))
+  bugLine: 4
+  fix: "unicos = df.drop_duplicates()"
+  explain: Sin paréntesis no se llama al método, y unicos queda siendo la función misma.
+
+- level: 3
+  code: |
+    import pandas as pd
+
+    df = pd.DataFrame({"carrera": ["Inf", "Civil", "Inf"], "nota": [6.0, 5.0, 4.0]})
+    resumen = df.groupby("carrera")["nota"].agg(["mean", "count"])
+    print(resumen.loc["Inf", "promedio"])
+  bugLine: 5
+  fix: 'print(resumen.loc["Inf", "mean"])'
+  explain: Con una lista de funciones, las columnas se llaman como ellas, mean y count.
+
+- level: 3
+  code: |
+    import pandas as pd
+
+    df = pd.DataFrame({"local": ["A", "B", "A"], "monto": [10, None, 20]})
+    print("Filas con monto:", df["monto"].isna().sum())
+  bugLine: 4
+  fix: 'print("Filas con monto:", df["monto"].notna().sum())'
+  explain: isna cuenta los faltantes. Para contar los que sí tienen monto se usa notna.

@@ -3,6 +3,8 @@
   import Icon from '$lib/components/Icon.svelte';
   import type { RunOutcome } from '$lib/runtimes/types';
   import { buildTranscript } from './transcript';
+  import Output from './Output.svelte';
+  import { packagesNote, type PackagesStatus } from './packages-note';
 
   interface Props {
     outcome: RunOutcome | null;
@@ -18,6 +20,10 @@
     ongotoline?: (line: number) => void;
     /** Files the program started with, to tell which ones it created or changed. */
     inputFiles?: Record<string, string>;
+    /** Long lines scroll sideways instead of wrapping (worlds whose output is tables). */
+    tables?: boolean;
+    /** Libraries downloading or loading before the program starts. */
+    packages?: PackagesStatus | null;
   }
 
   let {
@@ -32,13 +38,19 @@
     onclear,
     ongotoline,
     inputFiles,
+    tables = false,
+    packages = null,
   }: Props = $props();
 
+  const finished = $derived(!!outcome && (outcome.status === 'ok' || outcome.status === 'runtime-error'));
   const written = $derived(
-    outcome && (outcome.status === 'ok' || outcome.status === 'runtime-error')
-      ? Object.entries(outcome.files ?? {}).filter(([name, text]) => inputFiles?.[name] !== text)
+    finished
+      ? Object.entries(outcome!.files ?? {}).filter(([name, text]) => inputFiles?.[name] !== text)
       : [],
   );
+  /** Charts go where the program showed them; images it saved go with the files it wrote. */
+  const charts = $derived(outcome?.figures.filter((f) => !f.name) ?? []);
+  const images = $derived(finished ? outcome!.figures.filter((f) => f.name) : []);
 
   let screen: HTMLDivElement;
   let lineInput: HTMLInputElement | undefined = $state();
@@ -46,7 +58,7 @@
   let showInput = $state(true);
 
   const segments = $derived(
-    outcome ? buildTranscript(outcome.stdout, outcome.echoes, waiting ? outcome.eofAt : -1) : [],
+    outcome ? buildTranscript(outcome.stdout, outcome.echoes, waiting ? outcome.eofAt : -1, charts) : [],
   );
 
   const statusText = $derived.by(() => {
@@ -106,7 +118,10 @@
 <div class="console">
   <div class="screen" bind:this={screen} role="log" aria-live="polite" aria-label="Salida del programa">
     {#if running && !outcome}
-      <pre class="out">{live}<span class="cursor"></span></pre>
+      {#if packages && !live}
+        <p class="note"><span class="spin" aria-hidden="true"></span> {packagesNote(packages)}</p>
+      {/if}
+      <Output segments={live ? [{ kind: 'out', text: live }] : []} cursor {tables} />
     {:else if outcome}
       {#if outcome.status === 'compile-error'}
         <div class="err-card">
@@ -122,8 +137,7 @@
           </ul>
         </div>
       {:else}
-        <pre class="out">{#each segments as s, i (i)}{#if s.kind === 'in'}<span class="echo">{s.text}</span
-              >{:else}{s.text}{/if}{/each}{#if running}<span class="cursor"></span>{/if}</pre>
+        <Output {segments} cursor={running} {tables} />
         {#if waiting}
           <form class="ask" onsubmit={submit}>
             <Icon name="caret-right" size={16} />
@@ -158,6 +172,22 @@
               </span>
             </summary>
             <pre>{text || '(vacío)'}</pre>
+          </details>
+        {/each}
+        {#each images as f (f.name)}
+          <details class="file" open>
+            <summary>
+              <Icon name="file-image" size={15} />
+              <span class="file-name">{f.name}</span>
+              <span class="file-tag">imagen creada</span>
+            </summary>
+            <img
+              class="file-img"
+              src={f.src}
+              width={f.width}
+              height={f.height}
+              alt="Imagen guardada en {f.name}"
+            />
           </details>
         {/each}
         {#if outcome.error && !waiting}
@@ -238,26 +268,31 @@
     white-space: pre-wrap;
     word-break: break-word;
   }
-  .echo {
-    color: var(--accent-text);
-    font-weight: 700;
+  .note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    color: var(--ink-3);
+    font: 600 var(--text-xs) / 1.4 var(--font-body);
+  }
+  .spin {
+    flex: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid var(--line);
+    border-top-color: var(--accent);
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
   }
   .stderr {
     color: var(--danger);
     margin-top: 6px;
-  }
-  .cursor {
-    display: inline-block;
-    width: 0.6em;
-    height: 1.1em;
-    vertical-align: text-bottom;
-    background: var(--accent);
-    animation: blink 1s steps(1) infinite;
-  }
-  @keyframes blink {
-    50% {
-      opacity: 0;
-    }
   }
   .empty {
     color: var(--ink-3);
@@ -446,6 +481,13 @@
     margin-left: auto;
     font-size: 0.75rem;
     color: var(--ink-3);
+  }
+  .file-img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-top: 1px solid var(--line);
+    background: #fff;
   }
   .file pre {
     margin: 0;

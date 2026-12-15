@@ -1,0 +1,365 @@
+# Predice la salida (Python para datos). `answer` es el índice (desde 0) de la opción correcta.
+# level: 1 arreglos de NumPy; 2 Series y DataFrames: elegir, filtrar y ordenar; 3 limpiar, agrupar
+# y combinar tablas.
+
+- level: 1
+  code: |
+    import numpy as np
+
+    a = np.array([3, 1, 4])
+    print(a * 2)
+  options: ["[6 2 8]", "[3 1 4 3 1 4]", "[3, 1, 4, 3, 1, 4]", "[9 1 16]"]
+  answer: 0
+  explain: Con un arreglo, * 2 multiplica cada elemento. Con la lista [3, 1, 4], * 2 la repetiría.
+
+- level: 1
+  code: |
+    import numpy as np
+
+    a = np.arange(2, 11, 3)
+    print(a)
+  options: ["[2 5 8]", "[2 5 8 11]", "[3 6 9]", "[2 3 4 5 6 7 8 9 10]"]
+  answer: 0
+  explain: arange(inicio, fin, paso) parte en 2, avanza de 3 en 3 y se detiene antes de 11.
+
+- level: 1
+  code: |
+    import numpy as np
+
+    m = np.array([[1, 2, 3], [4, 5, 6]])
+    print(m.shape, m[1, 2])
+  options: ["(2, 3) 6", "(3, 2) 6", "(2, 3) 5", "(3, 2) 2"]
+  answer: 0
+  explain: La forma es (filas, columnas). m[1, 2] es la fila 1 y la columna 2, contando desde 0.
+
+- level: 1
+  code: |
+    import numpy as np
+
+    notas = np.array([5.5, 3.8, 6.1, 4.0, 2.9])
+    print(notas[notas >= 4.0])
+  options: ["[5.5 6.1 4. ]", "[5.5 6.1]", "[3.8 2.9]", "[ True False  True  True False]"]
+  answer: 0
+  explain: La máscara elige los valores que cumplen la condición, y >= incluye el 4.0. NumPy muestra 4.0 como "4.".
+
+- level: 1
+  code: |
+    import numpy as np
+
+    a = np.array([10, 20, 30, 40])
+    b = a[1:3]
+    b[0] = 99
+    print(a)
+  options: ["[10 99 30 40]", "[10 20 30 40]", "[99 20 30 40]", "[10 99 99 40]"]
+  answer: 0
+  explain: Un corte no es una copia. b mira los mismos datos que a, así que cambiar b[0] cambia a[1]. Para una copia independiente se usa copy().
+
+- level: 1
+  code: |
+    import numpy as np
+
+    m = np.array([[1, 2], [3, 4]])
+    print(m.sum(axis=0))
+  options: ["[4 6]", "[3 7]", "10", "[1 2 3 4]"]
+  answer: 0
+  explain: Con axis=0 la suma baja por las filas y deja un resultado por columna, 1 + 3 y 2 + 4. Con axis=1 serían 3 y 7.
+
+- level: 1
+  code: |
+    import numpy as np
+
+    t = np.array([18, 25, 31, 22])
+    print(np.where(t > 24, "calor", "ok"))
+  options: ["['ok' 'calor' 'calor' 'ok']", "['calor' 'calor']", "['ok' 'ok' 'calor' 'ok']", "[False  True  True False]"]
+  answer: 0
+  explain: where elige, posición por posición, el segundo valor si la condición se cumple y el tercero si no. 25 y 31 superan 24.
+
+- level: 1
+  code: |
+    import numpy as np
+
+    a = np.array([1, 2.5, 4])
+    print(a)
+  options: ["[1.  2.5 4. ]", "[1 2.5 4]", "[1 2 4]", "[1, 2.5, 4]"]
+  answer: 0
+  explain: Un arreglo guarda un solo tipo de dato. Como hay un decimal, todos pasan a float, y NumPy muestra 1.0 como "1.".
+
+- level: 1
+  code: |
+    import numpy as np
+
+    a = np.array([4, 9, 2, 7])
+    print(a.argmax(), a.max())
+  options: ["1 9", "9 1", "3 9", "1 4"]
+  answer: 0
+  explain: argmax entrega la posición del máximo y max el máximo. El 9 está en la posición 1.
+
+- level: 1
+  code: |
+    import numpy as np
+
+    datos = np.array([2.0, np.nan, 4.0])
+    print(datos.mean(), np.nanmean(datos))
+  options: ["nan 3.0", "3.0 3.0", "2.0 3.0", "nan nan"]
+  answer: 0
+  explain: Cualquier cuenta con un NaN da NaN. nanmean deja fuera los valores faltantes.
+
+- level: 1
+  code: |
+    import numpy as np
+
+    a = np.zeros(3)
+    a[1] = 7
+    print(a)
+  options: ["[0. 7. 0.]", "[0 7 0]", "[7. 0. 0.]", "[0. 0. 0.]"]
+  answer: 0
+  explain: zeros crea un arreglo de decimales, por eso se muestran como "0." y "7.".
+
+- level: 1
+  code: |
+    import numpy as np
+
+    precios = np.array([[1000, 2000], [1500, 500]])
+    print(precios.sum(axis=1).max())
+  options: ["3000", "2500", "2000", "5000"]
+  answer: 0
+  explain: axis=1 suma cada fila, 3000 y 2000, y max se queda con la mayor.
+
+- level: 2
+  code: |
+    import pandas as pd
+
+    s = pd.Series([7, 3, 9], index=["a", "b", "c"])
+    print(s["b"], s.iloc[0])
+  options: ["3 7", "7 3", "3 3", "9 7"]
+  answer: 0
+  explain: s["b"] busca por etiqueta e iloc[0] por posición.
+
+- level: 2
+  code: |
+    import pandas as pd
+
+    df = pd.DataFrame({"nombre": ["Ana", "Beto", "Caro"], "nota": [5.5, 3.9, 6.2]})
+    print(df.shape)
+  options: ["(3, 2)", "(2, 3)", "6", "3"]
+  answer: 0
+  explain: shape entrega (filas, columnas). Hay tres personas y dos columnas.
+
+- level: 2
+  code: |
+    import pandas as pd
+
+    df = pd.DataFrame({"nombre": ["Ana", "Beto", "Caro", "Dani"], "nota": [5.5, 3.9, 6.2, 4.0]})
+    print(df[df["nota"] >= 4]["nombre"].tolist())
+  options: ["['Ana', 'Caro', 'Dani']", "['Ana', 'Caro']", "['Beto']", "[True, False, True, True]"]
+  answer: 0
+  explain: La máscara deja las filas con nota de 4 o más, y >= incluye el 4.0 de Dani.
+
+- level: 2
+  code: |
+    import pandas as pd
+
+    s = pd.Series([10, 20, 30, 40, 50])
+    print(s.loc[1:3].tolist(), s.iloc[1:3].tolist())
+  options: ["[20, 30, 40] [20, 30]", "[20, 30] [20, 30]", "[20, 30, 40] [20, 30, 40]", "[10, 20, 30] [20, 30]"]
+  answer: 0
+  explain: Un corte con loc usa etiquetas e incluye el final. Con iloc usa posiciones y se detiene antes, como un corte de lista.
+
+- level: 2
+  code: |
+    import pandas as pd
+
+    df = pd.DataFrame({"nombre": ["Ana", "Beto", "Caro"], "edad": [31, 25, 28]})
+    orden = df.sort_values("edad")
+    print(orden["nombre"].iloc[0], orden.index[0])
+  options: ["Beto 1", "Beto 0", "Ana 0", "Caro 2"]
+  answer: 0
+  explain: sort_values cambia el orden de las filas, pero cada una conserva su etiqueta. Beto era la fila 1.
+
+- level: 2
+  code: |
+    import pandas as pd
+
+    s = pd.Series([4, 8, 15, 16, 23, 42])
+    print(s[(s > 10) & (s < 20)].tolist())
+  options: ["[15, 16]", "[15, 16, 23, 42]", "[4, 8, 15, 16]", "[]"]
+  answer: 0
+  explain: Con & se tienen que cumplir las dos condiciones. Solo 15 y 16 están entre 10 y 20.
+
+- level: 2
+  code: |
+    import pandas as pd
+
+    comunas = pd.Series(["Viña", "Valpo", "Viña", "Quilpué", "Viña", "Valpo"])
+    conteo = comunas.value_counts()
+    print(conteo.index[0], conteo.iloc[0])
+  options: ["Viña 3", "Valpo 2", "Viña 1", "3 Viña"]
+  answer: 0
+  explain: value_counts ordena de la más frecuente a la menos. Las comunas quedan en el índice y las cantidades en los valores.
+
+- level: 2
+  code: |
+    import pandas as pd
+
+    df = pd.DataFrame({"a": [1, 2, 3], "b": [4, 5, 6]})
+    print(df.loc[2, "b"], df.iloc[0, 1])
+  options: ["6 4", "3 4", "6 2", "5 4"]
+  answer: 0
+  explain: loc[2, "b"] es la fila con etiqueta 2 en la columna b. iloc[0, 1] es la primera fila y la segunda columna, que también es b.
+
+- level: 2
+  code: |
+    import pandas as pd
+
+    df = pd.DataFrame({"producto": ["pan", "leche", "queso", "jugo"], "precio": [1200, 990, 4590, 1490]})
+    print(df.nlargest(2, "precio")["producto"].tolist())
+  options: ["['queso', 'jugo']", "['leche', 'pan']", "['pan', 'leche']", "['queso', 'pan']"]
+  answer: 0
+  explain: nlargest(2, "precio") deja las dos filas de precio más alto, de mayor a menor.
+
+- level: 2
+  code: |
+    import pandas as pd
+
+    s = pd.Series([3, 8, 5, 10])
+    print(s.between(5, 10).sum())
+  options: ["3", "2", "23", "4"]
+  answer: 0
+  explain: between incluye los dos extremos, así que cuentan 8, 5 y 10. Sumar la máscara cuenta los True.
+
+- level: 2
+  code: |
+    import pandas as pd
+
+    df = pd.DataFrame({"x": [5, 2, 9], "y": ["b", "a", "c"]})
+    df.sort_values("x")
+    print(df["y"].tolist())
+  options: ["['b', 'a', 'c']", "['a', 'b', 'c']", "['c', 'b', 'a']", "['a', 'c', 'b']"]
+  answer: 0
+  explain: sort_values entrega una tabla nueva y no cambia df. Para guardar el orden hay que asignarla, df = df.sort_values("x").
+
+- level: 3
+  code: |
+    import pandas as pd
+
+    s = pd.Series([4, None, 6, None])
+    print(s.isna().sum(), s.mean())
+  options: ["2 5.0", "2 2.5", "2 nan", "0 5.0"]
+  answer: 0
+  explain: Hay dos valores faltantes, y mean los deja fuera. El promedio es el de 4 y 6.
+
+- level: 3
+  code: |
+    import pandas as pd
+
+    s = pd.Series([1, None, 3])
+    print(s.fillna(0).tolist())
+  options: ["[1.0, 0.0, 3.0]", "[1, 0, 3]", "[1.0, 3.0]", "[1.0, nan, 3.0]"]
+  answer: 0
+  explain: Una columna con NaN es de decimales, y lo sigue siendo después de rellenarla.
+
+- level: 3
+  code: |
+    import pandas as pd
+
+    edades = pd.Series(["21", "veinte", "35"])
+    print(pd.to_numeric(edades, errors="coerce").tolist())
+  options: ["[21.0, nan, 35.0]", "[21, 35]", "[21.0, 20.0, 35.0]", "['21', 'veinte', '35']"]
+  answer: 0
+  explain: Con errors="coerce", lo que no se puede leer como número pasa a NaN, y por eso la columna queda con decimales.
+
+- level: 3
+  code: |
+    import pandas as pd
+
+    nombres = pd.Series([" Ana", "ana ", "ANA", "Beto"])
+    print(nombres.str.strip().str.title().nunique())
+  options: ["2", "4", "3", "1"]
+  answer: 0
+  explain: Sin espacios y con la misma mayúscula, las tres formas de escribir Ana quedan iguales. Quedan Ana y Beto.
+
+- level: 3
+  code: |
+    import pandas as pd
+
+    df = pd.DataFrame({"rut": [1, 2, 2, 3, 3, 3]})
+    print(df.duplicated().sum(), len(df.drop_duplicates()))
+  options: ["3 3", "2 4", "5 3", "3 6"]
+  answer: 0
+  explain: duplicated marca cada fila que repite una anterior, y hay tres. drop_duplicates deja una de cada una.
+
+- level: 3
+  code: |
+    import pandas as pd
+
+    ventas = pd.DataFrame({"local": ["A", "B", "A", "B", "A"], "monto": [10, 20, 30, 5, 15]})
+    print(ventas.groupby("local")["monto"].sum().tolist())
+  options: ["[55, 25]", "[3, 2]", "[30, 20]", "[10, 20]"]
+  answer: 0
+  explain: sum suma los montos de cada local, y los grupos quedan en orden alfabético. Con size se contarían las filas, y con max quedaría el mayor de cada uno.
+
+- level: 3
+  code: |
+    import pandas as pd
+
+    df = pd.DataFrame({"carrera": ["Inf", "Civil", "Inf", "Inf"], "nota": [6.0, 5.0, 4.0, 5.0]})
+    grupos = df.groupby("carrera")
+    print(grupos.size()["Inf"], grupos["nota"].mean()["Inf"])
+  options: ["3 5.0", "3 15.0", "1 6.0", "4 5.0"]
+  answer: 0
+  explain: Inf tiene tres filas, y el promedio de 6.0, 4.0 y 5.0 es 5.0.
+
+- level: 3
+  code: |
+    import pandas as pd
+
+    a = pd.DataFrame({"id": [1, 2, 3], "nombre": ["Ana", "Beto", "Caro"]})
+    b = pd.DataFrame({"id": [2, 3, 4], "nota": [5.0, 6.1, 4.2]})
+    print(len(a.merge(b, on="id")), len(a.merge(b, on="id", how="outer")))
+  options: ["2 4", "3 3", "2 3", "3 4"]
+  answer: 0
+  explain: Sin how, merge deja solo los id que están en las dos tablas, 2 y 3. Con how="outer" deja todos, del 1 al 4.
+
+- level: 3
+  code: |
+    import pandas as pd
+
+    a = pd.DataFrame({"id": [1, 2, 3], "nombre": ["Ana", "Beto", "Caro"]})
+    b = pd.DataFrame({"id": [2, 3], "nota": [5.0, 6.1]})
+    juntas = a.merge(b, on="id", how="left")
+    print(juntas["nota"].isna().sum())
+  options: ["1", "0", "2", "3"]
+  answer: 0
+  explain: Con how="left" quedan todas las filas de a. Ana no tiene nota en b, así que la suya queda en NaN.
+
+- level: 3
+  code: |
+    import pandas as pd
+
+    marzo = pd.DataFrame({"x": [1, 2]})
+    abril = pd.DataFrame({"x": [3, 4]})
+    print(pd.concat([marzo, abril]).index.tolist())
+  options: ["[0, 1, 0, 1]", "[0, 1, 2, 3]", "[1, 2, 3, 4]", "[0, 1]"]
+  answer: 0
+  explain: concat mantiene el índice de cada tabla, así que se repite. Con ignore_index=True se numeraría de nuevo.
+
+- level: 3
+  code: |
+    import pandas as pd
+
+    df = pd.DataFrame({"local": ["A", "A", "B"], "dia": ["lun", "mar", "lun"], "monto": [5, 7, 4]})
+    tabla = pd.pivot_table(df, values="monto", index="local", columns="dia", aggfunc="sum", fill_value=0)
+    print(tabla.loc["B", "mar"], tabla.loc["A", "lun"])
+  options: ["0 5", "nan 5", "4 5", "0 7"]
+  answer: 0
+  explain: B no vendió el martes y fill_value=0 rellena esa celda con 0. El lunes, A vendió 5.
+
+- level: 3
+  code: |
+    import pandas as pd
+
+    df = pd.DataFrame({"jornada": ["día", "noche", "día", "día"], "aprobo": ["sí", "no", "no", "sí"]})
+    print(pd.crosstab(df["jornada"], df["aprobo"]).loc["día", "sí"])
+  options: ["2", "1", "3", "4"]
+  answer: 0
+  explain: crosstab cuenta las filas de cada combinación. Hay dos personas de día que aprobaron.

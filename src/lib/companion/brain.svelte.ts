@@ -5,6 +5,7 @@
 // the daily goal, a record, the end of a challenge). Help about an error waits as a light
 // bulb on Pip until you ask for it, and small talk only happens if you choose a chatty Pip.
 // While a game or a timed challenge is being played, those lines wait until it ends.
+import type { LangId } from '$lib/content/types';
 import { on } from '$lib/events';
 import { settings } from '$lib/state/settings.svelte';
 import { progress, today } from '$lib/state/progress.svelte';
@@ -315,7 +316,8 @@ export function initBrain() {
       lastErrorKind = e.errorKind ?? null;
       if (fails === 3) return keepTip(P.MANY_FAILS, {});
       if (fails === 6) return keepTip(P.VERY_MANY_FAILS, {}, 'sad');
-      if (e.errorKind === 'format') keepTip(P.FORMAT, {});
+      if (e.errorKind === 'restriction') keepTip(P.RESTRICTION, {});
+      else if (e.errorKind === 'format') keepTip(P.FORMAT, {});
       else if (e.errorKind === 'timeout') keepTip(P.TIMEOUT, {});
       else if (e.errorKind === 'wrong') keepTip(P.WRONG, {});
       else if (e.errorKind === 'runtime' && e.detail)
@@ -421,7 +423,7 @@ export function initBrain() {
     if (currentExercise && nav.worlds[nav.lang].section === 'practicar') {
       const [lang, ...rest] = currentExercise.split(':');
       const id = rest.join(':');
-      const rec = progress.langs[lang as 'c' | 'python']?.exercises[id];
+      const rec = progress.langs[lang as LangId]?.exercises[id];
       const mins = (now - exerciseOpenedAt) / 60000;
       if (rec?.status !== 'resuelto' && idle < 2 * 60 * 1000) {
         if (

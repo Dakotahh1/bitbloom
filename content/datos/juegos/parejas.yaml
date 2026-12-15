@@ -1,0 +1,94 @@
+# Parejas (Python para datos). `value` es lo que muestra print(expr); el verificador lo comprueba.
+# Dentro de un nivel no se repiten valores ni expresiones, para que cada tablero tenga una sola
+# solución. `contexto` es el código que usan las expresiones de un nivel; el juego lo muestra sobre
+# el tablero.
+# level: 1 arreglos de NumPy; 2 Series y DataFrames: elegir, filtrar y ordenar; 3 limpiar, agrupar
+# y combinar tablas.
+
+contexto:
+  1: |
+    import numpy as np
+
+    a = np.array([4, 1, 3, 2])
+    m = np.array([[1, 2, 3], [4, 5, 6]])
+  2: |
+    import pandas as pd
+
+    s = pd.Series([30, 10, 20], index=["a", "b", "c"])
+    df = pd.DataFrame({
+        "nombre": ["Ana", "Beto", "Caro", "Dani"],
+        "nota": [5.5, 3.9, 6.2, 4.8],
+        "comuna": ["Viña", "Valpo", "Viña", "Quilpué"],
+    })
+  3: |
+    import pandas as pd
+
+    v = pd.DataFrame({
+        "local": ["A", "B", "A", "C", "B", "A"],
+        "monto": [10, 20, 30, None, 5, 15],
+    })
+    p = pd.DataFrame({"local": ["A", "B", "D"], "ciudad": ["Viña", "Valpo", "Quilpué"]})
+
+parejas:
+  - { level: 1, expr: "a.sum()", value: "10" }
+  - { level: 1, expr: "a.mean()", value: "2.5" }
+  - { level: 1, expr: "a.argmax()", value: "0" }
+  - { level: 1, expr: "a.argmin()", value: "1" }
+  - { level: 1, expr: "a.max()", value: "4" }
+  - { level: 1, expr: "m.shape", value: "(2, 3)" }
+  - { level: 1, expr: "m[:, 1:].shape", value: "(2, 2)" }
+  - { level: 1, expr: "m.ndim", value: "2" }
+  - { level: 1, expr: "m.size", value: "6" }
+  - { level: 1, expr: "m.sum()", value: "21" }
+  - { level: 1, expr: "m.mean()", value: "3.5" }
+  - { level: 1, expr: "m[1]", value: "[4 5 6]" }
+  - { level: 1, expr: "m[:, 0]", value: "[1 4]" }
+  - { level: 1, expr: "m[1, :2]", value: "[4 5]" }
+  - { level: 1, expr: "m.sum(axis=0)", value: "[5 7 9]" }
+  - { level: 1, expr: "a[1:3]", value: "[1 3]" }
+  - { level: 1, expr: "a[::-1]", value: "[2 3 1 4]" }
+  - { level: 1, expr: "a[a > 2]", value: "[4 3]" }
+  - { level: 1, expr: "np.sort(a)", value: "[1 2 3 4]" }
+  - { level: 1, expr: "np.where(a > 2, a, 0)", value: "[4 0 3 0]" }
+
+  - { level: 2, expr: 's["b"]', value: "10" }
+  - { level: 2, expr: "s.iloc[0]", value: "30" }
+  - { level: 2, expr: "s.idxmax()", value: "a" }
+  - { level: 2, expr: "s.idxmin()", value: "b" }
+  - { level: 2, expr: "s.sum()", value: "60" }
+  - { level: 2, expr: "s.sort_values().index.tolist()", value: "['b', 'c', 'a']" }
+  - { level: 2, expr: "s[s > 15].tolist()", value: "[30, 20]" }
+  - { level: 2, expr: "df.shape", value: "(4, 3)" }
+  - { level: 2, expr: "len(df)", value: "4" }
+  - { level: 2, expr: 'df.loc[2, "nombre"]', value: "Caro" }
+  - { level: 2, expr: "df.iloc[1, 1]", value: "3.9" }
+  - { level: 2, expr: 'df["nota"].max()', value: "6.2" }
+  - { level: 2, expr: 'df["comuna"].nunique()', value: "3" }
+  - { level: 2, expr: 'df["comuna"].value_counts()["Viña"]', value: "2" }
+  - { level: 2, expr: 'df["nota"].between(4, 5).sum()', value: "1" }
+  - { level: 2, expr: 'df[df["nota"] >= 5]["nombre"].tolist()', value: "['Ana', 'Caro']" }
+  - { level: 2, expr: 'df.sort_values("nota")["nombre"].iloc[0]', value: "Beto" }
+  - { level: 2, expr: 'df.nsmallest(2, "nota")["nombre"].tolist()', value: "['Beto', 'Dani']" }
+  - { level: 2, expr: "list(df.columns)", value: "['nombre', 'nota', 'comuna']" }
+  - { level: 2, expr: 'df.loc[df["comuna"] == "Viña", "nota"].mean()', value: "5.85" }
+
+  - { level: 3, expr: 'v["monto"].isna().sum()', value: "1" }
+  - { level: 3, expr: 'v["monto"].count()', value: "5" }
+  - { level: 3, expr: 'v["monto"].sum()', value: "80.0" }
+  - { level: 3, expr: 'v["monto"].mean()', value: "16.0" }
+  - { level: 3, expr: 'v["monto"].fillna(0).min()', value: "0.0" }
+  - { level: 3, expr: 'v["monto"].fillna(v["monto"].mean()).sum()', value: "96.0" }
+  - { level: 3, expr: 'v["local"].nunique()', value: "3" }
+  - { level: 3, expr: 'v.dropna()["local"].tolist()', value: "['A', 'B', 'A', 'B', 'A']" }
+  - { level: 3, expr: 'v.sort_values("monto")["local"].iloc[0]', value: "B" }
+  - { level: 3, expr: 'v.groupby("local").size().tolist()', value: "[3, 2, 1]" }
+  - { level: 3, expr: 'v.groupby("local")["monto"].sum().tolist()', value: "[55.0, 25.0, 0.0]" }
+  - { level: 3, expr: 'v.groupby("local")["monto"].count()["C"]', value: "0" }
+  - { level: 3, expr: 'v.groupby("local")["monto"].max()["B"]', value: "20.0" }
+  - { level: 3, expr: 'v.groupby("local")["monto"].mean()["B"]', value: "12.5" }
+  - { level: 3, expr: 'v.groupby("local")["monto"].sum().idxmax()', value: "A" }
+  - { level: 3, expr: 'len(v.merge(p, on="local", how="left"))', value: "6" }
+  - { level: 3, expr: 'len(v.merge(p, on="local", how="outer"))', value: "7" }
+  - { level: 3, expr: "len(pd.concat([v, v]))", value: "12" }
+  - { level: 3, expr: 'p["local"].isin(v["local"]).sum()', value: "2" }
+  - { level: 3, expr: 'p["ciudad"].str.upper().tolist()', value: "['VIÑA', 'VALPO', 'QUILPUÉ']" }

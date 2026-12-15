@@ -1,0 +1,66 @@
+# Teclado veloz (Python para datos). La sangría se completa sola al presionar Enter.
+# level: 1 arreglos de NumPy; 2 Series y DataFrames: elegir, filtrar y ordenar; 3 limpiar, agrupar
+# y combinar tablas.
+
+- level: 1
+  code: |
+    import numpy as np
+    notas = np.array([5.5, 6.1, 4.8])
+    print(notas.mean())
+
+- level: 1
+  code: |
+    aprobadas = notas[notas >= 4.0]
+    print(len(aprobadas), aprobadas.max())
+
+- level: 1
+  code: |
+    m = np.arange(6).reshape(2, 3)
+    print(m.sum(axis=0))
+    print(m[:, 1])
+
+- level: 1
+  code: |
+    precios = np.where(precios > 5000, precios * 0.9, precios)
+    print(np.round(precios))
+
+- level: 2
+  code: |
+    import pandas as pd
+    df = pd.read_csv("ventas.csv")
+    print(df.head())
+
+- level: 2
+  code: |
+    caros = df[df["precio"] > 3000]
+    print(caros.sort_values("precio", ascending=False))
+
+- level: 2
+  code: |
+    fila = df["unidades"].idxmax()
+    print(df.loc[fila, "producto"])
+
+- level: 2
+  code: |
+    centro = df.loc[df["local"] == "Centro", ["producto", "unidades"]]
+    print(centro)
+
+- level: 3
+  code: |
+    df["edad"] = pd.to_numeric(df["edad"], errors="coerce")
+    df = df.dropna(subset=["edad"])
+
+- level: 3
+  code: |
+    por_local = df.groupby("local")["total"].sum()
+    print(por_local.sort_values(ascending=False))
+
+- level: 3
+  code: |
+    tabla = ventas.merge(productos, on="codigo", how="left")
+    print(tabla["nombre"].isna().sum())
+
+- level: 3
+  code: |
+    df["comuna"] = df["comuna"].str.strip().str.title()
+    print(df["comuna"].value_counts())

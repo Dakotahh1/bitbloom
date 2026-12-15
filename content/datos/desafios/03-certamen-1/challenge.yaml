@@ -1,0 +1,6 @@
+title: "Certamen 1"
+description: "NumPy y pandas: arreglos de dos dimensiones, limpieza, filtros y orden. Tres preguntas con el formato de un certamen, sin agrupar ni combinar tablas."
+module: pandas
+kind: certamen
+timeLimit: 90
+difficulty: dificil

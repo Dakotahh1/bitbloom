@@ -105,8 +105,8 @@
     #include <string.h>
 
     int main(void) {
-        char clave[20] = "pucv";
-        char intento[20] = "pucv";
+        char clave[20] = "bitbloom";
+        char intento[20] = "bitbloom";
         if (clave == intento) {
             printf("Correcta\n");
         } else {

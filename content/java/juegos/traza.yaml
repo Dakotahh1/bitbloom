@@ -1,0 +1,556 @@
+# Traza (Java). Se sigue el programa y se escribe lo que imprime, que debe caber en una línea.
+# `output` es esa salida; el verificador ejecuta cada programa y la compara.
+# level: 1 tipos, decisiones, ciclos y arreglos; 2 clases, objetos y colecciones;
+# 3 herencia, interfaces y excepciones.
+
+- level: 1
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            int a = 5, b = 3;
+            a = a + b;
+            b = a - b;
+            a = a - b;
+            System.out.println(a + " " + b);
+        }
+    }
+  output: "3 5"
+  explain: Es un intercambio sin variable auxiliar. a pasa a 8, b a 5 y después a queda en 3.
+
+- level: 1
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            int x = 17;
+            int y = x / 5 + x % 5;
+            System.out.println(y);
+        }
+    }
+  output: "5"
+  explain: 17 / 5 da 3 entre enteros y 17 % 5 da 2.
+
+- level: 1
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            int s = 0;
+            for (int i = 1; i <= 4; i++) {
+                s += i * i;
+            }
+            System.out.println(s);
+        }
+    }
+  output: "30"
+  explain: Suma los cuadrados 1 + 4 + 9 + 16.
+
+- level: 1
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            String r = "";
+            for (int i = 3; i > 0; i--) {
+                r += i;
+            }
+            System.out.println(r + 0);
+        }
+    }
+  output: "3210"
+  explain: Cada vuelta pega el número al final del texto, de 3 a 1. Al final se pega el 0, también como texto.
+
+- level: 1
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            int[] v = {2, 4, 6, 8};
+            int s = 0;
+            for (int i = 0; i < v.length; i += 2) {
+                s += v[i];
+            }
+            System.out.println(s);
+        }
+    }
+  output: "8"
+  explain: i toma 0 y 2, así que solo suma v[0] y v[2], que son 2 y 6.
+
+- level: 1
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            int n = 100;
+            int pasos = 0;
+            while (n > 1) {
+                n /= 2;
+                pasos++;
+            }
+            System.out.println(pasos + " " + n);
+        }
+    }
+  output: "6 1"
+  explain: n pasa por 50, 25, 12, 6, 3 y 1. Son 6 divisiones, todas enteras.
+
+- level: 1
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            String s = "Java";
+            System.out.println(s.length() + s.charAt(1));
+        }
+    }
+  output: "101"
+  explain: Un int más un char es una suma de números. El código de la 'a' es 97, y 4 + 97 da 101.
+
+- level: 1
+  code: |
+    public class Main {
+        static int f(int n) {
+            if (n == 0) {
+                return 0;
+            }
+            return n + f(n - 1);
+        }
+
+        public static void main(String[] args) {
+            System.out.println(f(4));
+        }
+    }
+  output: "10"
+  explain: f suma de n hasta 0 con recursión. 4 + 3 + 2 + 1 + 0 es 10.
+
+- level: 1
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            int c = 0;
+            for (int i = 0; i < 4; i++) {
+                for (int j = 0; j < i; j++) {
+                    c++;
+                }
+            }
+            System.out.println(c);
+        }
+    }
+  output: "6"
+  explain: El ciclo de adentro da i vueltas, así que se cuentan 0 + 1 + 2 + 3.
+
+- level: 1
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            String s = "programa";
+            System.out.println(s.substring(3) + s.length());
+        }
+    }
+  output: "grama8"
+  explain: substring(3) toma desde la posición 3 hasta el final. Después se pega el largo, 8.
+
+- level: 2
+  code: |
+    class Caja {
+        int v;
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Caja a = new Caja();
+            a.v = 1;
+            Caja b = a;
+            b.v = 5;
+            Caja c = new Caja();
+            c.v = a.v + b.v;
+            System.out.println(a.v + " " + c.v);
+        }
+    }
+  output: "5 10"
+  explain: a y b son la misma caja, así que a.v también vale 5. c es otra caja, con 5 + 5.
+
+- level: 2
+  code: |
+    class Ficha {
+        static int total = 0;
+        int numero;
+
+        Ficha() {
+            total++;
+            numero = total;
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Ficha x = new Ficha();
+            Ficha y = new Ficha();
+            Ficha z = new Ficha();
+            System.out.println(x.numero + " " + z.numero + " " + Ficha.total);
+        }
+    }
+  output: "1 3 3"
+  explain: total es uno solo para la clase y numero es de cada ficha. Cada ficha guarda cuánto valía total cuando se creó.
+
+- level: 2
+  code: |
+    import java.util.ArrayList;
+
+    public class Main {
+        public static void main(String[] args) {
+            ArrayList<Integer> l = new ArrayList<>();
+            l.add(1);
+            l.add(2);
+            l.add(3);
+            l.add(1, 9);
+            l.remove(Integer.valueOf(2));
+            l.set(0, 7);
+            System.out.println(l);
+        }
+    }
+  output: "[7, 9, 3]"
+  explain: add(1, 9) deja [1, 9, 2, 3], quitar el valor 2 deja [1, 9, 3] y set(0, 7) cambia el primero.
+
+- level: 2
+  code: |
+    import java.util.TreeMap;
+
+    public class Main {
+        public static void main(String[] args) {
+            TreeMap<String, Integer> m = new TreeMap<>();
+            m.put("c", 3);
+            m.put("a", 1);
+            m.put("b", 2);
+            m.put("a", 4);
+            System.out.println(m);
+        }
+    }
+  output: "{a=4, b=2, c=3}"
+  explain: El segundo put con "a" reemplaza su valor, y TreeMap muestra las claves en orden.
+
+- level: 2
+  code: |
+    import java.util.ArrayDeque;
+
+    public class Main {
+        public static void main(String[] args) {
+            ArrayDeque<Integer> pila = new ArrayDeque<>();
+            for (int i = 1; i <= 4; i++) {
+                pila.push(i * 10);
+            }
+            pila.pop();
+            System.out.println(pila.peek() + pila.size());
+        }
+    }
+  output: "33"
+  explain: pop saca el 40, el último que entró. peek mira el 30 y quedan 3 elementos; 30 + 3 es una suma, no una concatenación.
+
+- level: 2
+  code: |
+    import java.util.TreeSet;
+
+    public class Main {
+        public static void main(String[] args) {
+            String[] frutas = {"uva", "kiwi", "uva", "higo"};
+            TreeSet<String> s = new TreeSet<>();
+            for (String f : frutas) {
+                s.add(f);
+            }
+            System.out.println(s.first() + " " + s.size());
+        }
+    }
+  output: "higo 3"
+  explain: El conjunto descarta la segunda "uva" y queda ordenado, así que el primero es "higo".
+
+- level: 2
+  code: |
+    class Termometro {
+        private int grados;
+
+        void setGrados(int g) {
+            if (g >= -50 && g <= 60) {
+                grados = g;
+            }
+        }
+
+        int getGrados() {
+            return grados;
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Termometro t = new Termometro();
+            t.setGrados(25);
+            t.setGrados(99);
+            System.out.println(t.getGrados());
+        }
+    }
+  output: "25"
+  explain: El setter rechaza 99 porque está fuera del rango, así que el atributo sigue en 25.
+
+- level: 2
+  code: |
+    import java.util.ArrayList;
+    import java.util.Comparator;
+
+    public class Main {
+        public static void main(String[] args) {
+            ArrayList<String> l = new ArrayList<>();
+            l.add("pera");
+            l.add("uva");
+            l.add("manzana");
+            l.sort(Comparator.comparing(String::length));
+            System.out.println(l);
+        }
+    }
+  output: "[uva, pera, manzana]"
+  explain: Comparator.comparing(String::length) ordena por largo, de la palabra más corta a la más larga.
+
+- level: 2
+  code: |
+    import java.util.TreeMap;
+
+    public class Main {
+        public static void main(String[] args) {
+            String s = "banana";
+            TreeMap<Character, Integer> m = new TreeMap<>();
+            for (int i = 0; i < s.length(); i++) {
+                char c = s.charAt(i);
+                m.put(c, m.getOrDefault(c, 0) + 1);
+            }
+            System.out.println(m);
+        }
+    }
+  output: "{a=3, b=1, n=2}"
+  explain: Cuenta cada letra; getOrDefault parte en 0 la primera vez. TreeMap ordena las letras.
+
+- level: 3
+  code: |
+    class A {
+        int v() {
+            return 1;
+        }
+    }
+
+    class B extends A {
+        @Override
+        int v() {
+            return 2;
+        }
+    }
+
+    class C extends B {
+        @Override
+        int v() {
+            return super.v() * 10;
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            A[] xs = {new A(), new B(), new C()};
+            int s = 0;
+            for (A x : xs) {
+                s += x.v();
+            }
+            System.out.println(s);
+        }
+    }
+  output: "23"
+  explain: Cada objeto usa su propia versión de v. La de C llama a la de B, que da 2, y la multiplica por 10. 1 + 2 + 20 es 23.
+
+- level: 3
+  code: |
+    class A {
+        A() {
+            System.out.print("A");
+        }
+    }
+
+    class B extends A {
+        B() {
+            System.out.print("B");
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            new B();
+            new A();
+            System.out.println();
+        }
+    }
+  output: "ABA"
+  explain: Crear un B llama primero al constructor de A, que muestra la A, y después muestra la B. Crear un A muestra solo la A.
+
+- level: 3
+  code: |
+    public class Main {
+        static int f(String s) {
+            try {
+                return Integer.parseInt(s);
+            } catch (NumberFormatException e) {
+                return -1;
+            } finally {
+                System.out.print("F");
+            }
+        }
+
+        public static void main(String[] args) {
+            System.out.println(f("7") + f("x"));
+        }
+    }
+  output: "FF6"
+  explain: Las dos llamadas se ejecutan antes de println, y cada finally muestra una F. Después se suman 7 y -1.
+
+- level: 3
+  code: |
+    public class Main {
+        static void c() {
+            throw new IllegalStateException("c");
+        }
+
+        static void b() {
+            try {
+                c();
+            } finally {
+                System.out.print("b");
+            }
+        }
+
+        public static void main(String[] args) {
+            try {
+                b();
+            } catch (IllegalStateException e) {
+                System.out.print(e.getMessage());
+            }
+            System.out.println("!");
+        }
+    }
+  output: "bc!"
+  explain: La excepción de c pasa por b, que no la atrapa pero ejecuta su finally, y llega al catch de main.
+
+- level: 3
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            Object[] cosas = {1, "dos", 3.0, 'c', "cinco"};
+            int textos = 0;
+            int enteros = 0;
+            for (Object o : cosas) {
+                if (o instanceof String) {
+                    textos++;
+                } else if (o instanceof Integer) {
+                    enteros++;
+                }
+            }
+            System.out.println(textos + " " + enteros);
+        }
+    }
+  output: "2 1"
+  explain: Solo "dos" y "cinco" son String, y solo el 1 es Integer. 3.0 es un Double y 'c' un Character.
+
+- level: 3
+  code: |
+    interface Op {
+        int ap(int x);
+
+        default Op luego(Op otra) {
+            return x -> otra.ap(ap(x));
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Op doble = x -> x * 2;
+            Op mas3 = x -> x + 3;
+            System.out.println(doble.luego(mas3).ap(5) + " " + mas3.luego(doble).ap(5));
+        }
+    }
+  output: "13 16"
+  explain: luego aplica primero la operación propia y después la otra. 5 * 2 + 3 es 13, y (5 + 3) * 2 es 16.
+
+- level: 3
+  code: |
+    enum Moneda {
+        PESO(1), DOLAR(950), EURO(1020);
+
+        final int valor;
+
+        Moneda(int valor) {
+            this.valor = valor;
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            int total = 0;
+            for (Moneda m : Moneda.values()) {
+                total += m.valor;
+            }
+            System.out.println(total + " " + Moneda.EURO.ordinal());
+        }
+    }
+  output: "1971 2"
+  explain: Suma los tres valores, 1 + 950 + 1020. EURO es el tercero, y ordinal cuenta desde 0.
+
+- level: 3
+  code: |
+    class FaltaException extends Exception {
+        int falta;
+
+        FaltaException(int falta) {
+            super("faltan " + falta);
+            this.falta = falta;
+        }
+    }
+
+    public class Main {
+        static void pagar(int saldo, int monto) throws FaltaException {
+            if (monto > saldo) {
+                throw new FaltaException(monto - saldo);
+            }
+        }
+
+        public static void main(String[] args) {
+            try {
+                pagar(500, 800);
+            } catch (FaltaException e) {
+                System.out.println(e.getMessage() + " (" + e.falta + ")");
+            }
+        }
+    }
+  output: "faltan 300 (300)"
+  explain: La excepción guarda el mensaje que recibió super y además su propio atributo.
+
+- level: 3
+  code: |
+    abstract class Bebida {
+        abstract int base();
+
+        int precio() {
+            return base() + 200;
+        }
+    }
+
+    class Te extends Bebida {
+        @Override
+        int base() {
+            return 800;
+        }
+    }
+
+    class Cafe extends Bebida {
+        @Override
+        int base() {
+            return 1200;
+        }
+
+        @Override
+        int precio() {
+            return super.precio() + 300;
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            System.out.println(new Te().precio() + new Cafe().precio());
+        }
+    }
+  output: "2700"
+  explain: El té cuesta 800 + 200. El café usa el precio de Bebida, 1200 + 200, y le suma 300.

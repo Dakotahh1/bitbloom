@@ -1,0 +1,643 @@
+# Completa (Java). El programa tiene un hueco {{?}} y debe imprimir `output`. `answer` es el índice
+# (desde 0) de la opción que lo logra. El verificador prueba las cuatro: solo la respuesta puede
+# imprimir `output`; las demás deben imprimir otra cosa, no compilar o detenerse.
+# level: 1 tipos, decisiones, ciclos y arreglos; 2 clases, objetos y colecciones;
+# 3 herencia, interfaces y excepciones.
+
+- level: 1
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            int n = 17;
+            System.out.println(n {{?}} 5);
+        }
+    }
+  output: "2"
+  options: ["%", "/", "-", "*"]
+  answer: 0
+  explain: 17 dividido por 5 da 3 y sobran 2. El resto se obtiene con %.
+
+- level: 1
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            double pi = 3.14159;
+            System.out.printf("{{?}}%n", pi);
+        }
+    }
+  output: "3.14"
+  options: ["%.2f", "%.1f", "%d", "%f"]
+  answer: 0
+  explain: "%.2f muestra un double con dos decimales. %d es solo para enteros: con un double, el programa se detiene."
+
+- level: 1
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            for (int i = 1; i {{?}} 5; i++) {
+                System.out.print(i);
+            }
+            System.out.println();
+        }
+    }
+  output: "12345"
+  options: ["<=", "<", ">", "=="]
+  answer: 0
+  explain: Para que el 5 también se muestre, el ciclo tiene que seguir mientras i sea menor o igual que 5.
+
+- level: 1
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            String s = "Bitbloom";
+            System.out.println(s.{{?}}());
+        }
+    }
+  output: "8"
+  options: ["length", "size", "toUpperCase", "trim"]
+  answer: 0
+  explain: El largo de un String se pide con length(). size() es de las listas.
+
+- level: 1
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.{{?}}();
+            System.out.println(n * 2);
+        }
+    }
+  input: "21"
+  output: "42"
+  options: ["nextInt", "nextLine", "next", "nextDouble"]
+  answer: 0
+  explain: nextInt lee un entero. next y nextLine entregan texto, y nextDouble un double, que no cabe en un int.
+
+- level: 1
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            int a = 7, b = 2;
+            double r = {{?}} / b;
+            System.out.println(r);
+        }
+    }
+  output: "3.5"
+  options: ["(double) a", "a", "(int) a", "a * 1"]
+  answer: 0
+  explain: Si los dos son enteros, la división descarta los decimales. Convirtiendo a antes de dividir, la división es con decimales.
+
+- level: 1
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            int edad = 20;
+            boolean estudiante = false;
+            if (edad < 25 {{?}} estudiante) {
+                System.out.println("Descuento");
+            } else {
+                System.out.println("Sin descuento");
+            }
+        }
+    }
+  output: "Descuento"
+  options: ["||", "&&", "==", "&"]
+  answer: 0
+  explain: Con || basta que una de las condiciones se cumpla. Con && o & se necesitan las dos, y estudiante es false.
+
+- level: 1
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            int[] v = {3, 5, 7};
+            System.out.println(v.{{?}});
+        }
+    }
+  output: "3"
+  options: ["length", "length()", "size()", "[2]"]
+  answer: 0
+  explain: El largo de un arreglo es length, sin paréntesis. En un String es length(), con paréntesis.
+
+- level: 1
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            char c = 'a';
+            System.out.println({{?}});
+        }
+    }
+  output: "b"
+  options: ["(char) (c + 1)", "c + 1", "c++", "'c' + 1"]
+  answer: 0
+  explain: c + 1 es un int, 98. Para volver a tener una letra hay que convertirlo con (char).
+
+- level: 1
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            System.out.println(Math.{{?}}(2, 10));
+        }
+    }
+  output: "1024.0"
+  options: ["pow", "max", "min", "sqrt"]
+  answer: 0
+  explain: Math.pow(2, 10) eleva 2 a 10 y, como todo lo que entrega pow, es un double.
+
+- level: 1
+  code: |
+    public class Main {
+        static {{?}} promedio(int a, int b) {
+            return (a + b) / 2.0;
+        }
+
+        public static void main(String[] args) {
+            System.out.println(promedio(4, 5));
+        }
+    }
+  output: "4.5"
+  options: ["double", "int", "void", "String"]
+  answer: 0
+  explain: El método devuelve una división por 2.0, que es un double, y eso tiene que decir su tipo de retorno.
+
+- level: 1
+  code: |
+    import java.util.Scanner;
+
+    public class Main {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            String a = "hola";
+            String b = sc.next();
+            if (a.{{?}}(b)) {
+                System.out.println("Igual");
+            } else {
+                System.out.println("Distinto");
+            }
+        }
+    }
+  input: "HOLA"
+  output: "Igual"
+  options: ["equalsIgnoreCase", "equals", "compareTo", "contains"]
+  answer: 0
+  explain: equalsIgnoreCase compara sin fijarse en mayúsculas. equals distingue "hola" de "HOLA".
+
+- level: 2
+  code: |
+    class Perro {
+        private String nombre;
+
+        Perro(String nombre) {
+            {{?}} = nombre;
+        }
+
+        String getNombre() {
+            return nombre;
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            System.out.println(new Perro("Toby").getNombre());
+        }
+    }
+  output: "Toby"
+  options: ["this.nombre", "nombre", "Perro.nombre", "super.nombre"]
+  answer: 0
+  explain: Dentro del constructor, nombre es el parámetro. El atributo del objeto es this.nombre.
+
+- level: 2
+  code: |
+    class Contador {
+        {{?}} int total = 0;
+
+        Contador() {
+            total++;
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            new Contador();
+            new Contador();
+            new Contador();
+            System.out.println(Contador.total);
+        }
+    }
+  output: "3"
+  options: ["static", "private", "final", "public"]
+  answer: 0
+  explain: Contador.total se pide a la clase, no a un objeto, así que total tiene que ser static. Además, así hay uno solo para todos.
+
+- level: 2
+  code: |
+    import java.util.ArrayList;
+
+    public class Main {
+        public static void main(String[] args) {
+            ArrayList<String> l = new ArrayList<>();
+            l.add("a");
+            l.add("b");
+            l.{{?}};
+            System.out.println(l);
+        }
+    }
+  output: "[c, a, b]"
+  options: ['add(0, "c")', 'add("c")', 'set(0, "c")', 'add(1, "c")']
+  answer: 0
+  explain: add con una posición inserta ahí y corre el resto. set reemplaza en vez de insertar.
+
+- level: 2
+  code: |
+    import java.util.TreeMap;
+
+    public class Main {
+        public static void main(String[] args) {
+            TreeMap<String, Integer> m = new TreeMap<>();
+            m.put("pan", 2);
+            System.out.println(m.{{?}}("leche", 0));
+        }
+    }
+  output: "0"
+  options: ["getOrDefault", "get", "put", "containsKey"]
+  answer: 0
+  explain: getOrDefault entrega el valor de la clave o, si no está, el valor que le pasas.
+
+- level: 2
+  code: |
+    import java.util.ArrayDeque;
+    import java.util.ArrayList;
+    import java.util.LinkedHashSet;
+    import java.util.TreeSet;
+
+    public class Main {
+        public static void main(String[] args) {
+            int[] v = {5, 1, 5, 3};
+            {{?}}
+            for (int x : v) {
+                s.add(x);
+            }
+            System.out.println(s);
+        }
+    }
+  output: "[1, 3, 5]"
+  options: ["TreeSet<Integer> s = new TreeSet<>();", "LinkedHashSet<Integer> s = new LinkedHashSet<>();", "ArrayList<Integer> s = new ArrayList<>();", "ArrayDeque<Integer> s = new ArrayDeque<>();"]
+  answer: 0
+  explain: Un conjunto no repite valores, y TreeSet además los ordena. LinkedHashSet los deja en el orden en que llegaron.
+
+- level: 2
+  code: |
+    import java.util.ArrayDeque;
+
+    public class Main {
+        public static void main(String[] args) {
+            ArrayDeque<String> pila = new ArrayDeque<>();
+            pila.push("a");
+            pila.push("b");
+            pila.push("c");
+            System.out.println(pila.{{?}}());
+        }
+    }
+  output: "c"
+  options: ["pop", "size", "isEmpty", "toString"]
+  answer: 0
+  explain: pop saca y entrega lo último que entró a la pila.
+
+- level: 2
+  code: |
+    class Punto {
+        int x = 2;
+        int y = 5;
+
+        @Override
+        public String {{?}}() {
+            return x + "," + y;
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            System.out.println(new Punto());
+        }
+    }
+  output: "2,5"
+  options: ["toString", "tostring", "imprimir", "mostrar"]
+  answer: 0
+  explain: println usa el método toString del objeto. Con otro nombre, @Override no compila, porque no reemplaza nada.
+
+- level: 2
+  code: |
+    import java.util.ArrayList;
+    import java.util.Comparator;
+
+    public class Main {
+        public static void main(String[] args) {
+            ArrayList<String> l = new ArrayList<>();
+            l.add("pera");
+            l.add("uva");
+            l.add("manzana");
+            l.sort(Comparator.comparing({{?}}));
+            System.out.println(l);
+        }
+    }
+  output: "[uva, pera, manzana]"
+  options: ["String::length", "s -> s", "String::toUpperCase", "s -> -s.length()"]
+  answer: 0
+  explain: Comparator.comparing ordena por lo que entrega la función, aquí el largo de cada palabra.
+
+- level: 2
+  code: |
+    class Rect {
+        int a;
+        int b;
+
+        Rect(int a, int b) {
+            this.a = a;
+            this.b = b;
+        }
+
+        Rect(int lado) {
+            {{?}};
+        }
+
+        int area() {
+            return a * b;
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            System.out.println(new Rect(4).area());
+        }
+    }
+  output: "16"
+  options: ["this(lado, lado)", "this(lado)", "new Rect(lado, lado)", "a = lado"]
+  answer: 0
+  explain: this(...) llama a otro constructor de la misma clase. new Rect(...) crearía un objeto aparte y este quedaría en 0.
+
+- level: 2
+  code: |
+    import java.util.TreeMap;
+
+    public class Main {
+        public static void main(String[] args) {
+            TreeMap<String, Integer> m = new TreeMap<>();
+            m.put("b", 2);
+            m.put("a", 1);
+            for (String k : m.{{?}}()) {
+                System.out.print(k);
+            }
+            System.out.println();
+        }
+    }
+  output: "ab"
+  options: ["keySet", "values", "size", "isEmpty"]
+  answer: 0
+  explain: keySet entrega las claves, en orden en un TreeMap. values entrega los valores.
+
+- level: 3
+  code: |
+    class Animal {
+        String sonido() {
+            return "...";
+        }
+    }
+
+    class Gato {{?}} Animal {
+        @Override
+        String sonido() {
+            return "Miau";
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Animal a = new Gato();
+            System.out.println(a.sonido());
+        }
+    }
+  output: "Miau"
+  options: ["extends", "implements", "super", "instanceof"]
+  answer: 0
+  explain: Una clase hereda de otra con extends. implements es para interfaces.
+
+- level: 3
+  code: |
+    class Persona {
+        private String nombre;
+
+        Persona(String nombre) {
+            this.nombre = nombre;
+        }
+
+        String getNombre() {
+            return nombre;
+        }
+    }
+
+    class Alumno extends Persona {
+        Alumno(String nombre) {
+            {{?}};
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            System.out.println(new Alumno("Ana").getNombre());
+        }
+    }
+  output: "Ana"
+  options: ["super(nombre)", "this(nombre)", "Persona(nombre)", "super()"]
+  answer: 0
+  explain: super(nombre) llama al constructor de Persona. Persona no tiene un constructor sin parámetros, así que super() no compila.
+
+- level: 3
+  code: |
+    {{?}} class Figura {
+        abstract double area();
+    }
+
+    class Circulo extends Figura {
+        @Override
+        double area() {
+            return 3 * 2 * 2;
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Figura f = new Circulo();
+            System.out.println(f.area());
+        }
+    }
+  output: "12.0"
+  options: ["abstract", "public", "static", "final"]
+  answer: 0
+  explain: Una clase con un método abstracto tiene que ser abstracta también.
+
+- level: 3
+  code: |
+    interface Vendible {
+        int precio();
+    }
+
+    class Libro {{?}} Vendible {
+        public int precio() {
+            return 9990;
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Vendible v = new Libro();
+            System.out.println(v.precio());
+        }
+    }
+  output: "9990"
+  options: ["implements", "extends", "super", "instanceof"]
+  answer: 0
+  explain: Una clase cumple una interfaz con implements.
+
+- level: 3
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            try {
+                System.out.println(Integer.parseInt("x1"));
+            } catch ({{?}} e) {
+                System.out.println("Error");
+            }
+        }
+    }
+  output: "Error"
+  options: ["NumberFormatException", "ArithmeticException", "NullPointerException", "IllegalStateException"]
+  answer: 0
+  explain: parseInt lanza un NumberFormatException. Un catch de otro tipo no lo atrapa y el programa se detiene.
+
+- level: 3
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            try {
+                System.out.print("A");
+            } {{?}} {
+                System.out.print("B");
+            }
+            System.out.println();
+        }
+    }
+  output: "AB"
+  options: ["finally", "catch", "else", "throw"]
+  answer: 0
+  explain: finally se ejecuta siempre al salir del try, haya o no excepción.
+
+- level: 3
+  code: |
+    public class Main {
+        static void revisar(int n) {
+            if (n < 0) {
+                {{?}} new IllegalArgumentException("negativo");
+            }
+        }
+
+        public static void main(String[] args) {
+            try {
+                revisar(-1);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+  output: "negativo"
+  options: ["throw", "throws", "return", "catch"]
+  answer: 0
+  explain: throw lanza la excepción. throws va en la firma del método, para avisar que puede lanzarla.
+
+- level: 3
+  code: |
+    public class Main {
+        static void abrir() {{?}} Exception {
+            throw new Exception("sin archivo");
+        }
+
+        public static void main(String[] args) {
+            try {
+                abrir();
+            } catch (Exception e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+  output: "sin archivo"
+  options: ["throws", "throw", "extends", "catch"]
+  answer: 0
+  explain: Exception es comprobada, así que el método tiene que avisar con throws que puede lanzarla.
+
+- level: 3
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            try {
+                throw new Exception("falló");
+            } catch (Exception e) {
+                System.out.println(e.{{?}}());
+            }
+        }
+    }
+  output: "falló"
+  options: ["getMessage", "toString", "getCause", "printStackTrace"]
+  answer: 0
+  explain: getMessage entrega solo el texto. toString agrega el nombre de la clase, java.lang.Exception.
+
+- level: 3
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            Object[] cosas = {"a", 3, 2.5, "b"};
+            int n = 0;
+            for (Object o : cosas) {
+                if (o {{?}} String) {
+                    n++;
+                }
+            }
+            System.out.println(n);
+        }
+    }
+  output: "2"
+  options: ["instanceof", "==", "extends", "equals"]
+  answer: 0
+  explain: instanceof pregunta si un objeto es de un tipo. Aquí cuenta los String.
+
+- level: 3
+  code: |
+    enum Talla {
+        S, M, L
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            System.out.println(Talla.{{?}}.ordinal());
+        }
+    }
+  output: "1"
+  options: ["M", "S", "L", "values()"]
+  answer: 0
+  explain: ordinal cuenta desde 0, así que S es 0, M es 1 y L es 2.
+
+- level: 3
+  code: |
+    interface Operacion {
+        int aplicar(int a, int b);
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Operacion op = {{?}};
+            System.out.println(op.aplicar(6, 3));
+        }
+    }
+  output: "2"
+  options: ["(a, b) -> a / b", "(a, b) -> a - b", "(a, b) -> a * b", "(a, b) -> a % b"]
+  answer: 0
+  explain: La lambda implementa aplicar. 6 / 3 da 2; las otras dan 3, 18 y 0.

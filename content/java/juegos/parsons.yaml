@@ -1,0 +1,325 @@
+# Ordena el código (Java). Cada línea de `code` es una pieza; la sangría es parte de la pieza.
+# `swap` agrupa líneas (desde 1) que pueden ir en cualquier orden entre sí.
+# level: 1 tipos, decisiones, ciclos y arreglos; 2 clases, objetos y colecciones;
+# 3 herencia, interfaces y excepciones.
+
+- level: 1
+  prompt: Ordena el programa para que muestre la suma de los números del 1 al 10.
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            int suma = 0;
+            for (int i = 1; i <= 10; i++) {
+                suma += i;
+            }
+            System.out.println(suma);
+        }
+    }
+
+- level: 1
+  prompt: Ordena el programa para que lea un número y diga si es par o impar.
+  input: "7"
+  code: |
+    import java.util.Scanner;
+    public class Main {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            if (n % 2 == 0) {
+                System.out.println("Par");
+            } else {
+                System.out.println("Impar");
+            }
+        }
+    }
+
+- level: 1
+  prompt: Ordena el programa para que encuentre el mayor valor del arreglo.
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            int[] v = {4, 9, 2, 7};
+            int mayor = v[0];
+            for (int x : v) {
+                if (x > mayor) {
+                    mayor = x;
+                }
+            }
+            System.out.println("Mayor: " + mayor);
+        }
+    }
+
+- level: 1
+  prompt: Ordena el programa para que intercambie los valores de a y b con una variable auxiliar.
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            int a = 3;
+            int b = 8;
+            int aux = a;
+            a = b;
+            b = aux;
+            System.out.println(a + " " + b);
+        }
+    }
+  swap: [[3, 4]]
+
+- level: 1
+  prompt: Ordena el programa para que cuente las vocales de la palabra.
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            String palabra = "murcielago";
+            int vocales = 0;
+            for (int i = 0; i < palabra.length(); i++) {
+                char c = palabra.charAt(i);
+                if ("aeiou".indexOf(c) >= 0) {
+                    vocales++;
+                }
+            }
+            System.out.println(vocales);
+        }
+    }
+  swap: [[3, 4]]
+
+- level: 1
+  prompt: Ordena el programa para que cuente hacia atrás desde 5 y después anuncie el despegue.
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            int n = 5;
+            while (n > 0) {
+                System.out.println(n);
+                n--;
+            }
+            System.out.println("Despegue");
+        }
+    }
+
+- level: 2
+  prompt: Ordena el programa para que guarde dos notas en una lista y muestre su suma.
+  code: |
+    import java.util.ArrayList;
+    public class Main {
+        public static void main(String[] args) {
+            ArrayList<Integer> notas = new ArrayList<>();
+            notas.add(5);
+            notas.add(7);
+            int suma = 0;
+            for (int n : notas) {
+                suma += n;
+            }
+            System.out.println(suma);
+        }
+    }
+  swap: [[5, 6]]
+
+- level: 2
+  prompt: Ordena el programa para que cuente cuántas veces aparece cada palabra.
+  code: |
+    import java.util.TreeMap;
+    public class Main {
+        public static void main(String[] args) {
+            String[] palabras = {"sol", "mar", "sol"};
+            TreeMap<String, Integer> cuenta = new TreeMap<>();
+            for (String p : palabras) {
+                cuenta.put(p, cuenta.getOrDefault(p, 0) + 1);
+            }
+            System.out.println(cuenta);
+        }
+    }
+  swap: [[4, 5]]
+
+- level: 2
+  prompt: Ordena la clase Punto, con su constructor y su toString, y el main que la usa. Punto va antes que Main.
+  code: |
+    class Punto {
+        private int x;
+        private int y;
+        public Punto(int x, int y) {
+            this.x = x;
+            this.y = y;
+        }
+        @Override
+        public String toString() {
+            return "(" + x + ", " + y + ")";
+        }
+    }
+    public class Main {
+        public static void main(String[] args) {
+            System.out.println(new Punto(2, 5));
+        }
+    }
+  swap: [[2, 3], [5, 6]]
+
+- level: 2
+  prompt: Ordena el programa para que muestre la palabra al revés usando una pila.
+  code: |
+    import java.util.ArrayDeque;
+    public class Main {
+        public static void main(String[] args) {
+            String palabra = "hola";
+            ArrayDeque<Character> pila = new ArrayDeque<>();
+            for (int i = 0; i < palabra.length(); i++) {
+                pila.push(palabra.charAt(i));
+            }
+            while (!pila.isEmpty()) {
+                System.out.print(pila.pop());
+            }
+            System.out.println();
+        }
+    }
+  swap: [[4, 5]]
+
+- level: 2
+  prompt: Ordena el programa para que muestre los nombres en orden alfabético.
+  code: |
+    import java.util.ArrayList;
+    import java.util.Collections;
+    public class Main {
+        public static void main(String[] args) {
+            ArrayList<String> nombres = new ArrayList<>();
+            nombres.add("Rosa");
+            nombres.add("Ana");
+            nombres.add("Luis");
+            Collections.sort(nombres);
+            System.out.println(nombres);
+        }
+    }
+  swap: [[1, 2], [6, 7, 8]]
+
+- level: 2
+  prompt: Ordena la clase Contador, que cuenta cuántos objetos se han creado, y el main que la usa. Contador va antes que Main.
+  code: |
+    class Contador {
+        private static int total = 0;
+        public Contador() {
+            total++;
+        }
+        public static int getTotal() {
+            return total;
+        }
+    }
+    public class Main {
+        public static void main(String[] args) {
+            new Contador();
+            new Contador();
+            System.out.println(Contador.getTotal());
+        }
+    }
+
+- level: 3
+  prompt: Ordena las clases para que el gato maúlle aunque la variable sea de tipo Animal. Animal va primero y Main al final.
+  code: |
+    class Animal {
+        public String sonido() {
+            return "...";
+        }
+    }
+    class Gato extends Animal {
+        @Override
+        public String sonido() {
+            return "Miau";
+        }
+    }
+    public class Main {
+        public static void main(String[] args) {
+            Animal a = new Gato();
+            System.out.println(a.sonido());
+        }
+    }
+
+- level: 3
+  prompt: Ordena el programa para que avise cuando el texto no es un número, sin detenerse.
+  code: |
+    public class Main {
+        public static void main(String[] args) {
+            String texto = "12a";
+            try {
+                int n = Integer.parseInt(texto);
+                System.out.println(n * 2);
+            } catch (NumberFormatException e) {
+                System.out.println("No es un número");
+            }
+        }
+    }
+
+- level: 3
+  prompt: Ordena el programa para que revisar lance una excepción propia y main la atrape. La excepción va primero.
+  code: |
+    class EdadException extends Exception {
+        public EdadException(String mensaje) {
+            super(mensaje);
+        }
+    }
+    public class Main {
+        static void revisar(int edad) throws EdadException {
+            if (edad < 0) {
+                throw new EdadException("edad negativa");
+            }
+        }
+        public static void main(String[] args) {
+            try {
+                revisar(-3);
+            } catch (EdadException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+- level: 3
+  prompt: Ordena el programa para que escriba una línea en un archivo y después la lea.
+  code: |
+    import java.io.File;
+    import java.io.FileNotFoundException;
+    import java.io.PrintWriter;
+    import java.util.Scanner;
+    public class Main {
+        public static void main(String[] args) throws FileNotFoundException {
+            try (PrintWriter salida = new PrintWriter("saludo.txt")) {
+                salida.println("Hola desde un archivo");
+            }
+            try (Scanner sc = new Scanner(new File("saludo.txt"))) {
+                System.out.println(sc.nextLine());
+            }
+        }
+    }
+  swap: [[1, 2, 3, 4]]
+
+- level: 3
+  prompt: Ordena el programa para que defina una interfaz y la use con dos lambdas.
+  code: |
+    interface Operacion {
+        int aplicar(int a, int b);
+    }
+    public class Main {
+        public static void main(String[] args) {
+            Operacion suma = (a, b) -> a + b;
+            Operacion producto = (a, b) -> a * b;
+            System.out.println(suma.aplicar(3, 4) + " " + producto.aplicar(3, 4));
+        }
+    }
+  swap: [[6, 7]]
+
+- level: 3
+  prompt: Ordena la clase abstracta, su subclase y el main. Figura va primero y Main al final.
+  code: |
+    abstract class Figura {
+        public abstract double area();
+    }
+    class Cuadrado extends Figura {
+        private double lado;
+        public Cuadrado(double lado) {
+            this.lado = lado;
+        }
+        @Override
+        public double area() {
+            return lado * lado;
+        }
+    }
+    public class Main {
+        public static void main(String[] args) {
+            Figura f = new Cuadrado(3);
+            System.out.println(f.area());
+        }
+    }

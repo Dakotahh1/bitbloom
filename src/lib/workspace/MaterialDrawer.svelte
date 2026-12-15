@@ -1,5 +1,6 @@
 <script lang="ts">
   // Quick look at the course material without leaving the exercise.
+  import { untrack } from 'svelte';
   import { fly, fade } from 'svelte/transition';
   import Icon from '$lib/components/Icon.svelte';
   import LessonContent from '$lib/content/LessonContent.svelte';
@@ -25,15 +26,27 @@
     courses[lang]?.modules.flatMap((m) => m.topics).find((t) => t.id === topicId)?.title ?? 'Material',
   );
 
+  // The lesson on screen belongs to this topic until the drawer opens on another one.
+  let shownTopic = '';
+
   $effect(() => {
     if (!open) return;
-    emit('material:opened', { lang });
-    loadTopic(lang, topicId)
-      .then((b) => {
-        lessons = b.lessons;
-        current ??= b.lessons[0] ?? null;
-      })
-      .catch(() => (lessons = []));
+    const l = lang;
+    const t = topicId;
+    // Untracked: the event bumps a progress counter, and reading that counter here would make
+    // the effect depend on the value it changes and run again forever, freezing the page.
+    untrack(() => {
+      emit('material:opened', { lang: l });
+      loadTopic(l, t)
+        .then((b) => {
+          lessons = b.lessons;
+          if (shownTopic !== `${l}:${t}`) {
+            shownTopic = `${l}:${t}`;
+            current = b.lessons[0] ?? null;
+          }
+        })
+        .catch(() => (lessons = []));
+    });
   });
 
   $effect(() => {

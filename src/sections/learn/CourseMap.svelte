@@ -53,7 +53,8 @@
   <header class="head">
     <h1>{course.course}</h1>
     <p class="muted">
-      {totals.topics} temas, en orden.
+      {totals.topics}
+      {totals.topics === 1 ? 'tema' : 'temas'}, en orden.
       {totals.lessonsRead > 0
         ? `Llevas ${totals.lessonsRead} de ${totals.lessons} lecciones.`
         : 'Cada lección trae ejemplos que puedes editar y ejecutar.'}

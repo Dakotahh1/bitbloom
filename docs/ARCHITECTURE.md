@@ -16,8 +16,8 @@ organizan las piezas y por qué.
                                           │                               ▼
                          gamificación ◀───┼───▶ Pip              runtimes (Web Workers)
                                           │                      ├─ C: Clang ─▶ WASI
-                                          ▼                      └─ Python: Pyodide
-                                 estado persistente
+                                          ▼                      ├─ Python: Pyodide
+                                 estado persistente              └─ Java: javac ─▶ TeaVM
                               (IndexedDB, localStorage)
 ```
 
@@ -28,11 +28,16 @@ organizan las piezas y por qué.
 - **Navegación por hash** (`#/c/practicar/punteros%2Fintercambio`). Funciona en GitHub Pages sin
   reescrituras, permite compartir enlaces y el botón Atrás del navegador hace lo esperado
   (`src/lib/state/nav.svelte.ts`).
-- **Secciones que no se desmontan.** Cada lenguaje es un "mundo" con sus seis secciones. Una sección se
-  carga la primera vez que se visita y desde entonces solo se oculta, así que cambiar de pestaña conserva el
-  editor, el scroll, la consola y el código a medio escribir (`src/lib/shell/World.svelte`).
+- **Mundos y motores.** Un mundo es un curso con su contenido, su progreso, su color y su ruta: `c`,
+  `python`, `java` y `datos`. Un motor es lo que ejecuta su código: `c`, `python` y `java`. Varios mundos
+  pueden compartir un motor, y así el mundo de datos usa el mismo Pyodide que Python, con sus librerías. La
+  navegación, el progreso, los logros y la precarga recorren `src/lib/languages/registry.ts` en vez de
+  nombrar cada mundo.
+- **Secciones que no se desmontan.** Cada mundo tiene sus seis secciones. Una sección se carga la primera
+  vez que se visita y desde entonces solo se oculta, así que cambiar de pestaña conserva el editor, el
+  scroll, la consola y el código a medio escribir (`src/lib/shell/World.svelte`).
 - **Carga bajo demanda.** Fuera del inicio, cada sección y cada pantalla global (ajustes, acerca de,
-  bienvenida, recorrido guiado) es su propio chunk, cargado con `Deferred.svelte`. El chunk inicial pesa unos 84 kB
+  bienvenida, recorrido guiado) es su propio chunk, cargado con `Deferred.svelte`. El chunk inicial pesa unos 98 kB
   comprimidos; CodeMirror y los parsers solo llegan al abrir algo que los use.
 - **Transiciones** con la View Transitions API cuando el navegador la soporta, respetando
   `prefers-reduced-motion` y el ajuste de animaciones.
@@ -73,11 +78,34 @@ y se compila en el build:
 Las soluciones y los casos ocultos viajan dentro del tema, pero la interfaz los muestra solo cuando
 corresponde. Esconderlos de verdad exigiría un servidor, y en una herramienta de estudio no hace falta.
 
+### Restricciones por módulo
+
+Los cursos avanzan módulo a módulo, como los ramos: un ejercicio de práctica solo puede usar lo que el curso
+enseñó hasta su tema, un control o certamen lo que enseñan su módulo y los anteriores, y el examen final todo.
+`src/lib/content/restrictions.js` lista, por lenguaje, cada construcción que aparece en el camino (un `for`,
+`split`, un `struct`, `ArrayList`, `groupby`) y el tema que la enseña. Lo usan la app y el validador:
+
+- Cuando las pruebas pasan pero el código usa algo de más adelante, el ejercicio no cuenta como resuelto y el
+  panel de pruebas dice qué quitar y en qué tema se ve (`Workspace.svelte` lo revisa al comprobar).
+- Después de pasar de verdad, el panel ofrece la solución de referencia. Al terminar un desafío, los
+  resultados muestran la de cada ejercicio y piden confirmación antes de mostrar las de los que quedaron sin
+  resolver.
+- El validador falla si una solución de referencia se adelanta al curso.
+
+Un ejercicio puede levantar una regla con `allow` cuando su enunciado pide justo eso (ver la
+[guía de contenido](CONTENT_GUIDE.md#restricciones)).
+
 ### Validación
 
 `npm run content:check` (`scripts/content/validate.mjs`) toma cada ejercicio y:
 
-- compila la solución en C con el mismo Clang de YoWASP que usa la app, o la ejecuta con CPython;
+- compila la solución en C con el mismo Clang de YoWASP que usa la app y ejecuta la de Python con CPython;
+- en Java, ejecuta la solución en el motor de la app (javac y TeaVM en WebAssembly, bajo Node) y, si hay
+  un JDK instalado, también en la JVM: los dos deben imprimir lo mismo. La integración continua instala
+  Temurin 25; sin un JDK, el validador avisa y revisa solo el motor;
+- en el mundo de datos, ejecuta la solución en Pyodide bajo Node. Cada programa ve solo las librerías que
+  importa, como en una página recién abierta, y se cuentan los gráficos que el ejercicio pide;
+- revisa que ninguna solución de referencia use algo que el curso todavía no enseña;
 - la corre contra cada caso de prueba y compara la salida con el mismo código que usa la app
   (`src/lib/runtimes/judge-core.js`);
 - revisa los archivos que el programa debe crear;
@@ -86,7 +114,9 @@ corresponde. Esconderlos de verdad exigiría un servidor, y en una herramienta d
   las respuestas sean correctas: la salida de Traza, la única opción de Completa que imprime lo pedido y el
   valor de cada pareja;
 - ejecuta los ejemplos del recorrido guiado y comprueba la salida que muestran, el error que aparece con
-  el espacio vacío y la respuesta correcta del juego.
+  el espacio vacío y la respuesta correcta del juego;
+- en los mundos de Java y de datos, ejecuta los ejemplos de las lecciones, con los archivos de datos que
+  muestra la lección, y compara la salida que aparece justo después de cada uno.
 
 Con `--fill`, escribe las salidas esperadas que falten a partir de la solución. La integración continua
 corre la validación completa en cada pull request.
@@ -121,6 +151,32 @@ Detalle importante para el contenido: en wasm32, `long` mide 32 bits. Para núme
   archivos virtual.
 - **Errores** (`python/errors.ts`): cada excepción se explica en español, con la línea donde ocurrió y un
   consejo según su tipo.
+
+### Java
+
+- **Compilador** (`java/compiler.worker.ts`): carga javac de OpenJDK 25 y TeaVM, compilados a
+  WebAssembly por LiveCodes (`@live-codes/java-wasm`, cerca de 8 MB desde jsDelivr, una sola vez). javac
+  revisa el programa y TeaVM convierte sus clases en un módulo de WebAssembly.
+- **Ejecución** (`java/runner.worker.ts`): corre ese módulo en otro worker, así que detener un programa que
+  no termina no obliga a cargar el compilador de nuevo.
+- **Entrada** (`java/support.js`): el `Scanner` de TeaVM lee toda la entrada la primera vez que se usa, lo
+  que rompe los programas interactivos y la detección de mensajes como "Ingrese un número:". Por eso el
+  archivo del estudiante se compila con `Scanner`, `System.in` y `System.exit` apuntando a clases pequeñas
+  que leen una línea a la vez, o un dato a la vez al corregir. El validador usa las mismas fuentes.
+- **Diagnósticos** (`java/diagnostics.ts`): explica en español los mensajes de javac y las excepciones no
+  capturadas, con la línea del archivo del estudiante donde ocurrieron.
+
+### Python para datos
+
+- **Librerías:** el mundo de datos corre en el mismo worker de Python, con NumPy, pandas, matplotlib y
+  plotnine. Se descargan la primera vez que un programa las importa (y en segundo plano al abrir el mundo)
+  y se importan antes de correrlo, así que el reloj cuenta solo el programa.
+- **Paquetes fuera de Pyodide** (`python/packages.js`): plotnine y mizani llegan de PyPI, fijados por URL y
+  SHA-256.
+- **Gráficos:** un backend propio de matplotlib manda cada figura que se muestra a la consola, en el orden
+  en que se imprimió; las que quedan abiertas al final también aparecen. Las imágenes que el programa guarda
+  se ven junto a sus archivos.
+- **Tablas:** pandas muestra las tablas anchas completas y las ajusta al ancho, como en un notebook.
 
 ### Entrada interactiva
 
@@ -205,32 +261,40 @@ después de que elige un apodo en Ajustes o en el mismo panel del ranking.
 `scripts/pwa/vite-plugin.mjs` genera `sw.js` en cada build a partir de `scripts/pwa/sw.js`, con la lista de
 archivos y una versión calculada a partir de su contenido.
 
-- **Instalación:** precarga la app completa (unos 2,6 MB) en un caché con la versión en el nombre.
+- **Instalación:** precarga la app completa, con los cuatro cursos (unos 5,8 MB), en un caché con la
+  versión en el nombre.
 - **Archivos de la app:** se sirven desde el caché; como llevan hash en el nombre, nunca quedan obsoletos.
-- **Compiladores:** los archivos de jsDelivr se guardan en un caché aparte la primera vez que se usan y
-  sobreviven a las actualizaciones. Ajustes muestra el espacio usado y permite liberarlo.
+- **Compiladores:** los archivos de jsDelivr (Clang, Pyodide, javac y TeaVM) y las librerías de PyPI se
+  guardan en un caché aparte la primera vez que se usan y sobreviven a las actualizaciones. Ajustes muestra
+  el espacio usado y permite liberarlo.
 - **Actualizaciones:** la versión nueva se instala en segundo plano y aparece un aviso
   con el botón "Actualizar ahora", que guarda los borradores pendientes y recarga.
 
 En desarrollo el service worker no se registra, para no interferir con la recarga en caliente.
 
-## Agregar un lenguaje
+## Agregar un mundo
 
-La interfaz, el progreso, los juegos y el compañero no dependen del lenguaje. Para sumar uno nuevo:
+La interfaz, el progreso, los juegos y el compañero no dependen del mundo. Para sumar uno nuevo:
 
-1. Agrega su contenido en `content/<id>/`, con la misma estructura que `c/` y `python/`, y su id a `LANGS`
-   en `scripts/content/lib.mjs`.
-2. Escribe un worker en `src/lib/runtimes/<id>/` que ejecute código y devuelva salida, diagnósticos y
-   archivos, y conéctalo en `manager.svelte.ts`.
-3. Enseña al validador a ejecutarlo en `scripts/content/validate.mjs`.
-4. Regístralo en `src/lib/languages/registry.ts`: nombre, curso, ícono, tamaño del runtime, código inicial
-   y el soporte del editor (un paquete `@codemirror/lang-*`).
-5. Agrega su id al tipo `LangId` en `src/lib/content/types.ts`.
+1. Agrega su contenido en `content/<id>/`, con la misma estructura que los demás, y súmalo a `WORLDS` en
+   `scripts/content/lib.mjs`: el lenguaje de su código, el tiempo límite por caso y con qué lo valida.
+2. Si su lenguaje ya tiene motor, basta con apuntar a él, como `datos` apunta a `python`. Si no, escribe un
+   worker en `src/lib/runtimes/<id>/` que devuelva salida, diagnósticos y archivos, conéctalo en
+   `manager.svelte.ts` y enseña al validador a ejecutarlo.
+3. Regístralo en `src/lib/languages/registry.ts`: nombre, curso, motor, color, ícono, tamaño de la
+   descarga, código inicial y soporte del editor. Los cuatro pétalos de mundo ya están tomados, así que
+   necesita una familia de color nueva en `src/styles/themes.css` y en el tipo `Petal` (ver
+   [el diseño](DESIGN.md#los-pétalos)).
+4. Agrega su id a `LangId` en `src/lib/content/types.ts`, y su motor a `RuntimeId` si es nuevo.
+5. Escribe sus reglas en `src/lib/content/restrictions.js`, los temas de cada nivel de juego en
+   `src/sections/games/catalog.ts` y, si quieres, sus ejemplos del recorrido en
+   `src/sections/tour/examples.json`; sin ellos, el recorrido usa los de su lenguaje.
 
 ## Calidad
 
 - `svelte-check` y TypeScript estricto, ESLint y Prettier.
-- Pruebas unitarias con Vitest para la comparación de salidas y para el cargador de contenido.
+- Pruebas unitarias con Vitest para la comparación de salidas, las restricciones, el motor de Java y sus
+  diagnósticos, los paquetes de Python, los temas de color y el ranking.
 - Validación completa del contenido con los compiladores reales.
 - La integración continua corre todo lo anterior y el build en cada pull request; cada push a `main` publica
   el sitio en GitHub Pages.
