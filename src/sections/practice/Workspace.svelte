@@ -1,7 +1,7 @@
 <script lang="ts">
   // One open exercise: statement, editor, console and tests. It stays mounted while its
   // tab is open, so code, output and scroll positions survive any navigation.
-  import { onMount } from 'svelte';
+  import { onMount, tick } from 'svelte';
   import CodeEditor from '$lib/editor/CodeEditor.svelte';
   import Button from '$lib/components/Button.svelte';
   import Chip from '$lib/components/Chip.svelte';
@@ -14,7 +14,8 @@
   import TestsPanel from '$lib/workspace/TestsPanel.svelte';
   import MaterialDrawer from '$lib/workspace/MaterialDrawer.svelte';
   import type { Exercise, LangId } from '$lib/content/types';
-  import { loadExercise } from '$lib/content/loader.svelte';
+  import { courses, loadCourse, loadExercise } from '$lib/content/loader.svelte';
+  import { breaches, describeBreaches, topicOrder } from '$lib/content/restrictions.js';
   import { checkCode, preload, runCode, runtimeState, stop } from '$lib/runtimes/manager.svelte';
   import { languages } from '$lib/languages/registry';
   import { nextStatus, type PackagesStatus } from '$lib/workspace/packages-note';
@@ -67,6 +68,7 @@
   let cursor = $state({ line: 1, col: 1 });
   let narrow = $state(false);
   let editor: CodeEditor | undefined = $state();
+  let solutionTab: HTMLButtonElement | undefined = $state();
 
   const key = $derived(`${lang}:${id}`);
   const rec = $derived(exerciseState(lang, id));
@@ -88,6 +90,19 @@
       settings.learning.solutionPolicy === 'siempre' ||
       (settings.learning.solutionPolicy === 'intentos' && fails >= 3),
   );
+  // What the exercise may use: what the course taught up to its topic or, in a challenge, up
+  // to the end of its module.
+  const scope = $derived.by(() => {
+    const index = courses[lang];
+    if (!index || !exercise) return '';
+    const topic = index.modules.flatMap((m) => m.topics).find((t) => t.id === exercise!.topicId);
+    if (topic) return `Resuélvelo con lo visto hasta «${topic.title}».`;
+    const at = index.modules.findIndex((m) => m.id === exercise!.moduleId);
+    if (at < 0) return '';
+    return at === index.modules.length - 1
+      ? 'Puedes usar todo lo visto en el curso.'
+      : `Resuélvelo con lo visto hasta el módulo «${index.modules[at].title}».`;
+  });
   const rt = $derived(runtimeState(lang));
   const busy = $derived(running || checking);
 
@@ -195,7 +210,23 @@
     bottomTab = 'pruebas';
     if (narrow) mobileView = 'salida';
     checkProgress = { done: 0, total: exercise.tests.length };
-    const r = await checkExercise(lang, code, exercise, (done, total) => (checkProgress = { done, total }));
+    const tested = await checkExercise(
+      lang,
+      code,
+      exercise,
+      (done, total) => (checkProgress = { done, total }),
+    );
+    // Passing the tests is not enough: the code may only use what the course has taught by then.
+    const index = await loadCourse(lang);
+    const broken = tested.compileError ? [] : breaches(lang, code, exercise, topicOrder(index.modules));
+    const r: CheckReport = broken.length
+      ? {
+          ...tested,
+          pass: false,
+          restriction: describeBreaches(broken),
+          errorKind: tested.pass ? 'restriction' : tested.errorKind,
+        }
+      : tested;
     checking = false;
     report = r;
     if (r.compileError) {
@@ -230,6 +261,13 @@
       usedPrompts: r.usedPrompts,
     });
     onchecked?.(r.pass, r.compileError !== null);
+  }
+
+  async function showSolution() {
+    leftTab = 'solucion';
+    if (narrow) mobileView = 'enunciado';
+    await tick();
+    solutionTab?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
 
   function revealHint(i: number) {
@@ -354,7 +392,11 @@
           <Icon name="note-pencil" size={16} /> Notas
         </button>
         {#if !exam}
-          <button class:active={leftTab === 'solucion'} onclick={() => (leftTab = 'solucion')}>
+          <button
+            bind:this={solutionTab}
+            class:active={leftTab === 'solucion'}
+            onclick={() => (leftTab = 'solucion')}
+          >
             <Icon name={canSeeSolution ? 'key' : 'lock-simple'} size={16} /> Solución
           </button>
         {/if}
@@ -373,6 +415,12 @@
             <h2>{exercise.title}</h2>
           </header>
           <LessonContent html={exercise.statementHtml} {lang} />
+          {#if scope}
+            <p class="judge-note">
+              <Icon name="books" size={15} />
+              {scope} Si usas materia de más adelante, el ejercicio no cuenta como resuelto.
+            </p>
+          {/if}
           <p class="judge-note">
             <Icon name="info" size={15} />
             El corrector compara tu salida con la esperada. Los mensajes para pedir datos, como "Ingrese un número:",
@@ -581,6 +629,7 @@
             {checking}
             progress={checkProgress}
             ongotoline={gotoLine}
+            onsolution={exam ? undefined : showSolution}
           />
         {/if}
       </div>

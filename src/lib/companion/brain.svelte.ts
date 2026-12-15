@@ -316,7 +316,8 @@ export function initBrain() {
       lastErrorKind = e.errorKind ?? null;
       if (fails === 3) return keepTip(P.MANY_FAILS, {});
       if (fails === 6) return keepTip(P.VERY_MANY_FAILS, {}, 'sad');
-      if (e.errorKind === 'format') keepTip(P.FORMAT, {});
+      if (e.errorKind === 'restriction') keepTip(P.RESTRICTION, {});
+      else if (e.errorKind === 'format') keepTip(P.FORMAT, {});
       else if (e.errorKind === 'timeout') keepTip(P.TIMEOUT, {});
       else if (e.errorKind === 'wrong') keepTip(P.WRONG, {});
       else if (e.errorKind === 'runtime' && e.detail)

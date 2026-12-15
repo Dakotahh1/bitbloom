@@ -139,6 +139,9 @@ export function loadExerciseFile(path, { lang, id, topicId, moduleId, render }) 
     tests,
     timeoutMs: Number(meta.timeout ?? WORLDS[lang]?.timeout ?? 3000),
     check: ['exact', 'tokens', 'numbers'].includes(meta.check) ? meta.check : 'exact',
+    // Constructs this exercise may use before the course teaches them (see restrictions.js),
+    // because the statement asks for them.
+    ...(Array.isArray(meta.allow) && meta.allow.length ? { allow: meta.allow.map(String) } : {}),
     _file: path,
   };
 }

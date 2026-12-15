@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Button from '$lib/components/Button.svelte';
   import Icon from '$lib/components/Icon.svelte';
   import ProgressBar from '$lib/components/ProgressBar.svelte';
   import type { CheckReport, TestKind, TestResult } from '$lib/runtimes/judge';
@@ -11,8 +12,10 @@
     checking: boolean;
     progress: { done: number; total: number };
     ongotoline?: (line: number) => void;
+    /** Opens the reference solution; offered once the exercise is solved. */
+    onsolution?: () => void;
   }
-  let { tests, report, checking, progress, ongotoline }: Props = $props();
+  let { tests, report, checking, progress, ongotoline, onsolution }: Props = $props();
 
   const LABEL: Record<TestKind, string> = {
     ok: 'Correcta',
@@ -50,11 +53,32 @@
       <Icon name="warning-circle" size={18} /> No compiló, así que no se pudieron revisar las pruebas. Mira la consola.
     </p>
   {:else if report}
-    <div class="summary" class:ok={report.pass}>
+    {@const allTests = report.passed === report.total}
+    <div class="summary" class:ok={report.pass} class:warn={!report.pass && allTests && !!report.restriction}>
       <strong>{report.passed} de {report.total}</strong>
-      <span>{report.pass ? 'pruebas correctas. Bien hecho.' : 'pruebas correctas'}</span>
+      <span>
+        {report.pass
+          ? 'pruebas correctas. Bien hecho.'
+          : allTests && report.restriction
+            ? 'pruebas correctas, pero todavía no cuenta como resuelto.'
+            : 'pruebas correctas'}
+      </span>
+      {#if report.restriction}
+        <span class="note restriction">
+          <Icon name="books" size={14} />
+          {report.restriction} Inténtalo solo con lo que el curso ya enseñó.
+        </span>
+      {/if}
       {#if report.usedPrompts}
         <span class="note">Se ignoraron los mensajes para pedir datos.</span>
+      {/if}
+      {#if report.pass && onsolution}
+        <div class="next">
+          <Button size="sm" variant="secondary" icon="key" onclick={onsolution}>
+            Ver la solución de referencia
+          </Button>
+          <span class="note-inline">Compárala con la tuya: hay muchas formas correctas.</span>
+        </div>
       {/if}
     </div>
     <ul class="list">
@@ -176,6 +200,33 @@
   .summary.ok {
     border-color: var(--success);
     background: var(--success-bg);
+  }
+  .summary.warn {
+    border-color: var(--warning);
+    background: var(--warning-bg);
+  }
+  .restriction {
+    display: flex;
+    gap: 6px;
+    align-items: flex-start;
+    color: var(--ink);
+    font-size: var(--text-sm);
+  }
+  .restriction :global(svg) {
+    flex: none;
+    margin-top: 2px;
+  }
+  .next {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .note-inline {
+    color: var(--ink-2);
+    font-size: var(--text-xs);
   }
   .summary strong {
     font-family: var(--font-display);

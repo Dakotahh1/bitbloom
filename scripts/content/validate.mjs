@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 import * as yaml from 'js-yaml';
 import { codeLang, loadCourse, LANGS, runnerOf, splitFrontmatter } from './lib.mjs';
 import { compareOutput, normalize, sameOutput } from '../../src/lib/runtimes/judge-core.js';
+import { breaches, describeBreaches, RULES, topicOrder } from '../../src/lib/content/restrictions.js';
 import { runC, compileC } from './run-c.mjs';
 import { cleanJdk, compileJava, compileJavaChecked, jdk, runJavaChecked } from './run-java.mjs';
 import { runPyodide } from './run-pyodide.mjs';
@@ -70,6 +71,10 @@ function fillFile(file, outputs, fileOutputs) {
 let failures = 0;
 let warnings = 0;
 let checked = 0;
+const fail = (where, msg) => {
+  failures++;
+  console.error(`  FALLA  ${where}: ${msg}`);
+};
 let filled = 0;
 const t0 = Date.now();
 
@@ -86,10 +91,16 @@ if (checksJava && !jdk) {
 
 for (const lang of LANGS) {
   if (only && LANGS.includes(only) && only !== lang) continue;
-  const { allExercises } = loadCourse(root, lang);
+  const { allExercises, index } = loadCourse(root, lang);
+  const order = topicOrder(index.modules);
+  const ruleIds = new Set((RULES[lang] ?? []).map((r) => r.id));
   for (const ex of allExercises) {
     if (only && !LANGS.includes(only) && ex.topicId !== only) continue;
     const where = `${lang}/${ex.id}`;
+    // The reference solution only uses what the course has taught by then (see restrictions.js).
+    for (const id of ex.allow ?? []) if (!ruleIds.has(id)) fail(where, `allow nombra una regla que no existe: ${id}`);
+    const broken = breaches(lang, ex.solution, ex, order);
+    if (broken.length) fail(where, `la solución usa materia que todavía no se ve. ${describeBreaches(broken)}`);
 
     if (codeLang(lang) === 'c') {
       const c = await compileC(ex.solution);
@@ -196,10 +207,6 @@ function syntaxPython(code) {
 }
 
 const countWarnings = (d) => (String(d ?? '').match(/warning:/g) ?? []).length;
-const fail = (where, msg) => {
-  failures++;
-  console.error(`  FALLA  ${where}: ${msg}`);
-};
 const cut = (t) => String(t ?? '').slice(0, 400);
 
 /** Runs a game program and, in C, counts the compiler warnings. */

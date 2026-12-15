@@ -60,6 +60,8 @@ export interface Exercise extends ExerciseMeta {
   timeoutMs: number;
   /** How output is compared: exact (default, prompts ignored), tokens or numbers. */
   check: 'exact' | 'tokens' | 'numbers';
+  /** Rules of restrictions.js this exercise may break, because its statement asks for it. */
+  allow?: string[];
 }
 
 export interface TopicMeta {

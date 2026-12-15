@@ -35,7 +35,9 @@ export interface CheckReport {
   passed: number;
   total: number;
   /** Main reason of the failure, for the companion and the stats. */
-  errorKind: 'compile' | 'runtime' | 'timeout' | 'wrong' | 'format' | null;
+  errorKind: 'compile' | 'runtime' | 'timeout' | 'wrong' | 'format' | 'restriction' | null;
+  /** What the code uses that the exercise does not allow yet (see content/restrictions.js). */
+  restriction?: string;
   usedPrompts: boolean;
   ms: number;
 }
