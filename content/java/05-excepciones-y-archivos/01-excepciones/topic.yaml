@@ -1,0 +1,3 @@
+title: Excepciones
+summary: Atrapar errores con try y catch, lanzar los tuyos con throw y crear excepciones propias.
+icon: warning-circle
