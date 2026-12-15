@@ -33,11 +33,11 @@ organizan las piezas y por qué.
   pueden compartir un motor, y así el mundo de datos usa el mismo Pyodide que Python, con sus librerías. La
   navegación, el progreso, los logros y la precarga recorren `src/lib/languages/registry.ts` en vez de
   nombrar cada mundo.
-- **Secciones que no se desmontan.** Cada mundo tiene sus seis secciones. Una sección se
-  carga la primera vez que se visita y desde entonces solo se oculta, así que cambiar de pestaña conserva el
-  editor, el scroll, la consola y el código a medio escribir (`src/lib/shell/World.svelte`).
+- **Secciones que no se desmontan.** Cada mundo tiene sus seis secciones. Una sección se carga la primera
+  vez que se visita y desde entonces solo se oculta, así que cambiar de pestaña conserva el editor, el
+  scroll, la consola y el código a medio escribir (`src/lib/shell/World.svelte`).
 - **Carga bajo demanda.** Fuera del inicio, cada sección y cada pantalla global (ajustes, acerca de,
-  bienvenida, recorrido guiado) es su propio chunk, cargado con `Deferred.svelte`. El chunk inicial pesa unos 84 kB
+  bienvenida, recorrido guiado) es su propio chunk, cargado con `Deferred.svelte`. El chunk inicial pesa unos 98 kB
   comprimidos; CodeMirror y los parsers solo llegan al abrir algo que los use.
 - **Transiciones** con la View Transitions API cuando el navegador la soporta, respetando
   `prefers-reduced-motion` y el ajuste de animaciones.
@@ -261,7 +261,8 @@ después de que elige un apodo en Ajustes o en el mismo panel del ranking.
 `scripts/pwa/vite-plugin.mjs` genera `sw.js` en cada build a partir de `scripts/pwa/sw.js`, con la lista de
 archivos y una versión calculada a partir de su contenido.
 
-- **Instalación:** precarga la app completa (unos 2,6 MB) en un caché con la versión en el nombre.
+- **Instalación:** precarga la app completa, con los cuatro cursos (unos 5,8 MB), en un caché con la
+  versión en el nombre.
 - **Archivos de la app:** se sirven desde el caché; como llevan hash en el nombre, nunca quedan obsoletos.
 - **Compiladores:** los archivos de jsDelivr (Clang, Pyodide, javac y TeaVM) y las librerías de PyPI se
   guardan en un caché aparte la primera vez que se usan y sobreviven a las actualizaciones. Ajustes muestra el espacio usado y permite liberarlo.

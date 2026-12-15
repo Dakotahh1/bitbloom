@@ -25,7 +25,7 @@ Resultado medido:
 
 | Medida                                     | App de referencia (Electron) | Bitbloom                     |
 | ------------------------------------------ | ---------------------------- | ---------------------------- |
-| Instalación o descarga inicial             | 777 MB                       | 3 MB (84 kB para empezar)    |
+| Instalación o descarga inicial             | 777 MB                       | 6 MB (98 kB para empezar)    |
 | Con los compiladores de C y Python         | incluido                     | 121 MB en el caché, opcional |
 | Datos del estudiante                       | archivo local                | menos de 0,1 MB en IndexedDB |
 

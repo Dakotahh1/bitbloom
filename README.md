@@ -66,7 +66,7 @@ matplotlib y plotnine aparecen en la misma consola, en el orden en que el progra
 
 Algunas decisiones para que la app sea liviana:
 
-- La carga inicial pesa unos 84 kB comprimidos. El editor, los juegos y cada tema del curso se descargan
+- La carga inicial pesa unos 98 kB comprimidos. El editor, los juegos y cada tema del curso se descargan
   recién cuando se abren.
 - Los compiladores se descargan solo la primera vez que ejecutas código (cerca de 22 MB para C, 6 MB para
   Python y 8 MB para Java; las librerías de datos suman unos 25 MB, y plotnine otros 24 MB) y se pueden
