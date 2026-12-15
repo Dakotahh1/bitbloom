@@ -10,6 +10,8 @@ inspiraron el orden de los temas y el estilo de los ejercicios.
 /* SITIO */
 Idioma: español
 Código: https://github.com/Dakotahh1/bitbloom
-Componentes: Svelte 5, Vite, TypeScript, CodeMirror 6, Clang (YoWASP) y Pyodide sobre WebAssembly
-Tipografías: Bricolage Grotesque, Atkinson Hyperlegible Next, JetBrains Mono, Monocraft
+Componentes: Svelte 5, Vite, TypeScript y CodeMirror 6
+Motores: Clang (YoWASP), Pyodide y javac con TeaVM (java-wasm), sobre WebAssembly
+Librerías de datos: NumPy, pandas, matplotlib y plotnine
+Tipografías: Atkinson Hyperlegible Next, Atkinson Hyperlegible Mono, Recursive y Monocraft
 Íconos: Phosphor Icons
