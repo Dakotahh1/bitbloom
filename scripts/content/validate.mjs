@@ -270,10 +270,13 @@ const lessonRunners = {
   pyodide: (code, files) => runPyodide(code, '', files),
   java: (code, files) => runJavaChecked(code, '', files),
 };
+// --only=<tema> checks that topic's lessons too.
+const onlyTopic = only && !LANGS.includes(only) && !['lecciones', 'juegos', 'tour'].includes(only) ? only : null;
 for (const lang of LANGS) {
   const runSnippet = lessonRunners[runnerOf(lang)];
-  if (!runSnippet || (only && only !== lang && only !== 'lecciones')) continue;
+  if (!runSnippet || (only && only !== lang && only !== 'lecciones' && !onlyTopic)) continue;
   for (const { id, file } of loadCourse(root, lang).lessonFiles) {
+    if (onlyTopic && !id.startsWith(`${onlyTopic}/`)) continue;
     const { body } = splitFrontmatter(readFileSync(file, 'utf8').replace(/\r\n/g, '\n'), file);
     const blocks = [...body.matchAll(/```(\S+)([^\n]*)\n([\s\S]*?)```(?:\n\s*```output\n([\s\S]*?)```)?/g)];
     // The lesson's data files (```csv file=ventas.csv) are in the folder of every snippet.

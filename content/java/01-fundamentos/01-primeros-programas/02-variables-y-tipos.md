@@ -102,7 +102,7 @@ public class Main {
 3
 ```
 
-`Math.sqrt` y `Math.pow` siempre entregan un `double`, aunque el resultado sea entero. `Math.round` redondea al entero más cercano y entrega un `long`. También está `Math.PI`.
+`Math.sqrt` y `Math.pow` siempre entregan un `double`, aunque el resultado sea entero. `Math.round` redondea al entero más cercano y entrega un `long`. `Math.max` tiene su pareja, `Math.min`, que entrega el menor de los dos. También está `Math.PI`.
 
 ## Textos que se unen con +
 
