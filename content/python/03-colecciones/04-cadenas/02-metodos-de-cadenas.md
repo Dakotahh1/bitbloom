@@ -62,7 +62,7 @@ b = int(numeros[1])
 | `endswith(x)` | `True` si termina con `x` |
 
 ```python run
-correo = "estudiante@mail.pucv.cl"
+correo = "estudiante@correo.cl"
 arroba = correo.find("@")
 print("Usuario:", correo[:arroba])
 print("Dominio:", correo[arroba + 1:])

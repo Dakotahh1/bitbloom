@@ -34,12 +34,12 @@ tests:
       ...P.....O
       VAARILASPO
   - in: |-
-      PUCV
+      BYTE
       1
     hidden: true
     out: |
-      PUCV
-      PUCV
+      BYTE
+      BYTE
   - in: |-
       ABC
       5

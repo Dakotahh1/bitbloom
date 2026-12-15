@@ -7,14 +7,14 @@ tags:
   - split
 summary: Arma la sigla de un nombre ignorando las palabras cortas y encuentra la letra más repetida.
 tests:
-  - in: Pontificia Universidad Catolica de Valparaiso
+  - in: Museo Nacional de Bellas Artes
     out: |
-      Sigla: PUCV
-      Letra más repetida: a (7 veces)
+      Sigla: MNBA
+      Letra más repetida: a (4 veces)
   - in: sol y mar
     out: |
       Sigla: -
-      Letra más repetida: a (1 veces)
+      Letra más repetida: a (1 vez)
   - in: Organizacion de las Naciones Unidas
     hidden: true
     out: |
@@ -27,11 +27,11 @@ Lee el nombre de una institución (sin tildes). Muestra:
 - Su **sigla**: la primera letra en mayúscula de cada palabra de más de 3 letras. Si ninguna palabra tiene más de 3 letras, la sigla es `-`.
 - La **letra más repetida** del nombre, sin distinguir mayúsculas ni contar espacios, y cuántas veces aparece. Si hay empate, la que va primero en el alfabeto.
 
-Con la entrada `Pontificia Universidad Catolica de Valparaiso`:
+Con la entrada `Museo Nacional de Bellas Artes`:
 
 ```output
-Sigla: PUCV
-Letra más repetida: a (7 veces)
+Sigla: MNBA
+Letra más repetida: a (4 veces)
 ```
 
 <!-- plantilla -->
@@ -60,8 +60,13 @@ for letra in "abcdefghijklmnopqrstuvwxyz":
         mejor = letra
         mejor_veces = veces
 
+if mejor_veces == 1:
+    unidad = "vez"
+else:
+    unidad = "veces"
+
 print(f"Sigla: {sigla}")
-print(f"Letra más repetida: {mejor} ({mejor_veces} veces)")
+print(f"Letra más repetida: {mejor} ({mejor_veces} {unidad})")
 ```
 
 <!-- explicacion -->
