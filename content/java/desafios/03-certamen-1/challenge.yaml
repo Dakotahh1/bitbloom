@@ -1,0 +1,6 @@
+title: Certamen 1
+description: Todo lo de los dos primeros módulos en problemas más largos, con varias clases que trabajan juntas. Sin colecciones.
+module: objetos
+kind: certamen
+timeLimit: 90
+difficulty: media
