@@ -368,8 +368,8 @@ parejas:
 
 En C cada expresión se imprime con `printf("%d\n", ...)`; si necesita otro formato, se indica con `fmt`
 (por ejemplo `fmt: '%c'`) y la tarjeta lo muestra. En Java se imprime con `System.out.println(...)` dentro
-de un `main` que importa `java.util.*`, y en Python con `print(...)`. Dentro de un nivel no se repiten expresiones ni valores,
-para que cada tablero tenga una sola solución.
+de un `main` que importa `java.util.*`, y en Python con `print(...)`. Dentro de un nivel no se repiten
+expresiones ni valores, para que cada tablero tenga una sola solución.
 
 `input` es opcional en los juegos con código: es la entrada que se usa al ejecutarlo. El validador revisa
 que cada ronda compile, en C sin advertencias, y además:

@@ -86,7 +86,7 @@ enseñó hasta su tema, un control o certamen lo que enseñan su módulo y los a
 `split`, un `struct`, `ArrayList`, `groupby`) y el tema que la enseña. Lo usan la app y el validador:
 
 - Cuando las pruebas pasan pero el código usa algo de más adelante, el ejercicio no cuenta como resuelto y el
-  panel de pruebas dice qué quitar y en qué tema se ve (`judge.ts`).
+  panel de pruebas dice qué quitar y en qué tema se ve (`Workspace.svelte` lo revisa al comprobar).
 - Después de pasar de verdad, el panel ofrece la solución de referencia. Al terminar un desafío, los
   resultados muestran la de cada ejercicio y piden confirmación antes de mostrar las de los que quedaron sin
   resolver.
@@ -265,7 +265,8 @@ archivos y una versión calculada a partir de su contenido.
   versión en el nombre.
 - **Archivos de la app:** se sirven desde el caché; como llevan hash en el nombre, nunca quedan obsoletos.
 - **Compiladores:** los archivos de jsDelivr (Clang, Pyodide, javac y TeaVM) y las librerías de PyPI se
-  guardan en un caché aparte la primera vez que se usan y sobreviven a las actualizaciones. Ajustes muestra el espacio usado y permite liberarlo.
+  guardan en un caché aparte la primera vez que se usan y sobreviven a las actualizaciones. Ajustes muestra
+  el espacio usado y permite liberarlo.
 - **Actualizaciones:** la versión nueva se instala en segundo plano y aparece un aviso
   con el botón "Actualizar ahora", que guarda los borradores pendientes y recarga.
 
@@ -281,8 +282,9 @@ La interfaz, el progreso, los juegos y el compañero no dependen del mundo. Para
    worker en `src/lib/runtimes/<id>/` que devuelva salida, diagnósticos y archivos, conéctalo en
    `manager.svelte.ts` y enseña al validador a ejecutarlo.
 3. Regístralo en `src/lib/languages/registry.ts`: nombre, curso, motor, color, ícono, tamaño de la
-   descarga, código inicial y soporte del editor. Su color es uno de los pétalos de
-   `src/styles/themes.css`.
+   descarga, código inicial y soporte del editor. Los cuatro pétalos de mundo ya están tomados, así que
+   necesita una familia de color nueva en `src/styles/themes.css` y en el tipo `Petal` (ver
+   [el diseño](DESIGN.md#los-pétalos)).
 4. Agrega su id a `LangId` en `src/lib/content/types.ts`, y su motor a `RuntimeId` si es nuevo.
 5. Escribe sus reglas en `src/lib/content/restrictions.js`, los temas de cada nivel de juego en
    `src/sections/games/catalog.ts` y, si quieres, sus ejemplos del recorrido en
