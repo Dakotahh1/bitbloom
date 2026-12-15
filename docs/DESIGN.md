@@ -65,12 +65,14 @@ bloque completo con una familia.
 | Lima      | `#c6f24e` | Crecimiento: XP, aciertos, lo que ya está hecho |
 | Cielo     | `#3cc8f5` | El mundo de C, notas e información             |
 | Sol       | `#ffc53d` | El mundo de Python, estrellas y advertencias   |
-| Mandarina | `#ff8a3d` | La racha y lo que quedó a medias               |
+| Mandarina | `#ff8a3d` | El mundo de Java, la racha y lo que quedó a medias |
 | Rosa      | `#ff5c8a` | Logros, juegos, errores y el acento general    |
-| Uva       | `#a594ff` | Desafíos, agenda y lecciones nuevas            |
+| Uva       | `#a594ff` | El mundo de datos, desafíos, agenda y lecciones nuevas |
 
-Dentro de un lenguaje el acento cambia: cielo en C y sol en Python. Fuera de ellos (bienvenida, pantalla
-de carga) el acento es rosa.
+Dentro de un mundo el acento cambia: cielo en C, sol en Python, mandarina en Java y uva en Python para
+datos. Fuera de ellos (bienvenida, pantalla de carga) el acento es rosa. Lima y rosa no se usan como color
+de un mundo porque marcan el progreso y los logros, que aparecen en todos; un mundo nuevo necesita una
+familia nueva en `src/styles/themes.css`, con su tinta y sus mezclas en cada tema.
 
 ### Temas
 
@@ -182,7 +184,8 @@ las duraciones bajan a 1 ms y Pip se queda quieto en su esquina.
 
 El logo son cinco pétalos con forma de bit (cuadrados redondeados) alrededor de un prompt de terminal: un
 programa que florece. Se dibuja en código en `scripts/brand/logo.mjs`, que genera el favicon, los íconos
-de la app instalable y la imagen para redes (`npm run icons`).
+de la app instalable y la imagen para redes (`npm run icons`). La imagen para redes va sobre un fondo
+plano y muestra un pétalo por mundo.
 
 ## Pip
 
