@@ -1,14 +1,14 @@
 ---
 title: Alumnos en común
 difficulty: media
-minutes: 10
+minutes: 12
 tags:
-  - TreeSet
+  - TreeSet en atributos
   - operaciones de conjuntos
-summary: Compara las listas de dos ramos con operaciones de conjuntos.
+summary: Escribe una clase Ramo que compara sus alumnos con los de otro ramo.
 hints:
-  - Lee cada ramo en su propio TreeSet<String>.
-  - text: Para cada operación, parte de una copia, new TreeSet<>(a), y aplica retainAll o removeAll.
+  - Un método de Ramo puede leer el atributo privado de otro Ramo, otro.alumnos, porque private protege la clase, no cada objeto.
+  - text: Para cada operación, parte de una copia, new TreeSet<>(alumnos), y aplica retainAll o removeAll con los alumnos del otro.
     after: 2
 tests:
   - in: |-
@@ -41,7 +41,13 @@ tests:
       Solo en B: []
 ---
 
-Lee la cantidad de alumnos del ramo A y sus nombres, y después lo mismo para el ramo B. Muestra, en orden alfabético, los que están en los dos ramos, los que solo están en A y los que solo están en B. Si un grupo queda vacío, muestra `[]`, como lo hace `println` con un conjunto vacío.
+Escribe una clase `Ramo` que guarde los nombres de sus alumnos en un `TreeSet` privado, con estos métodos:
+
+- `inscribir(nombre)` agrega un alumno;
+- `enComun(otro)` devuelve un conjunto nuevo con los alumnos que están en este ramo y en `otro`;
+- `soloAqui(otro)` devuelve un conjunto nuevo con los alumnos de este ramo que no están en `otro`.
+
+Ninguno de los dos métodos cambia los ramos. Después, lee la cantidad de alumnos del ramo A y sus nombres, y lo mismo para el ramo B. Muestra, en orden alfabético, los que están en los dos ramos, los que solo están en A y los que solo están en B. Si un grupo queda vacío, muestra `[]`, como lo hace `println` con un conjunto vacío.
 
 Con esta entrada:
 
@@ -65,32 +71,46 @@ Solo en B: [Bruno]
 import java.util.Scanner;
 import java.util.TreeSet;
 
+class Ramo {
+    private TreeSet<String> alumnos = new TreeSet<>();
+
+    public void inscribir(String nombre) {
+        alumnos.add(nombre);
+    }
+
+    public TreeSet<String> enComun(Ramo otro) {
+        TreeSet<String> comunes = new TreeSet<>(alumnos);
+        comunes.retainAll(otro.alumnos);
+        return comunes;
+    }
+
+    public TreeSet<String> soloAqui(Ramo otro) {
+        TreeSet<String> solo = new TreeSet<>(alumnos);
+        solo.removeAll(otro.alumnos);
+        return solo;
+    }
+}
+
 public class Main {
-    static TreeSet<String> leer(Scanner sc) {
+    static Ramo leer(Scanner sc) {
+        Ramo ramo = new Ramo();
         int n = sc.nextInt();
-        TreeSet<String> ramo = new TreeSet<>();
         for (int i = 0; i < n; i++) {
-            ramo.add(sc.next());
+            ramo.inscribir(sc.next());
         }
         return ramo;
     }
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        TreeSet<String> a = leer(sc);
-        TreeSet<String> b = leer(sc);
-        TreeSet<String> ambos = new TreeSet<>(a);
-        ambos.retainAll(b);
-        TreeSet<String> soloA = new TreeSet<>(a);
-        soloA.removeAll(b);
-        TreeSet<String> soloB = new TreeSet<>(b);
-        soloB.removeAll(a);
-        System.out.println("En los dos: " + ambos);
-        System.out.println("Solo en A: " + soloA);
-        System.out.println("Solo en B: " + soloB);
+        Ramo a = leer(sc);
+        Ramo b = leer(sc);
+        System.out.println("En los dos: " + a.enComun(b));
+        System.out.println("Solo en A: " + a.soloAqui(b));
+        System.out.println("Solo en B: " + b.soloAqui(a));
     }
 }
 ```
 
 <!-- explicacion -->
-Sin las copias, `a.retainAll(b)` dejaría en `a` solo los comunes, y la siguiente operación partiría de un conjunto ya cambiado. Un método `leer` que recibe el `Scanner` evita escribir dos veces el mismo ciclo de lectura.
+Sin las copias, `alumnos.retainAll(...)` dejaría en el ramo solo los comunes, y la siguiente pregunta partiría de un ramo ya cambiado. Fíjate en `b.soloAqui(a)`: el mismo método responde las dos últimas líneas, cambiando qué ramo pregunta y cuál se pasa como parámetro. `private` impide que el `main` toque los conjuntos, pero no que un `Ramo` lea los de otro `Ramo`.

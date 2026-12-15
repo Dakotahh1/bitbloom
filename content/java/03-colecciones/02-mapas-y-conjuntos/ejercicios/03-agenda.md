@@ -3,11 +3,12 @@ title: Agenda telefónica
 difficulty: facil
 minutes: 8
 tags:
-  - HashMap
-summary: Guarda, busca y borra teléfonos por nombre.
+  - HashMap en atributos
+  - 'null'
+summary: Completa una agenda que guarda, busca y borra teléfonos en un mapa privado.
 hints:
-  - Un HashMap<String, String> guarda el teléfono de cada nombre.
-  - text: Para saber si agregar es un cambio, pregunta containsKey antes del put.
+  - Para saber si guardar es un cambio, pregunta containsKey antes del put.
+  - text: get devuelve null cuando la clave no está, justo lo que buscar tiene que devolver.
     after: 2
 tests:
   - in: |-
@@ -55,13 +56,12 @@ tests:
       Contactos: 3
 ---
 
-Lee órdenes hasta `fin`:
+El `main` ya está escrito. Completa la clase `Agenda`, que guarda el teléfono de cada nombre en un `HashMap` privado:
 
-- `agregar nombre teléfono`: muestra `Guardado nombre`, o `Actualizado nombre` si ya tenía teléfono.
-- `buscar nombre`: muestra el teléfono, o `nombre no está`.
-- `borrar nombre`: muestra `Borrado nombre`, o `nombre no está`.
-
-Al final, muestra cuántos contactos quedaron.
+- `guardar(nombre, telefono)` guarda el teléfono y devuelve si ese nombre ya tenía uno;
+- `buscar(nombre)` devuelve el teléfono, o `null` si el nombre no está;
+- `borrar(nombre)` quita el contacto y devuelve si estaba;
+- `cantidad()` dice cuántos contactos hay.
 
 Con esta entrada:
 
@@ -89,36 +89,125 @@ Luis no está
 Contactos: 1
 ```
 
+<!-- plantilla -->
+```java
+import java.util.HashMap;
+import java.util.Scanner;
+
+class Agenda {
+    private HashMap<String, String> contactos = new HashMap<>();
+
+    public boolean guardar(String nombre, String telefono) {
+        return false;
+    }
+
+    public String buscar(String nombre) {
+        return null;
+    }
+
+    public boolean borrar(String nombre) {
+        return false;
+    }
+
+    public int cantidad() {
+        return 0;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Agenda agenda = new Agenda();
+        String orden = sc.next();
+        while (!orden.equals("fin")) {
+            String nombre = sc.next();
+            if (orden.equals("agregar")) {
+                if (agenda.guardar(nombre, sc.next())) {
+                    System.out.println("Actualizado " + nombre);
+                } else {
+                    System.out.println("Guardado " + nombre);
+                }
+            } else if (orden.equals("buscar")) {
+                String telefono = agenda.buscar(nombre);
+                if (telefono == null) {
+                    System.out.println(nombre + " no está");
+                } else {
+                    System.out.println(telefono);
+                }
+            } else if (agenda.borrar(nombre)) {
+                System.out.println("Borrado " + nombre);
+            } else {
+                System.out.println(nombre + " no está");
+            }
+            orden = sc.next();
+        }
+        System.out.println("Contactos: " + agenda.cantidad());
+    }
+}
+```
+
 <!-- solucion -->
 ```java
 import java.util.HashMap;
 import java.util.Scanner;
 
+class Agenda {
+    private HashMap<String, String> contactos = new HashMap<>();
+
+    public boolean guardar(String nombre, String telefono) {
+        boolean yaEstaba = contactos.containsKey(nombre);
+        contactos.put(nombre, telefono);
+        return yaEstaba;
+    }
+
+    public String buscar(String nombre) {
+        return contactos.get(nombre);
+    }
+
+    public boolean borrar(String nombre) {
+        if (!contactos.containsKey(nombre)) {
+            return false;
+        }
+        contactos.remove(nombre);
+        return true;
+    }
+
+    public int cantidad() {
+        return contactos.size();
+    }
+}
+
 public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        HashMap<String, String> agenda = new HashMap<>();
+        Agenda agenda = new Agenda();
         String orden = sc.next();
         while (!orden.equals("fin")) {
             String nombre = sc.next();
             if (orden.equals("agregar")) {
-                String telefono = sc.next();
-                System.out.println((agenda.containsKey(nombre) ? "Actualizado " : "Guardado ") + nombre);
-                agenda.put(nombre, telefono);
-            } else if (!agenda.containsKey(nombre)) {
-                System.out.println(nombre + " no está");
+                if (agenda.guardar(nombre, sc.next())) {
+                    System.out.println("Actualizado " + nombre);
+                } else {
+                    System.out.println("Guardado " + nombre);
+                }
             } else if (orden.equals("buscar")) {
-                System.out.println(agenda.get(nombre));
-            } else {
-                agenda.remove(nombre);
+                String telefono = agenda.buscar(nombre);
+                if (telefono == null) {
+                    System.out.println(nombre + " no está");
+                } else {
+                    System.out.println(telefono);
+                }
+            } else if (agenda.borrar(nombre)) {
                 System.out.println("Borrado " + nombre);
+            } else {
+                System.out.println(nombre + " no está");
             }
             orden = sc.next();
         }
-        System.out.println("Contactos: " + agenda.size());
+        System.out.println("Contactos: " + agenda.cantidad());
     }
 }
 ```
 
 <!-- explicacion -->
-El teléfono se guarda como texto, no como número: no se suma ni se multiplica, y como texto conserva un posible cero al principio. Aquí `HashMap` basta, porque el programa nunca recorre la agenda: solo busca por nombre.
+El teléfono se guarda como texto, no como número: no se suma ni se multiplica, y como texto conserva un posible cero al principio. Aquí `HashMap` basta, porque la agenda nunca se recorre: solo se busca por nombre. Que `buscar` devuelva `null` es una forma común en Java de decir "no hay": por eso el `main` lo compara con `==` antes de usar el resultado.
