@@ -91,7 +91,7 @@ La línea leída incluye el `'\n'` del final, por eso el `printf` de arriba no a
 
 Este programa suma los montos de `ventas.txt`. Los ejemplos de las lecciones corren en una carpeta vacía, así que al ejecutarlo vas a ver el mensaje de error. Eso es justo lo que debe pasar cuando un archivo no existe: el programa avisa y termina en orden, en vez de fallar al usar un puntero `NULL`.
 
-```c run
+```c run error
 #include <stdio.h>
 
 int main(void) {

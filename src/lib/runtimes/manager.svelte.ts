@@ -236,7 +236,7 @@ async function compileC(code: string): Promise<CompileResult> {
     const result: CompileResult = {
       ok: r.ok,
       wasm: r.wasm,
-      diagnostics: parseClang(r.diagnostics),
+      diagnostics: parseClang(r.diagnostics, code),
       raw: r.diagnostics,
     };
     compileCache.set(code, result);
@@ -677,7 +677,7 @@ export async function checkCode(lang: LangId, code: string): Promise<Diagnostic[
   try {
     if (rt === 'c') {
       const r = await cCompiler.call<{ diagnostics: string }>({ type: 'syntax', code });
-      return parseClang(r.diagnostics);
+      return parseClang(r.diagnostics, code);
     }
     if (rt === 'java') {
       const r = await javaCompiler.call<JavacReply>({ type: 'syntax', code });
