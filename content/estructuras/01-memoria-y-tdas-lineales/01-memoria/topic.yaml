@@ -1,0 +1,3 @@
+title: "Memoria dinámica"
+summary: "Stack, heap y memoria estática; malloc, calloc, realloc y free; structs en el heap y nodos enlazados a mano."
+icon: memory

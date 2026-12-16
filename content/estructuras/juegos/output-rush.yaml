@@ -1,0 +1,841 @@
+# Predice la salida (Estructuras en C). `answer` es el índice (desde 0) de la opción correcta.
+# El verificador compila cada programa y compara su salida con esa opción.
+# level: 1 memoria, listas, pilas y colas; 2 complejidad, mapas y árboles; 3 montículos y grafos.
+
+- level: 1
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int a = 5;
+        int *p = &a;
+        *p = *p + 3;
+        printf("%d\n", a);
+        return 0;
+    }
+  options: ["5", "3", "8", "0"]
+  answer: 2
+  explain: p guarda la dirección de a, así que cambiar *p es cambiar a.
+
+- level: 1
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+
+    int main(void) {
+        int *p = malloc(sizeof(int));
+        int *q = p;
+        *p = 4;
+        *q = *q * 10;
+        printf("%d\n", *p);
+        free(p);
+        return 0;
+    }
+  options: ["4", "10", "40", "0"]
+  answer: 2
+  explain: 'p y q guardan la misma dirección: hay un solo int en el heap y los dos punteros lo cambian.'
+
+- level: 1
+  code: |
+    #include <stdio.h>
+
+    typedef struct {
+        int x, y;
+    } Punto;
+
+    void mover(Punto p) {
+        p.x = p.x + 10;
+    }
+
+    void moverBien(Punto *p) {
+        p->x = p->x + 10;
+    }
+
+    int main(void) {
+        Punto a = {1, 2};
+        mover(a);
+        moverBien(&a);
+        printf("%d %d\n", a.x, a.y);
+        return 0;
+    }
+  options: ["21 2", "1 2", "11 2", "11 12"]
+  answer: 2
+  explain: mover recibe una copia del struct y su cambio se pierde. moverBien recibe la dirección y cambia el original.
+
+- level: 1
+  code: |
+    #include <stdio.h>
+    #include "stack.h"
+
+    int main(void) {
+        int v[] = {4, 7, 9};
+        Stack *P = stack_create();
+        for (int i = 0; i < 3; i++) {
+            stack_push(P, &v[i]);
+        }
+        stack_pop(P);
+        printf("%d %d\n", *(int *)stack_top(P), stack_size(P));
+        stack_destroy(P);
+        return 0;
+    }
+  options: ["4 2", "9 3", "7 3", "7 2"]
+  answer: 3
+  explain: El 9 entró último, así que sale primero. Arriba queda el 7, con dos datos en la pila.
+
+- level: 1
+  code: |
+    #include <stdio.h>
+    #include "queue.h"
+
+    int main(void) {
+        Queue *Q = queue_create();
+        queue_insert(Q, "ana");
+        queue_insert(Q, "beto");
+        queue_insert(Q, "caro");
+        queue_remove(Q);
+        queue_insert(Q, "dani");
+        printf("%s %d\n", (char *)queue_front(Q), queue_size(Q));
+        queue_destroy(Q);
+        return 0;
+    }
+  options: ["ana 3", "dani 3", "caro 4", "beto 3"]
+  answer: 3
+  explain: Sale ana, la primera que llegó. dani entra al final, así que al frente queda beto, con tres en la cola.
+
+- level: 1
+  code: |
+    #include <stdio.h>
+    #include "list.h"
+
+    int main(void) {
+        int v[] = {1, 2, 3, 4};
+        List *L = list_create();
+        list_pushFront(L, &v[0]);
+        list_pushBack(L, &v[1]);
+        list_pushFront(L, &v[2]);
+        list_pushBack(L, &v[3]);
+        for (int *x = list_first(L); x != NULL; x = list_next(L)) {
+            printf("%d ", *x);
+        }
+        printf("\n");
+        list_destroy(L);
+        return 0;
+    }
+  options: ["3 1 2 4", "1 2 3 4", "4 2 1 3", "3 1 4 2"]
+  answer: 0
+  explain: 'pushFront pone al comienzo y pushBack al final: 1, luego 1 2, luego 3 1 2 y por último 3 1 2 4.'
+
+- level: 1
+  code: |
+    #include <stdio.h>
+
+    typedef struct Nodo {
+        int dato;
+        struct Nodo *sig;
+    } Nodo;
+
+    int main(void) {
+        Nodo c = {2, NULL};
+        Nodo b = {8, &c};
+        Nodo a = {5, &b};
+        int suma = 0;
+        for (Nodo *p = &a; p != NULL; p = p->sig) {
+            suma += p->dato;
+        }
+        printf("%d %d\n", a.sig->sig->dato, suma);
+        return 0;
+    }
+  options: ["2 15", "8 15", "2 13", "5 15"]
+  answer: 0
+  explain: 'Desde a, dos saltos por sig llegan a c, que guarda 2. El ciclo recorre los tres nodos: 5 + 8 + 2 = 15.'
+
+- level: 1
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+
+    typedef struct Nodo {
+        int dato;
+        struct Nodo *sig;
+    } Nodo;
+
+    void insertarAlInicio(Nodo **cabeza, int dato) {
+        Nodo *nuevo = malloc(sizeof(Nodo));
+        nuevo->dato = dato;
+        nuevo->sig = *cabeza;
+        *cabeza = nuevo;
+    }
+
+    int main(void) {
+        Nodo *cabeza = NULL;
+        for (int i = 1; i <= 4; i++) {
+            insertarAlInicio(&cabeza, i * i);
+        }
+        while (cabeza != NULL) {
+            Nodo *sig = cabeza->sig;
+            printf("%d ", cabeza->dato);
+            free(cabeza);
+            cabeza = sig;
+        }
+        printf("\n");
+        return 0;
+    }
+  options: ["1 4 9 16", "16 9 4 1", "16 9 4", "1 2 3 4"]
+  answer: 1
+  explain: Cada nodo nuevo queda adelante, así que el último que entró, el 16, es la cabeza.
+
+- level: 1
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int pila[5];
+        int tope = 0;
+        pila[tope++] = 4;
+        pila[tope++] = 7;
+        pila[tope++] = 9;
+        tope--;
+        pila[tope++] = 6;
+        printf("%d %d\n", pila[tope - 1], tope);
+        return 0;
+    }
+  options: ["6 3", "9 3", "6 4", "7 2"]
+  answer: 0
+  explain: Sacar solo baja tope. El 6 se escribe en la casilla donde estaba el 9, y vuelven a ser tres datos.
+
+- level: 1
+  code: |
+    #include <stdio.h>
+
+    #define CAP 4
+
+    int main(void) {
+        int cola[CAP];
+        int inicio = 0, cantidad = 0;
+        for (int x = 10; x <= 30; x += 10) {
+            cola[(inicio + cantidad) % CAP] = x;
+            cantidad++;
+        }
+        inicio = (inicio + 2) % CAP;
+        cantidad -= 2;
+        for (int x = 40; x <= 50; x += 10) {
+            cola[(inicio + cantidad) % CAP] = x;
+            cantidad++;
+        }
+        printf("%d %d %d\n", cola[0], inicio, cantidad);
+        return 0;
+    }
+  options: ["10 2 3", "50 0 3", "50 2 3", "40 2 3"]
+  answer: 2
+  explain: Al pasar el final del arreglo, % CAP vuelve a la casilla 0, que el 10 dejó libre. Por eso el 50 queda en cola[0].
+
+- level: 1
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+
+    int main(void) {
+        int capacidad = 1, tamano = 0, copias = 0;
+        int *datos = malloc(capacidad * sizeof(int));
+        for (int x = 1; x <= 9; x++) {
+            if (tamano == capacidad) {
+                copias += tamano;
+                capacidad *= 2;
+                datos = realloc(datos, capacidad * sizeof(int));
+            }
+            datos[tamano++] = x;
+        }
+        printf("%d %d\n", capacidad, copias);
+        free(datos);
+        return 0;
+    }
+  options: ["9 9", "16 8", "8 15", "16 15"]
+  answer: 3
+  explain: 'La capacidad se duplica al llenarse: 1, 2, 4, 8 y 16. Cada vez se copian los datos que había: 1 + 2 + 4 + 8 = 15, menos de dos copias por dato.'
+
+- level: 1
+  code: |
+    #include <stdio.h>
+    #include "stack.h"
+    #include "queue.h"
+
+    int main(void) {
+        int v[] = {1, 2, 3, 4};
+        Queue *Q = queue_create();
+        Stack *P = stack_create();
+        for (int i = 0; i < 4; i++) {
+            queue_insert(Q, &v[i]);
+        }
+        for (int i = 0; i < 2; i++) {
+            stack_push(P, queue_remove(Q));
+        }
+        while (stack_size(P) > 0) {
+            queue_insert(Q, stack_pop(P));
+        }
+        while (queue_size(Q) > 0) {
+            printf("%d ", *(int *)queue_remove(Q));
+        }
+        printf("\n");
+        queue_destroy(Q);
+        stack_destroy(P);
+        return 0;
+    }
+  options: ["3 4 2 1", "2 1 3 4", "3 4 1 2", "4 3 2 1"]
+  answer: 0
+  explain: El 1 y el 2 pasan a la pila y vuelven a la cola al revés, detrás del 3 y el 4.
+
+- level: 2
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int n = 6, pasos = 0;
+        for (int i = 0; i < n; i++) {
+            for (int j = i + 1; j < n; j++) {
+                pasos++;
+            }
+        }
+        printf("%d\n", pasos);
+        return 0;
+    }
+  options: ["36", "30", "15", "21"]
+  answer: 2
+  explain: 'Cada i se compara con los que vienen después: 5 + 4 + 3 + 2 + 1 = 15, que es n(n - 1)/2. Por eso estos dos ciclos son O(n²).'
+
+- level: 2
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int pasos = 0;
+        for (int i = 1000; i > 1; i /= 2) {
+            pasos++;
+        }
+        printf("%d\n", pasos);
+        return 0;
+    }
+  options: ["9", "10", "500", "1000"]
+  answer: 0
+  explain: 'Cada vuelta divide i por 2: 1000, 500, 250, 125, 62, 31, 15, 7 y 3. Son unas log₂ n vueltas.'
+
+- level: 2
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int v[] = {3, 8, 12, 17, 21, 25, 30, 34, 41, 47, 52, 60, 66, 71, 80};
+        int buscado = 66, inicio = 0, fin = 14, vueltas = 0;
+        while (inicio <= fin) {
+            int medio = (inicio + fin) / 2;
+            vueltas++;
+            if (v[medio] == buscado) {
+                printf("posicion %d, vueltas %d\n", medio, vueltas);
+                return 0;
+            }
+            if (v[medio] < buscado) {
+                inicio = medio + 1;
+            } else {
+                fin = medio - 1;
+            }
+        }
+        printf("no esta\n");
+        return 0;
+    }
+  options: ["posicion 12, vueltas 3", "posicion 12, vueltas 13", "posicion 12, vueltas 4", "posicion 11, vueltas 4"]
+  answer: 2
+  explain: Mira el 34, el 60, el 71 y por fin el 66. Cada vuelta descarta la mitad, y con 15 datos bastan 4 vueltas.
+
+- level: 2
+  code: |
+    #include <stdio.h>
+    #include "map.h"
+
+    int main(void) {
+        int uno = 1, dos = 2;
+        Map *M = map_create(hash_string, equal_string);
+        map_insert(M, "pan", &uno);
+        map_insert(M, "pan", &dos);
+        MapPair *par = map_search(M, "pan");
+        printf("%d %d\n", *(int *)par->value, map_size(M));
+        map_destroy(M);
+        return 0;
+    }
+  options: ["2 1", "1 1", "2 2", "1 2"]
+  answer: 1
+  explain: 'Si la clave ya está, map_insert no hace nada: el valor sigue siendo el primero. Para cambiarlo se busca el par y se cambia su valor.'
+
+- level: 2
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include "map.h"
+
+    int main(void) {
+        char *palabras[] = {"sol", "mar", "sol", "luna", "sol", "mar"};
+        Map *M = map_create(hash_string, equal_string);
+        for (int i = 0; i < 6; i++) {
+            MapPair *par = map_search(M, palabras[i]);
+            if (par == NULL) {
+                int *cuenta = malloc(sizeof(int));
+                *cuenta = 1;
+                map_insert(M, palabras[i], cuenta);
+            } else {
+                (*(int *)par->value)++;
+            }
+        }
+        printf("%d %d\n", map_size(M), *(int *)map_search(M, "sol")->value);
+        for (MapPair *par = map_first(M); par != NULL; par = map_next(M)) {
+            free(par->value);
+        }
+        map_destroy(M);
+        return 0;
+    }
+  options: ["3 3", "6 3", "3 1", "4 3"]
+  answer: 0
+  explain: Hay tres palabras distintas (sol, mar y luna), y sol aparece tres veces.
+
+- level: 2
+  code: |
+    #include <stdio.h>
+    #include "map.h"
+
+    int main(void) {
+        int claves[] = {30, 10, 50, 20, 40};
+        Map *M = sorted_map_create(lower_int);
+        for (int i = 0; i < 5; i++) {
+            map_insert(M, &claves[i], NULL);
+        }
+        for (MapPair *par = map_first(M); par != NULL; par = map_next(M)) {
+            printf("%d ", *(int *)par->key);
+        }
+        printf("\n");
+        map_destroy(M);
+        return 0;
+    }
+  options: ["30 10 50 20 40", "50 40 30 20 10", "30 10 20 50 40", "10 20 30 40 50"]
+  answer: 3
+  explain: El mapa ordenado se recorre de la menor a la mayor clave, sin importar el orden en que entraron.
+
+- level: 2
+  code: |
+    #include <stdio.h>
+    #include "map.h"
+
+    int main(void) {
+        int claves[] = {10, 20, 30, 40};
+        Map *M = sorted_map_create(lower_int);
+        for (int i = 0; i < 4; i++) {
+            map_insert(M, &claves[i], NULL);
+        }
+        int desde = 25;
+        for (MapPair *par = map_upper_bound(M, &desde); par != NULL; par = map_next(M)) {
+            printf("%d ", *(int *)par->key);
+        }
+        printf("\n");
+        map_destroy(M);
+        return 0;
+    }
+  options: ["20 30 40", "30 40", "10 20", "30"]
+  answer: 1
+  explain: map_upper_bound lleva al primer par con clave mayor o igual a 25, el 30, y map_next sigue desde ahí.
+
+- level: 2
+  code: |
+    #include <stdio.h>
+
+    int hash(const char *s, int capacidad) {
+        int suma = 0;
+        for (int i = 0; s[i] != '\0'; i++) {
+            suma += s[i];
+        }
+        return suma % capacidad;
+    }
+
+    int main(void) {
+        printf("%d %d %d\n", hash("ab", 10), hash("ba", 10), hash("ac", 10));
+        return 0;
+    }
+  options: ["5 6 6", "195 195 196", "5 5 6", "5 5 5"]
+  answer: 2
+  explain: Los códigos de a, b y c son 97, 98 y 99. Como esta función solo suma las letras, "ab" y "ba" siempre chocan.
+
+- level: 2
+  code: |
+    #include <stdio.h>
+
+    #define CAP 7
+
+    int main(void) {
+        int tabla[CAP];
+        for (int i = 0; i < CAP; i++) {
+            tabla[i] = -1;
+        }
+        int claves[] = {10, 17, 3, 24};
+        for (int k = 0; k < 4; k++) {
+            int pos = claves[k] % CAP;
+            while (tabla[pos] != -1) {
+                pos = (pos + 1) % CAP;
+            }
+            tabla[pos] = claves[k];
+        }
+        for (int i = 0; i < CAP; i++) {
+            printf("%d ", tabla[i]);
+        }
+        printf("\n");
+        return 0;
+    }
+  options: ["10 17 3 24 -1 -1 -1", "-1 -1 -1 24 17 3 10", "-1 -1 -1 10 17 3 24", "-1 -1 -1 10 17 24 3"]
+  answer: 2
+  explain: Las cuatro claves dan 3 al dividir por 7. Cada una sigue a la casilla siguiente hasta encontrar una libre.
+
+- level: 2
+  code: |
+    #include <stdio.h>
+
+    typedef struct Nodo {
+        int clave;
+        struct Nodo *izq, *der;
+    } Nodo;
+
+    void recorrer(Nodo *raiz) {
+        if (raiz == NULL) {
+            return;
+        }
+        printf("%d ", raiz->clave);
+        recorrer(raiz->izq);
+        recorrer(raiz->der);
+    }
+
+    int main(void) {
+        Nodo n20 = {20, NULL, NULL}, n40 = {40, NULL, NULL}, n60 = {60, NULL, NULL};
+        Nodo n30 = {30, &n20, &n40}, n70 = {70, &n60, NULL};
+        Nodo raiz = {50, &n30, &n70};
+        recorrer(&raiz);
+        printf("\n");
+        return 0;
+    }
+  options: ["20 30 40 50 60 70", "20 40 30 60 70 50", "50 30 20 40 70 60", "50 30 70 20 40 60"]
+  answer: 2
+  explain: 'Muestra el nodo antes que sus hijos: es el recorrido en preorden. En orden habría salido de menor a mayor.'
+
+- level: 2
+  code: |
+    #include <stdio.h>
+
+    typedef struct Nodo {
+        int clave;
+        struct Nodo *izq, *der;
+    } Nodo;
+
+    int altura(Nodo *raiz) {
+        if (raiz == NULL) {
+            return -1;
+        }
+        int izq = altura(raiz->izq);
+        int der = altura(raiz->der);
+        return 1 + (izq > der ? izq : der);
+    }
+
+    int main(void) {
+        Nodo n10 = {10, NULL, NULL}, n70 = {70, NULL, NULL};
+        Nodo n20 = {20, &n10, NULL};
+        Nodo n30 = {30, &n20, NULL};
+        Nodo raiz = {50, &n30, &n70};
+        printf("altura %d, balance %d\n", altura(&raiz), altura(raiz.izq) - altura(raiz.der));
+        return 0;
+    }
+  options: ["altura 4, balance 2", "altura 3, balance 2", "altura 3, balance -2", "altura 4, balance 3"]
+  answer: 1
+  explain: 'La rama 50, 30, 20, 10 tiene 3 aristas. A la izquierda la altura es 2 y a la derecha 0: el balance de 2 dice que hay que rotar.'
+
+- level: 2
+  code: |
+    #include <stdio.h>
+
+    typedef struct Nodo {
+        int clave;
+        struct Nodo *izq, *der;
+    } Nodo;
+
+    Nodo *rotarDerecha(Nodo *y) {
+        Nodo *x = y->izq;
+        y->izq = x->der;
+        x->der = y;
+        return x;
+    }
+
+    void preorden(Nodo *raiz) {
+        if (raiz == NULL) {
+            return;
+        }
+        printf("%d ", raiz->clave);
+        preorden(raiz->izq);
+        preorden(raiz->der);
+    }
+
+    int main(void) {
+        Nodo n10 = {10, NULL, NULL}, n25 = {25, NULL, NULL}, n40 = {40, NULL, NULL};
+        Nodo n20 = {20, &n10, &n25};
+        Nodo n30 = {30, &n20, &n40};
+        preorden(rotarDerecha(&n30));
+        printf("\n");
+        return 0;
+    }
+  options: ["30 20 10 25 40", "20 10 25 30 40", "10 20 25 30 40", "20 10 30 25 40"]
+  answer: 3
+  explain: El 20 sube a la raíz y el 30 baja a su derecha. El 25, que era hijo derecho del 20, pasa a ser hijo izquierdo del 30.
+
+- level: 3
+  code: |
+    #include <stdio.h>
+    #include "heap.h"
+
+    int main(void) {
+        Heap *H = heap_create();
+        heap_push(H, "lavar", 2);
+        heap_push(H, "pagar", 9);
+        heap_push(H, "comprar", 5);
+        heap_push(H, "llamar", 9);
+        while (heap_size(H) > 0) {
+            printf("%s ", (char *)heap_pop(H));
+        }
+        printf("\n");
+        heap_destroy(H);
+        return 0;
+    }
+  options: ["llamar pagar comprar lavar", "pagar llamar comprar lavar", "lavar comprar pagar llamar", "pagar comprar llamar lavar"]
+  answer: 1
+  explain: Sale primero la mayor prioridad. pagar y llamar empatan con 9, y con heap.h sale primero el que entró antes.
+
+- level: 3
+  code: |
+    #include <stdio.h>
+    #include "heap.h"
+
+    int main(void) {
+        int v[] = {7, 3, 9, 1};
+        Heap *H = heap_create();
+        for (int i = 0; i < 4; i++) {
+            heap_push(H, &v[i], -v[i]);
+        }
+        heap_pop(H);
+        printf("%d %d\n", *(int *)heap_top(H), heap_size(H));
+        heap_destroy(H);
+        return 0;
+    }
+  options: ["1 3", "7 3", "9 3", "3 3"]
+  answer: 3
+  explain: Con la prioridad negativa sale primero el menor. Sale el 1 y arriba queda el 3, con tres datos.
+
+- level: 3
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int heap[] = {90, 70, 80, 30, 60, 50, 20};
+        int i = 4, j = 2;
+        printf("%d %d %d\n", heap[(i - 1) / 2], heap[2 * j + 1], heap[2 * j + 2]);
+        return 0;
+    }
+  options: ["70 50 20", "90 50 20", "70 30 60", "80 50 20"]
+  answer: 0
+  explain: El padre de la posición 4 es la 1, donde está el 70. Los hijos de la posición 2 son la 5 y la 6.
+
+- level: 3
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int heap[8] = {90, 70, 80, 30, 60};
+        int n = 5;
+        heap[n] = 85;
+        int i = n;
+        n++;
+        while (i > 0 && heap[i] > heap[(i - 1) / 2]) {
+            int padre = (i - 1) / 2;
+            int aux = heap[i];
+            heap[i] = heap[padre];
+            heap[padre] = aux;
+            i = padre;
+        }
+        for (int k = 0; k < n; k++) {
+            printf("%d ", heap[k]);
+        }
+        printf("\n");
+        return 0;
+    }
+  options: ["90 70 80 30 60 85", "90 85 80 30 60 70", "85 90 70 30 60 80", "90 70 85 30 60 80"]
+  answer: 3
+  explain: El 85 entra en la posición 5. Su padre es el 80, así que suben juntos un nivel; después el 90 lo detiene.
+
+- level: 3
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int matriz[4][4] = {0};
+        int aristas[][2] = {{0, 1}, {0, 2}, {1, 2}, {2, 3}};
+        for (int k = 0; k < 4; k++) {
+            int u = aristas[k][0], v = aristas[k][1];
+            matriz[u][v] = 1;
+            matriz[v][u] = 1;
+        }
+        for (int u = 0; u < 4; u++) {
+            int grado = 0;
+            for (int v = 0; v < 4; v++) {
+                grado += matriz[u][v];
+            }
+            printf("%d ", grado);
+        }
+        printf("\n");
+        return 0;
+    }
+  options: ["2 2 3 1", "2 1 1 0", "1 1 2 1", "2 2 3 2"]
+  answer: 0
+  explain: Cada arista se marca en las dos direcciones, así que la fila de u suma todos sus vecinos. El 2 toca al 0, al 1 y al 3.
+
+- level: 3
+  code: |
+    #include <stdio.h>
+
+    int matriz[5][5] = {
+        {0, 1, 1, 0, 0},
+        {1, 0, 0, 1, 0},
+        {1, 0, 0, 1, 1},
+        {0, 1, 1, 0, 0},
+        {0, 0, 1, 0, 0},
+    };
+    int visitado[5];
+
+    void dfs(int u) {
+        visitado[u] = 1;
+        printf("%d ", u);
+        for (int v = 0; v < 5; v++) {
+            if (matriz[u][v] && !visitado[v]) {
+                dfs(v);
+            }
+        }
+    }
+
+    int main(void) {
+        dfs(0);
+        printf("\n");
+        return 0;
+    }
+  options: ["0 1 2 3 4", "0 2 4 3 1", "0 1 3 2 4", "0 1 3 4 2"]
+  answer: 2
+  explain: 'La búsqueda en profundidad sigue cada camino hasta el final antes de volver: del 0 al 1, al 3 y, desde el 3, al 2. El 4 se alcanza desde el 2.'
+
+- level: 3
+  code: |
+    #include <stdio.h>
+
+    int v[] = {2, 3, 5, 7};
+    int formas = 0;
+
+    void probar(int i, int suma) {
+        if (suma == 10) {
+            formas++;
+            return;
+        }
+        if (i == 4 || suma > 10) {
+            return;
+        }
+        probar(i + 1, suma + v[i]);
+        probar(i + 1, suma);
+    }
+
+    int main(void) {
+        probar(0, 0);
+        printf("%d\n", formas);
+        return 0;
+    }
+  options: ["1", "3", "4", "2"]
+  answer: 3
+  explain: Las formas de sumar 10 son 3 + 7 y 2 + 3 + 5. Cada llamada prueba con v[i] y sin él, y corta cuando la suma ya se pasó.
+
+- level: 3
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include "heap.h"
+
+    int main(void) {
+        char *palabras[] = {"sol", "estrella", "luna", "cometa"};
+        Heap *H = heap_create();
+        for (int i = 0; i < 4; i++) {
+            heap_push(H, palabras[i], -(int)strlen(palabras[i]));
+        }
+        printf("%s ", (char *)heap_pop(H));
+        printf("%s\n", (char *)heap_pop(H));
+        heap_destroy(H);
+        return 0;
+    }
+  options: ["estrella cometa", "sol estrella", "sol luna", "luna sol"]
+  answer: 2
+  explain: 'La prioridad es el largo con signo negativo, así que salen primero las palabras más cortas: sol y luna.'
+
+- level: 3
+  code: |
+    #include <stdio.h>
+    #include "heap.h"
+
+    int main(void) {
+        int v[] = {5, 12, 7, 20, 3, 15};
+        Heap *H = heap_create();
+        for (int i = 0; i < 6; i++) {
+            heap_push(H, &v[i], -v[i]);
+            if (heap_size(H) > 3) {
+                heap_pop(H);
+            }
+        }
+        printf("%d\n", *(int *)heap_top(H));
+        heap_destroy(H);
+        return 0;
+    }
+  options: ["20", "3", "12", "15"]
+  answer: 2
+  explain: 'El montículo guarda los 3 mayores con el menor de ellos arriba: cuando pasa de 3, sale el menor. Al final quedan 20, 15 y 12.'
+
+- level: 3
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        char mapa[3][6] = {"..#..", ".#...", "....."};
+        int f = 1, c = 2;
+        int df[] = {-1, 1, 0, 0}, dc[] = {0, 0, -1, 1};
+        int libres = 0;
+        for (int k = 0; k < 4; k++) {
+            int nf = f + df[k], nc = c + dc[k];
+            if (nf >= 0 && nf < 3 && nc >= 0 && nc < 5 && mapa[nf][nc] == '.') {
+                libres++;
+            }
+        }
+        printf("%d\n", libres);
+        return 0;
+    }
+  options: ["4", "3", "1", "2"]
+  answer: 3
+  explain: En un grafo implícito los vecinos se calculan. Arriba y a la izquierda de (1, 2) hay murallas, así que quedan abajo y a la derecha.
+
+- level: 3
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int dist[] = {0, 4, 9, 100};
+        int u = 1;
+        int destino[] = {2, 3}, peso[] = {3, 7};
+        for (int k = 0; k < 2; k++) {
+            int v = destino[k];
+            if (dist[u] + peso[k] < dist[v]) {
+                dist[v] = dist[u] + peso[k];
+            }
+        }
+        printf("%d %d %d %d\n", dist[0], dist[1], dist[2], dist[3]);
+        return 0;
+    }
+  options: ["0 4 9 11", "0 4 3 7", "0 4 7 11", "0 4 12 11"]
+  answer: 2
+  explain: 'Es la relajación de Dijkstra: pasar por el nodo 1 cuesta 4 + 3 = 7 hasta el 2, mejor que 9, y 4 + 7 = 11 hasta el 3.'

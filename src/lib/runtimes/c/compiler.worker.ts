@@ -1,5 +1,12 @@
 // Loads Clang (LLVM compiled to WebAssembly) from the CDN and compiles C code.
-import { CLANG_CDN, clangArgs, clangFiles, OUTPUT_NAME, SOURCE_NAME } from './flags.js';
+import { CLANG_CDN, clangJob, OUTPUT_NAME } from './flags.js';
+
+// The data-structure library (list.h, stack.h...), bundled as text: file name -> source.
+const LIBRARY: Record<string, string> = Object.fromEntries(
+  Object.entries(
+    import.meta.glob<string>('./tdas/*.{c,h}', { query: '?raw', import: 'default', eager: true }),
+  ).map(([path, text]) => [path.slice(path.lastIndexOf('/') + 1), text]),
+);
 
 interface ClangApi {
   runClang(
@@ -48,11 +55,12 @@ async function compile(code: string, syntaxOnly: boolean) {
     if (b) diagnostics += dec.decode(b, { stream: true });
   };
   try {
-    const out = await runClang(
-      clangArgs({ syntaxOnly }),
-      syntaxOnly ? { [SOURCE_NAME]: code } : clangFiles(code),
-      { stderr: onText, stdout: onText, fetchProgress: warmed ? undefined : progress },
-    );
+    const job = clangJob(code, LIBRARY, { syntaxOnly });
+    const out = await runClang(job.args, job.files, {
+      stderr: onText,
+      stdout: onText,
+      fetchProgress: warmed ? undefined : progress,
+    });
     warmed = true;
     return { ok: true, wasm: syntaxOnly ? null : out[OUTPUT_NAME], diagnostics };
   } catch (e) {

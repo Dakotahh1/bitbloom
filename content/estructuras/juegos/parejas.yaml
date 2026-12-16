@@ -1,0 +1,101 @@
+# Parejas (Estructuras en C). Cada expresión se imprime con printf usando `fmt` (%d si no se indica), y
+# `value` es lo que se ve. El verificador lo comprueba, sin advertencias. Dentro de un nivel no se repiten
+# valores ni expresiones, para que cada tablero tenga una sola solución.
+# `contexto` es el código que usan las expresiones de un nivel; el juego lo muestra sobre el tablero.
+# level: 1 memoria, listas, pilas y colas; 2 complejidad, mapas y árboles; 3 montículos y grafos.
+
+contexto:
+  1: |
+    int v[6] = {12, 7, 30, 4, 18, 25};
+    int *p = v + 2;
+    int pila[5] = {6, 11, 2, 0, 0}, tope = 3;
+    int cola[5] = {0, 0, 14, 21, 35}, inicio = 2, cantidad = 3;
+    typedef struct Nodo { int dato; struct Nodo *sig; } Nodo;
+    Nodo c = {9, NULL}, b = {5, &c}, a = {13, &b};
+    Nodo *cabeza = &a;
+  2: |
+    int v[8] = {3, 8, 15, 21, 30, 42, 57, 64};
+    int hash(int clave) { return clave % 13; }
+    int mitades(int n) { int p = 0; while (n > 1) { n /= 2; p++; } return p; }
+    typedef struct Nodo { int clave; struct Nodo *izq, *der; } Nodo;
+    Nodo n10 = {10, NULL, NULL}, n25 = {25, NULL, NULL}, n40 = {40, NULL, NULL};
+    Nodo n20 = {20, &n10, &n25}, n50 = {50, &n40, NULL};
+    Nodo raiz = {30, &n20, &n50};
+    int max(int a, int b) { return a > b ? a : b; }
+    int contar(Nodo *r) { return r == NULL ? 0 : 1 + contar(r->izq) + contar(r->der); }
+    int altura(Nodo *r) { return r == NULL ? -1 : 1 + max(altura(r->izq), altura(r->der)); }
+  3: |
+    int heap[7] = {90, 70, 80, 30, 60, 50, 20};
+    int padre(int i) { return (i - 1) / 2; }
+    int izq(int i) { return 2 * i + 1; }
+    int der(int i) { return 2 * i + 2; }
+    int m[4][4] = {
+        {0, 1, 1, 0},
+        {1, 0, 1, 1},
+        {1, 1, 0, 0},
+        {0, 1, 0, 0},
+    };
+    int grado(int u) { return m[u][0] + m[u][1] + m[u][2] + m[u][3]; }
+    int dist[5] = {0, 4, 1, 6, 9};
+
+parejas:
+  - { level: 1, expr: "*p", value: "30" }
+  - { level: 1, expr: "p[1]", value: "4" }
+  - { level: 1, expr: "*(v + 5)", value: "25" }
+  - { level: 1, expr: "*p + 1", value: "31" }
+  - { level: 1, expr: "*(p - 1)", value: "7" }
+  - { level: 1, expr: "v[0] + v[1]", value: "19" }
+  - { level: 1, expr: "&v[5] - p", value: "3", fmt: "%td" }
+  - { level: 1, expr: "cabeza->dato", value: "13" }
+  - { level: 1, expr: "cabeza->sig->dato", value: "5" }
+  - { level: 1, expr: "a.sig->sig->dato", value: "9" }
+  - { level: 1, expr: "c.sig == NULL", value: "1" }
+  - { level: 1, expr: "pila[tope - 1]", value: "2" }
+  - { level: 1, expr: "pila[tope - 2] * 2", value: "22" }
+  - { level: 1, expr: "cola[inicio]", value: "14" }
+  - { level: 1, expr: "cola[inicio + cantidad - 1]", value: "35" }
+  - { level: 1, expr: "(inicio + cantidad) % 5", value: "0" }
+  - { level: 1, expr: "sizeof(double)", value: "8", fmt: "%zu" }
+  - { level: 1, expr: "sizeof(v)", value: "24", fmt: "%zu" }
+  - { level: 1, expr: "sizeof(v) / sizeof(int)", value: "6", fmt: "%zu" }
+  - { level: 1, expr: "cola[(inicio + 1) % 5]", value: "21" }
+  - { level: 2, expr: "raiz.izq->clave", value: "20" }
+  - { level: 2, expr: "raiz.der->izq->clave", value: "40" }
+  - { level: 2, expr: "raiz.izq->der->clave", value: "25" }
+  - { level: 2, expr: "altura(&raiz)", value: "2" }
+  - { level: 2, expr: "altura(&n50)", value: "1" }
+  - { level: 2, expr: "altura(NULL)", value: "-1" }
+  - { level: 2, expr: "contar(&raiz)", value: "6" }
+  - { level: 2, expr: "contar(&n20)", value: "3" }
+  - { level: 2, expr: "contar(NULL)", value: "0" }
+  - { level: 2, expr: "v[(0 + 7) / 2]", value: "21" }
+  - { level: 2, expr: "mitades(1000)", value: "9" }
+  - { level: 2, expr: "8 * mitades(8)", value: "24" }
+  - { level: 2, expr: "8 * 7 / 2", value: "28" }
+  - { level: 2, expr: "v[7] - v[0]", value: "61" }
+  - { level: 2, expr: "mitades(128)", value: "7" }
+  - { level: 2, expr: "hash(23)", value: "10" }
+  - { level: 2, expr: "hash(30)", value: "4" }
+  - { level: 2, expr: "hash(38)", value: "12" }
+  - { level: 2, expr: "hash(50)", value: "11" }
+  - { level: 2, expr: "hash(44)", value: "5" }
+  - { level: 3, expr: "heap[padre(5)]", value: "80" }
+  - { level: 3, expr: "heap[izq(1)]", value: "30" }
+  - { level: 3, expr: "heap[der(1)]", value: "60" }
+  - { level: 3, expr: "padre(6)", value: "2" }
+  - { level: 3, expr: "izq(3)", value: "7" }
+  - { level: 3, expr: "der(2)", value: "6" }
+  - { level: 3, expr: "heap[padre(padre(6))]", value: "90" }
+  - { level: 3, expr: "heap[der(2)]", value: "20" }
+  - { level: 3, expr: "grado(1)", value: "3" }
+  - { level: 3, expr: "grado(3)", value: "1" }
+  - { level: 3, expr: "m[2][3]", value: "0" }
+  - { level: 3, expr: "grado(0) + grado(2)", value: "4" }
+  - { level: 3, expr: "dist[1] + dist[2]", value: "5" }
+  - { level: 3, expr: "dist[4] + dist[2]", value: "10" }
+  - { level: 3, expr: "sizeof(m) / sizeof(int)", value: "16", fmt: "%zu" }
+  - { level: 3, expr: "izq(der(1))", value: "9" }
+  - { level: 3, expr: "heap[padre(3)]", value: "70" }
+  - { level: 3, expr: "grado(0) + grado(1) + grado(2) + grado(3)", value: "8" }
+  - { level: 3, expr: "heap[izq(0)] + heap[der(0)]", value: "150" }
+  - { level: 3, expr: "grado(1) * 4", value: "12" }

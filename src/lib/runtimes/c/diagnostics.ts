@@ -2,6 +2,10 @@
 import type { Diagnostic, Severity } from '../types';
 
 const LINE_RE = /^(?:\/)?main\.c:(\d+):(\d+): (error|warning|note|fatal error): (.*)$/;
+// The linker runs after the compiler: a function declared but never written, or one that the
+// data-structure library already defines.
+const LINK_RE = /^wasm-ld: error: (?:\S+\.o: )?(undefined|duplicate) symbol: (\w+)/;
+const LINK_FILE_RE = /^>>> defined in \S*?\/?(\w+?)-[0-9a-f]+\.o$/;
 
 const HEADERS: Record<string, string> = {
   printf: 'stdio.h',
@@ -72,6 +76,23 @@ const HEADERS: Record<string, string> = {
   false: 'stdbool.h',
 };
 
+// The data-structure library a program can include with quotes: #include "list.h".
+const LIBRARY_HEADERS: [RegExp, string][] = [
+  [/^(?:List|list_\w+)$/, 'list.h'],
+  [/^(?:Stack|stack_\w+)$/, 'stack.h'],
+  [/^(?:Queue|queue_\w+)$/, 'queue.h'],
+  [/^(?:Map|MapPair|map_\w+|sorted_map_create|(?:hash|equal|lower)_(?:string|int))$/, 'map.h'],
+  [/^(?:Heap|heap_\w+)$/, 'heap.h'],
+];
+
+/** The #include line that declares a name, when it comes from a known library. */
+function includeFor(name: string): string | null {
+  const std = HEADERS[name];
+  if (std) return `#include <${std}>`;
+  const lib = LIBRARY_HEADERS.find(([re]) => re.test(name));
+  return lib ? `#include "${lib[1]}"` : null;
+}
+
 type Rule = [RegExp, (m: RegExpMatchArray) => { message: string; tip?: string }];
 
 const code = (s: string) => `\`${s}\``;
@@ -93,11 +114,11 @@ const RULES: Rule[] = [
   [
     /^use of undeclared identifier '(\w+)'/,
     (m) => {
-      const h = HEADERS[m[1]];
+      const h = includeFor(m[1]);
       return {
         message: `${code(m[1])} no está declarado.`,
         tip: h
-          ? `Si es de la biblioteca estándar, agrega #include <${h}>.`
+          ? `Si es de una biblioteca, agrega ${h}.`
           : 'Revisa que la variable esté declarada antes de usarla, en el mismo bloque, y que el nombre esté bien escrito (C distingue mayúsculas).',
       };
     },
@@ -105,11 +126,11 @@ const RULES: Rule[] = [
   [
     /^call to undeclared (?:library )?function '(\w+)'/,
     (m) => {
-      const h = HEADERS[m[1]];
+      const h = includeFor(m[1]);
       return {
         message: `La función ${code(m[1])} no está declarada.`,
         tip: h
-          ? `Agrega #include <${h}> al inicio del archivo.`
+          ? `Agrega ${h} al inicio del archivo.`
           : 'Revisa que esté bien escrita. Si es tuya, escribe su prototipo antes de main o define la función antes de usarla.',
       };
     },
@@ -117,10 +138,10 @@ const RULES: Rule[] = [
   [
     /^implicit declaration of function '(\w+)'/,
     (m) => {
-      const h = HEADERS[m[1]];
+      const h = includeFor(m[1]);
       return {
         message: `La función ${code(m[1])} se usa sin declararla antes.`,
-        tip: h ? `Agrega #include <${h}>.` : 'Escribe su prototipo antes de main.',
+        tip: h ? `Agrega ${h}.` : 'Escribe su prototipo antes de main.',
       };
     },
   ],
@@ -133,7 +154,9 @@ const RULES: Rule[] = [
           ? 'En C no existe el tipo string. Para textos se usa un arreglo de char, por ejemplo char nombre[50];'
           : t === 'bool'
             ? 'Para usar bool agrega #include <stdbool.h>.'
-            : 'Revisa si está bien escrito o si falta el typedef del struct.';
+            : includeFor(t)
+              ? `Ese tipo viene de una biblioteca: agrega ${includeFor(t)}.`
+              : 'Revisa si está bien escrito o si falta el typedef del struct.';
       return { message: `No existe el tipo ${code(t)}.`, tip };
     },
   ],
@@ -500,9 +523,60 @@ export function explain(raw: string): { message: string; tip?: string } {
   return { message: text };
 }
 
-export function parseClang(output: string): Diagnostic[] {
+/** First line of the program where a name appears outside comments and strings (1 if none). */
+function lineOf(source: string, name: string): number {
+  const clean = source.replace(/\/\/[^\n]*|\/\*[\s\S]*?\*\/|"(?:[^"\\\n]|\\.)*"/g, (s) =>
+    s.replace(/[^\n]/g, ' '),
+  );
+  const at = clean.search(new RegExp(`\\b${name}\\b`));
+  return at < 0 ? 1 : clean.slice(0, at).split('\n').length;
+}
+
+/** Explains an error of the linker, which reports names instead of lines. */
+function linkError(kind: string, name: string, files: string[], source: string): Diagnostic {
+  const lib = files.find((f) => f !== 'main');
+  const isFunction = new RegExp(`\\b${name}\\s*\\(`).test(source);
+  const text =
+    kind === 'duplicate'
+      ? {
+          message: `${code(name)} ya existe en la biblioteca${lib ? ` ${lib}.h` : ''}.`,
+          tip: 'Ponle otro nombre a tu función, o no la escribas y usa la de la biblioteca.',
+        }
+      : isFunction
+        ? {
+            message: `La función ${code(name)} está declarada, pero falta escribir su cuerpo.`,
+            tip: 'Escribe la función completa, con sus llaves, o borra el prototipo si no la usas.',
+          }
+        : { message: `${code(name)} se usa, pero no está definida en ninguna parte.` };
+  return {
+    line: lineOf(source, name),
+    col: 1,
+    severity: 'error',
+    raw: `${kind} symbol: ${name}`,
+    notes: [],
+    ...text,
+  };
+}
+
+/**
+ * Turns Clang's output into diagnostics for the student's file. `source` is the program, used to
+ * point the linker's errors at a line.
+ */
+export function parseClang(output: string, source = ''): Diagnostic[] {
   const list: Diagnostic[] = [];
-  for (const line of output.split('\n')) {
+  const lines = output.split('\n');
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const link = line.match(LINK_RE);
+    if (link) {
+      const files: string[] = [];
+      for (let j = i + 1; j < lines.length && lines[j].startsWith('>>>'); j++) {
+        const f = lines[j].match(LINK_FILE_RE);
+        if (f) files.push(f[1]);
+      }
+      list.push(linkError(link[1], link[2], files, source));
+      continue;
+    }
     const m = line.match(LINE_RE);
     if (!m) continue;
     const severity: Severity = m[3] === 'note' ? 'note' : m[3] === 'warning' ? 'warning' : 'error';

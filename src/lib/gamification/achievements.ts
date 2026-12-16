@@ -150,7 +150,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     description: 'Resuelve ejercicios en dos lenguajes distintos.',
     icon: 'globe-hemisphere-west',
     tier: 'plata',
-    // Two worlds that share a language (Python and Python para datos) count once.
+    // Two worlds that share a language (Python and Python para datos, C and Estructuras en C) count once.
     test: (p) =>
       new Set(
         (Object.keys(p.langs) as LangId[])

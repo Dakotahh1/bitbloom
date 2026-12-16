@@ -653,6 +653,167 @@
       "kind": "challenge",
       "exercises": 5,
       "limitMs": 7200000
+    },
+    "game:estructuras:outputRush:1": {
+      "kind": "game",
+      "maxScore": 360,
+      "minMs": 3000,
+      "maxMs": 60000
+    },
+    "game:estructuras:outputRush:2": {
+      "kind": "game",
+      "maxScore": 360,
+      "minMs": 3000,
+      "maxMs": 60000
+    },
+    "game:estructuras:outputRush:3": {
+      "kind": "game",
+      "maxScore": 330,
+      "minMs": 3000,
+      "maxMs": 60000
+    },
+    "game:estructuras:fill:1": {
+      "kind": "game",
+      "maxScore": 330,
+      "minMs": 3000,
+      "maxMs": 60000
+    },
+    "game:estructuras:fill:2": {
+      "kind": "game",
+      "maxScore": 330,
+      "minMs": 3000,
+      "maxMs": 60000
+    },
+    "game:estructuras:fill:3": {
+      "kind": "game",
+      "maxScore": 360,
+      "minMs": 3000,
+      "maxMs": 60000
+    },
+    "game:estructuras:bugHunt:1": {
+      "kind": "game",
+      "maxScore": 180,
+      "minMs": 3000,
+      "maxMs": 90000
+    },
+    "game:estructuras:bugHunt:2": {
+      "kind": "game",
+      "maxScore": 180,
+      "minMs": 3000,
+      "maxMs": 90000
+    },
+    "game:estructuras:bugHunt:3": {
+      "kind": "game",
+      "maxScore": 180,
+      "minMs": 3000,
+      "maxMs": 90000
+    },
+    "game:estructuras:trace:1": {
+      "kind": "game",
+      "maxScore": 180,
+      "minMs": 6000,
+      "maxMs": 3600000
+    },
+    "game:estructuras:trace:2": {
+      "kind": "game",
+      "maxScore": 180,
+      "minMs": 6000,
+      "maxMs": 3600000
+    },
+    "game:estructuras:trace:3": {
+      "kind": "game",
+      "maxScore": 180,
+      "minMs": 6000,
+      "maxMs": 3600000
+    },
+    "game:estructuras:parsons:1": {
+      "kind": "game",
+      "maxScore": 125,
+      "minMs": 5000,
+      "maxMs": 3600000
+    },
+    "game:estructuras:parsons:2": {
+      "kind": "game",
+      "maxScore": 125,
+      "minMs": 5000,
+      "maxMs": 3600000
+    },
+    "game:estructuras:parsons:3": {
+      "kind": "game",
+      "maxScore": 125,
+      "minMs": 5000,
+      "maxMs": 3600000
+    },
+    "game:estructuras:pairs:1": {
+      "kind": "game",
+      "maxScore": 300,
+      "minMs": 4000,
+      "maxMs": 7200000
+    },
+    "game:estructuras:pairs:2": {
+      "kind": "game",
+      "maxScore": 300,
+      "minMs": 4000,
+      "maxMs": 7200000
+    },
+    "game:estructuras:pairs:3": {
+      "kind": "game",
+      "maxScore": 300,
+      "minMs": 4000,
+      "maxMs": 7200000
+    },
+    "game:estructuras:typing:1": {
+      "kind": "game",
+      "maxScore": 300,
+      "minMs": 3000,
+      "maxMs": 3600000
+    },
+    "game:estructuras:typing:2": {
+      "kind": "game",
+      "maxScore": 300,
+      "minMs": 3000,
+      "maxMs": 3600000
+    },
+    "game:estructuras:typing:3": {
+      "kind": "game",
+      "maxScore": 300,
+      "minMs": 3000,
+      "maxMs": 3600000
+    },
+    "challenge:estructuras:control-1": {
+      "kind": "challenge",
+      "exercises": 3,
+      "limitMs": 3600000
+    },
+    "challenge:estructuras:tarea-1": {
+      "kind": "challenge",
+      "exercises": 3,
+      "limitMs": 9000000
+    },
+    "challenge:estructuras:control-2": {
+      "kind": "challenge",
+      "exercises": 3,
+      "limitMs": 3600000
+    },
+    "challenge:estructuras:tarea-2": {
+      "kind": "challenge",
+      "exercises": 3,
+      "limitMs": 9000000
+    },
+    "challenge:estructuras:control-3": {
+      "kind": "challenge",
+      "exercises": 3,
+      "limitMs": 3600000
+    },
+    "challenge:estructuras:tarea-3": {
+      "kind": "challenge",
+      "exercises": 3,
+      "limitMs": 9000000
+    },
+    "challenge:estructuras:examen": {
+      "kind": "challenge",
+      "exercises": 4,
+      "limitMs": 7200000
     }
   }
 }

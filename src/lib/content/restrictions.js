@@ -122,8 +122,19 @@ function bareTuple(code) {
   return false;
 }
 
+// Calls to the data-structure library (src/lib/runtimes/c/tdas), by header. Only its own names
+// count, so a function of the student's called list_print is not the library.
+const TDA_CALLS = {
+  list: /\blist_(?:create|first|next|last|prev|current|pushFront|pushBack|pushCurrent|popFront|popBack|popCurrent|size|clean|destroy)\s*\(/,
+  stack: /\bstack_(?:create|push|top|pop|size|clean|destroy)\s*\(/,
+  queue: /\bqueue_(?:create|insert|front|remove|size|clean|destroy)\s*\(/,
+  map: /\b(?:map_(?:create|insert|search|remove|first|next|size|clean|destroy)|sorted_map_create)\s*\(/,
+  heap: /\bheap_(?:create|push|top|pop|size|clean|destroy)\s*\(/,
+};
+const TDA_CALL = new RegExp(Object.values(TDA_CALLS).map((r) => r.source).join('|'));
+
 /** @type {Record<string, (code: string) => string>} */
-const STRIP = { c: stripCLike, java: stripCLike, python: stripPython, datos: stripPython };
+const STRIP = { c: stripCLike, java: stripCLike, python: stripPython, datos: stripPython, estructuras: stripCLike };
 
 /** @type {Record<string, Rule[]>} */
 export const RULES = {
@@ -178,6 +189,7 @@ export const RULES = {
     },
     { id: 'goto', what: 'goto', topic: null, re: /\bgoto\b/ },
     { id: 'rand', what: 'números al azar', topic: null, re: /\b(?:rand|srand)\s*\(/ },
+    { id: 'tdas', what: 'la biblioteca de TDAs', topic: null, re: TDA_CALL },
   ],
   python: [
     { id: 'input', what: 'input', topic: 'variables-y-datos', re: /\binput\s*\(/ },
@@ -296,6 +308,18 @@ export const RULES = {
     { id: 'correlacion', what: 'la correlación', topic: 'correlacion', re: /\.corr\s*\(/ },
     { id: 'preparar', what: 'escalar y codificar', topic: 'preparar', re: /\bget_dummies\s*\(|\bqcut\s*\(|\bcut\s*\(/ },
     { id: 'sklearn', what: 'scikit-learn', topic: null, re: /\bsklearn\b/ },
+  ],
+  // Students arrive knowing C. What appears along the way is the TDA library (list.h, stack.h,
+  // queue.h, map.h, heap.h): each part from the topic that presents it.
+  estructuras: [
+    { id: 'tda-lista', what: 'el TDA Lista (list.h)', topic: 'tda-lista', re: TDA_CALLS.list },
+    { id: 'tda-pila', what: 'el TDA Pila (stack.h)', topic: 'pilas-y-colas', re: TDA_CALLS.stack },
+    { id: 'tda-cola', what: 'el TDA Cola (queue.h)', topic: 'pilas-y-colas', re: TDA_CALLS.queue },
+    { id: 'tda-mapa', what: 'el TDA Mapa (map.h)', topic: 'mapas', re: TDA_CALLS.map },
+    { id: 'mapa-ordenado', what: 'el mapa ordenado', topic: 'arboles', re: /\b(?:sorted_map_create|map_upper_bound)\s*\(/ },
+    { id: 'tda-heap', what: 'la cola con prioridad (heap.h)', topic: 'monticulos', re: TDA_CALLS.heap },
+    { id: 'goto', what: 'goto', topic: null, re: /\bgoto\b/ },
+    { id: 'rand', what: 'números al azar', topic: null, re: /\b(?:rand|srand)\s*\(/ },
   ],
 };
 

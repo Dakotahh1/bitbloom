@@ -21,6 +21,7 @@ export const WORLDS = {
   python: { code: 'python', timeout: 3000, runner: 'python' },
   java: { code: 'java', timeout: 3000, runner: 'java' },
   datos: { code: 'python', timeout: 10000, runner: 'pyodide' },
+  estructuras: { code: 'c', timeout: 3000, runner: 'c' },
 };
 export const LANGS = Object.keys(WORLDS);
 export const codeLang = (lang) => WORLDS[lang]?.code ?? lang;

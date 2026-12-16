@@ -51,7 +51,7 @@ async function runOne(lang, code, test) {
     const r = await runC(code, test.input, test.files);
     if (r.compileError) return { failed: true, error: r.compileError, stdout: '', files: {} };
     const failed = r.trap !== null || (r.exitCode ?? 0) !== 0;
-    return { stdout: r.stdout, failed, error: r.trap?.message ?? r.stderr, files: r.files };
+    return { stdout: r.stdout, failed, error: r.trap?.message ?? r.stderr, files: r.files, ms: r.ms };
   }
   if (runnerOf(lang) === 'pyodide') return runPyodide(code, test.input, test.files);
   return runPython(code, test.input, test.files);
@@ -271,11 +271,17 @@ async function checkPairs(lang, pairs, where, ctx) {
   }
 }
 
-// Lessons of the Pyodide and Java worlds: every runnable snippet runs without errors (unless
+// Lessons of the C, Pyodide and Java worlds: every runnable snippet runs without errors (unless
 // marked `error`), and an `output` block right after one shows exactly what it prints.
 const lessonRunners = {
+  c: (code, files) => runOne('c', code, { input: '', files }),
   pyodide: (code, files) => runPyodide(code, '', files),
   java: (code, files) => runJavaChecked(code, '', files),
+};
+// A snippet that reads from the keyboard waits for the student in the app.
+const READS_INPUT = {
+  c: /\b(?:scanf|getchar|fgets|getline)\s*\(/,
+  java: /System\s*\.\s*in\b/,
 };
 // --only=<tema> checks that topic's lessons too.
 const onlyTopic = only && !LANGS.includes(only) && !['lecciones', 'juegos', 'tour'].includes(only) ? only : null;
@@ -297,11 +303,16 @@ for (const lang of LANGS) {
       if (!flags.includes('run')) continue;
       const where = `${lang}/${id} (bloque ${n + 1}, ${language})`;
       checked++;
-      // A Java example that reads from the keyboard waits for the student in the app: here it
-      // only has to compile, unless an output block shows what it prints.
-      if (runnerOf(lang) === 'java' && shown === undefined && /System\s*\.\s*in\b/.test(code)) {
-        const c = await compileJavaChecked(code);
-        if (!c.ok) fail(where, `el ejemplo no compila\n${cut(c.error)}`);
+      // An example that reads from the keyboard only has to compile, unless an output block
+      // shows what it prints.
+      if (shown === undefined && READS_INPUT[runnerOf(lang)]?.test(code)) {
+        if (runnerOf(lang) === 'java') {
+          const c = await compileJavaChecked(code);
+          if (!c.ok) fail(where, `el ejemplo no compila\n${cut(c.error)}`);
+        } else {
+          const c = await compileC(code);
+          if (!c.ok) fail(where, `el ejemplo no compila\n${cut(c.diagnostics)}`);
+        }
         continue;
       }
       const r = await runSnippet(code, files);

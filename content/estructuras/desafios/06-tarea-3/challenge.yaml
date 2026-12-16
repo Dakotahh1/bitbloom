@@ -1,0 +1,6 @@
+title: "Tarea 3: rutas entre ciudades"
+description: "Un sistema de rutas en tres partes: ciudades y caminos, la ruta más corta y caminos cortados. Cada parte empieza desde la solución de la anterior."
+module: monticulos-y-grafos
+kind: reto
+timeLimit: 150
+difficulty: media
