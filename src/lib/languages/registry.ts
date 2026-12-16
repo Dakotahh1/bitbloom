@@ -8,7 +8,7 @@ import type { LangId, RuntimeId } from '$lib/content/types';
 import type { IconName } from '$lib/icons';
 
 /** The petals of the palette a world can take as its color (docs/DESIGN.md). */
-export type Petal = 'sky' | 'sun' | 'tangerine' | 'grape';
+export type Petal = 'sky' | 'sun' | 'tangerine' | 'grape' | 'mint';
 
 export interface LanguageDef {
   id: LangId;
@@ -115,9 +115,28 @@ export const languages: Record<LangId, LanguageDef> = {
     tables: true,
     snippetTimeoutMs: 10000,
   },
+  estructuras: {
+    id: 'estructuras',
+    runtime: 'c',
+    petal: 'mint',
+    name: 'Estructuras en C',
+    badge: 'ED',
+    course: 'Estructura de Datos',
+    tagline: 'Cada problema pide su estructura.',
+    description:
+      'Listas, pilas, colas, mapas, tablas hash, árboles, montículos y grafos: primero los usas como TDA, después los implementas en C y mides cuánto tarda cada operación.',
+    fileName: 'main.c',
+    icon: 'tree-structure',
+    runtimeLabel: 'Clang 22 (WebAssembly) con una biblioteca de TDAs',
+    engineNote: 'C17 con Clang 22',
+    runtimeSize: '≈ 22 MB, se descarga una sola vez',
+    defaultCode:
+      '#include <stdio.h>\n#include "list.h"\n\nint main(void) {\n    List *notas = list_create();\n    int a = 55, b = 62, c = 70;\n    list_pushBack(notas, &a);\n    list_pushBack(notas, &b);\n    list_pushBack(notas, &c);\n    for (int *n = list_first(notas); n != NULL; n = list_next(notas)) {\n        printf("%d\\n", *n);\n    }\n    list_destroy(notas);\n    return 0;\n}\n',
+    editorLanguage: async () => (await import('@codemirror/lang-cpp')).cpp(),
+  },
 };
 
-export const languageOrder: LangId[] = ['c', 'python', 'java', 'datos'];
+export const languageOrder: LangId[] = ['c', 'python', 'java', 'datos', 'estructuras'];
 
 export const isLang = (v: unknown): v is LangId => languageOrder.includes(v as LangId);
 

@@ -152,7 +152,8 @@
           <dd>
             Sí. C se compila con Clang, Python corre en CPython y Java se compila con javac y TeaVM, todo
             dentro de tu navegador gracias a WebAssembly. El mundo de datos suma NumPy, pandas, matplotlib y
-            plotnine. Ningún servidor ve tu código.
+            plotnine, y el de estructuras compila tu programa junto a una biblioteca de listas, pilas, colas,
+            mapas y montículos. Ningún servidor ve tu código.
           </dd>
         </div>
         <div class="c-pink">
@@ -167,8 +168,9 @@
             <span class="petal"><Icon name="puzzle-piece" size={18} /></span>¿Van a llegar más lenguajes?
           </dt>
           <dd>
-            Esa es la idea: después de Java y Python para datos vienen C++, SQL y JavaScript. Cada lenguaje es
-            un módulo con su contenido y su ejecutor, así que sumar uno no toca el resto.
+            Esa es la idea: después de Java, Python para datos y Estructuras en C vienen C++, SQL y
+            JavaScript. Cada lenguaje es un módulo con su contenido y su ejecutor, así que sumar uno no toca
+            el resto.
           </dd>
         </div>
       </dl>

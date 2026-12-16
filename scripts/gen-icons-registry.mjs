@@ -181,6 +181,11 @@ const BOLD = [
   'sigma',
   'trend-up',
   'sliders-horizontal',
+  // Data structures world (topics).
+  'tree-view',
+  'scales',
+  'mountains',
+  'graph',
 ];
 
 const lines = [

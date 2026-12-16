@@ -279,6 +279,90 @@ const JAVA_SNIPPETS: Completion[] = [
   }),
 ];
 
+// The data-structure library of the Estructuras en C world (src/lib/runtimes/c/tdas).
+const TDA_SNIPPETS: Completion[] = [
+  snippetCompletion('#include "${list}.h"', {
+    label: '#include "',
+    detail: 'biblioteca de TDAs',
+    type: 'keyword',
+  }),
+  snippetCompletion(
+    'for (${int} *${x} = list_first(${L}); ${x} != NULL; ${x} = list_next(${L})) {\n\t${}\n}',
+    {
+      label: 'forlist',
+      detail: 'recorrer una lista',
+      type: 'keyword',
+    },
+  ),
+  snippetCompletion(
+    'for (MapPair *${par} = map_first(${M}); ${par} != NULL; ${par} = map_next(${M})) {\n\t${}\n}',
+    {
+      label: 'formap',
+      detail: 'recorrer un mapa',
+      type: 'keyword',
+    },
+  ),
+];
+
+const TDA_WORDS = [
+  ['List', 'Stack', 'Queue', 'Map', 'MapPair', 'Heap'].map((label) => ({ label, type: 'type' })),
+  [
+    'list_create',
+    'list_first',
+    'list_next',
+    'list_last',
+    'list_prev',
+    'list_current',
+    'list_pushFront',
+    'list_pushBack',
+    'list_pushCurrent',
+    'list_popFront',
+    'list_popBack',
+    'list_popCurrent',
+    'list_size',
+    'list_clean',
+    'list_destroy',
+    'stack_create',
+    'stack_push',
+    'stack_top',
+    'stack_pop',
+    'stack_size',
+    'stack_clean',
+    'stack_destroy',
+    'queue_create',
+    'queue_insert',
+    'queue_front',
+    'queue_remove',
+    'queue_size',
+    'queue_clean',
+    'queue_destroy',
+    'map_create',
+    'sorted_map_create',
+    'map_insert',
+    'map_search',
+    'map_remove',
+    'map_first',
+    'map_next',
+    'map_upper_bound',
+    'map_size',
+    'map_clean',
+    'map_destroy',
+    'hash_string',
+    'equal_string',
+    'lower_string',
+    'hash_int',
+    'equal_int',
+    'lower_int',
+    'heap_create',
+    'heap_push',
+    'heap_top',
+    'heap_pop',
+    'heap_size',
+    'heap_clean',
+    'heap_destroy',
+  ].map((label) => ({ label, type: 'function' })),
+].flat();
+
 const JAVA_WORDS = [
   'int',
   'double',
@@ -351,11 +435,13 @@ function source(snippets: Completion[], words: Completion[]) {
 export function completions(lang: LangId) {
   const rt = runtimeOf(lang);
   const override =
-    rt === 'c'
-      ? [source(C_SNIPPETS, C_WORDS), completeAnyWord]
-      : rt === 'java'
-        ? [source(JAVA_SNIPPETS, JAVA_WORDS), completeAnyWord]
-        : [source(PY_SNIPPETS, []), completeAnyWord];
+    lang === 'estructuras'
+      ? [source([...C_SNIPPETS, ...TDA_SNIPPETS], [...C_WORDS, ...TDA_WORDS]), completeAnyWord]
+      : rt === 'c'
+        ? [source(C_SNIPPETS, C_WORDS), completeAnyWord]
+        : rt === 'java'
+          ? [source(JAVA_SNIPPETS, JAVA_WORDS), completeAnyWord]
+          : [source(PY_SNIPPETS, []), completeAnyWord];
   return autocompletion({ override, icons: false, maxRenderedOptions: 30 });
 }
 

@@ -84,21 +84,34 @@ export function socialCard() {
     { text: 'Python', fill: '#ffc53d', ink: '#3b2700' },
     { text: 'Java', fill: '#ff8a3d', ink: '#2e1000' },
     { text: 'Datos', fill: '#a594ff', ink: '#120939' },
+    { text: 'Estructuras', fill: '#3ddbb0', ink: '#00291f' },
   ];
+  // Chips flow left to right and wrap to a second row before the right margin.
   let x = 596;
+  let y = 420;
+  const place = (w) => {
+    if (x + w > 1216) {
+      x = 596;
+      y += 62;
+    }
+    const at = { x, y };
+    x += w + 14;
+    return at;
+  };
   const parts = chips.map((c) => {
     const w = Math.max(76, c.text.length * 15.6 + 44);
-    const out =
-      `<rect x="${x}" y="420" width="${w}" height="48" rx="12" fill="${c.fill}"/>` +
-      `<text x="${x + w / 2}" y="453" text-anchor="middle" fill="${c.ink}">${c.text}</text>`;
-    x += w + 14;
-    return out;
+    const p = place(w);
+    return (
+      `<rect x="${p.x}" y="${p.y}" width="${w}" height="48" rx="12" fill="${c.fill}"/>` +
+      `<text x="${p.x + w / 2}" y="${p.y + 33}" text-anchor="middle" fill="${c.ink}">${c.text}</text>`
+    );
   });
   const more = 'y más';
   const mw = more.length * 15.6 + 44;
+  const m = place(mw);
   parts.push(
-    `<rect x="${x}" y="420" width="${mw}" height="48" rx="12" fill="none" stroke="#3b4b58" stroke-width="3" stroke-dasharray="8 7"/>` +
-      `<text x="${x + mw / 2}" y="453" text-anchor="middle" fill="#6f8392">${more}</text>`,
+    `<rect x="${m.x}" y="${m.y}" width="${mw}" height="48" rx="12" fill="none" stroke="#3b4b58" stroke-width="3" stroke-dasharray="8 7"/>` +
+      `<text x="${m.x + mw / 2}" y="${m.y + 33}" text-anchor="middle" fill="#6f8392">${more}</text>`,
   );
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640">
   <rect width="1280" height="640" fill="#0e151c"/>
