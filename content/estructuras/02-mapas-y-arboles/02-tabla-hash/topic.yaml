@@ -1,0 +1,3 @@
+title: "Tablas hash"
+summary: "La función hash, el sondeo lineal, el borrado con marca, el factor de carga y cómo agrandar la tabla."
+icon: hash

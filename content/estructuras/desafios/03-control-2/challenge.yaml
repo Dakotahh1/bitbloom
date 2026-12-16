@@ -1,0 +1,6 @@
+title: "Control 2"
+description: "Mapas, tablas hash y árboles balanceados. Tres ejercicios con el formato de un control del segundo módulo."
+module: mapas-y-arboles
+kind: control
+timeLimit: 60
+difficulty: media

@@ -2,8 +2,8 @@
  * Color themes. Every theme defines the same set of variables so components never
  * reference raw colors. The language worlds (C, Python) override only the accent.
  *
- * The six petal colors come from the logo (plus "uva", which fills the gap between
- * cielo and rosa). Each one is a family: the color itself, a darker base for things you
+ * The petal colors come from the logo, plus "uva", which fills the gap between cielo and
+ * rosa, and "menta", between lima and cielo, for the fifth world. Each one is a family: the color itself, a darker base for things you
  * can press, an ink for text on top of it, a text tone that reads on the surfaces, and
  * soft/line tints mixed with the theme's surface. See docs/DESIGN.md.
  */
@@ -53,6 +53,10 @@
   --grape-deep: #6552d6;
   --grape-ink: #120939;
   --grape-text: #b8abff;
+  --mint: #3ddbb0;
+  --mint-deep: #15937a;
+  --mint-ink: #00291f;
+  --mint-text: #4fe3bb;
 
   /*
    * Tints follow the active theme's surface (var() resolves per theme on :root).
@@ -70,6 +74,8 @@
   --pink-line: color-mix(in oklab, var(--pink) 45%, var(--surface-1));
   --grape-soft: color-mix(in oklab, var(--grape) var(--tint), var(--surface-1));
   --grape-line: color-mix(in oklab, var(--grape) 45%, var(--surface-1));
+  --mint-soft: color-mix(in oklab, var(--mint) var(--tint), var(--surface-1));
+  --mint-line: color-mix(in oklab, var(--mint) 45%, var(--surface-1));
 
   /* States borrow petals: growth is lime, mistakes are rosa, care is sol, notes are cielo. */
   --success: var(--lime-text);
@@ -139,6 +145,7 @@
   --bd-tangerine: var(--tangerine-deep);
   --bd-pink: var(--pink-deep);
   --bd-grape: var(--grape-deep);
+  --bd-mint: var(--mint-deep);
 
   --lime-text: #4a6b00;
   --sky-text: #0a6a92;
@@ -146,6 +153,7 @@
   --tangerine-text: #a8460b;
   --pink-text: #bd2150;
   --grape-text: #5a45cf;
+  --mint-text: #006b52;
 
   --code-bg: #f8fafc;
   --code-gutter: #61737f;
@@ -193,6 +201,7 @@
   --pink: #ff7aa2;
   --pink-text: #ff9ab8;
   --grape-text: #c9bfff;
+  --mint-text: #6ff2cc;
   --code-bg: #000000;
   --code-gutter: #9a9a9a;
   --tok-keyword: #ff9ab0;
@@ -231,6 +240,11 @@
   --sky-text: #4fd8ff;
   --sun: #ffe14f;
   --sun-text: #ffe14f;
+  /* Lima turns aqua here, so menta moves to a spring green to stay apart. */
+  --mint: #4dff8f;
+  --mint-deep: #16a85a;
+  --mint-ink: #002912;
+  --mint-text: #4dff8f;
   --code-bg: #0b0915;
   --tok-keyword: #ff6ad5;
   --tok-control: #ff6ad5;
@@ -305,6 +319,7 @@
   --bd-tangerine: var(--tangerine-deep);
   --bd-pink: var(--pink-deep);
   --bd-grape: var(--grape-deep);
+  --bd-mint: var(--mint-deep);
 
   --lime-text: #4a6b00;
   --sky-text: #0a6a92;
@@ -312,6 +327,7 @@
   --tangerine-text: #a8460b;
   --pink-text: #bd2150;
   --grape-text: #5a45cf;
+  --mint-text: #006b52;
 
   --code-bg: oklch(0.985 0.01 var(--live-h));
   --code-gutter: oklch(0.53 0.035 var(--live-h));
@@ -416,4 +432,13 @@
   --accent-text: var(--grape-text);
   --accent-soft: var(--grape-soft);
   --accent-line: var(--grape-line);
+}
+
+[data-lang='estructuras'] {
+  --accent: var(--mint);
+  --accent-deep: var(--mint-deep);
+  --accent-ink: var(--mint-ink);
+  --accent-text: var(--mint-text);
+  --accent-soft: var(--mint-soft);
+  --accent-line: var(--mint-line);
 }

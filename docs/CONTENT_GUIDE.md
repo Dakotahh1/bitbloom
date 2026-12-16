@@ -30,10 +30,13 @@ content/
     ...
   datos/                              Python con NumPy, pandas, matplotlib y plotnine
     ...
+  estructuras/                        C con la biblioteca de TDAs (list.h, stack.h, queue.h, map.h, heap.h)
+    ...
 ```
 
-Cada carpeta es un mundo. El mundo `datos` se escribe en Python, pero corre con sus librerías y tiene su
-propio progreso, color y ruta.
+Cada carpeta es un mundo. El mundo `datos` se escribe en Python, pero corre con sus librerías, y el mundo
+`estructuras` se escribe en C con una biblioteca de estructuras de datos. Cada uno tiene su propio progreso,
+color y ruta.
 
 - El prefijo numérico (`01-`, `02-`) solo fija el orden y se quita del identificador: el tema
   `04-ciclos` se llama `ciclos` y el ejercicio `ejercicios/01-tabla.md` es `ciclos/tabla`.
@@ -233,6 +236,37 @@ la lista vacía, el empate.
 En el mundo de datos, si el enunciado muestra un archivo con `file=`, debe ser idéntico al que usa algún
 caso de prueba en `files`; el validador lo comprueba.
 
+## La biblioteca de estructuras
+
+Un programa en C puede incluir cinco TDAs como cualquier cabecera: `#include "list.h"`, `"stack.h"`,
+`"queue.h"`, `"map.h"` o `"heap.h"`. Viven en `src/lib/runtimes/c/tdas/`, y la app y el validador compilan
+junto al programa solo los que incluye. Todos guardan punteros (`void *`): no copian los datos ni los
+liberan, así que cada dato necesita su propia memoria.
+
+| Cabecera  | Qué es                                                                |
+| --------- | --------------------------------------------------------------------- |
+| `list.h`  | Lista doble, con un elemento actual para recorrerla                   |
+| `stack.h` | Pila                                                                  |
+| `queue.h` | Cola                                                                  |
+| `map.h`   | Mapa con tabla hash (`map_create`) u ordenado (`sorted_map_create`)   |
+| `heap.h`  | Cola con prioridad, hecha con un montículo de máximos                 |
+
+Al escribir enunciados y soluciones conviene tener presente que:
+
+- `list_popCurrent` deja como actual al dato que seguía. Como la lista tiene un solo actual, dos recorridos
+  de la misma lista no se pueden anidar.
+- `map_insert` no reemplaza una clave que ya está. Para cambiar un valor, se busca el par con `map_search`
+  y se cambia su `value`.
+- No se inserta ni se elimina en un mapa mientras se recorre con `map_first` y `map_next`.
+- En el mapa ordenado, `map_upper_bound` da el primer par con clave mayor o igual, y `map_next` sigue desde
+  ese par.
+- En la cola con prioridad, con prioridades iguales sale primero el que entró antes. Para sacar primero la
+  menor, se usa la prioridad con signo negativo.
+
+En el mundo de estructuras, cada TDA se puede usar desde el tema que lo presenta: la lista en `tda-lista`,
+la pila y la cola en `pilas-y-colas`, el mapa en `mapas`, el mapa ordenado en `arboles` y la cola con
+prioridad en `monticulos`. Antes de eso, los ejercicios piden programar la estructura a mano.
+
 ## Restricciones
 
 Los cursos avanzan módulo a módulo y cada ejercicio usa solo lo que se vio hasta él:
@@ -292,6 +326,7 @@ Hay siete juegos y cada uno tiene tres niveles que siguen el orden del curso:
 | Python            | Variables, operadores y decisiones           | Ciclos y funciones                                  | Listas, tuplas y cadenas             |
 | Java              | Tipos, decisiones, ciclos y arreglos         | Clases, objetos y colecciones                       | Herencia, interfaces y excepciones   |
 | Python para datos | Arreglos de NumPy y operaciones vectorizadas | Series y DataFrames: seleccionar, filtrar y ordenar | Limpiar, agrupar y combinar tablas   |
+| Estructuras en C  | Memoria, listas, pilas y colas               | Complejidad, mapas y árboles                        | Montículos y grafos                  |
 
 Los temas de cada nivel están en `src/sections/games/catalog.ts`.
 
@@ -409,9 +444,10 @@ npm run content:check -- --only=ciclos        # un tema o desafío (por ejemplo 
 npm run content:check -- --only=ciclos --fill # escribe las salidas que falten
 ```
 
-El validador compila cada solución en C con el mismo Clang de la app y ejecuta cada solución en Python con
-CPython (necesitas Python 3 instalado). Las del mundo de datos corren en Pyodide bajo Node, y las de Java en
-el motor de la app y, si `JAVA_HOME` apunta a un JDK 25 o `javac` está en el `PATH`, también en la JVM. En
-los mundos de Java y de datos revisa además los ejemplos de las lecciones. Informa cada caso que falla con
+El validador compila cada solución en C con el mismo Clang de la app, con la biblioteca de estructuras si
+la incluye, y ejecuta cada solución en Python con CPython (necesitas Python 3 instalado). Las del mundo de
+datos corren en Pyodide bajo Node, y las de Java en el motor de la app y, si `JAVA_HOME` apunta a un JDK 25
+o `javac` está en el `PATH`, también en la JVM. En todos los mundos menos Python revisa además los ejemplos
+de las lecciones. Informa cada caso que falla con
 la salida esperada y la obtenida, y cada solución que use algo que el curso todavía no enseña.
 Con `npm run dev` abierto, la app se recarga sola cuando guardas un archivo de `content/`.

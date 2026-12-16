@@ -1,0 +1,383 @@
+# Ordena el código (Estructuras en C). Cada línea de `code` es una pieza; la sangría es parte de la pieza.
+# `swap` agrupa líneas (desde 1) que pueden ir en cualquier orden entre sí.
+# level: 1 memoria, listas, pilas y colas; 2 complejidad, mapas y árboles; 3 montículos y grafos.
+
+- level: 1
+  prompt: Ordena el programa para que apile 1, 2 y 3 y los muestre a medida que salen de la pila.
+  code: |
+    #include <stdio.h>
+    #include "stack.h"
+    int main(void) {
+        int v[] = {1, 2, 3};
+        Stack *P = stack_create();
+        for (int i = 0; i < 3; i++) {
+            stack_push(P, &v[i]);
+        }
+        while (stack_size(P) > 0) {
+            printf("%d\n", *(int *)stack_pop(P));
+        }
+        stack_destroy(P);
+        return 0;
+    }
+  swap: [[1, 2], [4, 5]]
+
+- level: 1
+  prompt: Ordena el programa para que cree un nodo al comienzo de una lista vacía y muestre su dato.
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    typedef struct Nodo {
+        int dato;
+        struct Nodo *sig;
+    } Nodo;
+    Nodo *insertarAlInicio(Nodo *cabeza, int dato) {
+        Nodo *nuevo = malloc(sizeof(Nodo));
+        nuevo->dato = dato;
+        nuevo->sig = cabeza;
+        return nuevo;
+    }
+    int main(void) {
+        Nodo *cabeza = insertarAlInicio(NULL, 7);
+        printf("%d\n", cabeza->dato);
+        free(cabeza);
+        return 0;
+    }
+  swap: [[1, 2], [4, 5], [9, 10]]
+
+- level: 1
+  prompt: Ordena el programa para que ponga en la cola a ana y después a beto, y los atienda por orden de llegada.
+  code: |
+    #include <stdio.h>
+    #include "queue.h"
+    int main(void) {
+        Queue *Q = queue_create();
+        queue_insert(Q, "ana");
+        queue_insert(Q, "beto");
+        while (queue_size(Q) > 0) {
+            char *nombre = queue_remove(Q);
+            printf("Atendiendo a %s\n", nombre);
+        }
+        queue_destroy(Q);
+        return 0;
+    }
+  swap: [[1, 2]]
+
+- level: 1
+  prompt: Ordena el programa para que agregue del 1 al 5 a un arreglo que duplica su capacidad cuando se llena.
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    int main(void) {
+        int capacidad = 2, tamano = 0;
+        int *datos = malloc(capacidad * sizeof(int));
+        for (int x = 1; x <= 5; x++) {
+            if (tamano == capacidad) {
+                capacidad *= 2;
+                datos = realloc(datos, capacidad * sizeof(int));
+            }
+            datos[tamano] = x;
+            tamano++;
+        }
+        printf("%d de %d\n", tamano, capacidad);
+        free(datos);
+        return 0;
+    }
+  swap: [[1, 2]]
+
+- level: 1
+  prompt: Ordena el programa para que guarde 10, 20 y 30 en una lista, cada uno en su propia memoria, y después los muestre y libere.
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include "list.h"
+    int main(void) {
+        List *L = list_create();
+        for (int i = 1; i <= 3; i++) {
+            int *dato = malloc(sizeof(int));
+            *dato = i * 10;
+            list_pushBack(L, dato);
+        }
+        for (int *x = list_first(L); x != NULL; x = list_next(L)) {
+            printf("%d\n", *x);
+            free(x);
+        }
+        list_destroy(L);
+        return 0;
+    }
+  swap: [[1, 2, 3]]
+
+- level: 1
+  prompt: Ordena el programa para que meta del 1 al 4 en una cola circular de capacidad 3 y avise cuál no entra.
+  code: |
+    #include <stdio.h>
+    #define CAP 3
+    int main(void) {
+        int cola[CAP];
+        int inicio = 0, cantidad = 0;
+        for (int x = 1; x <= 4; x++) {
+            if (cantidad == CAP) {
+                printf("Llena, no entra el %d\n", x);
+            } else {
+                cola[(inicio + cantidad) % CAP] = x;
+                cantidad++;
+            }
+        }
+        printf("Primero: %d\n", cola[inicio]);
+        return 0;
+    }
+  swap: [[4, 5]]
+
+- level: 2
+  prompt: Ordena el programa para que cuente con un mapa cuántas veces aparece cada palabra.
+  code: |
+    #include <stdio.h>
+    #include "map.h"
+    int main(void) {
+        char *palabras[] = {"sol", "mar", "sol"};
+        int cuentas[3] = {0};
+        Map *M = map_create(hash_string, equal_string);
+        for (int i = 0; i < 3; i++) {
+            MapPair *par = map_search(M, palabras[i]);
+            if (par == NULL) {
+                map_insert(M, palabras[i], &cuentas[i]);
+                par = map_search(M, palabras[i]);
+            }
+            (*(int *)par->value)++;
+        }
+        printf("sol: %d\n", *(int *)map_search(M, "sol")->value);
+        map_destroy(M);
+        return 0;
+    }
+  swap: [[1, 2], [4, 5, 6]]
+
+- level: 2
+  prompt: Ordena el programa para que busque el 16 con búsqueda binaria.
+  code: |
+    #include <stdio.h>
+    int main(void) {
+        int v[] = {2, 5, 8, 12, 16, 23, 38};
+        int buscado = 16, inicio = 0, fin = 6;
+        while (inicio <= fin) {
+            int medio = (inicio + fin) / 2;
+            if (v[medio] == buscado) {
+                printf("Esta en la posicion %d\n", medio);
+                return 0;
+            } else if (v[medio] < buscado) {
+                inicio = medio + 1;
+            } else {
+                fin = medio - 1;
+            }
+        }
+        printf("No esta\n");
+        return 0;
+    }
+  swap: [[3, 4]]
+
+- level: 2
+  prompt: Ordena el programa para que recorra el árbol en orden y muestre 1, 2 y 3.
+  code: |
+    #include <stdio.h>
+    typedef struct Nodo {
+        int clave;
+        struct Nodo *izq, *der;
+    } Nodo;
+    void enOrden(Nodo *raiz) {
+        if (raiz == NULL) {
+            return;
+        }
+        enOrden(raiz->izq);
+        printf("%d\n", raiz->clave);
+        enOrden(raiz->der);
+    }
+    int main(void) {
+        Nodo a = {1, NULL, NULL}, c = {3, NULL, NULL};
+        Nodo b = {2, &a, &c};
+        enOrden(&b);
+        return 0;
+    }
+  swap: [[3, 4]]
+
+- level: 2
+  prompt: Ordena el programa para que inserte tres claves en una tabla hash con sondeo lineal.
+  code: |
+    #include <stdio.h>
+    #define CAP 7
+    int main(void) {
+        int tabla[CAP];
+        int claves[] = {10, 17, 24};
+        for (int i = 0; i < CAP; i++) {
+            tabla[i] = -1;
+        }
+        for (int k = 0; k < 3; k++) {
+            int pos = claves[k] % CAP;
+            while (tabla[pos] != -1) {
+                pos = (pos + 1) % CAP;
+            }
+            tabla[pos] = claves[k];
+            printf("%d en la casilla %d\n", claves[k], pos);
+        }
+        return 0;
+    }
+  swap: [[4, 5], [14, 15]]
+
+- level: 2
+  prompt: Ordena el programa para que cuente los pares (i, j) con i < j entre 5 elementos.
+  code: |
+    #include <stdio.h>
+    int main(void) {
+        int n = 5, pares = 0;
+        for (int i = 0; i < n; i++) {
+            for (int j = i + 1; j < n; j++) {
+                pares++;
+            }
+        }
+        printf("%d pares\n", pares);
+        return 0;
+    }
+
+- level: 2
+  prompt: Ordena el programa para que muestre, de menor a mayor, las claves desde el 25.
+  code: |
+    #include <stdio.h>
+    #include "map.h"
+    int main(void) {
+        int claves[] = {40, 10, 30, 20};
+        int desde = 25;
+        Map *M = sorted_map_create(lower_int);
+        for (int i = 0; i < 4; i++) {
+            map_insert(M, &claves[i], NULL);
+        }
+        for (MapPair *par = map_upper_bound(M, &desde); par != NULL; par = map_next(M)) {
+            printf("%d\n", *(int *)par->key);
+        }
+        map_destroy(M);
+        return 0;
+    }
+  swap: [[1, 2], [4, 5, 6]]
+
+- level: 3
+  prompt: Ordena el programa para que muestre las tareas de mayor a menor prioridad.
+  code: |
+    #include <stdio.h>
+    #include "heap.h"
+    int main(void) {
+        Heap *H = heap_create();
+        heap_push(H, "estudiar", 3);
+        heap_push(H, "dormir", 5);
+        heap_push(H, "jugar", 1);
+        while (heap_size(H) > 0) {
+            printf("%s\n", (char *)heap_pop(H));
+        }
+        heap_destroy(H);
+        return 0;
+    }
+  swap: [[1, 2], [5, 6, 7]]
+
+- level: 3
+  prompt: Ordena el programa para que el 60, recién agregado al final del montículo, suba hasta la raíz.
+  code: |
+    #include <stdio.h>
+    void subir(int heap[], int i) {
+        while (i > 0 && heap[i] > heap[(i - 1) / 2]) {
+            int padre = (i - 1) / 2;
+            int aux = heap[i];
+            heap[i] = heap[padre];
+            heap[padre] = aux;
+            i = padre;
+        }
+    }
+    int main(void) {
+        int heap[] = {50, 30, 40, 10, 60};
+        subir(heap, 4);
+        printf("%d %d\n", heap[0], heap[1]);
+        return 0;
+    }
+  swap: [[4, 5]]
+
+- level: 3
+  prompt: Ordena el programa para que recorra el grafo en anchura desde el 0.
+  code: |
+    #include <stdio.h>
+    #include "queue.h"
+    int main(void) {
+        int m[4][4] = {{0, 1, 1, 0}, {1, 0, 0, 1}, {1, 0, 0, 1}, {0, 1, 1, 0}};
+        int ids[4] = {0, 1, 2, 3}, visitado[4] = {1, 0, 0, 0};
+        Queue *Q = queue_create();
+        queue_insert(Q, &ids[0]);
+        while (queue_size(Q) > 0) {
+            int u = *(int *)queue_remove(Q);
+            printf("%d\n", u);
+            for (int v = 0; v < 4; v++) {
+                if (m[u][v] && !visitado[v]) {
+                    visitado[v] = 1;
+                    queue_insert(Q, &ids[v]);
+                }
+            }
+        }
+        queue_destroy(Q);
+        return 0;
+    }
+  swap: [[1, 2], [4, 5, 6], [13, 14]]
+
+- level: 3
+  prompt: Ordena el programa para que recorra el grafo en profundidad desde el 0.
+  code: |
+    #include <stdio.h>
+    int m[4][4] = {{0, 1, 0, 1}, {1, 0, 1, 0}, {0, 1, 0, 0}, {1, 0, 0, 0}};
+    int visitado[4];
+    void dfs(int u) {
+        visitado[u] = 1;
+        printf("%d\n", u);
+        for (int v = 0; v < 4; v++) {
+            if (m[u][v] && !visitado[v]) {
+                dfs(v);
+            }
+        }
+    }
+    int main(void) {
+        dfs(0);
+        return 0;
+    }
+  swap: [[2, 3], [5, 6]]
+
+- level: 3
+  prompt: Ordena el programa para que cuente las formas de sumar 10 con algunos de los números 1, 4, 5 y 6.
+  code: |
+    #include <stdio.h>
+    int v[] = {1, 4, 5, 6};
+    int formas = 0;
+    void probar(int i, int suma) {
+        if (suma == 10) {
+            formas++;
+            return;
+        }
+        if (i == 4 || suma > 10) {
+            return;
+        }
+        probar(i + 1, suma + v[i]);
+        probar(i + 1, suma);
+    }
+    int main(void) {
+        probar(0, 0);
+        printf("%d formas\n", formas);
+        return 0;
+    }
+  swap: [[2, 3], [12, 13]]
+
+- level: 3
+  prompt: Ordena el programa para que muestre las casillas libres vecinas de (1, 1).
+  code: |
+    #include <stdio.h>
+    int main(void) {
+        char mapa[3][4] = {"..#", "...", "#.."};
+        int f = 1, c = 1;
+        int df[] = {-1, 1, 0, 0}, dc[] = {0, 0, -1, 1};
+        for (int k = 0; k < 4; k++) {
+            int nf = f + df[k], nc = c + dc[k];
+            if (nf >= 0 && nf < 3 && nc >= 0 && nc < 3 && mapa[nf][nc] == '.') {
+                printf("(%d, %d)\n", nf, nc);
+            }
+        }
+        return 0;
+    }
+  swap: [[3, 4, 5]]

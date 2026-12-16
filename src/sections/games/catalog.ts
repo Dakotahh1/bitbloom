@@ -155,4 +155,9 @@ export const LEVEL_TOPICS: Record<LangId, Record<GameLevel, string>> = {
     2: 'Series y DataFrames: seleccionar, filtrar y ordenar',
     3: 'Limpiar, agrupar y combinar tablas',
   },
+  estructuras: {
+    1: 'Memoria, listas, pilas y colas',
+    2: 'Complejidad, mapas y árboles',
+    3: 'Montículos y grafos',
+  },
 };

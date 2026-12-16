@@ -1,0 +1,6 @@
+title: "Examen"
+description: "Todo el curso: pilas, mapas con tabla hash, mapas ordenados y caminos más cortos. Cuatro preguntas con el formato de un examen final."
+module: monticulos-y-grafos
+kind: certamen
+timeLimit: 120
+difficulty: dificil

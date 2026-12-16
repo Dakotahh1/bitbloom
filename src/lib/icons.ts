@@ -173,6 +173,10 @@ import i_chart_scatter from '@phosphor-icons/core/assets/bold/chart-scatter-bold
 import i_grid_nine from '@phosphor-icons/core/assets/bold/grid-nine-bold.svg?raw';
 import i_sigma from '@phosphor-icons/core/assets/bold/sigma-bold.svg?raw';
 import i_sliders_horizontal from '@phosphor-icons/core/assets/bold/sliders-horizontal-bold.svg?raw';
+import i_tree_view from '@phosphor-icons/core/assets/bold/tree-view-bold.svg?raw';
+import i_scales from '@phosphor-icons/core/assets/bold/scales-bold.svg?raw';
+import i_mountains from '@phosphor-icons/core/assets/bold/mountains-bold.svg?raw';
+import i_graph from '@phosphor-icons/core/assets/bold/graph-bold.svg?raw';
 
 export const icons = {
   house: i_house,
@@ -347,6 +351,10 @@ export const icons = {
   'grid-nine': i_grid_nine,
   sigma: i_sigma,
   'sliders-horizontal': i_sliders_horizontal,
+  'tree-view': i_tree_view,
+  scales: i_scales,
+  mountains: i_mountains,
+  graph: i_graph,
 } as const;
 
 export type IconName = keyof typeof icons;

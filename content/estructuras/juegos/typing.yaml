@@ -1,0 +1,137 @@
+# Teclado veloz (Estructuras en C). Fragmentos cortos; la sangría se completa sola al presionar Enter.
+# level: 1 memoria, listas, pilas y colas; 2 complejidad, mapas y árboles; 3 montículos y grafos.
+
+- level: 1
+  code: |
+    typedef struct Nodo {
+        int dato;
+        struct Nodo *sig;
+    } Nodo;
+
+    Nodo *crearNodo(int dato) {
+        Nodo *nuevo = malloc(sizeof(Nodo));
+        nuevo->dato = dato;
+        nuevo->sig = NULL;
+        return nuevo;
+    }
+
+- level: 1
+  code: |
+    List *L = list_create();
+    list_pushBack(L, &x);
+    for (int *p = list_first(L); p != NULL; p = list_next(L)) {
+        printf("%d\n", *p);
+    }
+    list_destroy(L);
+
+- level: 1
+  code: |
+    while (queue_size(Q) > 0) {
+        char *nombre = queue_remove(Q);
+        printf("Atendiendo a %s\n", nombre);
+    }
+
+- level: 1
+  code: |
+    void liberar(Nodo *cabeza) {
+        while (cabeza != NULL) {
+            Nodo *sig = cabeza->sig;
+            free(cabeza);
+            cabeza = sig;
+        }
+    }
+
+- level: 2
+  code: |
+    MapPair *par = map_search(M, palabra);
+    if (par == NULL) {
+        int *cuenta = malloc(sizeof(int));
+        *cuenta = 1;
+        map_insert(M, palabra, cuenta);
+    } else {
+        (*(int *)par->value)++;
+    }
+
+- level: 2
+  code: |
+    int inicio = 0, fin = n - 1;
+    while (inicio <= fin) {
+        int medio = (inicio + fin) / 2;
+        if (v[medio] == x) {
+            return medio;
+        } else if (v[medio] < x) {
+            inicio = medio + 1;
+        } else {
+            fin = medio - 1;
+        }
+    }
+    return -1;
+
+- level: 2
+  code: |
+    Nodo *insertar(Nodo *raiz, int clave) {
+        if (raiz == NULL) {
+            return crearNodo(clave);
+        }
+        if (clave < raiz->clave) {
+            raiz->izq = insertar(raiz->izq, clave);
+        } else {
+            raiz->der = insertar(raiz->der, clave);
+        }
+        return raiz;
+    }
+
+- level: 2
+  code: |
+    long hash(const char *s, long capacidad) {
+        long h = 0;
+        for (int i = 0; s[i] != '\0'; i++) {
+            h = (h * 31 + s[i]) % capacidad;
+        }
+        return h;
+    }
+
+- level: 3
+  code: |
+    Heap *H = heap_create();
+    heap_push(H, "urgente", 10);
+    heap_push(H, "normal", 5);
+    while (heap_size(H) > 0) {
+        printf("%s\n", (char *)heap_pop(H));
+    }
+    heap_destroy(H);
+
+- level: 3
+  code: |
+    visitado[origen] = 1;
+    queue_insert(Q, &ids[origen]);
+    while (queue_size(Q) > 0) {
+        int u = *(int *)queue_remove(Q);
+        for (int v = 0; v < n; v++) {
+            if (matriz[u][v] && !visitado[v]) {
+                visitado[v] = 1;
+                queue_insert(Q, &ids[v]);
+            }
+        }
+    }
+
+- level: 3
+  code: |
+    void dfs(int u) {
+        visitado[u] = 1;
+        for (int v = 0; v < n; v++) {
+            if (matriz[u][v] && !visitado[v]) {
+                dfs(v);
+            }
+        }
+    }
+
+- level: 3
+  code: |
+    for (Arista *a = list_first(ady[u]); a != NULL; a = list_next(ady[u])) {
+        int nueva = dist[u] + a->peso;
+        if (nueva < dist[a->destino]) {
+            dist[a->destino] = nueva;
+            empujar(cola, a->destino, nueva);
+        }
+    }

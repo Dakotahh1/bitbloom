@@ -1,7 +1,16 @@
 // Compiles and runs C in Node with the same toolchain the browser uses.
+import { readdirSync, readFileSync } from 'node:fs';
 import { runClang } from '@yowasp/clang';
-import { clangArgs, clangFiles, OUTPUT_NAME } from '../../src/lib/runtimes/c/flags.js';
+import { clangJob, OUTPUT_NAME } from '../../src/lib/runtimes/c/flags.js';
 import { runWasi, decodeResult } from '../../src/lib/runtimes/c/wasi-run.js';
+
+// The data-structure library students include (list.h, stack.h...), as the app bundles it.
+const libraryDir = new URL('../../src/lib/runtimes/c/tdas/', import.meta.url);
+export const LIBRARY = Object.fromEntries(
+  readdirSync(libraryDir)
+    .filter((name) => /\.[ch]$/.test(name))
+    .map((name) => [name, readFileSync(new URL(name, libraryDir), 'utf8')]),
+);
 
 const cache = new Map();
 
@@ -11,7 +20,8 @@ export async function compileC(code) {
   const dec = new TextDecoder();
   let result;
   try {
-    const out = await runClang(clangArgs(), clangFiles(code), {
+    const job = clangJob(code, LIBRARY);
+    const out = await runClang(job.args, job.files, {
       stderr: (b) => {
         if (b) diag += dec.decode(b, { stream: true });
       },
@@ -28,5 +38,7 @@ export async function compileC(code) {
 export async function runC(code, input, files) {
   const c = await compileC(code);
   if (!c.ok) return { compileError: c.diagnostics };
-  return { ...decodeResult(runWasi(c.module, { input, files })), diagnostics: c.diagnostics };
+  const t0 = performance.now();
+  const result = decodeResult(runWasi(c.module, { input, files }));
+  return { ...result, diagnostics: c.diagnostics, ms: performance.now() - t0 };
 }

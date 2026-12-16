@@ -184,3 +184,50 @@ describe('restrictions in Java', () => {
     expect(breaches('java', src, { topicId: 'primeros-programas', moduleId: 'fundamentos' }, JAVA_ORDER)).toEqual([]);
   });
 });
+
+describe('restrictions in the data structures world', () => {
+  const ED_ORDER = topicOrder([
+    {
+      id: 'memoria-y-tdas-lineales',
+      topics: [
+        { id: 'memoria', title: 'Memoria' },
+        { id: 'tda-lista', title: 'El TDA Lista' },
+        { id: 'pilas-y-colas', title: 'Pilas y colas' },
+      ],
+    },
+    {
+      id: 'mapas-y-arboles',
+      topics: [
+        { id: 'mapas', title: 'Mapas' },
+        { id: 'arboles', title: 'Árboles' },
+      ],
+    },
+    { id: 'monticulos-y-grafos', topics: [{ id: 'monticulos', title: 'Montículos' }] },
+  ]);
+  const at = (topicId: string, moduleId = 'memoria-y-tdas-lineales') => ({ topicId, moduleId });
+
+  it('opens each part of the library with its topic', () => {
+    const src = '#include "list.h"\n#include "stack.h"\nint main(void) {\n    List *L = list_create();\n    Stack *S = stack_create();\n    return list_size(L) + stack_size(S);\n}\n';
+    expect(ids(breaches('estructuras', src, at('memoria'), ED_ORDER))).toEqual(['tda-lista', 'tda-pila']);
+    expect(ids(breaches('estructuras', src, at('tda-lista'), ED_ORDER))).toEqual(['tda-pila']);
+    expect(breaches('estructuras', src, at('pilas-y-colas'), ED_ORDER)).toEqual([]);
+  });
+
+  it('keeps the sorted map for the trees topic and the heap for its own', () => {
+    const src = '#include "map.h"\nint main(void) {\n    Map *M = sorted_map_create(lower_int);\n    return map_size(M);\n}\n';
+    expect(ids(breaches('estructuras', src, at('mapas', 'mapas-y-arboles'), ED_ORDER))).toEqual(['mapa-ordenado']);
+    expect(breaches('estructuras', src, at('arboles', 'mapas-y-arboles'), ED_ORDER)).toEqual([]);
+    const heap = '#include "heap.h"\nint main(void) {\n    Heap *H = heap_create();\n    return heap_size(H);\n}\n';
+    expect(ids(breaches('estructuras', heap, { topicId: 'desafio-control-2', moduleId: 'mapas-y-arboles' }, ED_ORDER))).toEqual(['tda-heap']);
+  });
+
+  it("does not take the student's own functions for the library", () => {
+    const src = 'struct Nodo { int dato; struct Nodo *sig; };\nvoid list_print(struct Nodo *n) {}\nint stack_push_all(int x) { return x; }\nint main(void) { return 0; }\n';
+    expect(breaches('estructuras', src, at('memoria'), ED_ORDER)).toEqual([]);
+  });
+
+  it('keeps the library out of the C world', () => {
+    const src = '#include "queue.h"\nint main(void) {\n    Queue *Q = queue_create();\n    return queue_size(Q);\n}\n';
+    expect(ids(breaches('c', src, { topicId: 'structs', moduleId: 'arreglos-y-structs' }, C_ORDER))).toContain('tdas');
+  });
+});

@@ -254,6 +254,14 @@ kbd {
   --petal-soft: var(--grape-soft);
   --petal-line: var(--grape-line);
 }
+.c-mint {
+  --petal: var(--mint);
+  --petal-deep: var(--mint-deep);
+  --petal-ink: var(--mint-ink);
+  --petal-text: var(--mint-text);
+  --petal-soft: var(--mint-soft);
+  --petal-line: var(--mint-line);
+}
 .c-accent {
   --petal: var(--accent);
   --petal-deep: var(--accent-deep);
