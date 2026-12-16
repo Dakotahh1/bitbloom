@@ -1,0 +1,6 @@
+title: "Tarea 2: catálogo de canciones"
+description: "Un catálogo de canciones en tres partes: cargar y buscar, años y duraciones, y un índice de palabras con borrado. Cada parte empieza desde la solución de la anterior."
+module: mapas-y-arboles
+kind: reto
+timeLimit: 150
+difficulty: media
