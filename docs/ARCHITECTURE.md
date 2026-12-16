@@ -29,8 +29,9 @@ organizan las piezas y por qué.
   reescrituras, permite compartir enlaces y el botón Atrás del navegador hace lo esperado
   (`src/lib/state/nav.svelte.ts`).
 - **Mundos y motores.** Un mundo es un curso con su contenido, su progreso, su color y su ruta: `c`,
-  `python`, `java` y `datos`. Un motor es lo que ejecuta su código: `c`, `python` y `java`. Varios mundos
-  pueden compartir un motor, y así el mundo de datos usa el mismo Pyodide que Python, con sus librerías. La
+  `python`, `java`, `datos` y `estructuras`. Un motor es lo que ejecuta su código: `c`, `python` y `java`.
+  Varios mundos pueden compartir un motor: el mundo de datos usa el mismo Pyodide que Python, con sus
+  librerías, y el de estructuras usa el mismo Clang que C, con la biblioteca de TDAs. La
   navegación, el progreso, los logros y la precarga recorren `src/lib/languages/registry.ts` en vez de
   nombrar cada mundo.
 - **Secciones que no se desmontan.** Cada mundo tiene sus seis secciones. Una sección se carga la primera
@@ -115,7 +116,7 @@ Un ejercicio puede levantar una regla con `allow` cuando su enunciado pide justo
   valor de cada pareja;
 - ejecuta los ejemplos del recorrido guiado y comprueba la salida que muestran, el error que aparece con
   el espacio vacío y la respuesta correcta del juego;
-- en los mundos de Java y de datos, ejecuta los ejemplos de las lecciones, con los archivos de datos que
+- en todos los mundos menos Python, ejecuta los ejemplos de las lecciones, con los archivos de datos que
   muestra la lección, y compara la salida que aparece justo después de cada uno.
 
 Con `--fill`, escribe las salidas esperadas que falten a partir de la solución. La integración continua
@@ -138,6 +139,10 @@ devuelve un `RunOutcome` con la salida, los diagnósticos, los archivos y el est
   salida. El hilo principal termina el worker si el programa supera el tiempo límite.
 - **Diagnósticos** (`c/diagnostics.ts`): traduce los mensajes de Clang y las trampas a explicaciones en
   español con línea y columna, que el editor marca en el código.
+- **Biblioteca de estructuras** (`c/library.js` y `c/tdas/`): `list.h`, `stack.h`, `queue.h`, `map.h` y
+  `heap.h`, con su implementación en C. El compilador suma a cada programa los `.c` de las cabeceras que
+  incluye, y solo esos: un programa que escribe su propio `list_create` sin incluir `list.h` sigue
+  enlazando. El validador compila lo mismo, porque lee los archivos de la misma carpeta.
 - **Revisión en vivo:** mientras escribes, el editor compila en modo `-fsyntax-only` y muestra los errores
   sin ejecutar nada.
 
@@ -282,7 +287,7 @@ La interfaz, el progreso, los juegos y el compañero no dependen del mundo. Para
    worker en `src/lib/runtimes/<id>/` que devuelva salida, diagnósticos y archivos, conéctalo en
    `manager.svelte.ts` y enseña al validador a ejecutarlo.
 3. Regístralo en `src/lib/languages/registry.ts`: nombre, curso, motor, color, ícono, tamaño de la
-   descarga, código inicial y soporte del editor. Los cuatro pétalos de mundo ya están tomados, así que
+   descarga, código inicial y soporte del editor. Los cinco pétalos de mundo ya están tomados, así que
    necesita una familia de color nueva en `src/styles/themes.css` y en el tipo `Petal` (ver
    [el diseño](DESIGN.md#los-pétalos)).
 4. Agrega su id a `LangId` en `src/lib/content/types.ts`, y su motor a `RuntimeId` si es nuevo.

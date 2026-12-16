@@ -6,6 +6,21 @@ Todos los cambios relevantes del proyecto se registran aquí. El formato sigue
 
 ## [Sin publicar]
 
+### Agregado
+
+- Mundo Estructuras en C, para el ramo Estructura de Datos. Tiene tres módulos (memoria y TDAs lineales,
+  mapas y árboles, montículos y grafos) con 13 temas, 39 lecciones y 104 ejercicios con su solución de
+  referencia. Cada estructura se usa primero como TDA y después se programa por dentro. Los árboles
+  rojo-negro, splay y B se presentan en una lectura con preguntas.
+- Siete desafíos para el mundo nuevo: tres controles, tres tareas de tres partes que construyen una
+  aplicación (tickets de soporte, un catálogo de canciones y rutas entre ciudades) y un examen final.
+- Biblioteca de estructuras para C: `list.h`, `stack.h`, `queue.h`, `map.h` (con tabla hash u ordenado) y
+  `heap.h`. Un programa la incluye como cualquier cabecera, y la app compila solo lo que usa. Si un
+  programa usa una de sus funciones sin la cabecera, el error dice cuál agregar, y los errores del
+  enlazador (una función que no existe o que la biblioteca ya define) se explican en español.
+- Los siete juegos en el mundo nuevo, con tres niveles cada uno, y sus tableros en el ranking.
+- Pétalo menta para el mundo nuevo, con su versión para cada tema.
+
 ## [1.4.0] - 2026-12-15
 
 ### Cambiado
