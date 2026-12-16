@@ -1,0 +1,6 @@
+title: "Control 3"
+description: "Montículos, grafos y grafos implícitos. Tres ejercicios con el formato de un control del tercer módulo."
+module: monticulos-y-grafos
+kind: control
+timeLimit: 60
+difficulty: media
