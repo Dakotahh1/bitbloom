@@ -6,12 +6,6 @@ tags:
   - queue.h
   - structs
 summary: Atiende los tickets por prioridad y, dentro de cada prioridad, por orden de llegada.
-hints:
-  - Agrega la prioridad al struct, como un número del 0 (ALTA) al 2 (BAJA). Un arreglo con los nombres, como {"ALTA", "MEDIA", "BAJA"}, sirve para leerla y para mostrarla.
-  - text: Usa una cola por prioridad, en un arreglo de tres colas. ATENDER saca de la primera cola que no esté vacía.
-    after: 2
-  - text: La función que muestra los pendientes puede recibir el nombre de la prioridad y su cola, y llamarse tres veces.
-    after: 3
 tests:
   - in: |-
       NUEVO 1 ana BAJA

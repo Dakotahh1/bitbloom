@@ -6,12 +6,6 @@ tags:
   - queue.h
   - structs
 summary: Registra tickets de soporte y atiéndelos en orden de llegada con una cola.
-hints:
-  - Guarda cada ticket en el heap con crearTicket y pon su dirección en una cola.
-  - text: Para listar los pendientes sin perderlos, saca cada ticket y vuelve a encolarlo, tantas veces como tickets haya.
-    after: 2
-  - text: Al atender un ticket, libéralo después de mostrarlo. Al final, libera los que quedaron en la cola.
-    after: 3
 tests:
   - in: |-
       NUEVO 101 ana

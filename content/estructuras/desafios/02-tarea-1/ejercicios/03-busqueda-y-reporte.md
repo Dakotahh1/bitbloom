@@ -7,12 +7,6 @@ tags:
   - queue.h
   - structs
 summary: Busca tickets por número, cancela pendientes y arma un reporte por prioridad.
-hints:
-  - Los tickets atendidos ya no se liberan al atenderlos. Agrega un estado al struct y guarda todos los tickets en una lista, que es la dueña de su memoria. Las colas guardan los mismos punteros.
-  - text: Para buscar por número, recorre la lista. Para cancelar un pendiente, saca cada ticket de su cola y vuelve a encolar todos menos el cancelado.
-    after: 2
-  - text: Para el reporte, recorre la lista una vez y cuenta en una matriz de 3 por 3, por prioridad y por estado.
-    after: 3
 tests:
   - in: |-
       NUEVO 1 ana BAJA
@@ -116,7 +110,7 @@ La plantilla es la solución de la parte 2. Agrega tres comandos:
 | `CANCELAR id` | Si el ticket está pendiente, lo saca de su fila sin cambiar el orden de los demás y muestra `Cancelado #id`. Si no, muestra `No se puede cancelar #id`. |
 | `REPORTE`     | Muestra, para cada prioridad de alta a baja, cuántos tickets hay atendidos, pendientes y cancelados. |
 
-Los números de ticket no se repiten. Lo demás funciona igual que en la parte 2. Con la entrada:
+Los números de ticket no se repiten. Un ticket atendido o cancelado se puede seguir buscando, así que ya no se puede liberar al atenderlo: piensa dónde guardar todos los tickets. Lo demás funciona igual que en la parte 2. Con la entrada:
 
 ```
 NUEVO 1 ana BAJA
