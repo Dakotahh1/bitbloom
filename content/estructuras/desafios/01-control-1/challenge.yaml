@@ -1,0 +1,6 @@
+title: "Control 1"
+description: "Pilas, colas y listas usadas como cajas cerradas. Tres ejercicios con el formato de un control del primer módulo."
+module: memoria-y-tdas-lineales
+kind: control
+timeLimit: 60
+difficulty: media

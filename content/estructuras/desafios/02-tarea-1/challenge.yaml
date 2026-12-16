@@ -1,0 +1,6 @@
+title: "Tarea 1: mesa de ayuda"
+description: "Un sistema de tickets de soporte en tres partes: registrar y atender, prioridades, y búsqueda con reporte. Cada parte empieza desde la solución de la anterior."
+module: memoria-y-tdas-lineales
+kind: reto
+timeLimit: 150
+difficulty: media
