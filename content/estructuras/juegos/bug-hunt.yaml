@@ -1,0 +1,829 @@
+# Caza el bug (Estructuras en C). `bugLine` es la línea (desde 1) con el error y `fix` la línea corregida.
+# El verificador comprueba que la versión corregida funcione y que la original se comporte distinto.
+# level: 1 memoria, listas, pilas y colas; 2 complejidad, mapas y árboles; 3 montículos y grafos.
+
+- level: 1
+  prompt: Los clientes deberían atenderse por orden de llegada. Haz clic en la línea con el error.
+  code: |
+    #include <stdio.h>
+    #include "list.h"
+
+    int main(void) {
+        List *fila = list_create();
+        list_pushBack(fila, "ana");
+        list_pushBack(fila, "beto");
+        list_pushBack(fila, "caro");
+        while (list_size(fila) > 0) {
+            char *cliente = list_popBack(fila);
+            printf("Atiende a %s\n", cliente);
+        }
+        list_destroy(fila);
+        return 0;
+    }
+  bugLine: 10
+  fix: "        char *cliente = list_popFront(fila);"
+  explain: Los clientes entran por el final, así que el primero en llegar está al comienzo. Sacarlos por el final los atiende al revés.
+
+- level: 1
+  prompt: Debería mostrar 3 2 1. Haz clic en la línea con el error.
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+
+    typedef struct Nodo {
+        int dato;
+        struct Nodo *sig;
+    } Nodo;
+
+    Nodo *insertarAlInicio(Nodo *cabeza, int dato) {
+        Nodo *nuevo = malloc(sizeof(Nodo));
+        nuevo->dato = dato;
+        nuevo->sig = NULL;
+        return nuevo;
+    }
+
+    int main(void) {
+        Nodo *cabeza = NULL;
+        for (int i = 1; i <= 3; i++) {
+            cabeza = insertarAlInicio(cabeza, i);
+        }
+        while (cabeza != NULL) {
+            Nodo *sig = cabeza->sig;
+            printf("%d ", cabeza->dato);
+            free(cabeza);
+            cabeza = sig;
+        }
+        printf("\n");
+        return 0;
+    }
+  bugLine: 12
+  fix: "    nuevo->sig = cabeza;"
+  explain: El nodo nuevo tiene que apuntar a la antigua cabeza. Con NULL, cada inserción pierde la lista anterior y solo queda el 3.
+
+- level: 1
+  prompt: tope es la cantidad de datos en la pila, que debería mostrar 9 7 4. Haz clic en la línea con el error.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int pila[5] = {0};
+        int tope = 0;
+        int datos[] = {4, 7, 9};
+        for (int i = 0; i < 3; i++) {
+            pila[++tope] = datos[i];
+        }
+        while (tope > 0) {
+            printf("%d ", pila[--tope]);
+        }
+        printf("\n");
+        return 0;
+    }
+  bugLine: 8
+  fix: "        pila[tope++] = datos[i];"
+  explain: Si tope es la cantidad de datos, la casilla libre es pila[tope] y después se avanza. Con ++tope se salta la casilla 0.
+
+- level: 1
+  code: |
+    #include <stdio.h>
+    #include "list.h"
+
+    int main(void) {
+        int notas[] = {55, 62, 48, 70};
+        List *L = list_create();
+        for (int i = 0; i < 4; i++) {
+            list_pushBack(L, &notas[i]);
+        }
+        int suma = 0;
+        for (int *x = list_next(L); x != NULL; x = list_next(L)) {
+            suma += *x;
+        }
+        printf("Promedio: %d\n", suma / list_size(L));
+        list_destroy(L);
+        return 0;
+    }
+  bugLine: 11
+  fix: "    for (int *x = list_first(L); x != NULL; x = list_next(L)) {"
+  explain: El recorrido tiene que partir con list_first, que deja el primer dato como actual. Sin eso, list_next no tiene desde dónde avanzar.
+
+- level: 1
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+
+    int *cuadrados(int n) {
+        int v[10];
+        for (int i = 0; i < n; i++) {
+            v[i] = i * i;
+        }
+        return v;
+    }
+
+    int main(void) {
+        int *c = cuadrados(5);
+        for (int i = 0; i < 5; i++) {
+            printf("%d ", c[i]);
+        }
+        printf("\n");
+        free(c);
+        return 0;
+    }
+  bugLine: 5
+  fix: "    int *v = malloc(n * sizeof(int));"
+  explain: El arreglo local vive en el stack y desaparece cuando la función termina. Para devolverlo, tiene que pedirse en el heap con malloc.
+
+- level: 1
+  code: |
+    #include <stdio.h>
+
+    typedef struct {
+        char nombre[20];
+        int visitas;
+    } Pagina;
+
+    void registrarVisita(Pagina *p) {
+        p++;
+    }
+
+    int main(void) {
+        Pagina inicio = {"inicio", 0};
+        for (int i = 0; i < 3; i++) {
+            registrarVisita(&inicio);
+        }
+        printf("%s: %d visitas\n", inicio.nombre, inicio.visitas);
+        return 0;
+    }
+  bugLine: 9
+  fix: "    p->visitas++;"
+  explain: p++ mueve el puntero, que es una copia local, y no cambia nada de la página. Para sumar una visita hay que llegar al campo con ->.
+
+- level: 1
+  prompt: Debería atender todos los pedidos. Haz clic en la línea con el error.
+  code: |
+    #include <stdio.h>
+    #include "queue.h"
+
+    int main(void) {
+        char *pedidos[] = {"cafe", "te", "jugo", "agua"};
+        Queue *Q = queue_create();
+        for (int i = 0; i < 4; i++) {
+            queue_insert(Q, pedidos[i]);
+        }
+        for (int i = 0; i < queue_size(Q); i++) {
+            printf("Sale un %s\n", (char *)queue_remove(Q));
+        }
+        printf("Quedan %d\n", queue_size(Q));
+        queue_destroy(Q);
+        return 0;
+    }
+  bugLine: 10
+  fix: "    while (queue_size(Q) > 0) {"
+  explain: 'Cada vuelta saca un pedido, así que queue_size baja mientras i sube: se cruzan a la mitad y quedan dos pedidos sin atender.'
+
+- level: 1
+  prompt: Después de sacar el 2, el recorrido hacia atrás debería mostrar 3 1. Haz clic en la línea con el error.
+  code: |
+    #include <stdio.h>
+
+    typedef struct Nodo {
+        int dato;
+        struct Nodo *ant, *sig;
+    } Nodo;
+
+    void sacar(Nodo *n) {
+        n->ant->sig = n->sig;
+        n->sig->ant = n;
+    }
+
+    int main(void) {
+        Nodo a = {1, NULL, NULL}, b = {2, NULL, NULL}, c = {3, NULL, NULL};
+        a.sig = &b;
+        b.ant = &a;
+        b.sig = &c;
+        c.ant = &b;
+        sacar(&b);
+        for (Nodo *p = &c; p != NULL; p = p->ant) {
+            printf("%d ", p->dato);
+        }
+        printf("\n");
+        return 0;
+    }
+  bugLine: 10
+  fix: "    n->sig->ant = n->ant;"
+  explain: Al sacar un nodo de una lista doble, el siguiente tiene que apuntar hacia atrás al anterior. Así, el recorrido desde el final todavía pasa por el nodo sacado.
+
+- level: 1
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    #include "list.h"
+
+    int main(void) {
+        List *L = list_create();
+        list_pushBack(L, "ana");
+        list_pushBack(L, "beto");
+        list_pushBack(L, "caro");
+        char buscado[] = "beto";
+        int posicion = 0, encontrado = -1;
+        for (char *nombre = list_first(L); nombre != NULL; nombre = list_next(L)) {
+            if (nombre == buscado) {
+                encontrado = posicion;
+            }
+            posicion++;
+        }
+        printf("%s esta en la posicion %d\n", buscado, encontrado);
+        list_destroy(L);
+        return 0;
+    }
+  bugLine: 13
+  fix: "        if (strcmp(nombre, buscado) == 0) {"
+  explain: == entre cadenas compara direcciones, y buscado es otro arreglo con el mismo texto. Para comparar el contenido se usa strcmp.
+
+- level: 2
+  prompt: Debería contar los votos de cada color. Haz clic en la línea con el error.
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include "map.h"
+
+    int main(void) {
+        char *votos[] = {"rojo", "azul", "rojo", "verde", "rojo"};
+        Map *M = map_create(hash_string, equal_string);
+        for (int i = 0; i < 5; i++) {
+            MapPair *par = map_search(M, votos[i]);
+            if (par == NULL) {
+                int *cuenta = malloc(sizeof(int));
+                *cuenta = 1;
+                map_insert(M, votos[i], cuenta);
+            } else {
+                map_insert(M, votos[i], par->value);
+            }
+        }
+        printf("rojo: %d\n", *(int *)map_search(M, "rojo")->value);
+        for (MapPair *par = map_first(M); par != NULL; par = map_next(M)) {
+            free(par->value);
+        }
+        map_destroy(M);
+        return 0;
+    }
+  bugLine: 15
+  fix: "            (*(int *)par->value)++;"
+  explain: map_insert no hace nada si la clave ya está. Para contar el voto hay que cambiar el valor guardado a través del puntero del par.
+
+- level: 2
+  prompt: Debería encontrar todos los números del arreglo. Haz clic en la línea con el error.
+  code: |
+    #include <stdio.h>
+
+    int buscar(int v[], int n, int x) {
+        int inicio = 0, fin = n - 1;
+        while (inicio < fin) {
+            int medio = (inicio + fin) / 2;
+            if (v[medio] == x) {
+                return medio;
+            }
+            if (v[medio] < x) {
+                inicio = medio + 1;
+            } else {
+                fin = medio - 1;
+            }
+        }
+        return -1;
+    }
+
+    int main(void) {
+        int v[] = {2, 5, 8, 12, 16};
+        for (int i = 0; i < 5; i++) {
+            printf("%d ", buscar(v, 5, v[i]));
+        }
+        printf("\n");
+        return 0;
+    }
+  bugLine: 5
+  fix: "    while (inicio <= fin) {"
+  explain: Cuando inicio y fin son iguales todavía queda un candidato por revisar. Con < la búsqueda termina antes de mirarlo.
+
+- level: 2
+  prompt: Al borrar el 10, el 17 debería seguir encontrándose. Haz clic en la línea con el error.
+  code: |
+    #include <stdio.h>
+
+    #define CAP 7
+    #define VACIA -1
+    #define BORRADA -2
+
+    int buscar(int tabla[], int clave) {
+        int pos = clave % CAP;
+        while (tabla[pos] != VACIA) {
+            if (tabla[pos] == clave) {
+                return pos;
+            }
+            pos = (pos + 1) % CAP;
+        }
+        return -1;
+    }
+
+    int main(void) {
+        int tabla[CAP] = {VACIA, VACIA, VACIA, 10, 17, VACIA, VACIA};
+        tabla[3] = VACIA;
+        printf("%d\n", buscar(tabla, 17));
+        return 0;
+    }
+  bugLine: 20
+  fix: "    tabla[3] = BORRADA;"
+  explain: El 17 chocó con el 10 y quedó en la casilla siguiente. Si el 10 deja la casilla vacía, la búsqueda se detiene ahí; con la marca de borrada, sigue de largo.
+
+- level: 2
+  prompt: El recorrido en orden debería mostrar las claves de menor a mayor. Haz clic en la línea con el error.
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+
+    typedef struct Nodo {
+        int clave;
+        struct Nodo *izq, *der;
+    } Nodo;
+
+    Nodo *insertar(Nodo *raiz, int clave) {
+        if (raiz == NULL) {
+            Nodo *nuevo = malloc(sizeof(Nodo));
+            nuevo->clave = clave;
+            nuevo->izq = nuevo->der = NULL;
+            return nuevo;
+        }
+        if (clave > raiz->clave) {
+            raiz->izq = insertar(raiz->izq, clave);
+        } else {
+            raiz->der = insertar(raiz->der, clave);
+        }
+        return raiz;
+    }
+
+    void enOrden(Nodo *raiz) {
+        if (raiz != NULL) {
+            enOrden(raiz->izq);
+            printf("%d ", raiz->clave);
+            enOrden(raiz->der);
+            free(raiz);
+        }
+    }
+
+    int main(void) {
+        int claves[] = {40, 20, 60, 10, 30};
+        Nodo *raiz = NULL;
+        for (int i = 0; i < 5; i++) {
+            raiz = insertar(raiz, claves[i]);
+        }
+        enOrden(raiz);
+        printf("\n");
+        return 0;
+    }
+  bugLine: 16
+  fix: "    if (clave < raiz->clave) {"
+  explain: En un árbol binario de búsqueda las claves menores van a la izquierda. Al revés, el recorrido en orden las muestra de mayor a menor.
+
+- level: 2
+  code: |
+    #include <stdio.h>
+
+    typedef struct Nodo {
+        int clave;
+        struct Nodo *izq, *der;
+    } Nodo;
+
+    void enOrden(Nodo *raiz) {
+        if (raiz == NULL) {
+            return;
+        }
+        enOrden(raiz->izq);
+        printf("%d ", raiz->clave);
+        enOrden(raiz->izq);
+    }
+
+    int main(void) {
+        Nodo n10 = {10, NULL, NULL}, n30 = {30, NULL, NULL}, n50 = {50, NULL, NULL};
+        Nodo n20 = {20, &n10, &n30};
+        Nodo n40 = {40, &n20, &n50};
+        enOrden(&n40);
+        printf("\n");
+        return 0;
+    }
+  bugLine: 14
+  fix: "    enOrden(raiz->der);"
+  explain: Después de mostrar el nodo hay que recorrer el subárbol derecho. Así, el izquierdo se recorre dos veces y el derecho nunca.
+
+- level: 2
+  code: |
+    #include <stdio.h>
+
+    typedef struct Nodo {
+        int clave;
+        struct Nodo *izq, *der;
+    } Nodo;
+
+    int altura(Nodo *raiz) {
+        if (raiz == NULL) {
+            return -1;
+        }
+        int izq = altura(raiz->izq);
+        int der = altura(raiz->der);
+        return izq > der ? izq : der;
+    }
+
+    int main(void) {
+        Nodo n5 = {5, NULL, NULL};
+        Nodo n10 = {10, &n5, NULL};
+        Nodo n30 = {30, NULL, NULL};
+        Nodo n20 = {20, &n10, &n30};
+        printf("Altura: %d\n", altura(&n20));
+        return 0;
+    }
+  bugLine: 14
+  fix: "    return 1 + (izq > der ? izq : der);"
+  explain: Falta contar la arista que baja a ese subárbol. Sin el 1, todas las alturas quedan en -1, la del árbol vacío.
+
+- level: 2
+  prompt: Cada par de equipos juega una sola vez. Haz clic en la línea con el error.
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        char *equipos[] = {"A", "B", "C", "D"};
+        int partidos = 0;
+        for (int i = 0; i < 4; i++) {
+            for (int j = 0; j < 4; j++) {
+                printf("%s-%s ", equipos[i], equipos[j]);
+                partidos++;
+            }
+        }
+        printf("\n%d partidos\n", partidos);
+        return 0;
+    }
+  bugLine: 7
+  fix: "        for (int j = i + 1; j < 4; j++) {"
+  explain: Si j parte en 0, cada equipo juega contra sí mismo y cada par aparece dos veces. Partiendo en i + 1 salen los 6 partidos, n(n - 1)/2.
+
+- level: 2
+  prompt: Debería mostrar los eventos desde el día 15. Haz clic en la línea con el error.
+  code: |
+    #include <stdio.h>
+    #include "map.h"
+
+    int main(void) {
+        int dias[] = {3, 10, 18, 25};
+        char *eventos[] = {"feria", "concierto", "charla", "torneo"};
+        Map *M = sorted_map_create(lower_int);
+        for (int i = 0; i < 4; i++) {
+            map_insert(M, &dias[i], eventos[i]);
+        }
+        int desde = 15;
+        for (MapPair *par = map_search(M, &desde); par != NULL; par = map_next(M)) {
+            printf("%d %s\n", *(int *)par->key, (char *)par->value);
+        }
+        map_destroy(M);
+        return 0;
+    }
+  bugLine: 12
+  fix: "    for (MapPair *par = map_upper_bound(M, &desde); par != NULL; par = map_next(M)) {"
+  explain: map_search busca el día 15 exacto, que no tiene eventos, y retorna NULL. map_upper_bound parte en el primer día mayor o igual a 15.
+
+- level: 2
+  prompt: Después de rotar, el árbol debería tener las mismas cinco claves. Haz clic en la línea con el error.
+  code: |
+    #include <stdio.h>
+
+    typedef struct Nodo {
+        int clave;
+        struct Nodo *izq, *der;
+    } Nodo;
+
+    Nodo *rotarDerecha(Nodo *y) {
+        Nodo *x = y->izq;
+        y->izq = x->izq;
+        x->der = y;
+        return x;
+    }
+
+    void preorden(Nodo *raiz) {
+        if (raiz != NULL) {
+            printf("%d ", raiz->clave);
+            preorden(raiz->izq);
+            preorden(raiz->der);
+        }
+    }
+
+    int main(void) {
+        Nodo n10 = {10, NULL, NULL}, n25 = {25, NULL, NULL}, n40 = {40, NULL, NULL};
+        Nodo n20 = {20, &n10, &n25};
+        Nodo n30 = {30, &n20, &n40};
+        preorden(rotarDerecha(&n30));
+        printf("\n");
+        return 0;
+    }
+  bugLine: 10
+  fix: "    y->izq = x->der;"
+  explain: El subárbol derecho de x (el 25) es el que cambia de padre y pasa a la izquierda de y. Así se pierde el 25 y el 10 queda con dos padres.
+
+- level: 3
+  prompt: Debería atender primero a quien llegó antes, con la hora de llegada más baja. Haz clic en la línea con el error.
+  code: |
+    #include <stdio.h>
+    #include "heap.h"
+
+    int main(void) {
+        char *nombres[] = {"ana", "beto", "caro", "dani"};
+        int llegada[] = {12, 5, 9, 2};
+        Heap *H = heap_create();
+        for (int i = 0; i < 4; i++) {
+            heap_push(H, nombres[i], llegada[i]);
+        }
+        while (heap_size(H) > 0) {
+            printf("%s ", (char *)heap_pop(H));
+        }
+        printf("\n");
+        heap_destroy(H);
+        return 0;
+    }
+  bugLine: 9
+  fix: "        heap_push(H, nombres[i], -llegada[i]);"
+  explain: heap.h saca primero la mayor prioridad. Para que salga primero la hora de llegada más baja, la prioridad va con signo negativo.
+
+- level: 3
+  prompt: El montículo guarda la raíz en la posición 0. Haz clic en la línea con el error.
+  code: |
+    #include <stdio.h>
+
+    void subir(int heap[], int i) {
+        while (i > 0) {
+            int padre = i / 2;
+            if (heap[padre] >= heap[i]) {
+                break;
+            }
+            int aux = heap[i];
+            heap[i] = heap[padre];
+            heap[padre] = aux;
+            i = padre;
+        }
+    }
+
+    int main(void) {
+        int heap[8];
+        int datos[] = {20, 50, 40, 70, 10, 60};
+        for (int n = 0; n < 6; n++) {
+            heap[n] = datos[n];
+            subir(heap, n);
+        }
+        for (int k = 0; k < 6; k++) {
+            printf("%d ", heap[k]);
+        }
+        printf("\n");
+        return 0;
+    }
+  bugLine: 5
+  fix: "        int padre = (i - 1) / 2;"
+  explain: Con la raíz en la posición 0, los hijos de p están en 2p + 1 y 2p + 2, así que el padre de i es (i - 1) / 2. i / 2 sirve solo si la raíz está en la posición 1.
+
+- level: 3
+  prompt: Debería sacar los datos de mayor a menor. Haz clic en la línea con el error.
+  code: |
+    #include <stdio.h>
+
+    void bajar(int heap[], int n, int i) {
+        while (2 * i + 1 < n) {
+            int hijo = 2 * i + 1;
+            if (hijo + 1 < n && heap[hijo + 1] < heap[hijo]) {
+                hijo++;
+            }
+            if (heap[i] >= heap[hijo]) {
+                break;
+            }
+            int aux = heap[i];
+            heap[i] = heap[hijo];
+            heap[hijo] = aux;
+            i = hijo;
+        }
+    }
+
+    int main(void) {
+        int heap[] = {90, 80, 70, 30, 60, 50};
+        int n = 6;
+        for (int k = 0; k < 3; k++) {
+            printf("%d ", heap[0]);
+            heap[0] = heap[n - 1];
+            n--;
+            bajar(heap, n, 0);
+        }
+        printf("\n");
+        return 0;
+    }
+  bugLine: 6
+  fix: "        if (hijo + 1 < n && heap[hijo + 1] > heap[hijo]) {"
+  explain: Al bajar, el dato se cambia con el mayor de sus hijos. Con el menor, el hijo mayor queda debajo de uno más chico y el montículo se rompe.
+
+- level: 3
+  prompt: 'El grafo no es dirigido: cada arista sirve en los dos sentidos. Haz clic en la línea con el error.'
+  code: |
+    #include <stdio.h>
+
+    int main(void) {
+        int matriz[4][4] = {0};
+        int aristas[][2] = {{0, 1}, {0, 2}, {2, 3}};
+        for (int k = 0; k < 3; k++) {
+            int u = aristas[k][0], v = aristas[k][1];
+            matriz[u][v] = 1;
+            matriz[v][v] = 1;
+        }
+        for (int u = 0; u < 4; u++) {
+            printf("%d:", u);
+            for (int v = 0; v < 4; v++) {
+                if (matriz[u][v]) {
+                    printf(" %d", v);
+                }
+            }
+            printf("\n");
+        }
+        return 0;
+    }
+  bugLine: 9
+  fix: "        matriz[v][u] = 1;"
+  explain: En un grafo no dirigido, la arista entre u y v se marca en las dos casillas, [u][v] y [v][u]. Con [v][v], cada destino queda conectado consigo mismo y no con u.
+
+- level: 3
+  prompt: Debería contar los componentes del grafo, que son 3. Haz clic en la línea con el error.
+  code: |
+    #include <stdio.h>
+
+    #define N 6
+
+    int matriz[N][N];
+    int visitado[N];
+
+    void dfs(int u) {
+        visitado[u] = 1;
+        for (int v = 0; v < N; v++) {
+            if (matriz[u][v] && !visitado[v]) {
+                dfs(v);
+            }
+        }
+    }
+
+    int main(void) {
+        int aristas[][2] = {{0, 1}, {2, 3}, {3, 4}};
+        for (int k = 0; k < 3; k++) {
+            matriz[aristas[k][0]][aristas[k][1]] = 1;
+            matriz[aristas[k][1]][aristas[k][0]] = 1;
+        }
+        int componentes = 0;
+        for (int v = 0; v < N; v++) {
+            if (!visitado[v]) {
+                componentes++;
+                dfs(0);
+            }
+        }
+        printf("%d componentes\n", componentes);
+        return 0;
+    }
+  bugLine: 27
+  fix: "            dfs(v);"
+  explain: La búsqueda tiene que partir en el nodo nuevo, para marcar todo su componente. Partiendo siempre en 0, los demás nodos nunca se marcan y cada uno cuenta como un componente.
+
+- level: 3
+  prompt: Debería calcular la distancia más corta desde el nodo 0. Haz clic en la línea con el error.
+  code: |
+    #include <stdio.h>
+
+    #define N 4
+    #define INF 1000000
+
+    int main(void) {
+        int peso[N][N] = {
+            {0, 5, 1, 0},
+            {5, 0, 2, 6},
+            {1, 2, 0, 9},
+            {0, 6, 9, 0},
+        };
+        int dist[N] = {0, INF, INF, INF};
+        int listo[N] = {0};
+        for (int k = 0; k < N; k++) {
+            int u = -1;
+            for (int v = 0; v < N; v++) {
+                if (!listo[v] && (u == -1 || dist[v] > dist[u])) {
+                    u = v;
+                }
+            }
+            listo[u] = 1;
+            for (int v = 0; v < N; v++) {
+                if (peso[u][v] > 0 && dist[u] + peso[u][v] < dist[v]) {
+                    dist[v] = dist[u] + peso[u][v];
+                }
+            }
+        }
+        for (int v = 0; v < N; v++) {
+            printf("%d ", dist[v]);
+        }
+        printf("\n");
+        return 0;
+    }
+  bugLine: 18
+  fix: "            if (!listo[v] && (u == -1 || dist[v] < dist[u])) {"
+  explain: Dijkstra toma siempre el nodo pendiente más cercano, porque su distancia ya no puede mejorar. Tomando el más lejano, da por listos nodos que todavía no tienen su mejor distancia.
+
+- level: 3
+  prompt: Debería mostrar las 6 permutaciones de 1, 2 y 3. Haz clic en la línea con el error.
+  code: |
+    #include <stdio.h>
+
+    int usado[3], elegido[3];
+
+    void permutar(int k) {
+        if (k == 3) {
+            printf("%d%d%d ", elegido[0], elegido[1], elegido[2]);
+            return;
+        }
+        for (int i = 0; i < 3; i++) {
+            if (!usado[i]) {
+                usado[i] = 1;
+                elegido[k] = i + 1;
+                permutar(k + 1);
+                usado[i] = 1;
+            }
+        }
+    }
+
+    int main(void) {
+        permutar(0);
+        printf("\n");
+        return 0;
+    }
+  bugLine: 15
+  fix: "            usado[i] = 0;"
+  explain: Al volver de la llamada hay que deshacer la elección, para que el número quede libre en las otras ramas. Sin eso, solo sale la primera permutación.
+
+- level: 3
+  prompt: Debería encontrar el mayor valor que cabe en una mochila de capacidad 7. Haz clic en la línea con el error.
+  code: |
+    #include <stdio.h>
+
+    int peso[] = {3, 4, 2}, valor[] = {5, 6, 3};
+    int mejor = 0;
+
+    void probar(int i, int capacidad, int acumulado) {
+        if (acumulado > mejor) {
+            mejor = acumulado;
+        }
+        if (i == 3) {
+            return;
+        }
+        if (peso[i] < capacidad) {
+            probar(i + 1, capacidad - peso[i], acumulado + valor[i]);
+        }
+        probar(i + 1, capacidad, acumulado);
+    }
+
+    int main(void) {
+        probar(0, 7, 0);
+        printf("Mejor valor: %d\n", mejor);
+        return 0;
+    }
+  bugLine: 13
+  fix: "    if (peso[i] <= capacidad) {"
+  explain: Un objeto cabe aunque llene justo la mochila. Con <, los objetos de peso 3 y 4 nunca van juntos en la capacidad 7, y esa era la mejor combinación.
+
+- level: 3
+  prompt: Debería mostrar a cuántas aristas está cada nodo del 0. Haz clic en la línea con el error.
+  code: |
+    #include <stdio.h>
+    #include "queue.h"
+
+    #define N 5
+
+    int main(void) {
+        int matriz[N][N] = {
+            {0, 1, 0, 0, 0},
+            {1, 0, 1, 1, 0},
+            {0, 1, 0, 0, 1},
+            {0, 1, 0, 0, 0},
+            {0, 0, 1, 0, 0},
+        };
+        int ids[N] = {0, 1, 2, 3, 4};
+        int dist[N] = {0, -1, -1, -1, -1};
+        Queue *Q = queue_create();
+        queue_insert(Q, &ids[0]);
+        while (queue_size(Q) > 0) {
+            int u = *(int *)queue_remove(Q);
+            for (int v = 0; v < N; v++) {
+                if (matriz[u][v] && dist[v] == -1) {
+                    dist[v] = dist[u];
+                    queue_insert(Q, &ids[v]);
+                }
+            }
+        }
+        for (int v = 0; v < N; v++) {
+            printf("%d ", dist[v]);
+        }
+        printf("\n");
+        queue_destroy(Q);
+        return 0;
+    }
+  bugLine: 22
+  fix: "                dist[v] = dist[u] + 1;"
+  explain: 'Cada arista suma un paso: la distancia de v es la de u más 1. Copiándola tal cual, todos los nodos quedan a distancia 0.'
