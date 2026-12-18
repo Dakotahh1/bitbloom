@@ -272,17 +272,19 @@ async function checkPairs(lang, pairs, where, ctx) {
   }
 }
 
-// Lessons of the C, Pyodide and Java worlds: every runnable snippet runs without errors (unless
-// marked `error`), and an `output` block right after one shows exactly what it prints.
+// Lessons: every runnable snippet runs without errors (unless marked `error`), and an `output`
+// block right after one shows exactly what it prints.
 const lessonRunners = {
   c: (code, files) => runOne('c', code, { input: '', files }),
   pyodide: (code, files) => runPyodide(code, '', files),
+  python: (code, files) => runPython(code, '', files),
   java: (code, files) => runJavaChecked(code, '', files),
 };
 // A snippet that reads from the keyboard waits for the student in the app.
 const READS_INPUT = {
   c: /\b(?:scanf|getchar|fgets|getline)\s*\(/,
   java: /System\s*\.\s*in\b/,
+  python: /\binput\s*\(|\bsys\.stdin\b/,
 };
 // --only=<tema> checks that topic's lessons too.
 const onlyTopic = only && !LANGS.includes(only) && !['lecciones', 'juegos', 'tour'].includes(only) ? only : null;
@@ -310,6 +312,9 @@ for (const lang of LANGS) {
         if (runnerOf(lang) === 'java') {
           const c = await compileJavaChecked(code);
           if (!c.ok) fail(where, `el ejemplo no compila\n${cut(c.error)}`);
+        } else if (runnerOf(lang) === 'python') {
+          const c = runPython(`compile(${JSON.stringify(code)}, 'main.py', 'exec')`, '', {});
+          if (c.failed) fail(where, `el ejemplo no compila\n${cut(c.error)}`);
         } else {
           const c = await compileC(code);
           if (!c.ok) fail(where, `el ejemplo no compila\n${cut(c.diagnostics)}`);
