@@ -6,6 +6,19 @@ Todos los cambios relevantes del proyecto se registran aquí. El formato sigue
 
 ## [Sin publicar]
 
+### Agregado
+
+- Mundo Algoritmos en Python, para el ramo Análisis y Diseño de Algoritmos. Tiene cinco módulos (algoritmos
+  iterativos, divide y vencerás, grafos, programación dinámica y problemas NP-difíciles) con 13 temas, 39
+  lecciones y 104 ejercicios con su solución de referencia. Las pruebas grandes generan sus datos con una
+  semilla, así que solo pasan los algoritmos con la complejidad que pide cada enunciado.
+- Seis desafíos para el mundo nuevo: dos controles, tres informes por partes con el formato de los del ramo
+  (la silueta de una ciudad, un párrafo repartido en líneas y un calendario de exámenes) y un examen final.
+- Campo `forbid` en los ejercicios: prohíbe una regla en un ejercicio cuyo enunciado pide escribir esa parte
+  a mano, como ordenar o buscar.
+- Los siete juegos en el mundo nuevo, con tres niveles cada uno, y sus tableros en el ranking.
+- Pétalo orquídea para el mundo nuevo, con su versión para cada tema.
+
 ## [1.5.0] - 2026-12-16
 
 ### Agregado

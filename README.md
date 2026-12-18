@@ -19,23 +19,24 @@
 </p>
 
 Bitbloom es una plataforma para aprender a programar en **C**, **Python** y **Java**, a construir estructuras
-de datos en C y a analizar datos con **pandas**, pensada para los ramos de programación de la universidad:
-Fundamentos de Programación (C), Fundamentos de Algoritmos (Python), Programación Avanzada (Java), Estructura
-de Datos (C) y Análisis Inteligente de Datos (Python con NumPy, pandas, matplotlib y plotnine). Los programas se compilan y ejecutan en tu propio equipo, dentro del
+de datos en C, a diseñar y analizar algoritmos y a analizar datos con **pandas**, pensada para los ramos de
+programación de la universidad: Fundamentos de Programación (C), Fundamentos de Algoritmos (Python),
+Programación Avanzada (Java), Estructura de Datos (C), Análisis y Diseño de Algoritmos (Python) y Análisis
+Inteligente de Datos (Python con NumPy, pandas, matplotlib y plotnine). Los programas se compilan y ejecutan en tu propio equipo, dentro del
 navegador, con Clang, CPython, javac y TeaVM compilados a WebAssembly. No hay cuentas ni anuncios: tu
 progreso vive en tu navegador. Lo único que puede salir de él es lo que tú envíes al ranking, si eliges
 participar con un apodo.
 
-**Lenguajes disponibles:** C, Python, Java, Python para datos y estructuras de datos en C. Más lenguajes próximamente: C++, SQL y
-JavaScript.
+**Lenguajes disponibles:** C, Python, Java, Python para datos, estructuras de datos en C y algoritmos en Python. Más lenguajes
+próximamente: C++, SQL y JavaScript.
 
 ## Qué incluye
 
 | Sección       | Contenido                                                                                                                                                                                                   |
 | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Aprender**  | 144 lecciones paso a paso en 68 temas, con ejemplos que se editan y ejecutan en la misma página, preguntas rápidas y avisos sobre los errores más comunes.                                                     |
-| **Practicar** | 545 ejercicios con corrección automática (casos visibles y ocultos), al menos ocho por tema y de dificultad variada, con pistas que se desbloquean de a poco. Cada uno usa solo lo que el curso enseñó hasta ahí, y al resolverlo se ve la solución de referencia y su explicación. Los errores se marcan en la línea exacta y se explican en español. |
-| **Desafíos**  | 37 controles, certámenes y retos con tiempo, con el formato de las evaluaciones del semestre. Cada uno usa solo la materia vista hasta su módulo, y los certámenes globales, todo el curso. Se rinden en modo examen, sin pistas ni material. |
+| **Aprender**  | 183 lecciones paso a paso en 81 temas, con ejemplos que se editan y ejecutan en la misma página, preguntas rápidas y avisos sobre los errores más comunes.                                                     |
+| **Practicar** | 649 ejercicios con corrección automática (casos visibles y ocultos), al menos ocho por tema y de dificultad variada, con pistas que se desbloquean de a poco. Cada uno usa solo lo que el curso enseñó hasta ahí, y al resolverlo se ve la solución de referencia y su explicación. Los errores se marcan en la línea exacta y se explican en español. |
+| **Desafíos**  | 43 controles, certámenes y retos con tiempo, con el formato de las evaluaciones del semestre. Cada uno usa solo la materia vista hasta su módulo, y los certámenes globales, todo el curso. Se rinden en modo examen, sin pistas ni material. |
 | **Juegos**    | Siete juegos en tres niveles cada uno: Predice la salida, Traza, Completa, Caza el bug, Ordena el código (problemas de Parsons), Parejas y Teclado veloz. El reloj se detiene al responder y al final se repasa cada ronda. |
 | **Ranking**   | Opcional: con un apodo, tu mejor resultado en cada nivel de los juegos y en cada desafío entra a un ranking semanal y a uno histórico. Muestra a los diez primeros y a quienes van justo antes y después de ti. Solo se guardan el apodo y los resultados. |
 | **Progreso**  | XP, niveles, racha diaria, 29 logros, mapa de actividad y una agenda para planificar controles, certámenes y entregas.                                                                                       |
@@ -60,6 +61,7 @@ matplotlib y plotnine aparecen en la misma consola, en el orden en que el progra
 | Java                  | javac de OpenJDK 25 y [TeaVM](https://teavm.org), de [java-wasm](https://github.com/live-codes/java), en dos Web Workers |
 | Python para datos     | El mismo Pyodide, con NumPy, pandas, matplotlib y [plotnine](https://plotnine.org)               |
 | Estructuras en C      | El mismo Clang, con una biblioteca de TDAs: listas, pilas, colas, mapas y colas con prioridad    |
+| Algoritmos en Python  | El mismo Pyodide; un ejercicio puede pedir que una parte, como ordenar o buscar, se escriba a mano |
 | Contenido             | Markdown con bloques YAML, validado con los compiladores reales y empaquetado por tema            |
 | Datos del estudiante  | IndexedDB y localStorage, con exportación e importación en JSON                                   |
 | Sin conexión          | Service worker propio, generado en cada build                                                     |

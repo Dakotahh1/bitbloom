@@ -32,11 +32,14 @@ content/
     ...
   estructuras/                        C con la biblioteca de TDAs (list.h, stack.h, queue.h, map.h, heap.h)
     ...
+  algoritmos/                         Python para el análisis y diseño de algoritmos
+    ...
 ```
 
-Cada carpeta es un mundo. El mundo `datos` se escribe en Python, pero corre con sus librerías, y el mundo
-`estructuras` se escribe en C con una biblioteca de estructuras de datos. Cada uno tiene su propio progreso,
-color y ruta.
+Cada carpeta es un mundo. El mundo `datos` se escribe en Python, pero corre con sus librerías, el mundo
+`estructuras` se escribe en C con una biblioteca de estructuras de datos y el mundo `algoritmos` se escribe
+en Python sin límites de lenguaje, salvo lo que cada ejercicio pide escribir a mano. Cada uno tiene su propio
+progreso, color y ruta.
 
 - El prefijo numérico (`01-`, `02-`) solo fija el orden y se quita del identificador: el tema
   `04-ciclos` se llama `ciclos` y el ejercicio `ejercicios/01-tabla.md` es `ciclos/tabla`.
@@ -206,6 +209,7 @@ No hace falta otra variable: la multiplicación se puede hacer dentro del mismo 
 | `check`      | no          | Cómo comparar la salida: `exact` (por defecto), `tokens` o `numbers`.                  |
 | `timeout`    | no          | Milisegundos por caso antes de detener el programa. Por defecto, 3000 (10000 en datos). |
 | `allow`      | no          | Reglas de [restricción](#restricciones) que este ejercicio puede saltarse.             |
+| `forbid`     | no          | Reglas que este ejercicio prohíbe aunque el curso ya las permita (ver abajo).          |
 
 ### Casos de prueba
 
@@ -290,6 +294,16 @@ allow:
 
 Úsalo poco: si un ejercicio necesita varias reglas de más adelante, probablemente va en otro tema.
 
+El mundo de algoritmos supone todo Python desde el primer tema, así que sus reglas no dependen del tema:
+solo se aplican en los ejercicios que las listan en `forbid`, porque su enunciado pide escribir a mano algo
+que Python ya trae, como ordenar, buscar o calcular un mínimo:
+
+```yaml
+forbid:
+  - ordenar # el enunciado pide programar el ordenamiento
+  - min-max
+```
+
 ## Desafíos
 
 Un desafío agrupa ejercicios que se resuelven contra el tiempo:
@@ -327,6 +341,7 @@ Hay siete juegos y cada uno tiene tres niveles que siguen el orden del curso:
 | Java              | Tipos, decisiones, ciclos y arreglos         | Clases, objetos y colecciones                       | Herencia, interfaces y excepciones   |
 | Python para datos | Arreglos de NumPy y operaciones vectorizadas | Series y DataFrames: seleccionar, filtrar y ordenar | Limpiar, agrupar y combinar tablas   |
 | Estructuras en C  | Memoria, listas, pilas y colas               | Complejidad, mapas y árboles                        | Montículos y grafos                  |
+| Algoritmos        | Algoritmos iterativos e invariantes          | Divide y vencerás, recurrencias y grafos            | Programación dinámica, reducciones y heurísticas |
 
 Los temas de cada nivel están en `src/sections/games/catalog.ts`.
 

@@ -29,9 +29,10 @@ organizan las piezas y por qué.
   reescrituras, permite compartir enlaces y el botón Atrás del navegador hace lo esperado
   (`src/lib/state/nav.svelte.ts`).
 - **Mundos y motores.** Un mundo es un curso con su contenido, su progreso, su color y su ruta: `c`,
-  `python`, `java`, `datos` y `estructuras`. Un motor es lo que ejecuta su código: `c`, `python` y `java`.
-  Varios mundos pueden compartir un motor: el mundo de datos usa el mismo Pyodide que Python, con sus
-  librerías, y el de estructuras usa el mismo Clang que C, con la biblioteca de TDAs. La
+  `python`, `java`, `datos`, `estructuras` y `algoritmos`. Un motor es lo que ejecuta su código: `c`,
+  `python` y `java`. Varios mundos pueden compartir un motor: los mundos de datos y de algoritmos usan el
+  mismo Pyodide que Python, el de datos con sus librerías, y el de estructuras usa el mismo Clang que C,
+  con la biblioteca de TDAs. La
   navegación, el progreso, los logros y la precarga recorren `src/lib/languages/registry.ts` en vez de
   nombrar cada mundo.
 - **Secciones que no se desmontan.** Cada mundo tiene sus seis secciones. Una sección se carga la primera
@@ -287,7 +288,7 @@ La interfaz, el progreso, los juegos y el compañero no dependen del mundo. Para
    worker en `src/lib/runtimes/<id>/` que devuelva salida, diagnósticos y archivos, conéctalo en
    `manager.svelte.ts` y enseña al validador a ejecutarlo.
 3. Regístralo en `src/lib/languages/registry.ts`: nombre, curso, motor, color, ícono, tamaño de la
-   descarga, código inicial y soporte del editor. Los cinco pétalos de mundo ya están tomados, así que
+   descarga, código inicial y soporte del editor. Los seis pétalos de mundo ya están tomados, así que
    necesita una familia de color nueva en `src/styles/themes.css` y en el tipo `Petal` (ver
    [el diseño](DESIGN.md#los-pétalos)).
 4. Agrega su id a `LangId` en `src/lib/content/types.ts`, y su motor a `RuntimeId` si es nuevo.
