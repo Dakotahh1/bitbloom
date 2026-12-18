@@ -57,8 +57,8 @@ Toda la interfaz se puede agrandar o achicar desde Ajustes.
 Cada pétalo es una familia de tonos: el color (`--sky`), una base para lo que se presiona (`--sky-deep`),
 una tinta para texto encima del color (`--sky-ink`), un tono de texto que se lee sobre las superficies
 (`--sky-text`) y dos mezclas con la superficie del tema (`--sky-soft` para fondos, `--sky-line` para
-contornos). Las clases `.c-lime`, `.c-sky`, `.c-sun`, `.c-tangerine`, `.c-pink`, `.c-grape` y `.c-mint`
-pintan un bloque completo con una familia.
+contornos). Las clases `.c-lime`, `.c-sky`, `.c-sun`, `.c-tangerine`, `.c-pink`, `.c-grape`, `.c-mint` y
+`.c-orchid` pintan un bloque completo con una familia.
 
 | Pétalo    | Color     | Qué significa                                  |
 | --------- | --------- | ---------------------------------------------- |
@@ -69,13 +69,16 @@ pintan un bloque completo con una familia.
 | Rosa      | `#ff5c8a` | Logros, juegos, errores y el acento general    |
 | Uva       | `#a594ff` | El mundo de datos, desafíos, agenda y lecciones nuevas |
 | Menta     | `#3ddbb0` | El mundo de Estructuras en C                   |
+| Orquídea  | `#e27cf5` | El mundo de Algoritmos en Python               |
 
 Dentro de un mundo el acento cambia: cielo en C, sol en Python, mandarina en Java, uva en Python para
-datos y menta en Estructuras en C. Fuera de ellos (bienvenida, pantalla de carga) el acento es rosa.
+datos, menta en Estructuras en C y orquídea en Algoritmos en Python. Fuera de ellos (bienvenida, pantalla
+de carga) el acento es rosa.
 Lima y rosa no se usan como color de un mundo porque marcan el progreso y los logros, que aparecen en
 todos; un mundo nuevo necesita una familia nueva en `src/styles/themes.css`, con su tinta y sus mezclas
 en cada tema. En el tema Neón la lima se vuelve aguamarina, así que ahí la menta pasa a un verde
-primavera para no confundirse con ella.
+primavera para no confundirse con ella, y la rosa se vuelve magenta, así que la orquídea se inclina al
+violeta.
 
 ### Temas
 

@@ -99,6 +99,7 @@ for (const lang of LANGS) {
     const where = `${lang}/${ex.id}`;
     // The reference solution only uses what the course has taught by then (see restrictions.js).
     for (const id of ex.allow ?? []) if (!ruleIds.has(id)) fail(where, `allow nombra una regla que no existe: ${id}`);
+    for (const id of ex.forbid ?? []) if (!ruleIds.has(id)) fail(where, `forbid nombra una regla que no existe: ${id}`);
     const broken = breaches(lang, ex.solution, ex, order);
     if (broken.length) fail(where, `la solución usa materia que todavía no se ve. ${describeBreaches(broken)}`);
 

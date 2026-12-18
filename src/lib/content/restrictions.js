@@ -2,14 +2,15 @@
 // practice exercise may only use what the course has taught up to its topic, and a control or
 // certamen only what its module and the earlier ones teach. This file lists, per language, the
 // constructs that appear along the way and the topic that introduces each; `topic: null` marks
-// something the course never teaches. The app checks a student's code with it, and the content
-// validator checks every reference solution.
+// something the course never teaches. An exercise can lift a rule with `allow`, or enforce one the
+// course already allows with `forbid`, when its statement asks to write that part by hand. The app
+// checks a student's code with it, and the content validator checks every reference solution.
 
 /**
  * @typedef {{ id: string, what: string, topic: string | null, re?: RegExp, test?: (code: string) => boolean }} Rule
- * @typedef {{ topicId: string, moduleId: string, allow?: string[] }} Place
+ * @typedef {{ topicId: string, moduleId: string, allow?: string[], forbid?: string[] }} Place
  * @typedef {{ id: string, title: string, moduleId: string }} TopicRef
- * @typedef {{ rule: Rule, topicTitle: string | null }} Breach
+ * @typedef {{ rule: Rule, topicTitle: string | null, forbidden?: boolean }} Breach
  */
 
 // C-like code with comments, strings and characters emptied, so nothing inside them counts.
@@ -134,7 +135,14 @@ const TDA_CALLS = {
 const TDA_CALL = new RegExp(Object.values(TDA_CALLS).map((r) => r.source).join('|'));
 
 /** @type {Record<string, (code: string) => string>} */
-const STRIP = { c: stripCLike, java: stripCLike, python: stripPython, datos: stripPython, estructuras: stripCLike };
+const STRIP = {
+  c: stripCLike,
+  java: stripCLike,
+  python: stripPython,
+  datos: stripPython,
+  estructuras: stripCLike,
+  algoritmos: stripPython,
+};
 
 /** @type {Record<string, Rule[]>} */
 export const RULES = {
@@ -321,6 +329,21 @@ export const RULES = {
     { id: 'goto', what: 'goto', topic: null, re: /\bgoto\b/ },
     { id: 'rand', what: 'números al azar', topic: null, re: /\b(?:rand|srand)\s*\(/ },
   ],
+  // Students arrive knowing Python, so the whole language is open from the first topic. These
+  // rules only bite in the exercises that list them in `forbid`, because their statement asks for
+  // something the library already does: sorting, a heap, a cache, a power or a gcd.
+  algoritmos: [
+    { id: 'ordenar', what: 'sorted y sort', topic: 'problemas-y-algoritmos', re: /\bsorted\s*\(|\.sort\s*\(/ },
+    { id: 'min-max', what: 'min y max', topic: 'problemas-y-algoritmos', re: /\b(?:min|max)\s*\(/ },
+    { id: 'buscar', what: 'index, count y find', topic: 'problemas-y-algoritmos', re: /\.(?:index|count|find)\s*\(/ },
+    { id: 'heapq', what: 'heapq', topic: 'problemas-y-algoritmos', re: /\bheapq\b/ },
+    { id: 'bisect', what: 'bisect', topic: 'problemas-y-algoritmos', re: /\bbisect\b/ },
+    { id: 'itertools', what: 'itertools', topic: 'problemas-y-algoritmos', re: /\bitertools\b/ },
+    { id: 'cache', what: 'cache y lru_cache', topic: 'problemas-y-algoritmos', re: /\blru_cache\b|\bfunctools\.cache\b|@cache\b/ },
+    { id: 'recursion', what: 'la recursión', topic: 'problemas-y-algoritmos', test: (code) => recursivePython(code) },
+    { id: 'potencia', what: 'pow y el operador **', topic: 'problemas-y-algoritmos', re: /\bpow\s*\(|\*\*/ },
+    { id: 'mcd', what: 'math.gcd', topic: 'problemas-y-algoritmos', re: /\bgcd\b/ },
+  ],
 };
 
 /**
@@ -357,9 +380,12 @@ export function breaches(lang, code, place, order) {
   const out = [];
   for (const rule of rules) {
     if (place.allow?.includes(rule.id)) continue;
+    const forced = place.forbid?.includes(rule.id) ?? false;
     const intro = rule.topic === null ? -1 : order.findIndex((t) => t.id === rule.topic);
-    if (rule.topic !== null && (intro < 0 || intro <= limit)) continue;
-    if (rule.re?.test(clean) || rule.test?.(clean)) out.push({ rule, topicTitle: rule.topic === null ? null : order[intro].title });
+    if (!forced && rule.topic !== null && (intro < 0 || intro <= limit)) continue;
+    if (!(rule.re?.test(clean) || rule.test?.(clean))) continue;
+    if (forced) out.push({ rule, topicTitle: null, forbidden: true });
+    else out.push({ rule, topicTitle: rule.topic === null ? null : order[intro].title });
   }
   return out;
 }
@@ -370,19 +396,26 @@ export function breaches(lang, code, place, order) {
  */
 export function describeBreaches(list) {
   if (!list.length) return '';
-  // One group per topic, so three things taught in «Listas» are named together.
-  /** @type {Map<string, string[]>} */
-  const groups = new Map();
-  for (const b of list) {
-    const key = b.topicTitle ?? '';
-    groups.set(key, [...(groups.get(key) ?? []), b.rule.what]);
+  const sentences = [];
+  const early = list.filter((b) => !b.forbidden);
+  if (early.length) {
+    // One group per topic, so three things taught in «Listas» are named together.
+    /** @type {Map<string, string[]>} */
+    const groups = new Map();
+    for (const b of early) {
+      const key = b.topicTitle ?? '';
+      groups.set(key, [...(groups.get(key) ?? []), b.rule.what]);
+    }
+    const parts = [...groups].map(([title, whats]) => {
+      const many = whats.length > 1;
+      const where = title ? `se ${many ? 'ven' : 've'} en «${title}»` : `no ${many ? 'son' : 'es'} parte de este curso`;
+      return `${joinList(whats)} (${where})`;
+    });
+    sentences.push(`Todavía no se puede usar ${parts.join('; ')}.`);
   }
-  const parts = [...groups].map(([title, whats]) => {
-    const many = whats.length > 1;
-    const where = title ? `se ${many ? 'ven' : 've'} en «${title}»` : `no ${many ? 'son' : 'es'} parte de este curso`;
-    return `${joinList(whats)} (${where})`;
-  });
-  return `Todavía no se puede usar ${parts.join('; ')}.`;
+  const own = list.filter((b) => b.forbidden).map((b) => b.rule.what);
+  if (own.length) sentences.push(`Este ejercicio pide resolverlo sin ${joinList(own)}.`);
+  return sentences.join(' ');
 }
 
 /** "a", "a y b", "a, b y c" ("e" before a word that sounds like i, as in "listas e índices"). */

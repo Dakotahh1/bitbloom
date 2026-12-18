@@ -231,3 +231,41 @@ describe('restrictions in the data structures world', () => {
     expect(ids(breaches('c', src, { topicId: 'structs', moduleId: 'arreglos-y-structs' }, C_ORDER))).toContain('tdas');
   });
 });
+
+describe('restrictions in the algorithms world', () => {
+  const ADA_ORDER = topicOrder([
+    {
+      id: 'iterativos',
+      topics: [
+        { id: 'problemas-y-algoritmos', title: 'Problemas y algoritmos' },
+        { id: 'notacion-asintotica', title: 'Notación asintótica' },
+      ],
+    },
+    { id: 'programacion-dinamica', topics: [{ id: 'memoizacion-y-bottom-up', title: 'Memoización y bottom-up' }] },
+  ]);
+  const at = (topicId: string, moduleId = 'iterativos') => ({ topicId, moduleId });
+
+  it('leaves the whole language open by default', () => {
+    const src = 'from functools import lru_cache\nimport heapq\n\nnums = sorted(map(int, input().split()))\nprint(max(nums), 2 ** len(nums))\n';
+    expect(breaches('algoritmos', src, at('problemas-y-algoritmos'), ADA_ORDER)).toEqual([]);
+  });
+
+  it('enforces what an exercise forbids, even in a challenge', () => {
+    const src = 'nums = list(map(int, input().split()))\nnums.sort()\nprint(nums[0])\n';
+    const place = { ...at('problemas-y-algoritmos'), forbid: ['ordenar', 'min-max'] };
+    const found = breaches('algoritmos', src, place, ADA_ORDER);
+    expect(ids(found)).toEqual(['ordenar']);
+    expect(found[0].forbidden).toBe(true);
+    expect(describeBreaches(found)).toBe('Este ejercicio pide resolverlo sin sorted y sort.');
+    const challenge = { topicId: 'desafio-informe-1', moduleId: 'iterativos', forbid: ['ordenar'] };
+    expect(ids(breaches('algoritmos', src, challenge, ADA_ORDER))).toEqual(['ordenar']);
+  });
+
+  it('tells a bottom-up table apart from recursion and a cache variable from lru_cache', () => {
+    const table = 'n = int(input())\ncache = [0] * (n + 1)\nfor i in range(1, n + 1):\n    cache[i] = cache[i - 1] + i\nprint(cache[n])\n';
+    const place = { ...at('memoizacion-y-bottom-up', 'programacion-dinamica'), forbid: ['recursion', 'cache'] };
+    expect(breaches('algoritmos', table, place, ADA_ORDER)).toEqual([]);
+    const memo = 'from functools import lru_cache\n\n@lru_cache(maxsize=None)\ndef f(n):\n    return 1 if n < 2 else f(n - 1) + f(n - 2)\n\nprint(f(30))\n';
+    expect(ids(breaches('algoritmos', memo, place, ADA_ORDER))).toEqual(['cache', 'recursion']);
+  });
+});

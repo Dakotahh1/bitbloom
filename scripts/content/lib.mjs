@@ -22,6 +22,7 @@ export const WORLDS = {
   java: { code: 'java', timeout: 3000, runner: 'java' },
   datos: { code: 'python', timeout: 10000, runner: 'pyodide' },
   estructuras: { code: 'c', timeout: 3000, runner: 'c' },
+  algoritmos: { code: 'python', timeout: 5000, runner: 'python' },
 };
 export const LANGS = Object.keys(WORLDS);
 export const codeLang = (lang) => WORLDS[lang]?.code ?? lang;
@@ -143,6 +144,9 @@ export function loadExerciseFile(path, { lang, id, topicId, moduleId, render }) 
     // Constructs this exercise may use before the course teaches them (see restrictions.js),
     // because the statement asks for them.
     ...(Array.isArray(meta.allow) && meta.allow.length ? { allow: meta.allow.map(String) } : {}),
+    // Constructs this exercise rules out even though the course allows them, because the statement
+    // asks to write that part by hand (see restrictions.js).
+    ...(Array.isArray(meta.forbid) && meta.forbid.length ? { forbid: meta.forbid.map(String) } : {}),
     _file: path,
   };
 }
