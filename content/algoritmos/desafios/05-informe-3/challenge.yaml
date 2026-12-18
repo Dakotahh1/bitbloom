@@ -1,0 +1,6 @@
+title: "Informe 3: el calendario de exámenes"
+description: "Un problema NP-difícil resuelto como en el tercer informe: el modelo y su verificador, un algoritmo voraz, dos búsquedas locales y un experimento que compara los cuatro métodos. Cada parte empieza desde la solución de la anterior."
+module: np-hard
+kind: reto
+timeLimit: 180
+difficulty: dificil
