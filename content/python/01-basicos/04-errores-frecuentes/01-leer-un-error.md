@@ -14,7 +14,7 @@ Python puede detectar problemas en dos momentos distintos:
 
 Ejecuta este programa:
 
-```python run
+```python run error
 precio = 1500
 cantidad = "3"
 total = precio * cantidad + 100

@@ -1,0 +1,6 @@
+title: "Informe 1: la silueta de la ciudad"
+description: "Un problema, dos algoritmos y un experimento: la silueta de un grupo de edificios por fuerza bruta y con divide y vencerás, y la comparación de sus costos. Cada parte empieza desde la solución de la anterior."
+module: divide-y-venceras
+kind: reto
+timeLimit: 150
+difficulty: media

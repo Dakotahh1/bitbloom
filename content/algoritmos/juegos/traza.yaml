@@ -1,0 +1,293 @@
+# Traza (Algoritmos). Se sigue el programa y se escribe lo que imprime, que debe caber en una línea.
+# `output` es esa salida; el verificador ejecuta cada programa y la compara.
+# level: 1 algoritmos iterativos e invariantes; 2 divide y vencerás, recurrencias y grafos;
+# 3 programación dinámica, reducciones y heurísticas.
+
+- level: 1
+  code: |
+    i, pasos = 1, 0
+    while i < 50:
+        i *= 2
+        pasos += 1
+    print(i, pasos)
+  output: "64 6"
+  explain: "i pasa por 2, 4, 8, 16, 32 y 64: seis duplicaciones hasta no ser menor que 50."
+
+- level: 1
+  code: |
+    v = [8, 3, 5, 1]
+    comparaciones = 0
+    for i in range(len(v)):
+        for j in range(i + 1, len(v)):
+            comparaciones += 1
+    print(comparaciones)
+  output: "6"
+  explain: "Se compara cada par una vez: 3 + 2 + 1 = 6, que es n(n − 1)/2 con n = 4."
+
+- level: 1
+  code: |
+    a, b = 30, 12
+    while b:
+        print(a % b, end=" ")
+        a, b = b, a % b
+  output: "6 0"
+  explain: "30 % 12 = 6 y después 12 % 6 = 0: el máximo común divisor es 6."
+
+- level: 1
+  code: |
+    v = list(range(0, 100, 5))
+    lo, hi, vueltas = 0, len(v) - 1, 0
+    while lo <= hi:
+        vueltas += 1
+        mid = (lo + hi) // 2
+        if v[mid] == 70:
+            break
+        if v[mid] < 70:
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    print(mid, vueltas)
+  output: "14 2"
+  explain: "v tiene 20 múltiplos de 5. mid es 9 (45 < 70) y después 14, donde está el 70."
+
+- level: 1
+  code: |
+    v = [3, 1, 4, 1, 5, 9, 2, 6]
+    mayor, records = v[0], 1
+    for x in v[1:]:
+        if x > mayor:
+            mayor = x
+            records += 1
+    print(records, mayor)
+  output: "4 9"
+  explain: "Los récords son 3, 4, 5 y 9: cada uno supera a todos los anteriores."
+
+- level: 1
+  code: |
+    v = [2, 0, 1, 2, 0, 1]
+    bajo, i, alto = 0, 0, len(v) - 1
+    while i <= alto:
+        if v[i] == 0:
+            v[bajo], v[i] = v[i], v[bajo]
+            bajo += 1
+            i += 1
+        elif v[i] == 2:
+            v[i], v[alto] = v[alto], v[i]
+            alto -= 1
+        else:
+            i += 1
+    print(v)
+  output: "[0, 0, 1, 1, 2, 2]"
+  explain: "La invariante: antes de bajo hay solo ceros, entre bajo e i solo unos y después de alto solo doses."
+
+- level: 1
+  code: |
+    r, b, e = 1, 3, 5
+    while e > 0:
+        if e % 2:
+            r = r * b % 7
+        b = b * b % 7
+        e //= 2
+    print(r)
+  output: "5"
+  explain: "Calcula 3⁵ mod 7 = 243 mod 7 = 5 usando los bits de 5 = 101 en binario."
+
+- level: 1
+  code: |
+    n = 50
+    lo, hi = 0, n
+    while lo < hi:
+        mid = (lo + hi + 1) // 2
+        if mid * mid <= n:
+            lo = mid
+        else:
+            hi = mid - 1
+    print(lo)
+  output: "7"
+  explain: "Busca el mayor x con x² ≤ 50: 7² = 49 cabe y 8² = 64 no."
+
+- level: 2
+  code: |
+    def f(n):
+        if n == 0:
+            return ""
+        return f(n // 2) + str(n % 2)
+    print(f(13))
+  output: "1101"
+  explain: "Cada llamada agrega el último bit después de los bits de n // 2: 13 en binario es 1101."
+
+- level: 2
+  code: |
+    def t(n):
+        return 1 if n == 1 else 3 * t(n // 2) + 1
+    print(t(8))
+  output: "40"
+  explain: "t(2) = 4, t(4) = 13 y t(8) = 3 · 13 + 1 = 40."
+
+- level: 2
+  code: |
+    def hanoi(n):
+        return 0 if n == 0 else 2 * hanoi(n - 1) + 1
+    print(hanoi(6))
+  output: "63"
+  explain: "Las torres de Hanói con n discos necesitan 2ⁿ − 1 movimientos: 2⁶ − 1 = 63."
+
+- level: 2
+  code: |
+    from collections import deque
+    g = {"A": ["B", "C"], "B": ["D"], "C": ["D", "E"], "D": ["F"], "E": ["F"], "F": []}
+    dist = {"A": 0}
+    cola = deque(["A"])
+    while cola:
+        u = cola.popleft()
+        for v in g[u]:
+            if v not in dist:
+                dist[v] = dist[u] + 1
+                cola.append(v)
+    print(dist["F"], len(dist))
+  output: "3 6"
+  explain: "F está a tres arcos de A, por ejemplo A, B, D, F, y el recorrido alcanza los seis nodos."
+
+- level: 2
+  code: |
+    a, b = [1, 3, 5, 7], [2, 4, 6]
+    i = j = comps = 0
+    while i < len(a) and j < len(b):
+        comps += 1
+        if a[i] <= b[j]:
+            i += 1
+        else:
+            j += 1
+    print(comps)
+  output: "6"
+  explain: "Las listas se intercalan y b se acaba después de seis comparaciones; el 7 pasa sin comparar."
+
+- level: 2
+  code: |
+    g = {"a": ["b", "c"], "b": ["d"], "c": ["d"], "d": []}
+    visto, orden = set(), []
+    def dfs(u):
+        visto.add(u)
+        for v in g[u]:
+            if v not in visto:
+                dfs(v)
+        orden.append(u)
+    dfs("a")
+    print(orden[::-1])
+  output: "['a', 'c', 'b', 'd']"
+  explain: "Cada nodo se agrega al terminar su recorrido: d, b, c y a. Al revés, es un orden topológico."
+
+- level: 2
+  code: |
+    def contar(v):
+        if len(v) <= 1:
+            return 0
+        mid = len(v) // 2
+        cruzadas = sum(1 for x in v[:mid] for y in v[mid:] if x > y)
+        return contar(v[:mid]) + contar(v[mid:]) + cruzadas
+    print(contar([4, 1, 3, 2]))
+  output: "4"
+  explain: "Las inversiones son (4, 1), (4, 3), (4, 2) y (3, 2): una dentro de cada mitad y dos cruzadas."
+
+- level: 2
+  code: |
+    llamadas = 0
+    def f(n):
+        global llamadas
+        llamadas += 1
+        if n > 1:
+            f(n // 2)
+            f(n // 2)
+    f(8)
+    print(llamadas)
+  output: "15"
+  explain: "El árbol de recursión tiene 1 + 2 + 4 + 8 = 15 nodos."
+
+- level: 3
+  code: |
+    dp = [0, 1]
+    for i in range(2, 10):
+        dp.append(dp[-1] + dp[-2])
+    print(dp[-1], len(dp))
+  output: "34 10"
+  explain: "La tabla guarda Fibonacci de 0 a 9, y el último es 34."
+
+- level: 3
+  code: |
+    n = 6
+    formas = [1, 1]
+    for i in range(2, n + 1):
+        formas.append(formas[i - 1] + formas[i - 2])
+    print(formas[n])
+  output: "13"
+  explain: "Para subir 6 escalones de a 1 o 2 hay f(5) + f(4) = 8 + 5 = 13 formas."
+
+- level: 3
+  code: |
+    f, c = 3, 4
+    dp = [[1] * c for _ in range(f)]
+    for i in range(1, f):
+        for j in range(1, c):
+            dp[i][j] = dp[i - 1][j] + dp[i][j - 1]
+    print(dp[-1][-1])
+  output: "10"
+  explain: "Cada casilla suma los caminos que llegan desde arriba y desde la izquierda: en 3 × 4 hay 10."
+
+- level: 3
+  code: |
+    dp = [0] * 6
+    for p, v in [(2, 3), (3, 4)]:
+        for c in range(5, p - 1, -1):
+            dp[c] = max(dp[c], dp[c - p] + v)
+    print(dp)
+  output: "[0, 0, 3, 4, 4, 7]"
+  explain: "Con capacidad 5 caben ambos objetos y valen 7; con 3 o 4, solo el de valor 4."
+
+- level: 3
+  code: |
+    trabajos = [7, 5, 4, 3, 3]
+    carga = [0, 0]
+    for t in sorted(trabajos, reverse=True):
+        i = carga.index(min(carga))
+        carga[i] += t
+    print(carga)
+  output: "[10, 12]"
+  explain: "Cada trabajo va a la máquina menos cargada: [7, 0], [7, 5], [7, 9], [10, 9] y [10, 12]."
+
+- level: 3
+  code: |
+    d = {("a", "b"): 2, ("a", "c"): 5, ("b", "c"): 3}
+    def dist(x, y):
+        return d.get((x, y)) or d.get((y, x))
+    ruta, total = ["a"], 0
+    for _ in range(2):
+        actual = ruta[-1]
+        sig = min((x for x in "abc" if x not in ruta), key=lambda x: dist(actual, x))
+        total += dist(actual, sig)
+        ruta.append(sig)
+    print("".join(ruta), total + dist(ruta[-1], "a"))
+  output: "abc 10"
+  explain: "El vecino más cercano va de a a b (2), de b a c (3) y vuelve a a (5)."
+
+- level: 3
+  code: |
+    v = [2, 3, 5, 7]
+    cuenta = 0
+    for mascara in range(1 << len(v)):
+        if sum(v[i] for i in range(len(v)) if mascara >> i & 1) == 10:
+            cuenta += 1
+    print(cuenta)
+  output: "2"
+  explain: "Se revisan los 16 subconjuntos y solo {3, 7} y {2, 3, 5} suman 10."
+
+- level: 3
+  code: |
+    reinas = [1, 3, 0, 3]
+    conflictos = 0
+    for i in range(4):
+        for j in range(i + 1, 4):
+            if reinas[i] == reinas[j] or abs(reinas[i] - reinas[j]) == j - i:
+                conflictos += 1
+    print(conflictos)
+  output: "1"
+  explain: "Solo las reinas de las columnas 1 y 3 se atacan, porque están en la misma fila."

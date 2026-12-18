@@ -85,6 +85,7 @@ export function socialCard() {
     { text: 'Java', fill: '#ff8a3d', ink: '#2e1000' },
     { text: 'Datos', fill: '#a594ff', ink: '#120939' },
     { text: 'Estructuras', fill: '#3ddbb0', ink: '#00291f' },
+    { text: 'Algoritmos', fill: '#e27cf5', ink: '#2b0733' },
   ];
   // Chips flow left to right and wrap to a second row before the right margin.
   let x = 596;

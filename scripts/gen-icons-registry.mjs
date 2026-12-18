@@ -186,6 +186,10 @@ const BOLD = [
   'scales',
   'mountains',
   'graph',
+  // Algorithms world.
+  'flow-arrow',
+  'arrows-split',
+  'arrows-merge',
 ];
 
 const lines = [

@@ -1,7 +1,7 @@
 // Shapes of the course content generated from /content by scripts/content/build.mjs.
 
 /** A world: a course with its own content, progress and colors. */
-export type LangId = 'c' | 'python' | 'java' | 'datos' | 'estructuras';
+export type LangId = 'c' | 'python' | 'java' | 'datos' | 'estructuras' | 'algoritmos';
 /** The engine that runs a world's code. Several worlds may share one. */
 export type RuntimeId = 'c' | 'python' | 'java';
 export type Difficulty = 'facil' | 'media' | 'dificil';
@@ -62,6 +62,8 @@ export interface Exercise extends ExerciseMeta {
   check: 'exact' | 'tokens' | 'numbers';
   /** Rules of restrictions.js this exercise may break, because its statement asks for it. */
   allow?: string[];
+  /** Rules of restrictions.js this exercise enforces even where the course allows them. */
+  forbid?: string[];
 }
 
 export interface TopicMeta {

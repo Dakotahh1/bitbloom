@@ -1,0 +1,3 @@
+title: "Memoización y bottom-up"
+summary: "Guardar los subproblemas ya resueltos, llenar tablas en orden, reconstruir la solución y medir su costo."
+icon: grid-four

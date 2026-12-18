@@ -1,0 +1,108 @@
+# Parejas (Algoritmos). `value` es lo que muestra print(expr); el verificador lo comprueba. Dentro de
+# un nivel no se repiten valores ni expresiones, para que cada tablero tenga una sola solución.
+# `contexto` es el código que usan las expresiones de un nivel; el juego lo muestra sobre el tablero.
+# level: 1 algoritmos iterativos e invariantes; 2 divide y vencerás, recurrencias y grafos;
+# 3 programación dinámica, reducciones y heurísticas.
+
+contexto:
+  1: |
+    def pasos(n):
+        k = 0
+        while n > 1:
+            n //= 2
+            k += 1
+        return k
+
+    def mcd(a, b):
+        while b:
+            a, b = b, a % b
+        return a
+
+    v = [2, 3, 5, 7, 11, 13, 17]
+  2: |
+    def potencia(b, e):
+        if e == 0:
+            return 1
+        m = potencia(b, e // 2)
+        return m * m * (b if e % 2 else 1)
+
+    def t(n):
+        return 1 if n == 1 else 2 * t(n // 2) + n
+
+    g = {0: [1, 2], 1: [3], 2: [3], 3: [4], 4: []}
+  3: |
+    memo = {0: 0, 1: 1}
+    def fib(n):
+        if n not in memo:
+            memo[n] = fib(n - 1) + fib(n - 2)
+        return memo[n]
+
+    def caminos(f, c):
+        dp = [[1] * c for _ in range(f)]
+        for i in range(1, f):
+            for j in range(1, c):
+                dp[i][j] = dp[i - 1][j] + dp[i][j - 1]
+        return dp[-1][-1]
+
+    pesos, valores = [2, 3, 4], [3, 4, 6]
+
+parejas:
+  - { level: 1, expr: "pasos(8)", value: "3" }
+  - { level: 1, expr: "pasos(1000)", value: "9" }
+  - { level: 1, expr: "pasos(1024)", value: "10" }
+  - { level: 1, expr: "pasos(10 ** 6)", value: "19" }
+  - { level: 1, expr: "mcd(12, 18)", value: "6" }
+  - { level: 1, expr: "mcd(100, 75)", value: "25" }
+  - { level: 1, expr: "mcd(21, 13)", value: "1" }
+  - { level: 1, expr: "mcd(48, 36)", value: "12" }
+  - { level: 1, expr: "len(v)", value: "7" }
+  - { level: 1, expr: "v[-1]", value: "17" }
+  - { level: 1, expr: "sum(v)", value: "58" }
+  - { level: 1, expr: "v[3] * v[4]", value: "77" }
+  - { level: 1, expr: "v.index(11)", value: "4" }
+  - { level: 1, expr: "sum(range(1, 101))", value: "5050" }
+  - { level: 1, expr: "100 * 99 // 2", value: "4950" }
+  - { level: 1, expr: "2 ** 10", value: "1024" }
+  - { level: 1, expr: "1000 // 7", value: "142" }
+  - { level: 1, expr: "len(str(2 ** 100))", value: "31" }
+  - { level: 1, expr: "max(v) - min(v)", value: "15" }
+  - { level: 1, expr: "sum(x for x in v if x % 4 == 1)", value: "35" }
+  - { level: 1, expr: "20 * 19 // 2", value: "190" }
+  - { level: 2, expr: "potencia(2, 10)", value: "1024" }
+  - { level: 2, expr: "potencia(3, 4)", value: "81" }
+  - { level: 2, expr: "potencia(10, 3)", value: "1000" }
+  - { level: 2, expr: "potencia(7, 2)", value: "49" }
+  - { level: 2, expr: "potencia(5, 0)", value: "1" }
+  - { level: 2, expr: "t(2)", value: "4" }
+  - { level: 2, expr: "t(4)", value: "12" }
+  - { level: 2, expr: "t(8)", value: "32" }
+  - { level: 2, expr: "t(16)", value: "80" }
+  - { level: 2, expr: "t(32)", value: "192" }
+  - { level: 2, expr: "len(g)", value: "5" }
+  - { level: 2, expr: "len(g[0])", value: "2" }
+  - { level: 2, expr: "[u for u in g if 3 in g[u]]", value: "[1, 2]" }
+  - { level: 2, expr: "[u for u in g if not g[u]]", value: "[4]" }
+  - { level: 2, expr: "len(str(potencia(2, 100)))", value: "31" }
+  - { level: 2, expr: "max(g[2])", value: "3" }
+  - { level: 2, expr: "sorted(g[1] + g[2])", value: "[3, 3]" }
+  - { level: 2, expr: "potencia(2, 3) ** 2", value: "64" }
+  - { level: 2, expr: "2 ** 6 - 1", value: "63" }
+  - { level: 3, expr: "fib(10)", value: "55" }
+  - { level: 3, expr: "fib(20)", value: "6765" }
+  - { level: 3, expr: "fib(5)", value: "5" }
+  - { level: 3, expr: "fib(12)", value: "144" }
+  - { level: 3, expr: "fib(30) % 1000", value: "40" }
+  - { level: 3, expr: "len(str(fib(100)))", value: "21" }
+  - { level: 3, expr: "caminos(2, 2)", value: "2" }
+  - { level: 3, expr: "caminos(3, 3)", value: "6" }
+  - { level: 3, expr: "caminos(3, 4)", value: "10" }
+  - { level: 3, expr: "caminos(5, 5)", value: "70" }
+  - { level: 3, expr: "caminos(1, 9)", value: "1" }
+  - { level: 3, expr: "caminos(4, 4)", value: "20" }
+  - { level: 3, expr: "sum(valores)", value: "13" }
+  - { level: 3, expr: "max(v / p for p, v in zip(pesos, valores))", value: "1.5" }
+  - { level: 3, expr: "2 ** len(pesos)", value: "8" }
+  - { level: 3, expr: "sum(pesos)", value: "9" }
+  - { level: 3, expr: "pesos[-1] * valores[-1]", value: "24" }
+  - { level: 3, expr: "3 ** 4", value: "81" }
+  - { level: 3, expr: "fib(9)", value: "34" }

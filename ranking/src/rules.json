@@ -814,6 +814,162 @@
       "kind": "challenge",
       "exercises": 4,
       "limitMs": 7200000
+    },
+    "game:algoritmos:outputRush:1": {
+      "kind": "game",
+      "maxScore": 330,
+      "minMs": 3000,
+      "maxMs": 60000
+    },
+    "game:algoritmos:outputRush:2": {
+      "kind": "game",
+      "maxScore": 330,
+      "minMs": 3000,
+      "maxMs": 60000
+    },
+    "game:algoritmos:outputRush:3": {
+      "kind": "game",
+      "maxScore": 330,
+      "minMs": 3000,
+      "maxMs": 60000
+    },
+    "game:algoritmos:fill:1": {
+      "kind": "game",
+      "maxScore": 300,
+      "minMs": 3000,
+      "maxMs": 60000
+    },
+    "game:algoritmos:fill:2": {
+      "kind": "game",
+      "maxScore": 300,
+      "minMs": 3000,
+      "maxMs": 60000
+    },
+    "game:algoritmos:fill:3": {
+      "kind": "game",
+      "maxScore": 300,
+      "minMs": 3000,
+      "maxMs": 60000
+    },
+    "game:algoritmos:bugHunt:1": {
+      "kind": "game",
+      "maxScore": 180,
+      "minMs": 3000,
+      "maxMs": 90000
+    },
+    "game:algoritmos:bugHunt:2": {
+      "kind": "game",
+      "maxScore": 180,
+      "minMs": 3000,
+      "maxMs": 90000
+    },
+    "game:algoritmos:bugHunt:3": {
+      "kind": "game",
+      "maxScore": 180,
+      "minMs": 3000,
+      "maxMs": 90000
+    },
+    "game:algoritmos:trace:1": {
+      "kind": "game",
+      "maxScore": 180,
+      "minMs": 6000,
+      "maxMs": 3600000
+    },
+    "game:algoritmos:trace:2": {
+      "kind": "game",
+      "maxScore": 180,
+      "minMs": 6000,
+      "maxMs": 3600000
+    },
+    "game:algoritmos:trace:3": {
+      "kind": "game",
+      "maxScore": 180,
+      "minMs": 6000,
+      "maxMs": 3600000
+    },
+    "game:algoritmos:parsons:1": {
+      "kind": "game",
+      "maxScore": 125,
+      "minMs": 5000,
+      "maxMs": 3600000
+    },
+    "game:algoritmos:parsons:2": {
+      "kind": "game",
+      "maxScore": 125,
+      "minMs": 5000,
+      "maxMs": 3600000
+    },
+    "game:algoritmos:parsons:3": {
+      "kind": "game",
+      "maxScore": 125,
+      "minMs": 5000,
+      "maxMs": 3600000
+    },
+    "game:algoritmos:pairs:1": {
+      "kind": "game",
+      "maxScore": 300,
+      "minMs": 4000,
+      "maxMs": 7200000
+    },
+    "game:algoritmos:pairs:2": {
+      "kind": "game",
+      "maxScore": 300,
+      "minMs": 4000,
+      "maxMs": 7200000
+    },
+    "game:algoritmos:pairs:3": {
+      "kind": "game",
+      "maxScore": 300,
+      "minMs": 4000,
+      "maxMs": 7200000
+    },
+    "game:algoritmos:typing:1": {
+      "kind": "game",
+      "maxScore": 300,
+      "minMs": 3000,
+      "maxMs": 3600000
+    },
+    "game:algoritmos:typing:2": {
+      "kind": "game",
+      "maxScore": 300,
+      "minMs": 3000,
+      "maxMs": 3600000
+    },
+    "game:algoritmos:typing:3": {
+      "kind": "game",
+      "maxScore": 300,
+      "minMs": 3000,
+      "maxMs": 3600000
+    },
+    "challenge:algoritmos:control-1": {
+      "kind": "challenge",
+      "exercises": 3,
+      "limitMs": 3600000
+    },
+    "challenge:algoritmos:informe-1": {
+      "kind": "challenge",
+      "exercises": 3,
+      "limitMs": 9000000
+    },
+    "challenge:algoritmos:control-2": {
+      "kind": "challenge",
+      "exercises": 3,
+      "limitMs": 3600000
+    },
+    "challenge:algoritmos:informe-2": {
+      "kind": "challenge",
+      "exercises": 3,
+      "limitMs": 9000000
+    },
+    "challenge:algoritmos:informe-3": {
+      "kind": "challenge",
+      "exercises": 4,
+      "limitMs": 10800000
+    },
+    "challenge:algoritmos:examen": {
+      "kind": "challenge",
+      "exercises": 4,
+      "limitMs": 7200000
     }
   }
 }

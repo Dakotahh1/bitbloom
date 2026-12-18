@@ -1,0 +1,6 @@
+title: "Informe 2: el párrafo mejor repartido"
+description: "Un problema de optimización resuelto como en el segundo informe: la recurrencia y una solución recursiva sin memoria, la programación dinámica con la reconstrucción de la solución y un experimento que la compara con el método voraz. Cada parte empieza desde la solución de la anterior."
+module: programacion-dinamica
+kind: reto
+timeLimit: 150
+difficulty: media

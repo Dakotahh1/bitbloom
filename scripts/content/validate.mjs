@@ -25,12 +25,15 @@ function runPython(code, input, files) {
   const dir = mkdtempSync(join(tmpdir(), 'bitbloom-py-'));
   try {
     for (const [name, text] of Object.entries(files ?? {})) writeFileSync(join(dir, name), text);
+    const start = performance.now();
     const r = spawnSync('python', ['-I', '-X', 'utf8', '-c', code], {
       input,
       cwd: dir,
       encoding: 'utf8',
       timeout: 10000,
     });
+    // CPython here runs about three times faster than Pyodide in a browser.
+    const ms = (performance.now() - start) * 3;
     const outFiles = {};
     for (const name of readdirSync(dir)) outFiles[name] = readFileSync(join(dir, name), 'utf8');
     return {
@@ -39,6 +42,7 @@ function runPython(code, input, files) {
       failed: r.status !== 0 || !!r.error,
       error: r.error?.code === 'ETIMEDOUT' ? 'timeout' : r.stderr,
       files: outFiles,
+      ms,
     };
   } finally {
     rmSync(dir, { recursive: true, force: true });
@@ -99,6 +103,7 @@ for (const lang of LANGS) {
     const where = `${lang}/${ex.id}`;
     // The reference solution only uses what the course has taught by then (see restrictions.js).
     for (const id of ex.allow ?? []) if (!ruleIds.has(id)) fail(where, `allow nombra una regla que no existe: ${id}`);
+    for (const id of ex.forbid ?? []) if (!ruleIds.has(id)) fail(where, `forbid nombra una regla que no existe: ${id}`);
     const broken = breaches(lang, ex.solution, ex, order);
     if (broken.length) fail(where, `la solución usa materia que todavía no se ve. ${describeBreaches(broken)}`);
 
@@ -271,17 +276,19 @@ async function checkPairs(lang, pairs, where, ctx) {
   }
 }
 
-// Lessons of the C, Pyodide and Java worlds: every runnable snippet runs without errors (unless
-// marked `error`), and an `output` block right after one shows exactly what it prints.
+// Lessons: every runnable snippet runs without errors (unless marked `error`), and an `output`
+// block right after one shows exactly what it prints.
 const lessonRunners = {
   c: (code, files) => runOne('c', code, { input: '', files }),
   pyodide: (code, files) => runPyodide(code, '', files),
+  python: (code, files) => runPython(code, '', files),
   java: (code, files) => runJavaChecked(code, '', files),
 };
 // A snippet that reads from the keyboard waits for the student in the app.
 const READS_INPUT = {
   c: /\b(?:scanf|getchar|fgets|getline)\s*\(/,
   java: /System\s*\.\s*in\b/,
+  python: /\binput\s*\(|\bsys\.stdin\b/,
 };
 // --only=<tema> checks that topic's lessons too.
 const onlyTopic = only && !LANGS.includes(only) && !['lecciones', 'juegos', 'tour'].includes(only) ? only : null;
@@ -309,6 +316,9 @@ for (const lang of LANGS) {
         if (runnerOf(lang) === 'java') {
           const c = await compileJavaChecked(code);
           if (!c.ok) fail(where, `el ejemplo no compila\n${cut(c.error)}`);
+        } else if (runnerOf(lang) === 'python') {
+          const c = runPython(`compile(${JSON.stringify(code)}, 'main.py', 'exec')`, '', {});
+          if (c.failed) fail(where, `el ejemplo no compila\n${cut(c.error)}`);
         } else {
           const c = await compileC(code);
           if (!c.ok) fail(where, `el ejemplo no compila\n${cut(c.diagnostics)}`);
