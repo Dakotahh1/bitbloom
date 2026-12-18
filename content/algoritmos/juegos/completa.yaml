@@ -1,0 +1,426 @@
+# Completa (Algoritmos). El programa tiene un hueco {{?}} y debe imprimir `output`. `answer` es el
+# índice (desde 0) de la opción que lo logra. El verificador prueba las cuatro: solo la respuesta
+# puede imprimir `output`; las demás deben imprimir otra cosa o fallar.
+# level: 1 algoritmos iterativos e invariantes; 2 divide y vencerás, recurrencias y grafos;
+# 3 programación dinámica, reducciones y heurísticas.
+
+- level: 1
+  code: |
+    v = [3, 8, 1, 9, 4]
+    mayor = v[0]
+    for x in v:
+        if x {{?}} mayor:
+            mayor = x
+    print(mayor)
+  output: "9"
+  options: ["<", ">", "==", "<="]
+  answer: 1
+  explain: "La invariante es que mayor es el máximo de lo revisado: se reemplaza cuando aparece uno más grande."
+
+- level: 1
+  code: |
+    v = [1, 4, 7, 10, 13]
+    lo, hi = 0, 4
+    while lo {{?}} hi:
+        mid = (lo + hi) // 2
+        if v[mid] == 13:
+            print("encontrado")
+            break
+        if v[mid] < 13:
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    else:
+        print("no está")
+  output: "encontrado"
+  options: ["<", "!=", "<=", ">"]
+  answer: 2
+  explain: "Con lo <= hi también se revisa el tramo de un solo elemento, donde está el 13."
+
+- level: 1
+  code: |
+    a, b = 54, 24
+    while b:
+        a, b = b, {{?}}
+    print(a)
+  output: "6"
+  options: ["a // b", "b % a", "b // a", "a % b"]
+  answer: 3
+  explain: "Euclides reemplaza (a, b) por (b, a % b) hasta que el resto es 0."
+
+- level: 1
+  code: |
+    v = [1, 2, 4, 7, 11, 15]
+    i, j = 0, len(v) - 1
+    while v[i] + v[j] != 15:
+        if v[i] + v[j] < 15:
+            {{?}}
+        else:
+            j -= 1
+    print(v[i], v[j])
+  output: "4 11"
+  options: ["i += 1", "j -= 1", "i -= 1", "break"]
+  answer: 0
+  explain: "Si la suma es chica, avanzar i la agranda; retroceder j la achicaría todavía más."
+
+- level: 1
+  code: |
+    v = [5, 2, 9, 1]
+    for i in range(1, len(v)):
+        x, j = v[i], i - 1
+        while j >= 0 and {{?}}:
+            v[j + 1] = v[j]
+            j -= 1
+        v[j + 1] = x
+    print(v)
+  output: "[1, 2, 5, 9]"
+  options: ["v[j] < x", "v[j] > x", "v[j] == x", "x > v[j]"]
+  answer: 1
+  explain: "Para ordenar de menor a mayor se corren a la derecha los elementos mayores que x."
+
+- level: 1
+  code: |
+    n, pasos = 1024, 0
+    while n > 1:
+        n {{?}} 2
+        pasos += 1
+    print(pasos)
+  output: "10"
+  options: ["-=", "%=", "//=", ">>="]
+  answer: 2
+  explain: "Dividir por 2 hasta llegar a 1 toma log₂ 1024 = 10 pasos."
+
+- level: 1
+  code: |
+    n = 100
+    print({{?}})
+  output: "5050"
+  options: ["n * n // 2", "n * (n - 1) // 2", "(n + 1) // 2", "n * (n + 1) // 2"]
+  answer: 3
+  explain: "La suma 1 + 2 + … + n es n(n + 1)/2."
+
+- level: 1
+  code: |
+    v = [1, 2, 2, 3, 2]
+    cand, c = None, 0
+    for x in v:
+        if c == 0:
+            cand = {{?}}
+        c += 1 if x == cand else -1
+    print(cand)
+  output: "2"
+  options: ["x", "c", "0", "None"]
+  answer: 0
+  explain: "Cuando la cuenta llega a 0, el elemento actual pasa a ser el nuevo candidato."
+
+- level: 1
+  code: |
+    n = 30
+    primo = [True] * (n + 1)
+    for i in range(2, n + 1):
+        if primo[i]:
+            for j in range({{?}}, n + 1, i):
+                primo[j] = False
+    print(sum(1 for k in range(2, n + 1) if primo[k]))
+  output: "10"
+  options: ["i", "i * i", "1", "0"]
+  answer: 1
+  explain: "Los múltiplos menores que i · i ya fueron tachados por primos más chicos, y partir en i tacharía al propio primo."
+
+- level: 1
+  code: |
+    v = [2, 5, 3, 7, 7, 9]
+    mayor, records = v[0], 1
+    for x in v[1:]:
+        if x {{?}} mayor:
+            mayor, records = x, records + 1
+    print(records)
+  output: "4"
+  options: [">=", "<", ">", "!="]
+  answer: 2
+  explain: "Un récord supera estrictamente a todos los anteriores: el segundo 7 no cuenta."
+
+- level: 2
+  code: |
+    def mezclar(a, b):
+        r, i, j = [], 0, 0
+        while i < len(a) and j < len(b):
+            if a[i] <= b[j]:
+                r.append(a[i])
+                i += 1
+            else:
+                r.append(b[j])
+                j += 1
+        return {{?}}
+    print(mezclar([2, 6], [1, 3, 8]))
+  output: "[1, 2, 3, 6, 8]"
+  options: ["r", "r + a[i:]", "a + b", "r + a[i:] + b[j:]"]
+  answer: 3
+  explain: "Al terminar el ciclo, a una de las listas le quedan elementos, y ya están ordenados."
+
+- level: 2
+  code: |
+    def maximo(v, lo, hi):
+        if lo == hi:
+            return v[lo]
+        mid = {{?}}
+        return max(maximo(v, lo, mid), maximo(v, mid + 1, hi))
+    print(maximo([4, 9, 2, 7, 5], 0, 4))
+  output: "9"
+  options: ["(lo + hi) // 2", "(hi - lo) // 2", "lo + hi", "hi"]
+  answer: 0
+  explain: "El punto medio del tramo de lo a hi es (lo + hi) // 2; las otras opciones salen del tramo o no lo achican."
+
+- level: 2
+  code: |
+    def potencia(b, e):
+        if e == 0:
+            return 1
+        m = potencia(b, e // 2)
+        return m * m if e % 2 == 0 else {{?}}
+    print(potencia(2, 9))
+  output: "512"
+  options: ["m * m", "m * m * b", "m * b", "m * m * e"]
+  answer: 1
+  explain: "Con exponente impar, b^e = (b^(e // 2))² · b."
+
+- level: 2
+  code: |
+    from collections import deque
+    g = {1: [2, 3], 2: [4], 3: [4], 4: [5], 5: []}
+    dist = {1: 0}
+    cola = deque([1])
+    while cola:
+        u = cola.popleft()
+        for v in g[u]:
+            if v not in dist:
+                dist[v] = {{?}}
+                cola.append(v)
+    print(dist[5])
+  output: "3"
+  options: ["dist[u]", "u + 1", "dist[u] + 1", "len(dist)"]
+  answer: 2
+  explain: "Cada arco agrega un paso a la distancia de u."
+
+- level: 2
+  code: |
+    from collections import deque
+    g = {0: [1, 2], 1: [3], 2: [4], 3: [], 4: []}
+    cola, orden = deque([0]), []
+    while cola:
+        u = cola.{{?}}()
+        orden.append(u)
+        cola.extend(g[u])
+    print(orden)
+  output: "[0, 1, 2, 3, 4]"
+  options: ["pop", "copy", "clear", "popleft"]
+  answer: 3
+  explain: "Sacar por la izquierda hace que la deque funcione como cola, y el recorrido es por niveles."
+
+- level: 2
+  code: |
+    from collections import deque
+    suc = {"a": ["b", "c"], "b": ["d"], "c": ["d"], "d": []}
+    grado = {"a": 0, "b": 1, "c": 1, "d": 2}
+    cola, orden = deque(["a"]), []
+    while cola:
+        u = cola.popleft()
+        orden.append(u)
+        for v in suc[u]:
+            grado[v] -= 1
+            if grado[v] {{?}} 0:
+                cola.append(v)
+    print("".join(orden))
+  output: "abcd"
+  options: ["==", ">", "<", ">="]
+  answer: 0
+  explain: "Un nodo entra a la cola justo cuando se cumplen todas sus precedencias, al llegar su grado a 0."
+
+- level: 2
+  code: |
+    def t(n):
+        if n <= 1:
+            return 0
+        return {{?}} + n - 1
+    print(t(8))
+  output: "17"
+  options: ["t(n // 2)", "2 * t(n // 2)", "t(n - 1)", "2 * t(n - 1)"]
+  answer: 1
+  explain: "Mergesort ordena dos mitades y las mezcla con a lo más n − 1 comparaciones: T(n) = 2T(n/2) + n − 1."
+
+- level: 2
+  code: |
+    g = {0: [1, 2], 1: [3], 2: [3], 3: []}
+    visto = []
+    def dfs(u):
+        visto.append(u)
+        for v in g[u]:
+            if v not in visto:
+                {{?}}
+    dfs(0)
+    print(visto)
+  output: "[0, 1, 3, 2]"
+  options: ["dfs(u)", "visto.append(v)", "dfs(v)", "return"]
+  answer: 2
+  explain: "El recorrido en profundidad sigue al vecino no visitado antes de seguir con los demás."
+
+- level: 2
+  code: |
+    def hanoi(n, a, b, c):
+        if n == 0:
+            return 0
+        return hanoi(n - 1, a, c, b) + 1 + {{?}}
+    print(hanoi(4, "A", "B", "C"))
+  output: "15"
+  options: ["1", "hanoi(n - 2, c, b, a)", "n", "hanoi(n - 1, c, b, a)"]
+  answer: 3
+  explain: "Se mueven n − 1 discos, después el más grande y después otra vez n − 1 discos: 2ⁿ − 1 movimientos."
+
+- level: 2
+  code: |
+    def binario(n):
+        if n < 2:
+            return str(n)
+        return binario({{?}}) + str(n % 2)
+    print(binario(10))
+  output: "1010"
+  options: ["n // 2", "n - 1", "n % 2", "n // 10"]
+  answer: 0
+  explain: "Los bits de n son los de n // 2 seguidos del último bit, n % 2."
+
+- level: 3
+  code: |
+    memo = {}
+    def fib(n):
+        if n < 2:
+            return n
+        if n not in memo:
+            memo[n] = {{?}}
+        return memo[n]
+    print(fib(40))
+  output: "102334155"
+  options: ["fib(n - 1) * 2", "fib(n - 1) + fib(n - 2)", "n * fib(n - 1)", "fib(n - 2) + 1"]
+  answer: 1
+  explain: "La memoización guarda el resultado de la misma recurrencia, F(n) = F(n − 1) + F(n − 2)."
+
+- level: 3
+  code: |
+    monedas = [1, 5, 6]
+    dp = [0] * 11
+    for x in range(1, 11):
+        dp[x] = {{?}}
+    print(dp[10])
+  output: "2"
+  options: ["max(dp[x - c] for c in monedas if c <= x) + 1", "dp[x - 1] + 1", "min(dp[x - c] for c in monedas if c <= x) + 1", "x // 6 + x % 6"]
+  answer: 2
+  explain: "La tabla prueba cada moneda como la última y se queda con el mínimo: 10 = 5 + 5."
+
+- level: 3
+  code: |
+    pesos, valores, C = [2, 3], [4, 5], 4
+    dp = [0] * (C + 1)
+    for p, v in zip(pesos, valores):
+        for c in {{?}}:
+            dp[c] = max(dp[c], dp[c - p] + v)
+    print(dp[C])
+  output: "5"
+  options: ["range(p, C + 1)", "range(C)", "range(C + 1)", "range(C, p - 1, -1)"]
+  answer: 3
+  explain: "De mayor a menor capacidad, cada objeto se usa a lo más una vez."
+
+- level: 3
+  code: |
+    a, b = "PERRO", "PERA"
+    dp = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
+    for i in range(1, len(a) + 1):
+        for j in range(1, len(b) + 1):
+            if a[i - 1] == b[j - 1]:
+                dp[i][j] = {{?}}
+            else:
+                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
+    print(dp[-1][-1])
+  output: "3"
+  options: ["dp[i - 1][j - 1] + 1", "dp[i - 1][j] + 1", "dp[i - 1][j - 1]", "1"]
+  answer: 0
+  explain: "Si las letras coinciden, ambas se usan y se suma 1 a la solución sin ellas."
+
+- level: 3
+  code: |
+    actividades = [(0, 6), (1, 2), (3, 4), (5, 7), (8, 9)]
+    fin, total = -1, 0
+    for a, b in sorted(actividades, key={{?}}):
+        if a > fin:
+            total, fin = total + 1, b
+    print(total)
+  output: "4"
+  options: ["lambda x: x[0]", "lambda x: x[1]", "lambda x: x[1] - x[0]", "lambda x: -x[1]"]
+  answer: 1
+  explain: "El voraz óptimo elige primero la que termina antes, porque deja más tiempo libre para las demás."
+
+- level: 3
+  code: |
+    v = [4, 6, 9, 11]
+    mejor = 0
+    for m in range(1 << len(v)):
+        s = sum(v[i] for i in range(len(v)) if {{?}})
+        if s <= 20 and s > mejor:
+            mejor = s
+    print(mejor)
+  output: "20"
+  options: ["m == i", "i & 1", "m >> i & 1", "m > i"]
+  answer: 2
+  explain: "El bit i de la máscara dice si v[i] está en el subconjunto: así se recorren los 16."
+
+- level: 3
+  code: |
+    pts = {"a": (0, 0), "b": (5, 0), "c": (1, 1), "d": (6, 1)}
+    def d(p, q):
+        return abs(pts[p][0] - pts[q][0]) + abs(pts[p][1] - pts[q][1])
+    ruta = ["a"]
+    while len(ruta) < 4:
+        resto = [x for x in pts if x not in ruta]
+        ruta.append({{?}}(resto, key=lambda x: d(ruta[-1], x)))
+    print("".join(ruta))
+  output: "acbd"
+  options: ["max", "sorted", "len", "min"]
+  answer: 3
+  explain: "El vecino más cercano elige la ciudad pendiente a menor distancia de la última visitada."
+
+- level: 3
+  code: |
+    def f(x):
+        return (x - 3) ** 2
+    x = 10
+    while True:
+        mejor = min([x - 1, x + 1], key=f)
+        if {{?}}:
+            break
+        x = mejor
+    print(x)
+  output: "3"
+  options: ["f(mejor) >= f(x)", "f(mejor) < f(x)", "mejor > x", "True"]
+  answer: 0
+  explain: "El descenso se detiene cuando ningún vecino mejora: eso es un óptimo local."
+
+- level: 3
+  code: |
+    n = 4
+    aristas = [(0, 1), (0, 2), (1, 2), (2, 3)]
+    comp = [(a, b) for a in range(n) for b in range(a + 1, n) if {{?}}]
+    print(len(comp))
+  output: "2"
+  options: ["(a, b) in aristas", "(a, b) not in aristas", "a != b", "(b, a) not in aristas"]
+  answer: 1
+  explain: "El complemento tiene los pares que no son arcos: de los 6 pares posibles, faltan 2."
+
+- level: 3
+  code: |
+    n = 7
+    formas = [1, 1, 2]
+    for i in range(3, n + 1):
+        formas.append({{?}})
+    print(formas[n])
+  output: "44"
+  options: ["formas[i - 1] + formas[i - 2]", "formas[i - 1] * 2", "formas[i - 1] + formas[i - 2] + formas[i - 3]", "formas[i - 3] + 3"]
+  answer: 2
+  explain: "Subiendo de a 1, 2 o 3 escalones, el último paso puede ser cualquiera de los tres."
