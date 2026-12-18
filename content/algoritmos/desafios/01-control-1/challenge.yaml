@@ -1,0 +1,6 @@
+title: "Control 1"
+description: "Algoritmos iterativos: contar operaciones, mantener una invariante y elegir el algoritmo según su costo. Tres ejercicios con el formato de un control del primer módulo."
+module: iterativos
+kind: control
+timeLimit: 60
+difficulty: media
