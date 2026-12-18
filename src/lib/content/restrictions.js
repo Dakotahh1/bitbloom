@@ -343,6 +343,12 @@ export const RULES = {
     { id: 'recursion', what: 'la recursión', topic: 'problemas-y-algoritmos', test: (code) => recursivePython(code) },
     { id: 'potencia', what: 'pow y el operador **', topic: 'problemas-y-algoritmos', re: /\bpow\s*\(|\*\*/ },
     { id: 'mcd', what: 'math.gcd', topic: 'problemas-y-algoritmos', re: /\bgcd\b/ },
+    {
+      id: 'raiz',
+      what: 'sqrt, isqrt y las potencias fraccionarias',
+      topic: 'problemas-y-algoritmos',
+      re: /\b(?:sqrt|isqrt|cbrt)\s*\(|\*\*\s*\(?\s*(?:\d*\.\d|1\s*\/)/,
+    },
   ],
 };
 

@@ -25,12 +25,15 @@ function runPython(code, input, files) {
   const dir = mkdtempSync(join(tmpdir(), 'bitbloom-py-'));
   try {
     for (const [name, text] of Object.entries(files ?? {})) writeFileSync(join(dir, name), text);
+    const start = performance.now();
     const r = spawnSync('python', ['-I', '-X', 'utf8', '-c', code], {
       input,
       cwd: dir,
       encoding: 'utf8',
       timeout: 10000,
     });
+    // CPython here runs about three times faster than Pyodide in a browser.
+    const ms = (performance.now() - start) * 3;
     const outFiles = {};
     for (const name of readdirSync(dir)) outFiles[name] = readFileSync(join(dir, name), 'utf8');
     return {
@@ -39,6 +42,7 @@ function runPython(code, input, files) {
       failed: r.status !== 0 || !!r.error,
       error: r.error?.code === 'ETIMEDOUT' ? 'timeout' : r.stderr,
       files: outFiles,
+      ms,
     };
   } finally {
     rmSync(dir, { recursive: true, force: true });
