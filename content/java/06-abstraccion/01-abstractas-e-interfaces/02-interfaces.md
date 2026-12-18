@@ -77,14 +77,14 @@ Total: $46900
 
 Una clase hereda de una sola clase, pero puede implementar todas las interfaces que quiera: `class Cancion implements Reproducible, Descargable`. Cada interfaz describe una capacidad, y un objeto puede tener varias.
 
-## Ya las usaste
+## Interfaces de Java
 
-- `Comparable<T>` es una interfaz con un solo método, `compareTo`. Por eso se escribía `implements`.
 - `List` y `Map` son interfaces, y `ArrayList`, `HashMap` y `TreeMap` las implementan. Al declarar `List<String> nombres = new ArrayList<>();`, el resto del programa solo depende de lo que puede hacer una lista; cambiar a otra implementación es tocar una línea.
+- `Comparable<T>` es una interfaz con un solo método, `compareTo`, que dice en qué orden van los objetos de una clase. La vas a implementar en el último tema de este módulo, para ordenar listas de objetos.
 
 ## Lambdas
 
-Una interfaz con un solo método abstracto se llama **funcional**, y se puede implementar con una lambda en vez de escribir una clase. `Comparator` es una de ellas, y también puedes crear las tuyas:
+Una interfaz con un solo método abstracto se llama **funcional**, y se puede implementar con una lambda en vez de escribir una clase. Java trae varias, como `Comparator`, que vas a usar para ordenar, y también puedes crear las tuyas:
 
 ```java run
 interface Operacion {
@@ -112,7 +112,7 @@ Máximo: 12
 Resta: 8
 ```
 
-La lambda `(a, b) -> a + b` es un objeto que implementa `Operacion`: su método `aplicar` devuelve `a + b`. Java deduce los tipos de `a` y `b` a partir de la interfaz. Así se pueden guardar comportamientos en variables y pasarlos a métodos, como hiciste con los comparadores.
+La lambda `(a, b) -> a + b` es un objeto que implementa `Operacion`: su método `aplicar` devuelve `a + b`. Java deduce los tipos de `a` y `b` a partir de la interfaz. Así se pueden guardar comportamientos en variables y pasarlos a métodos, que es justo lo que vas a hacer con los comparadores.
 
 ## En un diagrama
 

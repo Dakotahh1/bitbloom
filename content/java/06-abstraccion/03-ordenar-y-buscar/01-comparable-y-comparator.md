@@ -84,7 +84,7 @@ public class Main {
 [Lápiz $350, Cuaderno $1990, Mochila $24990]
 ```
 
-`implements Comparable<Producto>` es una promesa: "los productos se pueden comparar entre sí, y para eso tengo un método `compareTo`". En el módulo de interfaces vas a ver que `Comparable` es una **interfaz** y qué significa implementarla; por ahora basta con cumplir la promesa.
+`Comparable` es una **interfaz** de Java, como las del primer tema del módulo. `implements Comparable<Producto>` es la promesa de que los productos se pueden comparar entre sí, y para cumplirla basta con escribir su único método, `compareTo`.
 
 `a.compareTo(b)` debe devolver:
 

@@ -141,13 +141,15 @@ const JAVA_ORDER = topicOrder([
     ],
   },
   { id: 'objetos', topics: [{ id: 'clases', title: 'Clases y objetos' }] },
+  { id: 'colecciones', topics: [{ id: 'listas', title: 'Listas' }] },
   {
-    id: 'colecciones',
+    id: 'abstraccion',
     topics: [
-      { id: 'listas', title: 'Listas' },
+      { id: 'abstractas-e-interfaces', title: 'Abstractas, interfaces y enum' },
       { id: 'ordenar-y-buscar', title: 'Ordenar y buscar' },
     ],
   },
+  { id: 'excepciones-y-archivos', topics: [{ id: 'excepciones', title: 'Excepciones' }, { id: 'archivos', title: 'Archivos' }] },
 ]);
 
 describe('restrictions in Java', () => {
@@ -177,6 +179,27 @@ describe('restrictions in Java', () => {
       'lambdas',
     ]);
     expect(ids(breaches('java', src, { topicId: 'listas', moduleId: 'colecciones' }, JAVA_ORDER))).toEqual(['lambdas']);
+    expect(breaches('java', src, { topicId: 'abstractas-e-interfaces', moduleId: 'abstraccion' }, JAVA_ORDER)).toEqual([]);
+  });
+
+  it('lets the first programs read with BufferedReader and declare throws IOException', () => {
+    const read =
+      'import java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n' +
+      '        BufferedReader lector = new BufferedReader(new InputStreamReader(System.in));\n' +
+      '        int n = Integer.parseInt(lector.readLine());\n        System.out.println(n * 2);\n    }\n}\n';
+    expect(breaches('java', read, { topicId: 'primeros-programas', moduleId: 'fundamentos' }, JAVA_ORDER)).toEqual([]);
+    const other = read.replace('throws IOException', 'throws Exception');
+    expect(ids(breaches('java', other, { topicId: 'primeros-programas', moduleId: 'fundamentos' }, JAVA_ORDER))).toEqual(['excepciones']);
+    const file = read.replace('new InputStreamReader(System.in)', 'new FileReader("datos.txt")');
+    expect(ids(breaches('java', file, { topicId: 'listas', moduleId: 'colecciones' }, JAVA_ORDER))).toEqual(['archivos']);
+  });
+
+  it('teaches Vector and Stack with the lists, and Comparator after interfaces', () => {
+    const src = main('        Stack<Integer> p = new Stack<>();\n        p.push(1);\n        System.out.println(p.peek());', 'import java.util.Stack;\n\n');
+    expect(breaches('java', src, { topicId: 'listas', moduleId: 'colecciones' }, JAVA_ORDER)).toEqual([]);
+    const sorted = main('        ArrayList<String> l = new ArrayList<>();\n        l.sort(Comparator.naturalOrder());', 'import java.util.*;\n\n');
+    expect(ids(breaches('java', sorted, { topicId: 'abstractas-e-interfaces', moduleId: 'abstraccion' }, JAVA_ORDER))).toEqual(['ordenar']);
+    expect(breaches('java', sorted, { topicId: 'ordenar-y-buscar', moduleId: 'abstraccion' }, JAVA_ORDER)).toEqual([]);
   });
 
   it('lets the class with main have any name', () => {

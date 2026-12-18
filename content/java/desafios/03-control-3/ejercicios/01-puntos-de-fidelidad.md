@@ -4,7 +4,7 @@ difficulty: facil
 minutes: 12
 tags:
   - mapas de objetos
-  - Comparator
+  - insertar en orden
 summary: Acumula los puntos de los clientes de una tienda y ordénalos en un ranking.
 tests:
   - in: |-
@@ -100,7 +100,6 @@ Puntos entregados: 1
 <!-- solucion -->
 ```java
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.Scanner;
 import java.util.TreeMap;
 
@@ -141,8 +140,14 @@ class Tienda {
     }
 
     public ArrayList<Cliente> ranking() {
-        ArrayList<Cliente> lista = new ArrayList<>(clientes.values());
-        lista.sort(Comparator.comparing(Cliente::getPuntos).reversed().thenComparing(Cliente::getNombre));
+        ArrayList<Cliente> lista = new ArrayList<>();
+        for (Cliente c : clientes.values()) {
+            int i = 0;
+            while (i < lista.size() && lista.get(i).getPuntos() >= c.getPuntos()) {
+                i++;
+            }
+            lista.add(i, c);
+        }
         return lista;
     }
 
@@ -174,4 +179,4 @@ public class Main {
 ```
 
 <!-- explicacion -->
-El mapa guarda objetos, no números: `clientes.get(nombre)` entrega el `Cliente` mismo, y `comprar` cambia sus puntos dentro del mapa sin volver a hacer `put`. El ranking ordena una copia de los valores, así que el mapa sigue ordenado por nombre. `monto / 1000` es división entera, por eso los $999 de Bruno no dan puntos.
+El mapa guarda objetos, no números: `clientes.get(nombre)` entrega el `Cliente` mismo, y `comprar` cambia sus puntos dentro del mapa sin volver a hacer `put`. El ranking es una lista nueva: recorre los clientes en el orden del `TreeMap`, que es por nombre, y mete a cada uno antes del primero que tenga menos puntos. Un empate queda detrás de los que ya estaban, así que los empatados siguen por nombre, y el mapa no cambia. `monto / 1000` es división entera, por eso los $999 de Bruno no dan puntos.

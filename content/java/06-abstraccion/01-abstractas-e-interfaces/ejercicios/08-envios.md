@@ -5,7 +5,7 @@ minutes: 20
 tags:
   - abstract
   - enum
-  - Comparator
+  - insertar en orden
 summary: Envíos de tres tipos con tarifas por zona, ordenados por costo.
 hints:
   - Zona es un enum con su tarifa base. Envio es abstracta, con código, peso y zona, y un método abstracto costo().
@@ -125,7 +125,6 @@ SUR: $9000
 <!-- solucion -->
 ```java
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.Scanner;
 
 enum Zona {
@@ -224,6 +223,13 @@ class Fragil extends Envio {
 }
 
 public class Main {
+    static boolean vaAntes(Envio a, Envio b) {
+        if (a.costo() != b.costo()) {
+            return a.costo() > b.costo();
+        }
+        return a.getCodigo().compareTo(b.getCodigo()) < 0;
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         ArrayList<Envio> envios = new ArrayList<>();
@@ -232,15 +238,20 @@ public class Main {
             String codigo = sc.next();
             int peso = sc.nextInt();
             Zona zona = Zona.valueOf(sc.next());
+            Envio nuevo;
             if (tipo.equals("normal")) {
-                envios.add(new Normal(codigo, peso, zona));
+                nuevo = new Normal(codigo, peso, zona);
             } else if (tipo.equals("express")) {
-                envios.add(new Express(codigo, peso, zona));
+                nuevo = new Express(codigo, peso, zona);
             } else {
-                envios.add(new Fragil(codigo, peso, zona));
+                nuevo = new Fragil(codigo, peso, zona);
             }
+            int i = 0;
+            while (i < envios.size() && vaAntes(envios.get(i), nuevo)) {
+                i++;
+            }
+            envios.add(i, nuevo);
         }
-        envios.sort(Comparator.comparing(Envio::costo).reversed().thenComparing(Envio::getCodigo));
         for (Envio e : envios) {
             System.out.println(e);
         }
@@ -258,4 +269,4 @@ public class Main {
 ```
 
 <!-- explicacion -->
-Las tres ideas del módulo trabajan juntas: el enum guarda las tarifas, la clase abstracta escribe lo común y deja `costo()` pendiente, y cada subclase lo completa reutilizando `costoNormal()`. El comparador ordena por un método abstracto sin saber qué tipo de envío es cada uno. Comparar zonas con `==` es seguro porque cada valor de un enum existe una sola vez.
+Las tres ideas del módulo trabajan juntas: el enum guarda las tarifas, la clase abstracta escribe lo común y deja `costo()` pendiente, y cada subclase lo completa reutilizando `costoNormal()`. Cada envío entra a la lista en su lugar: se avanza mientras el de la lista vaya antes que el nuevo, y ahí se inserta. `vaAntes` compara costos llamando a un método abstracto, sin saber qué tipo de envío es cada uno. Comparar zonas con `==` es seguro porque cada valor de un enum existe una sola vez.

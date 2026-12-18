@@ -241,6 +241,7 @@ export const RULES = {
   ],
   java: [
     { id: 'scanner', what: 'Scanner', topic: 'primeros-programas', re: /\bScanner\b/ },
+    { id: 'parse', what: 'Integer.parseInt y Double.parseDouble', topic: 'primeros-programas', re: /\b(?:Integer\.parseInt|Double\.parseDouble)\b/ },
     { id: 'if', what: 'if', topic: 'decisiones-y-ciclos', re: /\bif\s*\(/ },
     { id: 'switch', what: 'switch', topic: 'decisiones-y-ciclos', re: /\bswitch\s*\(/ },
     { id: 'ternario', what: 'el operador ?:', topic: 'decisiones-y-ciclos', re: /(?<![<,]\s*)\?/ },
@@ -252,16 +253,15 @@ export const RULES = {
       re: /\bstatic\s+(?!void\s+main\b)(?:final\s+)?[\w<>[\],? ]+?\s+\w+\s*\(/,
     },
     { id: 'arreglos', what: 'arreglos', topic: 'metodos-y-arreglos', re: /\w\s*\[\s*\](?!\s*args\b)|\bnew\s+\w+\s*\[/ },
-    { id: 'parse', what: 'Integer.parseInt y Double.parseDouble', topic: 'metodos-y-arreglos', re: /\b(?:Integer\.parseInt|Double\.parseDouble)\b/ },
     // The class with main can have any name; a second class is a class of your own.
     { id: 'clases', what: 'clases propias', topic: 'clases', test: (code) => (code.match(/\bclass\s+\w+/g) ?? []).length > 1 },
     { id: 'static-atributo', what: 'atributos static', topic: 'encapsulamiento', re: /\bstatic\s+(?!final\b)(?!class\b)[\w<>[\],? ]+?\s+\w+\s*[=;]/ },
-    { id: 'listas', what: 'listas', topic: 'listas', re: /\b(?:ArrayList|List|LinkedList)\b/ },
+    { id: 'listas', what: 'listas, Vector y Stack', topic: 'listas', re: /\b(?:ArrayList|List|LinkedList|Vector|Stack)\b/ },
     {
       id: 'mapas',
-      what: 'mapas, conjuntos, pilas y colas',
+      what: 'mapas, conjuntos y colas',
       topic: 'mapas-y-conjuntos',
-      re: /\b(?:HashMap|TreeMap|LinkedHashMap|Map|HashSet|TreeSet|LinkedHashSet|Set|ArrayDeque|Deque|Queue|Stack|PriorityQueue)\b/,
+      re: /\b(?:HashMap|Hashtable|TreeMap|LinkedHashMap|Map|HashSet|TreeSet|LinkedHashSet|Set|ArrayDeque|Deque|Queue|PriorityQueue)\b/,
     },
     {
       id: 'ordenar',
@@ -269,7 +269,7 @@ export const RULES = {
       topic: 'ordenar-y-buscar',
       re: /\b(?:Comparable|Comparator|Collections)\b|::/,
     },
-    { id: 'lambdas', what: 'lambdas', topic: 'ordenar-y-buscar', test: (code) => /(?:\)|\b\w+)\s*->/.test(code.replace(/\b(?:case\b[^:;\n]*|default\s*)->/g, ' ')) },
+    { id: 'lambdas', what: 'lambdas', topic: 'abstractas-e-interfaces', test: (code) => /(?:\)|\b\w+)\s*->/.test(code.replace(/\b(?:case\b[^:;\n]*|default\s*)->/g, ' ')) },
     { id: 'herencia', what: 'herencia', topic: 'herencia', re: /\bextends\s+(?!\w*Exception\b)\w|\bsuper\s*[.(]|\bprotected\b|\binstanceof\b/ },
     {
       id: 'abstractas',
@@ -277,12 +277,13 @@ export const RULES = {
       topic: 'abstractas-e-interfaces',
       re: /\babstract\b|\binterface\b|\benum\b/,
     },
-    { id: 'excepciones', what: 'excepciones', topic: 'excepciones', re: /\b(?:try|catch|throw|throws|finally)\b/ },
+    // throws IOException comes with BufferedReader, from the first topic on.
+    { id: 'excepciones', what: 'excepciones', topic: 'excepciones', re: /\b(?:try|catch|throw|finally)\b|\bthrows\s+(?!IOException\s*[{;])\w/ },
     {
       id: 'archivos',
       what: 'archivos',
       topic: 'archivos',
-      re: /\b(?:File|FileReader|FileWriter|PrintWriter|BufferedReader|BufferedWriter|Files|Paths|Path|FileOutputStream|FileInputStream)\b/,
+      re: /\b(?:File|FileReader|FileWriter|PrintWriter|BufferedWriter|Files|Paths|Path|FileOutputStream|FileInputStream)\b/,
     },
     { id: 'record', what: 'record', topic: null, re: /\brecord\s+\w+\s*[(<]/ },
     { id: 'streams', what: 'streams', topic: null, re: /\.stream\s*\(|\bCollectors\b|\bIntStream\b/ },

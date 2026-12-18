@@ -1,6 +1,6 @@
 title: Control 4
-description: Herencia, polimorfismo, clases abstractas, interfaces y equals. Tres ejercicios con lo visto hasta el cuarto módulo, sin excepciones ni archivos.
-module: herencia
+description: Herencia, polimorfismo, clases abstractas, interfaces y equals. Tres ejercicios con lo visto hasta el módulo de abstracción e interfaces, sin excepciones ni archivos.
+module: abstraccion
 kind: control
 timeLimit: 45
 difficulty: media
