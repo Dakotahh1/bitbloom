@@ -215,7 +215,7 @@
             </p>
             <h1>{lesson.title}</h1>
           </header>
-          <LessonContent html={lesson.html} {lang} />
+          <LessonContent html={lesson.html} {lang} walk />
 
           <div class="end" bind:this={sentinel}>
             {#if isRead}

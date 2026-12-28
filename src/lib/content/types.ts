@@ -34,6 +34,12 @@ export interface QuizData {
   explain?: string;
 }
 
+/** An idea Pip stops at while you read a lesson, perhaps with a question about it. */
+export interface MomentData extends Partial<QuizData> {
+  /** Ready to be shown, in HTML. */
+  idea: string;
+}
+
 /** What Pip uses to help with an exercise. */
 export interface ExerciseHelp {
   /** The plan in words, without code (HTML). */

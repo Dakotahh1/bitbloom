@@ -1,11 +1,12 @@
 <script lang="ts">
   // "No entiendo lo que me piden": solve a case by hand. Whoever knows what should come out has
   // understood the statement; whoever does not finds out before writing any code.
-  import { onMount } from 'svelte';
+  import { onMount, tick } from 'svelte';
   import Button from '$lib/components/Button.svelte';
   import Icon from '$lib/components/Icon.svelte';
   import type { ExerciseHelp } from '$lib/content/types';
   import { companion } from '../brain.svelte';
+  import Choices from './Choices.svelte';
   import { checkCase, type CaseCheck } from './explain';
   import { affordable, closeHelp, openHelp, paid, spend, type Bench, type Page } from './help.svelte';
 
@@ -23,6 +24,7 @@
   let result = $state<CaseCheck | null>(null);
   let revealed = $state(false);
   let field = $state<HTMLTextAreaElement>();
+  let foot = $state<HTMLElement>();
 
   $effect(() => {
     companion.mood = right ? 'happy' : 'thinking';
@@ -38,10 +40,20 @@
     result = checkCase(test.expected, page.typed);
     if (result.ok) page.done = true;
     else if (page.typed.trim()) page.tries += 1;
+    showReply();
   }
 
+  /** On a small screen the reply may fall below the edge of the card. */
+  const showReply = () => tick().then(() => foot?.scrollIntoView({ block: 'nearest' }));
+
   function pick(i: number) {
-    if (!right && !page.picked.includes(i)) page.picked.push(i);
+    page.picked.push(i);
+    showReply();
+  }
+
+  function reveal() {
+    revealed = true;
+    showReply();
   }
 
   function plan() {
@@ -79,23 +91,7 @@
   </label>
 {:else if quiz}
   <p class="lead">{quiz.question}</p>
-  <div class="options">
-    {#each quiz.options as option, i (i)}
-      {@const wrong = page.picked.includes(i) && i !== quiz.answer}
-      <button
-        class:right={right && i === quiz.answer}
-        class:wrong
-        disabled={right || wrong}
-        onclick={() => pick(i)}
-      >
-        <span>{option}</span>
-        {#if right && i === quiz.answer}<Icon name="check" size={18} />{:else if wrong}<Icon
-            name="x"
-            size={18}
-          />{/if}
-      </button>
-    {/each}
-  </div>
+  <Choices options={quiz.options} answer={quiz.answer} picked={page.picked} onpick={pick} />
 {/if}
 
 <div class="reply" aria-live="polite">
@@ -131,7 +127,7 @@
   {/if}
 </div>
 
-<div class="foot">
+<div class="foot" bind:this={foot}>
   {#if right}
     {#if !bench.solved && affordable('steps')}
       <Button icon="path" onclick={plan}>
@@ -146,7 +142,7 @@
   {:else if test}
     <Button variant="primary" icon="check" onclick={review}>Revisar</Button>
     {#if page.tries >= 2 && !revealed}
-      <Button icon="eye" onclick={() => (revealed = true)}>Ver qué sale</Button>
+      <Button icon="eye" onclick={reveal}>Ver qué sale</Button>
     {/if}
   {/if}
 </div>
@@ -173,40 +169,6 @@
   textarea:focus {
     outline: none;
     box-shadow: inset 0 0 0 2px var(--accent);
-  }
-  .options {
-    display: grid;
-    gap: 8px;
-  }
-  .options button {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 11px 14px;
-    border-radius: var(--r-md);
-    box-shadow: inset 0 0 0 var(--bw) var(--line-strong);
-    background: var(--surface-1);
-    font-size: 1.05rem;
-    text-align: left;
-    white-space: pre-wrap;
-  }
-  .options button:hover:not(:disabled) {
-    background: var(--accent-soft);
-  }
-  .options .right {
-    background: var(--success-bg);
-    box-shadow: inset 0 0 0 2px var(--success);
-  }
-  .options .wrong {
-    background: var(--danger-bg);
-    color: var(--ink-2);
-  }
-  .options .right :global(.icon) {
-    color: var(--success);
-  }
-  .options .wrong :global(.icon) {
-    color: var(--danger);
   }
   .reply {
     display: grid;

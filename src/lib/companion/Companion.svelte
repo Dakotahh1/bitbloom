@@ -35,7 +35,7 @@
   import { progress } from '$lib/state/progress.svelte';
   import { openGlobal } from '$lib/state/nav.svelte';
   import { openTour } from '$lib/tour/tour.svelte';
-  import type { BodyId, LeafId, AccessoryId } from './looks';
+  import { BIG, type BodyId, type LeafId, type AccessoryId } from './looks';
 
   let shown = $state('');
   let poke = $state(false);
@@ -85,7 +85,6 @@
   });
 
   // ---- Pip helping: almost twice its size, next to its card ----
-  const HELPING_SIZE = 136;
   const helping = $derived(!!help.view);
   let actorEl = $state<HTMLDivElement>();
   let growEl = $state<HTMLDivElement>();
@@ -290,8 +289,10 @@
           <div
             class="actor"
             class:away
+            class:seated={actor.action === 'seat'}
             bind:this={actorEl}
-            style="transform: translate3d({pose.x}px, {pose.y}px, 0) rotate({pose.rot}deg) scale({pose.sx}, {pose.sy})"
+            style="transform: translate3d({pose.x}px, {pose.y}px, 0) rotate({pose.rot}deg) scale({pose.sx *
+              pose.size}, {pose.sy * pose.size})"
           >
             <div class="spin" style="transform: rotate({pose.spin}deg)">
               <button
@@ -313,7 +314,7 @@
                   </span>
                 {/if}
                 <Pip
-                  size={helping ? HELPING_SIZE : settings.companion.mini ? 46 : 74}
+                  size={helping ? BIG : settings.companion.mini ? 46 : 74}
                   mood={companion.mood}
                   talking={companion.talking}
                   {stage}
@@ -368,6 +369,7 @@
   .dock.left {
     right: auto;
     left: calc(var(--rail-current, var(--rail-w)) + 18px);
+    transition: left var(--dur-3) var(--ease-out);
     align-items: flex-start;
   }
   .dock > * {
@@ -394,6 +396,10 @@
     transform-origin: 50% 100%;
     will-change: transform;
     pointer-events: auto;
+  }
+  /* Pip is standing in a lesson, drawn there so it scrolls with the text. */
+  .actor.seated {
+    visibility: hidden;
   }
   .spin {
     transform-origin: 50% 55%;

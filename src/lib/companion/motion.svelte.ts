@@ -7,22 +7,41 @@
 // requestAnimationFrame only while something moves. The mini version moves just like the
 // full one. Pip stays home with reduced motion, while it talks or its menu is open, while
 // the person types, and inside anything marked data-pip-calm (timed challenges and games).
+//
+// In a lesson, Pip also goes to the ideas that matter most (a `seat` in the text) and stays
+// there, almost twice its size, until the reader moves on.
 import { reducedMotion, settings } from '$lib/state/settings.svelte';
 import { companion } from './brain.svelte';
 
 export type Action =
-  'home' | 'stand' | 'walk' | 'jump' | 'perch' | 'peek' | 'hidden' | 'drag' | 'fall' | 'sprout' | 'flip';
+  | 'home'
+  | 'stand'
+  | 'walk'
+  | 'jump'
+  | 'perch'
+  | 'peek'
+  | 'hidden'
+  | 'drag'
+  | 'fall'
+  | 'sprout'
+  | 'flip'
+  | 'seat';
 export type Fidget = '' | 'look' | 'stretch' | 'twirl' | 'hop' | 'wiggle';
 type Point = { x: number; y: number };
 
-/** Offset from home in px, rotation and squash. `spin` turns around Pip's middle, for flips. */
-export const pose = $state({ x: 0, y: 0, rot: 0, sx: 1, sy: 1, spin: 0 });
+/**
+ * Offset from home in px, rotation and squash. `spin` turns around Pip's middle, for flips, and
+ * `size` is how many times bigger than at home Pip is.
+ */
+export const pose = $state({ x: 0, y: 0, rot: 0, sx: 1, sy: 1, spin: 0, size: 1 });
 
 export const actor = $state({
   action: 'home' as Action,
   fidget: '' as Fidget,
   /** Where the pupils point while Pip looks at something on purpose; null follows the pointer. */
   look: null as Point | null,
+  /** The place in a lesson where Pip is, or is on its way to. */
+  seat: null as string | null,
   /** Grow by one per confetti burst or dust puff, so the dock can play them. */
   burst: 0,
   puff: 0,
@@ -70,7 +89,8 @@ async function tween(ms: number, step: (t: number) => void, my: number): Promise
 function settle() {
   actor.action = 'home';
   actor.look = null;
-  Object.assign(pose, { x: 0, y: 0, rot: 0, sx: 1, sy: 1, spin: 0 });
+  actor.seat = null;
+  Object.assign(pose, { x: 0, y: 0, rot: 0, sx: 1, sy: 1, spin: 0, size: 1 });
 }
 
 /** Where Pip may go, as offsets from home. The floor is y = 0. */
@@ -150,17 +170,18 @@ async function land(my: number, hard = 1): Promise<boolean> {
 
 /**
  * A jump along an arc, with a crouch before and a squash on landing. The target can be a
- * function, for a card that moves while Pip is in the air. `spin` adds full turns and
- * `land: false` leaves the landing to the caller.
+ * function, for a card that moves while Pip is in the air. `spin` adds full turns, `size` grows
+ * or shrinks Pip on the way and `land: false` leaves the landing to the caller.
  */
 async function jumpTo(
   to: Point | (() => Point),
   my: number,
-  o: { height?: number; spin?: number; land?: boolean } = {},
+  o: { height?: number; spin?: number; size?: number; land?: boolean } = {},
 ): Promise<boolean> {
   const target = typeof to === 'function' ? to : () => to;
   const x0 = pose.x;
   const y0 = pose.y;
+  const size0 = pose.size;
   const first = target();
   const dist = Math.hypot(first.x - x0, first.y - y0);
   const lift = (o.height ?? 40 + dist * 0.16) + Math.abs(first.y - y0) / 2;
@@ -179,6 +200,7 @@ async function jumpTo(
       pose.sx = 1 - 0.07 * arc;
       pose.sy = 1 + 0.09 * arc;
       if (o.spin) pose.spin = 360 * o.spin * easeInOut(t);
+      if (o.size) pose.size = lerp(size0, o.size, easeInOut(t));
     },
     my,
   );
@@ -265,7 +287,7 @@ async function burrow(my: number): Promise<boolean> {
 
 async function sprout(my: number): Promise<boolean> {
   actor.action = 'sprout';
-  Object.assign(pose, { x: 0, y: 0, rot: 0, spin: 0, sx: 1.15, sy: 0.05 });
+  Object.assign(pose, { x: 0, y: 0, rot: 0, spin: 0, sx: 1.15, sy: 0.05, size: 1 });
   actor.puff++;
   const ok = await tween(
     650,
@@ -402,12 +424,65 @@ async function perch(el: HTMLElement, my: number): Promise<boolean> {
   return walkTo(0, my, homeward(pose.x));
 }
 
+let seatRect: () => DOMRect = () => new DOMRect();
+
+/** Where the seat of a lesson is and how big Pip is there; null once it is out of sight. */
+function seatSpot(): (Point & { size: number }) | null {
+  const h = homeRect();
+  const r = seatRect();
+  if (!r.width || !h.width || r.bottom < 90 || r.top > innerHeight) return null;
+  return {
+    x: r.left + r.width / 2 - h.left - h.width / 2,
+    y: r.bottom - h.bottom,
+    size: r.width / h.width,
+  };
+}
+
+/** Walks up to a place in a lesson and stays there, for as long as nobody calls Pip back. */
+export function visit(id: string, rect: () => DOMRect) {
+  if (actor.seat || ['drag', 'flip', 'sprout'].includes(actor.action) || writing()) return;
+  if (actor.action === 'peek' || actor.action === 'hidden') settle();
+  seatRect = rect;
+  const to = seatSpot();
+  if (!to) return;
+  const my = ++token;
+  actor.fidget = '';
+  actor.seat = id;
+  if (!canMove() || !settings.companion.roam) {
+    actor.action = 'seat';
+    return;
+  }
+  void (async () => {
+    let last = to;
+    const spot = () => (last = seatSpot() ?? last);
+    if (!(await jumpTo(spot, my, { height: 70, size: to.size, land: false }))) return;
+    actor.action = 'seat';
+    actor.puff++;
+  })();
+}
+
+/** Hops from the seat back to the corner, or sprouts there when the seat is out of sight. */
+async function leaveSeat(my: number): Promise<boolean> {
+  const from = canMove() && settings.companion.roam ? seatSpot() : null;
+  actor.seat = null;
+  if (!canMove()) return true;
+  if (!from) return sprout(my);
+  Object.assign(pose, from);
+  return jumpTo({ x: 0, y: 0 }, my, { height: 50, size: 1 });
+}
+
 let homing = -1;
 
 /** Brings Pip back to its corner from wherever it is, running. */
 async function goHome(my: number): Promise<boolean> {
   homing = my;
   actor.fidget = '';
+  if (actor.action === 'seat') return leaveSeat(my);
+  if (actor.seat) {
+    // Called back halfway to the seat.
+    actor.seat = null;
+    return jumpTo({ x: 0, y: 0 }, my, { height: 20, size: 1 });
+  }
   if (actor.action === 'peek' || actor.action === 'hidden') return sprout(my);
   if (pose.y < -4) {
     const ok =
@@ -431,6 +506,9 @@ function canMove(): boolean {
     innerWidth >= 360
   );
 }
+
+/** The keyboard is in a text field or in an editor. */
+const writing = () => !!document.activeElement?.closest('input, textarea, select, [contenteditable="true"]');
 
 /**
  * While the person types, plays, takes a timed challenge or has a dialog open, Pip keeps still.
@@ -529,15 +607,15 @@ export function initMotion(home: () => DOMRect): () => void {
   const onResize = () => {
     if (innerWidth === width) return;
     width = innerWidth;
-    homeNow();
+    if (actor.action !== 'seat') homeNow();
   };
   const onVisibility = () => {
-    if (document.visibilityState !== 'visible') homeNow();
+    if (document.visibilityState !== 'visible' && actor.action !== 'seat') homeNow();
   };
   const onKey = () => {
     lastKey = Date.now();
-    // Pip gets out of the way when you start typing.
-    if (isAway() && actor.action !== 'drag') recall();
+    // Pip gets out of the way when you start typing. In a lesson, keys are for scrolling.
+    if (isAway() && actor.action !== 'drag' && !actor.seat) recall();
   };
   document.addEventListener('visibilitychange', onVisibility);
   window.addEventListener('resize', onResize);
