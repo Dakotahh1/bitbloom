@@ -53,4 +53,4 @@ jobs:
         with:
           path: node_modules/.cache/pyodide
           key: pyodide-${{ hashFiles('package-lock.json', 'src/lib/runtimes/python/packages.js') }}
-      - run: npm run content:check
+      - run: npm run content:check -- --jobs=4
