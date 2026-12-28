@@ -18,6 +18,8 @@ export const MOVED_EXERCISES: PerWorld = {
     'desafio-certamen-1/notas-del-curso': 'sobrecarga-y-arreglos-de-objetos/notas-del-curso',
     'desafio-certamen-1/bodega': 'sobrecarga-y-arreglos-de-objetos/bodega-con-alertas',
     'desafio-certamen-1/tabla-del-torneo': 'sobrecarga-y-arreglos-de-objetos/tabla-del-torneo',
+    'desafio-certamen-global/palabras': 'archivos/vocabulario',
+    'desafio-certamen-global/figuras': 'archivos/figuras-de-un-archivo',
     'herencia/animales': 'sobrescritura-y-polimorfismo/animales',
     'herencia/cuentas': 'sobrescritura-y-polimorfismo/cuentas',
     'herencia/planilla': 'sobrescritura-y-polimorfismo/planilla',

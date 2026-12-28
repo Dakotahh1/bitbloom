@@ -26,6 +26,8 @@ const solved = {
 describe('currentExercise', () => {
   it('follows a renamed challenge and an exercise that moved to a topic', () => {
     expect(currentExercise('java', 'desafio-certamen-2/nomina')).toBe('desafio-catedra-2/nomina');
+    expect(currentExercise('java', 'desafio-certamen-global/liga')).toBe('desafio-examen/liga');
+    expect(currentExercise('java', 'desafio-certamen-global/palabras')).toBe('archivos/vocabulario');
     expect(currentExercise('java', 'desafio-certamen-1/bodega')).toBe(
       'sobrecarga-y-arreglos-de-objetos/bodega-con-alertas',
     );

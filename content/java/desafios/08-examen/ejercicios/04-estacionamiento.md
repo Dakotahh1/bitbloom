@@ -70,7 +70,8 @@ class Estacionamiento
   - adentro: TreeMap<String,Vehiculo>
   - caja: int
   + minutos(hora: String): int {static}
-  + entra(patente: String, tipo: String, hora: String)
+  + entra(patente: String, tipo: String,
+      hora: String)
   + sale(patente: String, hora: String): int[]
   + patentes(): ArrayList<String>
   + getCaja(): int
@@ -84,11 +85,8 @@ abstract class Vehiculo
   + cobro(minutos: int): int
 
 class Moto
-  + tarifaPorBloque(): int
 class Auto
-  + tarifaPorBloque(): int
 class Camioneta
-  + tarifaPorBloque(): int
 
 Estacionamiento "1" o-- "*" Vehiculo
 Vehiculo <|-- Moto
@@ -320,4 +318,4 @@ public class Main {
 ```
 
 <!-- explicacion -->
-`cobro` está escrito una sola vez en `Vehiculo` y usa `tarifaPorBloque()`, que cada tipo define: es el mismo patrón de las figuras y los envíos. `(minutos + 29) / 30` redondea hacia arriba con división entera, y `Math.max` asegura el bloque mínimo. Convertir la hora a minutos desde la medianoche hace que restar horas sea restar dos enteros.
+`cobro` está escrito una sola vez en `Vehiculo` y usa `tarifaPorBloque()`, que cada tipo define: para sumar un tipo de vehículo basta una subclase nueva y su línea en `entra`, sin tocar las demás clases. `(minutos + 29) / 30` redondea hacia arriba con división entera, y `Math.max` asegura el bloque mínimo. Convertir la hora a minutos desde la medianoche hace que restar horas sea restar dos enteros.

@@ -1,6 +1,6 @@
 title: Cátedra 1
-description: Todo lo de los dos primeros módulos en problemas más largos, con varias clases que trabajan juntas. Sin colecciones.
-module: objetos
+description: Dos problemas de desarrollo con el formato de una cátedra. Cada uno es un sistema de tres niveles que se apoya en colecciones ya escritas, de las que solo conoces los métodos.
+module: colecciones
 kind: certamen
 timeLimit: 90
 difficulty: media

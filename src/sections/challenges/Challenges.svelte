@@ -155,12 +155,14 @@
     const stars = starsFor(solved, total);
     const seconds = Math.round((Math.min(Date.now(), run.deadline) - run.startedAt) / 1000);
     const prev = records[challenge.id];
+    // An update can leave a challenge with fewer exercises than the ones solved before.
+    const prevBest = Math.min(prev?.best ?? 0, total);
     const best =
       !prev ||
-      solved > prev.best ||
-      (solved === prev.best && stars === 3 && (prev.bestTimeS === null || seconds < prev.bestTimeS));
+      solved > prevBest ||
+      (solved === prevBest && stars === 3 && (prev.bestTimeS === null || seconds < prev.bestTimeS));
     records[challenge.id] = {
-      best: Math.max(prev?.best ?? 0, solved),
+      best: Math.max(prevBest, solved),
       stars: Math.max(prev?.stars ?? 0, stars),
       attempts: (prev?.attempts ?? 0) + 1,
       bestTimeS: stars === 3 ? Math.min(prev?.bestTimeS ?? Infinity, seconds) : (prev?.bestTimeS ?? null),
@@ -332,9 +334,8 @@
                 <div class="foot">
                   <span class="muted small">
                     {#if rec}
-                      Tu mejor: {rec.best} de {c.exercises.length}{rec.bestTimeS !== null
-                        ? ` en ${minutes(rec.bestTimeS)}`
-                        : ''}
+                      Tu mejor: {Math.min(rec.best, c.exercises.length)} de {c.exercises
+                        .length}{rec.bestTimeS !== null ? ` en ${minutes(rec.bestTimeS)}` : ''}
                     {:else}
                       Sin intentos todavía
                     {/if}

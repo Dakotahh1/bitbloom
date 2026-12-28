@@ -7,6 +7,12 @@ tags:
   - texto
   - TreeMap
 summary: Escribe una clase que cuenta las palabras de un archivo y entrega sus frecuencias.
+hints:
+  - Recorre la línea letra a letra con un StringBuilder. Cuando aparece algo que no es letra, la palabra terminó.
+  - text: Un TreeMap de palabra a cantidad ya entrega las palabras en orden alfabético para el archivo.
+    after: 2
+  - text: Para masFrecuentes, copia las claves a una lista y ordénala por cantidad. El orden de los empates se conserva, así que queda alfabético.
+    after: 3
 tests:
   - files:
       texto.txt: |

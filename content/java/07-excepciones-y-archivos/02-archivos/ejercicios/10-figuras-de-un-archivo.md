@@ -7,6 +7,12 @@ tags:
   - excepciones propias
   - archivos
 summary: Crea figuras desde un archivo, explica cada línea que no sirve y ordena las válidas por área.
+hints:
+  - Un método crear(linea) que devuelve una Figura o lanza FiguraException deja el main muy corto. Las revisiones van en el orden del enunciado.
+  - text: Para saber si una medida es un número, convierte con Double.parseDouble dentro de un try y cambia el NumberFormatException por tu excepción.
+    after: 2
+  - text: El try de cada línea va dentro del ciclo que lee el archivo. Así una línea mala no detiene a las que siguen.
+    after: 3
 tests:
   - files:
       figuras.txt: |

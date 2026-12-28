@@ -470,7 +470,7 @@
     },
     "challenge:java:catedra-1": {
       "kind": "challenge",
-      "exercises": 3,
+      "exercises": 2,
       "limitMs": 5400000
     },
     "challenge:java:control-4": {
@@ -481,7 +481,7 @@
     "challenge:java:catedra-2": {
       "kind": "challenge",
       "exercises": 3,
-      "limitMs": 5400000
+      "limitMs": 6000000
     },
     "challenge:java:control-5": {
       "kind": "challenge",
@@ -490,7 +490,7 @@
     },
     "challenge:java:examen": {
       "kind": "challenge",
-      "exercises": 5,
+      "exercises": 4,
       "limitMs": 7200000
     },
     "game:datos:outputRush:1": {

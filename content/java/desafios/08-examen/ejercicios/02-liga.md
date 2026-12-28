@@ -63,11 +63,16 @@ tests:
 
 El archivo `partidos.txt` tiene un partido por línea: el equipo local, sus goles, el equipo visitante y sus goles. Un triunfo da 3 puntos, un empate 1 y una derrota 0. Una línea se rechaza, revisando en este orden, si no tiene cuatro partes (`faltan datos`), si los goles no son enteros (`los goles deben ser enteros`), si algún gol es negativo (`goles negativos`) o si un equipo juega contra sí mismo (`un equipo no puede jugar contra sí mismo`). Por cada línea rechazada, muestra `Línea N: ` y el motivo.
 
-Escribe una clase `Equipo` que implemente `Comparable` con el orden de la tabla: más puntos primero, después mejor diferencia de goles, después más goles a favor y, al final, el nombre en orden alfabético.
+Escribe una clase `Equipo` que implemente `Comparable` con el orden de la tabla: más puntos primero, después mejor diferencia de goles, después más goles a favor y, al final, el nombre en orden alfabético. Escribe también una clase `Liga`, que guarda los equipos, registra cada partido y entrega la tabla ordenada.
 
 El diagrama de clases es:
 
 ```uml
+class Liga
+  - equipos: HashMap<String,Equipo>
+  + registrar(linea: String)
+  + tabla(): ArrayList<Equipo>
+
 interface Comparable<Equipo>
 
 class Equipo
@@ -84,15 +89,19 @@ class Equipo
   + compareTo(otro: Equipo): int
   + toString(): String
 
+Liga "1" *-- "*" Equipo
+Comparable<Equipo> <|.. Equipo
+
+fila: Liga Comparable<Equipo>
+fila: Equipo
+```
+
+`registrar` lanza una excepción propia cuando la línea se rechaza:
+
+```uml
 class Exception
 class PartidoException
-
-Comparable<Equipo> <|.. Equipo
 Exception <|-- PartidoException
-Equipo ..> PartidoException : lanza
-
-fila: Comparable<Equipo> Exception
-fila: Equipo PartidoException
 ```
 
 Escribe `tabla.txt` con una línea por equipo: su posición, su nombre, sus puntos, los partidos jugados, ganados, empatados y perdidos, los goles a favor y en contra, y la diferencia, separados por un espacio. Al final, muestra cuántos partidos fueron válidos y el campeón.
@@ -204,17 +213,17 @@ class Equipo implements Comparable<Equipo> {
     }
 }
 
-public class Main {
-    static HashMap<String, Equipo> equipos = new HashMap<>();
+class Liga {
+    private HashMap<String, Equipo> equipos = new HashMap<>();
 
-    static Equipo equipo(String nombre) {
+    private Equipo equipo(String nombre) {
         if (!equipos.containsKey(nombre)) {
             equipos.put(nombre, new Equipo(nombre));
         }
         return equipos.get(nombre);
     }
 
-    static int goles(String texto) throws PartidoException {
+    private int goles(String texto) throws PartidoException {
         try {
             return Integer.parseInt(texto);
         } catch (NumberFormatException e) {
@@ -222,7 +231,7 @@ public class Main {
         }
     }
 
-    static void registrar(String linea) throws PartidoException {
+    public void registrar(String linea) throws PartidoException {
         String[] p = linea.trim().split("\\s+");
         if (p.length != 4) {
             throw new PartidoException("faltan datos");
@@ -239,7 +248,16 @@ public class Main {
         equipo(p[2]).registrar(gv, gl);
     }
 
+    public ArrayList<Equipo> tabla() {
+        ArrayList<Equipo> tabla = new ArrayList<>(equipos.values());
+        Collections.sort(tabla);
+        return tabla;
+    }
+}
+
+public class Main {
     public static void main(String[] args) {
+        Liga liga = new Liga();
         int validos = 0;
         try (Scanner archivo = new Scanner(new File("partidos.txt"))) {
             int numero = 0;
@@ -247,7 +265,7 @@ public class Main {
                 String linea = archivo.nextLine();
                 numero++;
                 try {
-                    registrar(linea);
+                    liga.registrar(linea);
                     validos++;
                 } catch (PartidoException e) {
                     System.out.println("Línea " + numero + ": " + e.getMessage());
@@ -257,8 +275,7 @@ public class Main {
             System.out.println("No existe partidos.txt");
             return;
         }
-        ArrayList<Equipo> tabla = new ArrayList<>(equipos.values());
-        Collections.sort(tabla);
+        ArrayList<Equipo> tabla = liga.tabla();
         try (PrintWriter salida = new PrintWriter("tabla.txt")) {
             for (int i = 0; i < tabla.size(); i++) {
                 salida.println((i + 1) + " " + tabla.get(i));
@@ -275,4 +292,6 @@ public class Main {
 ```
 
 <!-- explicacion -->
+`Liga` es la única que conoce el mapa de equipos y las reglas de una línea válida; `main` solo lee el archivo, muestra los errores y escribe el resultado.
+
 Cada partido actualiza a los dos equipos con el mismo método, cambiando el orden de los goles, y los puntos y la diferencia se calculan cuando se piden en vez de guardarse: así nunca quedan desactualizados. `compareTo` encadena los cuatro criterios, y el último, el nombre, asegura que dos equipos nunca queden en un orden arbitrario. El `HashMap` no tiene orden, pero no importa, porque la tabla se ordena después.

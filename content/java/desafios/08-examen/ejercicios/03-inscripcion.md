@@ -99,10 +99,10 @@ El archivo `ramos.txt` tiene un ramo por línea: su sigla, su cupo y la sigla de
 
 Una inscripción se rechaza, revisando en este orden, si el ramo no existe (`no existe el ramo sigla`), si el estudiante ya lo aprobó (`estudiante ya aprobó sigla`), si ya está en el ramo (`estudiante ya está en sigla`), si no aprobó el prerrequisito (`estudiante necesita haber aprobado prerrequisito`) o si no quedan cupos (`sigla no tiene cupos`). Los rechazos se muestran después de `Error: `. Al terminar, escribe `inscripciones.txt` con una línea `sigla estudiante` por inscripción, ordenadas por sigla y después por estudiante, y muestra cuántas son.
 
-Organiza el programa como en este diagrama, con una excepción propia para los rechazos:
+Organiza el programa como en este diagrama, con una excepción propia para los rechazos. `getInscritos` entrega una copia: solo el ramo cambia su propia lista.
 
 ```uml
-class Universidad
+class Inscripciones
   - ramos: TreeMap<String,Ramo>
   - aprobados: HashSet<String>
   + cargar(archivoRamos: String, archivoAprobados: String)
@@ -118,14 +118,13 @@ class Ramo
   - inscritos: TreeSet<String>
   + getPrerrequisito(): String
   + tieneCupo(): boolean
-  + getInscritos(): TreeSet<String>
+  + tiene(estudiante: String): boolean
+  + agregar(estudiante: String)
+  + sacar(estudiante: String): boolean
+  + getInscritos(): ArrayList<String>
   + toString(): String
 
-Universidad "1" *-- "*" Ramo
-
-fila: Universidad
-fila: Ramo
-
+Inscripciones "1" *-- "*" Ramo
 ```
 
 ```uml
@@ -202,6 +201,7 @@ INF130 ana
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.PrintWriter;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Scanner;
 import java.util.TreeMap;
@@ -233,8 +233,21 @@ class Ramo {
         return inscritos.size() < cupo;
     }
 
-    public TreeSet<String> getInscritos() {
-        return inscritos;
+    public boolean tiene(String estudiante) {
+        return inscritos.contains(estudiante);
+    }
+
+    public void agregar(String estudiante) {
+        inscritos.add(estudiante);
+    }
+
+    // Devuelve false si no estaba inscrito.
+    public boolean sacar(String estudiante) {
+        return inscritos.remove(estudiante);
+    }
+
+    public ArrayList<String> getInscritos() {
+        return new ArrayList<>(inscritos);
     }
 
     @Override
@@ -244,7 +257,7 @@ class Ramo {
     }
 }
 
-class Universidad {
+class Inscripciones {
     private TreeMap<String, Ramo> ramos = new TreeMap<>();
     private HashSet<String> aprobados = new HashSet<>();
 
@@ -275,7 +288,7 @@ class Universidad {
         if (aprobados.contains(estudiante + " " + sigla)) {
             throw new InscripcionException(estudiante + " ya aprobó " + sigla);
         }
-        if (r.getInscritos().contains(estudiante)) {
+        if (r.tiene(estudiante)) {
             throw new InscripcionException(estudiante + " ya está en " + sigla);
         }
         String pre = r.getPrerrequisito();
@@ -285,11 +298,11 @@ class Universidad {
         if (!r.tieneCupo()) {
             throw new InscripcionException(sigla + " no tiene cupos");
         }
-        r.getInscritos().add(estudiante);
+        r.agregar(estudiante);
     }
 
     public void retirar(String estudiante, String sigla) throws InscripcionException {
-        if (!ramo(sigla).getInscritos().remove(estudiante)) {
+        if (!ramo(sigla).sacar(estudiante)) {
             throw new InscripcionException(estudiante + " no está en " + sigla);
         }
     }
@@ -310,9 +323,9 @@ class Universidad {
 
 public class Main {
     public static void main(String[] args) {
-        Universidad u = new Universidad();
+        Inscripciones inscripciones = new Inscripciones();
         try {
-            u.cargar("ramos.txt", "aprobados.txt");
+            inscripciones.cargar("ramos.txt", "aprobados.txt");
         } catch (FileNotFoundException e) {
             System.out.println("Faltan los archivos de ramos o aprobados");
             return;
@@ -322,15 +335,15 @@ public class Main {
             String orden = sc.next();
             try {
                 if (orden.equals("lista")) {
-                    System.out.println(u.ramo(sc.next()));
+                    System.out.println(inscripciones.ramo(sc.next()));
                 } else {
                     String estudiante = sc.next();
                     String sigla = sc.next();
                     if (orden.equals("inscribir")) {
-                        u.inscribir(estudiante, sigla);
+                        inscripciones.inscribir(estudiante, sigla);
                         System.out.println(estudiante + " queda en " + sigla);
                     } else {
-                        u.retirar(estudiante, sigla);
+                        inscripciones.retirar(estudiante, sigla);
                         System.out.println(estudiante + " sale de " + sigla);
                     }
                 }
@@ -339,7 +352,7 @@ public class Main {
             }
         }
         try {
-            System.out.println("Inscripciones: " + u.guardar("inscripciones.txt"));
+            System.out.println("Inscripciones: " + inscripciones.guardar("inscripciones.txt"));
         } catch (FileNotFoundException e) {
             System.out.println("No pude guardar inscripciones.txt");
         }
@@ -348,4 +361,6 @@ public class Main {
 ```
 
 <!-- explicacion -->
-Guardar los aprobados como textos `"estudiante sigla"` en un `HashSet` convierte cada revisión en una sola búsqueda. Cada `Ramo` tiene un `TreeSet` con sus inscritos, que impide repetidos y los mantiene en orden alfabético, así que la lista y el archivo salen ordenados sin trabajo extra. Las cinco reglas de la inscripción viven juntas en `inscribir`, en el orden del enunciado.
+Guardar los aprobados como textos `"estudiante sigla"` en un `HashSet` convierte cada revisión en una sola búsqueda. Cada `Ramo` tiene un `TreeSet` con sus inscritos, que impide repetidos y los mantiene en orden alfabético, así que la lista y el archivo salen ordenados sin trabajo extra.
+
+Las cinco reglas de la inscripción viven juntas en `inscribir`, en el orden del enunciado. Como `getInscritos` entrega una copia, nadie puede inscribir a alguien saltándose esas reglas.
