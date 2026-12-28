@@ -86,6 +86,9 @@ export function stemsOf(text) {
   return out;
 }
 
+/** The long words that say nothing, to know them even with a typo ("diferensia"). */
+const FILLER = [...STOP].filter((w) => w.length >= 6).map(stem);
+
 const GROUPS = SYNONYMS.map((g) => new Set(g.flatMap((w) => (/^[a-z]/.test(w) ? [stem(w)] : [w]))));
 
 /** @param {string} html */
@@ -157,7 +160,10 @@ function meanings(s, df) {
 
 /** @param {string[]} stems @param {Map<string, number>} df @param {number} total */
 function weigh(stems, df, total) {
-  return [...new Set(stems)].map((s) => {
+  const filler = (/** @type {string} */ s) =>
+    s.length >= 5 && !df.has(s) && FILLER.some((w) => distance(s, w, 1) <= 1);
+  const said = new Set(stems.filter((s) => !filler(s)));
+  return [...said].map((s) => {
     const words = meanings(s, df);
     // A word nobody wrote about weighs as much as the rarest: the doubt may be about it.
     const n = Math.max(0, ...[...words.keys()].map((w) => df.get(w) ?? 0));

@@ -20,11 +20,15 @@ import * as P from './phrases';
 /** Why Pip says something: you asked, something important happened, or plain small talk. */
 export type Kind = 'asked' | 'moment' | 'chat';
 
+/** What Pip's card opens on when you take the offer that comes with a tip. */
+export type Offer = 'menu' | 'result';
+
 interface Line {
   text: string;
   mood: Mood;
   priority: number;
   kind: Kind;
+  offer?: Offer | null;
 }
 
 /** Small talk never comes closer together than this. */
@@ -43,6 +47,8 @@ export const companion = $state({
   sleeping: false,
   /** Help Pip keeps for when you ask, shown as a light bulb next to it. Empty when there is none. */
   tip: '',
+  /** The help that goes with the line in the bubble, offered as a button. */
+  offer: null as Offer | null,
 });
 
 const queue: Line[] = [];
@@ -52,6 +58,7 @@ let talkTimer: ReturnType<typeof setTimeout> | undefined;
 let moodTimer: ReturnType<typeof setTimeout> | undefined;
 let lastChat = 0;
 let tipAt = 0;
+let tipOffer: Offer | null = null;
 
 const vars = () => ({ name: settings.profile.name || 'tú', pip: settings.companion.name });
 const personality = () => settings.companion.personality as P.Personality;
@@ -95,7 +102,13 @@ function hold(line: Line) {
 }
 
 /** Shows a line in the speech bubble when the talk setting allows it. Higher priority interrupts. */
-export function say(text: string, mood: Mood = 'idle', priority = 1, kind: Kind = 'chat') {
+export function say(
+  text: string,
+  mood: Mood = 'idle',
+  priority = 1,
+  kind: Kind = 'chat',
+  offer: Offer | null = null,
+) {
   if (!settings.companion.enabled || !text) return;
   const now = Date.now();
   if (!allowed(kind) || (kind === 'chat' && now - lastChat < CHAT_GAP_MS)) {
@@ -109,7 +122,7 @@ export function say(text: string, mood: Mood = 'idle', priority = 1, kind: Kind 
     return;
   }
   if (kind === 'chat') lastChat = now;
-  const line = { text: P.fill(text, vars()), mood, priority, kind };
+  const line: Line = { text: P.fill(text, vars()), mood, priority, kind, offer };
   if (current && priority <= current.priority && companion.talking) {
     if (queue.length < 3) queue.push(line);
     return;
@@ -143,25 +156,28 @@ function keepTip(
   pool: Parameters<typeof P.pick>[0],
   v: Record<string, string | number>,
   mood: Mood = 'thinking',
+  offer: Offer | null = null,
 ) {
   const text = P.fill(P.pick(pool, personality()), { ...vars(), ...v });
   companion.tip = text;
+  tipOffer = offer;
   tipAt = Date.now();
   if (allowed('chat') && !hushed() && Date.now() - lastChat >= CHAT_GAP_MS) {
     companion.tip = '';
-    say(text, mood, 2, 'chat');
+    say(text, mood, 2, 'chat', offer);
   }
 }
 
 export function clearTip() {
   companion.tip = '';
+  tipOffer = null;
 }
 
 /** Says the kept tip, if there is one. */
 export function sayTip() {
   const text = companion.tip;
   companion.tip = '';
-  if (text) say(text, 'thinking', 3, 'asked');
+  if (text) say(text, 'thinking', 3, 'asked', tipOffer);
 }
 
 function show(line: Line) {
@@ -172,6 +188,7 @@ function show(line: Line) {
   companion.sleeping = false;
   companion.line += 1;
   companion.text = line.text;
+  companion.offer = line.offer ?? null;
   companion.mood = line.mood;
   companion.visible = true;
   companion.talking = true;
@@ -314,12 +331,12 @@ export function initBrain() {
       const rec = progress.langs[e.lang].exercises[e.id];
       const fails = rec?.fails ?? 0;
       lastErrorKind = e.errorKind ?? null;
-      if (fails === 3) return keepTip(P.MANY_FAILS, {});
-      if (fails === 6) return keepTip(P.VERY_MANY_FAILS, {}, 'sad');
+      if (fails === 3) return keepTip(P.MANY_FAILS, {}, 'thinking', 'menu');
+      if (fails === 6) return keepTip(P.VERY_MANY_FAILS, {}, 'sad', 'menu');
       if (e.errorKind === 'restriction') keepTip(P.RESTRICTION, {});
-      else if (e.errorKind === 'format') keepTip(P.FORMAT, {});
+      else if (e.errorKind === 'format') keepTip(P.FORMAT, {}, 'thinking', 'result');
       else if (e.errorKind === 'timeout') keepTip(P.TIMEOUT, {});
-      else if (e.errorKind === 'wrong') keepTip(P.WRONG, {});
+      else if (e.errorKind === 'wrong') keepTip(P.WRONG, {}, 'thinking', 'result');
       else if (e.errorKind === 'runtime' && e.detail)
         keepTip(
           { entusiasta: [`${e.detail}. Mira la pestaña Pruebas para ver en qué caso falló.`] },
@@ -339,6 +356,8 @@ export function initBrain() {
       else if (e.firstTry) sayFrom(P.SOLVED_FIRST_TRY, { title: e.title }, 'celebrate', 3);
       else sayFrom(P.SOLVED, { title: e.title }, 'celebrate', 3);
     }),
+
+    on('leaf:grown', () => sayFrom(P.LEAF_GROWN, {}, 'celebrate', 2)),
 
     on('hint:revealed', () => {
       if (Math.random() < 0.5) sayFrom(P.HINT_TAKEN, {}, 'happy', 1);
@@ -432,7 +451,7 @@ export function initBrain() {
           !stuckWarned.has(currentExercise)
         ) {
           stuckWarned.add(currentExercise);
-          keepTip(P.STUCK, {});
+          keepTip(P.STUCK, {}, 'thinking', 'menu');
         } else if (mins > exerciseMinutes * 2.5 && !overtimeWarned.has(currentExercise)) {
           overtimeWarned.add(currentExercise);
           sayFrom(P.OVERTIME, { min: exerciseMinutes }, 'thinking', 1);

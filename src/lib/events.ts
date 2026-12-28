@@ -40,6 +40,8 @@ export interface AppEvents {
     xp: number;
   };
   'hint:revealed': { id: string; lang: LangId; index: number };
+  /** An exercise solved without help gave Pip one of its daily leaves back. */
+  'leaf:grown': { leaves: number };
   'lesson:read': { id: string; lang: LangId };
   'quiz:answered': { correct: boolean };
   'material:opened': { lang: LangId };

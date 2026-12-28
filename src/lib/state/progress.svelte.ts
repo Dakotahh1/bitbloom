@@ -4,6 +4,7 @@ import type { LangId } from '$lib/content/types';
 import { perWorld } from '$lib/languages/registry';
 import { migrateGameRecords } from './game-records';
 import { migrateRenames } from './renames';
+import { emptyHelp, type HelpState } from '$lib/companion/help/leaves';
 import { dayKey } from '$lib/gamification/dates';
 import type { StreakState } from '$lib/gamification/streak';
 import { idbGet, idbSave, plain } from './persist';
@@ -76,6 +77,8 @@ export interface Progress {
   notes: Record<string, string>;
   counters: Record<string, number>;
   seenTips: string[];
+  /** Pip's leaves and the help already open in each exercise. */
+  help: HelpState;
 }
 
 const emptyLang = (): LangProgress => ({
@@ -100,6 +103,7 @@ export const emptyProgress = (): Progress => ({
   notes: {},
   counters: {},
   seenTips: [],
+  help: emptyHelp(),
 });
 
 export const progress = $state<Progress>(emptyProgress());

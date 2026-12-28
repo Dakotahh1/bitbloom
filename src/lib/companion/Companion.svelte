@@ -2,7 +2,10 @@
   // The companion dock: Pip in a corner, a speech bubble and a small help menu.
   import { onMount, untrack } from 'svelte';
   import { fly, scale } from 'svelte/transition';
+  import Button from '$lib/components/Button.svelte';
   import Icon from '$lib/components/Icon.svelte';
+  import HelpCard from './help/HelpCard.svelte';
+  import { canHelp, closeHelp, currentBench, help, openHelp } from './help/help.svelte';
   import Pip from './Pip.svelte';
   import {
     companion,
@@ -81,6 +84,64 @@
     if (companion.mood === 'celebrate') untrack(celebrate);
   });
 
+  // ---- Pip helping: almost twice its size, next to its card ----
+  const HELPING_SIZE = 136;
+  const helping = $derived(!!help.view);
+  let actorEl = $state<HTMLDivElement>();
+  let growEl = $state<HTMLDivElement>();
+  let from: DOMRect | undefined;
+  let wasHelping = false;
+
+  // It hops from wherever it is to its new place, growing or shrinking on the way.
+  $effect.pre(() => {
+    if (helping !== wasHelping) from = untrack(() => actorEl?.getBoundingClientRect());
+  });
+  $effect(() => {
+    if (helping === wasHelping) return;
+    wasHelping = helping;
+    untrack(() => {
+      homeNow();
+      const to = slot?.getBoundingClientRect();
+      if (!growEl || !from?.width || !to?.width || reducedMotion()) return;
+      const dx = from.left - to.left;
+      const dy = from.top - to.top;
+      const s = from.width / to.width;
+      growEl.animate(
+        [
+          { transform: `translate(${dx}px, ${dy}px) scale(${s})`, easing: 'ease-out' },
+          {
+            transform: `translate(${dx * 0.4}px, ${dy * 0.4 - 26}px) scale(${(1 + s) / 2})`,
+            offset: 0.5,
+            easing: 'ease-in',
+          },
+          { transform: 'none' },
+        ],
+        helping ? 440 : 320,
+      ).onfinish = () => helping && spawn('puff');
+    });
+  });
+
+  // A timed challenge started, or the exercise is gone.
+  $effect(() => {
+    if (helping && !canHelp()) untrack(closeHelp);
+  });
+
+  // On a phone the keyboard covers the bottom of the screen, so the card moves above it.
+  let keyboard = $state(0);
+  $effect(() => {
+    const view = window.visualViewport;
+    if (!helping || !view) return;
+    const fit = () => (keyboard = Math.max(0, Math.round(innerHeight - view.height - view.offsetTop)));
+    fit();
+    view.addEventListener('resize', fit);
+    view.addEventListener('scroll', fit);
+    return () => {
+      view.removeEventListener('resize', fit);
+      view.removeEventListener('scroll', fit);
+      keyboard = 0;
+    };
+  });
+
   // Petal bursts and dust puffs, played where Pip is at that moment.
   type Fx = { id: number; kind: 'burst' | 'puff'; x: number; y: number };
   let fx = $state<Fx[]>([]);
@@ -127,6 +188,7 @@
   }
 
   function togglePip() {
+    if (helping) return closeHelp();
     poke = true;
     setTimeout(() => (poke = false), 500);
     companion.menuOpen = !companion.menuOpen;
@@ -139,12 +201,27 @@
   }
 </script>
 
-{#if settings.companion.enabled}
-  <div class="dock" class:left={settings.companion.side === 'left'} class:mini={settings.companion.mini}>
-    {#if companion.visible && !companion.menuOpen && canTalk}
+{#if settings.companion.enabled || helping}
+  <div
+    class="dock"
+    class:left={settings.companion.side === 'left'}
+    class:mini={settings.companion.mini && !helping}
+    class:helping
+    style:--keyboard="{keyboard}px"
+  >
+    {#if helping}
+      <HelpCard />
+    {/if}
+
+    {#if companion.visible && !companion.menuOpen && !helping && canTalk}
       <div class="bubble" role="status" transition:scale={{ start: 0.85, duration: 180 }}>
         <p class="who">{settings.companion.name}</p>
         <p class="text">{shown}<span class="ghost">{companion.text.slice(shown.length)}</span></p>
+        {#if companion.offer && currentBench() && canHelp()}
+          <Button size="sm" icon="plant" onclick={() => openHelp(companion.offer ?? 'menu')}>
+            Lo vemos juntos
+          </Button>
+        {/if}
         <button class="x" onclick={hideBubble} aria-label="Cerrar mensaje">
           <Icon name="x" size={14} />
         </button>
@@ -162,6 +239,16 @@
         {#if companion.tip}
           <button role="menuitem" class="tip" onclick={() => act(sayTip)}>
             <Icon name="lightbulb" size={16} /> Tengo una idea para lo que te pasó
+          </button>
+        {/if}
+        {#if canHelp()}
+          {#if currentBench()}
+            <button role="menuitem" onclick={() => act(() => openHelp())}>
+              <Icon name="plant" size={16} /> Ayúdame con este ejercicio
+            </button>
+          {/if}
+          <button role="menuitem" onclick={() => act(() => openHelp('doubts'))}>
+            <Icon name="chat-circle-dots" size={16} /> Tengo una duda de la materia
           </button>
         {/if}
         <button role="menuitem" onclick={() => act(explainCurrentSection)}>
@@ -197,48 +284,55 @@
       </div>
     {/if}
 
-    <div class="slot" bind:this={slot}>
-      <div
-        class="actor"
-        class:away
-        style="transform: translate3d({pose.x}px, {pose.y}px, 0) rotate({pose.rot}deg) scale({pose.sx}, {pose.sy})"
-      >
-        <div class="spin" style="transform: rotate({pose.spin}deg)">
-          <button
-            class="pip-btn"
-            class:poke
-            class:held={actor.action === 'drag'}
-            onpointerdown={(e) => grab(e, e.currentTarget)}
-            onclick={onPipClick}
-            aria-label="{settings.companion.name}, tu compañero. Abrir opciones{companion.tip
-              ? '. Tiene una idea para ti'
-              : ''}"
-            aria-expanded={companion.menuOpen}
+    {#if settings.companion.enabled}
+      <div class="slot" bind:this={slot}>
+        <div class="grow" bind:this={growEl}>
+          <div
+            class="actor"
+            class:away
+            bind:this={actorEl}
+            style="transform: translate3d({pose.x}px, {pose.y}px, 0) rotate({pose.rot}deg) scale({pose.sx}, {pose.sy})"
           >
-            {#if companion.tip && !companion.menuOpen && !away}
-              <span class="bulb" transition:scale={{ start: 0.4, duration: 220 }} aria-hidden="true">
-                <Icon name="lightbulb" size={settings.companion.mini ? 12 : 15} />
-              </span>
-            {/if}
-            <Pip
-              size={settings.companion.mini ? 46 : 74}
-              mood={companion.mood}
-              talking={companion.talking}
-              {stage}
-              body={settings.companion.body as BodyId}
-              leaf={settings.companion.leaf as LeafId}
-              accessory={settings.companion.accessory as AccessoryId}
-              title={settings.companion.name}
-              walking={actor.action === 'walk'}
-              dangling={actor.action === 'drag'}
-              busy={actor.action !== 'home'}
-              fidget={actor.fidget}
-              lookAt={actor.look}
-            />
-          </button>
+            <div class="spin" style="transform: rotate({pose.spin}deg)">
+              <button
+                class="pip-btn"
+                class:poke
+                class:held={actor.action === 'drag'}
+                onpointerdown={(e) => !helping && grab(e, e.currentTarget)}
+                onclick={onPipClick}
+                aria-label={helping
+                  ? 'Cerrar la ayuda'
+                  : `${settings.companion.name}, tu compañero. Abrir opciones${
+                      companion.tip ? '. Tiene una idea para ti' : ''
+                    }`}
+                aria-expanded={companion.menuOpen || helping}
+              >
+                {#if companion.tip && !companion.menuOpen && !away && !helping}
+                  <span class="bulb" transition:scale={{ start: 0.4, duration: 220 }} aria-hidden="true">
+                    <Icon name="lightbulb" size={settings.companion.mini ? 12 : 15} />
+                  </span>
+                {/if}
+                <Pip
+                  size={helping ? HELPING_SIZE : settings.companion.mini ? 46 : 74}
+                  mood={companion.mood}
+                  talking={companion.talking}
+                  {stage}
+                  body={settings.companion.body as BodyId}
+                  leaf={settings.companion.leaf as LeafId}
+                  accessory={settings.companion.accessory as AccessoryId}
+                  title={settings.companion.name}
+                  walking={actor.action === 'walk'}
+                  dangling={actor.action === 'drag'}
+                  busy={actor.action !== 'home'}
+                  fidget={actor.fidget}
+                  lookAt={actor.look}
+                />
+              </button>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
+    {/if}
   </div>
 
   {#each fx as f (f.id)}
@@ -282,6 +376,19 @@
   .dock > .slot {
     position: relative;
     pointer-events: none;
+  }
+  .dock.helping {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+  .dock.helping.left {
+    flex-direction: row-reverse;
+  }
+  .grow {
+    transform-origin: 0 0;
+  }
+  .helping .pip-btn {
+    cursor: pointer;
   }
   .actor {
     transform-origin: 50% 100%;
@@ -392,6 +499,9 @@
     font-size: var(--text-sm);
     line-height: 1.5;
   }
+  .text + :global(.btn) {
+    margin-top: 8px;
+  }
   .ghost {
     color: transparent;
   }
@@ -494,6 +604,24 @@
     }
     .dock.left {
       left: 10px;
+    }
+    /* On a phone the card takes the whole width and Pip stands on it. */
+    .dock.helping,
+    .dock.helping.left {
+      left: 10px;
+      bottom: calc(max(var(--mobile-nav-h, 64px), var(--keyboard)) + 10px);
+      flex-direction: column-reverse;
+      gap: 0;
+    }
+    .dock.helping.left {
+      align-items: flex-start;
+    }
+    .helping .slot {
+      margin: 0 8px -7px;
+    }
+    .helping .pip-btn :global(svg) {
+      width: 92px;
+      height: auto;
     }
   }
 </style>

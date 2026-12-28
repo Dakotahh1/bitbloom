@@ -2,6 +2,7 @@
 // spaced review queue. Everything reacts to events, so features never call it directly.
 import { emit, on } from '$lib/events';
 import type { LangId } from '$lib/content/types';
+import { refill, regrow } from '$lib/companion/help/leaves';
 import { courses } from '$lib/content/loader.svelte';
 import { languageOrder } from '$lib/languages/registry';
 import { progress, today } from '$lib/state/progress.svelte';
@@ -188,6 +189,10 @@ export function initEngine() {
           addedAt: dayKey(),
         };
       }
+
+      refill(progress.help, dayKey());
+      if (!rec.hintsUsed && regrow(progress.help, `${e.lang}:${e.id}`))
+        emit('leaf:grown', { leaves: progress.help.leaves });
 
       const xp = XP_BY_DIFFICULTY[e.difficulty] + (rec.firstTry ? XP_FIRST_TRY_BONUS : 0);
       emit('exercise:solved', {

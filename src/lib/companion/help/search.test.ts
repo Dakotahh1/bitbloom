@@ -71,6 +71,9 @@ describe('search', () => {
   it('forgives typos and works while the word is still being typed', () => {
     expect(first('que es un puntreo').doubt.id).toBe('punteros/2');
     expect(first('punte').doubt.id).toBe('punteros/2');
+    // Filler words say nothing either way: with a typo they are still filler.
+    expect(first('cual es la diferensia entre un igual y dos iguales').doubt.id).toBe('decisiones/1');
+    expect(first('cual es la diferensia entre un igual y dos iguales').score).toBeGreaterThan(GOOD);
   });
 
   it('prefers the topic at hand when two answers are as good', () => {
