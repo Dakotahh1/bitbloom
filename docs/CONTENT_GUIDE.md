@@ -302,6 +302,25 @@ En el mundo de estructuras, cada TDA se puede usar desde el tema que lo presenta
 la pila y la cola en `pilas-y-colas`, el mapa en `mapas`, el mapa ordenado en `arboles` y la cola con
 prioridad en `monticulos`. Antes de eso, los ejercicios piden programar la estructura a mano.
 
+## Las colecciones dadas de Java
+
+Los ejercicios de `sistemas-con-colecciones` y las cátedras parten de colecciones que «ya existen»: el
+enunciado da sus métodos y el estudiante las usa sin ver ni escribir su código. Son cinco clases de
+`src/lib/runtimes/java/library.js`, y la app y el validador compilan junto al programa solo las que nombra.
+Si el programa declara una clase con el mismo nombre, vale la del programa.
+
+| Clase          | Qué es                                                                               |
+| -------------- | ------------------------------------------------------------------------------------ |
+| `Bolsa`        | Lista por posición, contando desde 0                                                 |
+| `Estante`      | Lista con una posición actual que se elige con `ir`, contando desde 1                |
+| `Riel`         | Lista con un elemento actual que avanza de a uno. `quitar` deja como actual al siguiente |
+| `Fichero`      | Mapa con claves `String`. `archivar` no reemplaza: devuelve `false` si la clave ya está |
+| `FilaPorFecha` | Cola de 3 cupos ordenada por una fecha `String`                                      |
+
+Guardan `Object`, así que lo que sale de ellas necesita un cast. Ninguna lanza excepciones: una posición o una
+clave que no existe entrega `null`. El enunciado incluye la tabla de métodos de cada una que se use, y el
+frontmatter lleva `forbid` con `listas` y `mapas`, para que el sistema se arme con las dadas.
+
 ## Restricciones
 
 Los cursos avanzan módulo a módulo y cada ejercicio usa solo lo que se vio hasta él:

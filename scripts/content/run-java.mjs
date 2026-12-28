@@ -151,10 +151,10 @@ function getJavac() {
   child.on('error', stopped).on('close', stopped);
   child.stdin.on('error', () => {});
   javac = {
-    compile: (dir, file) =>
+    compile: (dir, files) =>
       new Promise((resolve) => {
         waiting.push(resolve);
-        child.stdin.write(`${dir}\t${file}\n`);
+        child.stdin.write(`${[dir, ...files].join('\t')}\n`);
       }),
     close: () => child.stdin.end(),
   };
@@ -183,8 +183,9 @@ async function compileJdk(code) {
   const build = { dir, mainClass: null, error: null };
   if (prep.error) build.error = prep.error;
   else {
-    writeFileSync(join(dir, prep.fileName), code);
-    const r = await getJavac().compile(dir, prep.fileName);
+    const files = { [prep.fileName]: code, ...prep.library };
+    for (const [name, text] of Object.entries(files)) writeFileSync(join(dir, name), text);
+    const r = await getJavac().compile(dir, Object.keys(files));
     if (r.status !== 0) build.error = r.messages || 'javac falló';
     else build.mainClass = prep.entry;
   }
