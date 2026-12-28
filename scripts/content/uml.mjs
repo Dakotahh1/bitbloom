@@ -29,7 +29,8 @@ const SIZE = { name: 14, member: 13, small: 12 };
 const LINE = { name: 20, member: 18, small: 16 };
 const PAD_X = 10;
 const PAD_Y = 6;
-const GAP_X = 70;
+const GAP_X = 70; // between two boxes joined by a line
+const GAP_FREE = 40; // between two boxes with nothing to join them
 const GAP_Y = 64;
 const MAX_ROW = 520;
 const LOOP = 28;
@@ -258,11 +259,12 @@ function layout(model) {
 
   // Room between two neighbors for the labels of the lines that join them.
   const gapAfter = (a, b) => {
-    let gap = GAP_X;
-    for (const e of model.edges.filter((x) => x.a.id === a.id && x.b.id === a.id)) {
+    const loops = model.edges.filter((e) => e.a.id === a.id && e.b.id === a.id);
+    const lines = a.id === b.id ? [] : model.edges.filter((e) => samePair(e, a.id, b.id));
+    let gap = loops.length + lines.length ? GAP_X : GAP_FREE;
+    for (const e of loops) {
       gap = Math.max(gap, LOOP + smallWidth(e.name), smallWidth(together(e.a)), smallWidth(together(e.b))) + 30;
     }
-    const lines = a.id === b.id ? [] : model.edges.filter((e) => samePair(e, a.id, b.id));
     // The line of an association class comes down between the roles.
     const hung = model.links.some((l) => [l.a, l.b].includes(a.id) && [l.a, l.b].includes(b.id));
     for (const e of lines) gap = Math.max(gap, lineRoom(e, lines.length > 1) + (hung ? 20 : 0));
@@ -296,12 +298,20 @@ function layout(model) {
     const wanted = row.map(want);
     const first = wanted.findIndex((x) => x !== null);
     if (first === -1) return;
-    row[first].x = wanted[first] - row[first].box.w / 2;
-    for (let i = first - 1; i >= 0; i--) row[i].x = row[i + 1].x - gapAfter(row[i], row[i + 1]) - row[i].box.w;
-    for (let i = first + 1; i < row.length; i++) {
-      const next = row[i - 1].x + row[i - 1].box.w + gapAfter(row[i - 1], row[i]);
-      row[i].x = wanted[i] === null ? next : Math.max(next, wanted[i] - row[i].box.w / 2);
+    const after = (i) => row[i - 1].x + row[i - 1].box.w + gapAfter(row[i - 1], row[i]);
+    for (let i = first, last; i < row.length; i = last + 1) {
+      last = i;
+      row[i].x = i === first ? 0 : after(i);
+      if (wanted[i] === null) continue;
+      // Neighbors that want the same place, such as two parents of one class, share it.
+      while (last + 1 < row.length && wanted[last + 1] !== null && Math.abs(wanted[last + 1] - wanted[i]) < 0.5) {
+        last++;
+        row[last].x = after(last);
+      }
+      const move = wanted[i] - (center(row[i]) + center(row[last])) / 2;
+      for (let k = i; k <= last; k++) row[k].x += i === first ? move : Math.max(0, move);
     }
+    for (let i = first - 1; i >= 0; i--) row[i].x = row[i + 1].x - gapAfter(row[i], row[i + 1]) - row[i].box.w;
   };
   // Without parents or children in that row, a box lines up with the ones it is associated with.
   const linkedTo = (el, row) =>

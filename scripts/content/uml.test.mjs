@@ -98,6 +98,12 @@ describe('renderUml', () => {
     expect(Math.abs(ends[0] - ends[1])).toBeGreaterThan(10);
   });
 
+  it('centers a class between its two parents', () => {
+    const html = renderUml('interface A\ninterface B\n  + buscar(codigo: String): Lugar\nclass C\nA <|.. C\nB <|.. C');
+    const x = (name) => Number(html.match(new RegExp(`<text x="([-\\d.]+)"[^>]*uml-name[^>]*>${name}<`))[1]);
+    expect(x('C')).toBeCloseTo((x('A') + x('B')) / 2, 0);
+  });
+
   it('lines up associated boxes that are in different rows', () => {
     const html = renderUml('class Tienda\n  + agregar(codigo: String, cantidad: int): Producto\nclass P\nTienda *-- P\nfila: Tienda\nfila: P');
     const x = (name) => Number(html.match(new RegExp(`<text x="([\\d.]+)"[^>]*uml-name[^>]*>${name}<`))[1]);

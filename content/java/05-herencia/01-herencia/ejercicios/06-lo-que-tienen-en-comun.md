@@ -91,22 +91,19 @@ class Equipo
 
 class Bicicleta
   - rodado: int
-  + arrendar(cuantas: int): int
 
 class Kayak
   - plazas: int
-  + arrendar(cuantas: int): int
 
 class Carpa
   - personas: int
-  + arrendar(cuantas: int): int
 
 Equipo <|-- Bicicleta
 Equipo <|-- Kayak
 Equipo <|-- Carpa
 ```
 
-- Haz que `Bicicleta` y `Kayak` extiendan a `Equipo` y no repitan nada. Tienen que seguir funcionando igual.
+- Haz que `Bicicleta` y `Kayak` extiendan a `Equipo` y no repitan nada. Tienen que seguir funcionando igual, cada una con su propio `arrendar`, que no está en el dibujo porque se cobran distinto.
 - Agrega `Carpa`, que se cobra a $9000 por cada noche de 24 horas o parte de ella: 24 horas son una noche y 25 son dos. Su texto es `C1, carpa para 4`.
 
 `Main` ya está escrito, y no compila hasta que exista `Equipo`. Con esta entrada:
