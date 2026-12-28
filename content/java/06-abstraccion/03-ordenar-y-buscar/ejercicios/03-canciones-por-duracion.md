@@ -184,3 +184,23 @@ public class Main {
 
 <!-- explicacion -->
 `Collections.sort` no sabe nada de canciones: le pregunta a cada par con `compareTo` cuál va primero. Por eso basta con que `Cancion` cumpla `Comparable` para que se ordene sola. `formato` es `static` porque no usa los datos de una canción en particular: el `main` lo llama con el nombre de la clase, `Cancion.formato(total)`, y `toString` lo usa con la duración de la canción.
+
+<!-- pasos -->
+1. Al comparar, si duran distinto decide la duración.
+2. Si duran lo mismo decide el título, con el compareTo de los textos.
+3. El formato separa los segundos en minutos y en los que sobran, siempre con dos cifras.
+4. El texto junta el título con la duración, usando ese formato.
+
+<!-- ojo -->
+El formato es static porque también sirve para el total, que no es de ninguna canción.
+
+<!-- pregunta -->
+```quiz
+question: Se ordenan Rio (3:05), Sol (2:59) y Mar (3:05). ¿Cómo quedan?
+options:
+  - Sol, Rio, Mar
+  - Sol, Mar, Rio
+  - Mar, Rio, Sol
+answer: 1
+explain: Primero la más corta. Las dos que duran lo mismo van por título.
+```

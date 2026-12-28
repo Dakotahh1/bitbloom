@@ -107,3 +107,24 @@ public class Main {
 
 <!-- explicacion -->
 El mapa reemplaza un `switch` por operador: agregar una operación es agregar una línea, y el ciclo de lectura no cambia. Cada lambda es un objeto que implementa `Operacion`, así que se guarda en el mapa como cualquier otro valor. La división entera de Java corta hacia el cero: `-9 / 2` da `-4`, no `-5`.
+
+<!-- pasos -->
+1. La interfaz tiene un solo método: recibe dos números y entrega uno.
+2. Crea el mapa y guarda una lambda por cada operador.
+3. La potencia necesita más de una línea: parte en uno y multiplica tantas veces como diga el exponente.
+4. En cada operación, revisa primero si el operador está en el mapa, y después si es una división por cero.
+5. Si todo está bien, saca la lambda del mapa y aplícala.
+
+<!-- ojo -->
+El segundo número puede ser negativo, y eso no es una resta.
+
+<!-- pregunta -->
+```quiz
+question: ¿Qué se muestra con «2 ^ 0»?
+options:
+  - "2 ^ 0 = 0"
+  - "2 ^ 0 = 1"
+  - "Operador desconocido: ^"
+answer: 1
+explain: Con exponente cero no se multiplica ninguna vez, y queda el 1 del principio.
+```

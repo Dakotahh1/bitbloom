@@ -219,3 +219,25 @@ public class Main {
 
 <!-- explicacion -->
 `desdeLinea` se usa igual que `Double.parseDouble`: entrega el objeto o lanza una excepción, y quien la llama decide qué hacer. Por eso las dos formas de que una línea falle terminan en el mismo `catch`. Es `static` porque todavía no hay una medición a la que pedírselo: el método la crea. Si `desdeLinea` falla, las dos líneas siguientes del `try` no se ejecutan, así que una línea dañada no llega al archivo limpio ni a los promedios.
+
+<!-- pasos -->
+1. La medición guarda su sensor y su valor, y se muestra con un decimal.
+2. Para crearla desde una línea, córtala por espacios. Si no son dos partes, lanza la excepción. Si lo son, convierte la segunda.
+3. Procesar abre los dos archivos a la vez y lleva el número de línea.
+4. Intenta convertir cada línea: si resulta, escríbela y agrégala. Si no, muestra el aviso.
+5. Agregar acumula la suma y la cantidad de cada sensor.
+6. El promedio divide una por la otra.
+
+<!-- ojo -->
+El número que se muestra es el de la línea en el archivo, contando también las dañadas.
+
+<!-- pregunta -->
+```quiz
+question: ¿Qué pasa con la línea «S1 20.5 ok»?
+options:
+  - Se usa el 20.5
+  - Se ignora
+  - Se usa, pero sin el «ok»
+answer: 1
+explain: Tiene tres partes, y una línea sirve solo si tiene dos.
+```

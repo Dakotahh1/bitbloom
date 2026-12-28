@@ -165,3 +165,12 @@ public class Main {
 
 <!-- explicacion -->
 `Gerente` no repite el nombre, el sueldo base ni el `toString`: los hereda. Y el `toString` heredado muestra el sueldo correcto del gerente, porque llama a `sueldo()` y para un gerente esa llamada usa su versión. Sin el `extends`, la lista de empleados no aceptaría gerentes y el `main` no compilaría.
+
+<!-- pasos -->
+1. Un gerente es un empleado: dilo en la primera línea de su clase.
+2. Solo necesita un atributo nuevo, el bono.
+3. Su constructor le pasa el nombre y el sueldo base a su superclase, y guarda el bono.
+4. Su sueldo es el de un empleado más el bono. Lo primero pídeselo a la superclase.
+
+<!-- ojo -->
+El sueldo base es privado de Empleado, así que desde Gerente no lo puedes nombrar.

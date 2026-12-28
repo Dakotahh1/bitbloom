@@ -115,3 +115,24 @@ public class Main {
 
 <!-- explicacion -->
 Los precios viven en un solo lugar, el enum, y no hay un `switch` repitiendo precios por el programa. Si mañana sube el café grande, se cambia una línea. El constructor de un enum no lleva `public`: solo Java lo usa, para crear los tres valores al principio.
+
+<!-- pasos -->
+1. El enum guarda los mililitros y el precio de cada tamaño, del más chico al más grande.
+2. Lleva las tazas de cada tamaño en un arreglo, y usa la posición del valor para ubicarlo.
+3. Por cada pedido, convierte la palabra en un tamaño, calcula el subtotal y muéstralo.
+4. Suma los mililitros, el dinero y las tazas.
+5. Al final, recorre los tamaños en orden y quédate con el que vendió más tazas.
+
+<!-- ojo -->
+El más vendido se decide por tazas, no por pedidos ni por dinero.
+
+<!-- pregunta -->
+```quiz
+question: Se piden 2 grandes, 1 chico y después otro chico. ¿Cuál es el más vendido?
+options:
+  - GRANDE
+  - CHICO
+  - El que más dinero dejó
+answer: 1
+explain: Los dos vendieron 2 tazas, y en un empate gana el más chico.
+```

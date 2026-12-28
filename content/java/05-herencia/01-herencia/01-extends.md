@@ -59,6 +59,17 @@ Ana: 1900000
 
 Una subclase, entonces, hace dos cosas con lo que recibe: **agrega** miembros nuevos, como `bono`, y **cambia** algunos de los heredados, como `sueldo`. Lo que no menciona queda igual.
 
+```pip
+idea: Una subclase recibe todo lo de su superclase. Solo escribes lo que agrega o lo que cambia.
+question: ¿Para qué sirve super.sueldo() dentro de Gerente?
+options:
+  - Para crear otro empleado
+  - Para usar el cálculo de Empleado y sumarle algo
+  - Para que el método se llame a sí mismo
+answer: 1
+explain: Así el cálculo del sueldo base queda escrito en una sola clase.
+```
+
 ## @Override
 
 `@Override` le pide al compilador que revise que el método de verdad sobrescribe uno de la superclase. Si escribes `public int Sueldo()`, con mayúscula, sin `@Override` Java crea un método nuevo y el de la superclase se sigue usando en silencio; con `@Override`, el programa no compila y te muestra el error.
@@ -97,6 +108,17 @@ Java permite **una sola** superclase por clase. Eso se llama herencia simple, y 
 Usa herencia cuando la frase "un X **es un** Y" tenga sentido siempre: un gerente es un empleado, una guitarra es un instrumento. Si lo que dices es "un X **tiene un** Y", como un curso que tiene alumnos, la relación es una asociación, con un atributo.
 
 Que dos clases tengan atributos parecidos no basta. Un barco y una persona tienen nombre, pero ninguno es un tipo del otro, y no hay una frase razonable para la superclase.
+
+```pip
+idea: "Dilo en voz alta: «un X es un Y» pide herencia, y «un X tiene un Y» pide un atributo."
+question: Una orquesta guarda sus instrumentos. ¿Cómo se programa?
+options:
+  - Orquesta extends Instrumento
+  - Con un atributo en Orquesta
+  - Instrumento extends Orquesta
+answer: 1
+explain: Una orquesta tiene instrumentos, pero no es uno de ellos.
+```
 
 ```quiz
 question: "¿En cuál de estos casos corresponde usar herencia?"

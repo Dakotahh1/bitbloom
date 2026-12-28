@@ -232,3 +232,13 @@ public class Main {
 
 <!-- explicacion -->
 Cada interfaz describe una capacidad distinta, y cada clase elige cuáles tiene. El método `default resumen()` se escribe una sola vez y sirve para las tres clases, aunque no compartan una superclase. `instanceof` también funciona con interfaces: pregunta si el objeto cumple ese contrato.
+
+<!-- pasos -->
+1. Escribe las dos interfaces. El resumen va completo en la primera y usa sus otros dos métodos.
+2. La canción y el video implementan las dos. El podcast, solo la primera.
+3. Cada clase guarda sus datos y los entrega con los métodos prometidos.
+4. Guarda todos en una lista de reproducibles, y suma las duraciones.
+5. Para los megas, pregunta si cada uno es descargable antes de convertirlo.
+
+<!-- ojo -->
+Los segundos van siempre con dos dígitos, también en la duración total.

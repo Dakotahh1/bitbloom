@@ -240,3 +240,12 @@ public class Main {
 
 <!-- explicacion -->
 Las diferencias entre las marcas, como la unidad y la calibración, quedaron encerradas en su adaptador. `Feria` nunca las ve, y una tercera marca no la obliga a cambiar. Convertir con `(int)` sin redondear daría problemas: 1.005 por 1000 es 1004.9999 en un `double`, y se cortaría en 1004.
+
+<!-- pasos -->
+1. La interfaz pide lo único que usa la feria: los gramos.
+2. Cada adaptador guarda su balanza, que llega en el constructor.
+3. El de Andes lee los kilos y los pasa a gramos, redondeando antes de convertir a entero.
+4. El de Pampa calibra, mide y pasa las decenas a gramos.
+
+<!-- ojo -->
+La balanza Pampa mide 0 si nadie la calibró, y la feria no sabe calibrar.

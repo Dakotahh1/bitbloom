@@ -157,3 +157,22 @@ public class Main {
 
 <!-- explicacion -->
 Cuando el constructor lanza la excepción, el objeto no se termina de crear: la línea `registro.add(p)` nunca se ejecuta, así que la lista solo guarda personas válidas. Revisar en el constructor es la forma más segura de que no existan objetos con datos imposibles, porque no hay otra manera de crearlos.
+
+<!-- pasos -->
+1. Antes de guardar nada, revisa los tres problemas en el orden del enunciado.
+2. En cada uno, lanza la excepción con su mensaje y el dato que falló.
+3. Si llegas al final, guarda el nombre y la edad.
+
+<!-- ojo -->
+130 todavía es una edad válida.
+
+<!-- pregunta -->
+```quiz
+question: Llega «luis -5». ¿Qué mensaje se muestra?
+options:
+  - El del nombre
+  - El de la edad negativa
+  - Los dos
+answer: 0
+explain: Se revisa en orden, y el primer problema corta el constructor.
+```

@@ -85,6 +85,17 @@ Hay un solo teléfono, visto desde tres tipos distintos. Dentro de `Fotografa`, 
 - La fotógrafa no puede callar la música por error: solo recibe lo que necesita.
 - Mañana puede usar una cámara de verdad, que no toca canciones. Si pidiera un `Telefono`, no podría.
 
+```pip
+idea: El mismo objeto se puede mirar desde varios tipos. Cada quien ve solo la interfaz que recibió.
+question: El animador tiene el mismo teléfono, guardado como Reproductor. ¿Puede sacar una foto?
+options:
+  - Sí, porque es un teléfono
+  - No, eso no compila
+  - Compila, pero falla al ejecutar
+answer: 1
+explain: Su variable es un Reproductor, y ese tipo no tiene fotografiar.
+```
+
 ```uml
 interface Camara
   + fotografiar()
@@ -104,6 +115,10 @@ Reproductor <|.. Telefono
 ## Pocas cosas en cada interfaz
 
 Se podría haber escrito una sola interfaz `Aparato` con los tres métodos. Una cámara de verdad tendría que implementarla completa, y escribir un `tocar` que no hace nada. Cuando una clase se ve obligada a dejar métodos vacíos, la interfaz es demasiado grande y conviene partirla.
+
+```pip
+idea: "Si una clase tiene que dejar métodos vacíos, la interfaz pide demasiado: conviene partirla."
+```
 
 ## Interfaces que extienden interfaces
 

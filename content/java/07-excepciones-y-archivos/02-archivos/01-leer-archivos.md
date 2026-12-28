@@ -53,6 +53,17 @@ Promedio: 4.85
 - Si el archivo no existe, el constructor lanza un `FileNotFoundException`. Es una excepción obligatoria, así que hay que atraparla o declararla con `throws`.
 - `try (...)` es un **try con recursos**: lo que se abre entre los paréntesis se cierra solo al terminar el bloque, haya fallado algo o no. Es la forma recomendada de trabajar con archivos.
 
+```pip
+idea: "Abre el archivo entre los paréntesis del try: así se cierra solo, haya fallado algo o no."
+question: ¿Qué pasa si notas.txt no existe?
+options:
+  - El ciclo no da ninguna vuelta
+  - Se lanza una excepción al abrirlo
+  - Se crea un archivo vacío
+answer: 1
+explain: El constructor lanza FileNotFoundException antes de leer nada.
+```
+
 ## Línea por línea
 
 Un archivo CSV guarda una tabla: una fila por línea, los valores separados por comas y, casi siempre, una primera línea con los nombres de las columnas.
@@ -96,6 +107,17 @@ Total: $28530
 ```
 
 Aquí `main` declara `throws FileNotFoundException` en vez de atraparla: si el archivo no existiera, el programa se detendría con esa excepción. Sirve para programas cortos; en uno de verdad, conviene atraparla y explicar qué pasó.
+
+```pip
+idea: "En un CSV, salta el encabezado y corta cada línea por las comas. Lo que obtienes son textos: conviértelos antes de calcular."
+question: Con la línea «leche,5,990», ¿qué es campos[1]?
+options:
+  - El texto leche
+  - El texto 5
+  - El número 5
+answer: 1
+explain: split entrega siempre textos, y las posiciones parten en 0.
+```
 
 ## Con BufferedReader
 

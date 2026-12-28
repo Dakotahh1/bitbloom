@@ -404,3 +404,13 @@ public class Main {
 
 <!-- explicacion -->
 Muchas superclases aparecen así: no se inventan primero, sino que se descubren cuando dos clases repiten código. Las 50 horas de la revisión quedaron escritas una sola vez, y la carpa la recibió gratis. `usar` es `protected` porque es para las subclases: si fuera público, cualquiera podría sumar horas sin cobrar. En el siguiente tema vas a poder quitar los tres `if` de `Main`.
+
+<!-- pasos -->
+1. Compara las dos clases y marca lo que es idéntico: eso se va a la superclase.
+2. Escríbela con su constructor, que recibe el código.
+3. Las horas son suyas, y cada arriendo las aumenta. Dale un método para eso, que solo usen las subclases.
+4. En cada subclase deja su atributo, su constructor, su cobro y su texto.
+5. La carpa es igual, pero cobra por noches: divide las horas en 24 y redondea hacia arriba.
+
+<!-- ojo -->
+Al arrendar, las tres suman horas de la misma forma. Lo distinto es cuánto cobran.

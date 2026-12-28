@@ -213,3 +213,23 @@ public class Main {
 
 <!-- explicacion -->
 El `toString` de `Figura` llama a `area()` y `perimetro()`, que no existen en `Figura`, y aun así funciona: cuando se ejecuta, el objeto siempre es una figura concreta que sí los tiene. El área del triángulo reutiliza su `perimetro()` para calcular el semiperímetro.
+
+<!-- pasos -->
+1. Cada una es una figura: dilo en la primera línea y pásale su nombre a la superclase.
+2. Guarda lo que llega en el constructor: el radio, los dos lados o los tres.
+3. Escribe el área y el perímetro de cada una. El texto ya está hecho.
+4. Del triángulo conoces los tres lados: con la fórmula de Herón, su área sale de ellos y de la mitad del perímetro.
+
+<!-- ojo -->
+Los nombres van con tilde, porque se muestran tal como los escribas.
+
+<!-- pregunta -->
+```quiz
+question: ¿Qué se muestra con «rectangulo 2 5»?
+options:
+  - "Rectángulo: área 7.00, perímetro 10.00"
+  - "Rectángulo: área 10.00, perímetro 14.00"
+  - "Rectángulo: área 10.00, perímetro 7.00"
+answer: 1
+explain: "El perímetro es el borde completo: 2 + 5 + 2 + 5."
+```

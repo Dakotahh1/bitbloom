@@ -133,3 +133,14 @@ public class Main {
 
 <!-- explicacion -->
 En el segundo ejemplo, el 10 no está, y bastan tres preguntas para saberlo entre diez números. `buscar` devuelve una sola cosa, la posición, y la otra respuesta, los pasos, queda guardada en un atributo que se consulta después con `getPasos`. Como cada búsqueda vuelve `pasos` a 0, la cuenta nunca arrastra pasos de una búsqueda anterior.
+
+<!-- pasos -->
+1. El constructor guarda el arreglo.
+2. Al buscar, parte con todo el arreglo como candidatos y la cuenta de pasos en cero.
+3. Mientras queden candidatos, toma la posición del medio, cuenta el paso y muéstralo.
+4. Si es el que buscas, entrega la posición. Si es menor, sigue a la derecha. Si es mayor, a la izquierda.
+5. Si se acaban los candidatos, entrega menos uno.
+6. El programa elige la última frase según esa respuesta, y pide los pasos.
+
+<!-- ojo -->
+Cuando basta un solo paso, la última línea dice «paso», en singular.

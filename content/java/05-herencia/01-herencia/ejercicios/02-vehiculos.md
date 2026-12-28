@@ -180,3 +180,12 @@ public class Main {
 
 <!-- explicacion -->
 `super.toString()` reutiliza el texto del vehículo, incluidos sus kilómetros, que son privados y `Camion` no podría leer directamente. Si mañana el vehículo muestra también la marca, el camión la mostrará sin cambiar nada.
+
+<!-- pasos -->
+1. Un camión es un vehículo: dilo en la primera línea de su clase.
+2. Agrega un atributo para la carga.
+3. El constructor le pasa la patente a su superclase y guarda la carga.
+4. Para el texto, pide el del vehículo y agrégale la carga.
+
+<!-- ojo -->
+Avanzar y los kilómetros ya funcionan en un camión. No los vuelvas a escribir.

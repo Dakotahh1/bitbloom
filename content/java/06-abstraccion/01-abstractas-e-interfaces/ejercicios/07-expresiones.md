@@ -219,3 +219,24 @@ Operacion <|-- Suma
 Operacion <|-- Resta
 Operacion <|-- Producto
 ```
+
+<!-- pasos -->
+1. La clase abstracta promete dos cosas: un valor y un texto.
+2. El número las responde con lo que guarda.
+3. Las tres operaciones guardan dos expresiones. Lo que hacen igual puede ir en otra clase abstracta entre medio.
+4. Su valor opera los valores de sus partes, y su texto junta los de ambas con el signo al centro.
+5. Al leer, cada número va a la pila. Con un signo, saca dos, arma la operación y ponla de vuelta.
+
+<!-- ojo -->
+Lo primero que sale de la pila es la parte derecha.
+
+<!-- pregunta -->
+```quiz
+question: En «8 2 5 + -», ¿qué se resta?
+options:
+  - Al 8 se le resta la suma de 2 y 5
+  - A la suma de 2 y 5 se le resta el 8
+  - Al 8 se le resta el 2
+answer: 0
+explain: Cuando llega el signo menos, la pila tiene el 8 y, sobre él, la suma.
+```

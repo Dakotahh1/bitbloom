@@ -192,3 +192,25 @@ public class Main {
 
 <!-- explicacion -->
 `posicion` revisa el código entero antes de tocar la matriz, y es el único lugar que sabe convertir un código en índices; `reservar` y `cancelar` la reutilizan. Con un código como `E2`, la fila 4 no existe: si se usara la matriz sin revisar, Java lanzaría un `ArrayIndexOutOfBoundsException`, que señala un error del programa y no debe usarse como forma de validar.
+
+<!-- pasos -->
+1. La sala guarda una matriz de 4 por 6 que dice qué está ocupado.
+2. Escribe un método que convierta el código en fila y columna, o lance el error si no existe.
+3. La fila sale de la letra y la columna, del número menos uno.
+4. Reservar y cancelar lo usan, revisan cómo está el asiento y lo cambian.
+5. El mapa muestra los números arriba, y cada fila con su letra.
+6. El programa atrapa el error y lo muestra.
+
+<!-- ojo -->
+Después de la letra puede venir algo que no es un número, como en Dx.
+
+<!-- pregunta -->
+```quiz
+question: ¿Qué se muestra con «reservar B0»?
+options:
+  - Reservado B0
+  - "Error: B0 ya está reservado"
+  - "Error: B0 no existe"
+answer: 2
+explain: Los asientos van del 1 al 6.
+```

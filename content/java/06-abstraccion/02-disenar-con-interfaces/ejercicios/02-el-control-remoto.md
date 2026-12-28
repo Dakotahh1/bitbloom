@@ -251,3 +251,13 @@ public class Main {
 
 <!-- explicacion -->
 `Control` está completo sin nombrar ninguna clase de aparato, y `Main` lo aprovecha para conectar un timbre que ni siquiera tiene clase propia. Que una lambda sirva depende de que la interfaz tenga un solo método. El `Control` y los aparatos usan el mismo nombre, `apretar`, pero son métodos distintos: el primero busca el aparato y le pasa el encargo.
+
+<!-- pasos -->
+1. La interfaz tiene un solo método, que responde con un texto.
+2. El control guarda los aparatos en un mapa, con el número del botón como clave.
+3. Al apretar, busca el aparato. Si no hay, el botón está libre. Si hay, entrega lo que él responda.
+4. La ampolleta cambia de estado y después dice cómo quedó.
+5. El ventilador sube una velocidad y, después de la 3, vuelve a cero.
+
+<!-- ojo -->
+Conectar no muestra nada, y puede reemplazar a un aparato que ya estaba.

@@ -137,6 +137,17 @@ Sur off
 
 `Fiesta` no nombra ninguna marca. Cuando llegue una tercera, se escribe un adaptador y se cambia el `new` de `Main`. Nada más se toca.
 
+```pip
+idea: Parte por lo que necesita quien usa los objetos. Eso es la interfaz, y las clases se ajustan a ella.
+question: Fiesta recibe un Parlante. ¿Cuál de estos objetos se le puede entregar?
+options:
+  - new AltavozSur()
+  - new AdaptadorSur()
+  - Cualquiera de los dos
+answer: 1
+explain: AltavozSur sabe tocar música, pero no implementa Parlante.
+```
+
 ```uml
 class Fiesta
 
@@ -170,6 +181,10 @@ En el dibujo se ve que `Fiesta` solo apunta a la interfaz. Eso es **programar co
 - Solo lo que usa el programa. El parlante Sur quizás tenga luces, pero si `Fiesta` no las pide, no van.
 - Nombres del problema, no de una marca. `tocar` sirve para cualquiera; `play80` no.
 - Los detalles que solo tiene uno, como el volumen, se resuelven dentro del adaptador.
+
+```pip
+idea: "Un adaptador es un traductor: por fuera cumple la interfaz, y por dentro le habla a la clase ajena con sus propias palabras."
+```
 
 ```quiz
 question: "¿Qué relación tiene un adaptador con la clase ajena que adapta?"

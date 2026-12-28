@@ -81,6 +81,17 @@ Total: $3100000
 
 El ciclo trata a todos como `Empleado` y llama a `sueldo()` sin preguntar qué son. Cada objeto responde con el método de su propia clase: eso es el **polimorfismo**, "muchas formas".
 
+```pip
+idea: Tratas a todos como su superclase, y cada objeto responde a su manera. Por eso el ciclo no pregunta qué es cada uno.
+question: Agregas una clase Vendedor que extiende a Empleado. ¿Qué cambia en el ciclo?
+options:
+  - Hay que agregar un if
+  - Nada
+  - Hay que hacer otro ciclo
+answer: 1
+explain: El ciclo pide el sueldo, y un vendedor sabe responder.
+```
+
 La ventaja aparece cuando el programa crece: si mañana agregas `Vendedor extends Empleado`, el ciclo de la planilla sigue igual, sin un `if` nuevo.
 
 ## Dos que deciden: el compilador y el objeto
@@ -91,6 +102,17 @@ En `Empleado e = new Gerente(...)` hay dos tipos, el de la variable y el del obj
 - Al **ejecutar**, Java mira el objeto. Busca `sueldo` en su clase, `Gerente`, y si no estuviera seguiría subiendo por la jerarquía hasta encontrarlo.
 
 Lo mismo pasa dentro de los métodos heredados. `toString` está escrito en `Empleado` y llama a `sueldo()`. Para Ana, esa llamada usa la versión de `Gerente`, porque el objeto que está respondiendo es un gerente. Así, una superclase puede escribir un procedimiento completo y dejar que cada subclase cambie solo un paso.
+
+```pip
+idea: El tipo de la variable decide qué puedes llamar. El objeto decide qué versión responde.
+question: Gerente tiene getBono() y Empleado no. Con Empleado e = new Gerente(...), ¿qué pasa con e.getBono()?
+options:
+  - Entrega el bono
+  - No compila
+  - Entrega 0
+answer: 1
+explain: El compilador mira la variable, y en Empleado ese método no existe.
+```
 
 ## Dónde aparece
 

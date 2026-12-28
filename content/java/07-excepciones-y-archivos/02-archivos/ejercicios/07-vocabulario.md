@@ -218,3 +218,24 @@ public class Main {
 
 <!-- explicacion -->
 Las palabras se arman letra a letra y se cierran al encontrar cualquier otra cosa; el espacio que se agrega al final de cada línea cierra la última palabra. `contar` es privado porque es un paso interno: desde afuera, el vocabulario solo recibe líneas. La lista sale del `TreeMap` en orden alfabético, y como `sort` es estable, al ordenar solo por frecuencia los empates conservan ese orden. Escribir el comparador completo, con el desempate por nombre, también es correcto y más explícito.
+
+<!-- pasos -->
+1. Guarda cada palabra con su cantidad en un mapa ordenado y, aparte, el total y la más larga.
+2. Recorre la línea carácter por carácter. Si es una letra, agrégala a la palabra que estás armando.
+3. Si no lo es y ya hay una palabra armada, cuéntala y empieza otra.
+4. Para las más frecuentes, copia las palabras en una lista y ordénalas por cantidad, de mayor a menor.
+5. Entrega las primeras que te pidan, o todas si no alcanzan.
+
+<!-- ojo -->
+La última palabra de una línea también cuenta, aunque después no venga nada.
+
+<!-- pregunta -->
+```quiz
+question: ¿Cuántas palabras distintas hay en «¡Hola, hola! ¿Qué tal?»
+options:
+  - "2"
+  - "3"
+  - "4"
+answer: 1
+explain: Hola y hola son la misma, porque las mayúsculas cuentan como minúsculas.
+```

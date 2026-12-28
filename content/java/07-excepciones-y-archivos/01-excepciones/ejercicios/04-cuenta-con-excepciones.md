@@ -159,3 +159,24 @@ public class Main {
 
 <!-- explicacion -->
 `girar` revisa todo antes de tocar el saldo, así que una operación rechazada no deja la cuenta a medias. `SaldoInsuficienteException` es obligatoria, porque extiende `Exception`: el compilador exige el `throws` en `girar` y el `catch` en `main`. `IllegalArgumentException`, en cambio, es de `RuntimeException`, y se atrapa porque aquí conviene, no porque el compilador lo pida.
+
+<!-- pasos -->
+1. La excepción propia recibe cuánto falta, lo guarda y arma su mensaje.
+2. Depositar revisa el monto y después suma.
+3. Girar revisa primero el monto y después el saldo. Si no alcanza, lanza la tuya con la diferencia.
+4. En el programa, cada orden va en un try con un catch por cada tipo de problema.
+5. Cada rechazo suma uno a la cuenta final.
+
+<!-- ojo -->
+Los dos rechazos se muestran con frases distintas: «Error» y «No se pudo girar».
+
+<!-- pregunta -->
+```quiz
+question: El saldo es 3000 y piden girar 0. ¿Qué se muestra?
+options:
+  - "Giro de $0. Saldo: $3000"
+  - "Error: monto inválido: 0"
+  - "No se pudo girar $0: faltan $0"
+answer: 1
+explain: El monto tiene que ser positivo, y cero no lo es.
+```

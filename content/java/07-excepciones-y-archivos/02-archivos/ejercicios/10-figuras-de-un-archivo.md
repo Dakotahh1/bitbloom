@@ -330,3 +330,25 @@ public class Main {
 
 <!-- explicacion -->
 `crear` es una fábrica: recibe texto y entrega una `Figura`, sin que `main` sepa cuál. Todas las revisiones están en ella, y cada una lanza su propio mensaje; `numero` traduce el `NumberFormatException` en una `FiguraException`. Después de eso, el polimorfismo hace el resto: ordenar por área, mostrar y escribir funcionan igual para las tres figuras.
+
+<!-- pasos -->
+1. Escribe la clase abstracta con su texto, y las tres figuras con su área y su perímetro.
+2. Un método recibe la línea, la corta en partes y revisa los cinco problemas en orden.
+3. Cuántas medidas van depende de la figura: una, dos o tres.
+4. Convierte cada medida. Si no es un número, lanza tu excepción.
+5. Si nada falla, crea la figura que corresponde.
+6. El programa junta las válidas, las ordena por área y las escribe en la pantalla y en el archivo.
+
+<!-- ojo -->
+El número de línea cuenta todas, también las que están buenas.
+
+<!-- pregunta -->
+```quiz
+question: ¿Qué motivo se muestra para «circulo x 3»?
+options:
+  - '"x" no es un número'
+  - circulo necesita 1 medida
+  - las medidas deben ser positivas
+answer: 1
+explain: La cantidad de medidas se revisa antes que los números.
+```

@@ -1,0 +1,136 @@
+- question: ¿Qué es el polimorfismo?
+  also:
+    - para qué sirve el polimorfismo
+    - una lista con objetos de distintas clases
+    - cada objeto responde a su manera
+  lesson: polimorfismo
+  answer: |
+    Es que varios objetos respondan al mismo método, cada uno a su manera. Una lista de `Empleado` puede tener gerentes y practicantes, y `e.sueldo()` usa la versión de cada uno.
+
+    Por eso el ciclo no necesita preguntar qué es cada objeto, y sigue igual si mañana agregas otra clase.
+- question: ¿Qué es sobrescribir un método?
+  also:
+    - cambiar un método heredado
+    - qué es la sobrescritura
+    - escribir otra versión del método del padre
+  lesson: polimorfismo#sobrecarga-y-sobrescritura
+  answer: |
+    Es escribir en la subclase tu propia versión de un método que ya tiene la superclase, con la misma firma:
+
+    ```java
+    @Override
+    public int sueldo() {
+        return super.sueldo() + bono;
+    }
+    ```
+
+    Los objetos de la subclase usan esta versión, aunque los tengas en una variable de la superclase.
+- question: ¿Qué diferencia hay entre sobrecarga y sobrescritura?
+  also:
+    - sobrecargar o sobrescribir
+    - mismo nombre con otros parámetros o con los mismos
+  lesson: polimorfismo#sobrecarga-y-sobrescritura
+  answer: |
+    - **Sobrecarga**: varios métodos con el mismo nombre y **distintos** parámetros. Se elige al compilar, por los argumentos.
+    - **Sobrescritura**: una subclase reemplaza un método de su superclase, con los **mismos** parámetros. Se elige al ejecutar, por la clase del objeto.
+- question: ¿Qué método se ejecuta si la variable es de la superclase?
+  also:
+    - Empleado e = new Gerente()
+    - qué versión del método se usa
+    - la variable es de un tipo y el objeto de otro
+  lesson: polimorfismo#dos-que-deciden-el-compilador-y-el-objeto
+  answer: |
+    El del **objeto**. El tipo de la variable solo decide qué métodos te deja llamar el compilador.
+
+    ```java
+    Empleado e = new Gerente("Ana", 1500000, 400000);
+    e.sueldo();    // la versión de Gerente
+    ```
+- question: ¿Por qué no puedo llamar a un método propio de la subclase?
+  also:
+    - el método existe en la subclase pero no compila
+    - no existe el método en la superclase
+    - usar un método que solo tiene la subclase
+  lesson: instanceof-y-casting
+  answer: |
+    Porque el compilador mira el tipo de la variable, y en `Empleado` ese método no existe. Pregunta qué es el objeto y conviértelo:
+
+    ```java
+    if (e instanceof Gerente) {
+        Gerente g = (Gerente) e;
+        System.out.println(g.getBono());
+    }
+    ```
+- question: ¿Qué hace instanceof?
+  also:
+    - saber de qué clase es un objeto
+    - preguntar si un objeto es de una clase
+  lesson: instanceof-y-casting#preguntar-instanceof
+  answer: |
+    Responde si un objeto es de esa clase, o de una que la extiende: `e instanceof Gerente`.
+
+    Con `null` responde siempre `false`, así que también te protege de un `NullPointerException`.
+- question: ¿Por qué no puedo guardar un Empleado en una variable Gerente?
+  also:
+    - Empleado cannot be converted to Gerente
+    - un objeto de la superclase en una variable de la subclase
+    - un Empleado no se puede usar donde se espera un Gerente
+  lesson: polimorfismo#donde-aparece
+  answer: |
+    Porque un empleado cualquiera no siempre es un gerente. Al revés sí funciona, y sin cast: todo gerente es un empleado.
+
+    Si sabes que ese objeto es un gerente, dilo con un cast: `Gerente g = (Gerente) e;`.
+- question: ¿Cuándo no conviene usar instanceof?
+  also:
+    - muchos if con instanceof
+    - un if por cada subclase
+  lesson: instanceof-y-casting#cuando-no-usarlo
+  answer: |
+    Cuando lo usas para decidir qué calcular según la clase: cada clase nueva te obliga a agregar otro `if`.
+
+    Escribe un método que cada subclase sobrescriba, y llama siempre al mismo. Deja `instanceof` para lo que de verdad es de una sola clase.
+- question: ¿Cómo comparo dos objetos por su contenido?
+  also:
+    - cómo se escribe equals
+    - contains no encuentra mi objeto
+    - dos objetos con los mismos datos dan false
+  lesson: equals-y-hashcode
+  answer: |
+    Sobrescribe `equals`, porque el heredado compara igual que `==`:
+
+    ```java
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof Butaca)) {
+            return false;
+        }
+        Butaca otra = (Butaca) o;
+        return fila == otra.fila && numero == otra.numero;
+    }
+    ```
+
+    Y escribe también `hashCode`, con los mismos atributos.
+- question: ¿Para qué sirve hashCode?
+  also:
+    - un HashSet con objetos repetidos
+    - por qué hashCode va junto con equals
+    - cómo se usa Objects.hash
+  lesson: equals-y-hashcode#por-que-va-siempre-con-hashcode
+  answer: |
+    Entrega un número que `HashSet` y `HashMap` usan para elegir dónde guardar cada objeto. Dos objetos iguales deben tener el mismo, o se buscan en lugares distintos.
+
+    ```java
+    @Override
+    public int hashCode() {
+        return Objects.hash(fila, numero);
+    }
+    ```
+- question: ¿Por qué equals recibe un Object?
+  also:
+    - equals con un parámetro de mi clase
+    - las colecciones no usan mi equals
+  lesson: equals-y-hashcode
+  answer: |
+    Porque así está declarado en la clase `Object`. Si escribes `equals(Butaca otra)`, creas otro método distinto, una sobrecarga, y las colecciones siguen usando el heredado.
+
+    Con `@Override` el compilador te avisa del descuido.

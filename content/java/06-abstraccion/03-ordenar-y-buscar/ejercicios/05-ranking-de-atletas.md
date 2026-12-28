@@ -116,3 +116,23 @@ public class Main {
 
 <!-- explicacion -->
 El atleta guarda su tiempo de dos formas: el texto, para mostrarlo tal como llegó, y los segundos, para compararlo. Comparar los textos no sirve: `"10:00"` quedaría antes que `"9:59"`. El lugar solo cambia cuando el tiempo cambia, y entonces salta a la posición real en la lista.
+
+<!-- pasos -->
+1. El atleta guarda su nombre, el tiempo como vino y el mismo tiempo en segundos.
+2. Lee todos y ordénalos por segundos y, si empatan, por nombre.
+3. Recorre la lista ya ordenada llevando el lugar actual.
+4. Si el tiempo cambió respecto del anterior, el lugar pasa a ser su posición contada desde 1. Si es igual, no cambia.
+
+<!-- ojo -->
+El tiempo se muestra como vino, pero se compara en segundos: 9:59 es más rápido que 10:00.
+
+<!-- pregunta -->
+```quiz
+question: Tres atletas comparten el lugar 2. ¿Qué lugar tiene el siguiente?
+options:
+  - "3"
+  - "4"
+  - "5"
+answer: 2
+explain: Los tres ocupan los lugares 2, 3 y 4, así que el siguiente es el 5.
+```

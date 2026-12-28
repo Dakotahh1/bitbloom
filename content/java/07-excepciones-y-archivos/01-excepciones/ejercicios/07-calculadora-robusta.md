@@ -148,3 +148,24 @@ public class Main {
 
 <!-- explicacion -->
 Cada problema tiene un único lugar donde se detecta, y todos salen por la misma puerta: una `ExpresionException` con su mensaje. `main` queda simple, porque solo distingue entre "funcionó" y "falló". La solución recibe las partes ya separadas para poder mostrar la línea limpia, sin los espacios repetidos; también podrías pasarle el texto completo a `evaluar`. El orden de las revisiones decide qué error se informa cuando hay varios: en `7 * x` los dos números se convierten antes de mirar el operador.
+
+<!-- pasos -->
+1. Escribe un método que convierta una parte en número, o lance tu excepción con su mensaje.
+2. Al evaluar, revisa en orden: que sean tres partes, el número izquierdo, el derecho y el operador.
+3. La división por cero se revisa recién al dividir.
+4. Corta cada línea por uno o más espacios, sin contar los de las orillas.
+5. Intenta evaluarla: muestra el resultado o el error, y lleva las dos cuentas.
+
+<!-- ojo -->
+La expresión correcta se muestra con un solo espacio entre sus partes, aunque haya llegado con más.
+
+<!-- pregunta -->
+```quiz
+question: ¿Qué error da «x ^ 0»?
+options:
+  - '"x" no es un número'
+  - "operador desconocido: ^"
+  - división por cero
+answer: 0
+explain: Los números se revisan antes que el operador.
+```

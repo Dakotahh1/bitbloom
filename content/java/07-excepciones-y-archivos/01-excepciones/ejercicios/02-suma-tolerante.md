@@ -73,3 +73,23 @@ public class Main {
 
 <!-- explicacion -->
 `hasNext()` pregunta si queda cualquier dato, sea o no un número. Si `nextInt` falla, no consume el dato, así que el `next()` del `catch` es indispensable: sin él, el ciclo volvería a tropezar con el mismo dato para siempre. Otra forma de resolverlo, sin excepciones, es preguntar antes con `hasNextInt()`.
+
+<!-- pasos -->
+1. Repite mientras quede algún dato, sea entero o no.
+2. Intenta leer un entero y sumarlo.
+3. Si falla, saca el dato como texto, muéstralo y cuéntalo.
+4. Al final muestra la suma y los ignorados.
+
+<!-- ojo -->
+El dato que falló sigue esperando en la entrada hasta que alguien lo saque.
+
+<!-- pregunta -->
+```quiz
+question: Llega el dato 3.5. ¿Qué pasa con él?
+options:
+  - Se suma como 3
+  - Se ignora
+  - Se suma como 3.5
+answer: 1
+explain: No es un entero, así que nextInt lanza la excepción.
+```

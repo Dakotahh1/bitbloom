@@ -263,3 +263,13 @@ public class Main {
 
 <!-- explicacion -->
 Las tres ideas del módulo trabajan juntas: el enum guarda las tarifas, la clase abstracta escribe lo común y deja `costo()` pendiente, y cada subclase lo completa reutilizando `costoNormal()`. Cada envío entra a la lista en su lugar: se avanza mientras el de la lista vaya antes que el nuevo, y ahí se inserta. `vaAntes` compara costos llamando a un método abstracto, sin saber qué tipo de envío es cada uno. Comparar zonas con `==` es seguro porque cada valor de un enum existe una sola vez.
+
+<!-- pasos -->
+1. El enum guarda la tarifa base de cada zona.
+2. El envío guarda sus tres datos, calcula el costo normal y deja abstractos el costo y el tipo.
+3. Cada subclase escribe los suyos a partir del costo normal.
+4. Cada envío nuevo entra a la lista en su lugar: avanza mientras los que hay sean más caros o, si cuestan igual, tengan un código menor.
+5. Para los totales, recorre los valores del enum y suma los envíos de esa zona.
+
+<!-- ojo -->
+Las tres zonas se muestran siempre, aunque no tengan envíos.

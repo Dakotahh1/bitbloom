@@ -143,3 +143,14 @@ public class Main {
 
 <!-- explicacion -->
 Ordenar por inicio es la clave: después, cada intervalo solo puede cruzarse con el que se está armando, nunca con uno anterior. En el segundo ejemplo, `[2, 3]` cae entero dentro de `[1, 4]`, y por eso el fin se extiende con el máximo y no con el fin del nuevo. Al terminar el ciclo queda un intervalo actual pendiente, que se agrega afuera.
+
+<!-- pasos -->
+1. El intervalo guarda inicio y fin, sabe su largo y puede extenderse.
+2. Lee todos y ordénalos por inicio.
+3. Parte con el primero como actual, y mira los demás en orden.
+4. Si el siguiente empieza antes de que termine el actual, o justo ahí, extiende el actual. Si no, guárdalo y sigue con el nuevo.
+5. Al terminar, guarda también el último.
+6. Muestra los que quedaron y suma sus largos.
+
+<!-- ojo -->
+Un intervalo puede estar completo dentro de otro, y al unirlos el fin no puede retroceder.

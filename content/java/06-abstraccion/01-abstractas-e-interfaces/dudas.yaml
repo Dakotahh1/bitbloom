@@ -1,0 +1,210 @@
+- question: ¿Qué es una clase abstracta?
+  also:
+    - para qué sirve abstract
+    - una clase que no se puede crear con new
+    - is abstract; cannot be instantiated
+    - no se pueden crear objetos de una clase
+  lesson: abstractas
+  answer: |
+    Es una clase que representa una idea general y está incompleta, así que no se puede crear con `new`. Existen círculos y rectángulos, pero no «una figura» a secas.
+
+    Puede tener atributos, constructor y métodos completos, que las subclases heredan, y métodos abstractos, que cada una tiene que escribir.
+- question: ¿Qué es un método abstracto?
+  also:
+    - un método sin cuerpo
+    - un método que termina en punto y coma
+  lesson: abstractas
+  answer: |
+    Es un método que se declara y no se escribe:
+
+    ```java
+    public abstract double area();
+    ```
+
+    Dice que toda figura tiene un área, pero no cómo se calcula. Cada subclase concreta tiene que escribirlo, y la clase que lo declara también debe ser `abstract`.
+- question: ¿Por qué me pide implementar un método?
+  also:
+    - is not abstract and does not override abstract method
+    - debe implementar el método de la interfaz
+    - me falta un método de la superclase
+  lesson: abstractas
+  answer: |
+    Porque la clase prometió tenerlo y no lo escribió. Pasa con los métodos abstractos de su superclase y con los de una interfaz.
+
+    Escríbelo con el mismo nombre, los mismos parámetros y el mismo tipo de retorno. Con `@Override` el compilador revisa que calce.
+- question: ¿Qué es una interfaz?
+  also:
+    - para qué sirve una interfaz
+    - qué es implements
+    - un contrato con los métodos que debe tener una clase
+  lesson: interfaces
+  answer: |
+    Es un contrato: una lista de métodos que una clase promete tener. La clase lo firma con `implements`:
+
+    ```java
+    interface Pagable {
+        int monto();
+    }
+
+    class Multa implements Pagable { ... }
+    ```
+
+    Después puedes tratar igual a todo lo que se pueda pagar, aunque sean clases que no se parecen en nada más.
+- question: ¿Cuándo uso una clase abstracta y cuándo una interfaz?
+  also:
+    - diferencia entre clase abstracta e interfaz
+    - abstract class o interface
+  lesson: interfaces#clase-abstracta-o-interfaz
+  answer: |
+    - **Clase abstracta**: cuando son un tipo de lo mismo y comparten atributos o código. Un círculo es una figura.
+    - **Interfaz**: cuando solo comparten lo que saben hacer. Una multa se puede pagar.
+
+    Se hereda de una sola clase, pero se implementan varias interfaces. Si dudas, empieza por la interfaz.
+- question: ¿Una clase puede implementar varias interfaces?
+  also:
+    - extends y implements juntos
+    - qué va primero, extends o implements
+  lesson: interfaces#varias-interfaces
+  answer: |
+    Sí, separadas por comas, y además puede extender a una clase. El `extends` va primero:
+
+    ```java
+    class Cancion extends Archivo implements Reproducible, Descargable
+    ```
+- question: ¿Qué es un método default?
+  also:
+    - un método con cuerpo en una interfaz
+    - para qué sirve default en una interfaz
+  lesson: interfaces
+  answer: |
+    Es un método de una interfaz que sí tiene cuerpo. Lo reciben las clases que no lo escriben, y la que quiera otra cosa lo sobrescribe.
+
+    ```java
+    default String detalle() {
+        return "Pagar $" + monto();
+    }
+    ```
+- question: ¿Qué es una lambda?
+  also:
+    - qué significa la flecha -> en Java
+    - una función sin nombre
+    - qué es una interfaz funcional
+  lesson: interfaces#lambdas
+  answer: |
+    Es una forma corta de implementar una interfaz con **un solo método**. A la izquierda de la flecha van los parámetros, y a la derecha lo que entrega:
+
+    ```java
+    Operacion suma = (a, b) -> a + b;
+    System.out.println(suma.aplicar(3, 4));
+    ```
+
+    Java deduce los tipos a partir de la interfaz.
+- question: ¿Por qué el método de la interfaz tiene que ser public?
+  also:
+    - attempting to assign weaker access privileges; was public
+    - no puedo implementar el método sin public
+  lesson: interfaces
+  answer: |
+    Porque los métodos de una interfaz son públicos aunque no lo digan, y al escribirlos no puedes darles menos acceso:
+
+    ```java
+    @Override
+    public int monto() {
+        return valor;
+    }
+    ```
+- question: ¿Cómo se dibuja una interfaz?
+  also:
+    - interfaz en UML
+    - flecha punteada con un triángulo
+    - clase abstracta en un diagrama
+  lesson: interfaces#en-un-diagrama
+  answer: |
+    Con `«interfaz»` sobre su nombre. Las clases que la implementan llegan a ella con una línea **punteada** y un triángulo hueco.
+
+    A una clase abstracta se llega con la línea continua de siempre, y su nombre y sus métodos pendientes van en cursiva.
+- question: ¿Qué es un enum?
+  also:
+    - para qué sirve un enum
+    - una lista cerrada de valores
+    - cuándo uso un enum en vez de un String
+  lesson: enum
+  answer: |
+    Es un tipo que solo puede tomar unos pocos valores que tú defines:
+
+    ```java
+    enum Estado {
+        PENDIENTE, PAGADO, ENVIADO
+    }
+    ```
+
+    Con un texto, `"pagdo"` pasa sin que nadie avise. Con un enum, `Estado.PAGDO` no compila. Los valores se comparan con `==`.
+- question: ¿Cómo convierto un texto en un valor del enum?
+  also:
+    - para qué sirve valueOf
+    - "IllegalArgumentException: No enum constant"
+    - pasar un String a enum
+  lesson: enum
+  answer: |
+    Con `valueOf`, que busca el valor que se llama exactamente así:
+
+    ```java
+    Dia d = Dia.valueOf(texto.toUpperCase());
+    ```
+
+    Distingue mayúsculas, y si no hay ninguno con ese nombre el programa se detiene con un `IllegalArgumentException`.
+- question: ¿Cómo recorro los valores de un enum?
+  also:
+    - para qué sirve values
+    - la posición de un valor del enum
+    - qué entrega ordinal
+  lesson: enum
+  answer: |
+    Con `values()`, que entrega un arreglo con todos, en el orden en que los escribiste:
+
+    ```java
+    for (Dia d : Dia.values()) {
+        System.out.println(d.ordinal() + " " + d);
+    }
+    ```
+
+    `ordinal()` es la posición, desde 0. Sirve para usar el valor como índice de un arreglo.
+- question: ¿Cómo le agrego datos a un enum?
+  also:
+    - un enum con atributos
+    - el constructor de un enum
+  lesson: enum#un-enum-con-datos
+  answer: |
+    Pon los datos entre paréntesis en cada valor, y escribe el atributo y el constructor:
+
+    ```java
+    enum Tamano {
+        CHICO(250), GRANDE(470);
+
+        private final int mililitros;
+
+        Tamano(int mililitros) {
+            this.mililitros = mililitros;
+        }
+    }
+    ```
+
+    La lista termina en punto y coma, y el constructor no lleva `public`.
+- question: ¿Cómo uso un enum en un switch?
+  also:
+    - case con un valor de un enum
+    - an enum switch case label must be the unqualified name
+  lesson: enum#enum-en-un-switch
+  answer: |
+    Dentro del `switch`, cada caso va solo con el nombre del valor:
+
+    ```java
+    switch (estado) {
+        case PAGADO:
+            return "Preparando el envío";
+        default:
+            return "En camino";
+    }
+    ```
+
+    Se escribe `case PAGADO`, y no `case Estado.PAGADO`.

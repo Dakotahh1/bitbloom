@@ -195,3 +195,13 @@ public class Main {
 
 <!-- explicacion -->
 Cada regla vive en la clase que la tiene: el guerrero cambia cómo **recibe** y el mago cambia cómo **golpea**. `atacar` está escrito una vez y combina las dos sin saber quién es quién. Intercambiar las variables `atacante` y `defensor` en cada vuelta deja el ciclo en tres líneas. Al terminar el ciclo, el que tiene vida es el ganador.
+
+<!-- pasos -->
+1. El personaje recibe daño sin bajar de cero, y responde cuánto recibió de verdad.
+2. Atacar pide su propia fuerza, se la da al otro y muestra lo que pasó.
+3. El guerrero cambia solo cómo recibe: resta su armadura, con un mínimo de uno, y el resto lo hace su superclase.
+4. El mago cambia solo su fuerza: cuenta sus ataques y cada tres la duplica.
+5. En el programa, los dos se turnan hasta que uno quede sin vida.
+
+<!-- ojo -->
+El daño que se muestra es el que se recibió, con la armadura ya descontada.

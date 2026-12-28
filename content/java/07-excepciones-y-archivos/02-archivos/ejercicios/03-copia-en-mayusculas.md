@@ -158,3 +158,23 @@ public class Main {
 
 <!-- explicacion -->
 Separar la lectura de la escritura permite usar la clase de otras formas: cargar un archivo y guardarlo dos veces, o guardar sin haber cargado nada. Cada `try` con recursos cierra su archivo al terminar, y ese cierre es el que termina de escribir `salida.txt`. `toUpperCase()` también convierte las letras con tilde y la ñ.
+
+<!-- pasos -->
+1. Al cargar, abre el archivo y guarda cada línea en la lista.
+2. Al guardar, abre el archivo nuevo, también en un try con recursos.
+3. Recorre la lista y escribe el número, un punto, un espacio y la línea en mayúsculas.
+4. La cantidad es el tamaño de la lista.
+
+<!-- ojo -->
+Los números de línea parten en 1, y las posiciones de la lista, en 0.
+
+<!-- pregunta -->
+```quiz
+question: La segunda línea de entrada.txt está vacía. ¿Qué queda en salida.txt?
+options:
+  - Se salta, y la siguiente lleva el 2
+  - Una línea con «2.» y nada más
+  - Una línea en blanco sin número
+answer: 1
+explain: Cada línea se copia con su número, tenga texto o no.
+```

@@ -141,3 +141,24 @@ public class Main {
 
 <!-- explicacion -->
 `hablar` está escrito una sola vez, en `Animal`, y llama a `sonido()`, que cada subclase reemplaza. Las subclases solo dicen lo que tienen de distinto. El único lugar donde importa el tipo es al crear cada animal; después, el ciclo los trata a todos igual.
+
+<!-- pasos -->
+1. Animal guarda el nombre y tiene los dos métodos. Su sonido son los tres puntos.
+2. Hablar arma la frase con el nombre y lo que responde el sonido.
+3. Cada subclase le pasa el nombre a su superclase y sobrescribe solo el sonido.
+4. Al leer, crea el objeto según el tipo y guárdalo en la lista.
+5. Al final recorre la lista y haz hablar a cada uno, sin preguntar qué es.
+
+<!-- ojo -->
+Un tipo que no conoces también se guarda, como un animal común.
+
+<!-- pregunta -->
+```quiz
+question: Según el diagrama, ¿en qué clases se escribe el método hablar?
+options:
+  - En las cuatro
+  - Solo en Animal
+  - En Perro, Gato y Vaca
+answer: 1
+explain: Las otras lo heredan y cambian solo el sonido.
+```

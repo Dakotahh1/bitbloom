@@ -166,3 +166,13 @@ public class Main {
 
 <!-- explicacion -->
 El `main` pide la mediana antes que la vuelta del mejor tiempo. Si `mediana` ordenara `tiempos` directamente, `indexOf` buscaría en la lista ya ordenada y diría que el mejor tiempo está en la vuelta 1. Ordenar una copia deja intacto el orden de la carrera. `Collections.min` y `Collections.max` recorren la lista una vez sin cambiarla. Además, `mejor()` se reutiliza dentro de `vueltaDelMejor()`: un método puede llamar a otro del mismo objeto.
+
+<!-- pasos -->
+1. Registrar agrega el tiempo, y la cantidad es el tamaño de la lista.
+2. El mejor y el peor son el mínimo y el máximo de la lista.
+3. La vuelta del mejor es la posición donde aparece por primera vez, contada desde 1.
+4. Para la mediana, copia la lista y ordena la copia.
+5. Con cantidad impar entrega el del medio. Con cantidad par, el promedio de los dos del medio.
+
+<!-- ojo -->
+El promedio de los dos del medio puede tener decimales.

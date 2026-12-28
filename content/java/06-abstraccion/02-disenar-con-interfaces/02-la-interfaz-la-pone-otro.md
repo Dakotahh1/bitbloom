@@ -85,6 +85,17 @@ ENCUENTRAN UNA BALLENA EN LA B...
 - La interfaz es una **condición** que `Canal` les pone a los demás: si quieres recibir titulares, ten un método `avisar`. Un teléfono y un contador no se parecen en nada más.
 - Como `Suscriptor` tiene un solo método, también se puede entregar una lambda.
 
+```pip
+idea: "A veces la interfaz la escribe quien va a usar los objetos: es la condición que les pone a los que lleguen después."
+question: Quieres que los titulares se guarden en una lista. ¿Qué escribes?
+options:
+  - Un if dentro de Canal
+  - Una clase que implemente Suscriptor
+  - Otro Canal
+answer: 1
+explain: "Canal no cambia: basta con suscribir un objeto que sepa recibir avisos."
+```
+
 ## Constantes en una interfaz
 
 Una interfaz no tiene atributos de cada objeto, pero sí puede tener constantes. `int LARGO_MAXIMO = 30;` es `public static final` sin escribirlo, y se usa con el nombre de la interfaz: `Suscriptor.LARGO_MAXIMO`. Las clases que la implementan pueden escribir solo `LARGO_MAXIMO`.
@@ -101,6 +112,10 @@ Una clase o interfaz que está arriba de otras puede aparecer de dos maneras:
 | Ejemplo | `Equipo`, de `Bicicleta` y `Kayak` | `Suscriptor`, de `Canal` |
 
 Si además de pedir un método hay código que todos van a repetir, se puede tener las dos cosas: la interfaz con el contrato y una clase abstracta que la implementa a medias, para quien quiera partir desde ahí.
+
+```pip
+idea: Al sacar lo común de clases que ya existen suele salir una clase abstracta. Al pedirles algo a clases que no conoces, una interfaz.
+```
 
 ```quiz
 question: "¿Quién debería escribir la interfaz Suscriptor?"

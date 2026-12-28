@@ -47,6 +47,17 @@ Escribí 3 aprobados
 - Un try con recursos puede abrir varias cosas, separadas por punto y coma. Al terminar, las cierra todas.
 - Debajo de la salida, Bitbloom muestra los archivos que el programa creó o cambió. Ahí puedes ver `aprobados.txt`.
 
+```pip
+idea: "new PrintWriter(nombre) parte de un archivo vacío: lo que había antes se pierde."
+question: Un programa escribe 3 líneas en a.txt con new PrintWriter("a.txt"). Lo ejecutas dos veces. ¿Cuántas líneas quedan?
+options:
+  - "3"
+  - "6"
+  - Ninguna
+answer: 0
+explain: La segunda vez lo reemplaza por uno nuevo.
+```
+
 ## Cerrar importa
 
 Para no escribir en el disco letra por letra, el `PrintWriter` junta lo que le das en la memoria y lo manda al archivo por bloques. Al cerrarlo, manda lo que quedaba. Si nunca se cierra, el archivo puede quedar incompleto, o vacío:
@@ -69,6 +80,10 @@ Terminé sin cerrar
 ```
 
 `olvido.txt` queda vacío. Con un try con recursos esto no pasa, porque el cierre ocurre solo. Si no lo usas, llama a `close()` cuando termines de escribir.
+
+```pip
+idea: Lo que escribes espera en la memoria hasta que cierras el archivo. Con un try con recursos, el cierre ocurre solo.
+```
 
 ## Agregar al final
 
