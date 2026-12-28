@@ -4,7 +4,7 @@
   import { fly, scale } from 'svelte/transition';
   import Button from '$lib/components/Button.svelte';
   import Icon from '$lib/components/Icon.svelte';
-  import HelpCard from './help/HelpCard.svelte';
+  import type HelpCard from './help/HelpCard.svelte';
   import { canHelp, closeHelp, currentBench, help, openHelp } from './help/help.svelte';
   import Pip from './Pip.svelte';
   import {
@@ -13,6 +13,7 @@
     explainCurrentSection,
     giveTip,
     hideBubble,
+    say,
     sayJoke,
     sayMotivation,
     sayTip,
@@ -85,7 +86,27 @@
   });
 
   // ---- Pip helping: almost twice its size, next to its card ----
-  const helping = $derived(!!help.view);
+  // The card stays out of the startup bundle. It loads when it may be needed soon: with an
+  // exercise on screen or with the menu open.
+  let Card = $state.raw<typeof HelpCard>();
+  let loading: Promise<void> | null = null;
+  function loadCard() {
+    loading ??= import('./help/HelpCard.svelte')
+      .then((m) => {
+        Card = m.default;
+      })
+      .catch(() => {
+        if (!help.view) return;
+        closeHelp();
+        say('No pude abrir la ayuda. Revisa tu conexión y vuelve a intentarlo.', 'sad', 3, 'asked');
+      })
+      .finally(() => (loading = null));
+  }
+  $effect(() => {
+    if (!Card && (help.view || companion.menuOpen || currentBench())) loadCard();
+  });
+
+  const helping = $derived(!!help.view && !!Card);
   let actorEl = $state<HTMLDivElement>();
   let growEl = $state<HTMLDivElement>();
   let from: DOMRect | undefined;
@@ -217,8 +238,8 @@
     class:typing={keyboard > 0}
     style:--keyboard="{keyboard}px"
   >
-    {#if helping}
-      <HelpCard />
+    {#if helping && Card}
+      <Card />
     {/if}
 
     {#if companion.visible && !companion.menuOpen && !helping && canTalk}
