@@ -67,6 +67,17 @@ Monstera mide 85
 
 El cast no transforma el objeto: siempre fue una `Planta`. Solo cambia lo que Java te deja hacer con él. Guárdalo en una variable en la primera línea del ciclo y después olvídate del `Object`.
 
+```pip
+idea: Una colección de `Object` te entrega un `Object`. Haz el cast apenas lo sacas, guárdalo en una variable y sigue con ella.
+question: ¿Qué hace (Planta) plantas.ver(0)?
+options:
+  - Transforma el objeto en una Planta
+  - Le dice a Java que ya es una Planta
+  - Crea una Planta nueva
+answer: 1
+explain: El objeto no cambia. Cambia lo que Java te deja pedirle.
+```
+
 Si llamas al método sin guardar la variable, los paréntesis van alrededor de todo el cast: `((Planta) plantas.ver(0)).getNombre()`.
 
 ## Cuando el cast miente
@@ -138,6 +149,17 @@ Hay tres descuidos frecuentes, y ninguno da un mensaje claro:
 - Sin `alInicio()`, el recorrido parte donde quedó el anterior. Funciona la primera vez y falla la segunda.
 - Sin `avanzar()`, el ciclo no termina nunca.
 - `quitar()` ya deja como actual al siguiente. Si además avanzas, te saltas uno.
+
+```pip
+idea: "El recorrido es siempre igual: ir al inicio y, mientras no se acabe, mirar el actual y avanzar."
+question: Olvidas alInicio() en un método que recorre un Riel. ¿Qué pasa la segunda vez que lo llamas?
+options:
+  - Funciona igual
+  - No recorre nada
+  - El ciclo no termina
+answer: 1
+explain: El actual quedó después del último, así que se acaba apenas empieza.
+```
 
 Como hay un solo actual, tampoco puedes recorrer el mismo `Riel` dentro de otro recorrido suyo.
 

@@ -110,3 +110,11 @@ else:
 
 <!-- explicacion -->
 La variable se creó como `acompanado`, sin eñe, y en la condición aparecía como `acompañado`: para Python son dos nombres distintos, y el segundo no existe. Al corregirlo, el programa corre, pero `and` se evalúa antes que `or`, así que la condición era `(tiene entrada y es mayor) or va acompañado`. Con los paréntesis en su lugar, la entrada se exige siempre y la edad o la compañía completan el requisito.
+
+<!-- pasos -->
+1. Ejecuta con el ejemplo y lee el error: un nombre no está escrito igual en todas partes.
+2. Escribe con palabras la regla para entrar.
+3. Agrupa con paréntesis lo que va junto.
+
+<!-- ojo -->
+Tener entrada es obligatorio siempre, también para quien va con un adulto.

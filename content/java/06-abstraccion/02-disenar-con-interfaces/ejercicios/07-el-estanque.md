@@ -338,3 +338,25 @@ public class Main {
 
 <!-- explicacion -->
 Con herencia sola esto no se podía ordenar: el renacuajo crece como el alga y nada como la carpa, y una clase no puede extender a las dos. Con interfaces, cada una suma las capacidades que tiene. `turno` pregunta por `Crece`, `Nada` y `Come`, así que un ser nuevo entra al estanque sin tocar ese método. Solo `alimentar` pregunta por una clase, porque lo que se come son algas y nada más.
+
+<!-- pasos -->
+1. Todos tienen una casilla: eso puede ir en una clase abstracta.
+2. Escribe las tres interfaces, y marca cada clase con las que le tocan.
+3. El alga crece hasta 9 y se deja comer cierta cantidad, respondiendo cuánto le sacaron.
+4. La carpa recuerda hacia dónde va. Si el próximo paso se sale, se da vuelta antes de moverse.
+5. En cada turno recorre la lista tres veces, para crecer, nadar y comer, y pregunta quién tiene esa capacidad.
+6. Para comer, busca las algas que están en la misma casilla.
+
+<!-- ojo -->
+El renacuajo crece antes de nadar: el turno en que se vuelve rana ya no se mueve.
+
+<!-- pregunta -->
+```quiz
+question: Un alga de tamaño 2 y un caracol están en la misma casilla. ¿De qué tamaño queda el alga después de un turno?
+options:
+  - "1"
+  - "2"
+  - "3"
+answer: 1
+explain: Primero crece a 3, y al final el caracol le saca 1.
+```

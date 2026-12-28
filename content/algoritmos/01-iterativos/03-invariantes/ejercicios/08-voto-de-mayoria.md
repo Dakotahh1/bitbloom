@@ -137,3 +137,22 @@ print("Mayoría:", "sí" if reales > n // 2 else "no")
 Piensa en cada resta como emparejar un voto del candidato con uno distinto y descartar ambos. El invariante es: **si alguien tiene mayoría en toda la lista, la sigue teniendo entre los votos no descartados**, y los no descartados son el contador copias del candidato. Descartar un par de votos distintos le quita a lo más un voto al ganador y uno a los demás, así que su mayoría sobrevive.
 
 Al final, si alguien tenía mayoría, solo puede ser el candidato. Pero el recorrido no lo garantiza: si nadie tenía mayoría, el candidato es cualquiera, y por eso hace falta la segunda pasada. Todo en O(n) y con dos variables, sin un diccionario con los votos de cada uno.
+
+<!-- pasos -->
+1. Haz una primera pasada con un candidato y un contador, con las reglas del enunciado.
+2. El que queda es el único que puede tener mayoría, pero todavía no es seguro que la tenga.
+3. Haz una segunda pasada y cuenta sus votos.
+4. Tiene mayoría si son más de la mitad del total.
+
+<!-- ojo -->
+Con justo la mitad de los votos no hay mayoría absoluta.
+
+<!-- pregunta -->
+```quiz
+question: Los votos son 2 2 3 3 3. ¿Qué candidato deja el recorrido?
+options:
+  - "2"
+  - "3"
+answer: 1
+explain: Con el cuarto voto el contador vuelve a 0, así que el quinto pasa a ser el candidato.
+```

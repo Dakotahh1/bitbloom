@@ -441,3 +441,14 @@ public class Main {
 
 <!-- explicacion -->
 La diferencia entre los dos rombos está en `agregarEtapa` y en `inscribir`. La etapa nace dentro de la excursión, nadie más la conoce y desaparece con ella. La persona llega desde afuera, y al cancelar basta con que las dos se olviden una de otra. Los kilómetros se calculan cada vez que se piden: si `Persona` los hubiera guardado al inscribirse, una etapa agregada después la dejaría con un dato viejo.
+
+<!-- pasos -->
+1. La excursión crea sus etapas y guarda dos listas: etapas e inscritos.
+2. La persona guarda sus excursiones. Le hacen falta dos métodos más: anotar una y borrarla.
+3. Al inscribir, revisa las tres razones para decir que no. Si pasa, anótala en los dos lados.
+4. Al cancelar, avísale a cada inscrito que la borre, y vacía las dos listas.
+5. Para los compañeros, recorre las excursiones en orden y junta a los inscritos que falten, sin contar a quien pregunta.
+6. Los kilómetros pueden cambiar después de inscribirse: pídeselos a la excursión al mostrar.
+
+<!-- ojo -->
+Alguien puede ir contigo en dos excursiones, pero aparece una sola vez.

@@ -153,3 +153,12 @@ int main(void) {
 
 <!-- explicacion -->
 Después de ordenar de más a menos días, los atrasados forman el comienzo del arreglo, así que el ciclo puede detenerse en el primer préstamo que no está atrasado: esa es la segunda parte de su condición. Un atraso siempre genera multa, por eso un total en 0 significa que no hubo ninguno y sirve para decidir el mensaje final.
+
+<!-- pasos -->
+1. Lee los préstamos en un arreglo dinámico, con el título completo.
+2. Ordénalos de más a menos días y, si empatan, por título.
+3. Muestra solo los atrasados, con sus días de atraso y su multa.
+4. Acumula las multas. Si no hubo ninguna, muestra el otro mensaje.
+
+<!-- ojo -->
+Los días de atraso no son los días que lleva prestado.

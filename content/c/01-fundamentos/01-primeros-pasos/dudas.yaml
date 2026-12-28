@@ -1,0 +1,97 @@
+- question: ¿Por qué mi salida se ve igual y está mala?
+  also:
+    - mi salida no coincide
+    - salida distinta a la esperada
+    - dice que está mal y es lo mismo
+  lesson: tu-primer-programa#saltos-de-linea
+  answer: |
+    Casi siempre es un detalle: un espacio de más, una mayúscula, una tilde, un punto o un `\n` que falta. Compara tu salida con la esperada línea por línea.
+- question: ¿Cómo muestro algo en la pantalla?
+  also:
+    - qué hace printf
+    - imprimir un texto
+    - mostrar un mensaje
+  lesson: tu-primer-programa
+  answer: |
+    Con `printf`, y el texto entre comillas dobles:
+
+    ```c
+    printf("Hola\n");
+    ```
+
+    El `\n` del final salta a la línea siguiente. La instrucción termina con punto y coma.
+- question: ¿Por qué todo me sale en una sola línea?
+  also:
+    - los printf salen pegados
+    - cómo salto de línea
+    - para qué sirve \n
+  lesson: tu-primer-programa#saltos-de-linea
+  answer: |
+    `printf` no salta de línea por su cuenta. El salto se escribe dentro de las comillas, con `\n`:
+
+    ```c
+    printf("Primera\n");
+    printf("Segunda\n");
+    ```
+- question: ¿Qué significa el error expected ';'?
+  also:
+    - me falta un punto y coma
+    - el compilador dice expected
+    - error al final de una instrucción
+  lesson: tu-primer-programa#la-estructura-minima
+  answer: |
+    Que a una instrucción le falta el punto y coma del final. El compilador marca el lugar donde lo esperaba, que suele ser el final de la línea o el comienzo de la siguiente. Revisa también la línea de arriba.
+- question: "¿Para qué sirve #include <stdio.h>?"
+  also:
+    - qué es stdio
+    - por qué printf no existe
+    - qué hace la primera línea del programa
+  lesson: tu-primer-programa#la-estructura-minima
+  answer: |
+    Trae las funciones de entrada y salida, como `printf`. Sin esa línea el compilador no las conoce y marca un error cuando las usas.
+- question: ¿Qué es main y por qué siempre está?
+  also:
+    - función principal
+    - dónde empieza el programa
+    - puedo escribir código fuera de main
+    - qué significa int main
+    - undefined reference to main
+  lesson: tu-primer-programa#la-estructura-minima
+  answer: |
+    Es el punto de partida: al ejecutar el programa, lo primero que corre es `main`. Las instrucciones van entre sus llaves, y se ejecutan de arriba hacia abajo.
+- question: ¿Cómo muestro comillas o una barra invertida?
+  also:
+    - secuencias de escape
+    - poner comillas dentro de un texto
+    - mostrar una tabulación
+  lesson: tu-primer-programa#saltos-de-linea
+  answer: |
+    Con una secuencia de escape: la barra invertida y el carácter que quieres ver.
+
+    ```c
+    printf("\"hola\"\n");   // "hola"
+    printf("C:\\notas\n");   // C:\notas
+    ```
+- question: ¿Para qué sirve return 0?
+  also:
+    - qué significa el return del final
+    - es obligatorio terminar con return 0
+  lesson: tu-primer-programa#la-estructura-minima
+  answer: |
+    Termina `main` y le avisa al sistema que todo salió bien. Un número distinto de cero avisa que hubo un problema.
+- question: ¿Cómo escribo un comentario?
+  also:
+    - texto que el compilador ignora
+    - comentar una línea
+    - comentar varias líneas a la vez
+  lesson: tu-primer-programa#comentarios
+  answer: |
+    Con `//` hasta el final de la línea, o entre `/*` y `*/` si ocupa varias. El compilador se los salta: son para quien lee el código.
+- question: ¿Cómo encuentro el error que marca el compilador?
+  also:
+    - no entiendo los errores
+    - el programa no compila
+    - qué línea está mala
+  lesson: tu-primer-programa
+  answer: |
+    El mensaje trae el número de línea: `main.c:4:21` es la línea 4, columna 21. Empieza por el primer error de la lista. Si esa línea se ve bien, mira la de arriba: ahí puede faltar un punto y coma o una llave.

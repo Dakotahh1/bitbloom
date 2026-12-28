@@ -43,6 +43,17 @@ n = 1000000000000000000: 84 multiplicaciones en vez de 999999999999999999
 
 Con n = 10¹⁸ la versión simple necesitaría un trillón de multiplicaciones: a mil millones por segundo serían más de 30 años. La rápida hace 84.
 
+```pip
+idea: "Un buen algoritmo no hace los mismos pasos más rápido: hace muchos menos pasos."
+question: Con n = 1000 se puede dividir por 2 unas 10 veces hasta llegar a 1. ¿Y con n = 1 000 000?
+options:
+  - Unas 10 000 veces
+  - Unas 1000 veces
+  - Unas 20 veces
+answer: 2
+explain: Multiplicar n por 1000 agrega solo 10 divisiones más.
+```
+
 El `% m` mantiene los números chicos. Python acepta enteros enormes, pero multiplicar números de millones de dígitos también cuesta, y en muchos problemas se pide el resultado módulo un primo grande justamente por eso.
 
 ## Máximo común divisor: probar o razonar
@@ -80,6 +91,10 @@ print(euclides(832_040, 514_229), por_prueba(832_040, 514_229))
 ```
 
 El primer par tiene MCD 1, así que la prueba de divisores recorre un millón de candidatos; Euclides termina en 2 pasos. El segundo par es especial: son dos números de Fibonacci consecutivos, el peor caso de Euclides, y aun así le bastan 28 pasos. En el próximo tema vas a ver por qué Euclides es O(log b).
+
+```pip
+idea: Para encontrar un algoritmo mejor, busca una propiedad del problema que te ahorre trabajo. Aquí fue una igualdad entre dos MCD.
+```
 
 ## La lección
 

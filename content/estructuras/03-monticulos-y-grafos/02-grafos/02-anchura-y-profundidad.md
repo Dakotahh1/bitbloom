@@ -125,6 +125,10 @@ Algunos detalles del programa:
 
 Cada nodo entra a la cola una vez y cada lista se recorre una vez, así que BFS cuesta O(n + m).
 
+```pip
+idea: Marca cada nodo cuando lo pones en la cola, y no cuando lo sacas. Si esperas, el mismo nodo puede entrar varias veces.
+```
+
 ```quiz
 question: ¿Por qué BFS encuentra el camino con menos aristas?
 options:
@@ -225,6 +229,17 @@ Componente 3: 8
 ```
 
 Cada vez que el ciclo de `main` encuentra un nodo sin componente, empieza una componente nueva, y el DFS marca todos los nodos que alcanza desde él. El nodo 8 no tiene aristas, así que forma una componente él solo. DFS también cuesta O(n + m).
+
+```pip
+idea: Los dos recorridos visitan los mismos nodos. Usa anchura si te importa la distancia, y profundidad si solo quieres saber hasta dónde se llega.
+question: Estás en un laberinto y quieres la salida más cercana. ¿Qué recorrido sirve?
+options:
+  - Anchura
+  - Profundidad
+  - Cualquiera de los dos
+answer: 0
+explain: Avanza por capas, así que la primera salida que encuentra es la más cercana.
+```
 
 > [!NOTE]
 > En DFS, el marcado se hace al **entrar** a un nodo, antes de revisar sus vecinos. Si se marcara después, un ciclo como 5, 6, 7 haría que la recursión volviera a entrar a un nodo que todavía no está marcado.

@@ -75,3 +75,12 @@ int main(void) {
 
 <!-- explicacion -->
 El resultado parte en 1 porque es el valor neutro de la multiplicación. Se usa `long long` porque las potencias crecen muy rápido y un `int` se desborda pronto: 7 elevado a 15 ya no cabe en él. En `printf`, el formato de `long long` es `%lld`.
+
+<!-- pasos -->
+1. Dentro de la función, parte con un resultado de 1.
+2. Multiplícalo por la base tantas veces como diga el exponente.
+3. Devuelve el resultado.
+4. En la función principal, lee los dos números y muestra lo que devuelve tu función.
+
+<!-- ojo -->
+Piensa qué tiene que salir cuando el exponente es cero.

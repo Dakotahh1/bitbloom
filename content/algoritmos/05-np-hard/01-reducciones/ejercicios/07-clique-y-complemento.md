@@ -365,3 +365,23 @@ print("Integrantes:", *mejor)
 Un grupo es una clique en el grafo de quienes se conocen si y solo si nadie del grupo está unido con otro en el complemento, es decir, si es independiente en el complemento. Armar el complemento cuesta O(n²), y después se usa sin cambios el algoritmo del conjunto independiente.
 
 La reducción funciona en ambas direcciones, así que los dos problemas son exactamente igual de difíciles. Fíjate en que el grafo del ejemplo tiene muchos arcos y su complemento pocos: la búsqueda poda mejor cuando cada elección descarta muchos candidatos.
+
+<!-- pasos -->
+1. Arma el complemento: une cada par de personas que no se conoce.
+2. Cuenta sus arcos. Cada uno aparece en dos personas.
+3. Un grupo donde todos se conocen no tiene ningún arco en el complemento.
+4. Usa la búsqueda del ejercicio anterior, sin cambiarla, sobre el complemento.
+
+<!-- ojo -->
+En el complemento, nadie queda unido consigo mismo.
+
+<!-- pregunta -->
+```quiz
+question: Son 5 personas y hay 7 arcos. ¿Cuántos arcos tiene el complemento?
+options:
+  - "3"
+  - "5"
+  - "18"
+answer: 0
+explain: Con 5 personas hay 10 pares, y 7 ya se conocen.
+```

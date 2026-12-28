@@ -37,6 +37,17 @@ plt.show()
 
 `kind` elige el gráfico: `"line"` (el normal), `"bar"`, `"barh"`, `"hist"`, `"box"`, `"scatter"` y otros.
 
+```pip
+idea: Si el gráfico sale raro, muestra primero la tabla. Casi siempre el problema está en los datos, y no en el dibujo.
+question: por_local tiene los locales en el índice. ¿Qué dibuja por_local.plot(), sin nada más?
+options:
+  - Barras
+  - Una línea
+  - Un histograma
+answer: 1
+explain: Sin kind siempre es una línea. Para barras hay que pedirlo.
+```
+
 ## Un DataFrame con varias columnas
 
 Si el DataFrame tiene varias columnas numéricas, `plot` dibuja una serie por columna. Una tabla dinámica queda lista para un gráfico de barras agrupadas:
@@ -54,6 +65,10 @@ plt.show()
 ```
 
 `rot=0` deja horizontales los nombres del eje x. Con `stacked=True`, las barras de cada local se apilan en una sola.
+
+```pip
+idea: Cada fila de la tabla es un grupo de barras, y cada columna, un color. Si lo quieres al revés, cambia lo que va en index y en columns.
+```
 
 Para la dispersión, indica qué columna va en cada eje:
 

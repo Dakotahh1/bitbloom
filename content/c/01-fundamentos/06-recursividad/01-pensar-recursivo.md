@@ -33,6 +33,17 @@ Toda función recursiva necesita:
 1. **Caso base**: la situación más simple, que se responde sin volver a llamar a la función. Aquí, `n == 0`.
 2. **Caso recursivo**: la función se llama a sí misma con un problema **más pequeño**, que se acerca al caso base. Aquí, `factorial(n - 1)`.
 
+```pip
+idea: Toda función recursiva necesita una respuesta directa para el caso más simple, y llamadas que se acerquen a él.
+question: En factorial(n - 1), ¿para qué se le resta 1?
+options:
+  - Para que cada llamada esté más cerca del caso base
+  - Para no contar el cero
+  - Para que el resultado no sea tan grande
+answer: 0
+explain: Si el problema no se achica, nunca se llega al caso base y las llamadas no terminan.
+```
+
 > [!WARNING]
 > Si falta el caso base, o si el problema no se achica en cada llamada, la función se llama infinitamente hasta que se acaba la memoria reservada para las llamadas. Ese error se conoce como *stack overflow*.
 
@@ -51,6 +62,17 @@ factorial(3) = 3 * 2 = 6
 ```
 
 Primero las llamadas "bajan" hasta el caso base, y después los resultados "suben" multiplicándose. Esa estructura de llamadas en espera se llama **pila de llamadas**.
+
+```pip
+idea: Cada llamada espera a la siguiente. Lo que escribes después de la llamada recursiva se ejecuta al volver, en orden inverso.
+question: Una función se llama con n - 1 y recién después muestra n. ¿En qué orden salen los números?
+options:
+  - De mayor a menor
+  - De menor a mayor
+  - Sale solo el último
+answer: 1
+explain: "Cada llamada espera a las siguientes antes de mostrar lo suyo: la última en empezar es la primera en mostrar."
+```
 
 ## Recursividad con dígitos
 

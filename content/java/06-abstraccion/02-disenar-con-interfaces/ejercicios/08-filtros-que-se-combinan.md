@@ -262,3 +262,14 @@ public class Main {
 
 <!-- explicacion -->
 `Y`, `O` y `No` implementan `Filtro` y a la vez guardan filtros, así que pueden contener otras combinaciones, de cualquier profundidad. `Main` pregunta una sola vez, `filtro.acepta(palabra)`, y la pregunta baja sola hasta los filtros simples. `pila.pop()` entrega primero el segundo operando, pero aquí el orden no cambia el resultado.
+
+<!-- pasos -->
+1. Cada filtro simple guarda su dato y responde si una palabra lo cumple.
+2. El que niega guarda otro filtro y responde lo contrario.
+3. Los que combinan guardan dos y juntan sus respuestas.
+4. Lee la descripción con una pila: cada filtro que armas queda arriba.
+5. Una combinación saca los que necesita y deja su resultado. Al final queda uno solo.
+6. Prueba cada palabra y cuenta las aceptadas.
+
+<!-- ojo -->
+largo, empieza y contiene vienen con un dato después. En cambio, y, o y no vienen solos.

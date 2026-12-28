@@ -390,3 +390,25 @@ class Exception
 class ReservaException
 Exception <|-- ReservaException
 ```
+
+<!-- pasos -->
+1. El enum lleva los cinco días. La reserva guarda sus datos y sabe compararse: por sala, día y hora.
+2. El sistema guarda la capacidad de cada sala en un mapa, y las reservas en una lista.
+3. Al reservar, revisa los cinco motivos en el orden del enunciado.
+4. El día se convierte pasándolo a mayúsculas. Si no está en el enum, ese es el error.
+5. Mira si otra reserva ocupa esa sala, ese día y a esa hora. Si no, agrégala y ordena la lista.
+6. La agenda y el archivo recorren la misma lista ordenada.
+
+<!-- ojo -->
+En el error del día, la palabra se muestra tal como llegó, con sus mayúsculas o minúsculas.
+
+<!-- pregunta -->
+```quiz
+question: La sala Azul es para 6 personas. Llega «reservar Azul lunes 20 10 Eva». ¿Qué error se muestra?
+options:
+  - la sala Azul es para 6 personas
+  - las reservas empiezan entre las 8 y las 19
+  - Los dos
+answer: 1
+explain: La hora se revisa antes que la cantidad de personas.
+```

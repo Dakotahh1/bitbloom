@@ -127,3 +127,23 @@ for sucursal in sorted(ventas["sucursal"].unique()):
 
 <!-- explicacion -->
 Con los cuartiles de todas las boletas juntas, el 5 del Norte quedaría dentro de lo normal, porque en Centro hay montos así de bajos. Mirada dentro de su sucursal, esa boleta es muy distinta de las demás del Norte, que es lo que interesa revisar.
+
+<!-- pasos -->
+1. Recorre las sucursales sin repetir, en orden alfabético.
+2. En cada vuelta, quédate con los montos de esa sucursal.
+3. Calcula sus propios cuartiles y sus límites.
+4. Filtra los montos que quedan fuera.
+5. Muestra la línea con los límites y la lista.
+
+<!-- ojo -->
+Una sucursal sin atípicos también se muestra, con una lista vacía.
+
+<!-- pregunta -->
+```quiz
+question: Una boleta de 30 es normal en Norte. ¿Puede ser atípica en Centro?
+options:
+  - Sí
+  - No, porque el monto es el mismo
+answer: 0
+explain: Cada sucursal se compara solo con sus propias boletas.
+```

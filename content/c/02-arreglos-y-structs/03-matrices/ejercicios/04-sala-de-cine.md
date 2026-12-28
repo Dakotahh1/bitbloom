@@ -112,3 +112,13 @@ int main(void) {
 
 <!-- explicacion -->
 En cada fila, `seguidos` cuenta cuántos asientos libres van en racha. Un asiento ocupado rompe la racha. Cuando llega a `k`, el grupo termina en la columna `j` y empieza en `j - k + 1`; sumando 1 a ambos para contar desde 1 queda `j - k + 2` y `j + 1`. El `return 0` dentro de los ciclos termina el programa apenas se encuentra el primer lugar válido.
+
+<!-- pasos -->
+1. Recorre las filas desde la primera y, en cada una, los asientos de izquierda a derecha.
+2. Lleva la cuenta de asientos libres seguidos.
+3. Cuando aparezca uno ocupado, la cuenta vuelve a cero. También al empezar otra fila.
+4. Apenas la cuenta llegue al tamaño del grupo, muestra la fila y los asientos, y termina.
+5. Si ninguna fila sirvió, avisa.
+
+<!-- ojo -->
+Los asientos tienen que ser seguidos y de la misma fila.

@@ -101,3 +101,12 @@ for _ in range(q):
 La condición de cortar al menos una vez obliga a separar dos casos: el resto puede quedar entero, con valor n − i, o cortarse más, con valor P(n − i). P(n − i) exige otro corte, así que por sí solo no cubre la opción de dejar el resto entero; sin el término i · (n − i), la recurrencia pierde alternativas válidas.
 
 Mirando las respuestas aparece un patrón: conviene cortar en trozos de 3 y, a lo más, dos de 2. Se puede demostrar, pero la recurrencia encuentra el óptimo sin necesidad de adivinarlo.
+
+<!-- pasos -->
+1. Prueba todos los largos posibles para el primer trozo.
+2. Lo que queda tiene dos opciones: dejarlo entero o seguir cortándolo.
+3. En las dos, multiplica el primer trozo por lo que aporta el resto.
+4. Quédate con el mayor producto.
+
+<!-- ojo -->
+Hay que cortar al menos una vez, aunque entera diera más.

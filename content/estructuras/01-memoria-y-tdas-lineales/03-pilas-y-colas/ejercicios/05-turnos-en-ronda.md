@@ -141,3 +141,12 @@ int main(void) {
 La cola garantiza que nadie espere para siempre: un proceso que no terminó vuelve al final y los demás alcanzan a avanzar antes de su siguiente turno. Con un quantum grande, como en el segundo ejemplo, cada proceso termina en su primer turno y el orden es el de llegada.
 
 El struct no se copia en ningún momento: el mismo `Proceso *` sale y vuelve a entrar, con `restante` actualizado.
+
+<!-- pasos -->
+1. Mientras haya procesos en la cola, saca al primero.
+2. Su turno dura el quantum, o lo que le falta si es menos.
+3. Avanza el reloj y descuéntale ese tiempo.
+4. Si todavía le falta, vuelve a ponerlo al final. Si no, muestra el reloj y su nombre, y libéralo.
+
+<!-- ojo -->
+Cuando un proceso termina antes, el turno pasa de inmediato al siguiente.

@@ -178,3 +178,12 @@ else:
 BFS descubre los nodos justamente por capas: primero toda la capa 1, después toda la capa 2, y así. Al terminar, `dist` tiene la distancia de cada nodo, y agruparlos por esa distancia es una pasada más sobre los n nodos.
 
 Los nodos que quedan con −1 están en otras componentes del grafo: ningún camino los une con s. Todo el trabajo es O(n + m).
+
+<!-- pasos -->
+1. Haz un recorrido en anchura desde s, guardando la distancia de cada nodo.
+2. Reparte los nodos según su distancia. Si los recorres en orden, cada capa queda ordenada.
+3. Muestra las capas, desde la 0 hasta la última.
+4. Los que quedaron sin distancia son los inalcanzables.
+
+<!-- ojo -->
+El origen no siempre es el nodo 0.

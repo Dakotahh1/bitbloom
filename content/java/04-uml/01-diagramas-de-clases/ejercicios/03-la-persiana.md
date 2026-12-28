@@ -202,3 +202,13 @@ public class Main {
 
 <!-- explicacion -->
 En el diagrama, cada versión de `bajar` ocupa su propia línea, y en Java cada una es un método. La versión sin parámetro se apoya en la otra: bajar la altura completa cierra la persiana desde cualquier posición, porque `Math.min` ya cuida el extremo. Así la regla de no pasarse está escrita una sola vez.
+
+<!-- pasos -->
+1. Guarda la altura de la ventana. Lo cubierto parte en cero.
+2. Bajar unos centímetros los suma, sin pasar de la altura.
+3. Subir unos centímetros los resta, sin bajar de cero.
+4. Las versiones sin parámetro llaman a las otras con la altura completa.
+5. El texto revisa primero los dos extremos y después lo del medio.
+
+<!-- ojo -->
+La persiana parte arriba, sin cubrir nada.

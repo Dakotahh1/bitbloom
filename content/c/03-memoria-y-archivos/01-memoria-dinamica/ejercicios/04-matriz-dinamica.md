@@ -132,3 +132,24 @@ int main(void) {
 
 <!-- explicacion -->
 `int **m` es un puntero a punteros: `m[i]` es la dirección de la fila `i`, y `m[i][j]` es el entero de esa fila en la columna `j`. Cada fila es un bloque aparte, así que hay `f + 1` llamadas a `malloc` y otras tantas a `free`. Separar la creación y la liberación en funciones deja el `main` más limpio y evita olvidar alguna fila.
+
+<!-- pasos -->
+1. Pide memoria para los punteros, uno por fila.
+2. Para cada fila, pide memoria para sus enteros.
+3. Lee los datos y úsala como una matriz normal.
+4. En cada fila, busca el mayor partiendo con su primer elemento, y recuerda en qué fila está el más grande de todos.
+5. Libera cada fila y, al final, el arreglo de punteros.
+
+<!-- ojo -->
+Una fila puede tener solo negativos, y si el mayor de todos se repite gana la primera fila.
+
+<!-- pregunta -->
+```quiz
+question: Una fila es -5 -2 -9. ¿Qué se muestra para ella?
+options:
+  - "0"
+  - "-2"
+  - "-9"
+answer: 1
+explain: El mayor es el que está más cerca de cero. Si partes la búsqueda en 0, nunca lo encuentras.
+```

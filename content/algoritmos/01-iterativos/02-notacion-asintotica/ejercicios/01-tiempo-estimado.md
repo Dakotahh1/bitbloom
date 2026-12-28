@@ -156,3 +156,13 @@ for _ in range(k):
 La tabla de resultados dice más que cualquier definición. Un algoritmo cuadrático con un millón de datos tarda horas; uno exponencial con apenas 50 datos tarda meses, y con 64, más que la historia de la humanidad. Por eso los algoritmos exponenciales solo sirven para entradas muy pequeñas.
 
 Comparar `ops` con el límite de mil años antes de dividir evita el error de convertir a float un entero de miles de dígitos, como 2⁵⁰⁰⁰.
+
+<!-- pasos -->
+1. Calcula cuántas operaciones hace el algoritmo, según su clase.
+2. Antes de dividir, mira si son mil años o más. Un entero gigante no se puede convertir a decimal.
+3. Divide por las operaciones por segundo. Si da menos de 1, responde con la frase que corresponde.
+4. Si no, prueba las unidades de la más grande a la más chica. Sirve la primera en que el tiempo vale al menos 1.
+5. Muestra el tiempo en esa unidad, con un decimal.
+
+<!-- ojo -->
+La clase puede tener espacios, como n log n. No separes la línea en todas sus palabras.

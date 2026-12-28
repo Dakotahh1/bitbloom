@@ -113,3 +113,23 @@ p.show()
 
 <!-- explicacion -->
 Sin paneles, las tres sucursales quedarían mezcladas en una sola línea que salta de una a otra. Con `facet_wrap`, cada panel tiene solo las filas de su sucursal, y como comparten la escala del eje y se ve de un vistazo que Centro vende más.
+
+<!-- pasos -->
+1. Agrupa por sucursal y suma los montos.
+2. Indica los datos, con el día en el eje x y el monto en el eje y.
+3. Suma la línea, los puntos y la separación en paneles.
+4. Agrega el título y los nombres de los ejes, y muéstralo.
+
+<!-- ojo -->
+Los totales quedan en miles de pesos, igual que en el archivo.
+
+<!-- pregunta -->
+```quiz
+question: ¿Cuántos puntos hay en el panel de cada sucursal?
+options:
+  - "3"
+  - "5"
+  - "15"
+answer: 1
+explain: Uno por día.
+```

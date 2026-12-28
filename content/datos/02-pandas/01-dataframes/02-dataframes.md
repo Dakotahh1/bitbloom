@@ -45,6 +45,17 @@ print(ventas.head())
 
 `head()` muestra las primeras 5 filas (`head(3)`, las primeras 3) y `tail()`, las últimas. Con una tabla larga, conviene mirar el comienzo antes de hacer cualquier otra cosa.
 
+```pip
+idea: Mira siempre las primeras filas antes de calcular. Ahí se nota si una columna no trae lo que creías.
+question: La tabla tiene 800 filas. ¿Cuántas muestra ventas.head()?
+options:
+  - Todas
+  - "1"
+  - "5"
+answer: 2
+explain: "Para ver más, pon el número adentro: head(20)."
+```
+
 ## Conocer la tabla
 
 | Atributo o método | Qué dice |
@@ -91,6 +102,17 @@ ventas = pd.read_csv("ventas.csv")
 ventas["total"] = ventas["unidades"] * ventas["precio"]
 print(ventas)
 print("Venta total:", ventas["total"].sum())
+```
+
+```pip
+idea: "Piensa en columnas completas: el total es unidades por precio, y pandas hace la cuenta fila por fila."
+question: ¿Qué cambia en la tabla con ventas["doble"] = ventas["unidades"] * 2?
+options:
+  - Las unidades quedan al doble
+  - Aparece una columna más
+  - Se duplican las filas
+answer: 1
+explain: Las columnas que ya estaban siguen igual.
 ```
 
 ## Contar categorías

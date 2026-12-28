@@ -39,6 +39,17 @@ Distintos: 6
 
 Aquí las claves son direcciones de casillas del arreglo `datos`. A diferencia del error de `&x`, cada casilla tiene su propia dirección y su contenido no cambia, así que sirven como claves mientras el arreglo exista.
 
+```pip
+idea: Si la pregunta es «¿ya lo vi?» o «¿está en la otra lista?», piensa en un conjunto.
+question: Insertas 4, 8, 4 y 4 en un conjunto vacío. ¿Qué tamaño tiene?
+options:
+  - "4"
+  - "3"
+  - "2"
+answer: 2
+explain: "Los repetidos no se agregan: quedan el 4 y el 8."
+```
+
 ## Cruzar datos
 
 Con conjuntos se responden preguntas sobre dos colecciones: qué elementos están en las dos, cuáles solo en una. Por ejemplo, los elementos de `a` que también están en `b`:
@@ -56,6 +67,10 @@ for (int i = 0; i < n; i++) {
 ```
 
 Con dos ciclos anidados que comparan todo con todo serían `n * m` pasos. Con el conjunto son `n + m` en promedio.
+
+```pip
+idea: Arma el conjunto una sola vez y pregunta muchas. Si lo armas de nuevo para cada pregunta, pierdes todo lo que ganaste.
+```
 
 ```quiz
 question: ¿Cómo sabes si x está en un conjunto S hecho con un mapa?

@@ -145,3 +145,13 @@ int main(void) {
 
 <!-- explicacion -->
 Los dos `if` dentro del ciclo son independientes: mientras queden elementos en las dos listas se copia uno de cada una, y cuando una se termina el otro `if` sigue solo. `leer_lista` evita escribir dos veces el mismo código de lectura y devuelve el largo por un puntero. `free(NULL)` no hace nada, así que se puede llamar con los tres punteros aunque alguno no haya alcanzado a crearse.
+
+<!-- pasos -->
+1. Pide un arreglo donde quepan las dos listas juntas.
+2. Lleva una posición para cada lista y otra para el resultado.
+3. En cada vuelta copia uno de la primera y uno de la segunda, si todavía les quedan.
+4. Repite mientras quede algo en alguna de las dos.
+5. Muestra el resultado y libera los tres arreglos.
+
+<!-- ojo -->
+Las listas pueden tener largos distintos: cuando una se acaba, sigue solo la otra.

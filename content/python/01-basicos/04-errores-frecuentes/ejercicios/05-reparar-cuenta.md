@@ -87,3 +87,22 @@ else:
 
 <!-- explicacion -->
 El primer error es de sintaxis: `if personas = 0:` intenta asignar en vez de comparar. Al corregirlo aparece el segundo, un `ZeroDivisionError` con 0 personas, porque la división se hacía antes de preguntar. Revisar un caso peligroso no sirve de nada si la operación ya se ejecutó: la división tiene que ir dentro del `else`.
+
+<!-- pasos -->
+1. Prueba con 0 personas y mira qué error aparece.
+2. Revisa cómo se compara dentro de la condición.
+3. Fíjate en qué momento se hace la división: solo tiene sentido cuando hay alguien.
+
+<!-- ojo -->
+Uno de los errores es de orden: la línea está bien escrita, pero en mal lugar.
+
+<!-- pregunta -->
+```quiz
+question: ¿Qué error da Python al dividir por cero?
+options:
+  - ValueError
+  - ZeroDivisionError
+  - SyntaxError
+answer: 1
+explain: El programa se detiene justo en la división, aunque más abajo se pregunte por el 0.
+```

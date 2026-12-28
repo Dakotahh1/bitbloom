@@ -227,3 +227,23 @@ int main(void) {
 Contar islas es contar las componentes conexas de un grafo implícito cuyos nodos son las casillas de tierra. Hundir cada casilla al visitarla sirve como marca, y además evita contarla otra vez desde el ciclo de `main`.
 
 Cada casilla se hunde una vez, así que el total cuesta O(F · C). La recursión baja a lo más tantos niveles como casillas tenga una isla, unos 1600 en un mapa de 40 por 40, lo que la pila soporta. Con mapas mucho más grandes convendría un BFS con cola.
+
+<!-- pasos -->
+1. Recorre el mapa casilla por casilla.
+2. Al encontrar tierra, empieza una isla nueva y húndela completa.
+3. Hundir una casilla es convertirla en agua, hacer lo mismo con las cuatro de sus lados y sumar cuántas eran.
+4. Si la casilla se sale del mapa o es agua, no hay nada que hundir y son cero.
+5. Compara cada tamaño con el de la isla más grande.
+
+<!-- ojo -->
+Si no hay islas, se muestra una sola línea.
+
+<!-- pregunta -->
+```quiz
+question: Dos casillas de tierra se tocan solo en una esquina. ¿Cuántas islas son?
+options:
+  - "1"
+  - "2"
+answer: 1
+explain: Una isla se une por los lados, no en diagonal.
+```

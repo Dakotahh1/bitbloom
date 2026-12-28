@@ -110,3 +110,12 @@ int main(void) {
 
 <!-- explicacion -->
 Los dos recorridos son iguales salvo por el orden de los ciclos. Para sumar una fila, el ciclo externo va por las filas; para sumar una columna, el externo va por las columnas. El total se reinicia en 0 al comienzo de cada fila o columna.
+
+<!-- pasos -->
+1. Lee la matriz completa, fila por fila.
+2. Para cada fila, parte con un total en cero, suma sus columnas y muestra la sucursal.
+3. Para los días, cambia los papeles: deja fija la columna y suma sus filas.
+4. Muestra todos los totales por día en una sola línea.
+
+<!-- ojo -->
+Las sucursales se numeran desde 1, y los totales por día van todos en la última línea.

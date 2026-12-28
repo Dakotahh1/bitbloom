@@ -115,3 +115,23 @@ plt.show()
 
 <!-- explicacion -->
 En un gráfico de barras horizontales, la primera barra queda abajo. Por eso se ordena de menor a mayor antes de graficar: así la más larga queda arriba, donde se lee primero.
+
+<!-- pasos -->
+1. Cuenta cuántos reclamos tiene cada área: ya sale de más a menos. Muéstralo.
+2. El porcentaje es la primera cuenta dividida por la suma de todas.
+3. Ordena las cuentas para el gráfico: en las barras horizontales, lo primero queda abajo.
+4. Dibuja con el título que se pide y muéstralo.
+
+<!-- ojo -->
+En el gráfico, la barra más larga va arriba.
+
+<!-- pregunta -->
+```quiz
+question: Hay 20 reclamos, y el área con más tiene 8. ¿Qué porcentaje es?
+options:
+  - "8.0 %"
+  - "40.0 %"
+  - "60.0 %"
+answer: 1
+explain: Son 8 de 20.
+```

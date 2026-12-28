@@ -224,3 +224,12 @@ public class Main {
 
 <!-- explicacion -->
 `super` siempre apunta a la clase de **inmediatamente** arriba. En `EntradaConFoto`, `super.getPrecio()` ya incluye los pases, porque es el de `EntradaRapida`, que a su vez le pregunta a `Entrada`. Cada clase conoce solo lo suyo, y si el parque cambia el precio de un pase, se corrige en un solo lugar.
+
+<!-- pasos -->
+1. La rápida es una entrada con un atributo más: los pases.
+2. Su precio es el de su superclase más lo que cuestan los pases, y su texto, el de su superclase más lo suyo.
+3. La que trae foto extiende a la rápida, no a la entrada común.
+4. Repite la idea: toma el precio y el texto de la rápida, y agrégales lo de la foto.
+
+<!-- ojo -->
+El precio y el texto de la entrada son privados. Pídelos con los métodos heredados.

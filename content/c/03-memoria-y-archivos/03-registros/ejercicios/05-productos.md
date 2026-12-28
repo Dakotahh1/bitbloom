@@ -159,3 +159,12 @@ int main(void) {
 
 <!-- explicacion -->
 La comparación invierte el orden natural del precio devolviendo -1 cuando el primero es más caro, para que quede adelante. Cuando empatan, el resultado de `strcmp` ya tiene el formato que `qsort` espera: negativo, cero o positivo según el orden alfabético. Limitar `k` a `n` antes del ciclo evita mostrar productos que no existen.
+
+<!-- pasos -->
+1. Lee las dos cantidades y guarda los productos en un arreglo dinámico.
+2. Lee los nombres completos, con sus espacios.
+3. En la comparación va antes el más caro. Si cuestan lo mismo, decide el orden alfabético.
+4. Ordena todo y muestra solo los primeros, con su número.
+
+<!-- ojo -->
+Pueden pedirte más productos de los que hay.

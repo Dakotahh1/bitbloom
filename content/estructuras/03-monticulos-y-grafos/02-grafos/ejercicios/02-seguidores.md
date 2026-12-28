@@ -268,3 +268,24 @@ int main(void) {
 En un grafo dirigido, cada arista se guarda una sola vez, en la lista del nodo de donde sale. Los seguidores son las aristas que **llegan**, y como las listas solo guardan las que salen, se cuentan aparte mientras se lee la entrada.
 
 Para los mutuos, cada arista `u -> v` busca la arista `v -> u` en la lista de `v`, en O(grado). Como nadie se sigue a sí mismo, la búsqueda nunca recorre la misma lista que el ciclo de afuera, y su posición actual no se pierde.
+
+<!-- pasos -->
+1. Crea las listas y un contador de seguidores para cada cuenta, todos en cero.
+2. Cada arista se agrega en un solo sentido, y suma un seguidor a la cuenta de destino.
+3. Muestra la lista de cada cuenta. Si está vacía, dilo.
+4. Busca la cuenta con más seguidores, y cámbiala solo si otra la supera.
+5. Para los pares, mira cada arista y revisa si también existe la de vuelta.
+
+<!-- ojo -->
+Un par mutuo se ve desde los dos lados. Cuéntalo una sola vez.
+
+<!-- pregunta -->
+```quiz
+question: El 0 sigue al 1, el 1 al 0, el 1 al 2 y el 2 al 0. ¿Cuántos pares se siguen mutuamente?
+options:
+  - "0"
+  - "1"
+  - "2"
+answer: 1
+explain: Solo el 0 y el 1 se siguen en los dos sentidos.
+```

@@ -259,3 +259,24 @@ public class Main {
 
 <!-- explicacion -->
 La lógica no cambió ni una condición. Lo que cambió es quién decide con qué aparatos trabaja: antes `Vigia`, ahora `Main`. Para usarla en el puerto se escribe un adaptador por aparato, como `class MareaConBoya implements Marea`, y `Vigia` queda igual que en las pruebas. El método se llama `avisar` y no `sonar`, porque el nombre sale de lo que se necesita y no de una sirena.
+
+<!-- pasos -->
+1. Escribe una interfaz con lo único que Vigia le pide a la boya: la altura.
+2. Escribe otra con lo único que le pide a la sirena: avisar un mensaje.
+3. En Vigia, cambia los tipos de los dos atributos por esas interfaces, y no crees nada ahí.
+4. Agrega los dos parámetros al constructor, en el orden del diagrama.
+5. En el resto de la clase usa los nombres nuevos. La lógica no cambia.
+
+<!-- ojo -->
+El diagrama dice cómo se llama cada método, y la sirena de la plantilla usa otro nombre.
+
+<!-- pregunta -->
+```quiz
+question: Después del cambio, ¿quién decide de dónde salen las alturas?
+options:
+  - Vigia
+  - Main
+  - La boya
+answer: 1
+explain: Vigia recibe el objeto en su constructor, y Main es quien se lo entrega.
+```

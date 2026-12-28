@@ -11,6 +11,17 @@ Para combinar condiciones, Python usa palabras en vez de símbolos:
 | `or` | al menos una es verdadera |
 | `not` | la condición es falsa |
 
+```pip
+idea: Con `and` tienen que cumplirse las dos condiciones. Con `or` basta con una.
+question: Hay descuento para los menores de 12 y para los mayores de 65. ¿Qué va entre las dos condiciones?
+options:
+  - and
+  - or
+  - not
+answer: 1
+explain: Nadie es menor de 12 y mayor de 65 a la vez. Basta con cumplir una de las dos.
+```
+
 ```python run
 nota = 5.5
 asistencia = 72

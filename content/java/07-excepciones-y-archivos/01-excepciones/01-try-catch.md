@@ -55,6 +55,17 @@ Suma: 39
 - El programa salta al `catch`, ejecuta su bloque y sigue después de él, como si nada. Por eso el ciclo continúa con el dato siguiente.
 - `e` es el objeto de la excepción. `e.getMessage()` entrega su descripción: la de un `ArithmeticException` es `/ by zero`.
 
+```pip
+idea: Si una línea del try falla, el resto del try se salta y el programa sigue en el catch.
+question: ¿Y si ninguna línea del try falla?
+options:
+  - El catch se ejecuta igual, al final
+  - El catch se salta
+  - El catch muestra un mensaje vacío
+answer: 1
+explain: El catch corre solo cuando aparece una excepción de su tipo.
+```
+
 ## Datos del teclado
 
 `nextInt` lanza un `InputMismatchException` si lo que viene no es un entero. El dato malo **sigue esperando** en la entrada, así que hay que sacarlo con `next()`; si no, el siguiente `nextInt` vuelve a encontrarlo y falla otra vez. Ejecuta este ejemplo y prueba escribir una palabra antes de tu edad:
@@ -135,9 +146,24 @@ Throwable
 
 Un `catch` atrapa su tipo y todas sus subclases: `catch (IllegalArgumentException e)` también atrapa un `NumberFormatException`. Por eso, si hay varios `catch`, los tipos más específicos van primero. `catch (Exception e)` atrapa casi todo, y justamente por eso conviene evitarlo: esconde también los errores que no esperabas.
 
+```pip
+idea: Un catch atrapa su tipo y todo lo que hereda de él. Por eso los más específicos van primero.
+question: ¿Cuál de estos no atrapa un NumberFormatException?
+options:
+  - catch (IllegalArgumentException e)
+  - catch (RuntimeException e)
+  - catch (ArithmeticException e)
+answer: 2
+explain: "Está en otra rama de la familia: ninguna hereda de la otra."
+```
+
 ## Lo que no se atrapa: se evita
 
 Un índice fuera del arreglo (`ArrayIndexOutOfBoundsException`) o un método llamado sobre `null` (`NullPointerException`) no son problemas de los datos, sino errores del programa. No se atrapan: se corrigen, revisando antes con un `if` que `i < arreglo.length` o que la variable no sea `null`. En general, si puedes revisar un caso común con un `if`, hazlo; las excepciones son para lo que no puedes prever.
+
+```pip
+idea: Si lo puedes revisar con un if, revísalo. try y catch son para lo que no puedes prever.
+```
 
 ```quiz
 question: En try { a(); b(); } catch (Exception e) { c(); } d();, el método a() lanza una excepción. ¿Qué se ejecuta después?

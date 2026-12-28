@@ -100,3 +100,13 @@ int main(void) {
 
 <!-- explicacion -->
 El operador es un `char`, así que cada `case` compara con un carácter entre comillas simples. En la división hay dos detalles: revisar el cero antes de dividir, y convertir `a` a `float` para que no se pierdan los decimales.
+
+<!-- pasos -->
+1. Lee el primer número, el operador y el segundo número, en ese orden.
+2. Según el operador, haz la cuenta que corresponde y muestra el resultado.
+3. En la división, revisa antes si el segundo número es cero.
+4. Para que la división conserve los decimales, convierte uno de los dos números.
+5. Deja un caso final para cualquier otro operador.
+
+<!-- ojo -->
+Solo la división se muestra con decimales, y hay dos situaciones en que no se muestra ningún número.

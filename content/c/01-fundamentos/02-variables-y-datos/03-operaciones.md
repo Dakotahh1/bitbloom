@@ -15,6 +15,17 @@ minutes: 12
 
 Sí, `7 / 2` da `3`. Cuando los dos números son enteros, C hace **división entera**: descarta los decimales. Si al menos uno es decimal, el resultado conserva los decimales: `7.0 / 2` da `3.5`.
 
+```pip
+idea: Entre dos enteros, `/` descarta los decimales. Basta con que uno de los dos sea decimal para conservarlos.
+question: ¿Cuánto vale 1 / 2 * 10?
+options:
+  - "5"
+  - "0"
+  - "5.0"
+answer: 1
+explain: Primero se calcula 1 / 2, que entre enteros da 0. Después, 0 * 10 sigue siendo 0.
+```
+
 El operador `%` (módulo) entrega el resto. Es más útil de lo que parece: `n % 2` te dice si un número es par, y `n % 10` te da su último dígito.
 
 ```c run
@@ -54,6 +65,10 @@ int main(void) {
 ```
 
 En la primera línea la división entera ocurre antes del cast y el `.25` ya se perdió. En la segunda, `suma` se convierte primero y la división ya es entre decimales.
+
+```pip
+idea: El cast va antes de dividir. Si conviertes el resultado, los decimales ya se perdieron.
+```
 
 ## Atajos de asignación
 

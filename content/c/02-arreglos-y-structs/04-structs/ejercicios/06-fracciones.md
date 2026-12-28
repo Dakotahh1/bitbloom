@@ -138,3 +138,13 @@ int main(void) {
 
 <!-- explicacion -->
 Un struct se pasa y se devuelve por valor, igual que un `int`: `simplificar` recibe una copia, la modifica y devuelve esa copia, sin tocar la fracción original. Por eso `x` e `y` se pueden mostrar intactas al final. Con un numerador 0, el máximo común divisor es el denominador y el resultado queda como `0/1`.
+
+<!-- pasos -->
+1. Para simplificar, divide los dos campos por su máximo común divisor y devuelve la fracción.
+2. Para sumar, lleva las dos a un denominador común: el producto de los denominadores.
+3. Para multiplicar, multiplica numeradores y denominadores por separado.
+4. Simplifica cada resultado antes de devolverlo.
+5. Muestra las dos operaciones con las fracciones tal como llegaron.
+
+<!-- ojo -->
+Se simplifican los resultados, no las fracciones leídas. Y un entero también se muestra con su denominador.

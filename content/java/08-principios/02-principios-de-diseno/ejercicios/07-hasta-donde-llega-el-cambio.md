@@ -245,3 +245,14 @@ public class Main {
 
 <!-- explicacion -->
 El programa muestra con números por qué conviene depender de abstracciones. Que `Fuente` tenga el mayor alcance no es un defecto: una interfaz se diseña para cambiar poco, así que es el mejor lugar para que se junten las dependencias. El problema es un detalle como `Impresora` con el mismo alcance. En los diagramas, el cambio viaja siempre en contra de las flechas.
+
+<!-- pasos -->
+1. Por cada nombre, guarda la lista de los que dependen directamente de él. Es el camino contrario al de la línea.
+2. Aparte, anota cuáles son interfaces, y las líneas que dicen «usa».
+3. Para saber hasta dónde llega un cambio, pon ese nombre en una cola y ve sumando a los que dependen de cada uno.
+4. Lleva un conjunto con los que ya viste, para no repetirlos ni quedar dando vueltas.
+5. Los detalles son los usos que apuntan a algo que no es una interfaz.
+6. Para el riesgo, calcula el alcance de todos y quédate con el mayor.
+
+<!-- ojo -->
+Para «detalles» cuentan solo las líneas con «usa», y no las que extienden o implementan.

@@ -103,3 +103,22 @@ else:
 
 <!-- explicacion -->
 El orden de las preguntas importa. El origen va primero, porque también cumple `y == 0` y `x == 0`. Después de los ejes, ya se sabe que ninguna coordenada es 0, y por eso el `elif x < 0` puede concluir que es el tercer cuadrante: si `y` fuera positivo, el `elif` anterior ya lo habría atrapado.
+
+<!-- pasos -->
+1. Revisa primero si el punto es el origen.
+2. Después, si está sobre alguno de los ejes.
+3. Si no, mira los signos de las dos coordenadas.
+
+<!-- ojo -->
+Los ejes y el origen no son parte de ningún cuadrante.
+
+<!-- pregunta -->
+```quiz
+question: ¿Qué se muestra para un punto con x en 0 e y en 3?
+options:
+  - Sobre el eje X
+  - Sobre el eje Y
+  - Primer cuadrante
+answer: 1
+explain: Con x en 0 el punto está en la recta vertical, que es el eje Y.
+```

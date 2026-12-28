@@ -92,6 +92,17 @@ después:  10 -> [20] -> 25 -> 30
 
 El actual no se mueve: sigue en el 20.
 
+```pip
+idea: Hay un solo actual, y casi todas las operaciones lo mueven o dependen de él. Antes de llamar a una, piensa dónde está.
+question: La lista es 1 -> [2] -> 3, con el 2 como actual, y llamas a list_first(L). ¿Cuál es el actual ahora?
+options:
+  - El 1
+  - El 2
+  - Ninguno
+answer: 0
+explain: list_first lo mueve al comienzo, aunque solo quisieras mirar el primero.
+```
+
 ## Eliminar mientras recorres
 
 `list_popCurrent` saca el actual y deja como actual al que venía después. Por eso, después de sacar uno **no hay que avanzar**: el siguiente ya es el actual. Este programa saca los negativos:

@@ -126,3 +126,24 @@ public class Main {
 
 <!-- explicacion -->
 Borra el `hashCode` y prueba: el conjunto vuelve a guardar repetidos, porque busca cada punto en el lugar que indica su código, y dos puntos iguales caen en lugares distintos. Por eso `equals` y `hashCode` se sobrescriben siempre juntos, y con los mismos datos.
+
+<!-- pasos -->
+1. El punto guarda sus dos coordenadas y sabe mostrarse.
+2. Es igual a otro objeto si ese también es un punto y tiene las mismas dos coordenadas.
+3. El hashCode se calcula con esas mismas coordenadas.
+4. Mete los puntos en el conjunto: los repetidos quedan una sola vez.
+5. Por cada consulta, crea un punto y pregunta si el conjunto lo contiene.
+
+<!-- ojo -->
+Si olvidas el hashCode, el conjunto puede guardar repetidos aunque equals esté bien.
+
+<!-- pregunta -->
+```quiz
+question: Lees los puntos (1, 2), (2, 1) y (1, 2). ¿Cuántos puntos distintos hay?
+options:
+  - "1"
+  - "2"
+  - "3"
+answer: 1
+explain: El (2, 1) tiene las coordenadas al revés, así que es otro punto.
+```

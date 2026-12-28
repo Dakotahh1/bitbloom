@@ -39,6 +39,17 @@ print(ventas.groupby("local")["total"].sum())
 
 El resultado queda ordenado por el nombre del grupo. Para ver primero el que más vendió, agrega `.sort_values(ascending=False)`.
 
+```pip
+idea: "Se lee como una frase: por cada local, toma el total y súmalo. Primero el grupo, después la columna y al final la cuenta."
+question: ¿Cómo pides el promedio de unidades de cada producto?
+options:
+  - ventas.groupby("unidades")["producto"].mean()
+  - ventas.groupby("producto")["unidades"].mean()
+  - ventas["producto"].mean()
+answer: 1
+explain: El grupo es el producto, y lo que se promedia son las unidades.
+```
+
 ## Las cuentas más usadas
 
 | Cuenta | Entrega, por grupo |
@@ -106,6 +117,17 @@ ventas = pd.read_csv("ventas.csv")
 ventas["total"] = ventas["unidades"] * ventas["precio"]
 tabla = ventas.groupby(["local", "categoria"])["total"].sum().reset_index()
 print(tabla[tabla["total"] > 10000])
+```
+
+```pip
+idea: Después de agrupar, el grupo queda en el índice y deja de ser una columna. Con reset_index() la recuperas.
+question: Hay 3 locales, y cada uno vendió de 3 categorías. ¿Cuántas filas salen al agrupar por las dos?
+options:
+  - "3"
+  - "6"
+  - "9"
+answer: 2
+explain: Una por cada combinación que existe.
 ```
 
 ```quiz

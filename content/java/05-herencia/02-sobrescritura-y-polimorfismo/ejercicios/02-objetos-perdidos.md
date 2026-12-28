@@ -293,3 +293,13 @@ public class Main {
 
 <!-- explicacion -->
 Este es un buen lugar para `instanceof`: las cosas no comparten ningún método que se les pueda pedir a todas. La solución usa las dos formas del casting, guardando el resultado en una variable y convirtiendo en la misma expresión. En `reclamarLlave`, el `return` justo después de quitar es lo que permite hacerlo dentro del `for`, porque el recorrido no sigue.
+
+<!-- pasos -->
+1. Guarda todo en una lista de Object.
+2. Para la llave, recorre la lista: si la cosa es una llave, conviértela y mira su puerta.
+3. Cuando encuentras la que buscas, sácala de la lista y entrégala de inmediato.
+4. Los colores y las notas son el mismo recorrido con otra pregunta: si es un paraguas, o si es un texto.
+5. Las notas van en una lista nueva. Los colores, en un texto con comas.
+
+<!-- ojo -->
+Una llave reclamada sale de la caja. Las notas y los paraguas se quedan.

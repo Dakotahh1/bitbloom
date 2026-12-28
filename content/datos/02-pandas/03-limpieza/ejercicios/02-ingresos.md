@@ -94,3 +94,24 @@ print("Promedio:", f"{ingreso.mean():,.0f}".replace(",", "."))
 
 <!-- explicacion -->
 `errors="coerce"` hace dos cosas a la vez: convierte la columna en números y transforma lo que no se puede leer en `NaN`, que es lo que `fillna` sabe rellenar. El formato `,` agrega separadores de miles con coma, y `replace` los cambia por puntos, como se escriben en Chile.
+
+<!-- pasos -->
+1. Convierte la columna a números: lo que no sea un número queda como dato que falta.
+2. Cuenta cuántos quedaron así.
+3. Calcula la mediana de los que sirven y guárdala.
+4. Rellena con ella los que faltan.
+5. Muestra la mediana y el promedio, sin decimales y con punto de miles.
+
+<!-- ojo -->
+El promedio se calcula después de rellenar.
+
+<!-- pregunta -->
+```quiz
+question: Los ingresos son 100, 300, 500 y «sin dato». ¿Con qué número se rellena?
+options:
+  - "0"
+  - "300"
+  - "225"
+answer: 1
+explain: La mediana se saca con los tres que sirven.
+```

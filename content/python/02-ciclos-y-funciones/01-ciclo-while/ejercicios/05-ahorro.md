@@ -83,3 +83,11 @@ print(f"Ahorro final: ${ahorrado}")
 
 <!-- explicacion -->
 Cada vuelta del ciclo es un mes: se suma el ahorro y se cuenta el mes. La condición se revisa antes de cada vuelta, así que con una meta de 0 el ciclo no se ejecuta nunca y el resultado es 0 meses, que es lo correcto. Con la meta de 60000 y 20000 al mes, el ciclo termina justo en 60000, porque `<` deja de cumplirse al llegar exactamente a la meta.
+
+<!-- pasos -->
+1. Parte con nada ahorrado y cero meses.
+2. Mientras no alcances la meta, suma el ahorro del mes y cuenta un mes más.
+3. Muestra los meses y lo que juntaste.
+
+<!-- ojo -->
+Se muestra lo que juntaste, que puede ser más que la meta.

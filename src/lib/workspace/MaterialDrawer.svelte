@@ -1,20 +1,24 @@
 <script lang="ts">
   // Quick look at the course material without leaving the exercise.
-  import { untrack } from 'svelte';
+  import { tick, untrack } from 'svelte';
   import { fly, fade } from 'svelte/transition';
   import Icon from '$lib/components/Icon.svelte';
   import LessonContent from '$lib/content/LessonContent.svelte';
   import type { LangId, Lesson } from '$lib/content/types';
   import { courses, loadAllLessons, loadTopic } from '$lib/content/loader.svelte';
+  import { scrollToSection } from '$lib/content/section';
   import { emit } from '$lib/events';
 
   interface Props {
     open: boolean;
     lang: LangId;
     topicId: string;
+    /** A lesson to open on, perhaps of another topic, and one of its headings. */
+    target?: { lessonId: string; section?: string } | null;
     onclose: () => void;
   }
-  let { open, lang, topicId, onclose }: Props = $props();
+  let { open, lang, topicId: ownTopic, target = null, onclose }: Props = $props();
+  const topicId = $derived(target?.lessonId.split('/')[0] ?? ownTopic);
 
   let lessons = $state<Lesson[]>([]);
   let all = $state<Lesson[] | null>(null);
@@ -33,6 +37,7 @@
     if (!open) return;
     const l = lang;
     const t = topicId;
+    const at = target;
     // Untracked: the event bumps a progress counter, and reading that counter here would make
     // the effect depend on the value it changes and run again forever, freezing the page.
     untrack(() => {
@@ -40,10 +45,12 @@
       loadTopic(l, t)
         .then((b) => {
           lessons = b.lessons;
-          if (shownTopic !== `${l}:${t}`) {
-            shownTopic = `${l}:${t}`;
-            current = b.lessons[0] ?? null;
-          }
+          if (at) {
+            query = '';
+            current = b.lessons.find((x) => x.id === at.lessonId) ?? b.lessons[0] ?? null;
+            tick().then(() => body && scrollToSection(body, at.section));
+          } else if (shownTopic !== `${l}:${t}`) current = b.lessons[0] ?? null;
+          shownTopic = `${l}:${t}`;
         })
         .catch(() => (lessons = []));
     });

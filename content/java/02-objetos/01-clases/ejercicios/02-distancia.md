@@ -86,3 +86,23 @@ public class Main {
 
 <!-- explicacion -->
 Dentro de `distancia` hay dos puntos a la mano: el propio, cuyos atributos se escriben solos (`x`), y el que llega como parámetro (`otro.x`). Los argumentos de un método se evalúan de izquierda a derecha, así que `new Punto(sc.nextDouble(), sc.nextDouble())` lee primero la x y después la y.
+
+<!-- pasos -->
+1. Guarda las dos coordenadas en el constructor.
+2. En el método, calcula la diferencia en cada eje entre el otro punto y el tuyo.
+3. Suma los cuadrados de las dos diferencias y saca la raíz.
+4. En el principal, crea los dos puntos con lo que lees y pídele la distancia a uno de ellos.
+
+<!-- ojo -->
+El método recibe un solo punto. El otro es el objeto al que se lo pides.
+
+<!-- pregunta -->
+```quiz
+question: ¿Qué distancia hay entre (1, 2) y (4, 6)?
+options:
+  - "7"
+  - "5"
+  - "25"
+answer: 1
+explain: Las diferencias son 3 y 4. La raíz de 9 + 16 es 5.
+```

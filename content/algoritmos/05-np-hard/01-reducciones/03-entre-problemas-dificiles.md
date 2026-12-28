@@ -17,6 +17,16 @@ El problema **SAT** pregunta si existe una asignación de verdadero o falso a la
 
 En los programas, una fórmula se escribe como una lista de cláusulas con números: `3` es x₃ y `-3` es ¬x₃.
 
+```pip
+idea: En una cláusula basta con que se cumpla un literal. En la fórmula tienen que cumplirse todas las cláusulas.
+question: x₁ es falsa, x₂ es verdadera y x₃ es falsa. ¿Se cumple la cláusula [1, -2, 3]?
+options:
+  - Sí
+  - "No"
+answer: 1
+explain: Pide x₁ verdadera, x₂ falsa o x₃ verdadera, y no pasa ninguna.
+```
+
 ## De 3-SAT a conjunto independiente
 
 Un **conjunto independiente** de un grafo es un conjunto de nodos sin arcos entre ellos. El problema pregunta si existe uno de tamaño k. Dada una fórmula con m cláusulas, se arma un grafo:
@@ -53,6 +63,10 @@ independiente: (0, 4, 6) literales verdaderos: [1, 2, -3]
 ```
 
 El conjunto encontrado elige x₁ en la primera cláusula, x₂ en la segunda y ¬x₃ en la tercera: con x₁ y x₂ verdaderas y x₃ falsa se cumplen las tres. La construcción del grafo cuesta O(m²): es polinomial, y por eso conjunto independiente es tan difícil como 3-SAT.
+
+```pip
+idea: Para entender una reducción, pregunta qué representa cada pieza. Aquí, elegir un nodo es decir «este literal cumple su cláusula», y un arco une dos que no pueden ir juntos.
+```
 
 ## Clique y complemento
 

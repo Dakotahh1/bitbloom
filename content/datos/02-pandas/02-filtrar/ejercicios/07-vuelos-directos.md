@@ -124,3 +124,23 @@ else:
 
 <!-- explicacion -->
 Filtrar primero y elegir después deja los tres más baratos entre los que sirven. Al revés, los tres más baratos de toda la tabla podrían tener escalas y quedar descartados.
+
+<!-- pasos -->
+1. Son dos condiciones: que no tenga escalas y que el precio no pase del presupuesto.
+2. Quédate con los que cumplen las dos y muestra cuántos son.
+3. Si no hay ninguno, muestra el aviso.
+4. Si hay, toma los tres más baratos y vuelve a numerarlos desde 0.
+
+<!-- ojo -->
+La línea de «Opciones» se muestra siempre, también cuando no hay vuelos.
+
+<!-- pregunta -->
+```quiz
+question: El presupuesto es de 98000 justos. ¿Cuántas opciones hay?
+options:
+  - "0"
+  - "1"
+  - "5"
+answer: 1
+explain: El vuelo a Mendoza cuesta exactamente eso, y «hasta» lo incluye.
+```

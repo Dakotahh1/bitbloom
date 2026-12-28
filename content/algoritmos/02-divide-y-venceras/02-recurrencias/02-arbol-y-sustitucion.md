@@ -21,6 +21,17 @@ El tamaño llega a 1 cuando n/2ⁱ = 1, es decir, en el nivel log₂ n. Hay log�
 
 Las cuatro preguntas del método son siempre las mismas: ¿cuál es la altura del árbol?, ¿cuántos nodos hay en el nivel i?, ¿cuánto cuesta cada nodo del nivel i?, y ¿cuánto suman todos los niveles?
 
+```pip
+idea: No confundas los niveles con los nodos. Los niveles aumentan de a uno, y los nodos se multiplican en cada nivel.
+question: En el árbol de T(n) = 3T(n/2) + n, ¿cuántos nodos hay en el nivel 4?
+options:
+  - "12"
+  - "16"
+  - "81"
+answer: 2
+explain: "Cada nodo tiene 3 hijos: son 3 · 3 · 3 · 3."
+```
+
 ## Cuando los niveles no cuestan lo mismo
 
 Para T(n) = 3T(n/4) + cn², en el nivel i hay 3ⁱ nodos de tamaño n/4ⁱ, y cada uno cuesta c(n/4ⁱ)²:
@@ -44,6 +55,10 @@ n = 4194304: T(n) / n² = 1.2308
 ```
 
 La razón T(n)/n² se acerca a una constante: 16/13 ≈ 1,23, la suma de la serie 1 + 3/16 + (3/16)² + …
+
+```pip
+idea: "Mira si el costo de los niveles baja, se mantiene o sube. De eso depende quién hace el trabajo: la raíz, todos o las hojas."
+```
 
 ## El método de sustitución
 

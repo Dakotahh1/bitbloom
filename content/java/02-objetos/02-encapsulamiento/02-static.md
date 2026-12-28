@@ -48,11 +48,33 @@ Emitidos: 3
 
 `numero` es de cada ticket; `siguiente` es uno solo para todos, y cada constructor lo usa y lo aumenta.
 
+```pip
+idea: Lo que lleva `static` existe una sola vez y es de la clase. Lo que no lo lleva, lo tiene cada objeto.
+question: En una clase Producto, ¿qué convendría que fuera static?
+options:
+  - El precio
+  - El nombre
+  - Cuántos productos se han creado
+answer: 2
+explain: "Esa cuenta no es de un producto en particular: es de todos."
+```
+
 ## Métodos static
 
 Un método `static` se llama con el nombre de la clase, sin crear objetos: `Ticket.emitidos()`. Así son `Math.sqrt`, `Integer.parseInt` y los métodos que escribiste en el primer módulo.
 
 Como no pertenece a ningún objeto, un método `static` no puede usar atributos que no lo sean: ¿de qué ticket sería ese `numero`? Si lo intentas, javac dice que una variable no estática no se puede usar desde un contexto estático. Es el mismo error que aparece si llamas desde `main` a un método sin `static`, y la razón de por qué `main` es `static`: la máquina virtual lo llama antes de que exista cualquier objeto.
+
+```pip
+idea: Un método `static` trabaja sin objeto, así que no tiene atributos propios que mirar.
+question: Desde main, que es static, ¿cómo usas un método que no lo es?
+options:
+  - Escribiendo su nombre
+  - Creando un objeto y pidiéndoselo
+  - No se puede
+answer: 1
+explain: Con un objeto a mano escribes su variable, un punto y el método.
+```
 
 ## Constantes
 

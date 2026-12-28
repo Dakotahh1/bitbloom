@@ -287,3 +287,13 @@ public class Main {
 
 <!-- explicacion -->
 El primer caso pone dos perlas rojas seguidas a propósito. Si se avanza también después de quitar, la segunda roja se salva: al sacar la primera, la segunda pasa a ser el actual, y avanzar la deja atrás. Con el `else`, cada vuelta hace una sola cosa, quitar o avanzar, y el recorrido igual termina, porque quitar acorta el riel y avanzar se acerca al final.
+
+<!-- pasos -->
+1. Agregar solo engancha la perla al final.
+2. Todos los recorridos parten en el inicio y siguen mientras no se acabe.
+3. Al medir, suma los milímetros de cada perla y avanza.
+4. Al quitar, si la perla es de ese color, sácala y cuéntala. Si no, avanza.
+5. Para el texto, junta los colores con un guion entre ellos.
+
+<!-- ojo -->
+Cuando quitas una perla no avances: la siguiente ya es la actual.

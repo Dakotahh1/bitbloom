@@ -166,3 +166,24 @@ int main(void) {
 Sin podas, la vuelta atrás revisaría las 2^n formas de elegir. Las dos podas cortan las ramas que ya no pueden servir: si la suma pasó de `k`, ningún número positivo la va a bajar, y si llegó a `k`, cualquier número más la haría pasar.
 
 El orden de las formas sale de probar primero tomar cada número. Con 20 números hay más de un millón de formas de elegir, pero las podas descartan la mayoría sin recorrerlas.
+
+<!-- pasos -->
+1. La función recibe la posición del número que toca decidir y cuánto suman los elegidos.
+2. Si la suma es la buscada, cuenta una forma. Si es de las 10 primeras, muéstrala.
+3. Si no quedan números, o la suma se pasó, vuelve sin hacer nada.
+4. Marca el número como elegido y sigue con el próximo, con la suma aumentada.
+5. Después desmárcalo y sigue con el próximo, con la suma de antes.
+
+<!-- ojo -->
+Se muestran a lo más 10 formas, pero se cuentan todas.
+
+<!-- pregunta -->
+```quiz
+question: Los números son 3, 3 y 1, y k es 4. ¿Cuántas formas hay?
+options:
+  - "1"
+  - "2"
+  - "3"
+answer: 1
+explain: Cada 3 con el 1. Los dos valen lo mismo, pero están en posiciones distintas.
+```

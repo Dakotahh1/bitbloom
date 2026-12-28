@@ -234,3 +234,13 @@ print("Conjunto:", *mejor)
 Es una búsqueda exhaustiva con **poda**: el árbol de decisiones tiene hasta 2ⁿ hojas, pero dos ideas lo achican mucho. Llevar un nodo descarta de inmediato a sus vecinos, y una rama que ni llevando todos sus candidatos puede superar al mejor se abandona sin explorarla.
 
 La poda no cambia la clase del problema: en el peor caso sigue siendo exponencial, y se cree que no existe un algoritmo polinomial. Pero transforma un cálculo imposible en uno instantáneo para tamaños moderados, que es justamente lo que se hace en la práctica con instancias pequeñas de problemas NP-hard.
+
+<!-- pasos -->
+1. Decide nodo por nodo, desde el 0: va en el conjunto o no va.
+2. Si va, sus vecinos dejan de ser candidatos.
+3. Prueba primero la rama donde va. Así aparece antes el menor de los que empatan.
+4. Guarda el mejor conjunto, y cámbialo solo cuando encuentres uno más grande.
+5. Abandona una rama si lo elegido, más todos los candidatos que quedan, no supera al mejor.
+
+<!-- ojo -->
+Si hay varios del mismo tamaño, no sirve cualquiera. Revisa la regla del empate.

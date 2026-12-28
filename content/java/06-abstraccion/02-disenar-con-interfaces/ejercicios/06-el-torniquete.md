@@ -275,3 +275,24 @@ public class Main {
 
 <!-- explicacion -->
 Cada fila de la tabla quedó en una clase, y `Torniquete` no tiene ningún `if`. Los empujones viven donde importan: `Abierto` y `Alarma` ni saben que existen, y al crear un `Cerrado` nuevo parten en cero sin que nadie los limpie. Agregar un estado «en reparación» sería escribir otra clase y decidir desde dónde se llega a ella.
+
+<!-- pasos -->
+1. La interfaz tiene un método que recibe el evento y entrega el estado en que queda.
+2. El torniquete guarda su estado y, con cada evento, lo cambia por el que le responde.
+3. Cada clase mira solo los eventos que la cambian. Con los demás se entrega a sí misma.
+4. El cerrado cuenta sus empujones en un atributo, y al tercero entrega una alarma.
+5. El texto de cada estado es su nombre, y el torniquete usa el de su estado.
+
+<!-- ojo -->
+La cuenta de empujones parte de cero cada vez que se cierra.
+
+<!-- pregunta -->
+```quiz
+question: Está recién cerrado. Lo empujan dos veces, llega el guardia y lo empujan otra vez. ¿Cómo queda?
+options:
+  - Cerrado
+  - Abierto
+  - Alarma
+answer: 2
+explain: El guardia no cambia nada si ya estaba cerrado, así que ese es el tercer empujón.
+```

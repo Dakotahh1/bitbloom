@@ -327,3 +327,13 @@ public class Main {
 
 <!-- explicacion -->
 `cumplir` recibe una `Cola` y sirve para las dos sin cambios. Eso es lo que compra la interfaz: se puede reemplazar lo de adentro, por ejemplo por una colección más rápida, y el resto del programa ni se entera. `List` y `ArrayList` tienen la misma relación. El truco de hacer pasar a todos por el final conserva el orden, porque salen y vuelven a entrar en la misma secuencia.
+
+<!-- pasos -->
+1. Llegar es agregar al final, y las dos colecciones ya lo hacen.
+2. Atender es sacar al primero, si hay alguien.
+3. Para el urgente no hay cómo agregar adelante. Agrégalo al final y pasa hacia atrás, uno por uno, a los que ya estaban.
+4. El riel no sabe cuántos tiene: lleva tú la cuenta en un atributo.
+5. En el riel, vuelve al inicio antes de sacar.
+
+<!-- ojo -->
+Las dos colas reciben las mismas órdenes y tienen que responder igual.

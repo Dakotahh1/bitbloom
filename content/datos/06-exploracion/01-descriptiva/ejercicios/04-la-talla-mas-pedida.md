@@ -96,3 +96,23 @@ print("Pedidos:", (pedidos["talla"] == modas[0]).sum())
 
 <!-- explicacion -->
 `mode()` devuelve una Series y no un valor, justamente porque puede haber empate. Todas las modas tienen la misma cantidad de pedidos, así que basta contar la primera.
+
+<!-- pasos -->
+1. Pide el valor más frecuente. Puede venir más de uno.
+2. Si es uno solo, muéstralo con el título en singular.
+3. Si son varios, júntalos con una coma y usa el título en plural.
+4. Cuenta cuántos pedidos tiene una de esas tallas.
+
+<!-- ojo -->
+Con empate cambia también el título: «Tallas más pedidas».
+
+<!-- pregunta -->
+```quiz
+question: Piden 3 poleras S, 3 poleras M y 1 polera L. ¿Qué número va en «Pedidos»?
+options:
+  - "6"
+  - "3"
+  - "7"
+answer: 1
+explain: Es lo que tiene cada una de las que empatan, y no la suma.
+```

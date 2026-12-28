@@ -15,6 +15,17 @@ En la práctica casi nadie parte por los principios. Se parte por una molestia: 
 | Un método trabaja casi solo con los datos de otra clase | responsabilidades | mover el método |
 | Una clase cambia por motivos que no tienen que ver entre sí | responsabilidades | partirla |
 
+```pip
+idea: No hace falta memorizar los nombres. Fíjate en qué te molesta al hacer un cambio, y empieza por ahí.
+question: Una clase le pide a un Cliente ocho datos para calcular su descuento. ¿Qué conviene probar?
+options:
+  - Hacer públicos esos datos
+  - Mover el cálculo a Cliente
+  - Copiar los datos en la otra clase
+answer: 1
+explain: Trabaja casi solo con los datos de Cliente, así que ese método es suyo.
+```
+
 ## Un ejemplo con todo
 
 Este fragmento es de una sala de ensayo que arrienda por horas:
@@ -69,6 +80,10 @@ fila: Tarifa Aviso
 ```
 
 Cada sala tiene su `Tarifa`, y una tarifa nueva es una clase nueva. El aviso puede ser un correo, un mensaje o una lista donde una prueba revisa qué se envió. Y `arrendar` devuelve si se pudo, para que quien la llame decida qué mostrar.
+
+```pip
+idea: "Calcular y mostrar van mejor en métodos distintos: así el cálculo se puede usar y probar solo."
+```
 
 ## Sin exagerar
 

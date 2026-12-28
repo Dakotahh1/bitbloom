@@ -1,0 +1,192 @@
+- question: ¿Qué es Object?
+  also:
+    - para qué sirve la clase Object
+    - una variable que guarda cualquier cosa
+    - una colección que guarda Object
+  lesson: colecciones-de-object#todo-es-un-object
+  answer: |
+    Es la clase de la que vienen todas las demás. Una variable de tipo `Object` puede apuntar a cualquier objeto: un texto, una `Planta`, lo que sea.
+
+    El precio es que Java solo te deja usar lo que tiene un `Object`. Para pedirle algo propio de tu clase, necesitas un cast.
+- question: ¿Cómo le hago un cast a un objeto?
+  also:
+    - convertir un Object en mi clase
+    - Object cannot be converted to
+    - un Object no se puede guardar en una variable de mi clase
+    - para qué sirve el paréntesis con la clase adelante
+  lesson: colecciones-de-object#el-cast-de-vuelta
+  answer: |
+    Con la clase entre paréntesis, apenas lo sacas de la colección:
+
+    ```java
+    Planta p = (Planta) plantas.ver(0);
+    System.out.println(p.getNombre());
+    ```
+
+    En una sola línea, los paréntesis rodean todo el cast: `((Planta) plantas.ver(0)).getNombre()`.
+- question: ¿Qué significa ClassCastException?
+  also:
+    - cannot be cast to class
+    - el cast falla al ejecutar
+    - el objeto no era de esa clase
+  lesson: colecciones-de-object#cuando-el-cast-miente
+  answer: |
+    Le dijiste a Java que un objeto era de una clase, y no lo era. Al compilar te cree, pero al ejecutar lo revisa.
+
+    Mira qué metiste en esa colección. Conviene guardar un solo tipo de objeto en cada una.
+- question: ¿Qué son Bolsa, Riel, Estante y Fichero?
+  also:
+    - hay que importar Riel o Bolsa
+    - qué es un Riel
+    - qué es un Fichero
+    - colecciones que ya vienen hechas
+  lesson: colecciones-de-object#todo-es-un-object
+  answer: |
+    Son colecciones que trae la app, no Java. Se usan sin importar ni escribir nada.
+
+    - `Bolsa`: por posición, desde 0.
+    - `Riel`: recuerda cuál es el actual y avanza.
+    - `Estante`: deja elegir el lugar, desde 1.
+    - `Fichero`: guarda cada objeto con una clave.
+- question: ¿Cómo recorro un Riel?
+  also:
+    - alInicio, seAcabo y avanzar
+    - el ciclo del Riel no termina nunca
+    - la segunda vez no recorre nada
+    - qué es el elemento actual
+  lesson: colecciones-de-object#un-recorrido-con-elemento-actual
+  answer: |
+    Siempre con la misma forma:
+
+    ```java
+    riel.alInicio();
+    while (!riel.seAcabo()) {
+        Planta p = (Planta) riel.actual();
+        riel.avanzar();
+    }
+    ```
+
+    Sin `alInicio()` parte donde quedó la vez anterior. Sin `avanzar()` no termina nunca.
+- question: ¿Cómo quito varios elementos de una Bolsa o un Riel?
+  also:
+    - al quitar se salta el siguiente
+    - sacar todos los que cumplen una condición
+    - eliminar varios de la misma colección
+  lesson: colecciones-de-object#un-recorrido-con-elemento-actual
+  answer: |
+    Al quitar uno, el siguiente ocupa su lugar. Por eso, si quitas, **no avances**:
+
+    ```java
+    if (hayQueSacarlo) {
+        riel.quitar();
+    } else {
+        riel.avanzar();
+    }
+    ```
+
+    Con una `Bolsa` es igual: después de `sacar(i)`, no aumentes `i`.
+- question: ¿Por dónde empiezo cuando piden varias clases?
+  also:
+    - separar mi programa en clases
+    - no sé cómo partir una cátedra
+    - en qué orden escribo las clases
+    - un enunciado con tres clases
+  lesson: un-sistema-de-tres-niveles#como-partir
+  answer: |
+    De adentro hacia afuera:
+
+    1. La clase que no depende de ninguna otra.
+    2. La que la guarda en una colección, con su búsqueda privada.
+    3. El sistema, que les pide las cosas a las otras.
+
+    Al final revisa qué entrega cada método cuando algo no existe o se repite.
+- question: ¿En qué clase va cada método?
+  also:
+    - a qué clase le toca cada cosa
+    - qué significa delegar
+    - el sistema hace todo el trabajo
+  lesson: un-sistema-de-tres-niveles#de-adentro-hacia-afuera
+  answer: |
+    En la que tiene los datos. Si hay que revisar las plantas de un invernadero, el método es del invernadero.
+
+    El sistema encuentra a quién le toca y le pasa el trabajo: `return i.agregarPlanta(p);` responde lo mismo que contestó él.
+- question: ¿Qué significa no exportar colecciones?
+  also:
+    - no entregar la colección interna
+    - devolver una Bolsa nueva
+    - por qué no hacer un getter de la colección
+  lesson: un-sistema-de-tres-niveles#no-exportes-tus-colecciones
+  answer: |
+    Que ningún método público entregue la colección de adentro de tu clase. Quien la recibe podría meter o sacar cosas sin que te enteres.
+
+    Lo que sí puedes entregar es una nueva, creada en el método, con lo que se pidió.
+- question: ¿Devuelvo null o una colección vacía?
+  also:
+    - cuándo se devuelve null
+    - qué devuelvo si no hay nada que entregar
+  lesson: un-sistema-de-tres-niveles#no-exportes-tus-colecciones
+  answer: |
+    Lo que diga el enunciado, porque no son lo mismo: una colección vacía se puede recorrer, y con `null` el programa se detiene.
+
+    Si pide `null` cuando no hay nada, arma la colección y revisa al final si quedó vacía.
+- question: ¿Por qué mi búsqueda solo revisa el primero?
+  also:
+    - return null dentro del ciclo
+    - el método termina en la primera vuelta
+    - busca solo en el primer elemento
+  lesson: un-sistema-de-tres-niveles#de-adentro-hacia-afuera
+  answer: |
+    Porque un `return` termina el método, aunque esté dentro de un ciclo. Si pones `else { return null; }`, la primera vuelta siempre termina.
+
+    Deja solo el `if` con su `return` adentro del ciclo, y el `return null` después de la llave que lo cierra.
+- question: ¿Cómo inserto un elemento en orden?
+  also:
+    - mantener una colección ordenada al agregar
+    - para qué sirve ponerEn
+    - poner un objeto en el lugar que le toca
+  lesson: encargos-de-siempre#insertar-en-orden
+  answer: |
+    Avanza mientras lo que hay sea menor o igual que lo nuevo. Donde te detienes, va:
+
+    ```java
+    int lugar = 1;
+    alturas.ir(lugar);
+    while (lugar <= alturas.largo() && (int) alturas.aqui() <= nueva) {
+        lugar++;
+        alturas.ir(lugar);
+    }
+    alturas.ponerEn(lugar, nueva);
+    ```
+- question: ¿Cómo devuelvo varios números desde un método?
+  also:
+    - devolver un arreglo de tres números
+    - contar los mayores, iguales y menores
+    - un método que entrega varias cuentas
+  lesson: encargos-de-siempre#contar-en-un-arreglo
+  answer: |
+    En un arreglo, con una posición para cada cuenta:
+
+    ```java
+    int[] cuenta = new int[3];
+    cuenta[0]++;
+    return cuenta;
+    ```
+
+    Las posiciones parten en 0, así que solo tienes que sumar en la que corresponde.
+- question: ¿Por qué se pierde lo que guardo en el Fichero?
+  also:
+    - la colección de esa clave sale vacía
+    - crear la Bolsa la primera vez que aparece
+    - una colección por cada clave
+  lesson: encargos-de-siempre#una-coleccion-por-cada-clave
+  answer: |
+    Seguramente creas la bolsa y no la archivas, o creas una nueva cada vez.
+
+    ```java
+    Bolsa b = (Bolsa) fichero.buscar(clave);
+    if (b == null) {
+        b = new Bolsa();
+        fichero.archivar(clave, b);
+    }
+    b.meter(x);
+    ```

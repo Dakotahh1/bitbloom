@@ -203,3 +203,13 @@ else:
 La grilla es un grafo con una celda por nodo y a lo más cuatro arcos por celda, así que m es O(n) y el BFS cuesta O(filas · columnas). No hace falta construir las listas de vecinos: se calculan al vuelo sumando los cuatro desplazamientos.
 
 El diccionario `padre` sirve a la vez para marcar las celdas descubiertas y para reconstruir el camino. Los pasos son las celdas del camino sin contar S: las marcadas con `*` más el paso final hacia E.
+
+<!-- pasos -->
+1. Guarda dónde están la entrada y la salida.
+2. Haz un recorrido en anchura por las celdas, y anota desde cuál se descubrió cada una.
+3. Mira a las vecinas en el orden que pide el enunciado.
+4. Si la salida no se descubrió, avisa.
+5. Si se descubrió, sigue los padres desde la salida hasta la entrada, marcando las celdas y contando los pasos.
+
+<!-- ojo -->
+La salida no se marca, pero el paso que llega a ella sí se cuenta.

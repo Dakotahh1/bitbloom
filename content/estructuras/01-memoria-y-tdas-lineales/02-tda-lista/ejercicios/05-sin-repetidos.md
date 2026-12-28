@@ -132,3 +132,13 @@ Hay dos recorridos a la vez, pero sobre listas distintas: el de afuera avanza po
 `vistos` guarda los mismos punteros que quedaron en `datos`, sin copiarlos. Por eso al final se liberan los enteros solo desde `datos` y `vistos` se destruye sin tocar sus datos.
 
 Esta solución revisa todos los vistos por cada dato. Con 10 números no importa; con 100 000 sí, y en el segundo módulo vas a ver un TDA que responde "¿ya lo vi?" sin recorrer nada.
+
+<!-- pasos -->
+1. Guarda los números en la primera lista.
+2. Escribe la función que recorre una lista y dice si un valor está en ella.
+3. Recorre la primera. Si el número ya está entre los vistos, sácalo y cuéntalo.
+4. Si no está, agrégalo a los vistos y avanza.
+5. Muestra lo que quedó y cuántos sacaste.
+
+<!-- ojo -->
+Si las dos listas comparten los mismos punteros, los datos se liberan una sola vez.

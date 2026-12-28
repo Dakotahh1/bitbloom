@@ -126,3 +126,24 @@ print("Distintos:", 1 + sum(1 for i in range(1, n) if orden[i] != orden[i - 1]))
 Las cuatro preguntas se reducen a ordenar: el preproceso no hace nada, la subrutina ordena en O(n log n) y cada postproceso es una pasada de O(n). La clave es que ordenar deja juntos los valores iguales y vecinos los valores cercanos: la menor diferencia siempre está entre dos elementos consecutivos de la lista ordenada.
 
 Sin ordenar, la menor diferencia exigiría comparar todos los pares, O(n²). Saber a qué problema conocido se reduce uno nuevo es muchas veces la forma más rápida de resolverlo.
+
+<!-- pasos -->
+1. Ordena los datos una sola vez. Las cuatro respuestas salen de esa lista.
+2. La mediana está en la posición que dice el enunciado.
+3. Al ordenar, los iguales quedan juntos. El primer par de vecinos iguales es el menor repetido.
+4. La menor diferencia siempre está entre dos vecinos. Sáltate los que son iguales.
+5. Para contar los distintos, mira cuántas veces cambia el valor.
+
+<!-- ojo -->
+Las dos respuestas para «no hay» no se escriben igual: una es ninguno y la otra es ninguna.
+
+<!-- pregunta -->
+```quiz
+question: Los datos son 9 4 7 4 12. ¿Cuál es la menor diferencia?
+options:
+  - "0"
+  - "2"
+  - "3"
+answer: 1
+explain: Se comparan valores distintos, así que los dos 4 no cuentan. Queda 9 - 7.
+```

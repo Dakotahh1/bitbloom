@@ -71,3 +71,12 @@ print(f"{cantidad} x {producto} = ${total}")
 
 <!-- explicacion -->
 Había tres problemas. `Cantidad` con mayúscula no existe (`NameError`). El precio y la cantidad nunca se convertían a número, así que no se podían multiplicar entre sí (`TypeError`). Y al final se intentaba unir texto con `+` a un número (`TypeError` otra vez). Con la f-string, el total se mete directamente dentro del texto.
+
+<!-- pasos -->
+1. Ejecuta el programa y lee la última línea del error.
+2. Piensa qué tipo entrega cada lectura y cuáles de esos datos tienen que ser números.
+3. Compara los nombres de las variables letra por letra.
+4. Muestra el total dentro del mismo texto, sin sumarlo.
+
+<!-- ojo -->
+Al arreglar un error puede aparecer otro. Ejecuta de nuevo cada vez.

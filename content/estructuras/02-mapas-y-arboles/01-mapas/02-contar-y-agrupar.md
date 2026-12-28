@@ -61,6 +61,16 @@ raton: 1
 
 El mapa cuenta y la lista recuerda el orden en que apareció cada palabra, porque el recorrido del mapa no sigue ningún orden útil. Las dos estructuras guardan los mismos punteros, así que la memoria se libera una sola vez.
 
+```pip
+idea: Si una estructura no hace todo lo que necesitas, usa dos. Cada una se encarga de lo que hace bien.
+question: Solo quieres saber cuántas palabras distintas hay. ¿Necesitas la lista?
+options:
+  - Sí, para contarlas
+  - No, basta con el tamaño del mapa
+answer: 1
+explain: La lista solo hace falta si después las muestras en orden.
+```
+
 Cada búsqueda y cada inserción toman tiempo constante en promedio, así que contar `n` palabras cuesta O(n). Con una lista de pares (palabra, cuenta), cada búsqueda recorrería la lista y el total sería O(n²).
 
 ```quiz
@@ -131,6 +141,17 @@ quimica (1): dani
 ```
 
 El esquema es el mismo de antes: si el curso no está, se crea su lista vacía y se inserta; si está, se toma la lista que ya tiene. Después, el alumno se agrega a esa lista en los dos casos.
+
+```pip
+idea: El valor de un mapa puede ser un número, una lista o un struct. Elige lo que necesitas saber de cada clave.
+question: De cada alumno quieres su promedio, y las notas llegan de a una. ¿Qué guardas?
+options:
+  - Solo el promedio hasta ahora
+  - Solo la última nota
+  - La suma y cuántas notas lleva
+answer: 2
+explain: Con esas dos cosas, el promedio se calcula al final. Solo con el promedio no sabrías cuánto pesa la nota nueva.
+```
 
 ```quiz
 question: En el ejemplo de los cursos, ¿para qué sirve la lista orden?

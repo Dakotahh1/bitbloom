@@ -148,3 +148,12 @@ int main(void) {
 
 <!-- explicacion -->
 La primera fila define la suma objetivo. Dentro del mismo ciclo se suma la fila `i` (`m[i][j]`) y la columna `i` (`m[j][i]`), aprovechando que la matriz es cuadrada. Apenas una línea falla, la función devuelve 0 sin seguir revisando. El parámetro `int m[][MAX]` lleva el número de columnas, como explica la lección.
+
+<!-- pasos -->
+1. Suma la primera fila: ese es el valor que tienen que dar todas.
+2. Compara con él la suma de cada fila y la de cada columna.
+3. Compara también las dos diagonales.
+4. Basta con que una sola no coincida para que no sea mágico.
+
+<!-- ojo -->
+No alcanza con las filas: también cuentan las columnas y las dos diagonales.

@@ -49,6 +49,17 @@ p.show()
 - `scale_y_continuous(limits=..., breaks=...)` fija el rango del eje y y sus marcas.
 - `show_legend=False` quita la leyenda, que aquí sobra porque el eje x ya dice la sección.
 
+```pip
+idea: Cuidado con los límites de un eje. Si lo recortas, una diferencia chica se ve enorme.
+question: Dos cursos tienen promedio 5.3 y 5.5, y el eje va de 5.2 a 5.6. ¿Qué parece a simple vista?
+options:
+  - Que son casi iguales
+  - Que uno es mucho mejor que el otro
+  - Que los dos están reprobados
+answer: 1
+explain: Con el eje de 1 a 7, la diferencia casi no se nota.
+```
+
 ## Temas
 
 Un **tema** cambia todo lo que no son datos: el fondo, la grilla, las fuentes. `theme_minimal()` y `theme_bw()` son dos de los más sobrios, y `theme(...)` ajusta detalles, como el tamaño de la figura en pulgadas:
@@ -69,6 +80,10 @@ p.show()
 ```
 
 `coord_flip()` intercambia los ejes, y es una forma rápida de pasar a barras horizontales.
+
+```pip
+idea: Deja el tema para el final. Primero que el gráfico diga lo correcto, y después que se vea bien.
+```
 
 ## Guardar
 

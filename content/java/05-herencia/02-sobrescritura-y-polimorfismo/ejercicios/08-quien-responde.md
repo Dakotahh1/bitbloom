@@ -237,3 +237,13 @@ public class Main {
 
 <!-- explicacion -->
 El orden de las preguntas en `llamar` es el de la vida real: primero todo lo que revisa el compilador, que solo conoce `tipo` y `como`, y después lo que pasa al ejecutar, que depende de `objeto`. La última línea no usa `como`: el casting decide si se puede llamar, pero quien responde es siempre la clase del objeto. Por eso `((A) x).f()` ejecuta la versión de `B`.
+
+<!-- pasos -->
+1. Una clase guarda su nombre, su superclase y los métodos que escribe.
+2. Responde dos preguntas subiendo por sus superclases: si es otra clase, y quién escribió un método.
+3. Una variable guarda dos clases: la de su tipo y la de su objeto.
+4. Al llamar, primero revisa lo que haría el compilador: si el casting es posible y si ese tipo tiene el método.
+5. Después mira el objeto: si es de esa clase, busca quién responde partiendo desde la clase del objeto.
+
+<!-- ojo -->
+Con casting, el compilador busca el método en esa clase. Quién responde lo sigue decidiendo el objeto.

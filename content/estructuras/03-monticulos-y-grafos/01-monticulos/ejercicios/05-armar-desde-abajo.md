@@ -254,3 +254,22 @@ int main(void) {
 Uno por uno, cada dato puede subir hasta la raíz, y con datos crecientes eso pasa siempre: el total es cercano a n log₂ n, más de tres millones de intercambios para 200 000 datos. Desde abajo, la mitad de los nodos no se mueven y los que bajan mucho son pocos, así que el total queda siempre bajo n.
 
 Los dos montículos cumplen la regla, aunque sus arreglos sean distintos. Es una diferencia importante cuando hay que armar un montículo grande de una vez, como en heapsort.
+
+<!-- pasos -->
+1. Subir y bajar son los de la lección, pero cuentan sus intercambios y devuelven el total.
+2. Uno por uno: sube cada posición, desde la 1 hasta la última, y suma lo que devuelve cada llamada.
+3. Desde abajo: baja cada nodo que tiene hijos, desde el último hasta la raíz, y suma igual.
+
+<!-- ojo -->
+Las dos formas pueden dar montículos distintos, y los dos están bien.
+
+<!-- pregunta -->
+```quiz
+question: Los datos son 1, 2, 3, 4 y 5. Al armar desde abajo, ¿cuál es el primero que baja?
+options:
+  - El 1
+  - El 2
+  - El 5
+answer: 1
+explain: Está en la posición 5 / 2 - 1, que es la 1. Los que vienen después son hojas.
+```

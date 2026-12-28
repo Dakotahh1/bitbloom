@@ -126,3 +126,13 @@ public class Main {
 
 <!-- explicacion -->
 `main` no sabe que por dentro se usa `parseDouble` ni que existe `NumberFormatException`: solo conoce `NotaInvalidaException`, y un solo `catch` cubre los dos motivos de rechazo. Los mensajes usan el texto original y no el número convertido, para mostrar exactamente lo que se escribió.
+
+<!-- pasos -->
+1. La excepción solo le pasa su mensaje a la superclase.
+2. Para leer una nota, intenta convertir el texto. Si no se puede, atrapa ese error y lanza el tuyo.
+3. Si es un número, revisa el rango y lanza el otro mensaje si está fuera.
+4. En cada línea intenta leer la nota. Si resulta, muéstrala y súmala.
+5. Al final hay dos casos: no hubo ninguna válida, o van el promedio y cuántas eran.
+
+<!-- ojo -->
+Un número con coma, como 6,5, tampoco sirve.

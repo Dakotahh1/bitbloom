@@ -69,3 +69,23 @@ else:
 
 <!-- explicacion -->
 Los dos casos especiales se revisan primero y el `else` atrapa todo lo demás. Cuidado con los bordes: a los 12 años ya se paga tarifa general y a los 65 ya es adulto mayor.
+
+<!-- pasos -->
+1. Lee la edad como entero.
+2. Pregunta primero por los niños y después por los adultos mayores.
+3. El resto paga la tarifa general.
+4. Muestra el nombre de la tarifa con su precio.
+
+<!-- ojo -->
+Mira bien los bordes: qué pasa justo a los 12 y justo a los 65.
+
+<!-- pregunta -->
+```quiz
+question: ¿Qué tarifa paga alguien de 12 años?
+options:
+  - La infantil
+  - La general
+  - La de adulto mayor
+answer: 1
+explain: La infantil es para menores de 12, y quien ya tiene 12 no entra en ese grupo.
+```

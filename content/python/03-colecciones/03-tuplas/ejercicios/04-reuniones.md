@@ -120,3 +120,13 @@ if choques == 0:
 
 <!-- explicacion -->
 Pasar todo a minutos convierte las horas en números fáciles de comparar y ordenar. Como cada reunión es una tupla `(inicio, fin)`, `sort()` las ordena por inicio sin más trabajo. Después basta comparar cada reunión con la anterior: hay choque si empieza antes de que la otra termine. El formato `:02d` agrega un cero a la izquierda cuando el número tiene un solo dígito.
+
+<!-- pasos -->
+1. Convierte cada hora a minutos desde la medianoche: así se comparan y se ordenan fácil.
+2. Guarda cada reunión como una tupla con su inicio y su término, y ordena la lista.
+3. Escribe una función que pase los minutos a horas y minutos de dos dígitos.
+4. Muestra todas y después compara cada una con la anterior.
+5. Hay choque si empieza antes de que la otra termine.
+
+<!-- ojo -->
+Las horas y los minutos llevan siempre dos dígitos.

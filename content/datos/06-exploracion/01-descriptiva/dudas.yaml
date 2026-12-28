@@ -1,0 +1,128 @@
+- question: ¿Qué es la mediana?
+  also:
+    - diferencia entre promedio y mediana
+    - qué es la media
+    - cuándo uso la mediana
+  lesson: centro-y-dispersion#promedio-y-mediana
+  answer: |
+    Es el valor del medio cuando ordenas los datos. El promedio, o media, los suma y divide por cuántos son.
+
+    ```python
+    s.mean()      # promedio
+    s.median()    # mediana
+    ```
+
+    Si hay unos pocos valores muy altos, como en los sueldos, el promedio sube y la mediana casi no se mueve. Ahí la mediana describe mejor a la mayoría.
+- question: ¿Qué es la moda?
+  also:
+    - el valor más frecuente
+    - para qué sirve mode
+    - por qué mode entrega una Series
+  lesson: centro-y-dispersion#la-moda
+  answer: |
+    Es el valor que más se repite. Sirve también para categorías, como una talla, donde no hay promedio:
+
+    ```python
+    sueldos["cargo"].mode()
+    ```
+
+    Entrega una Series porque puede haber empate. Si quieres solo el primero, pide `mode()[0]`.
+- question: ¿Cómo sé si los datos están muy repartidos?
+  also:
+    - medir la dispersión
+    - qué es la varianza
+    - std y var en pandas
+  lesson: centro-y-dispersion#dispersion
+  answer: |
+    Con la desviación estándar, que dice cuánto se alejan los datos de su promedio, en las mismas unidades. Si es chica, son parecidos.
+
+    ```python
+    s.std()    # desviación estándar
+    s.var()    # varianza: la desviación al cuadrado
+    ```
+
+    Para comparar cosas de distinta escala, divide la desviación por el promedio. Eso es el coeficiente de variación.
+- question: ¿Por qué pandas divide por n - 1?
+  also:
+    - desviación muestral o poblacional
+    - la desviación de NumPy y la de pandas no coinciden
+  lesson: centro-y-dispersion#dispersion
+  answer: |
+    Porque casi siempre tus datos son una muestra de algo más grande, y dividir por `n` haría parecer que varían menos de lo que varían de verdad.
+
+    NumPy divide por `n`, así que entrega un número un poco menor. Con `a.std(ddof=1)` hace lo mismo que pandas.
+- question: ¿Qué es un cuartil?
+  also:
+    - para qué sirve quantile
+    - qué son Q1 y Q3
+    - qué es un percentil
+  lesson: centro-y-dispersion#cuartiles
+  answer: |
+    Los cuartiles cortan los datos ordenados en cuatro partes con la misma cantidad:
+
+    ```python
+    s.quantile(0.25)                 # el primero
+    s.quantile([0.25, 0.5, 0.75])    # los tres
+    ```
+
+    Bajo el primero queda un cuarto de los datos, y el segundo es la mediana. Un percentil es lo mismo, pero con cien partes.
+- question: ¿Qué es el rango intercuartílico?
+  also:
+    - qué es el IQR
+    - la distancia entre los cuartiles
+  lesson: centro-y-dispersion#cuartiles
+  answer: |
+    Es el tercer cuartil menos el primero. Entre los dos está la mitad central de los datos.
+
+    Un valor muy raro casi no lo cambia, a diferencia del rango completo. Es el largo de la caja en un diagrama de caja.
+- question: ¿Por qué un cuartil no está en mis datos?
+  also:
+    - quantile entrega un valor que no existe
+    - pandas interpola
+  lesson: centro-y-dispersion#cuartiles
+  answer: |
+    Porque el corte puede caer entre dos datos, y pandas calcula un punto intermedio. Si los dos del centro son 4 y 6, la mediana es 5, aunque nadie tenga un 5.
+- question: ¿Qué es la asimetría?
+  also:
+    - para qué sirve skew
+    - cola hacia la derecha
+    - la distribución no es simétrica
+  lesson: centro-y-dispersion#promedio-y-mediana
+  answer: |
+    Dice hacia qué lado se estiran los datos. Con **cola a la derecha** hay unos pocos valores muy altos, y el promedio suele quedar sobre la mediana. Con cola a la izquierda es al revés.
+
+    `s.skew()` la mide: positiva hacia la derecha, negativa hacia la izquierda y cerca de 0 si es simétrica.
+- question: ¿Qué es un valor atípico?
+  also:
+    - encontrar datos raros
+    - qué es un outlier
+    - cómo encuentro los valores atípicos
+    - la regla de 1.5 por el rango intercuartílico
+  lesson: atipicos#la-regla-del-rango-intercuartilico
+  answer: |
+    Es un dato que queda muy lejos del resto. La regla más usada marca los que están a más de 1,5 rangos intercuartílicos de la caja:
+
+    - bajo `Q1 - 1.5 * IQR`
+    - sobre `Q3 + 1.5 * IQR`
+
+    Son los puntos sueltos de un diagrama de caja.
+- question: ¿Borro los valores atípicos?
+  also:
+    - qué hago con un valor atípico
+    - un dato raro en mi tabla
+    - eliminar los outliers
+  lesson: atipicos#que-hacer-con-un-valor-atipico
+  answer: |
+    No de inmediato. Primero revisa si es un error, como un cero de más, y corrígelo si puedes.
+
+    Si es real, déjalo: puede ser lo más interesante. Usa la mediana y el rango intercuartílico, que no se dejan arrastrar. Y si lo sacas, dilo en el informe.
+- question: ¿Qué es el puntaje z?
+  also:
+    - a cuántas desviaciones del promedio está un dato
+    - z-score
+    - por qué ningún puntaje z llega a 3
+  lesson: atipicos#la-regla-del-puntaje-z
+  answer: |
+    Dice a cuántas desviaciones estándar del promedio está un dato: se le resta el promedio y se divide por la desviación. Un 2 está dos desviaciones más arriba, y un -1, una más abajo.
+
+    Con pocos datos nunca llega a ser muy grande. Por eso, para buscar atípicos, conviene más la regla del rango intercuartílico.

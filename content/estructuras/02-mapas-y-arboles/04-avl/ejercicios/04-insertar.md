@@ -330,3 +330,24 @@ int main(void) {
 La recursión hace el trabajo de recorrer el camino dos veces: al bajar busca dónde va la clave, y al volver cada llamada balancea su nodo y devuelve la raíz que quedó, que el padre conecta en `raiz->izq` o `raiz->der`. El primer nodo desbalanceado que se encuentra al volver es el más bajo, y al arreglarlo el subárbol recupera su altura anterior, así que ningún ancestro necesita otra rotación.
 
 El hijo del lado alto decide entre rotación simple y doble: si está inclinado hacia afuera, como en LL o RR, basta una; si está inclinado hacia adentro, primero hay que enderezarlo. Cada inserción cuesta O(log n).
+
+<!-- pasos -->
+1. Inserta como en un árbol común. A la vuelta, cada nodo del camino pasa por balancear.
+2. Balancear parte por actualizar la altura del nodo.
+3. Si el balance es mayor que 1, mira a su hijo izquierdo. Si es menor que -1, mira al derecho.
+4. Si ese hijo se inclina hacia el lado contrario, rótalo primero a él.
+5. Después rota el nodo y devuelve la nueva raíz.
+
+<!-- ojo -->
+En una rotación doble se muestra un solo caso, con la clave del nodo desbalanceado y no la de su hijo.
+
+<!-- pregunta -->
+```quiz
+question: Se insertan 10, 30 y 20, en ese orden. ¿Qué caso aparece?
+options:
+  - RR en 10
+  - RL en 10
+  - LR en 30
+answer: 1
+explain: El 10 queda con balance -2, y su hijo, el 30, se inclina a la izquierda por el 20.
+```

@@ -86,3 +86,12 @@ int main(void) {
 
 <!-- explicacion -->
 El truco está en el orden: la llamada `binario(n / 2)` va antes del `printf`. Así, cada llamada espera a que se muestren todos los dígitos de la izquierda y recién después muestra el suyo, que es el de más a la derecha. Si el `printf` fuera primero, los dígitos saldrían al revés. Cuando `n` es 0 o 1 no hay nada más que dividir, y la función solo muestra ese dígito.
+
+<!-- pasos -->
+1. El último dígito binario es el resto de dividir por dos.
+2. Los dígitos que van antes son el binario de la mitad del número.
+3. Si el número es 2 o más, pide primero el binario de la mitad.
+4. Cuando esa llamada vuelva, muestra el resto.
+
+<!-- ojo -->
+Los restos aparecen del último al primero. Y piensa qué se muestra para el cero.

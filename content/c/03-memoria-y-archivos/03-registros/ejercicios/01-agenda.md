@@ -124,3 +124,23 @@ int main(void) {
 
 <!-- explicacion -->
 Guardar el teléfono como texto es una buena decisión: no se hacen cuentas con él, puede empezar con 0 y así no hay riesgo de que no quepa en un `int`. Los límites `%30s` y `%9s` protegen los arreglos de entradas demasiado largas.
+
+<!-- pasos -->
+1. Pide memoria para la cantidad de contactos que se lee.
+2. Lee cada nombre y su teléfono en un elemento del arreglo.
+3. Escribe una función de comparación con el orden alfabético de los nombres.
+4. Ordena, muestra un contacto por línea y libera la memoria.
+
+<!-- ojo -->
+Con un teléfono no se hacen cuentas. Relee cómo propone guardarlo el enunciado.
+
+<!-- pregunta -->
+```quiz
+question: Los nombres son Zoe, ana y Bruno. ¿En qué orden salen?
+options:
+  - ana, Bruno, Zoe
+  - Bruno, Zoe, ana
+  - Zoe, ana, Bruno
+answer: 1
+explain: Para strcmp las mayúsculas van antes que las minúsculas, así que ana queda al final.
+```

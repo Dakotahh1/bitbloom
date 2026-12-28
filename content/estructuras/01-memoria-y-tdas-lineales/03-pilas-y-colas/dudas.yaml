@@ -1,0 +1,175 @@
+- question: ¿Qué es una pila?
+  also:
+    - qué significa LIFO
+    - el último que entra es el primero que sale
+    - para qué sirve una pila
+  lesson: pilas
+  answer: |
+    Es una colección donde solo se toca el último dato que entró, que está en el **tope**. Se agrega con `push` y se saca con `pop`.
+
+    Sirve cuando lo más reciente va primero: deshacer cambios, volver a la página anterior o revisar paréntesis.
+- question: ¿Qué es una cola?
+  also:
+    - qué significa FIFO
+    - el primero que entra es el primero que sale
+    - una fila de espera
+  lesson: colas
+  answer: |
+    Es una colección donde se agrega por atrás y se saca por adelante, como en una fila. Sale primero el que llegó primero.
+
+    Sirve para atender en orden de llegada: una impresora, los turnos, las tareas pendientes.
+- question: ¿Qué diferencia hay entre una pila y una cola?
+  also:
+    - cuándo uso una pila y cuándo una cola
+    - pila o cola
+  lesson: pilas-y-colas-juntas#pila-o-cola
+  answer: |
+    Cuál dato sale. En la pila es el **último** que entró, y en la cola, el **primero**.
+
+    Si entran 1, 2 y 3, la pila entrega 3, 2, 1, y la cola, 1, 2, 3. Por eso la pila invierte y la cola conserva el orden.
+- question: ¿Cómo uso stack.h?
+  also:
+    - '#include "stack.h"'
+    - stack_push y stack_pop
+    - cómo creo una pila
+  lesson: pilas#el-tda-pila
+  answer: |
+    ```c
+    #include "stack.h"
+
+    Stack *S = stack_create();
+    stack_push(S, &x);
+    int *tope = stack_pop(S);
+    stack_destroy(S);
+    ```
+
+    Guarda punteros, igual que la lista, y no libera tus datos.
+- question: ¿Cómo uso queue.h?
+  also:
+    - sacar el primero de la cola
+    - '#include "queue.h"'
+    - queue_insert y queue_remove
+    - cómo creo una cola
+  lesson: colas#el-tda-cola
+  answer: |
+    ```c
+    #include "queue.h"
+
+    Queue *Q = queue_create();
+    queue_insert(Q, "Ana");
+    char *primero = queue_remove(Q);
+    queue_destroy(Q);
+    ```
+
+    Guarda punteros, y no libera tus datos.
+- question: ¿Qué diferencia hay entre stack_top y stack_pop?
+  also:
+    - diferencia entre pop y top
+    - mirar el tope sin sacarlo
+    - diferencia entre queue_front y queue_remove
+  lesson: pilas#el-tda-pila
+  answer: |
+    `stack_top` **mira** el tope y lo deja donde está. `stack_pop` lo **saca** y lo devuelve. En la cola son `queue_front` y `queue_remove`.
+
+    Todas devuelven `NULL` si no hay datos, así que revisa antes de usar lo que te entregan.
+- question: ¿Cómo recorro una pila?
+  also:
+    - mostrar una pila completa
+    - ver los datos de una pila sin perderla
+  lesson: pilas-y-colas-juntas#ver-una-pila-sin-perderla
+  answer: |
+    No se recorre: se vacía en una pila auxiliar y se vuelve a llenar. Al devolver cada dato puedes mirarlo, del fondo al tope:
+
+    ```c
+    while (stack_size(S) > 0) {
+        stack_push(aux, stack_pop(S));
+    }
+    while (stack_size(aux) > 0) {
+        int *x = stack_pop(aux);
+        printf("%d ", *x);
+        stack_push(S, x);
+    }
+    ```
+- question: ¿Cómo recorro una cola?
+  also:
+    - mostrar una cola completa
+    - ver los datos de una cola sin perderla
+  lesson: colas#recorrer-sin-recorrer
+  answer: |
+    Saca cada dato y vuelve a ponerlo al final, tantas veces como datos hay:
+
+    ```c
+    int n = queue_size(Q);
+    for (int i = 0; i < n; i++) {
+        int *x = queue_remove(Q);
+        printf("%d ", *x);
+        queue_insert(Q, x);
+    }
+    ```
+
+    Al terminar, la cola queda como estaba.
+- question: ¿Cómo doy vuelta una cola?
+  also:
+    - invertir una cola
+    - invertir una palabra con una pila
+    - dar vuelta el orden de los datos
+  lesson: pilas-y-colas-juntas#dar-vuelta-una-cola
+  answer: |
+    Pasa todo a una pila y devuélvelo. La pila lo entrega al revés:
+
+    ```c
+    while (queue_size(Q) > 0) {
+        stack_push(S, queue_remove(Q));
+    }
+    while (stack_size(S) > 0) {
+        queue_insert(Q, stack_pop(S));
+    }
+    ```
+- question: ¿Cómo sé si los paréntesis están bien cerrados?
+  also:
+    - paréntesis balanceados
+    - revisar corchetes y llaves
+  lesson: pilas#guardar-el-estado-anterior
+  answer: |
+    Con una pila que recuerde lo que está abierto. Cuando llega un símbolo que cierra, tiene que ser la pareja del último que se abrió, que es justo el que está en el tope.
+
+    Al final no puede quedar nada en la pila: sería algo que nunca se cerró.
+- question: ¿Cómo funciona deshacer y rehacer?
+  also:
+    - Ctrl+Z con dos pilas
+    - por qué al escribir algo nuevo no puedo rehacer
+  lesson: pilas-y-colas-juntas#deshacer-y-rehacer
+  answer: |
+    Con dos pilas: una con lo hecho y otra con lo deshecho. Deshacer mueve el tope de la primera a la segunda, y rehacer, al revés.
+
+    Un cambio nuevo vacía la segunda, porque lo que habías deshecho ya no calza con lo que hay ahora.
+- question: ¿Por qué se apila la dirección de una letra?
+  also:
+    - stack_push(S, &palabra[i])
+    - guardar caracteres en una pila
+    - apilar sin malloc
+  lesson: pilas#dar-vuelta-una-palabra
+  answer: |
+    Porque la pila guarda punteros. Cada letra ya tiene su lugar dentro del arreglo, y basta con decir dónde está:
+
+    ```c
+    stack_push(S, &palabra[i]);
+    char *c = stack_pop(S);
+    ```
+
+    No hace falta `malloc` mientras el arreglo siga existiendo.
+- question: ¿Por qué hay que convertir lo que devuelve queue_front?
+  also:
+    - (char *) queue_front(fila)
+    - mostrar un void * con printf
+    - format specifies type 'char *' but the argument has type 'void *'
+  lesson: colas#una-fila-de-atencion
+  answer: |
+    Porque devuelve un `void *`, y `printf` no sabe qué hay ahí. Conviértelo, o recíbelo antes en una variable con su tipo:
+
+    ```c
+    printf("%s\n", (char *) queue_front(fila));
+
+    char *siguiente = queue_front(fila);
+    printf("%s\n", siguiente);
+    ```

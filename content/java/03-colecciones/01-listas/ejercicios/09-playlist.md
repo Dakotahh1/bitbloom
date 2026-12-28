@@ -227,3 +227,24 @@ public class Main {
 
 <!-- explicacion -->
 Subir y bajar son el mismo intercambio con distinto vecino, así que los dos usan `intercambiar`, que además revisa las posiciones. Desde afuera se cuenta desde 1, como lo haría una persona, y solo `Playlist` sabe que por dentro la lista parte en 0. Java también tiene `Collections.swap(lista, i, j)`, que intercambia dos posiciones en una línea.
+
+<!-- pasos -->
+1. La canción guarda su título y su duración, y se muestra en minutos y segundos.
+2. En la playlist, escribe un método que diga si existe una posición contada desde 1.
+3. Escribe otro que intercambie dos posiciones solo si existen las dos.
+4. Subir intercambia con la anterior y bajar, con la siguiente.
+5. Al mostrar, numera desde 1 y suma los segundos para el total.
+
+<!-- ojo -->
+Las posiciones de las órdenes parten en 1 y las de la lista en 0.
+
+<!-- pregunta -->
+```quiz
+question: La lista es Intro, Calma, Tormenta. Llega bajar 3. ¿Qué pasa?
+options:
+  - Tormenta pasa al comienzo
+  - Muestra Posición inválida
+  - No muestra nada
+answer: 1
+explain: Después de la última no hay otra con que intercambiarla.
+```

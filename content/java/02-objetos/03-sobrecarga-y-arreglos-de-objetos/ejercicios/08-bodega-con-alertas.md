@@ -246,3 +246,13 @@ public class Main {
 
 <!-- explicacion -->
 Las órdenes `vender` y `reponer` leen el código y la cantidad aunque el código no exista, para no dejar números sin leer que se confundirían con la orden siguiente. La bodega no muestra nada por su cuenta: `alertas()` arma el texto y el `main` lo muestra.
+
+<!-- pasos -->
+1. El producto guarda sus cuatro datos, vende si le alcanza, repone y dice si está bajo el mínimo.
+2. La bodega guarda los productos en un arreglo y busca uno por su código.
+3. Por cada orden con código, busca el producto. Si no existe, avisa.
+4. Al vender, elige el mensaje según lo que responda el producto.
+5. Las alertas recorren los productos y juntan los que están bajo el mínimo.
+
+<!-- ojo -->
+Lee bien cuándo hay que reponer: ¿vale también cuando el stock es igual al mínimo?

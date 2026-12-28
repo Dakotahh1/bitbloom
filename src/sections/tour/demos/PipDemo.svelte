@@ -15,17 +15,17 @@
 
   const ASK: { id: string; label: string; icon: IconName; reply: string; mood: Mood }[] = [
     {
-      id: 'pista',
-      label: 'Dame una pista',
-      icon: 'lightbulb',
-      reply: 'Prueba tu programa con un ejemplo chico, como 3, antes de pensar en todos los casos.',
+      id: 'enunciado',
+      label: 'No entiendo lo que me piden',
+      icon: 'magnifying-glass',
+      reply: 'Hagamos un caso a mano. Si sabes qué debería salir, ya entendiste el enunciado.',
       mood: 'thinking',
     },
     {
-      id: 'animo',
-      label: 'Dime algo',
+      id: 'duda',
+      label: 'Tengo una duda de la materia',
       icon: 'chat-circle-dots',
-      reply: 'Equivocarse es parte de programar. Cada error que lees te enseña algo.',
+      reply: 'Escríbela con tus palabras. Te respondo corto y te muestro la lección donde está.',
       mood: 'happy',
     },
     {
@@ -93,7 +93,7 @@
       {#if asked}
         <p>{asked.reply}</p>
       {:else}
-        <p>Tócame cuando quieras una pista o un empujón. Si no me necesitas, no interrumpo.</p>
+        <p>Tócame cuando te atasques o tengas una duda. Si no me necesitas, no interrumpo.</p>
       {/if}
     </div>
   </div>
@@ -147,7 +147,7 @@
     z-index: 2;
     display: grid;
     gap: 2px;
-    min-width: 180px;
+    width: max-content;
     padding: 6px;
     border-radius: 16px;
     background: var(--surface-1);

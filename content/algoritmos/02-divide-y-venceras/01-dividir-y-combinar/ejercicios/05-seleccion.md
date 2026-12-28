@@ -135,3 +135,24 @@ for k in ks:
 Quickselect es Quicksort sin la mitad del trabajo: después de separar, el k-ésimo está en uno solo de los grupos, así que solo ese se sigue procesando. Si el pivote deja grupos de tamaños parecidos, el costo es n + n/2 + n/4 + … < 2n: O(n) en promedio, mejor que ordenar.
 
 El peor caso sigue siendo O(n²), cuando el pivote es siempre uno de los extremos. El tema de recurrencias muestra una forma de elegir el pivote, la mediana de medianas, que garantiza O(n) incluso en el peor caso.
+
+<!-- pasos -->
+1. Elige un pivote y separa la lista en menores, iguales y mayores.
+2. Si k cae entre los menores, sigue buscando solo ahí.
+3. Si cae entre los iguales, la respuesta es el pivote.
+4. Si cae entre los mayores, sigue ahí, pero resta a k los que dejaste atrás.
+5. No ordenes ninguna parte: cada vez queda una lista más chica.
+
+<!-- ojo -->
+Hay muchos repetidos, y cada uno ocupa su propia posición.
+
+<!-- pregunta -->
+```quiz
+question: La lista es 7 3 7 1 9. ¿Cuál es el de k = 4?
+options:
+  - "3"
+  - "7"
+  - "9"
+answer: 1
+explain: En orden es 1 3 7 7 9. Los dos 7 ocupan las posiciones 3 y 4.
+```

@@ -180,3 +180,13 @@ int main(void) {
 Los racimos son el punto débil del sondeo lineal: una clave que cae en cualquier casilla de un racimo termina al final de él y lo alarga, así que los racimos grandes crecen más rápido que los chicos.
 
 Para medirlos sin cortar uno que da la vuelta, el recorrido parte justo después de una casilla vacía, que siempre existe porque hay menos claves que casillas, y da una vuelta completa. Partir en la casilla 0 contaría como dos racimos uno que ocupa el final y el inicio de la tabla.
+
+<!-- pasos -->
+1. Para cada clave, parte en su casilla y avanza hasta una vacía. Cuenta cada casilla que miras.
+2. Muestra la tabla, con un punto en las vacías.
+3. Para el racimo, cuenta casillas ocupadas seguidas. Cada vez que aparece una vacía, la cuenta vuelve a cero.
+4. Haz ese recorrido partiendo justo después de una casilla vacía, para no cortar ningún racimo.
+5. Quédate con la cuenta más alta.
+
+<!-- ojo -->
+La última casilla y la primera son vecinas: un racimo puede estar en las dos puntas.

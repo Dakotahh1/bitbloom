@@ -113,3 +113,24 @@ print("Descienden:", tabla["equipo"].iloc[-2:].tolist())
 
 <!-- explicacion -->
 Con varias columnas, `sort_values` ordena por la primera y usa las siguientes solo para desempatar. Después de ordenar, las etiquetas ya no siguen el orden de las filas, así que las posiciones se piden con `iloc`.
+
+<!-- pasos -->
+1. Ordena por las cuatro columnas a la vez, en el orden que dice el enunciado.
+2. Indica por cada una si va de más a menos o al revés.
+3. Muestra la tabla ordenada.
+4. El campeón está en la primera fila. A la copa van la segunda y la tercera.
+5. Descienden las dos últimas filas.
+
+<!-- ojo -->
+Después de ordenar, cada fila conserva su número. La primera se pide por posición.
+
+<!-- pregunta -->
+```quiz
+question: Dos equipos empatan en puntos y en diferencia, y uno tiene más goles a favor. ¿Cuál va primero?
+options:
+  - El primero en orden alfabético
+  - El que tiene más goles
+  - El que estaba antes en el archivo
+answer: 1
+explain: Los nombres se comparan solo si todo lo demás es igual.
+```

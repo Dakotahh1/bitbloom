@@ -102,3 +102,24 @@ print("Mes con más inscripciones:", por_mes.idxmax())
 
 <!-- explicacion -->
 Mientras la fecha es texto, `max()` compara letra por letra y restar dos fechas da error. Convertida, pandas entiende que son días del calendario: la resta da el plazo y `.dt.month` saca el mes de cada una.
+
+<!-- pasos -->
+1. Convierte la columna de texto en fechas.
+2. Con las fechas puedes pedir la menor, la mayor y restarlas.
+3. Saca el número del mes de cada una.
+4. Cuenta cuántas veces aparece cada mes: ya sale del que tiene más al que tiene menos.
+5. El mes con más es la etiqueta del conteo más alto.
+
+<!-- ojo -->
+Las fechas y el plazo se muestran tal como los entrega pandas, con la hora.
+
+<!-- pregunta -->
+```quiz
+question: Las fechas son 2026-04-10, 2026-03-28 y 2026-04-02. ¿Cuál es la primera inscripción?
+options:
+  - "2026-04-10"
+  - "2026-03-28"
+  - "2026-04-02"
+answer: 1
+explain: La primera es la más antigua, y no la que está primero en el archivo.
+```

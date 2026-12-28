@@ -107,3 +107,23 @@ plt.show()
 
 <!-- explicacion -->
 La línea del medio de cada caja es la mediana, la misma que se muestra con números. La caja abarca la mitad central de los datos, así que también se ve que en la tarde las esperas no solo son más largas, sino también más dispares.
+
+<!-- pasos -->
+1. Filtra los minutos de la mañana y, aparte, los de la tarde.
+2. Muestra la mediana de cada grupo.
+3. Dibuja las dos cajas en el mismo gráfico, con una lista de los dos grupos.
+4. Ponles sus etiquetas, el título y el nombre del eje y.
+
+<!-- ojo -->
+En el archivo los turnos van con minúscula, y en el gráfico, con mayúscula.
+
+<!-- pregunta -->
+```quiz
+question: En un turno esperaron 4, 6 y 20 minutos. ¿Cuál es la mediana?
+options:
+  - "10.0"
+  - "6.0"
+  - "20.0"
+answer: 1
+explain: Es el valor del medio. El promedio sería 10.
+```

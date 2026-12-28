@@ -31,6 +31,17 @@ postorden: [5, 4, 2, 3, 1, 0]
 
 El **preorden** lista los nodos en el orden en que se descubren; el **postorden**, en el orden en que se terminan, cuando ya se exploró todo lo que se alcanza desde ellos. El postorden parece un detalle, pero es la base del orden topológico del próximo tema.
 
+```pip
+idea: Preorden es cuándo llegas, y postorden, cuándo te vas. Un nodo se va después de todo lo que se exploró desde él.
+question: Haces un DFS desde s. ¿Qué lugar ocupa s en el postorden?
+options:
+  - El primero
+  - El último
+  - Depende del grafo
+answer: 1
+explain: Se termina con s cuando ya se terminó con todos los demás.
+```
+
 ## El límite de recursión
 
 Python detiene un programa que anida más de unas mil llamadas recursivas. En un grafo con un camino de cien mil nodos, el DFS recursivo se cae con `RecursionError`. La solución es manejar la pila a mano: cada elemento guarda un nodo y el punto de su lista de vecinos por el que va el recorrido.
@@ -99,6 +110,10 @@ print(componentes(ady))
 ```
 
 Aunque se hacen varios recorridos, cada nodo se visita una sola vez en total y cada lista se revisa una sola vez: encontrar todas las componentes cuesta O(n + m).
+
+```pip
+idea: Partir un recorrido desde cada nodo no siempre es n veces más caro. Si las marcas se conservan, el trabajo se reparte.
+```
 
 ## Anchura o profundidad
 

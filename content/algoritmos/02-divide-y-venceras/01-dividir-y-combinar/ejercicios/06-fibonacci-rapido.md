@@ -111,3 +111,24 @@ for _ in range(q):
 La solución usa las fórmulas de duplicación: conociendo F(k) y F(k + 1) se obtienen F(2k) y F(2k + 1) con unas pocas multiplicaciones. Cada llamada reduce n a la mitad, así que con n = 10¹⁸ hay unas 60 llamadas. Esta forma de divide y vencerás, con un solo subproblema, a veces se llama **reducir y vencerás**, como la búsqueda binaria.
 
 La versión con matrices es la misma idea con otra notación: Mⁿ con M = [[1, 1], [1, 0]] contiene F(n), y la potencia rápida la calcula en O(log n) multiplicaciones de matrices.
+
+<!-- pasos -->
+1. Busca cómo llegar a n desde su mitad. Con k la mitad de n, los valores F(k) y F(k + 1) bastan para calcular los de 2k y 2k + 1.
+2. F(2k) es F(k) por la resta entre el doble de F(k + 1) y F(k). F(2k + 1) es la suma de los cuadrados de los dos.
+3. Haz una función que devuelva el par: el de n y el siguiente. El caso base es n = 0.
+4. Si n es par, ese par ya sirve. Si es impar, avanza uno más con la definición.
+5. Toma el módulo después de cada operación.
+
+<!-- ojo -->
+La cuenta parte en F(0), que vale 0, y no en F(1).
+
+<!-- pregunta -->
+```quiz
+question: ¿Cuánto vale F(6)?
+options:
+  - "5"
+  - "8"
+  - "13"
+answer: 1
+explain: La lista desde F(0) es 0 1 1 2 3 5 8.
+```

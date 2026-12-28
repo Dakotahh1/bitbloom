@@ -128,3 +128,22 @@ int main(void) {
 
 <!-- explicacion -->
 Un criterio de desempate se escribe como una cadena: si el primer campo decide, se responde con él; si empatan, se pasa al siguiente. `qsort` no garantiza mantener el orden original de los elementos iguales, por eso el desempate por código tiene que estar explícito en la comparación.
+
+<!-- pasos -->
+1. Lee los productos en un arreglo del tipo que definiste.
+2. En la función de comparación, mira primero los precios.
+3. Si son iguales, decide con los códigos.
+4. Ordena y muestra un producto por línea.
+
+<!-- ojo -->
+El código solo decide cuando dos productos cuestan lo mismo.
+
+<!-- pregunta -->
+```quiz
+question: El 455 y el 310 cuestan lo mismo, y el 455 se leyó primero. ¿Cuál va antes?
+options:
+  - El 455, porque llegó primero
+  - El 310, porque su código es menor
+answer: 1
+explain: Con el mismo precio decide el código. El orden en que se leyeron no importa.
+```

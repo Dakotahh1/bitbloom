@@ -119,3 +119,13 @@ int main(void) {
 
 <!-- explicacion -->
 Probar todas las combinaciones con dos ciclos también funciona, pero con mil números son medio millón de pares. Ordenando primero, cada número busca a su compañero con `bsearch` en unas diez comparaciones. La condición `v[i] < companero` hace que cada pareja aparezca una sola vez y descarta el caso de un número emparejado consigo mismo. Además, `&&` no evalúa la búsqueda si la primera parte ya es falsa, lo que ahorra trabajo.
+
+<!-- pasos -->
+1. Ordena la lista de menor a mayor.
+2. Recorre los números: el compañero de cada uno es lo que le falta para llegar a la suma.
+3. Considera solo los casos en que el compañero es mayor, para no repetir la pareja.
+4. Busca al compañero en la lista ordenada y, si está, muestra la pareja y cuéntala.
+5. Al final muestra la cantidad.
+
+<!-- ojo -->
+Un número no puede ser su propio compañero, y cada pareja sale una sola vez.

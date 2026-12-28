@@ -155,3 +155,13 @@ for nombre, orden in (("Graham", duraciones), ("LPT", sorted(duraciones, reverse
 LPT solo agrega un ordenamiento, O(n log n), y casi siempre mejora a Graham: los trabajos largos se reparten primero y los cortos emparejan las cargas al final. En la segunda prueba, Graham reparte doce trabajos cortos entre cuatro máquinas y el largo llega al final, cuando todas tienen carga 3: es el peor caso de su garantía, 2 − 1/4 = 1,75 veces el óptimo.
 
 El porcentaje es una garantía, no el error real, porque el óptimo puede estar por sobre la cota. En el ejemplo, LPT es óptimo, con las máquinas {11, 8}, {10, 4, 4} y {9, 6, 2}, pero la cota es 18 y no alcanza a demostrarlo. Cuando una heurística alcanza la cota, en cambio, su solución es óptima con certeza.
+
+<!-- pasos -->
+1. Escribe una función que reciba los trabajos en cierto orden y devuelva el makespan.
+2. Úsala dos veces: con el orden en que llegan, y con los trabajos de mayor a menor.
+3. La cota inferior es la misma para los dos.
+4. Si el makespan es igual a la cota, es óptimo.
+5. Si no lo es, calcula el porcentaje con la fórmula del enunciado y redondéalo hacia arriba.
+
+<!-- ojo -->
+El porcentaje se calcula sobre la cota, no sobre el makespan.

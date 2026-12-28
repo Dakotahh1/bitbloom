@@ -76,3 +76,11 @@ else:
 
 <!-- explicacion -->
 Python revisa las condiciones en orden y se queda con la primera verdadera. Por eso, una vez descartadas las notas inválidas, preguntar `nota >= 5.0` basta para "Bueno": si la nota fuera 6.0 o más, el programa ya habría entrado en el `elif` anterior. El `else` del final recibe todo lo que queda, que son las notas de 1.0 a 3.9.
+
+<!-- pasos -->
+1. Revisa primero si la nota está fuera del rango.
+2. Pregunta por los conceptos desde el más alto hacia abajo.
+3. Lo que quede al final es insuficiente.
+
+<!-- ojo -->
+Una nota como 5.95 no está escrita en la tabla, pero también tiene su concepto.

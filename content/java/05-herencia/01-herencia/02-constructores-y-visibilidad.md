@@ -40,6 +40,10 @@ public class Main {
 
 El error dice que `total` tiene acceso privado en `Medidor`. La salida es pedírselo a la superclase, con los métodos que ella ofrece: `super.sumar(2 * cantidad)` funciona, y si mañana `Medidor` agrega una revisión en `sumar`, la subclase también la respeta.
 
+```pip
+idea: Lo privado de la superclase está dentro del objeto, pero desde la subclase solo se llega a él con los métodos que ella ofrece.
+```
+
 ## protected
 
 Entre `private` y `public` hay un punto medio. Un miembro `protected` lo ven la clase, sus subclases y las clases de su mismo paquete:
@@ -60,6 +64,17 @@ Aunque `Empleado` tenga un constructor de dos parámetros, `new Gerente("Ana", 1
 - Si no lo escribes, Java agrega `super();` por ti, sin argumentos. Cuando la superclase no tiene un constructor vacío, eso no existe y el programa no compila.
 
 El mensaje `constructor Empleado in class Empleado cannot be applied to given types` apunta al constructor de la **subclase**, que es donde falta el `super(...)`.
+
+```pip
+idea: El constructor de la subclase empieza con super(...) y le pasa lo que su superclase necesita.
+question: Barco solo tiene el constructor Barco(String nombre). ¿Con qué empieza el de Velero?
+options:
+  - this.nombre = nombre;
+  - super(nombre);
+  - Con nada, Java lo agrega
+answer: 1
+explain: Barco arma su parte, y para eso necesita el nombre.
+```
 
 ## De arriba hacia abajo
 

@@ -156,3 +156,24 @@ int main(void) {
 El arreglo de contadores responde "¿cuántas veces apareció v?" en O(1), mirando la casilla `v`. Llenarlo cuesta O(n) y revisarlo O(R), con R = 1 000 000, así que el total es O(n + R): unos pocos millones de pasos, contra los 20 000 millones de comparar todos los pares.
 
 El precio es la memoria: un millón de `int` son 4 MB, se use o no la mayoría de las casillas. Si los valores pudieran ser cualquier `int`, este arreglo no cabría, y harían falta las tablas hash del segundo módulo.
+
+<!-- pasos -->
+1. Pide un contador para cada valor posible, todos en cero.
+2. Recorre los datos una vez, sumando uno al contador de cada valor.
+3. Recorre los contadores, del valor más chico al más grande.
+4. Cada contador que no está en cero es un valor distinto.
+5. En ese mismo recorrido, guarda el valor con la cuenta más alta.
+
+<!-- ojo -->
+El tamaño del arreglo de contadores depende del rango de los valores, y no de cuántos datos hay.
+
+<!-- pregunta -->
+```quiz
+question: Los datos son 7, 3, 7, 3 y 9. ¿Cuál se muestra como el más repetido?
+options:
+  - "3"
+  - "7"
+  - "9"
+answer: 0
+explain: El 3 y el 7 aparecen dos veces, y con empate gana el más chico.
+```

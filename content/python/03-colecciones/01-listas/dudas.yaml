@@ -1,0 +1,148 @@
+- question: ¿Cómo cambio un elemento de una lista?
+  also:
+    - modificar una lista
+    - reemplazar un valor de la lista
+    - guardar algo en una posición
+  lesson: crear-y-acceder#las-listas-se-pueden-modificar
+  answer: |
+    Asignando en su posición: `dias[2] = "miércoles"`. Esa posición ya tiene que existir. Para agregar un elemento nuevo se usa `append`.
+- question: ¿Cuántos elementos tiene una lista?
+  also:
+    - qué hace len
+    - largo de una lista
+    - contar los elementos
+  lesson: crear-y-acceder
+  answer: |
+    `len(notas)` dice cuántos son. La última posición es una menos, porque se cuenta desde 0. `len` también sirve con un texto: entrega la cantidad de caracteres.
+- question: ¿Cómo junto dos listas?
+  also:
+    - sumar dos listas
+    - pegar una lista al final de otra
+    - usar + con listas
+  lesson: recorrer-y-operar#operadores
+  answer: |
+    Con `+`, que entrega una lista nueva: `todos = pares + impares`. Para agregar los elementos de una al final de la otra, `pares += impares`.
+- question: ¿Qué es una lista?
+  also:
+    - crear una lista
+    - guardar varios valores juntos
+    - para qué sirven los corchetes
+    - crear una lista vacía
+  lesson: crear-y-acceder
+  answer: |
+    Una secuencia de valores guardada en una sola variable. Se escribe con corchetes:
+
+    ```python
+    notas = [5.5, 6.2, 4.8]
+    print(len(notas))
+    ```
+
+    Cada valor tiene su posición, y puedes agregar, cambiar y quitar elementos. Una lista vacía es `[]`.
+- question: ¿Cómo agrego elementos a una lista?
+  also:
+    - qué hace append
+    - llenar una lista con datos leídos
+    - partir con una lista vacía
+  lesson: crear-y-acceder#formas-de-crear-una-lista
+  answer: |
+    Con `append`, que pone un elemento al final. Para guardar datos leídos, parte con una lista vacía, antes del ciclo:
+
+    ```python
+    numeros = []
+    for i in range(5):
+        numeros.append(int(input()))
+    ```
+- question: ¿Qué es un índice?
+  also:
+    - por qué el primer elemento es el 0
+    - posición de un elemento
+    - sacar el último elemento
+  lesson: crear-y-acceder#indices
+  answer: |
+    La posición de un elemento, contada desde 0: `x[0]` es el primero y `x[1]`, el segundo. Con números negativos se cuenta desde el final, así que `x[-1]` siempre es el último.
+- question: ¿Qué significa IndexError?
+  also:
+    - list index out of range
+    - pedí una posición que no existe
+    - me salgo de la lista
+  lesson: crear-y-acceder#indices
+  answer: |
+    Pediste una posición que no existe. En una lista de 4 elementos van de la 0 a la 3. Revisa que el ciclo no llegue a `len(x)`, y ten cuidado al mirar el elemento siguiente: el último no tiene.
+- question: ¿Qué es un corte?
+  also:
+    - sacar una parte de la lista
+    - qué significa x[1:4]
+    - los primeros tres elementos
+  lesson: crear-y-acceder#cortes
+  answer: |
+    Un pedazo de la lista: `x[1:4]` entrega los elementos de las posiciones 1, 2 y 3. El final no se incluye. `x[:3]` son los tres primeros y `x[3:]`, todo lo que viene después.
+- question: ¿Cómo doy vuelta una lista?
+  also:
+    - lista al revés
+    - invertir una lista
+    - qué hace [::-1]
+  lesson: crear-y-acceder#cortes
+  answer: |
+    Con un corte de paso -1: `x[::-1]` entrega una lista nueva al revés. La original queda igual.
+- question: ¿Por qué al cambiar una lista cambia la otra?
+  also:
+    - copiar una lista
+    - y = x no hace una copia
+    - dos variables con la misma lista
+  lesson: crear-y-acceder#dos-nombres-una-lista
+  answer: |
+    Porque `y = x` no copia: le pone otro nombre a la misma lista. Para tener una copia independiente escribe `y = x.copy()`.
+- question: ¿Cómo recorro una lista?
+  also:
+    - for con una lista
+    - mostrar todos los elementos
+    - recorrer con la posición
+  lesson: recorrer-y-operar#recorrer-los-elementos
+  answer: |
+    Si solo necesitas los valores, `for p in precios:`. Si también necesitas la posición, o vas a cambiar los elementos, recorre los índices:
+
+    ```python
+    for i in range(len(precios)):
+        precios[i] += 100
+    ```
+- question: ¿Cómo saco el promedio de una lista?
+  also:
+    - sumar los elementos de una lista
+    - máximo y mínimo de una lista
+    - qué hace sum
+  lesson: recorrer-y-operar#funciones-integradas
+  answer: |
+    Con `sum(x) / len(x)`. `sum` suma los elementos, `len` los cuenta, y `max` y `min` dan el mayor y el menor. Si la lista puede estar vacía, revísalo antes: no se puede dividir por 0.
+- question: ¿Cómo sé si un valor está en una lista?
+  also:
+    - buscar un elemento en una lista
+    - usar in con una lista
+    - preguntar si el valor ya está
+    - si un elemento está en la lista
+  lesson: recorrer-y-operar#operadores
+  answer: |
+    Con `in`: `if 7 in numeros:`. Para preguntar lo contrario, `if 7 not in numeros:`.
+- question: ¿Cómo borro un elemento de una lista?
+  also:
+    - qué hace del
+    - quitar el de una posición
+    - eliminar un elemento
+  lesson: recorrer-y-operar#operadores
+  answer: |
+    Con `del x[i]`, que borra el de la posición `i`. Los que vienen después se corren un lugar, así que el largo baja en uno. En el tema siguiente vas a ver otras formas.
+- question: ¿Cómo cuento cuántas veces aparece cada valor?
+  also:
+    - lista de contadores
+    - frecuencia de cada número
+    - qué significa [0] * 7
+  lesson: recorrer-y-operar#contar-con-una-lista
+  answer: |
+    Crea una lista de ceros y usa cada valor como posición:
+
+    ```python
+    veces = [0] * 7
+    for cara in lanzamientos:
+        veces[cara] += 1
+    ```
+
+    Al final, `veces[6]` dice cuántos 6 salieron.

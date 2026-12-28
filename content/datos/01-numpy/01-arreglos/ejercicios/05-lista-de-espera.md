@@ -73,3 +73,23 @@ print("Uno sí, uno no:", fila[::2].tolist())
 
 <!-- explicacion -->
 Los cortes de un arreglo funcionan igual que los de una lista. Si la fila tiene menos de tres personas, `fila[:3]` entrega las que haya, sin error.
+
+<!-- pasos -->
+1. Cuántas personas esperan es el tamaño del arreglo.
+2. Los tres próximos son un corte desde el principio, y el último en llegar está al final.
+3. Para la fila al revés, recorre todo con un paso hacia atrás.
+4. Para uno sí y uno no, recorre todo de dos en dos.
+
+<!-- ojo -->
+Las listas se muestran con comillas y comas, como una lista de Python.
+
+<!-- pregunta -->
+```quiz
+question: Esperan Ana, Beto, Caro y Dani. ¿Qué lista muestra la última línea?
+options:
+  - "['Ana', 'Caro']"
+  - "['Beto', 'Dani']"
+  - "['Ana', 'Beto']"
+answer: 0
+explain: "Desde el primero: Ana sí, Beto no, Caro sí y Dani no."
+```

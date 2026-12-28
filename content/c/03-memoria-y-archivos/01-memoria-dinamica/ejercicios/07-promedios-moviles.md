@@ -127,3 +127,13 @@ int main(void) {
 
 <!-- explicacion -->
 Sumar cada grupo desde cero repetiría casi todo el trabajo, porque dos grupos seguidos comparten `k - 1` elementos. La ventana deslizante corrige la suma con dos operaciones: entra `v[i]` y sale `v[i - k]`. El arreglo de resultados es de `double` y tiene un largo que solo se conoce al ejecutar, justo el caso para pedirlo con `malloc`.
+
+<!-- pasos -->
+1. Calcula cuántas ventanas de ese tamaño caben en los datos y pide memoria para esa cantidad de promedios.
+2. Suma los primeros datos y guarda el primer promedio.
+3. Para avanzar un día, agrega el dato que entra y quita el que sale.
+4. Guarda cada promedio con decimales y devuelve el arreglo.
+5. Muestra los resultados y libera la memoria.
+
+<!-- ojo -->
+La ventana puede ocupar todos los datos. Piensa cuántos promedios salen en ese caso.

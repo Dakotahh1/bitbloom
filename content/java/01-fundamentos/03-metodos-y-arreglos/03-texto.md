@@ -50,6 +50,17 @@ true
 
 `c + 1` es un `int`; para volver a tener un carácter hay que convertirlo con `(char)`. Y `d - '0'` entrega el valor del dígito: `'7'` menos `'0'` es 7.
 
+```pip
+idea: "Un `char` guarda un código, así que se puede restar: `d - '0'` convierte el carácter `'7'` en el número 7."
+question: ¿Cuánto da 'c' - 'a'?
+options:
+  - "1"
+  - "2"
+  - Un error
+answer: 1
+explain: Las letras tienen códigos seguidos, y la c está dos lugares después de la a.
+```
+
 La clase `Character` trae preguntas listas:
 
 | Método | Pregunta |
@@ -178,6 +189,10 @@ public class Main {
 ```
 
 `append` agrega al final, `reverse` lo da vuelta, `insert(0, "x")` agrega en una posición y `toString` entrega el `String` terminado. Está en `java.lang`, como `String`, así que no se importa.
+
+```pip
+idea: Para armar un texto dentro de un ciclo usa `StringBuilder`. Con `+=`, Java copia el texto completo en cada vuelta.
+```
 
 ```quiz
 question: ¿Qué muestra System.out.println("a,b,,c".split(",").length);?

@@ -52,6 +52,17 @@ for i, fila in enumerate(V):
 
 La respuesta es V[0][4] = 32: los objetos 0 y 1. Llevar el objeto más valioso, el 2, da solo 29. Vale la pena llenar una tabla así a mano una vez, celda por celda: cada celda mira la de abajo y la de abajo a la izquierda, desplazada en el peso del objeto.
 
+```pip
+idea: Antes de escribir los ciclos, elige una celda y mira de cuáles depende. Esas tienen que estar listas primero, y eso decide el sentido del recorrido.
+question: T[f][c] depende de T[f - 1][c] y de T[f][c - 1]. ¿Cómo se llena la tabla?
+options:
+  - De arriba hacia abajo y de izquierda a derecha
+  - De abajo hacia arriba y de derecha a izquierda
+  - En cualquier orden
+answer: 0
+explain: Así, la celda de arriba y la de la izquierda ya están calculadas.
+```
+
 ## Ahorrar memoria
 
 Cada fila usa solo la siguiente, así que basta guardar una. El detalle es el sentido del recorrido: las capacidades se recorren de mayor a menor, para que `mejor[c - peso[i]]` siga teniendo el valor sin el objeto i cuando se usa.
@@ -82,6 +93,10 @@ La correctitud se argumenta como un invariante del ciclo que llena la tabla:
 - **Terminación:** al final, la celda de la respuesta tiene el óptimo.
 
 El punto delicado es el orden: si una celda se calcula antes que alguna de las que necesita, el invariante se rompe.
+
+```pip
+idea: Llena a mano la tabla de un ejemplo chico y compárala con la que muestra tu programa. La primera celda distinta te dice dónde está el error.
+```
 
 ## Memoización o bottom-up
 

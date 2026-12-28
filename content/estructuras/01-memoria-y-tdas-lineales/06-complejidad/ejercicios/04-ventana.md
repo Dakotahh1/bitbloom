@@ -149,3 +149,23 @@ int main(void) {
 Dos ventanas vecinas comparten `k - 1` datos. En vez de sumarlos otra vez, la ventana se desliza: entra `a[i]` y sale `a[i - k]`. Así cada dato se suma una vez y se resta una vez, y el total es O(n) sin importar el tamaño de `k`.
 
 Es la misma idea de los acumulados, sin el arreglo extra: la suma de la ventana nueva se obtiene de la anterior con una cuenta de tiempo constante.
+
+<!-- pasos -->
+1. Suma los primeros datos, tantos como tiene la racha. Esa es la primera candidata.
+2. Para pasar a la siguiente no sumes todo de nuevo: entra un dato y sale otro.
+3. Si la suma nueva es mayor que la mejor, guárdala junto con la posición donde empieza.
+4. Sigue hasta llegar al final del arreglo.
+
+<!-- ojo -->
+Con empate vale la primera: cambia la mejor solo si la nueva es estrictamente mayor.
+
+<!-- pregunta -->
+```quiz
+question: Los datos son 3, -1, 4 y 2, y k es 2. ¿En qué posición empieza la mejor racha?
+options:
+  - "0"
+  - "1"
+  - "2"
+answer: 2
+explain: Es la del 4 y el 2, y el 4 está en la posición 2.
+```

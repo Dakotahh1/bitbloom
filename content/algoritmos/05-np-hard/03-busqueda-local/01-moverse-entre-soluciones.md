@@ -24,6 +24,17 @@ devolver la solución
 
 El grafo es enorme, con tantos nodos como soluciones, pero nunca se construye: solo se miran los vecinos de la solución actual.
 
+```pip
+idea: Un vecino se obtiene con un solo cambio pequeño. Mientras más cambios permitas de una vez, más vecinos hay que revisar.
+question: Una solución es el orden de 5 ciudades, y un movimiento intercambia dos de ellas. ¿Cuántos vecinos tiene?
+options:
+  - "5"
+  - "10"
+  - "120"
+answer: 1
+explain: "Uno por cada par de ciudades: 5 · 4 / 2."
+```
+
 ## 2-opt para el vendedor viajero
 
 El movimiento más usado para recorridos es **2-opt**: quitar dos arcos del recorrido y reconectar los dos trozos al revés. En la lista del recorrido, eso equivale a invertir un tramo. Si se quitan los arcos (a, b) y (c, d), y se agregan (a, c) y (b, d), el largo cambia en
@@ -76,6 +87,10 @@ La búsqueda termina en un **óptimo local**: una solución sin vecinos mejores.
 
 > [!NOTE]
 > Una búsqueda local siempre termina si cada movimiento mejora estrictamente la función objetivo y hay una cantidad finita de soluciones: nunca puede volver a una solución que ya visitó. Pero puede dar muchos pasos antes de detenerse.
+
+```pip
+idea: Si aceptas cambios que dejan todo igual, la búsqueda puede dar vueltas entre las mismas soluciones para siempre.
+```
 
 En la práctica, la búsqueda local es el complemento natural de las heurísticas voraces: el voraz entrega rápido una solución razonable y la búsqueda local la pule. Las próximas lecciones tratan sobre cómo elegir el movimiento y qué hacer cuando la búsqueda se estanca.
 

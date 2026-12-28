@@ -6,11 +6,13 @@
 //   <NN-module>/<NN-topic>/topic.yaml { title, summary, icon }
 //   <NN-module>/<NN-topic>/<NN-lesson>.md         lesson (frontmatter: title, minutes)
 //   <NN-module>/<NN-topic>/ejercicios/<NN-x>.md   exercise (see docs/CONTENT_GUIDE.md)
+//   <NN-module>/<NN-topic>/dudas.yaml             questions students ask about the topic
 //   desafios/<NN-challenge>/challenge.yaml + ejercicios/*.md
 //   juegos/{output-rush,bug-hunt,parsons,typing,traza,completa,parejas}.yaml
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, basename } from 'node:path';
 import * as yaml from 'js-yaml';
+import { exerciseHelp, topicDoubts } from './help.mjs';
 import { createRenderer, toText } from './markdown.mjs';
 
 /** Every world and the language its code is written in (worlds may share one). */
@@ -84,10 +86,10 @@ export function splitFrontmatter(src, file) {
   return { meta, body: m[2] };
 }
 
-/** Splits an exercise body into statement, template, solution and explanation. */
+/** Splits an exercise body into statement, template, solution, explanation and Pip's help. */
 export function splitExercise(body, file) {
-  const parts = { statement: '', plantilla: '', solucion: '', explicacion: '' };
-  const chunks = body.split(/^<!--\s*(plantilla|solucion|explicacion)\s*-->\s*$/m);
+  const parts = { statement: '', plantilla: '', solucion: '', explicacion: '', pasos: '', ojo: '', pregunta: '' };
+  const chunks = body.split(/^<!--\s*(plantilla|solucion|explicacion|pasos|ojo|pregunta)\s*-->\s*$/m);
   parts.statement = chunks[0].trim();
   for (let i = 1; i < chunks.length; i += 2) parts[chunks[i]] = chunks[i + 1].trim();
   const code = (s) => {
@@ -100,6 +102,9 @@ export function splitExercise(body, file) {
     template: code(parts.plantilla),
     solution: code(parts.solucion),
     explanation: parts.explicacion,
+    pasos: parts.pasos,
+    ojo: parts.ojo,
+    pregunta: parts.pregunta,
   };
 }
 
@@ -119,7 +124,7 @@ export function parseTests(meta, file) {
   }));
 }
 
-export function loadExerciseFile(path, { lang, id, topicId, moduleId, render }) {
+export function loadExerciseFile(path, { lang, id, topicId, moduleId, render, inline }) {
   const src = readFileSync(path, 'utf8');
   const { meta, body } = splitFrontmatter(src, path);
   const parts = splitExercise(body, path);
@@ -127,6 +132,7 @@ export function loadExerciseFile(path, { lang, id, topicId, moduleId, render }) 
   if (!DIFFS.has(difficulty)) throw new Error(`${path}: dificultad inválida "${difficulty}"`);
   const statementHtml = render(parts.statement);
   const tests = parseTests(meta, path);
+  const help = exerciseHelp(parts, meta, tests, { inline, file: path });
   return {
     id,
     title: String(meta.title ?? stripNum(basename(path))),
@@ -153,6 +159,7 @@ export function loadExerciseFile(path, { lang, id, topicId, moduleId, render }) 
     // Constructs this exercise rules out even though the course allows them, because the statement
     // asks to write that part by hand (see restrictions.js).
     ...(Array.isArray(meta.forbid) && meta.forbid.length ? { forbid: meta.forbid.map(String) } : {}),
+    ...(help ? { help } : {}),
     _file: path,
   };
 }
@@ -175,7 +182,7 @@ function topicIcon(name, file) {
 
 export function loadCourse(root, lang) {
   const base = join(root, 'content', lang);
-  const render = createRenderer(codeLang(lang)).render;
+  const { render, inline } = createRenderer(codeLang(lang));
   const course = readYaml(join(base, 'course.yaml'));
   const modules = [];
   const bundles = {};
@@ -183,6 +190,7 @@ export function loadCourse(root, lang) {
   const exerciseTopic = {};
   const allExercises = [];
   const lessonFiles = [];
+  const doubts = [];
   let lessonCount = 0;
 
   for (const modDir of dirs(base).filter((d) => /^\d/.test(d))) {
@@ -216,7 +224,7 @@ export function loadCourse(root, lang) {
       const exDir = join(topicPath, 'ejercicios');
       const exList = files(exDir, '.md').map((f) => {
         const id = `${topicId}/${stripNum(f)}`;
-        return loadExerciseFile(join(exDir, f), { lang, id, topicId, moduleId, render });
+        return loadExerciseFile(join(exDir, f), { lang, id, topicId, moduleId, render, inline });
       });
 
       for (const ex of exList) {
@@ -224,6 +232,9 @@ export function loadCourse(root, lang) {
         exerciseTopic[ex.id] = topicId;
         allExercises.push(ex);
       }
+
+      const doubtsFile = join(topicPath, 'dudas.yaml');
+      if (existsSync(doubtsFile)) doubts.push(...topicDoubts(readYaml(doubtsFile, []), { topicId, file: doubtsFile, render }));
 
       bundles[topicId] = { topicId, lessons, exercises: exList.map(stripPrivate) };
       topics.push({
@@ -255,6 +266,7 @@ export function loadCourse(root, lang) {
         topicId,
         moduleId: String(meta.module ?? ''),
         render,
+        inline,
       }),
     );
     for (const ex of exList) {
@@ -325,7 +337,7 @@ export function loadCourse(root, lang) {
     counts: { lessons: lessonCount, exercises: Object.keys(exercises).length, challenges: challenges.length },
   };
 
-  return { index, bundles, games, allExercises, lessonFiles };
+  return { index, bundles, games, doubts, allExercises, lessonFiles };
 }
 
 function metaOf(ex) {

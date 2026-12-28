@@ -96,3 +96,23 @@ print(f"Años para duplicarse: {anios}")
 
 <!-- explicacion -->
 Como el capital cambia en cada vuelta, el valor inicial se guarda antes del ciclo para poder compararlo con el doble. Multiplicar por `1 + tasa / 100` suma el interés en una sola operación: con 10%, el capital se multiplica por 1.1. El interés compuesto hace que el crecimiento se acelere, por eso con 10% anual el capital se duplica en 8 años y no en 10.
+
+<!-- pasos -->
+1. Guarda el capital inicial: lo necesitas para saber cuándo se duplicó.
+2. Mientras no llegues al doble, haz crecer el capital según la tasa y cuenta un año.
+3. Muestra el capital de ese año.
+4. Al final muestra cuántos años pasaron.
+
+<!-- ojo -->
+La tasa viene en porcentaje: un 50 quiere decir la mitad del capital.
+
+<!-- pregunta -->
+```quiz
+question: Inviertes 100 al 50%. ¿Cuánto tienes al terminar el segundo año?
+options:
+  - "$200.00"
+  - "$225.00"
+  - "$150.00"
+answer: 1
+explain: Al terminar el primero hay 150, y el interés del segundo se calcula sobre esos 150.
+```

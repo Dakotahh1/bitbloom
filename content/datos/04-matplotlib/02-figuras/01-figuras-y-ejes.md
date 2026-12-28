@@ -26,6 +26,17 @@ plt.show()
 
 Los métodos de un eje se llaman casi igual que las funciones de `plt`, pero los que cambian algo empiezan con `set_`: `ax.set_title` en vez de `plt.title`, `ax.set_xlabel` en vez de `plt.xlabel`.
 
+```pip
+idea: La figura es la hoja completa, y cada eje es un gráfico dibujado en ella. Lo que es de un solo gráfico se le pide a su eje.
+question: Tienes fig y ax. ¿Cómo le pones nombre al eje x?
+options:
+  - ax.xlabel("Mes")
+  - ax.set_xlabel("Mes")
+  - fig.set_xlabel("Mes")
+answer: 1
+explain: En un eje, lo que cambia algo parte con set_.
+```
+
 ## Varios gráficos en una figura
 
 `plt.subplots(filas, columnas)` crea una grilla de ejes. Con una fila y dos columnas, entrega dos ejes:
@@ -49,6 +60,10 @@ plt.show()
 ```
 
 `figsize` es el tamaño de la figura en pulgadas (ancho, alto), `fig.suptitle` pone un título sobre todos los gráficos y `fig.tight_layout()` acomoda los espacios para que los títulos no se pisen.
+
+```pip
+idea: Pon juntos los gráficos que se van a comparar. Si cada uno cuenta otra cosa, conviene mostrarlos por separado.
+```
 
 Con más de una fila, los ejes vienen en un arreglo de dos dimensiones y se eligen con `axs[fila, columna]`:
 

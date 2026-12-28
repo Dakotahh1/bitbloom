@@ -1,0 +1,136 @@
+- question: ¿Cómo redondeo un número?
+  also:
+    - qué hace round
+    - quitar los decimales
+    - redondear un resultado
+  lesson: operadores#funciones-utiles
+  answer: |
+    Con `round(x, 2)`, que entrega el número con dos decimales. Si solo quieres **mostrarlo** redondeado, usa el formato: `f"{x:.2f}"`. Así el valor guardado no cambia. Ojo: `int(x)` no redondea, corta los decimales.
+- question: ¿Cómo convierto un número a texto?
+  also:
+    - qué hace str
+    - pasar de entero a texto
+    - pegar un número a un texto
+  lesson: input-y-conversiones
+  answer: |
+    Con `str`: `str(19)` es `"19"`. Sirve para pegarlo a otro texto con `+`. Para mostrarlo no hace falta: usa comas en el `print` o una f-string.
+- question: ¿Qué significa EOFError?
+  also:
+    - EOF when reading a line
+    - leí más datos de los que hay
+    - me da error el input
+    - se acabó la entrada
+  lesson: input-y-conversiones#varios-datos
+  answer: |
+    El programa pidió un dato que no existe: hay más `input()` que líneas de entrada. Cuenta cuántas líneas trae la entrada y cuántas veces lees. Si un `input` está en un ciclo, revisa cuándo termina.
+- question: ¿Qué es una variable?
+  also:
+    - crear una variable
+    - guardar un dato para usarlo después
+    - darle un valor a un nombre
+  lesson: variables-y-tipos
+  answer: |
+    Un nombre para un valor. Se crea al guardarle algo, sin declarar nada antes:
+
+    ```python
+    edad = 19
+    ```
+
+    Desde ahí la usas por su nombre, y puedes guardarle otro valor cuando quieras.
+- question: ¿Cómo leo un dato?
+  also:
+    - qué hace input
+    - pedir un número al usuario
+    - leer dos datos
+    - leer un número
+  lesson: input-y-conversiones
+  answer: |
+    Con `input()`, que espera a que alguien escriba y entrega lo escrito como texto. Si es un número, conviértelo en la misma línea:
+
+    ```python
+    nombre = input()
+    edad = int(input())
+    ```
+
+    Cada `input` lee una línea.
+- question: ¿Por qué no puedo sumar lo que leí con input?
+  also:
+    - can only concatenate str
+    - convertir un texto a número
+    - los números se pegan en vez de sumarse
+  lesson: input-y-conversiones#input-siempre-devuelve-texto
+  answer: |
+    Porque `input` siempre entrega texto, aunque escribas un número. Conviértelo al leerlo con `int(input())`, o con `float(input())` si puede tener decimales.
+- question: ¿Cuándo uso int y cuándo float?
+  also:
+    - número entero o decimal
+    - int falla con 5.8
+    - diferencia entre int y float
+  lesson: input-y-conversiones#input-siempre-devuelve-texto
+  answer: |
+    `int` para cantidades enteras y `float` cuando puede haber decimales. `int("5.8")` falla con un `ValueError`, porque ese texto no es un entero. Al revés no hay problema: `float("5")` da `5.0`.
+- question: ¿Qué diferencia hay entre / y //?
+  also:
+    - división entera
+    - por qué me sale 4.0
+    - dividir sin decimales
+  lesson: operadores#operadores-aritmeticos
+  answer: |
+    `/` siempre da un decimal: `8 / 2` es `4.0`. `//` dice cuántas veces cabe un número en otro, sin decimales: `7 // 2` es `3`. Lo que sobra lo da `%`.
+- question: ¿Para qué sirve el operador %?
+  also:
+    - resto de una división
+    - saber si un número es par
+    - sacar el último dígito
+    - qué hace %
+    - pasar minutos a horas
+  lesson: operadores#operadores-aritmeticos
+  answer: |
+    Da lo que sobra al dividir: `17 % 5` es `2`. Sirve para saber si un número es par (`n % 2` da 0), para sacar su último dígito (`n % 10`) y para pasar minutos a horas y minutos.
+- question: ¿Cómo muestro un número con dos decimales?
+  also:
+    - redondear al mostrar
+    - cantidad de decimales
+    - qué significa :.2f
+  lesson: operadores#mostrar-resultados-con-f-strings
+  answer: |
+    Con una f-string y el formato `.2f`:
+
+    ```python
+    print(f"Total: {total:.2f}")
+    ```
+
+    El número que va después del punto es la cantidad de decimales. Con `.0f` no se muestra ninguno.
+- question: ¿Qué es una f-string?
+  also:
+    - la f antes de las comillas
+    - poner una variable dentro de un texto
+    - llaves dentro de un texto
+  lesson: operadores#mostrar-resultados-con-f-strings
+  answer: |
+    Un texto con una `f` antes de las comillas, donde lo que va entre llaves se reemplaza por su valor: `f"Hola, {nombre}"`. Sin la `f`, las llaves salen tal cual.
+- question: ¿Cómo calculo una potencia o una raíz?
+  also:
+    - elevar al cuadrado
+    - raíz cuadrada
+    - qué hace **
+  lesson: operadores#operadores-aritmeticos
+  answer: |
+    Con `**`: `5 ** 2` es 25. La raíz cuadrada es elevar a 0.5: `25 ** 0.5` es `5.0`.
+- question: ¿Existe x++ en Python?
+  also:
+    - sumar uno a una variable
+    - qué significa +=
+    - aumentar un contador
+  lesson: operadores#atajos-de-asignacion
+  answer: |
+    No. Se escribe `x += 1`, que es lo mismo que `x = x + 1`. También existen `-=`, `*=` y `//=`.
+- question: ¿Qué tipos de datos hay?
+  also:
+    - int, float, str y bool
+    - saber el tipo de una variable
+    - qué es un str
+    - qué hace type
+  lesson: variables-y-tipos#los-tipos-basicos
+  answer: |
+    Los básicos son cuatro: `int` para enteros, `float` para decimales, `str` para textos y `bool` para `True` o `False`. Con `type(x)` ves el tipo de un valor. Ojo: `42` es un número y `"42"` es un texto.

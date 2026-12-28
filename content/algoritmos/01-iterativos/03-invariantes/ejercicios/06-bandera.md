@@ -100,3 +100,23 @@ print(f"Menores: {lt}, iguales: {i - lt}, mayores: {n - i}")
 El invariante divide la lista en cuatro zonas: menores, iguales, sin revisar y mayores. Cada vuelta achica la zona sin revisar en uno (avanza i o retrocede gt) y deja el elemento revisado en la zona que le corresponde, así que el ciclo termina después de n vueltas con la zona sin revisar vacía.
 
 El detalle delicado es no avanzar i después del intercambio con gt: lo que llega desde la derecha todavía no se revisó, y saltárselo rompería el invariante. Esta partición en tres es la que usan las versiones de Quicksort que manejan bien los datos con muchos repetidos.
+
+<!-- pasos -->
+1. Parte con los tres índices que da el enunciado.
+2. Repite mientras quede algo sin revisar entre i y gt.
+3. Compara el elemento de i con el pivote, y haz lo que corresponde a cada uno de los tres casos.
+4. Al terminar, los menores están antes de lt, los iguales entre lt e i, y el resto son mayores.
+
+<!-- ojo -->
+En cada vuelta ocurre uno solo de los tres casos.
+
+<!-- pregunta -->
+```quiz
+question: Cuando a[i] es mayor que p, se intercambia con a[gt]. ¿Por qué no avanza i?
+options:
+  - Porque el que llegó a esa posición todavía no se revisa
+  - Porque i avanza al final del ciclo
+  - Porque ese elemento ya está en su lugar
+answer: 0
+explain: Viene de la zona sin revisar, así que hay que mirarlo en la vuelta siguiente.
+```

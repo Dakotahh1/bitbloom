@@ -108,3 +108,12 @@ for _ in range(k):
 El ciclo da una vuelta por cada bit de n, así que con n = 10¹⁸ son 60 vueltas en vez de un trillón de multiplicaciones. Mientras se ejecuta se mantiene una igualdad: resultado · aⁿ, con los valores de ese momento, es siempre la potencia pedida. Al final n vale 0 y queda solo el resultado.
 
 Aplicar `% m` en cada paso mantiene los números menores que m², y eso es válido porque el resto de un producto depende solo de los restos de los factores.
+
+<!-- pasos -->
+1. El resultado parte en 1, tomado ya módulo m.
+2. Mientras quede exponente, mira si es impar. Si lo es, multiplica el resultado por la base.
+3. Eleva la base al cuadrado y divide el exponente por 2.
+4. Toma el módulo después de cada multiplicación, para que los números no crezcan.
+
+<!-- ojo -->
+El exponente llega a 10^18. Multiplicar de a una vez no termina nunca.

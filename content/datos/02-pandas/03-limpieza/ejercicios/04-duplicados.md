@@ -91,3 +91,24 @@ print(unicas[["nombre", "taller"]])
 
 <!-- explicacion -->
 Se compara por RUT porque los nombres están escritos de formas distintas. Con `keep="last"` se respeta la última inscripción, que en el caso oculto cambia el taller de Laura dos veces.
+
+<!-- pasos -->
+1. Muestra cuántas filas tiene la tabla.
+2. Elimina las repetidas comparando solo el RUT, y conserva la última de cada persona.
+3. Muestra cuántas quedan.
+4. Pon los nombres con la primera letra de cada palabra en mayúscula.
+5. Ordena por nombre, vuelve a numerar desde 0 y muestra las dos columnas.
+
+<!-- ojo -->
+Corrige los nombres antes de ordenar: para pandas, las mayúsculas van antes que las minúsculas.
+
+<!-- pregunta -->
+```quiz
+question: Ana se inscribió primero en Teatro y después en Cerámica. ¿Qué taller se muestra?
+options:
+  - Teatro
+  - Cerámica
+  - Los dos
+answer: 1
+explain: Se conserva la última inscripción de cada persona.
+```

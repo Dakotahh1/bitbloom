@@ -94,6 +94,17 @@ public class Main {
 
 `Integer.compare(x, y)` entrega justo eso para dos enteros, y también existen `Double.compare` y el `compareTo` de `String`. Para ordenar al revés, invierte los argumentos: `Integer.compare(otro.precio, precio)`. Con un `Comparable` también funcionan `Collections.max`, `Collections.min` y las colecciones ordenadas, como `TreeSet<Producto>`.
 
+```pip
+idea: "compareTo responde con un signo: negativo si este va antes, positivo si va después y cero si da lo mismo."
+question: a.compareTo(b) entrega -3. ¿Cuál queda primero al ordenar?
+options:
+  - a
+  - b
+  - Depende de la lista
+answer: 0
+explain: Un número negativo dice que a va antes. El 3 no importa, solo el signo.
+```
+
 ## Otros órdenes: Comparator
 
 `compareTo` define el orden natural de una clase, uno solo. Para ordenar de otra forma sin cambiar la clase, se le pasa a `sort` un `Comparator`, que se puede escribir como una **lambda**:
@@ -160,6 +171,17 @@ public class Main {
 - `.reversed()` invierte el orden, y `.thenComparing(...)` agrega un criterio para desempatar.
 
 La segunda línea se lee "por nota, de mayor a menor, y si empatan, por nombre". Ana y Martina tienen la misma nota, y el desempate deja primero a Ana.
+
+```pip
+idea: El orden natural es uno solo y va en la clase, con Comparable. Los demás se piden al ordenar, con un Comparator.
+question: Quieres mostrar los productos por nombre una sola vez, sin tocar la clase. ¿Qué usas?
+options:
+  - Otro compareTo
+  - Un Comparator
+  - Otra clase Producto
+answer: 1
+explain: compareTo hay uno por clase. El Comparator se entrega cuando ordenas.
+```
 
 ## Quitar con una condición: removeIf
 

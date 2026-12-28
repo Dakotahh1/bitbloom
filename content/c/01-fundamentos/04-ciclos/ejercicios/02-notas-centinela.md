@@ -88,3 +88,13 @@ int main(void) {
 
 <!-- explicacion -->
 Hay un contador (`cantidad`), un acumulador (`suma`) y una variable que recuerda el máximo (`mayor`). Como las notas válidas siempre son positivas, `mayor` puede partir en 0. Antes de dividir se revisa que haya al menos una nota, porque dividir por cero no tiene sentido.
+
+<!-- pasos -->
+1. Prepara la suma, la cantidad y la nota más alta antes de empezar.
+2. Lee una nota antes del ciclo y repite mientras no sea el cero.
+3. En cada vuelta suma la nota, cuéntala y revisa si es la más alta hasta ahora.
+4. Lee la siguiente al final de la vuelta.
+5. Al terminar, revisa si hubo notas antes de calcular el promedio.
+
+<!-- ojo -->
+El cero marca el final: no es una nota más. Y puede ser lo único que llegue.

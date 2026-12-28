@@ -81,3 +81,12 @@ int main(void) {
 
 <!-- explicacion -->
 Este problema muestra para qué sirve guardar los datos: el promedio solo se conoce después de leerlos todos, y recién ahí se puede comparar cada día con él. Sin el arreglo, habría que pedirle los datos dos veces al usuario.
+
+<!-- pasos -->
+1. Lee los siete valores, guárdalos en el arreglo y ve sumándolos.
+2. Calcula el promedio con decimales.
+3. Recorre el arreglo otra vez y cuenta los que superan el promedio.
+4. Muestra los dos resultados.
+
+<!-- ojo -->
+Pide los días con una temperatura mayor que el promedio, no los que la igualan.

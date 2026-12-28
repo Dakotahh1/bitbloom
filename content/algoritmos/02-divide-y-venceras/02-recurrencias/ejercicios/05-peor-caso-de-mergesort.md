@@ -105,3 +105,23 @@ for _ in range(q):
 La recursión directa tiene un árbol con unas 2n llamadas, pero casi todas repiten tamaños: en el nivel k solo aparecen ⌊n/2ᵏ⌋ y ⌈n/2ᵏ⌉. Guardar los resultados reduce el trabajo a unas dos llamadas nuevas por nivel, O(log n) en total. Es una primera muestra de la memoización, que vuelve en programación dinámica.
 
 Los valores coinciden con una fórmula cerrada conocida: W(n) = n⌈log₂ n⌉ − 2^⌈log₂ n⌉ + 1. Para n = 1024 da 1024 · 10 − 1024 + 1 = 9217. Es Θ(n log n), como dice el teorema maestro.
+
+<!-- pasos -->
+1. Escribe la función tal como la recurrencia, con 0 para un solo elemento.
+2. Las dos partes son casi iguales: en cada nivel aparecen a lo más dos tamaños distintos.
+3. Guarda cada resultado la primera vez que lo calculas, y úsalo cuando ese tamaño vuelva a aparecer.
+4. Así, hasta el n más grande necesita solo unos cien cálculos.
+
+<!-- ojo -->
+Si no guardas los resultados, las llamadas se duplican en cada nivel y el programa no termina.
+
+<!-- pregunta -->
+```quiz
+question: W(2) es 1 y W(3) es 3. ¿Cuánto vale W(5)?
+options:
+  - "4"
+  - "7"
+  - "8"
+answer: 2
+explain: "Se parte en 3 y 2, y mezclarlos cuesta 4 en el peor caso: 3 + 1 + 4."
+```

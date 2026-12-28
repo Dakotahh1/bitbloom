@@ -75,3 +75,23 @@ int main(void) {
 
 <!-- explicacion -->
 Pasar cada letra a minúscula reduce diez comparaciones a cinco. Aquí no hace falta quitar el `'\n'` que deja `fgets`, porque no es una vocal y no afecta el conteo.
+
+<!-- pasos -->
+1. Recorre la línea carácter por carácter, hasta el que marca el final.
+2. Pasa cada uno a minúscula, para no preguntar dos veces por cada vocal.
+3. Si es una de las cinco vocales, cuéntala.
+4. Muestra la cuenta al terminar.
+
+<!-- ojo -->
+Las mayúsculas también cuentan.
+
+<!-- pregunta -->
+```quiz
+question: ¿Cuántas vocales tiene Una Oveja?
+options:
+  - "3"
+  - "5"
+  - "8"
+answer: 1
+explain: "U, a, O, e, a: valen igual en mayúscula y en minúscula."
+```

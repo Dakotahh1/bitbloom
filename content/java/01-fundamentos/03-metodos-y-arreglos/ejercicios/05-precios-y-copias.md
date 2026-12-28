@@ -151,3 +151,23 @@ public class Main {
 
 <!-- explicacion -->
 Un parámetro de tipo `int` es una copia, pero un arreglo no se copia: el método recibe una referencia al mismo arreglo que tiene el `main`. Por eso `subir` no necesita devolver nada y sus cambios se ven después. `conDescuento` crea su propio arreglo con `new` y nunca escribe en `precios`, así que la última línea muestra los mismos valores que la segunda. Vas a ver que todos los objetos de Java funcionan así, como los arreglos.
+
+<!-- pasos -->
+1. Para subir, recorre el arreglo y suma a cada precio su porcentaje, en su misma posición.
+2. Para el descuento, crea un arreglo nuevo del mismo tamaño.
+3. Recorre el original y guarda en el nuevo cada precio rebajado.
+4. Devuelve el arreglo nuevo.
+
+<!-- ojo -->
+El segundo método no puede cambiar el arreglo que recibe.
+
+<!-- pregunta -->
+```quiz
+question: El método subir no devuelve nada. ¿Por qué el main ve los precios nuevos?
+options:
+  - Porque los calcula de nuevo
+  - Porque el método trabajó sobre el mismo arreglo
+  - "No los ve: siguen iguales"
+answer: 1
+explain: Un arreglo no se copia al pasarlo a un método. Lo que cambia adentro se ve afuera.
+```

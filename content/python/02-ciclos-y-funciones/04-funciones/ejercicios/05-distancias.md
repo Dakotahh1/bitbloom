@@ -88,3 +88,12 @@ else:
 
 <!-- explicacion -->
 Cada función hace un solo cálculo y lo devuelve, sin leer ni mostrar nada. Así se pueden usar en cualquier parte, incluso dentro de una f-string: `{km_a_millas(distancia):.2f}` llama a la función y da formato al valor que devuelve. El programa principal se encarga de lo demás, que es decidir cuál de las dos funciones corresponde.
+
+<!-- pasos -->
+1. Para pasar de millas a kilómetros se multiplica. Al revés, se divide.
+2. Cada función recibe un número y devuelve el otro, sin mostrar nada.
+3. En el programa principal, elige cuál usar según la unidad.
+4. Si la unidad no es ninguna de las dos, avisa.
+
+<!-- ojo -->
+Las dos distancias llevan dos decimales, también la que se leyó.

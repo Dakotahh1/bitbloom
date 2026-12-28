@@ -93,3 +93,12 @@ int main(void) {
 
 <!-- explicacion -->
 Los paréntesis en `altura * altura` son necesarios: sin ellos, `peso / altura * altura` dividiría y volvería a multiplicar, y daría el peso. En la cadena de `else if`, cada condición se revisa solo si las anteriores fallaron, así que `imc < 25` ya sabe que el IMC es al menos 18.5 y no hace falta escribir los dos límites.
+
+<!-- pasos -->
+1. Lee el peso y la altura con decimales.
+2. Divide el peso por la altura multiplicada por sí misma.
+3. Muestra el índice con un decimal.
+4. Compáralo con los límites de la tabla, de menor a mayor: el primero que se cumpla da la categoría.
+
+<!-- ojo -->
+La categoría se decide con el índice completo, no con el número redondeado que muestras.

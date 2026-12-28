@@ -90,3 +90,23 @@ print(f"Correcto en {intentos} intentos")
 
 <!-- explicacion -->
 No sabemos cuántos intentos habrá, por eso es un `while`. El contador parte en 1 porque el primer intento se lee antes del ciclo. Si se acierta a la primera, el ciclo no se ejecuta ninguna vez y el mensaje dice 1 intento.
+
+<!-- pasos -->
+1. Lee el número secreto y el primer intento, que ya cuenta como uno.
+2. Mientras el intento no sea el secreto, di si el secreto es más alto o más bajo.
+3. Lee el intento siguiente y súmalo a la cuenta.
+4. Al salir del ciclo, muestra cuántos fueron.
+
+<!-- ojo -->
+El intento correcto también se cuenta.
+
+<!-- pregunta -->
+```quiz
+question: El secreto es 20 y el intento, 35. ¿Qué se muestra?
+options:
+  - Más alto
+  - Más bajo
+  - Correcto en 1 intentos
+answer: 1
+explain: El mensaje dice cómo es el secreto comparado con el intento, no al revés.
+```

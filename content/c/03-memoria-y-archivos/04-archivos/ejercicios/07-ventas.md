@@ -130,3 +130,24 @@ int main(void) {
 
 <!-- explicacion -->
 La cantidad que viene después del nombre dice cuántos números leer antes de que empiece el próximo vendedor; sin ella, `fscanf` no tendría forma de saber dónde termina cada línea. `mejor_total` parte en -1 para que el primer vendedor siempre gane la comparación, aunque haya vendido 0. Las cadenas no se copian con `=`: por eso el nombre del mejor se guarda con `strcpy`.
+
+<!-- pasos -->
+1. Lee el nombre y la cantidad de ventas, mientras consigas los dos.
+2. Repite esa cantidad de veces: lee un monto y súmalo.
+3. Escribe el total de esa persona en el resumen.
+4. Si supera al mejor que llevabas, guarda su total y su nombre.
+5. Cierra los archivos y muestra al mejor.
+
+<!-- ojo -->
+Cada línea trae una cantidad distinta de montos, y si varios empatan gana el primero del archivo.
+
+<!-- pregunta -->
+```quiz
+question: ¿Qué total escribes por la línea Dario 2 700 300?
+options:
+  - "$1002"
+  - "$1000"
+  - "$700"
+answer: 1
+explain: "El 2 dice cuántas ventas vienen después: no es un monto."
+```

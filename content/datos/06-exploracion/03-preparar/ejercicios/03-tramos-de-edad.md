@@ -117,3 +117,23 @@ print("Tramo más grande:", conteo.idxmax())
 
 <!-- explicacion -->
 Los bordes deciden a qué tramo va cada edad: con `(29, 44]`, el 29 queda en el tramo anterior y el 30 en este. El caso oculto prueba justo las edades que caen en los bordes.
+
+<!-- pasos -->
+1. Anota los bordes de los tramos. Cada uno incluye el de la derecha.
+2. Ponle a cada tramo su nombre.
+3. Cuenta cuántas personas hay en cada uno, sin ordenar por cantidad.
+4. El más grande es la etiqueta del conteo más alto.
+
+<!-- ojo -->
+Los tramos se muestran en su orden, de menor a mayor edad.
+
+<!-- pregunta -->
+```quiz
+question: ¿En qué tramo queda alguien de 44 años?
+options:
+  - "30 a 44"
+  - "45 a 64"
+  - En los dos
+answer: 0
+explain: El 44 es el último de ese tramo.
+```

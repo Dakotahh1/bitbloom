@@ -215,3 +215,24 @@ public class Main {
 
 <!-- explicacion -->
 Desde afuera, los asientos se nombran como en la boletería, `B3`. Por dentro son una fila y una columna desde 0, y los métodos privados `fila` y `columna` hacen la traducción en un solo lugar. El `main` nunca ve la matriz. `(char) ('A' + f)` hace el camino inverso para dibujar la letra de cada fila.
+
+<!-- pasos -->
+1. Guarda una matriz que diga si cada asiento está ocupado. Al comienzo ninguno lo está.
+2. Traduce el nombre: la letra da la fila, contada desde la A, y el número menos uno da la columna.
+3. Revisa si el asiento existe y después si está ocupado.
+4. Reserva o libera solo si corresponde, y muestra el mensaje.
+5. Arma el mapa fila por fila: la letra, un espacio y un signo por asiento.
+
+<!-- ojo -->
+El número puede tener más de una cifra: es todo lo que sigue a la letra.
+
+<!-- pregunta -->
+```quiz
+question: ¿En qué posición de la matriz queda el asiento B3?
+options:
+  - Fila 2, columna 3
+  - Fila 1, columna 2
+  - Fila 1, columna 3
+answer: 1
+explain: La A es la fila 0 y el asiento 1 es la columna 0.
+```

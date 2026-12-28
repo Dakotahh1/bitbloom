@@ -157,3 +157,14 @@ for _ in range(q):
 La búsqueda binaria necesita solo que f sea creciente: mantiene un valor que cabe (lo) y uno que no (hi), y en cada paso parte el intervalo por la mitad. Con B = 10¹⁸ basta con unas 60 evaluaciones de f, sin importar la clase.
 
 Hay que cuidar que f no se vuelva gigante: 2ⁿ o n! con n cercano a 10¹⁸ tendrían trillones de dígitos. La solución corta el cálculo apenas el valor seguro supera a B. Y los resultados resumen el tema: con cien millones de operaciones caben cien millones de datos en un algoritmo lineal, 464 en uno cúbico y apenas 11 en uno factorial.
+
+<!-- pasos -->
+1. Escribe una función que calcule las operaciones según la clase.
+2. Todas crecen con n, así que puedes buscar el n por mitades.
+3. Parte con un n que alcanza, el 1, y con otro que seguro se pasa, más grande que B.
+4. Prueba el del medio. Si no pasa de B, reemplaza al de abajo. Si pasa, reemplaza al de arriba.
+5. Cuando quedan juntos, el de abajo es la respuesta.
+6. Con 2^n y n!, deja de multiplicar apenas pases de 10^18, o los números se vuelven gigantes.
+
+<!-- ojo -->
+En n log n, el logaritmo se redondea hacia abajo antes de multiplicar.

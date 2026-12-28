@@ -1,0 +1,149 @@
+- question: ¿Qué es un árbol AVL?
+  also:
+    - para qué sirve un AVL
+    - diferencia entre un ABB y un AVL
+    - un árbol que se balancea solo
+  lesson: alturas-y-balance
+  answer: |
+    Es un árbol binario de búsqueda que se reacomoda solo: en cada nodo, las alturas de sus dos lados difieren en a lo más 1.
+
+    Así la altura queda cerca de log₂ n, aunque las claves lleguen ordenadas. Con un millón de claves tiene altura 27 como máximo, y un árbol común puede llegar a 999 999.
+- question: ¿Qué es el factor de balance?
+  also:
+    - cómo calculo el balance de un nodo
+    - balance 2 o -2
+    - cómo sé si un nodo está desbalanceado
+  lesson: alturas-y-balance#la-regla-del-avl
+  answer: |
+    Es la altura del lado izquierdo menos la del derecho. En un AVL solo puede ser -1, 0 o 1, y con 2 o -2 hay que rotar.
+
+    Si es **positivo**, el árbol se inclina a la izquierda, y si es **negativo**, a la derecha. No olvides que un lado vacío tiene altura -1.
+- question: ¿Qué es una rotación?
+  also:
+    - rotar a la derecha
+    - rotar a la izquierda
+    - para qué sirve rotar un nodo
+  lesson: rotaciones#rotar-a-la-derecha-y-a-la-izquierda
+  answer: |
+    Es un cambio de unos pocos punteros que baja un lado del árbol y sube el otro, sin romper el orden de las claves. Al rotar a la **derecha** sube el hijo izquierdo, y al rotar a la **izquierda**, el derecho.
+
+    Devuelve la nueva raíz de esa parte, y hay que guardarla: `n = rotarDerecha(n)`.
+- question: ¿Qué pasa con el subárbol del medio al rotar?
+  also:
+    - un subárbol cambia de padre en la rotación
+    - se pierden nodos al rotar
+  lesson: rotaciones#rotar-a-la-derecha-y-a-la-izquierda
+  answer: |
+    Cambia de padre. Al rotar a la derecha, el lado derecho del que sube pasa a ser el lado izquierdo del que baja. Sus claves están entre las de los dos, así que todo sigue en orden.
+
+    Si conectas el nodo que baja sin mover antes ese subárbol, se pierde.
+- question: ¿Cuándo uso rotación simple y cuándo doble?
+  also:
+    - cuándo se rota dos veces
+    - los cuatro casos de un AVL
+    - qué es una rotación doble
+    - cómo sé qué rotación hacer
+  lesson: rotaciones#los-cuatro-casos
+  answer: |
+    Mira hacia dónde se inclinan el nodo y su hijo del lado alto:
+
+    - Si los dos van al **mismo lado**, basta una rotación. Son los casos LL y RR.
+    - Si el hijo va **al contrario**, primero se rota el hijo y después el nodo. Son los casos LR y RL.
+
+    Si el hijo tiene balance 0, también basta una.
+- question: ¿Qué significan LL, RR, LR y RL?
+  also:
+    - por qué se llama caso LR
+    - qué es el caso RL
+  lesson: rotaciones#los-cuatro-casos
+  answer: |
+    Dicen hacia dónde se baja, desde el nodo desbalanceado, para llegar a la parte que sobra. L es izquierda, de *left*, y R es derecha, de *right*.
+
+    En LR, por ejemplo, el lado alto es el izquierdo, y dentro de él, el derecho.
+- question: ¿Cómo inserto en un AVL?
+  also:
+    - balancear después de insertar
+    - en qué momento se rota al insertar
+  lesson: rotaciones#insertar-en-un-avl
+  answer: |
+    Igual que en un árbol de búsqueda común. La diferencia está a la vuelta de la recursión: cada nodo del camino actualiza su altura, revisa su balance y rota si hace falta.
+
+    Después de una inserción basta arreglar un solo nodo, con una rotación simple o doble.
+- question: ¿Por qué se guarda la altura en el nodo?
+  also:
+    - para qué sirve la función actualizar
+    - n->altura
+  lesson: alturas-y-balance#guardar-la-altura-en-el-nodo
+  answer: |
+    Porque calcularla con recursión recorre todo el subárbol, y hay que mirarla en cada nodo del camino. Si está guardada, se actualiza mirando solo a los dos hijos.
+
+    Hay que hacerlo cada vez que cambia algo debajo, y siempre **de abajo hacia arriba**.
+- question: ¿En qué orden se actualizan las alturas al rotar?
+  also:
+    - las alturas quedan mal después de rotar
+    - qué nodo se actualiza primero
+  lesson: rotaciones#rotar-a-la-derecha-y-a-la-izquierda
+  answer: |
+    Primero la del nodo que **bajó**, y después la del que subió. El que bajó ahora es hijo del otro, y la altura de un nodo se calcula con la de sus hijos. Al revés, usarías un valor viejo.
+- question: ¿Por qué la altura de un AVL es O(log n)?
+  also:
+    - cuántos nodos tiene un AVL como mínimo
+    - N(h) = N(h - 1) + N(h - 2) + 1
+    - la altura máxima de un AVL
+  lesson: alturas-y-balance#por-que-la-altura-queda-en-o-log-n
+  answer: |
+    Porque para ganar altura necesita muchos nodos. El AVL más vacío de altura `h` tiene un lado de altura `h - 1`, otro de altura `h - 2` y la raíz. Esa cantidad crece muy rápido, casi como Fibonacci.
+
+    Dicho al revés: con `n` nodos, la altura no pasa de 1,44 log₂ n, más o menos.
+- question: ¿Cuánto cuesta insertar en un AVL?
+  also:
+    - costo de las operaciones de un AVL
+    - cuánto cuesta una rotación
+  lesson: rotaciones#insertar-en-un-avl
+  answer: |
+    O(log n): se baja por un camino y se vuelve por él, con unas pocas cuentas en cada nodo. Una rotación cambia unos pocos punteros, así que cuesta O(1).
+
+    Buscar también es O(log n), y no rota nada.
+- question: ¿Qué es un árbol rojo-negro?
+  also:
+    - nodos rojos y nodos negros
+    - diferencia entre AVL y rojo-negro
+    - qué árbol usa TreeMap
+  lesson: otros-arboles-balanceados#arboles-rojo-negro
+  answer: |
+    Es otro árbol que se mantiene balanceado, con colores en vez de alturas. Un nodo rojo no tiene hijos rojos, y todos los caminos hacia abajo tienen la misma cantidad de negros. Así, ninguno mide más del doble que otro.
+
+    Busca un poco más lento que un AVL y modifica un poco más rápido. Lo usa, por ejemplo, `TreeMap` de Java.
+- question: ¿Qué es un árbol splay?
+  also:
+    - un árbol que sube a la raíz lo que se usa
+    - cuándo conviene un splay
+  lesson: otros-arboles-balanceados#arboles-splay
+  answer: |
+    Es un árbol que, cada vez que usas una clave, la sube hasta la raíz con rotaciones. Lo que se usa seguido queda cerca y se encuentra muy rápido.
+
+    Una operación suelta puede ser cara, pero muchas seguidas cuestan O(log n) cada una en promedio.
+- question: ¿Qué árbol usan las bases de datos?
+  also:
+    - qué son los árboles B y B+
+    - árboles para datos en disco
+    - un nodo con muchas claves
+  lesson: otros-arboles-balanceados#arboles-b-y-b
+  answer: |
+    Los **árboles B+**. Cada nodo tiene muchas claves ordenadas y muchos hijos, así que el árbol queda muy bajo. Eso conviene en un disco, donde lo lento es cada lectura.
+
+    En un B+ los datos están solo en las hojas, enlazadas entre sí, y recorrer un rango es avanzar por ellas. En un árbol B, también los nodos de arriba guardan datos.
+- question: ¿Qué árbol balanceado conviene usar?
+  also:
+    - comparar AVL, rojo-negro y splay
+    - cuál árbol es más rápido
+  lesson: otros-arboles-balanceados#resumen
+  answer: |
+    Depende de lo que hagas más:
+
+    - **AVL:** buscas mucho más de lo que modificas.
+    - **Rojo-negro:** insertas y eliminas seguido.
+    - **Splay:** unas pocas claves concentran los accesos.
+    - **B+:** los datos están en disco.
+
+    En la biblioteca, `sorted_map_create` ya trae uno listo para usar.

@@ -392,3 +392,25 @@ class Exception
 class TiendaException
 Exception <|-- TiendaException
 ```
+
+<!-- pasos -->
+1. El producto guarda sus datos, descuenta su stock y sabe escribirse como una línea del catálogo.
+2. La tienda tiene el catálogo, ordenado por código, y el carro, que respeta el orden de llegada.
+3. Agregar revisa que el stock alcance para lo que ya está en el carro más lo nuevo.
+4. El detalle del carro va en la pantalla y en la boleta. Ármalo en un solo método.
+5. Pagar calcula el neto y el IVA, escribe la boleta, descuenta el stock y vacía el carro.
+6. Al terminar guarda el catálogo con su encabezado.
+
+<!-- ojo -->
+El stock baja al pagar, y no al agregar algo al carro.
+
+<!-- pregunta -->
+```quiz
+question: Quedan 5 gomas y ya hay 3 en el carro. Llega «agregar G03 3». ¿Qué pasa?
+options:
+  - Quedan 6 en el carro
+  - Se rechaza
+  - Se agregan solo 2
+answer: 1
+explain: Serían 6, y hay 5. Lo que ya está en el carro también cuenta.
+```

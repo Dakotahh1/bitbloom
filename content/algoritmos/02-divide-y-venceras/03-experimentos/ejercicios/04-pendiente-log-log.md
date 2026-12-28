@@ -132,3 +132,13 @@ for _ in range(g):
 Tomar logaritmos convierte una potencia en una recta: log t = log c + k · log n. Mínimos cuadrados elige la recta que mejor pasa entre los puntos, y su pendiente estima k usando todas las mediciones a la vez, no solo pares de tamaños consecutivos como el test de duplicación.
 
 La predicción sirve para planificar: si un algoritmo cuadrático tarda 6 segundos con 8000 datos, con 16 000 va a tardar unos 25. Hay que usarla con cuidado lejos del rango medido, donde pueden aparecer efectos que las mediciones no mostraron, como quedarse sin memoria.
+
+<!-- pasos -->
+1. Toma el logaritmo de los tamaños y el de los tiempos.
+2. Calcula el promedio de cada uno, y cuánto se aleja cada medición de ellos.
+3. La pendiente es la suma de los productos de esas diferencias, dividida por la suma de los cuadrados de las de los tamaños.
+4. La recta pasa por el punto de los dos promedios. Con eso sale su altura.
+5. Para predecir, evalúa la recta en el logaritmo del nuevo tamaño y deshaz el logaritmo con la exponencial.
+
+<!-- ojo -->
+La predicción es para el doble del mayor tamaño medido.

@@ -53,6 +53,17 @@ Buenas noches, Elena
 
 `Main` no sabe cuántos saludos existen, dónde están los límites ni si detrás hay clases o lambdas. Agregar un saludo de Año Nuevo es asunto de `Saludos`.
 
+```pip
+idea: Un método que entrega el objeto ya elegido deja esa decisión en un solo lugar.
+question: Ahora la tarde empieza a las 13. ¿Dónde se cambia?
+options:
+  - En Main
+  - En Saludos
+  - En todas las clases que saludan
+answer: 1
+explain: El límite está escrito solo ahí. Los demás piden un saludo y lo usan.
+```
+
 ## Por dónde se escapa
 
 Se pueden tener todos los atributos privados y aun así perder el control. El escape más común es entregar la colección de adentro:
@@ -99,6 +110,10 @@ El cupo era 2 y hay tres inscritos. `inscritos` es privado, pero `getInscritos` 
 - No entregarla, y ofrecer lo que se necesita: `cuantos()`, `estaInscrito(nombre)`, un `toString`.
 
 El segundo suele ser mejor, porque además esconde que adentro hay un `ArrayList`. Lo mismo pasa al revés: si un constructor guarda la lista que recibe sin copiarla, quien la creó todavía tiene una referencia a ella.
+
+```pip
+idea: Antes de devolver una lista o un arreglo, piensa qué pasaría si quien lo recibe lo vacía.
+```
 
 ## Encontrar lo que varía
 

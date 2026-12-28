@@ -284,3 +284,13 @@ public class Main {
 
 <!-- explicacion -->
 Un `0..1` se programa como un atributo que puede ser `null`, y cada método que lo use tiene que contemplar los dos casos. La batería que sale no se pierde: `Main` la sigue conociendo por su mapa, y conserva la carga con que salió porque siempre fue el mismo objeto. La flecha del diagrama va hacia `Bateria`, así que una batería no sabe en qué dron está.
+
+<!-- pasos -->
+1. Guarda el modelo y un atributo para la batería, que parte en null.
+2. Al poner, recuerda la anterior en una variable, guarda la nueva y entrega la anterior.
+3. Sacar es lo mismo que poner ninguna.
+4. Al volar sin batería son cero minutos. Con batería, pídele que gaste y entrega lo que respondió.
+5. El texto cambia según haya batería o no. La batería ya sabe mostrarse sola.
+
+<!-- ojo -->
+El dron no puede ver la carga de la batería. Solo puede pedirle cosas.

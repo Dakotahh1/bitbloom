@@ -1,0 +1,154 @@
+- question: ¿Qué es la firma de un método?
+  also:
+    - is already defined in class
+    - ya existe un método igual
+    - dos métodos con los mismos parámetros
+  lesson: sobrecarga#la-firma
+  answer: |
+    Es su nombre más la cantidad, el tipo y el orden de lo que recibe. En una clase no puede haber dos métodos con la misma firma.
+
+    Cambiar el nombre de los parámetros, o lo que devuelve, no alcanza: Java responde `is already defined`.
+- question: ¿Cómo elige Java entre métodos con el mismo nombre?
+  also:
+    - qué versión de la sobrecarga se usa
+    - no suitable method found
+    - ninguna versión del método acepta esos argumentos
+  lesson: sobrecarga#que-version-se-elige
+  answer: |
+    Busca la que reciba exactamente los tipos que le pasas. Si no hay, convierte hacia un tipo más grande y usa la más cercana: un `int` va antes a `long` que a `double`.
+
+    Si ninguna sirve, el programa no compila: `no suitable method found`.
+- question: ¿Para qué sirve sobrecargar un método?
+  also:
+    - cuándo conviene la sobrecarga
+    - usar el mismo nombre o nombres distintos
+    - agregar de dos formas distintas
+  lesson: sobrecarga#cuando-usarla
+  answer: |
+    Para pedir **lo mismo** con datos distintos: `agregar(libro)` o `agregar(titulo, paginas)`. Quien usa la clase elige según lo que tenga.
+
+    Conviene que una versión llame a la otra. Si una hace algo distinto, merece otro nombre.
+- question: ¿Por qué mi arreglo sigue en null después de llenarlo?
+  also:
+    - llenar un arreglo con un for each
+    - el for each no guarda los objetos
+    - crear los objetos de un arreglo en un ciclo
+  lesson: arreglos-de-objetos#crear-el-arreglo-no-crea-los-objetos
+  answer: |
+    En un for-each, la variable es una copia de lo que hay en cada posición. Asignarle un objeto nuevo no toca el arreglo.
+
+    Para llenar necesitas la posición:
+
+    ```java
+    for (int i = 0; i < v.length; i++) {
+        v[i] = new Lampara();
+    }
+    ```
+- question: ¿Por qué cambio un objeto del arreglo y cambian todos?
+  also:
+    - todas las posiciones tienen el mismo objeto
+    - el new va dentro o fuera del ciclo
+    - repetir un objeto en el arreglo
+  lesson: arreglos-de-objetos#el-mismo-objeto-en-varias-posiciones
+  answer: |
+    Porque hay un solo objeto y todas las posiciones apuntan a él. Pasa cuando el `new` está fuera del ciclo: se ejecuta una vez.
+
+    Pon el `new` adentro para crear uno por posición.
+- question: ¿Cómo saco un elemento de un arreglo?
+  also:
+    - eliminar un objeto del arreglo
+    - borrar una posición sin dejar huecos
+    - correr los elementos de un arreglo
+  lesson: arreglos-de-objetos#un-arreglo-a-medio-llenar
+  answer: |
+    Corre un lugar a los que vienen después y baja la cuenta:
+
+    ```java
+    for (int i = pos; i < cantidad - 1; i++) {
+        v[i] = v[i + 1];
+    }
+    cantidad--;
+    v[cantidad] = null;
+    ```
+
+    El arreglo mide lo mismo. Lo que cambia es cuántas posiciones usas.
+- question: ¿Cómo agrando un arreglo que se llenó?
+  also:
+    - cambiar el tamaño de un arreglo
+    - hacer crecer un arreglo
+    - no queda espacio en el arreglo
+  lesson: arreglos-de-objetos#un-arreglo-a-medio-llenar
+  answer: |
+    Un arreglo no cambia de tamaño. Crea otro más grande, copia lo que había y quédate con él:
+
+    ```java
+    Maceta[] mas = new Maceta[macetas.length * 2];
+    for (int i = 0; i < cantidad; i++) {
+        mas[i] = macetas[i];
+    }
+    macetas = mas;
+    ```
+- question: ¿Cómo ordeno un arreglo de objetos míos?
+  also:
+    - ordenar objetos por un atributo
+    - ordenar con desempate
+    - Arrays.sort no funciona con mis objetos
+  lesson: arreglos-de-objetos#ordenar-objetos
+  answer: |
+    Escribe en la clase un método que diga si va antes que otro, con el desempate incluido:
+
+    ```java
+    public boolean vaAntesQue(Corredora otra) {
+        if (segundos != otra.segundos) {
+            return segundos < otra.segundos;
+        }
+        return nombre.compareTo(otra.nombre) < 0;
+    }
+    ```
+
+    Después ordena con dos ciclos, intercambiando según lo que responda.
+- question: ¿Cómo intercambio dos elementos de un arreglo?
+  also:
+    - cambiar dos objetos de lugar
+    - para qué sirve la variable aux
+    - swap en java
+  lesson: arreglos-de-objetos#ordenar-objetos
+  answer: |
+    Con una variable que guarde uno mientras escribes el otro:
+
+    ```java
+    Corredora aux = v[i];
+    v[i] = v[j];
+    v[j] = aux;
+    ```
+
+    Sin ella pierdes el primero. Solo se mueven las referencias, no los objetos.
+- question: ¿Cómo busco un objeto en un arreglo?
+  also:
+    - buscar un producto por su código
+    - devolver la posición o -1
+    - buscar por nombre en un arreglo de objetos
+  lesson: arreglos-de-objetos#un-arreglo-a-medio-llenar
+  answer: |
+    Recorre los que hay y compara el dato que buscas:
+
+    ```java
+    for (int i = 0; i < cantidad; i++) {
+        if (v[i].getCodigo().equals(codigo)) {
+            return i;
+        }
+    }
+    return -1;
+    ```
+
+    Si necesitas el objeto, devuelve `v[i]`, y `null` cuando no está.
+- question: ¿Para qué sirve un método private?
+  also:
+    - métodos que no se usan desde afuera
+    - por qué buscar es privado
+    - método auxiliar dentro de la clase
+  lesson: arreglos-de-objetos#un-arreglo-a-medio-llenar
+  answer: |
+    Para trabajo interno de la clase: un paso que usan sus otros métodos y que a nadie más le interesa, como `buscar` o `crecer`.
+
+    Al ser `private` lo puedes cambiar sin romper el resto del programa.

@@ -152,3 +152,23 @@ int main(void) {
 Con un conjunto, preguntar si un valor está cuesta tiempo constante en promedio. La idea clave es contar solo desde el inicio de cada racha: `x` empieza una racha si `x - 1` no está. Así, cada valor se revisa una vez como posible inicio y otra cuando se cuenta su racha, y el total es O(n).
 
 Recorrer las claves del mapa, y no el arreglo, evita repetir el conteo de una racha cuando su primer valor aparece varias veces. Buscar dentro del recorrido está permitido: lo que no se puede es insertar o eliminar mientras se recorre. Ordenar los datos y recorrerlos también resuelve el problema, en O(n log n).
+
+<!-- pasos -->
+1. Pon todos los valores en un conjunto. Los repetidos no importan.
+2. Una racha empieza en un valor cuyo anterior no está en el conjunto.
+3. Desde cada comienzo, avanza mientras el siguiente esté, y mide el largo.
+4. Guarda la más larga. Si hay empate, la que empieza en el valor menor.
+
+<!-- ojo -->
+Mide solo desde los comienzos. Si mides desde todos los valores, una racha larga se recorre una y otra vez.
+
+<!-- pregunta -->
+```quiz
+question: Los datos son 5, 1, 9, 2, 6 y 3. ¿Cuál es la racha más larga?
+options:
+  - El 5 y el 6
+  - El 1, el 2 y el 3
+  - El 5, el 6 y el 9
+answer: 1
+explain: No importa en qué lugar del arreglo estén. Entre el 6 y el 9 faltan valores.
+```

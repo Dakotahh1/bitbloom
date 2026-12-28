@@ -138,3 +138,13 @@ int main(void) {
 
 <!-- explicacion -->
 Es el mismo esquema de ordenar una vez y buscar muchas veces, ahora con texto. La clave se lee directamente en `clave.nombre`, así no hace falta `strcpy`. Como `strcmp` distingue mayúsculas, `porteria` no encuentra a `Porteria`.
+
+<!-- pasos -->
+1. Lee las oficinas en un arreglo dinámico y ordénalas por nombre.
+2. Para cada consulta, arma una oficina que solo tenga el nombre buscado.
+3. Búscala con la misma función de comparación con que ordenaste.
+4. Muestra su anexo o avisa que no hay registro.
+5. Al terminar, libera la memoria.
+
+<!-- ojo -->
+Las mayúsculas importan, y las respuestas salen en el orden de las consultas.

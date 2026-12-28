@@ -45,6 +45,17 @@ Error: precio negativo: -350
 
 `throw` termina el método en ese punto, y la excepción sube hasta el primer `catch` que la atrape. Así, un `Producto` con precio negativo nunca llega a existir: el constructor protege a la clase de datos imposibles. `IllegalArgumentException` es la excepción indicada cuando un parámetro no tiene sentido.
 
+```pip
+idea: throw corta el método y avisa. Así, un objeto con datos imposibles nunca llega a existir.
+question: En Producto q = new Producto("Lápiz", -350);, ¿qué queda guardado en q?
+options:
+  - Un producto con precio 0
+  - "null"
+  - Nada, el programa ya salió de ahí
+answer: 2
+explain: La excepción salta al catch antes de que se guarde algo en q.
+```
+
 ## Excepciones obligatorias
 
 Las subclases de `RuntimeException` se pueden atrapar o no: el compilador no insiste. Las demás subclases de `Exception`, como `IOException`, son **obligatorias**: si un método puede lanzar una, tiene que avisarlo con `throws` en su firma, y quien lo llama tiene que atraparla o avisarlo a su vez. Si no, el programa no compila.
@@ -117,6 +128,17 @@ Giro de $15000, quedan $0
 - `throws SaldoInsuficienteException` en la firma de `girar` avisa que puede fallar. Como la excepción extiende `Exception`, `main` tiene que atraparla; si borras el `try`, no compila.
 - El nombre de una excepción propia suele terminar en `Exception` y decir qué pasó.
 - Quien la atrapa puede pedirle sus datos: `e.getFaltante()` entrega el número, sin tener que leerlo del texto.
+
+```pip
+idea: throw lanza la excepción. throws, en la firma, avisa que el método podría lanzarla.
+question: girar tiene throws SaldoInsuficienteException en su firma. ¿Qué quiere decir?
+options:
+  - Que siempre falla
+  - Que puede fallar, y quien lo llama tiene que decidir qué hacer
+  - Que él mismo atrapa ese error
+answer: 1
+explain: Es un aviso para los demás, y el compilador revisa que lo tomen en cuenta.
+```
 
 ## Traducir una excepción
 

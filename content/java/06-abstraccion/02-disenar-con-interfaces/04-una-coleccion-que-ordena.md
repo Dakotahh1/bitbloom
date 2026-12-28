@@ -71,6 +71,17 @@ public class Main {
 
 El trabajo quedó repartido: `Repisa` sabe **cómo** ordenar y `Frasco` sabe **qué** significa ir antes. Para ordenar libros se escribe una clase `Libro` con su propio `vaAntesDe`, y la repisa no cambia.
 
+```pip
+idea: La colección sabe cómo ordenar. El objeto sabe qué significa ir antes.
+question: Quieres los frascos del más grande al más chico. ¿Qué cambias?
+options:
+  - El ciclo de Repisa
+  - El vaAntesDe de Frasco
+  - El orden en que los agregas
+answer: 1
+explain: La repisa solo pregunta. El criterio está en el frasco.
+```
+
 El orégano quedó después de la canela, que tiene la misma capacidad. El ciclo avanza mientras el nuevo **no** vaya antes, así que entre iguales pasa de largo y respeta el orden de llegada.
 
 ## El costo del casting

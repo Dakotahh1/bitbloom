@@ -1,0 +1,122 @@
+- question: ¿Qué hace merge?
+  also:
+    - unir dos tablas
+    - juntar dos tablas por una columna en común
+    - qué es la clave de una unión
+  lesson: merge
+  answer: |
+    Une dos tablas que comparten una columna, llamada **clave**. Para cada fila busca su pareja y le agrega sus columnas:
+
+    ```python
+    completa = ventas.merge(productos, on="codigo")
+    ```
+
+    Es como buscar el código en un catálogo y copiar el nombre y el precio.
+- question: ¿Qué significa how en merge?
+  also:
+    - diferencia entre inner y left
+    - qué es outer
+    - qué filas se conservan al unir
+  lesson: merge#que-filas-se-quedan-how
+  answer: |
+    Dice qué filas se conservan:
+
+    - `"inner"`: solo las que tienen pareja. Es lo normal.
+    - `"left"`: todas las de la primera tabla.
+    - `"right"`: todas las de la segunda.
+    - `"outer"`: todas las de las dos.
+
+    Las que no encuentran pareja quedan con `NaN` en las columnas que faltan.
+- question: ¿Por qué se perdieron filas al unir dos tablas?
+  also:
+    - faltan filas después del merge
+    - el merge dejó menos filas
+  lesson: merge#que-filas-se-quedan-how
+  answer: |
+    Porque `merge` conserva solo las que tienen pareja. Para no perder ninguna, usa `how="left"` y mira cuáles quedaron sin datos:
+
+    ```python
+    completa = ventas.merge(productos, on="codigo", how="left")
+    print(completa[completa["nombre"].isna()])
+    ```
+
+    Revisa esos códigos: basta un espacio o una mayúscula de más para que no calcen.
+- question: ¿Por qué tengo más filas después del merge?
+  also:
+    - las filas se repiten al unir
+    - claves repetidas en el catálogo
+  lesson: merge#claves-con-nombres-distintos
+  answer: |
+    Porque la clave está repetida en la segunda tabla, y cada fila se une con **todas** sus parejas.
+
+    Revísalo antes de unir con `productos["codigo"].is_unique`. Si dice `False`, saca primero los duplicados del catálogo.
+- question: ¿Cómo uno dos tablas si la columna se llama distinto?
+  also:
+    - para qué sirven left_on y right_on
+    - KeyError en un merge
+    - la clave tiene otro nombre
+  lesson: merge#claves-con-nombres-distintos
+  answer: |
+    Indica los dos nombres, primero el de la primera tabla y después el de la segunda:
+
+    ```python
+    pedidos.merge(clientes, left_on="cliente", right_on="rut")
+    ```
+
+    En el resultado quedan las dos columnas. También puedes cambiar un nombre antes, con `rename`.
+- question: ¿Qué hace indicator?
+  also:
+    - saber de qué tabla vino cada fila
+    - qué es _merge
+    - qué filas están en una sola de las tablas
+  lesson: merge#que-filas-se-quedan-how
+  answer: |
+    Agrega una columna `_merge` que dice de dónde vino cada fila: `both` si estaba en las dos, `left_only` si estaba solo en la primera y `right_only` si estaba solo en la segunda.
+
+    Con `how="outer"` sirve para comparar dos listas y ver qué le falta a cada una.
+- question: ¿Qué hace concat?
+  also:
+    - juntar tablas con las mismas columnas
+    - poner una tabla debajo de otra
+    - juntar varios archivos en una tabla
+  lesson: concat
+  answer: |
+    Pone una tabla debajo de la otra. Recibe una **lista** de tablas:
+
+    ```python
+    todo = pd.concat([marzo, abril], ignore_index=True)
+    ```
+
+    Sirve cuando tienen las mismas columnas, como un archivo por mes.
+- question: ¿Qué diferencia hay entre concat y merge?
+  also:
+    - cuándo uso merge y cuándo concat
+    - unir o apilar tablas
+  lesson: concat#concat-o-merge
+  answer: |
+    - `concat` **apila**: agrega las filas de otra tabla que describe lo mismo.
+    - `merge` **une**: agrega columnas, buscando la pareja de cada fila por una clave.
+
+    Con las ventas de dos meses, `concat`. Con las ventas y un catálogo, `merge`.
+- question: ¿Qué hace ignore_index?
+  also:
+    - el índice se repite después de concat
+    - los números de las filas parten de nuevo
+  lesson: concat
+  answer: |
+    Numera de nuevo las filas desde 0. Sin él, cada tabla conserva sus etiquetas y quedan repetidas: `0, 1, 0, 1, 2`.
+
+    Con etiquetas repetidas, `loc[0]` entrega varias filas en vez de una.
+- question: ¿Cómo sé de qué archivo viene cada fila?
+  also:
+    - agregar el mes a cada tabla antes de juntarlas
+    - se pierde el origen de los datos al apilar
+  lesson: concat#recordar-de-donde-viene-cada-fila
+  answer: |
+    Agrégalo como una columna antes de juntar, porque después ya no hay cómo saberlo:
+
+    ```python
+    marzo["mes"] = "marzo"
+    abril["mes"] = "abril"
+    todo = pd.concat([marzo, abril], ignore_index=True)
+    ```

@@ -99,3 +99,12 @@ int main(void) {
 
 <!-- explicacion -->
 Los tres números se reciben por valor, porque la función solo los lee. Los resultados se reciben por referencia, porque la función tiene que escribirlos. Al dividir por `3.0f` en vez de `3` se evita la división entera.
+
+<!-- pasos -->
+1. Supón que el primer número es el menor y déjalo donde indica su puntero. Después compáralo con los otros dos.
+2. Haz lo mismo con el mayor.
+3. Suma los tres, divide de manera que no se pierdan los decimales y deja el promedio en su lugar.
+4. En la función principal, declara las tres variables del resultado y entrega sus direcciones.
+
+<!-- ojo -->
+El promedio va con dos decimales, y los números pueden repetirse o ser negativos.

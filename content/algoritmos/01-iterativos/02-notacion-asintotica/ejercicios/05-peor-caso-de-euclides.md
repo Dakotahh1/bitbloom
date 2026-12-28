@@ -94,3 +94,12 @@ for _ in range(q):
 Euclides avanza lo menos posible cuando todos los cocientes son 1, porque cada paso le resta b a a una sola vez. Recorriendo los pasos al revés, desde el final (1, 0), cada par sale de sumar los dos números del siguiente: exactamente la regla de Fibonacci. Así se llega a que el par más chico con k pasos es (F(k+2), F(k+1)).
 
 Lo inverso es el teorema de Lamé: si Euclides da k pasos, entonces b ≥ F(k+1). Como F(k) crece como 1,618ᵏ, la cantidad de pasos es a lo más proporcional a log b. El peor caso de Euclides es O(log b), y estos pares lo alcanzan.
+
+<!-- pasos -->
+1. Resuelve a mano los k más chicos y anota los pares. Busca la regla que los une.
+2. Cada par sale del anterior: el mayor pasa a ser el menor, y el nuevo mayor es la suma de los dos.
+3. Calcula una sola vez todos los números que puedes necesitar, hasta k = 85.
+4. En cada consulta, muestra los dos que corresponden.
+
+<!-- ojo -->
+Con k = 1 el par es 2 1, y no 1 1: a tiene que ser mayor que b.

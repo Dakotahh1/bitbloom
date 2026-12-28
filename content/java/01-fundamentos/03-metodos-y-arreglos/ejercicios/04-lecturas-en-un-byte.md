@@ -100,3 +100,13 @@ public class Main {
 
 <!-- explicacion -->
 En `guardada == lectura`, Java promueve el `byte` a `int` y compara dos enteros, así que el resultado es exacto. Un `byte` cuenta de -128 a 127 y después da la vuelta: 200 se pasa por 73 del máximo, y el conteo desde -128 termina en -56. Hay que escribir el casting porque de `int` a `byte` se puede perder información; sin él, `javac` se queja con `possible lossy conversion from int to byte`.
+
+<!-- pasos -->
+1. Lee líneas hasta que no quede ninguna.
+2. Convierte cada una en un entero y guárdala en el tipo chico, pidiendo la conversión.
+3. Compara lo que quedó guardado con la lectura original.
+4. Muestra las dos. Si cambió, agrega el aviso. Si no, cuéntala como buena.
+5. Lleva aparte la cuenta de todas las lecturas.
+
+<!-- ojo -->
+Un byte guarda desde -128 hasta 127. Al pasarse da la vuelta y sigue desde el otro extremo.

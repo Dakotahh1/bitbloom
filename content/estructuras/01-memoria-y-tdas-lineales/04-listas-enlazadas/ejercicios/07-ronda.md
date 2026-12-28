@@ -118,3 +118,24 @@ En una lista simple, para sacar un nodo hay que tener al anterior. Por eso la si
 Avanzar `k - 1` veces deja a `ant` justo antes de quien sale. Después de sacarlo, `ant` ya está antes de quien sigue contando, así que la siguiente vuelta empieza bien sin mover nada más.
 
 La lista circular hace que dar la vuelta sea gratis: nunca hay que volver a la cabeza. Con un arreglo, sacar a alguien del medio obligaría a correr a todos los que están después.
+
+<!-- pasos -->
+1. Arma la ronda: cada persona apunta a la siguiente, y la última, a la primera.
+2. Para poder sacar a alguien hay que estar parado en la persona de antes.
+3. Avanza hasta quedar justo antes de la que sale.
+4. Muéstrala, salta su enlace y libérala. La cuenta sigue desde la que venía después.
+5. Repite hasta que quede una sola, que es la que se apunta a sí misma.
+
+<!-- ojo -->
+La persona donde empieza la cuenta ya es el 1.
+
+<!-- pregunta -->
+```quiz
+question: Son 5 personas y se cuenta hasta 2. Ya salieron la 2 y la 4. ¿Quién sale ahora?
+options:
+  - La 1
+  - La 3
+  - La 5
+answer: 0
+explain: "La cuenta sigue desde la 5: uno en la 5 y dos en la 1."
+```

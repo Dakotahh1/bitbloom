@@ -102,3 +102,22 @@ print("Rango:", edad.max() - edad.min())
 
 <!-- explicacion -->
 El rango completo depende solo de los dos extremos: con un socio de 90 años cambiaría mucho. El rango intercuartílico mide dónde está la mitad central de los socios, y por eso casi no se mueve con un caso extremo.
+
+<!-- pasos -->
+1. Pide los tres cuartiles de una sola vez, con una lista.
+2. El rango intercuartílico es el tercero menos el primero.
+3. El rango completo es el mayor menos el menor.
+
+<!-- ojo -->
+Los cuartiles se muestran tal como los entrega pandas.
+
+<!-- pregunta -->
+```quiz
+question: ¿Qué parte de los socios tiene una edad entre el primer y el tercer cuartil?
+options:
+  - Un cuarto
+  - La mitad
+  - Tres cuartos
+answer: 1
+explain: Queda un cuarto más abajo y un cuarto más arriba.
+```

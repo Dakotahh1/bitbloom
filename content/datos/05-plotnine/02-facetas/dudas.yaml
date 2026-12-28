@@ -1,0 +1,138 @@
+- question: ¿Qué es una faceta?
+  also:
+    - para qué sirve facet_wrap
+    - un gráfico separado por grupos
+    - varios paneles en ggplot
+  lesson: facetas
+  answer: |
+    Es un panel chico con los datos de un solo grupo. `facet_wrap` arma uno por cada valor de una columna, todos con los mismos ejes:
+
+    ```python
+    ggplot(curso, aes(x="horas", y="nota")) + geom_point() + facet_wrap("seccion")
+    ```
+- question: ¿Qué diferencia hay entre facet_wrap y facet_grid?
+  also:
+    - separar por dos variables
+    - qué significa ~ en facet_grid
+  lesson: facetas#dos-variables-facet-grid
+  answer: |
+    `facet_wrap` separa por **una** columna y acomoda los paneles como quepan. `facet_grid` cruza **dos**: una en las filas y otra en las columnas.
+
+    ```python
+    facet_grid("asiste ~ seccion")
+    ```
+
+    Antes del `~` va lo de las filas, y después, lo de las columnas.
+- question: ¿Cómo pongo los paneles uno debajo del otro?
+  also:
+    - para qué sirve ncol
+    - cuántas columnas de paneles hay
+  lesson: facetas
+  answer: |
+    Con `ncol=1`, que pide una sola columna: `facet_wrap("seccion", ncol=1)`.
+
+    Así quedan alineados los valores del eje x. Para comparar alturas, en cambio, conviene que estén lado a lado.
+- question: ¿Qué hace scales="free_y"?
+  also:
+    - cada panel con su propio eje
+    - paneles con distinta escala
+  lesson: facetas
+  answer: |
+    Deja que cada panel ajuste su eje y. Sirve cuando los grupos tienen valores muy distintos, y en algunos no se alcanza a ver nada.
+
+    El costo es que ya no puedes comparar las alturas entre paneles: hay que leer los números de cada eje.
+- question: ¿Uso colores o facetas?
+  also:
+    - demasiados grupos en un gráfico
+    - los puntos se tapan
+    - cuándo conviene separar en paneles
+  lesson: facetas#facetas-o-colores
+  answer: |
+    Con pocos grupos y pocos puntos basta el color, todo en el mismo gráfico. Con muchos puntos que se tapan, o con más de cuatro o cinco grupos, se lee mejor separado en facetas.
+- question: ¿Cómo elijo los colores de un gráfico?
+  also:
+    - scale_fill_manual
+    - usar mis propios colores
+    - cambiar los colores de las barras
+  lesson: escalas-y-temas#escalas
+  answer: |
+    Con una escala manual, que lleva un color por grupo:
+
+    ```python
+    + scale_fill_manual(values=["#355070", "#eaac8b", "#b56576"])
+    ```
+
+    `fill` es para rellenos, como el de las barras. Para puntos y líneas es `scale_color_manual`. La columna tiene que estar asignada en `aes`.
+- question: ¿Cómo fijo el rango de un eje?
+  also:
+    - scale_y_continuous
+    - qué son limits y breaks
+    - que el eje parta de cero
+  lesson: escalas-y-temas#escalas
+  answer: |
+    Con la escala de ese eje: `limits` son los extremos y `breaks`, las marcas.
+
+    ```python
+    + scale_y_continuous(limits=(0, 100), breaks=[0, 25, 50, 75, 100])
+    ```
+
+    Los datos que quedan fuera de los límites no se dibujan.
+- question: ¿Cómo quito la leyenda?
+  also:
+    - show_legend=False
+    - la leyenda repite lo que dice el eje
+  lesson: escalas-y-temas#escalas
+  answer: |
+    Con `show_legend=False`, dentro de la geometría: `geom_col(show_legend=False)`.
+
+    Conviene quitarla cuando el eje ya dice lo mismo, como un color por sección si la sección también está en el eje x.
+- question: ¿Qué es un tema?
+  also:
+    - theme_minimal
+    - cambiar el fondo de un gráfico
+    - cambiar el tamaño de un gráfico de ggplot
+  lesson: escalas-y-temas#temas
+  answer: |
+    Es la apariencia de todo lo que no son datos: el fondo, la grilla y las letras. `theme_minimal()` y `theme_bw()` son dos de los más sobrios.
+
+    Para los detalles está `theme(...)`, como el tamaño en pulgadas: `theme(figure_size=(6, 3.5))`.
+- question: ¿Cómo hago barras horizontales en ggplot?
+  also:
+    - coord_flip
+    - dar vuelta los ejes
+  lesson: escalas-y-temas#temas
+  answer: |
+    Dibuja las barras como siempre y suma `coord_flip()`, que intercambia los ejes:
+
+    ```python
+    ggplot(datos, aes(x="comuna", y="inscritos")) + geom_col() + coord_flip()
+    ```
+
+    El nombre sigue yendo en `x`, aunque se vea al costado.
+- question: ¿Cómo guardo un gráfico de ggplot?
+  also:
+    - p.save
+    - guardar un gráfico de plotnine en png
+  lesson: escalas-y-temas#guardar
+  answer: |
+    Con `save`, sobre el gráfico:
+
+    ```python
+    p.save("notas.png", width=5, height=3.5, dpi=150, verbose=False)
+    ```
+
+    `width` y `height` van en pulgadas, y `dpi` es la resolución.
+- question: ¿Cómo agrego un subtítulo o la fuente de los datos?
+  also:
+    - subtitle y caption
+    - una nota al pie en el gráfico
+    - cambiar el nombre de la leyenda
+  lesson: escalas-y-temas#etiquetas
+  answer: |
+    Con `labs`, igual que el título:
+
+    ```python
+    + labs(title="Asistencia", subtitle="Primer semestre", caption="Fuente: libro de clases")
+    ```
+
+    La leyenda se cambia con el nombre de su estética: `labs(color="Sección")`.

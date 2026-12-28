@@ -116,3 +116,12 @@ int main(void) {
 
 <!-- explicacion -->
 Los **arreglos paralelos** guardan datos relacionados en la misma posición de arreglos distintos. La búsqueda entrega una posición, y esa posición sirve para leer el precio en el otro arreglo. Más adelante, con structs, vas a poder guardar código y precio juntos en un solo arreglo.
+
+<!-- pasos -->
+1. Guarda los códigos en un arreglo y los precios en otro: la misma posición en los dos es el mismo producto.
+2. Lee el código que buscan.
+3. Recorre los códigos hasta encontrarlo y quédate con su posición.
+4. Si lo encontraste, muestra el precio de esa posición. Si no, avisa.
+
+<!-- ojo -->
+El código que se busca viene al final, después de todos los productos.

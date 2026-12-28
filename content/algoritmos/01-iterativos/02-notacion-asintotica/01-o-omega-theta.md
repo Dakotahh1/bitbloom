@@ -34,6 +34,16 @@ for n in [5, 10, 11, 12, 100, 1000]:
 
 Los testigos no son únicos. Con c = 18 basta n₀ = 1, porque 3n² + 10n + 5 ≤ 3n² + 10n² + 5n² para todo n ≥ 1. Cualquier par válido sirve.
 
+```pip
+idea: La O grande no mira los n chicos. Lo que pase antes de n₀ da lo mismo, siempre que después la cota se cumpla para todos.
+question: ¿Es cierto que 100n = O(n²)?
+options:
+  - Sí
+  - No, porque con n = 10 es mayor
+answer: 0
+explain: "Con c = 1 y n₀ = 100 se cumple: desde ahí, 100n nunca supera a n²."
+```
+
 > [!NOTE]
 > Probar algunos valores no demuestra la cota, porque la definición habla de **todos** los n ≥ n₀. El programa de arriba solo ilustra. La demostración es el razonamiento algebraico: n² − 10n − 5 ≥ 0 desde n = 11, porque n(n − 10) ≥ 11 > 5.
 
@@ -45,6 +55,10 @@ Los testigos no son únicos. Con c = 18 basta n₀ = 1, porque 3n² + 10n + 5 �
 Para f(n) = 3n² + 10n + 5 vale Ω(n²) con c = 3 y n₀ = 1, así que f(n) = Θ(n²).
 
 Fíjate en que la O es solo un techo: también es cierto que 3n² + 10n + 5 = O(n³), aunque esa cota sea poco informativa. Por eso, cuando se puede, conviene dar la cota más ajustada.
+
+```pip
+idea: O es un techo y Ω es un piso. Cuando el techo y el piso crecen igual, se escribe Θ.
+```
 
 ```quiz
 question: "¿Cuál de estas afirmaciones es falsa?"

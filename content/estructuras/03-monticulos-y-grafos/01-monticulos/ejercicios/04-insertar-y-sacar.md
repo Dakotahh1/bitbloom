@@ -275,3 +275,13 @@ int main(void) {
 Insertar pone el dato al final, que es la única posición que mantiene el árbol completo, y lo sube hasta su lugar. Sacar deja un hueco en la raíz, que se llena con el último dato para que el árbol siga completo, y ese dato baja hasta su lugar. Las dos operaciones recorren a lo más la altura del árbol, así que cuestan O(log n).
 
 En la prueba con dos 30, el 10 llega a la raíz y sus dos hijos valen 30. Baja por el izquierdo porque el derecho no es estrictamente mayor, y por eso queda `30 10 30`.
+
+<!-- pasos -->
+1. Subir: mientras no sea la raíz y sea mayor que su padre, cámbialo con él y sigue desde esa posición.
+2. Bajar: mientras tenga algún hijo, elige el mayor de los dos.
+3. Si ese hijo no es mayor que el dato, detente. Si lo es, cámbialos y sigue desde ahí.
+4. Insertar pone el dato al final, aumenta la cantidad y lo sube.
+5. Sacar guarda la raíz, pone ahí el último dato, reduce la cantidad y lo baja.
+
+<!-- ojo -->
+Un nodo puede tener hijo izquierdo y no derecho. Revisa que exista antes de compararlo.

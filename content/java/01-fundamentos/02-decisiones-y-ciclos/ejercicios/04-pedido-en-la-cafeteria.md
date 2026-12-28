@@ -137,3 +137,24 @@ public class Main {
 
 <!-- explicacion -->
 El `switch` solo decide el precio, y el `if` que viene después lo suma. Así el producto desconocido, que deja `precio` en 0, no se cuenta sin tener que repetir la suma en cada `case`. La palabra `listo` se compara con `equals`: con `!=` el ciclo no se detendría en `listo`, porque cada texto que entrega `readLine` es un objeto nuevo.
+
+<!-- pasos -->
+1. Parte con la cantidad y el total en cero, y lee el primer producto.
+2. Repite hasta que llegue la palabra de término.
+3. Busca el precio del producto. Si no está en la carta, muestra el aviso y no lo cuentes.
+4. Si está, súmalo a la cantidad y al total. Después lee el siguiente.
+5. Al final, si son 3 o más, calcula el 10 % del total, muéstralo y réstalo.
+
+<!-- ojo -->
+Para el descuento cuentan solo los productos que están en la carta.
+
+<!-- pregunta -->
+```quiz
+question: Un pedido trae te, jugo, cafe y listo. ¿Lleva descuento?
+options:
+  - Sí, son 3 productos
+  - No, el jugo no se cuenta
+  - No, el descuento es desde 4
+answer: 1
+explain: Solo hay dos productos de la carta, y el descuento empieza con 3.
+```

@@ -317,3 +317,24 @@ int main(void) {
 Buscar e insertar recorren el mismo camino desde la casilla de la clave, y eso es lo que hace funcionar al sondeo lineal: si la clave existe, está antes de la primera casilla vacía del camino.
 
 El `% capacidad` al avanzar hace que el camino dé la vuelta al llegar al final del arreglo. Como la tabla nunca se llena, siempre hay una casilla vacía donde detenerse. Los pasos muestran el costo real: cuando las claves se amontonan, buscar revisa varias casillas aunque la tabla tenga pocas claves.
+
+<!-- pasos -->
+1. Las dos funciones parten en la casilla que da el hash.
+2. Para buscar, avanza mientras la casilla tenga algo. Si es la clave, esa es la respuesta.
+3. Si llegas a una vacía, la clave no está.
+4. Para insertar, avanza hasta la primera vacía.
+5. Deja ahí un par nuevo, con una copia de la clave, y devuelve esa casilla.
+
+<!-- ojo -->
+La casilla vacía donde termina la búsqueda también se cuenta como un paso.
+
+<!-- pregunta -->
+```quiz
+question: La capacidad es 7, y están ocupadas la 5 y la 6. Llega una clave que cae en la 5. ¿Dónde queda?
+options:
+  - En la 7
+  - En la 0
+  - No cabe
+answer: 1
+explain: Las casillas van de la 0 a la 6. Después de la última viene la primera.
+```

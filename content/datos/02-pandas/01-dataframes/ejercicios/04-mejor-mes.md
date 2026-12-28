@@ -78,3 +78,23 @@ print("Sobre el promedio:", list(sobre.index))
 
 <!-- explicacion -->
 Con los meses como índice, `idxmax` e `idxmin` responden directo con el nombre del mes. Filtrar una Series conserva sus etiquetas, así que el índice del resultado son justo los meses que buscas.
+
+<!-- pasos -->
+1. La plantilla deja los meses como índice y las ventas como valores.
+2. Pide la etiqueta del mayor y la del menor.
+3. Compara todas las ventas con su promedio y quédate con las que lo pasan.
+4. De esas, muestra las etiquetas como una lista.
+
+<!-- ojo -->
+En las tres líneas van nombres de meses, y no cuánto vendieron.
+
+<!-- pregunta -->
+```quiz
+question: Las ventas son ene 100, feb 200 y mar 300. ¿Qué lista va en la última línea?
+options:
+  - "['feb', 'mar']"
+  - "['mar']"
+  - "['ene']"
+answer: 1
+explain: El promedio es 200. Febrero lo iguala, pero no lo pasa.
+```

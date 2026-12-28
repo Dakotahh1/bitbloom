@@ -39,6 +39,17 @@ LMMJVSD
 - `Dia.values()` entrega un arreglo con todos los valores, en orden, y `Dia.valueOf("MARTES")` convierte un texto en el valor con ese nombre. Si ningún valor se llama así, el programa se detiene con un `IllegalArgumentException`.
 - Cada valor existe una sola vez, así que se compara con `==`.
 
+```pip
+idea: Un enum es un tipo con una lista cerrada de valores. El compilador revisa que no uses otro.
+question: ¿Qué entrega Dia.MARTES.ordinal()?
+options:
+  - "1"
+  - "2"
+  - MARTES
+answer: 0
+explain: Las posiciones parten en 0, y LUNES es el primero.
+```
+
 ## enum en un switch
 
 ```java run
@@ -112,6 +123,10 @@ JUPITER: 151.8 kg
 - Cada valor se declara con sus datos entre paréntesis, y la lista termina en punto y coma porque después vienen más cosas.
 - El constructor no lleva `public`: solo Java lo llama, una vez por cada valor, al cargar el enum.
 - Los atributos suelen ser `final`, porque los datos de un valor no cambian.
+
+```pip
+idea: Cada valor de un enum puede traer sus propios datos. Así no necesitas un if por cada uno.
+```
 
 En un diagrama de clases, un enum lleva `«enum»` sobre su nombre, y sus valores van en una sección propia, antes de los atributos.
 

@@ -139,3 +139,24 @@ public class Main {
 
 <!-- explicacion -->
 El ascensor no muestra nada: avisa qué pasó con un código y el `main` arma los mensajes. Es la misma idea de `girar` en la cuenta bancaria, con tres resultados posibles en vez de dos. Cuando veas excepciones y `enum`, vas a tener formas más claras de expresar esos resultados.
+
+<!-- pasos -->
+1. Guarda el piso mínimo, el máximo, el actual, que parte en 1, y lo recorrido, que parte en cero.
+2. Al pedir un piso, revisa si existe y después si ya estás ahí.
+3. Si se mueve, suma la distancia entre los dos pisos, sin signo, y cambia el piso actual.
+4. El método le avisa al principal qué ocurrió, para que muestre el mensaje que corresponde.
+5. Cuando se acabe la entrada, muestra lo recorrido.
+
+<!-- ojo -->
+Un pedido rechazado no mueve el ascensor ni suma pisos.
+
+<!-- pregunta -->
+```quiz
+question: El ascensor parte en el 1, sube al 5 y baja al -2. ¿Cuántos pisos recorrió?
+options:
+  - "7"
+  - "11"
+  - "3"
+answer: 1
+explain: Del 1 al 5 son 4, y del 5 al -2 son 7.
+```

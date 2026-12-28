@@ -256,3 +256,13 @@ public class Main {
 
 <!-- explicacion -->
 `retirar` guarda la maleta en una variable antes de correr las demás; si no, la primera corrida la taparía. Devolver `null` cuando no hay ninguna deja que el `main` decida qué mostrar, y la clase `Cinta` no necesita imprimir nada. Al crecer, las maletas no se copian: el arreglo nuevo apunta a las mismas. Duplicar el espacio, en vez de sumar de a uno, hace que se copie pocas veces aunque lleguen muchas maletas. Las listas de Java que vienen en el próximo módulo trabajan así por dentro.
+
+<!-- pasos -->
+1. Guarda el arreglo de maletas y cuántas hay.
+2. Al poner una, mira si la cinta está llena. Si lo está, crea un arreglo del doble y copia las maletas.
+3. Deja la nueva en la primera posición libre y aumenta la cuenta.
+4. Al retirar, busca la primera de esa persona y corre un lugar las que venían después.
+5. El texto recorre solo las maletas que hay, con una coma entre ellas.
+
+<!-- ojo -->
+La cinta crece cuando llega una maleta y no queda espacio. Nunca se achica.

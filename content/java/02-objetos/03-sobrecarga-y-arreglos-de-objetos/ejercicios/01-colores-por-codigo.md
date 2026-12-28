@@ -190,3 +190,23 @@ public class Main {
 
 <!-- explicacion -->
 Los cuatro constructores tienen firmas distintas: tres enteros, uno, ninguno y un texto. Como todos pasan por el primero, la regla de 0 a 255 se escribe una vez y vale para cualquier forma de crear el color. `this(...)` va en la primera línea, y por eso las conversiones del código están dentro de sus paréntesis. `ajustar` es `static` porque no usa ningún atributo, y `private` porque solo le sirve a esta clase.
+
+<!-- pasos -->
+1. Escribe completo el de los tres componentes: ajusta cada uno al rango y guárdalo.
+2. El del gris llama al anterior con el mismo valor tres veces. El vacío llama al del gris con un cero.
+3. El del código se salta el signo y toma las cifras de a dos.
+4. Cada par se convierte desde base 16: el método que pasa textos a enteros acepta la base como segundo dato.
+
+<!-- ojo -->
+El ajuste al rango también vale para el gris.
+
+<!-- pregunta -->
+```quiz
+question: Llega rgb 300 -5 20. ¿Con qué componentes queda el color?
+options:
+  - "300, -5 y 20"
+  - "255, 0 y 20"
+  - No se crea
+answer: 1
+explain: Cada uno que se sale del rango queda en el extremo más cercano.
+```

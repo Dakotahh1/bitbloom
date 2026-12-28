@@ -191,3 +191,24 @@ print("Alcanzan el óptimo:", ", ".join(alcanzan) if alcanzan else "ninguna")
 Cada heurística cuesta O(n log n) y el óptimo, O(n · W). Mayor valor falla cuando los objetos valiosos son pesados; menor peso, cuando los livianos valen poco; y mayor valor por kilo, cuando el objeto más conveniente deja un espacio que nada más llena. En el ejemplo, el objeto 0 tiene el mejor valor por kilo, pero llevarlo impide llevar los objetos 1 y 2, que juntos llenan la mochila exacta.
 
 En instancias al azar, mayor valor por kilo suele ser la mejor de las tres. Con un cambio pequeño gana además una garantía: si se compara su resultado con el del objeto más valioso que cabe solo y se elige lo mejor, nunca queda por debajo de la mitad del óptimo.
+
+<!-- pasos -->
+1. Escribe una función que reciba los objetos en cierto orden y lleve cada uno que todavía cabe.
+2. Úsala con los tres órdenes: por valor, por peso y por valor por kilo.
+3. En los empates, deja primero el de menor número.
+4. Calcula el óptimo con la programación dinámica de la mochila.
+5. Compara cada resultado con el óptimo y junta los nombres de las que lo alcanzan.
+
+<!-- ojo -->
+Si un objeto no cabe, no te detengas: uno más liviano que venga después puede caber.
+
+<!-- pregunta -->
+```quiz
+question: La capacidad es 8. Hay un objeto de peso 5 y valor 9, y dos de peso 4 y valor 8. ¿Cuánto logra elegir por mayor valor?
+options:
+  - "9"
+  - "16"
+  - "17"
+answer: 0
+explain: Lleva el de 9 y quedan 3 kilos libres, donde no cabe ninguno. El óptimo es 16.
+```

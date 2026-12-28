@@ -161,3 +161,24 @@ print("Peso usado:", -menos_p)
 Cada objeto es una decisión de sí o no, y cada respuesta deja una mochila con los objetos restantes y la capacidad que corresponda. La recursión explora el árbol completo de decisiones, hasta 2ⁿ hojas.
 
 Comparar tuplas permite optimizar dos criterios en orden sin cambiar la recurrencia: primero el valor y, entre los empates, el peso. Funciona porque la subestructura óptima también vale para el par (valor, −peso): una elección óptima en ese orden se forma con elecciones óptimas, en el mismo orden, de los subproblemas.
+
+<!-- pasos -->
+1. Decide objeto por objeto: lo llevas o no lo llevas.
+2. El estado es qué objeto toca y cuánta capacidad queda.
+3. Si no cabe, hay una sola opción. Si cabe, prueba las dos y quédate con la mejor.
+4. Para el desempate, haz que la función entregue dos datos: el valor y el peso usado.
+5. Entre dos opciones con el mismo valor, gana la de menor peso.
+
+<!-- ojo -->
+El peso que se muestra es el de los objetos elegidos, no el que soporta la mochila.
+
+<!-- pregunta -->
+```quiz
+question: "La mochila soporta 6. Los objetos son: peso 6 y valor 10, peso 2 y valor 4, peso 3 y valor 6. ¿Qué peso se muestra?"
+options:
+  - "5"
+  - "6"
+  - "11"
+answer: 0
+explain: El primero vale 10, y los otros dos juntos también, pero pesan menos.
+```

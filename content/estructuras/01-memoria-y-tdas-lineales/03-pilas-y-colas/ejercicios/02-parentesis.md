@@ -141,3 +141,23 @@ int main(void) {
 La pila guarda los símbolos que siguen abiertos, con el más reciente arriba. Un símbolo que cierra siempre corresponde al último que se abrió, y eso es justo el tope.
 
 Hay tres formas de fallar: cerrar con la pila vacía, como en `)(`; cerrar con el tipo equivocado, como en `(]`; y terminar con símbolos abiertos, como en `((x)`. `stack_pop` devuelve `NULL` con la pila vacía, así que el primer caso se detecta sin preguntar antes por el tamaño.
+
+<!-- pasos -->
+1. Recorre la expresión letra por letra, y salta lo que no sea uno de los seis símbolos.
+2. Si abre, apílalo.
+3. Si cierra, saca el tope: tiene que haber uno, y ser del mismo tipo.
+4. Al terminar, la pila tiene que haber quedado vacía.
+
+<!-- ojo -->
+Hay tres formas de fallar: cierra sin nada abierto, cierra con otro tipo o queda algo abierto.
+
+<!-- pregunta -->
+```quiz
+question: Ya leíste «{[(» y llega un «]». ¿Qué pasa?
+options:
+  - Se cierra el corchete y se sigue
+  - La respuesta es NO
+  - Hay que esperar al final para saber
+answer: 1
+explain: Lo último que se abrió fue el paréntesis, y es lo primero que tenía que cerrarse.
+```

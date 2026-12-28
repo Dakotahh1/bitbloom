@@ -174,3 +174,24 @@ public class Main {
 
 <!-- explicacion -->
 Ordenar una sola vez y repartir al escribir deja los dos archivos ordenados sin trabajo extra, porque cada grupo conserva el orden de la lista. El mejor promedio es el primero de la lista ordenada. La aprobación se decide con el promedio exacto, y el archivo solo lo muestra redondeado.
+
+<!-- pasos -->
+1. Lee el archivo saltando el encabezado, y crea un alumno con su nombre y su promedio.
+2. Ordena la lista por promedio, de mayor a menor y, si empatan, por nombre.
+3. Abre los dos archivos en el mismo try.
+4. Recorre la lista ya ordenada y escribe a cada uno donde corresponde.
+5. El mejor promedio es el primero de la lista.
+
+<!-- ojo -->
+Los dos archivos se crean siempre, aunque nadie haya reprobado.
+
+<!-- pregunta -->
+```quiz
+question: Eva tiene 3.9, 4.0 y 4.0. ¿Dónde queda?
+options:
+  - En aprobados, con 4.0
+  - En reprobados, con 4.0
+  - En reprobados, con 3.9
+answer: 1
+explain: Su promedio es 3.97. Con un decimal se ve 4.0, pero no alcanza.
+```

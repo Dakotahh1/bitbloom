@@ -56,3 +56,22 @@ print(f"Total a pagar: ${total}")
 
 <!-- explicacion -->
 `cuenta // 10` es la división entera: 8990 // 10 da 899, sin decimales. Con `cuenta * 0.1` el resultado sería un `float`, `899.0`, y además se mostraría con el punto y el cero. En la f-string, el primer `$` es un carácter más del texto y `{propina}` se reemplaza por el valor.
+
+<!-- pasos -->
+1. Lee la cuenta como entero.
+2. Calcula el 10% con una división que no deje decimales.
+3. Suma la propina a la cuenta y muestra las dos líneas.
+
+<!-- ojo -->
+El signo $ va pegado al número, y la propina va sin decimales.
+
+<!-- pregunta -->
+```quiz
+question: La cuenta es 12345. ¿Cuál es la propina?
+options:
+  - "$1234.5"
+  - "$1234"
+  - "$1235"
+answer: 1
+explain: El 10% es 1234.5, y se redondea hacia abajo.
+```

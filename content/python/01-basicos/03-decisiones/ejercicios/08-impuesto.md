@@ -88,3 +88,23 @@ print(f"Sueldo líquido: ${sueldo - impuesto}")
 
 <!-- explicacion -->
 El error típico es cobrar el 12% sobre el sueldo completo, lo que haría que ganar un peso más de $2.000.000 costara miles de pesos en impuesto. Con tramos, cada parte paga su propia tasa: quien supera los $2.000.000 paga el tramo del 5% completo más el 12% del exceso. Multiplicar antes de dividir con `//` evita los decimales sin perder precisión en el camino.
+
+<!-- pasos -->
+1. Averigua en qué tramo cae el sueldo.
+2. Si está en el del medio, cobra el 5% solo de la parte que pasa el primer límite.
+3. Si está en el más alto, cobra el 5% de todo el tramo del medio y el 12% de lo que pasa el segundo límite.
+4. Réstale el impuesto al sueldo y muestra los dos valores.
+
+<!-- ojo -->
+La tasa más alta no se aplica al sueldo completo.
+
+<!-- pregunta -->
+```quiz
+question: ¿Cuánto impuesto paga un sueldo de 1000000?
+options:
+  - "$50000"
+  - "$5000"
+  - "$0"
+answer: 1
+explain: Solo 100.000 pesos pasan el primer límite, y el 5% de eso es 5.000.
+```

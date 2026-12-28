@@ -108,3 +108,12 @@ int main(void) {
 
 <!-- explicacion -->
 El arreglo `unicos` crece a medida que aparecen números nuevos, y `cantidad` dice cuántas posiciones están en uso. La función `contiene` hace una **búsqueda lineal**: recorre elemento por elemento hasta encontrar el valor. El `return 1` dentro del ciclo corta la búsqueda apenas lo encuentra.
+
+<!-- pasos -->
+1. Guarda en un arreglo aparte los números que ya aparecieron, con su propia cantidad.
+2. Escribe una función que diga si un valor está en un arreglo.
+3. Por cada número leído, pregúntale a esa función. Si es nuevo, agrégalo al arreglo de los distintos.
+4. Al final muestra ese arreglo y su cantidad.
+
+<!-- ojo -->
+El orden es el de la primera aparición, no de menor a mayor.

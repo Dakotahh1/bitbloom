@@ -42,6 +42,17 @@ public class Main {
 
 `ini` y `fin` marcan la parte donde todavía puede estar `x`. Si el del medio es menor, `x` solo puede estar a la derecha; si es mayor, a la izquierda. Cuando `ini` pasa a `fin`, no quedan candidatos.
 
+```pip
+idea: Con los datos ordenados, mirar el del medio descarta la mitad de una vez.
+question: Buscas el 57 y el del medio es 30. ¿Dónde sigues?
+options:
+  - En la mitad izquierda
+  - En la mitad derecha
+  - En cualquiera de las dos
+answer: 1
+explain: A la izquierda del 30 son todos más chicos que 30.
+```
+
 ¿Cuánto ahorra? Cada paso divide por 2, así que con 1.000 elementos bastan unas 10 preguntas, y con un millón, unas 20. Una búsqueda que revisa uno por uno haría hasta un millón.
 
 La condición es que los datos estén ordenados: en un arreglo desordenado, descartar una mitad podría botar justo el número buscado.
@@ -114,6 +125,10 @@ public class Main {
 ```
 
 Si los buses salen a las 9, a las 13 y a las 17, y llegas al terminal a las 10, `ceiling(10)` te dice que el siguiente sale a las 13.
+
+```pip
+idea: Antes de escribir tu propia búsqueda, mira si otra colección ya responde esa pregunta.
+```
 
 ```quiz
 question: Un arreglo ordenado tiene 1.024 elementos. ¿Cuántas comparaciones hace como máximo la búsqueda binaria?

@@ -205,3 +205,12 @@ int main(void) {
 Es la búsqueda de la lección, con un `printf` por cada nodo visitado. El ciclo se detiene en dos situaciones, y después se revisa cuál ocurrió: si `actual` no es `NULL`, se detuvo sobre la clave.
 
 El largo del camino es justo el costo de la búsqueda. En el segundo caso, donde las claves llegaron ordenadas, buscar 40 pasa por todos los nodos.
+
+<!-- pasos -->
+1. Parte en la raíz y muestra la clave de cada nodo por el que pasas.
+2. Si es la que buscas, di que está y termina.
+3. Si no, baja a la izquierda si lo que buscas es menor, y a la derecha si es mayor.
+4. Si te quedas sin nodo, di que no está.
+
+<!-- ojo -->
+La clave encontrada también es parte del camino, y se muestra una sola vez.

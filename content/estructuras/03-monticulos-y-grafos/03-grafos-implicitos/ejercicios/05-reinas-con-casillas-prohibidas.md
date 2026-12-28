@@ -200,3 +200,13 @@ int main(void) {
 Las casillas prohibidas solo agregan una condición a las opciones de cada fila, y todo lo demás es la vuelta atrás de la lección. Como cada fila prueba sus columnas de izquierda a derecha, las soluciones aparecen en un orden fijo, y la primera siempre es la misma.
 
 Sin las casillas prohibidas, la primera solución con 5 reinas tendría una reina en la fila 4, columna 3, pero esa casilla está prohibida en el ejemplo, así que la primera solución cambia.
+
+<!-- pasos -->
+1. Parte de la función de la lección, que ubica una reina por fila.
+2. Agrega un motivo más para descartar una columna: que la casilla esté prohibida.
+3. Cuando ya ubicaste todas las filas, cuenta una solución. Si es la primera, guarda sus columnas.
+4. Al volver de cada llamada, desmarca lo que habías marcado.
+5. Al final muestra la cantidad y, si hay alguna, el tablero de la primera.
+
+<!-- ojo -->
+En el tablero que se muestra, las casillas prohibidas se siguen viendo.

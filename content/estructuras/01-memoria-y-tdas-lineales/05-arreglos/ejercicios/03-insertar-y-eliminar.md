@@ -252,3 +252,24 @@ int main(void) {
 El sentido de los ciclos es lo importante. Al insertar, se corre desde el final hacia `pos`: cada dato se copia a una casilla que ya se desocupó. Si se corriera desde `pos` hacia el final, el primer dato copiado pisaría al siguiente antes de moverlo, y todo el resto quedaría repetido. Al eliminar es al revés, y se corre desde `pos` hacia el final.
 
 Insertar o eliminar en la posición 0 corre todos los datos; en la última, ninguno. Por eso un arreglo es bueno para trabajar al final y malo para trabajar al comienzo.
+
+<!-- pasos -->
+1. Al insertar, revisa que la posición sea válida. Justo después del último también vale.
+2. Si está lleno, duplica la capacidad antes de mover nada.
+3. Corre un lugar a la derecha los datos desde esa posición.
+4. Escribe el dato y suma uno al tamaño.
+5. Al eliminar, guarda el dato, corre los que siguen un lugar a la izquierda y resta uno.
+
+<!-- ojo -->
+Para insertar, la posición puede ser igual al tamaño. Para eliminar, no.
+
+<!-- pregunta -->
+```quiz
+question: El arreglo es [5, 9, 4] y se inserta un 7 en la posición 1. ¿Cuál es el primer dato que se mueve?
+options:
+  - El 5
+  - El 9
+  - El 4
+answer: 2
+explain: Se parte por el último, para no pisar ninguno.
+```

@@ -144,3 +144,24 @@ public class Main {
 
 <!-- explicacion -->
 El orden importa: `agregar` abre el archivo, escribe y lo cierra antes de que `contar` lo abra para leer, y así la lectura ya ve las líneas nuevas. Abrir con `new PrintWriter(archivo)` habría borrado todo el historial. Un solo `catch (IOException e)` atrapa las dos excepciones, porque `FileNotFoundException` es una `IOException` más específica.
+
+<!-- pasos -->
+1. El registro guarda el nombre del archivo.
+2. Agregar abre el archivo para escribir al final, y pone un nombre por línea.
+3. Contar lo lee completo y suma uno por cada vez que aparece un nombre, en un mapa ordenado.
+4. El programa junta los nombres de la entrada en una lista, los agrega y muestra cuántos fueron.
+5. Después muestra el conteo.
+
+<!-- ojo -->
+Puede que hoy no llegue nadie. Las asistencias anteriores se muestran igual.
+
+<!-- pregunta -->
+```quiz
+question: El archivo tiene a Ana y a Luis, y hoy llega Ana. ¿Cuántas líneas tiene después?
+options:
+  - "1"
+  - "2"
+  - "3"
+answer: 2
+explain: Se agrega al final, sin borrar ni reemplazar nada.
+```

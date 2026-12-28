@@ -325,3 +325,14 @@ public class Main {
 
 <!-- explicacion -->
 Las dos listas guardan el **mismo** objeto `Participacion`, no copias. Cuando Ana suma dos horas más en el huerto, ese único objeto cambia, y tanto su resumen como el del proyecto muestran el valor nuevo. Si cada lado guardara su propio número de horas, habría que actualizar los dos y tarde o temprano no coincidirían.
+
+<!-- pasos -->
+1. La participación guarda a su voluntario, su proyecto y las horas, que parten en cero.
+2. El voluntario y el proyecto guardan cada uno una lista de participaciones.
+3. Al trabajar, busca entre las del voluntario una de ese proyecto. Si está, agrégale las horas.
+4. Si no está, créala con sus horas y deja la misma en las dos listas.
+5. Para el destacado, busca la participación con más horas del proyecto.
+6. Los dos textos recorren su lista, juntan cada parte y suman el total.
+
+<!-- ojo -->
+Las dos listas guardan el mismo objeto, así que las horas se agregan una sola vez.

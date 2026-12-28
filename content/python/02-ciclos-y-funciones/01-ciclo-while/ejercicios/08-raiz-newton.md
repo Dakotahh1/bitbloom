@@ -99,3 +99,23 @@ while True:
 
 <!-- explicacion -->
 No se sabe de antemano cuántos pasos harán falta, así que el ciclo depende de lo que pasa adentro: por eso `while True` con un `break`. La aproximación nueva se calcula y se muestra antes de compararla con la anterior; si casi no cambió, se termina, y si no, pasa a ser la actual. El paso 5 ya se ve como 3.000000, pero se diferencia del paso 4 en casi una diezmilésima, más que el límite, así que hace falta un paso más. En el paso 6 el cambio es de apenas unas milmillonésimas, y ahí el método termina.
+
+<!-- pasos -->
+1. Calcula la aproximación nueva a partir de la que tienes.
+2. Cuenta el paso y muéstrala con 6 decimales.
+3. Si casi no cambió respecto de la anterior, termina.
+4. Si cambió, la nueva pasa a ser la actual y repites.
+
+<!-- ojo -->
+Compara la nueva con la anterior antes de reemplazarla. La diferencia se mira sin signo.
+
+<!-- pregunta -->
+```quiz
+question: n es 4 y partes con x en 4. ¿Cuál es la primera aproximación?
+options:
+  - "2"
+  - "2.5"
+  - "4"
+answer: 1
+explain: La regla da (4 + 4 / 4) / 2, que es 5 / 2.
+```

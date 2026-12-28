@@ -50,6 +50,16 @@ for (int i = 1; i < n; i++) {
 printf("El más caro es %s\n", bodega[mejor].nombre);
 ```
 
+```pip
+idea: "Cuando busques el mejor, guarda su posición y no su valor: con la posición llegas a todos sus datos."
+question: Guardaste solo el precio más alto, 24990. ¿Puedes mostrar el nombre de ese producto?
+options:
+  - Sí, el precio trae el nombre
+  - No, hay que volver a buscar de quién es
+answer: 1
+explain: "Un número suelto no dice de dónde salió. La posición sí: bodega[mejor] tiene todos los campos."
+```
+
 ## Ordenar structs
 
 Los algoritmos de ordenamiento funcionan igual. La diferencia es que comparas un campo y, al intercambiar, mueves el struct completo:

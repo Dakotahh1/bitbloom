@@ -1,0 +1,152 @@
+- question: ¿Qué es matplotlib?
+  also:
+    - para qué sirve matplotlib
+    - import matplotlib.pyplot as plt
+    - hacer un gráfico en Python
+  lesson: primer-grafico
+  answer: |
+    Es la librería de gráficos más usada de Python. Se importa su módulo `pyplot` con el nombre `plt`:
+
+    ```python
+    import matplotlib.pyplot as plt
+
+    plt.plot([1, 2, 3], [120, 95, 140])
+    plt.title("Ventas")
+    plt.show()
+    ```
+- question: ¿Por qué no aparece mi gráfico?
+  also:
+    - para qué sirve plt.show
+    - el gráfico no se muestra
+  lesson: primer-grafico
+  answer: |
+    Casi siempre falta `plt.show()`, que es lo que lo muestra. Va al final, después del título y de los ejes.
+
+    En la app aparece igual cuando termina el programa. En tu computador, sin esa línea no se ve nada.
+- question: ¿Cómo le pongo título y nombres a los ejes?
+  also:
+    - plt.title
+    - plt.xlabel y plt.ylabel
+    - el título salió en otro gráfico
+  lesson: primer-grafico
+  answer: |
+    Antes de `plt.show()`:
+
+    ```python
+    plt.title("Ventas del semestre")
+    plt.xlabel("Mes")
+    plt.ylabel("Millones de pesos")
+    plt.show()
+    ```
+
+    Si los escribes después, quedan en un gráfico nuevo y vacío.
+- question: ¿Cómo pongo puntos en una línea?
+  also:
+    - para qué sirve marker
+    - cambiar el color de un gráfico
+    - hacer una línea punteada
+  lesson: primer-grafico#estilo-de-la-linea
+  answer: |
+    Con los parámetros de `plot`:
+
+    ```python
+    plt.plot(dias, maxima, marker="o", linestyle="--", color="tab:orange")
+    ```
+
+    `marker` marca cada punto, `linestyle` cambia el trazo y `color`, el color.
+- question: ¿Cómo dibujo dos líneas en el mismo gráfico?
+  also:
+    - para qué sirve label
+    - poner una leyenda
+    - plt.legend
+    - No artists with labels found
+  lesson: primer-grafico#varias-lineas-y-una-leyenda
+  answer: |
+    Llama a `plot` una vez por línea, y a `show` una sola vez. El nombre de cada una va en `label`, y `plt.legend()` lo muestra:
+
+    ```python
+    plt.plot(meses, ingresos, label="Ingresos")
+    plt.plot(meses, gastos, label="Gastos")
+    plt.legend()
+    plt.show()
+    ```
+- question: ¿Cómo hago un gráfico de barras?
+  also:
+    - diferencia entre bar y barh
+    - barras horizontales
+    - plt.bar
+  lesson: primer-grafico#barras
+  answer: |
+    Con los nombres y sus valores:
+
+    ```python
+    plt.bar(locales, totales)     # verticales
+    plt.barh(locales, totales)    # horizontales
+    ```
+
+    Con nombres largos convienen las horizontales. Ahí los valores quedan en el eje x.
+- question: ¿Qué gráfico me conviene usar?
+  also:
+    - cómo elijo el tipo de gráfico
+    - cuándo uso líneas y cuándo barras
+  lesson: tipos-de-grafico
+  answer: |
+    Depende de la pregunta:
+
+    - ¿Cómo cambia en el tiempo? **Líneas**.
+    - ¿Cuál categoría es mayor? **Barras**.
+    - ¿Cómo se reparten los valores? **Histograma** o **caja**.
+    - ¿Se relacionan dos variables? **Dispersión**.
+- question: ¿Qué es un histograma?
+  also:
+    - plt.hist
+    - qué son los bins
+    - diferencia entre un histograma y un gráfico de barras
+  lesson: tipos-de-grafico#histogramas-como-se-reparten-los-datos
+  answer: |
+    Muestra cómo se reparten los valores de una variable. Divide el rango en tramos, llamados **bins**, y el alto de cada barra es cuántos datos caen ahí:
+
+    ```python
+    plt.hist(notas, bins=6, edgecolor="white")
+    ```
+
+    En un gráfico de barras, en cambio, cada barra es una categoría.
+- question: ¿Cómo se lee un diagrama de caja?
+  also:
+    - plt.boxplot
+    - qué significan los bigotes
+    - los puntos sueltos fuera de la caja
+  lesson: tipos-de-grafico#cajas-el-resumen-de-cinco-numeros
+  answer: |
+    La caja va del primer al tercer cuartil: adentro está la mitad de los datos. La línea del medio es la mediana, y los bigotes llegan hasta los datos que no están demasiado lejos.
+
+    Los puntos sueltos son posibles valores atípicos. Sirve para comparar grupos, uno al lado del otro.
+- question: ¿Qué es un gráfico de dispersión?
+  also:
+    - plt.scatter
+    - ver si dos variables se relacionan
+    - para qué sirve alpha
+  lesson: tipos-de-grafico#dispersion-la-relacion-entre-dos-variables
+  answer: |
+    Pone un punto por cada caso, con una variable en cada eje. Si los puntos suben hacia la derecha, cuando una crece la otra también:
+
+    ```python
+    plt.scatter(horas, nota, alpha=0.7)
+    ```
+
+    `alpha` es la transparencia: donde se juntan varios puntos se ve más oscuro.
+- question: ¿Cómo guardo un gráfico como imagen?
+  also:
+    - plt.savefig
+    - la imagen guardada sale en blanco
+    - guardar un gráfico en png
+  lesson: tipos-de-grafico#guardar-el-grafico
+  answer: |
+    Con `plt.savefig`, **antes** de `plt.show()`:
+
+    ```python
+    plt.savefig("ventas.png", dpi=120, bbox_inches="tight")
+    plt.show()
+    ```
+
+    Si lo llamas después, la imagen sale en blanco, porque `show` cierra el gráfico.

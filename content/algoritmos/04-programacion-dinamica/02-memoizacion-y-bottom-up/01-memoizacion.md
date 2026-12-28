@@ -86,6 +86,10 @@ print(varilla(8), varilla(200))
 
 Los argumentos tienen que poder usarse como claves de un diccionario: números, textos o tuplas, pero no listas. Por eso los datos que no cambian, como `precio`, quedan fuera de los argumentos.
 
+```pip
+idea: Memoizar no cambia la recurrencia. Solo agrega una pregunta al principio, «¿esto ya lo calculé?», y una anotación al final.
+```
+
 ## Cuánto cuesta ahora
 
 Con memoria, cada subproblema se calcula una sola vez. Entonces el tiempo es
@@ -95,6 +99,17 @@ cantidad de subproblemas × trabajo de cada uno
 ```
 
 donde el trabajo de cada uno no cuenta lo que cuestan los subproblemas que usa, porque ya están calculados. La varilla tiene n + 1 subproblemas y cada uno revisa hasta n largos: O(n²), en vez de 2ⁿ.
+
+```pip
+idea: Para saber cuánto ayuda la memoria, cuenta cuántos valores distintos pueden tomar los argumentos.
+question: Una función recibe i, que va de 1 a 100, y j, que va de 1 a 50. ¿Cuántos resultados guarda a lo más?
+options:
+  - "150"
+  - "5000"
+  - "2¹⁰⁰"
+answer: 1
+explain: "Uno por cada par distinto: 100 · 50."
+```
 
 ## El límite de recursión, otra vez
 

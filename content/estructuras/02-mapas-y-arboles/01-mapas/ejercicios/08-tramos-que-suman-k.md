@@ -169,3 +169,24 @@ int main(void) {
 La suma de un tramo es la diferencia de dos sumas acumuladas: si `P` es la suma hasta la posición `j` y `Q` la suma hasta justo antes de `i`, el tramo suma `P - Q`. Entonces, los tramos que terminan en `j` y suman `k` son tantos como las sumas acumuladas anteriores iguales a `P - k`.
 
 El mapa cuenta las sumas acumuladas vistas, empezando por el 0, que representa el tramo que parte en la posición 0. Cada paso hace una búsqueda y una inserción o actualización, así que el total es O(n) en promedio. La respuesta puede pasar del rango de un `int`, por eso es `long long`.
+
+<!-- pasos -->
+1. Lleva la suma de todos los datos leídos hasta ahora.
+2. Un tramo que termina aquí suma k si antes hubo una suma acumulada igual a la de ahora menos k.
+3. Guarda en un mapa cuántas veces apareció cada suma acumulada.
+4. En cada dato, busca la suma que hace falta y agrega al total las veces que apareció.
+5. Después anota en el mapa la suma de ahora.
+
+<!-- ojo -->
+Antes de leer el primer dato la suma acumulada es cero, y esa también cuenta como una vez.
+
+<!-- pregunta -->
+```quiz
+question: Los datos son 2, -2 y 3, y k es 3. ¿Cuántos tramos suman k?
+options:
+  - "1"
+  - "2"
+  - "3"
+answer: 1
+explain: "El 3 solo, y los tres datos juntos: el 2 y el -2 se anulan."
+```

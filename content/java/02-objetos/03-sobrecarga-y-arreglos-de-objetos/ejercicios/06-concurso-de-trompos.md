@@ -238,3 +238,24 @@ public class Main {
 
 <!-- explicacion -->
 Como el cuadro ya está ordenado, no hace falta ordenarlo de nuevo: basta encontrar el lugar y abrir un hueco. El ciclo busca mientras el que está sea mayor **o igual**, y así el nuevo queda después de los que empatan con él. Al subir `cantidad` antes de correr, el último tiene dónde ir; si el cuadro estaba lleno, la primera copia lo tapa y sale solo. En la condición del `while`, `pos < cantidad` va primero para no preguntarle nada a una posición en `null`.
+
+<!-- pasos -->
+1. Busca su posición: avanza mientras los que ya están duren lo mismo o más que el nuevo.
+2. Si esa posición queda fuera del arreglo, no entra.
+3. Si queda espacio, ahora hay uno más. Si el cuadro está lleno, el último se pierde.
+4. Corre un lugar hacia abajo a los que van después, partiendo por el último.
+5. Pon el nuevo en su posición y entrega el lugar, contado desde 1.
+
+<!-- ojo -->
+En un empate va antes el que llegó primero.
+
+<!-- pregunta -->
+```quiz
+question: El cuadro tiene tres lugares, con 55, 47 y 41. Llega uno de 47. ¿En qué lugar queda?
+options:
+  - En el 2
+  - En el 3
+  - Queda fuera
+answer: 1
+explain: Empata con el 47 que ya estaba, así que va justo después. El de 41 sale.
+```

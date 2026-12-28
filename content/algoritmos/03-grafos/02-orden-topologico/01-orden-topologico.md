@@ -9,6 +9,17 @@ Un **orden topológico** es una lista de todos los nodos en que cada arco apunta
 
 Existe si y solo si el grafo no tiene **ciclos dirigidos**. Si a debe ir antes que b, b antes que c y c antes que a, ninguna lista sirve. Un grafo dirigido sin ciclos se llama **DAG**, por *directed acyclic graph*. Un DAG puede tener muchos órdenes topológicos, porque dos tareas que no dependen una de otra pueden ir en cualquier orden.
 
+```pip
+idea: Casi siempre hay más de un orden correcto. Si el tuyo no es igual al de otra persona, revisa los arcos antes de pensar que está mal.
+question: Los arcos son 0 → 2 y 1 → 2. ¿Cuál **no** es un orden topológico?
+options:
+  - "0 1 2"
+  - "1 0 2"
+  - "0 2 1"
+answer: 2
+explain: El 1 tiene que ir antes que el 2.
+```
+
 ## El algoritmo de Kahn
 
 Un nodo sin arcos de entrada no depende de nadie, así que puede ir primero. Después de ponerlo en el orden se puede borrar del grafo junto con sus arcos, y eso deja otros nodos sin dependencias. El algoritmo lleva la cuenta con el **grado de entrada** de cada nodo:
@@ -43,6 +54,10 @@ print(kahn(4, [(0, 1), (1, 2), (2, 1), (2, 3)]))
 ```
 
 En el segundo grafo, 1 y 2 dependen uno del otro: ninguno llega a grado de entrada 0, y el orden se queda con un solo nodo.
+
+```pip
+idea: El grado de entrada cuenta lo que a un nodo todavía le falta. Cuando llega a 0, ya no espera a nadie.
+```
 
 ## Por qué funciona
 

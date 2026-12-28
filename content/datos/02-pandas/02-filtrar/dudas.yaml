@@ -1,0 +1,188 @@
+- question: ¿Qué diferencia hay entre loc e iloc?
+  also:
+    - cuándo uso loc
+    - qué es iloc
+    - elegir filas por posición o por etiqueta
+  lesson: loc-e-iloc
+  answer: |
+    - `loc` busca por **etiqueta**: los valores del índice y los nombres de las columnas.
+    - `iloc` cuenta **posiciones**, desde 0.
+
+    ```python
+    curso.loc[2103, "nota2"]    # fila 2103, columna nota2
+    curso.iloc[0, 1]            # primera fila, segunda columna
+    ```
+
+    Además, un corte con `loc` incluye el final, y con `iloc`, no.
+- question: ¿Cómo saco una fila de una tabla?
+  also:
+    - mostrar la primera fila
+    - buscar una fila por su código
+  lesson: loc-e-iloc
+  answer: |
+    Por su posición, con `df.iloc[0]`, o por su etiqueta, con `df.loc["S103"]`. Las dos entregan una Series con los datos de esa fila.
+
+    Para un solo dato, agrega la columna: `df.loc["S103", "nombre"]`.
+- question: ¿Qué hace set_index?
+  also:
+    - usar una columna como índice
+    - para qué sirve index_col
+    - poner el código como índice
+  lesson: loc-e-iloc#por-etiqueta-loc
+  answer: |
+    Deja una columna como índice, para buscar las filas con ella:
+
+    ```python
+    curso = pd.read_csv("curso.csv", index_col="rol")    # al leer
+    curso = curso.set_index("rol")                       # después
+    ```
+
+    Desde ahí puedes pedir `curso.loc[2103]`. Con `reset_index()` vuelve a ser una columna.
+- question: ¿Por qué loc incluye el último?
+  also:
+    - un corte con loc trae una fila más
+    - diferencia entre loc[1:3] e iloc[1:3]
+  lesson: loc-e-iloc#por-etiqueta-loc
+  answer: |
+    Porque va de una etiqueta a otra, y las dos cuentan. `loc[1:3]` trae las filas 1, 2 y 3.
+
+    `iloc[1:3]` cuenta posiciones, como siempre en Python: trae la 1 y la 2.
+- question: ¿Cómo cambio un valor solo en algunas filas?
+  also:
+    - SettingWithCopyWarning
+    - cambiar los datos que cumplen una condición
+    - ChainedAssignmentError
+    - el cambio no se guarda en la tabla
+  lesson: loc-e-iloc#cambiar-valores-de-algunas-filas
+  answer: |
+    Con `loc`, poniendo la condición y la columna en un solo paso:
+
+    ```python
+    curso.loc[curso["nota2"] < 4.0, "estado"] = "en riesgo"
+    ```
+
+    Con dos pares de corchetes seguidos, el cambio se hace en una copia que se pierde. pandas lo avisa con `ChainedAssignmentError`.
+- question: ¿Cómo filtro una tabla?
+  also:
+    - filtrar las filas mayores que un valor
+    - quedarme con las filas que cumplen algo
+    - mostrar solo las ventas de un local
+    - buscar filas por un valor
+  lesson: filtrar-y-ordenar
+  answer: |
+    Escribe la condición entre corchetes. Quedan las filas donde es verdadera:
+
+    ```python
+    centro = ventas[ventas["local"] == "Centro"]
+    ```
+
+    La tabla original no cambia: el resultado es una tabla nueva.
+- question: ¿Cómo filtro con dos condiciones?
+  also:
+    - juntar dos condiciones
+    - unir dos condiciones
+    - usar & y | en pandas
+    - combinar filtros
+    - The truth value of a Series is ambiguous
+  lesson: filtrar-y-ordenar#varias-condiciones
+  answer: |
+    Con `&` para «y», `|` para «o» y `~` para «no». Cada condición va entre paréntesis:
+
+    ```python
+    ventas[(ventas["local"] == "Norte") & (ventas["unidades"] >= 5)]
+    ```
+
+    Con `and` y `or` aparece `The truth value of a Series is ambiguous`, porque esperan un solo verdadero o falso.
+- question: ¿Qué hace isin?
+  also:
+    - filtrar por varios valores
+    - revisar si el valor está en una lista
+  lesson: filtrar-y-ordenar#varias-condiciones
+  answer: |
+    Revisa si cada valor está en una lista. Ahorra varias comparaciones unidas con «o»:
+
+    ```python
+    ventas[ventas["producto"].isin(["queso", "café"])]
+    ```
+
+    Para quedarte con los que **no** están, pon un `~` adelante.
+- question: ¿Qué hace between?
+  also:
+    - filtrar entre dos números
+    - valores dentro de un rango
+  lesson: filtrar-y-ordenar#varias-condiciones
+  answer: |
+    Revisa si cada valor está entre dos, con los extremos incluidos:
+
+    ```python
+    ventas[ventas["precio"].between(1000, 4000)]
+    ```
+
+    Es lo mismo que unir con `&` las condiciones `>= 1000` y `<= 4000`.
+- question: ¿Cómo ordeno una tabla?
+  also:
+    - para qué sirve sort_values
+    - ordenar una columna de mayor a menor
+    - ordenar por dos columnas
+  lesson: filtrar-y-ordenar#ordenar
+  answer: |
+    Con `sort_values` y el nombre de la columna. `ascending=False` es de mayor a menor:
+
+    ```python
+    ventas.sort_values("total", ascending=False)
+    ventas.sort_values(["local", "total"], ascending=[True, False])
+    ```
+
+    Con dos columnas, la segunda decide solo cuando la primera empata.
+- question: ¿Por qué mi tabla no quedó ordenada?
+  also:
+    - sort_values no cambia la tabla
+    - el orden no se guarda
+  lesson: filtrar-y-ordenar#ordenar
+  answer: |
+    Porque `sort_values` entrega una tabla nueva y deja la original como estaba. Guarda el resultado:
+
+    ```python
+    ventas = ventas.sort_values("total")
+    ```
+
+    Pasa lo mismo con `reset_index` y con casi todos los métodos de pandas.
+- question: ¿Cómo saco las tres filas con los valores más altos?
+  also:
+    - para qué sirve nlargest
+    - los más baratos de una tabla
+    - los primeros lugares de una tabla
+  lesson: filtrar-y-ordenar#ordenar
+  answer: |
+    Con `nlargest`, que entrega esas filas ya ordenadas:
+
+    ```python
+    ventas.nlargest(3, "total")
+    ventas.nsmallest(3, "precio")
+    ```
+
+    Es lo mismo que ordenar y quedarse con las primeras, con `head(3)`.
+- question: ¿Qué hace reset_index?
+  also:
+    - para qué sirve reset_index
+    - volver a numerar las filas
+    - los números de las filas quedaron salteados
+    - para qué sirve drop=True
+  lesson: filtrar-y-ordenar#el-indice-despues-de-filtrar
+  answer: |
+    Vuelve a numerar las filas desde 0. Después de filtrar u ordenar, cada una conserva el número que tenía, y por eso quedan salteados:
+
+    ```python
+    top = top.reset_index(drop=True)
+    ```
+
+    `drop=True` bota la numeración vieja. Sin él, queda como una columna llamada `index`.
+- question: ¿Qué significa Empty DataFrame?
+  also:
+    - el filtro no encontró nada
+    - la tabla quedó vacía
+  lesson: filtrar-y-ordenar
+  answer: |
+    Es lo que muestra pandas cuando ninguna fila cumplió la condición. No es un error.
+
+    Puedes preguntarlo antes con `len(tabla) == 0`. Si no esperabas que quedara vacía, revisa los textos: las mayúsculas, las tildes y los espacios también cuentan.

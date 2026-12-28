@@ -36,6 +36,17 @@ true
 - `put` agrega un par. Si la clave ya estaba, reemplaza su valor: un mapa nunca tiene claves repetidas.
 - `get` entrega el valor de una clave, o `null` si no está. `getOrDefault` entrega el valor que le digas cuando la clave no está.
 
+```pip
+idea: "Un mapa no repite claves: `put` con una que ya está le cambia el valor."
+question: ¿Qué entrega get con una clave que no está?
+options:
+  - "0"
+  - "null"
+  - Detiene el programa
+answer: 1
+explain: "Cuidado al guardarlo en un int: ahí sí se detiene. Para eso está getOrDefault."
+```
+
 | Método | Hace |
 | --- | --- |
 | `put(k, v)` | guarda `v` bajo la clave `k` |
@@ -82,6 +93,17 @@ uva: 2
 ```
 
 `getOrDefault(v, 0) + 1` resuelve las dos situaciones en una línea: si la fruta no estaba, parte de 0. `entrySet()` entrega los pares de clave y valor, cada uno como un `Map.Entry`, y por eso se importa `java.util.Map`. Si solo necesitas las claves, recorre `keySet()` y pide cada valor con `get`.
+
+```pip
+idea: Para contar, toma lo que llevas, o cero si es la primera vez, y súmale uno.
+question: ¿Qué pasa con put(v, get(v) + 1) si v todavía no está en el mapa?
+options:
+  - Queda en 1
+  - Queda en 0
+  - El programa se detiene
+answer: 2
+explain: get entrega null, y a null no se le puede sumar 1.
+```
 
 ## Mapas de objetos
 

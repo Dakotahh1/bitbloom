@@ -111,3 +111,12 @@ int main(void) {
 
 <!-- explicacion -->
 No hace falta guardar los lanzamientos, solo cuántas veces apareció cada cara. Usar el valor leído como índice (`veces[cara]++`) evita un `switch` de seis casos. `{0}` inicializa todo el arreglo en cero, y la posición 0 simplemente no se usa.
+
+<!-- pasos -->
+1. Prepara un contador para cada cara, todos en cero.
+2. Lee los lanzamientos uno por uno y súmale 1 al contador de la cara que salió.
+3. Recorre las caras de la 1 a la 6, muestra su cuenta y ve recordando la que lleva la más alta.
+4. Al terminar el recorrido, muestra la cara que quedó recordada.
+
+<!-- ojo -->
+Relee qué pide el enunciado cuando dos caras empatan.

@@ -114,3 +114,24 @@ print("c =", -(-T[mejor] // g(mejor)))
 El método de sustitución pide una constante c que funcione para todo n desde algún n₀. Calcular las razones T(n)/g(n) en un rango no demuestra nada, pero muestra si la cota tiene sentido: con g(n) = n log n la peor razón está al principio y la constante no cambia aunque N crezca; con g(n) = n la peor razón está siempre al final y c sigue creciendo. Esa es la señal de una cota falsa.
 
 Es lo que pasa en la demostración: con la cota correcta la inducción se cierra con la misma c, y con una cota demasiado chica cada paso obliga a una constante un poco mayor.
+
+<!-- pasos -->
+1. Calcula T para todos los n hasta N, de menor a mayor. Cada uno usa otro que ya calculaste.
+2. Recorre n desde 2, y compara su razón con la mayor que llevas.
+3. Para no perder precisión, compara las razones multiplicando en cruz, sin dividir.
+4. Cambia solo si la nueva es estrictamente mayor. Así queda la primera.
+5. La constante es la peor razón, redondeada hacia arriba.
+
+<!-- ojo -->
+En la cota, el logaritmo se redondea hacia abajo antes de elevarlo.
+
+<!-- pregunta -->
+```quiz
+question: La peor razón es T(n) = 7 y g(n) = 2. ¿Cuál es la menor c entera?
+options:
+  - "3"
+  - "4"
+  - "5"
+answer: 1
+explain: "7 / 2 es 3,5, y con c = 3 la cota no alcanza."
+```

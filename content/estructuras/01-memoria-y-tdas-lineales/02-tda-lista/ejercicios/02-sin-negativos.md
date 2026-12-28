@@ -118,3 +118,24 @@ int main(void) {
 El recorrido tiene dos caminos: si saca el actual, el siguiente ya quedó como actual y se lee con `list_current`; si no, avanza con `list_next`. Con tres negativos seguidos, como en `-3 -3 -3`, avanzar después de sacar se saltaría la mitad.
 
 `list_popCurrent` devuelve el puntero que guardaba la lista. Si no lo liberas, ese entero queda en el heap sin que nadie lo pueda alcanzar.
+
+<!-- pasos -->
+1. Lee hasta el 0 y guarda cada número en la lista.
+2. Parte en el primero y mira cada dato una sola vez.
+3. Si es negativo, sácalo, cuéntalo y sigue con el que quedó como actual.
+4. Si no, avanza.
+5. Muestra la cuenta y lo que quedó, o el mensaje de la lista vacía.
+
+<!-- ojo -->
+Prueba con dos negativos seguidos: es el caso que más falla.
+
+<!-- pregunta -->
+```quiz
+question: Llegan -4 y después 0. ¿Qué dice la segunda línea?
+options:
+  - "Lista: 0"
+  - "Lista: vacia"
+  - "Lista: -4"
+answer: 1
+explain: Se sacó el único dato que había, y el 0 no se guarda.
+```

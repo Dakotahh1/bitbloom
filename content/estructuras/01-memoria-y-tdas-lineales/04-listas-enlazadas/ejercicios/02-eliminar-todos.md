@@ -274,3 +274,13 @@ int main(void) {
 `ant` es el último nodo que se quedó en la lista. Cuando `p` sale, el enlace que hay que arreglar es el de `ant`, o la cabeza si todavía no se ha quedado ninguno. Por eso `ant` no avanza cuando se elimina: con `3 3` seguidos, el segundo también tiene que colgar de `ant`.
 
 La cola solo cambia si sale el último nodo, y entonces pasa a ser `ant`. Si todos salieron, `ant` es `NULL` y la lista queda vacía con cabeza y cola en `NULL`, tal como la deja `crearLista`.
+
+<!-- pasos -->
+1. Recorre la lista con dos punteros: el nodo que miras y el último que se quedó antes de él.
+2. Anota el siguiente antes de tocar nada.
+3. Si hay que sacarlo, conecta al anterior con el siguiente. Si no había anterior, cambia la cabeza.
+4. Si además era la cola, la cola pasa a ser el anterior.
+5. Si el nodo se queda, él es ahora el anterior. Al final, corrige el tamaño.
+
+<!-- ojo -->
+Después de sacar un nodo, el anterior sigue siendo el mismo.

@@ -96,6 +96,17 @@ $7000
 
 `Caja` quedó cerrada: no hay motivo para volver a abrirla por un helado nuevo. Y si a una clase nueva se le olvida el `precio`, ahora es el compilador quien reclama.
 
+```pip
+idea: Lo que cambia de un caso a otro va en clases nuevas. Lo que siempre es igual queda en la que ya funciona.
+question: Ahora también se vende helado al kilo. ¿Qué hay que escribir?
+options:
+  - Otro else if en Caja
+  - Una clase que implemente Helado
+  - Una clase que extienda Caja
+answer: 1
+explain: Caja suma el precio de cualquier Helado, sin saber cuál es.
+```
+
 ## Cómo se ve cuando falta
 
 El síntoma más claro es que **un cambio se propaga**: tocas una clase y te obliga a tocar otras. Estas son señales de que va a pasar:
@@ -104,6 +115,10 @@ El síntoma más claro es que **un cambio se propaga**: tocas una clase y te obl
 - El mismo `switch` repetido en más de un lugar.
 - Atributos públicos. Cualquiera puede depender de ellos, así que cambiarlos afecta a todos.
 - Una clase que hay que modificar cada vez que se agrega algo en otra parte.
+
+```pip
+idea: "Una prueba rápida: cuenta cuántas clases abres para agregar un caso. Si son varias, la misma decisión está repartida."
+```
 
 ## No se puede cerrar todo
 

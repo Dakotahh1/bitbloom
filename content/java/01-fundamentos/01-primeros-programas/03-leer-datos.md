@@ -59,6 +59,17 @@ public class Main {
 }
 ```
 
+```pip
+idea: "`readLine` siempre entrega un texto. Si el dato es un número, conviértelo antes de calcular con él."
+question: Lees 5 con readLine y le sumas 1 sin convertirlo. ¿Qué obtienes?
+options:
+  - "6"
+  - "51"
+  - Un error
+answer: 1
+explain: "Un texto más un número da un texto: el 1 queda pegado al 5."
+```
+
 Si el texto no es un número, como `hola`, `4.5` para `parseInt` o una línea vacía, el programa se detiene con un `NumberFormatException`. Los espacios también cuentan: `" 42"` no es un número para `parseInt`. Más adelante vas a aprender a atrapar ese error.
 
 ## La otra forma: Scanner
@@ -109,6 +120,10 @@ public class Main {
 ```
 
 Sin la línea del medio, `nombre` queda vacío. Con `BufferedReader` esto no pasa, porque cada `readLine` se lleva la línea completa.
+
+```pip
+idea: "`nextInt` lee el número y deja el Enter. Si después quieres una línea completa, gasta ese Enter con un `nextLine` de más."
+```
 
 ## Mostrar con formato: printf
 

@@ -95,3 +95,22 @@ print(lista)
 
 <!-- explicacion -->
 `i` recorre la lista leyendo y `k` va detrás escribiendo. Como `k` nunca adelanta a `i`, copiar `lista[i]` en `lista[k]` no pisa ningún número que falte por leer. Al terminar el primer ciclo, los números distintos de cero ocupan las primeras `k` posiciones en su orden original, y el segundo ciclo rellena con ceros el resto.
+
+<!-- pasos -->
+1. Lleva la cuenta de en qué lugar va el próximo número distinto de cero. Parte en el primero.
+2. Recorre la lista: cuando encuentres uno, cópialo en ese lugar y avanza la cuenta.
+3. Al terminar, llena con ceros desde ese lugar hasta el final.
+
+<!-- ojo -->
+Se modifica la misma lista, y los demás números conservan su orden.
+
+<!-- pregunta -->
+```quiz
+question: ¿Cómo queda [4, 0, 0, 1]?
+options:
+  - "[1, 4, 0, 0]"
+  - "[4, 1, 0, 0]"
+  - "[4, 1]"
+answer: 1
+explain: Los ceros pasan al final, no desaparecen, y el 4 sigue antes que el 1.
+```

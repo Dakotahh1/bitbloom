@@ -215,3 +215,13 @@ else:
 Kosaraju encuentra las componentes con dos DFS: el primero, sobre el grafo original, solo calcula el postorden; el segundo, sobre el grafo invertido y en postorden inverso, recorre una componente por vez. Todo cuesta O(n + m).
 
 Para presentar los sectores ordenados hay que renumerar: Kosaraju los encuentra en un orden topológico del grafo reducido, que en general no coincide con el orden de su menor esquina. El grafo reducido muestra la estructura de la ciudad: de un sector se puede pasar a otro, pero nunca volver.
+
+<!-- pasos -->
+1. Haz un DFS de todo el grafo y anota el orden en que terminan las esquinas.
+2. Da vuelta todas las calles.
+3. Recorre las esquinas desde la última en terminar. Cada una sin sector abre uno, con todas las que alcanza en el grafo dado vuelta.
+4. Ordena los sectores por su menor esquina y numéralos.
+5. Por cada calle que une dos sectores distintos, anota el par de números. Muéstralos ordenados.
+
+<!-- ojo -->
+Dos calles distintas pueden unir los mismos sectores, y ese arco va una sola vez.

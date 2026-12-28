@@ -52,3 +52,23 @@ print(escalado.round(2))
 
 <!-- explicacion -->
 `x.min()` y `x.max()` son números, y NumPy los aplica a cada elemento: es el caso más simple de broadcasting. Vas a volver a ver esta fórmula cuando prepares datos para comparar variables.
+
+<!-- pasos -->
+1. Busca el mínimo y el máximo del arreglo.
+2. Réstale el mínimo a todos los valores.
+3. Divide todo por la diferencia entre el máximo y el mínimo.
+4. Muestra el resultado con dos decimales.
+
+<!-- ojo -->
+La resta va antes que la división, así que necesita paréntesis.
+
+<!-- pregunta -->
+```quiz
+question: Los puntajes son 10, 20 y 50. ¿En cuánto queda el 20?
+options:
+  - "0.4"
+  - "0.25"
+  - "0.5"
+answer: 1
+explain: "20 menos 10 son 10, y entre el menor y el mayor hay 40."
+```

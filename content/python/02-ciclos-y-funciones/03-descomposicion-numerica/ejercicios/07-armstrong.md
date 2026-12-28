@@ -80,3 +80,23 @@ else:
 
 <!-- explicacion -->
 El exponente depende de cuántos dígitos tiene el número, y eso no se sabe hasta recorrerlo entero. Por eso hay un primer ciclo solo para contar y un segundo para sumar. Cada ciclo trabaja sobre `copia`, que se reinicia con el valor de `n`; así el original queda intacto para la comparación final. Todos los números de un dígito cumplen, porque `d¹ = d`.
+
+<!-- pasos -->
+1. Cuenta cuántos dígitos tiene, usando una copia.
+2. Con otra copia, saca cada dígito y elévalo a esa cantidad.
+3. Suma los resultados.
+4. Compara la suma con el número leído.
+
+<!-- ojo -->
+El exponente depende del número: no siempre es 3.
+
+<!-- pregunta -->
+```quiz
+question: ¿Es 9 un número de Armstrong?
+options:
+  - Sí
+  - No, porque 9³ es 729
+  - No, porque tiene un solo dígito
+answer: 0
+explain: Tiene un dígito, así que se eleva a 1, y 9 elevado a 1 es 9.
+```

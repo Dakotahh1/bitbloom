@@ -31,6 +31,17 @@ def cuadrado(numero):
 
 Definir una función no la ejecuta. Solo cuando escribes `cuadrado(4)` se **llama**: el 4 (el **argumento**) se asigna al parámetro `numero`, se ejecuta el cuerpo y la llamada completa se reemplaza por el valor devuelto.
 
+```pip
+idea: Definir una función solo la deja lista. Se ejecuta cuando la llamas, y la llamada vale lo que entrega su `return`.
+question: cuadrado(n) devuelve n por sí mismo. ¿Qué muestra print(cuadrado(3) + 1)?
+options:
+  - "9"
+  - "10"
+  - "16"
+answer: 1
+explain: La llamada se reemplaza por 9, y después se suma 1.
+```
+
 ## Parámetros y argumentos
 
 Los parámetros son los nombres en la definición; los argumentos son los valores concretos de cada llamada:
@@ -58,6 +69,17 @@ linea(20)
 ```
 
 Si una función no tiene `return`, devuelve el valor especial `None`, que significa "nada". Por eso `x = linea(5)` deja `x` en `None`.
+
+```pip
+idea: Mostrar no es devolver. `print` deja el valor en la pantalla; `return` se lo entrega a quien llamó.
+question: doble(x) solo hace print(2 * x). ¿Qué queda en r después de r = doble(4)?
+options:
+  - "8"
+  - None
+  - El texto 8
+answer: 1
+explain: El 8 se vio en la pantalla, pero la función no entregó nada.
+```
 
 ## return termina la función
 

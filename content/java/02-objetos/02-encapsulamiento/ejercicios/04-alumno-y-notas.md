@@ -126,3 +126,13 @@ public class Main {
 
 <!-- explicacion -->
 El arreglo de notas vive dentro del alumno y nadie de afuera puede tocarlo: la única puerta es `agregarNota`, que revisa cada nota. Así es imposible que un alumno tenga una nota 9.0 o una undécima nota. El promedio se calcula sobre las primeras `cantidad` posiciones, las que tienen notas.
+
+<!-- pasos -->
+1. Guarda el nombre, un arreglo con espacio para 10 notas y cuántas llevas.
+2. Al agregar, rechaza la nota si está fuera de rango o si no queda espacio.
+3. Si sirve, guárdala en la primera posición libre y aumenta la cuenta.
+4. El promedio suma solo las notas guardadas.
+5. El texto usa el promedio para decidir el estado.
+
+<!-- ojo -->
+El promedio se divide por las notas guardadas, no por 10.

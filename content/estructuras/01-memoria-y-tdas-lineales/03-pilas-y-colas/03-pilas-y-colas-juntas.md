@@ -73,6 +73,17 @@ stack_destroy(aux);
 
 Al terminar, `S` está igual que antes.
 
+```pip
+idea: Cada vez que pasas todo a otra pila, el orden se da vuelta. Con dos pasadas queda como al principio.
+question: Una pila tiene 1, 2 y 3, con el 3 arriba. La vacías entera en otra. ¿Cuál queda arriba en la otra?
+options:
+  - "1"
+  - "2"
+  - "3"
+answer: 0
+explain: El 3 sale primero y queda al fondo.
+```
+
 ## Deshacer y rehacer
 
 Un editor de texto usa dos pilas: `hechos`, con los cambios que se pueden deshacer, y `deshechos`, con los que se pueden rehacer.
@@ -103,6 +114,10 @@ Los botones Atrás y Adelante de un navegador funcionan con la misma idea.
 | Invertir una secuencia                             | Pila |
 | Repartir turnos en ronda                           | Cola |
 | Revisar que cada símbolo que abre tenga su cierre  | Pila |
+
+```pip
+idea: "Para elegir, pregúntate a quién le toca: si es al último que llegó, una pila. Si es al primero, una cola."
+```
 
 ```quiz
 question: "Pasas todos los datos de una cola a una pila y después de la pila a la cola. ¿Cómo queda la cola?"

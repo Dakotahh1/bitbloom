@@ -81,11 +81,26 @@ Rectángulo: área 12.00, perímetro 14.00
 - Una clase con un método abstracto tiene que ser `abstract`, y `new Figura("x")` no compila.
 - Cada subclase concreta tiene que implementar todos los métodos abstractos. Si a `Circulo` le falta `perimetro`, javac dice que `Circulo` no es abstracta y no sobrescribe ese método.
 
+```pip
+idea: "Abstracta quiere decir incompleta: no se puede crear con new, y cada subclase concreta escribe lo que falta."
+question: ¿Cuál de estas líneas compila?
+options:
+  - Figura f = new Figura("x");
+  - Figura f = new Circulo(2);
+  - Circulo c = new Figura("c");
+answer: 1
+explain: Se crea un círculo, y un círculo es una figura.
+```
+
 ## Lo que sí tiene una clase abstracta
 
 Una clase abstracta no es solo una lista de métodos pendientes. Puede tener atributos, constructores y métodos completos, que las subclases heredan. `describir` es el ejemplo más útil: está escrito una vez en `Figura` y usa `area()` y `perimetro()`, aunque todavía no existan. Cuando se ejecuta, cada figura aporta los suyos.
 
 Ese patrón es muy común: la clase abstracta escribe el procedimiento general y deja huecos que cada subclase llena.
+
+```pip
+idea: Lo que todas hacen igual va completo en la superclase. Lo que cada una hace a su manera queda abstracto.
+```
 
 ## En un diagrama
 

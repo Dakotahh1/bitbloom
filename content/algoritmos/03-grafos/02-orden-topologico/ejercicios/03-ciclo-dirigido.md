@@ -179,3 +179,24 @@ else:
 Los nodos grises son las llamadas recursivas que siguen abiertas, y forman un camino desde donde partió el recorrido hasta el nodo actual. Un arco hacia uno de ellos vuelve atrás en ese camino, y el tramo desde ese nodo hasta el actual, más el arco, es un ciclo.
 
 Un nodo negro ya terminó: todo lo que se alcanza desde él se exploró sin volver a los abiertos, así que un arco hacia él no cierra nada. El recorrido completo cuesta O(n + m).
+
+<!-- pasos -->
+1. Ordena los sucesores de cada nodo.
+2. Haz un DFS con tres colores: sin visitar, abierto y terminado.
+3. Guarda en una lista los nodos abiertos, en el orden en que se abrieron. Al terminar con uno, sácalo.
+4. Si un arco llega a un nodo abierto, el ciclo son los de la lista desde ese nodo hasta el actual, y de vuelta a él.
+5. Detén todo el recorrido apenas lo encuentres.
+
+<!-- ojo -->
+Un arco que sale y llega al mismo nodo también cuenta. Revisa que tu programa lo vea.
+
+<!-- pregunta -->
+```quiz
+question: Los arcos son 0 → 1, 1 → 2, 2 → 3 y 3 → 1. ¿Qué ciclo se muestra?
+options:
+  - "1 2 3"
+  - "1 2 3 1"
+  - "0 1 2 3 1"
+answer: 1
+explain: Parte y termina en el nodo al que vuelve el arco. El 0 lleva hasta el ciclo, pero no es parte de él.
+```

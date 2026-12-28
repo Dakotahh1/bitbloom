@@ -118,3 +118,12 @@ for _ in range(q):
 La criba marca todos los primos hasta N en O(N log log N) y su invariante garantiza que lo que queda marcado son exactamente los primos. La lista acumulada agrega otro invariante sencillo: `cuantos[i]` es la cantidad de primos en 1..i, y se mantiene sumando 1 cada vez que i es primo.
 
 Con ella, los primos entre l y r son `cuantos[r] − cuantos[l − 1]`: los de 1..r menos los de 1..l−1. Preparar una vez y responder cada consulta en O(1) es una idea que se repite en muchos problemas.
+
+<!-- pasos -->
+1. Parte con todos marcados como primos, salvo el 0 y el 1.
+2. Por cada número que siga marcado, tacha sus múltiplos. Basta llegar hasta la raíz de N.
+3. En otra lista, guarda cuántos primos hay desde 1 hasta cada número.
+4. En cada consulta, resta los que hay antes de l a los que hay hasta r.
+
+<!-- ojo -->
+Los dos extremos entran en el tramo: si l es primo, también se cuenta.

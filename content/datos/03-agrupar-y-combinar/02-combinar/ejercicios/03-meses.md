@@ -100,3 +100,23 @@ print(todo.groupby(["mes", "local"])["total"].sum())
 
 <!-- explicacion -->
 Sin la columna `mes`, después de apilar no habría forma de saber de qué archivo venía cada fila. El resultado de `groupby` ordena los meses por orden alfabético, por eso `abril` aparece antes que `marzo`.
+
+<!-- pasos -->
+1. Agrega a cada tabla una columna con su mes, antes de juntarlas.
+2. Pon una debajo de la otra.
+3. Muestra cuántas filas quedaron.
+4. Agrupa por mes y por local, y suma el total.
+
+<!-- ojo -->
+Al agrupar, los meses salen en orden alfabético, así que abril va antes que marzo.
+
+<!-- pregunta -->
+```quiz
+question: Marzo tiene 4 filas y abril tiene 5. ¿Cuántas quedan al juntarlos?
+options:
+  - "5"
+  - "9"
+  - "20"
+answer: 1
+explain: Una tabla va debajo de la otra, y no se pierde ninguna fila.
+```

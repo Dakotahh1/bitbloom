@@ -59,6 +59,17 @@ tabla = pd.pivot_table(ventas, values="unidades", index="local", columns="catego
 print(tabla)
 ```
 
+```pip
+idea: "Antes de escribirla, dibújala en un papel: qué va en las filas, qué en las columnas y qué número en cada cruce."
+question: Quieres las notas promedio de cada carrera, con un año en cada columna. ¿Qué va en index?
+options:
+  - La carrera
+  - El año
+  - La nota
+answer: 0
+explain: En index van las filas. El año va en columns, y la nota, en values.
+```
+
 ## Contar combinaciones: crosstab
 
 Cuando solo quieres saber cuántas veces aparece cada combinación, `pd.crosstab(filas, columnas)` arma la tabla de frecuencias, también llamada **tabla de contingencia**:
@@ -72,6 +83,10 @@ print(pd.crosstab(ventas["local"], ventas["categoria"], normalize="index").round
 ```
 
 Con `normalize="index"`, cada fila suma 1: muestra qué proporción de las ventas de cada local corresponde a cada categoría. Con `normalize="columns"` son las columnas las que suman 1.
+
+```pip
+idea: Para comparar grupos de distinto tamaño, usa proporciones. Diez reclamos en un local chico pueden ser más graves que veinte en uno grande.
+```
 
 ```quiz
 question: pd.pivot_table(ventas, values="total", index="local") sin aggfunc, ¿qué calcula para cada local?

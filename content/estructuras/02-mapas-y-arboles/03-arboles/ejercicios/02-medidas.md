@@ -232,3 +232,23 @@ int main(void) {
 Las tres funciones siguen el mismo molde: el árbol vacío es el caso base, y la respuesta de un nodo se arma con la de sus dos subárboles. Lo que cambia es cómo se combinan: sumando, o quedándose con el mayor.
 
 Que la altura del árbol vacío sea -1 hace que una hoja tenga altura 0 sin un caso especial. Con las claves en orden decreciente, el árbol es una lista hacia la izquierda: tiene una sola hoja y altura `n - 1`.
+
+<!-- pasos -->
+1. Las tres funciones responden primero por el árbol vacío.
+2. Los nodos son uno más que los de los dos lados juntos.
+3. Una hoja cuenta uno. Los demás nodos no se cuentan: solo juntan las hojas de sus lados.
+4. La altura es uno más que la del lado más alto.
+
+<!-- ojo -->
+Un árbol vacío tiene 0 nodos y 0 hojas, pero su altura es -1.
+
+<!-- pregunta -->
+```quiz
+question: Se insertan 10, 20, 30 y 5, en ese orden. ¿Qué medidas tiene el árbol?
+options:
+  - "1 hoja y altura 3"
+  - "2 hojas y altura 2"
+  - "2 hojas y altura 3"
+answer: 1
+explain: "El 5 y el 30 no tienen hijos. El camino más largo es 10, 20, 30: son dos pasos."
+```

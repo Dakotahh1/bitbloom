@@ -102,3 +102,23 @@ for _ in range(q):
 B gana en n si b · L(n) < a · n. El lado derecho sube de a en a; el izquierdo se queda quieto y sube b de golpe en cada potencia de 2. Por eso, cuando b es mayor que a, B puede ganar al final de un tramo y perder al empezar el siguiente, como en n = 64 para el par `1 10`.
 
 ¿Cuándo es seguro parar? Si B gana en n = 2ʲ, a lo largo de ese tramo L(n) no cambia y a · n solo crece. En la siguiente potencia, a · n se duplica mientras b · L(n) solo suma b, que es menos que lo que ya se ganaba. La moraleja asintótica se mantiene: una constante grande retrasa el cruce, pero no lo evita.
+
+<!-- pasos -->
+1. Divide las dos cantidades por n: B gana cuando b por la cantidad de dígitos es menor que a por n.
+2. Recorre n desde 1 y guarda el primero donde B gana.
+3. Guarda también el último donde no gana. Desde el siguiente gana para siempre.
+4. La cantidad de dígitos solo sube en las potencias de 2. Si B gana en una de ellas, ya no vuelve a perder y puedes detenerte.
+
+<!-- ojo -->
+B puede ganar en un n y volver a perder más adelante.
+
+<!-- pregunta -->
+```quiz
+question: a es 1 y b es 2. ¿En qué n gana B por primera vez?
+options:
+  - "6"
+  - "7"
+  - "9"
+answer: 1
+explain: En 6 empatan, con 36 operaciones. En 7, B hace 2 · 7 · 3 = 42, y A hace 49.
+```

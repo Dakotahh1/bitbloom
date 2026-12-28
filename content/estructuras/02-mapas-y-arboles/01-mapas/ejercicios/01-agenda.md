@@ -197,3 +197,12 @@ int main(void) {
 `AGREGAR` sigue el esquema de buscar o crear. Como `map_insert` no reemplaza un par existente, actualizar es cambiar el campo `value` del par encontrado, liberando antes el número viejo para no perder memoria.
 
 La clave se copia una sola vez, cuando el contacto es nuevo. Al borrar, `map_remove` entrega el par completo: la clave, el valor y el par son tuyos desde ese momento, y se liberan los tres.
+
+<!-- pasos -->
+1. Al agregar, busca el nombre. Si no está, inserta copias del nombre y del número. Si está, cambia solo el número.
+2. Al buscar, muestra el número o avisa que no está.
+3. Al borrar, saca el par del mapa. Lo que te devuelve queda a tu cargo: libéralo.
+4. Al final muestra cuántos quedaron, y libera las claves y los valores que siguen en el mapa.
+
+<!-- ojo -->
+Cuando cambias un número, el anterior ya no lo usa nadie: hay que liberarlo antes de perderlo.

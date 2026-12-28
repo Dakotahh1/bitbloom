@@ -64,6 +64,17 @@ Cada línea es una mezcla, con más sangría mientras más profunda es la llamad
 
 Mezclar es barato porque las dos listas ya vienen ordenadas: el menor de todos está al principio de una de ellas, así que basta comparar los dos primeros, sacar el menor y repetir.
 
+```pip
+idea: "Para diseñar con divide y vencerás, empieza por el final: si ya tuvieras resueltas las dos mitades, ¿cómo armarías la respuesta?"
+question: Buscas el mayor de una lista con divide y vencerás. ¿Cómo combinas las dos mitades?
+options:
+  - Comparas los dos mayores
+  - Sumas los dos mayores
+  - Vuelves a buscar en toda la lista
+answer: 0
+explain: El mayor de la lista es uno de los dos. Combinar cuesta una sola comparación.
+```
+
 ## Cómo explicar un algoritmo recursivo
 
 Al explicar un algoritmo de divide y vencerás es tentador seguir cada llamada recursiva, pero eso no escala: MergeSort con mil elementos hace casi dos mil llamadas. La forma correcta es **confiar en la recursión**:
@@ -73,6 +84,10 @@ Al explicar un algoritmo de divide y vencerás es tentador seguir cada llamada r
 - Revisa aparte los casos base.
 
 Si todavía no estás seguro, sigue a mano los tamaños más pequeños: 0, 1, 2 y 3. Casi todos los errores de un algoritmo recursivo aparecen ahí.
+
+```pip
+idea: Al leer una función recursiva, no entres en la llamada. Anota qué devuelve y sigue leyendo.
+```
 
 ```quiz
 question: En MergeSort, ¿qué etapa hace el trabajo de verdad de ordenar?

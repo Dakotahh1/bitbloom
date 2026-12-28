@@ -138,3 +138,25 @@ else:
 La tabla tiene (n + 1)(W + 1) celdas y cada una se calcula en O(1): O(nW). Con 60 objetos y capacidad 5000 son unas 300 000 celdas, contra los 2⁶⁰ subconjuntos de la fuerza bruta.
 
 La reconstrucción no necesita otra tabla: si V[i][c] = V[i + 1][c], hay una solución óptima sin el objeto i y se puede seguir sin él; si no, el objeto es indispensable. Esa regla prefiere no llevar los objetos cuando da lo mismo, y por eso fija cuál de las soluciones óptimas aparece.
+
+<!-- pasos -->
+1. Arma la tabla del mejor valor con los objetos desde el i en adelante y capacidad c.
+2. Llénala desde el último objeto hacia atrás. Cada celda mira la fila siguiente.
+3. En cada celda compara no llevar el objeto con llevarlo, si cabe.
+4. Para reconstruir, parte en el objeto 0 con toda la capacidad.
+5. Si sin el objeto el valor baja, llévalo y descuenta su peso. Si no baja, sigue con el próximo.
+6. Suma los pesos de los elegidos.
+
+<!-- ojo -->
+Puede que no quepa ninguno, y la última línea tiene que decirlo.
+
+<!-- pregunta -->
+```quiz
+question: La capacidad es 5. El objeto 0 pesa 5 y vale 10, el 1 pesa 2 y vale 4, y el 2 pesa 3 y vale 6. ¿Qué objetos se muestran?
+options:
+  - "0"
+  - "1 2"
+  - "0 1 2"
+answer: 1
+explain: El máximo es 10. Sin el 0 todavía se alcanza, así que no se lleva.
+```

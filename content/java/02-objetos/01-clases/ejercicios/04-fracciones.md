@@ -122,3 +122,24 @@ public class Main {
 
 <!-- explicacion -->
 Como el constructor simplifica, cualquier fracción que se cree, incluidas las que devuelven `sumar` y `multiplicar`, queda simplificada sin repetir código. `mcd` es `static` porque no usa los atributos de ninguna fracción: es una ayuda de la clase, como los métodos del módulo anterior. Llamadas encadenadas como `f.sumar(g).texto()` funcionan porque `sumar` devuelve un objeto, y a ese objeto se le pide su texto.
+
+<!-- pasos -->
+1. En el constructor, busca el mayor número que divide a los dos y divide ambos por él.
+2. Para sumar, multiplica cada numerador por el denominador de la otra y suma. Abajo va el producto de los denominadores.
+3. Para multiplicar, va arriba por arriba y abajo por abajo.
+4. Las dos operaciones entregan una fracción nueva, que se simplifica sola al crearse.
+5. El texto muestra solo el numerador cuando el denominador es 1.
+
+<!-- ojo -->
+Las fracciones originales no cambian: cada operación crea otra.
+
+<!-- pregunta -->
+```quiz
+question: ¿Cuánto es 1/2 + 1/4, ya simplificado?
+options:
+  - "2/6"
+  - "6/8"
+  - "3/4"
+answer: 2
+explain: Al cruzar queda 4 + 2 sobre 8. Dividiendo todo por 2 da 3/4.
+```

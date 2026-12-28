@@ -215,3 +215,13 @@ public class Main {
 
 <!-- explicacion -->
 `Main` crea un `Explorador` nuevo en cada línea y ninguno conoce a los demás, pero todos llegan al mismo objeto. El constructor vacío parece inútil, y su trabajo es justamente ser `private`: si no lo escribes, Java agrega uno que cualquiera puede usar, y ya nada garantiza que haya una sola bitácora.
+
+<!-- pasos -->
+1. Guarda la única bitácora en un atributo de la clase, y las entradas en uno del objeto.
+2. Haz privado el constructor, para que nadie más pueda crear otra.
+3. El método que la entrega la crea la primera vez, y después devuelve siempre la misma.
+4. Anotar arma el texto con el número que sigue, quién y qué, y lo agrega.
+5. Leer revisa que el número exista antes de buscarlo.
+
+<!-- ojo -->
+Las entradas se numeran desde 1, y las posiciones de la lista, desde 0.

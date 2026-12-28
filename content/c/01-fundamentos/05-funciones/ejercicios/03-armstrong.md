@@ -134,3 +134,13 @@ int main(void) {
 
 <!-- explicacion -->
 Este es el patrón de **descomposición numérica**: `n % 10` entrega el último dígito y `n / 10` lo quita. Repetido en un ciclo, recorre todos los dígitos de derecha a izquierda. En `esArmstrong` se usa la copia `resto` para no perder el valor de `n`, que se necesita en la comparación final. Los números de un dígito son todos de Armstrong, porque cada uno es igual a sí mismo elevado a 1.
+
+<!-- pasos -->
+1. Escribe la función que cuenta los dígitos: divide por diez hasta que no quede nada.
+2. Escribe la función de la potencia con un ciclo.
+3. Para saber si un número es de Armstrong, saca sus dígitos uno a uno, eleva cada uno a la cantidad de dígitos y súmalos.
+4. Compara esa suma con el número original.
+5. En la función principal, recorre el intervalo, muestra los que cumplen y cuéntalos por si no hay ninguno.
+
+<!-- ojo -->
+El exponente no es siempre 3: es la cantidad de dígitos que tiene cada número.

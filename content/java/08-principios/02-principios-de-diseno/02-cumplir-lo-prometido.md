@@ -72,6 +72,17 @@ Una subclase puede hacer las cosas de otra manera, o hacer más. Lo que no puede
 - **Entregar menos**: devolver `null` donde nunca se devolvía, o dejar sin hacer una parte.
 - **Negarse**: lanzar una excepción porque «esto conmigo no se puede».
 
+```pip
+idea: Una subclase puede hacerlo a su manera, pero no sorprender a quien usaba la superclase.
+question: Impresora promete imprimir cualquier texto. ¿Cuál de sus subclases cumple?
+options:
+  - La que corta los textos largos
+  - La que lanza una excepción si hay tildes
+  - La que además cuenta las hojas
+answer: 2
+explain: Hacer más está permitido. Las otras dos fallan con algunos textos.
+```
+
 ## Un «es un» que no lo es
 
 Este caso es muy común. Se tiene una clase útil, y otra que es casi igual, salvo por un método:
@@ -114,6 +125,10 @@ fila: Documento
 ```
 
 Quien solo lee recibe un `Legible`, y sirven los dos. Quien corrige pide un `Editable`, y el compilador no deja pasarle uno antiguo. El error pasó de aparecer al ejecutar a no poder escribirse.
+
+```pip
+idea: Cuando una subclase no puede cumplir algo, revisa qué prometió la superclase. Casi siempre prometió de más.
+```
 
 ## Arreglar la alcancía
 

@@ -38,6 +38,17 @@ int main(void) {
 4. Si no hay memoria, `malloc` devuelve `NULL`. Revisarlo es una buena costumbre.
 5. Cuando ya no la necesitas, `free(v)` devuelve la memoria al sistema.
 
+```pip
+idea: "`malloc` cuenta bytes, no elementos: para `n` enteros se piden `n * sizeof(int)`."
+question: Escribes malloc(10) para guardar 10 enteros, y cada uno ocupa 4 bytes. ¿Cuántos caben de verdad?
+options:
+  - "10"
+  - "2"
+  - "40"
+answer: 1
+explain: Pediste 10 bytes, y ahí caben solo dos enteros completos.
+```
+
 ## Por qué hay que liberar
 
 La memoria pedida con `malloc` no se libera sola al terminar una función, como pasa con las variables locales. Si la pides muchas veces y nunca la liberas, el programa va consumiendo cada vez más. Eso se llama **fuga de memoria**.
@@ -78,6 +89,17 @@ int main(void) {
 ## Funciones que crean arreglos
 
 Una función puede pedir memoria y devolver el puntero. La memoria sigue existiendo después de que la función termina, porque no es una variable local. Quien recibe el puntero queda a cargo de liberarlo.
+
+```pip
+idea: Por cada `malloc` tiene que haber un `free`. La memoria no se libera sola cuando termina la función que la pidió.
+question: Una función pide un arreglo con malloc y devuelve el puntero. ¿Quién lo libera?
+options:
+  - Nadie, se libera al terminar la función
+  - Quien recibió el puntero, cuando ya no lo use
+  - malloc, al pedir otro bloque
+answer: 1
+explain: Quien se queda con el puntero se queda también con la tarea de liberarlo.
+```
 
 ```c
 int *crearArreglo(int n, int valorInicial) {

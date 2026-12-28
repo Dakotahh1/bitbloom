@@ -323,3 +323,24 @@ int main(void) {
 `contar` aprovecha que buscar e insertar recorren el mismo camino: si el recorrido llega a una casilla vacía sin encontrar la palabra, esa casilla es justo donde va la palabra nueva.
 
 Al crecer, cada par se vuelve a ubicar porque su casilla depende de la capacidad. Los structs `Par` no se copian ni se liberan: solo cambian de arreglo sus punteros, y lo único que se libera es el arreglo viejo. La regla del 70 % mantiene los caminos cortos, y como cada crecimiento duplica la capacidad, pasa pocas veces.
+
+<!-- pasos -->
+1. Busca cada palabra con sondeo lineal. Si está, suma uno a sus veces.
+2. Si no está, deja un par nuevo en la primera casilla vacía y cuenta una palabra más.
+3. Después de agregar, revisa si se pasó del 70 %.
+4. Para crecer, guarda el arreglo viejo, crea uno vacío con la capacidad nueva y vuelve a ubicar cada par.
+5. Libera el arreglo viejo, pero no los pares: ahora están en el nuevo.
+
+<!-- ojo -->
+Una palabra repetida no ocupa otra casilla, así que nunca hace crecer la tabla.
+
+<!-- pregunta -->
+```quiz
+question: La tabla tiene 23 casillas. ¿Con cuántas palabras distintas crece?
+options:
+  - "16"
+  - "17"
+  - "23"
+answer: 1
+explain: El 70 % de 23 es 16,1. Con 16 todavía no se pasa.
+```

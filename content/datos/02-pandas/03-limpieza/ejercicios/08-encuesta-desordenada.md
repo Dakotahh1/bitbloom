@@ -115,3 +115,24 @@ print(encuesta["comuna"].value_counts())
 
 <!-- explicacion -->
 Si la fila repetida no se quitara primero, la respuesta 2 contaría dos veces en la mediana de las notas y en los conteos por comuna. La mediana se calcula con las notas que sí están, porque `median` ignora los faltantes.
+
+<!-- pasos -->
+1. Elimina las filas idénticas, comparando todas las columnas.
+2. Convierte la edad a números: lo que no sirva queda como dato que falta.
+3. Saca la mediana de las notas, rellena con ella y pásalas a enteros.
+4. Limpia las comunas: sin espacios en los bordes y con mayúscula al principio de cada palabra.
+5. Muestra los conteos y los promedios, en el orden que se pide.
+
+<!-- ojo -->
+El orden importa: la mediana se calcula con las filas que quedaron.
+
+<!-- pregunta -->
+```quiz
+question: Las edades son 30, 40 y «s/i». ¿Qué edad promedio se muestra?
+options:
+  - "23.3"
+  - "35.0"
+  - "70.0"
+answer: 1
+explain: "La que falta no entra en la cuenta: son 70 entre 2."
+```

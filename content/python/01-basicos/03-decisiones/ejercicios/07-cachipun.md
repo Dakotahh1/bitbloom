@@ -93,3 +93,23 @@ else:
 
 <!-- explicacion -->
 `not in` revisa que la jugada no esté entre las tres opciones. Una vez descartados los errores y el empate, solo quedan seis combinaciones posibles: en tres gana el jugador 1 y en las otras tres el 2. Por eso basta con describir las victorias del 1, y el `else` se queda con el resto. Los paréntesis alrededor de cada `and` no cambian el resultado, pero dejan claro qué va con qué.
+
+<!-- pasos -->
+1. Revisa primero si alguna de las jugadas no es válida.
+2. Después, si son iguales: es un empate.
+3. Revisa las tres formas en que gana el jugador 1.
+4. En cualquier otro caso gana el jugador 2.
+
+<!-- ojo -->
+Dos jugadas iguales no son un empate si están mal escritas.
+
+<!-- pregunta -->
+```quiz
+question: Las jugadas son Piedra, con mayúscula, y papel. ¿Qué se muestra?
+options:
+  - Gana el jugador 2
+  - Jugada inválida
+  - Empate
+answer: 1
+explain: Tiene que estar escrita exactamente como dice el enunciado, en minúsculas.
+```

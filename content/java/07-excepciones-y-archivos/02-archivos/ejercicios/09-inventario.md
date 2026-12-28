@@ -294,3 +294,25 @@ class Exception
 class InventarioException
 Exception <|-- InventarioException
 ```
+
+<!-- pasos -->
+1. El producto guarda sus tres datos y sabe mostrarse como una línea del archivo.
+2. El inventario los guarda por código, en un mapa que respeta el orden de llegada.
+3. Escribe una búsqueda que entregue el producto, o lance tu excepción si el código no existe.
+4. Cada orden revisa lo que puede fallar antes de cambiar algo.
+5. El programa atrapa la excepción, muestra el motivo y lleva las dos cuentas.
+6. Al final guarda el inventario en el mismo archivo.
+
+<!-- ojo -->
+Un producto que se queda sin stock sigue en el inventario, con un 0.
+
+<!-- pregunta -->
+```quiz
+question: Todas las órdenes se rechazan. ¿Qué queda en inventario.txt?
+options:
+  - Un archivo vacío
+  - Lo mismo que tenía
+  - Solo los productos nombrados
+answer: 1
+explain: Se escribe de nuevo completo, y como nada cambió queda igual.
+```

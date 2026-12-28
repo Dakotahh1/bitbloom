@@ -116,3 +116,23 @@ public class Main {
 
 <!-- explicacion -->
 `getFahrenheit` es un getter sin atributo detrás: se calcula cada vez desde `celsius`. Si guardaras las dos temperaturas, tendrías que mantenerlas de acuerdo en cada cambio. Quien usa la clase no sabe ni necesita saber cuál de las dos está guardada.
+
+<!-- pasos -->
+1. Guarda la temperatura en un atributo privado, que llega por el constructor.
+2. Un método la entrega tal cual, y otro la entrega convertida con la fórmula.
+3. El que la cambia revisa primero si es posible. Si no lo es, responde que no y termina ahí.
+4. Si es posible, la guarda y responde que sí.
+
+<!-- ojo -->
+Guarda solo los Celsius. Los Fahrenheit se calculan cuando alguien los pide.
+
+<!-- pregunta -->
+```quiz
+question: El termómetro marca 30.0 y llega un -300. ¿Qué marca después?
+options:
+  - "-300.0"
+  - "-273.15"
+  - "30.0"
+answer: 2
+explain: El cambio se rechaza y la temperatura queda como estaba.
+```

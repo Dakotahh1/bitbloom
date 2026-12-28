@@ -190,3 +190,13 @@ public class Main {
 
 <!-- explicacion -->
 La caja registradora, el `else` final, no sabe de ofertas: le pide a cada producto su total y cada uno lo calcula a su manera. Agregar una oferta nueva, como "segunda unidad a mitad de precio", es escribir otra subclase, sin tocar el resto. En el ejemplo, 7 jugos con "lleva 3, paga 2" son dos packs, que cobran 4 unidades, más 1 suelta: 5 unidades de $800.
+
+<!-- pasos -->
+1. El producto calcula su total: precio por cantidad.
+2. El que tiene descuento pide ese total y le quita el porcentaje.
+3. El pack cuenta los grupos completos, cobra solo una parte de cada uno y agrega las unidades que sobran.
+4. Guarda los productos en un mapa por su nombre, sin importar de qué tipo son.
+5. En cada compra, busca el producto, pídele el total y súmalo al general.
+
+<!-- ojo -->
+Las unidades que no completan un pack se cobran todas.

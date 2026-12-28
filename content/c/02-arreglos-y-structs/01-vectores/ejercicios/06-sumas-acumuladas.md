@@ -118,3 +118,24 @@ int main(void) {
 
 <!-- explicacion -->
 `acumular` aprovecha que el elemento anterior ya fue transformado: `v[i - 1]` contiene la suma de todo lo que hay antes, así que sumarle `v[i]` basta. El ciclo parte en 1 porque el primer elemento ya es su propia suma acumulada. Como la función recibe el arreglo original y no una copia, `main` ve el resultado sin que haga falta devolver nada. Al final, el total es la última suma y el `while` avanza hasta la primera que llega a la mitad.
+
+<!-- pasos -->
+1. En la función, recorre desde el segundo elemento y súmale a cada uno el que quedó justo antes.
+2. Lee los datos, llama a la función y muestra el arreglo ya cambiado.
+3. El último elemento es ahora el total.
+4. Avanza desde el principio hasta la primera posición en que la suma llega a la mitad del total.
+5. Muestra esa posición contando desde 1.
+
+<!-- ojo -->
+Llegar justo a la mitad también cuenta, y la posición se cuenta desde 1.
+
+<!-- pregunta -->
+```quiz
+question: Para la lista 1 1 2 4, ¿en qué posición se llega a la mitad del total?
+options:
+  - En la 2
+  - En la 3
+  - En la 4
+answer: 1
+explain: Las sumas son 1, 2, 4 y 8. La mitad de 8 es 4, y a esa suma se llega en la tercera posición.
+```

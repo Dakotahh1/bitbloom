@@ -42,6 +42,17 @@ Soy Tomás y tengo 22 años
 
 Dentro del constructor, `nombre` es el parámetro, porque se llama igual que el atributo y lo tapa. `this` es el objeto que se está construyendo, así que `this.nombre` es su atributo. La línea `this.nombre = nombre;` se lee "mi nombre es el nombre que me pasaron".
 
+```pip
+idea: En `this.nombre = nombre`, a la izquierda está el atributo del objeto y a la derecha el dato que llegó.
+question: ¿Qué pasa si escribes nombre = nombre; sin el this?
+options:
+  - No compila
+  - El atributo queda en null
+  - Funciona igual
+answer: 1
+explain: El parámetro se guarda en sí mismo y nadie toca el atributo.
+```
+
 Puedes ponerles otros nombres a los parámetros y evitar el `this`, pero la costumbre en Java es usar el mismo nombre y escribir `this`. Vas a ver esa forma en casi todo el código que leas.
 
 ## El constructor vacío
@@ -89,6 +100,10 @@ Agenda: $0
 ```
 
 Así la lógica de inicializar vive en un solo constructor y los otros solo completan los datos que faltan.
+
+```pip
+idea: Escribe completo un solo constructor. Los demás lo llaman con `this(...)` y completan lo que falta.
+```
 
 ## Un constructor que revisa
 

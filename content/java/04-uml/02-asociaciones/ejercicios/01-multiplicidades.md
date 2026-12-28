@@ -158,3 +158,13 @@ public class Main {
 
 <!-- explicacion -->
 Las cuatro formas de escribir una multiplicidad son un mínimo y un máximo, así que el constructor las lleva todas a esos dos atributos y el resto de la clase no necesita saber cómo venía el texto. La constante `SIN_LIMITE` le pone nombre al -1: donde se lee, se entiende por qué ese valor se pregunta antes de comparar.
+
+<!-- pasos -->
+1. Busca si el texto trae los dos puntos seguidos. Si los trae, corta lo que va antes y lo que va después.
+2. Si no los trae, el mínimo y el máximo salen del mismo texto.
+3. Un asterisco es mínimo cero, o máximo sin límite. Guarda ese sin límite con un número que no pueda aparecer, como menos uno.
+4. Permitir es estar entre los dos, sin mirar el máximo cuando no hay límite.
+5. Para el texto hay tres casos: sin límite, mínimo igual al máximo y los demás.
+
+<!-- ojo -->
+Un número solo, como 3, es el mínimo y el máximo a la vez.

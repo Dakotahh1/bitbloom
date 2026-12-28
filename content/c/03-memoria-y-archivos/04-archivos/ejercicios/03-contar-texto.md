@@ -129,3 +129,24 @@ int main(void) {
 
 <!-- explicacion -->
 Contar palabras como "comienzos" evita problemas con espacios repetidos o al inicio de la línea: una palabra empieza en un carácter que no es espacio cuando el anterior sí lo es, o cuando está en la posición 0. Quitar el `'\n'` al principio de cada vuelta simplifica el conteo de caracteres y el cálculo del largo.
+
+<!-- pasos -->
+1. Lee línea por línea, mientras queden.
+2. Quita el salto de línea del final antes de medirla.
+3. Suma su largo al total y revisa si es la más larga hasta ahora.
+4. Cuenta sus palabras: cada una empieza donde hay un carácter que no es espacio y antes había un espacio, o nada.
+5. Al terminar, muestra los cuatro resultados.
+
+<!-- ojo -->
+Una línea vacía también cuenta como línea, y puede haber varios espacios seguidos.
+
+<!-- pregunta -->
+```quiz
+question: Una línea tiene tres espacios entre sol y mar. ¿Cuántas palabras son?
+options:
+  - "1"
+  - "2"
+  - "4"
+answer: 1
+explain: Las palabras son los grupos de caracteres. Que haya varios espacios seguidos no crea palabras nuevas.
+```

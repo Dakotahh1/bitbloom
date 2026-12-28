@@ -19,6 +19,17 @@ El ejemplo clásico es la **mochila**: hay n objetos, cada uno con un peso y un 
 
 Elegir por el mejor valor por kilo lleva el objeto 0, y después ya no cabe nada más: valor 4. La mejor opción es llevar solo el objeto 2, con valor 7. Probar todos los subconjuntos siempre funciona, pero son 2ⁿ: con 50 objetos, más de mil billones.
 
+```pip
+idea: "En estos problemas hay dos preguntas distintas: qué soluciones se permiten y cuál de ellas es la mejor. Respóndelas por separado."
+question: En la mochila, ¿qué es «no pasar del peso máximo»?
+options:
+  - El objetivo
+  - Una restricción
+  - Un subproblema
+answer: 1
+explain: Dice qué elecciones son válidas. El objetivo es que el valor sea el mayor posible.
+```
+
 ## Subestructura óptima
 
 Piensa en el último objeto. En la mejor solución, o no va, o va:
@@ -33,6 +44,10 @@ Para encontrarla en un problema nuevo:
 1. Busca una **decisión** sobre la solución: ¿va el último objeto?, ¿qué moneda se usa primero?, ¿dónde se hace el primer corte?
 2. Cada alternativa de esa decisión deja un **subproblema** más chico del mismo tipo.
 3. Si los subproblemas se resuelven de forma óptima, la mejor de las alternativas es la solución óptima. Se combinan con un máximo o un mínimo.
+
+```pip
+idea: Pregúntate cuál es la primera decisión, o la última. Lo que queda después de tomarla tiene que ser el mismo problema, pero más chico.
+```
 
 ## Cuando lo voraz no alcanza
 

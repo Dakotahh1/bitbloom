@@ -149,3 +149,24 @@ else:
 El grafo tiene 3m nodos, 3m arcos dentro de los triángulos y un arco por cada par de literales contradictorios en cláusulas distintas: construirlo cuesta O(m²), un preproceso polinomial. Si la asignación cumple la fórmula, tomar un literal verdadero por cláusula da m nodos sin arcos entre ellos, porque no hay dos de la misma cláusula ni dos contradictorios.
 
 La traducción también funciona al revés: de un conjunto independiente de tamaño m se lee una asignación que cumple la fórmula. Por eso decidir si existe un conjunto independiente de tamaño k es tan difícil como 3-SAT.
+
+<!-- pasos -->
+1. Pon todos los literales en una sola lista, cláusula por cláusula. La posición de cada uno es el número de su nodo.
+2. Cada cláusula aporta tres arcos, los de su triángulo.
+3. Mira cada par de nodos de cláusulas distintas: hay conflicto si un literal es el opuesto del otro.
+4. Un literal positivo es verdadero si su variable vale 1, y uno negativo, si vale 0.
+5. En cada cláusula toma el primer literal verdadero y anota su nodo. Si no hay ninguno, esa es la que no se cumple.
+
+<!-- ojo -->
+El total de arcos cuenta los triángulos, pero en la línea de conflictos no van.
+
+<!-- pregunta -->
+```quiz
+question: Las cláusulas son 1 2 3 y -1 2 4. ¿Qué conflictos hay?
+options:
+  - "0-3"
+  - "0-3 1-4"
+  - ninguno
+answer: 0
+explain: Solo x₁ aparece con los dos signos. El 2 está dos veces, pero no se contradice.
+```

@@ -52,6 +52,17 @@ Si las tablas no tienen exactamente las mismas columnas, `concat` deja `NaN` en 
 - `concat` **apila**: junta filas de tablas que describen lo mismo.
 - `merge` **une**: agrega columnas de otra tabla a cada fila, buscando parejas por una clave.
 
+```pip
+idea: "Más filas de lo mismo: concat. Más datos para cada fila: merge."
+question: Tienes las notas de la sección A y las de la sección B, con las mismas columnas. ¿Cómo las juntas?
+options:
+  - Con concat
+  - Con merge
+  - Sumando las tablas
+answer: 0
+explain: Son filas del mismo tipo, así que va una tabla debajo de la otra.
+```
+
 `concat` también puede poner tablas lado a lado con `axis=1`, alineando por el índice, pero para juntar información por una clave `merge` es más seguro.
 
 ```quiz

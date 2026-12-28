@@ -132,3 +132,12 @@ print(f"Faltan {largo - numero} días para que termine")
 
 <!-- explicacion -->
 Cada función resuelve una parte pequeña y se puede probar sola. `dia_del_anio` no necesita saber nada de bisiestos: le pregunta a `dias_del_mes` cuántos días tiene cada mes anterior, y esa función le pregunta a `es_bisiesto` solo cuando es febrero. 2024 es bisiesto, por eso el 1 de marzo es el día 61; 1900 no lo es, porque es divisible por 100 y no por 400.
+
+<!-- pasos -->
+1. Escribe la función del año bisiesto y úsala en la que da los días de un mes.
+2. En la tercera, suma los días de los meses anteriores al de la fecha.
+3. Súmale el día.
+4. Para los que faltan, réstale ese número al largo del año, que es 365 o 366.
+
+<!-- ojo -->
+El mes de la fecha no se suma completo: de él solo cuenta el día.

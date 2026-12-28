@@ -102,3 +102,23 @@ p.show()
 
 <!-- explicacion -->
 `geom_bar` hace la cuenta por su cuenta, sobre la tabla original. Si ya tienes una tabla con las cuentas, el que corresponde es `geom_col`, que usa la columna `y` tal como viene.
+
+<!-- pasos -->
+1. Cuenta cuántas filas hay de cada carrera y muéstralo.
+2. Para el gráfico usa la tabla original.
+3. Elige la geometría que cuenta filas, con la carrera en el eje x.
+4. Agrega el título y los nombres de los ejes, y muéstralo.
+
+<!-- ojo -->
+En el archivo hay una fila por estudiante, y no una por carrera.
+
+<!-- pregunta -->
+```quiz
+question: Se inscriben dos personas más de Química. ¿Qué altura tendría su barra?
+options:
+  - "1"
+  - "2"
+  - "3"
+answer: 2
+explain: Había una, y se suman dos.
+```

@@ -187,3 +187,13 @@ public class Main {
 
 <!-- explicacion -->
 `buscar` devuelve una referencia al libro que está en el arreglo, no una copia. Por eso `l.prestado = true` cambia el libro guardado y la orden `estado` lo muestra prestado. `null` es la forma de decir que no hay libro, y la revisión `l == null` va antes que cualquier `l.titulo`.
+
+<!-- pasos -->
+1. Cada libro guarda su código, su título y si está prestado. Al comienzo ninguno lo está.
+2. Lee el código como una palabra y el título como el resto de la línea, sin el espacio de adelante.
+3. Escribe un método que busque un libro por su código y entregue null si no lo encuentra.
+4. Por cada orden busca el libro. Si no existe, avisa.
+5. Si existe, mira si está prestado para saber qué mensaje va, y cambia su estado cuando corresponda.
+
+<!-- ojo -->
+Devolver un libro que no estaba prestado también tiene su mensaje.

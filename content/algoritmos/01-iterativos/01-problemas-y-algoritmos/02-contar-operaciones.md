@@ -44,6 +44,17 @@ Con el arreglo ya ordenado, cada elemento se compara una sola vez con su vecino:
 
 Para n = 8 eso da 28. El mismo algoritmo hace 7 comparaciones o 28 según la entrada: por eso se habla del **mejor caso** y del **peor caso**.
 
+```pip
+idea: "El mejor caso no es «cuando n es chico». Se comparan entradas del mismo tamaño: cuál de ellas da menos trabajo."
+question: Buscas un valor en una lista de 100 elementos, desde el comienzo. ¿Cuál es el mejor caso?
+options:
+  - Que la lista tenga un solo elemento
+  - Que esté en la primera posición
+  - Que no esté
+answer: 1
+explain: "El tamaño no cambia: son 100 elementos, y lo encuentras en el primer intento."
+```
+
 ## La receta de la O grande
 
 Cuando n crece, lo que importa es la forma de la función, no sus detalles. La receta tiene dos pasos:
@@ -92,6 +103,17 @@ for n in [16, 1024]:
 | Un ciclo de n vueltas con uno logarítmico adentro | n log₂ n | O(n log n) |
 
 Cuando n pasa de 16 a 1024 (64 veces más), el ciclo logarítmico pasa de 4 a 10 vueltas y el cuadrático, de 256 a más de un millón.
+
+```pip
+idea: Las vueltas de un ciclo dentro de otro se multiplican. Las de un ciclo después de otro se suman, y manda el mayor.
+question: Un ciclo de n vueltas, y después dos ciclos anidados de n vueltas cada uno. ¿Cuál es su O?
+options:
+  - O(n³)
+  - O(n²)
+  - O(n)
+answer: 1
+explain: Son n + n² vueltas, y el término que más crece es n².
+```
 
 ```quiz
 question: "¿Cuántas vueltas da este ciclo, en notación O? i = 1, y mientras i < n se hace i = i * 3"

@@ -78,3 +78,11 @@ int main(void) {
 
 <!-- explicacion -->
 `cociente` y `resto` existen en `main`; la función solo recibe sus direcciones. Al escribir `*cociente = a / b`, el valor se guarda en la variable de `main`, no en una copia. Por eso, después de la llamada, `main` ya tiene los dos resultados listos para mostrar.
+
+<!-- pasos -->
+1. En la función, guarda el cociente y el resto en las variables apuntadas.
+2. En la función principal, declara una variable para cada resultado y entrega sus direcciones.
+3. Muestra la división completa, en el orden que pide el enunciado.
+
+<!-- ojo -->
+El resto se muestra siempre, también cuando la división es exacta.

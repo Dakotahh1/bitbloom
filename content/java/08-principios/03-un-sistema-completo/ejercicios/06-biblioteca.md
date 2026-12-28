@@ -369,3 +369,25 @@ public class Main {
 
 <!-- explicacion -->
 El préstamo vive en el propio `Libro`, que sabe a quién está prestado, y no en una estructura aparte que habría que mantener sincronizada. Por eso contar los libros de un socio es recorrer los libros, y escribir `prestamos.txt` también. `socio.equals(l.getPrestadoA())` se escribe en ese orden porque `getPrestadoA()` puede ser `null`, y llamar un método sobre `null` detendría el programa.
+
+<!-- pasos -->
+1. El libro guarda sus datos y a quién está prestado. Si no tiene a nadie, está disponible.
+2. La biblioteca los guarda en un mapa ordenado por código.
+3. Un método privado busca un libro, o lanza que no existe.
+4. Otro entrega los libros de un socio. Sirve para mostrarlos y para revisar el límite de dos.
+5. Prestar revisa todo antes de cambiar el libro. Devolver revisa que estuviera prestado.
+6. Al final escribe solo los que siguen prestados.
+
+<!-- ojo -->
+El título y el autor pueden tener espacios, así que la línea se corta solo por el punto y coma.
+
+<!-- pregunta -->
+```quiz
+question: El archivo trae L03, L01 y L02, en ese orden, y ninguno está prestado. ¿Cómo salen en «disponibles»?
+options:
+  - L03, L01, L02
+  - L01, L02, L03
+  - Por orden de título
+answer: 1
+explain: Van en orden de código, sin importar cómo venían en el archivo.
+```

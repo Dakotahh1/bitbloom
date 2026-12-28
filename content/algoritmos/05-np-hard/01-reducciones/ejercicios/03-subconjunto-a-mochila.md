@@ -132,3 +132,13 @@ print("Llamadas a mochila:", llamadas)
 La reducción para decidir es directa: con peso igual a valor, lo más que cabe en capacidad T es T justo cuando algún subconjunto suma T. Para encontrar el subconjunto, la subrutina se usa n veces más: un número se puede quitar si el resto todavía alcanza T. Al final, cada número que queda es indispensable, y eso solo pasa si los que quedan suman exactamente T.
 
 Son n + 1 llamadas a la mochila, así que encontrar cuesta apenas un factor n más que decidir. Y como la suma de subconjuntos es NP-completa, la reducción muestra también que la mochila es al menos igual de difícil.
+
+<!-- pasos -->
+1. Usa cada número como peso y como valor a la vez, con capacidad T.
+2. Si el mejor valor que cabe es justo T, algún subconjunto suma T.
+3. Pregunta primero con todos los números. Si no se alcanza, la respuesta es No.
+4. Si se alcanza, recórrelos en orden y prueba la lista sin cada uno. Si todavía se alcanza, quítalo para siempre.
+5. Suma uno cada vez que usas la mochila.
+
+<!-- ojo -->
+Al quitar un número, los demás se corren un lugar. Revisa que no te saltes ninguno.

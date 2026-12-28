@@ -80,3 +80,13 @@ print(f"Sobrevive: {ronda[0]}")
 
 <!-- explicacion -->
 El resto con el largo actual de la ronda convierte la lista en un círculo: al pasar del último elemento, la cuenta sigue desde el primero. Después de cada `pop`, los que estaban a la derecha del eliminado se corren una posición a la izquierda, así que la persona siguiente ya ocupa `pos` y la cuenta avanza `k - 1` desde ahí. El largo de la lista cambia en cada vuelta, por eso se usa `len(ronda)` y no `n`.
+
+<!-- pasos -->
+1. Arma la lista con las personas en orden y parte en la primera posición.
+2. Avanza k menos un lugares. Si te pasas del final, sigue desde el comienzo.
+3. Saca a esa persona y anótala entre los eliminados.
+4. Repite mientras quede más de una.
+5. Muestra los eliminados en orden y a quien sobrevive.
+
+<!-- ojo -->
+Al sacar a alguien, los que siguen se corren: en esa misma posición ya está la persona siguiente.

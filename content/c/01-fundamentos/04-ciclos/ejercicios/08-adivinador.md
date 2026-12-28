@@ -112,3 +112,24 @@ int main(void) {
 
 <!-- explicacion -->
 Cada respuesta descarta la mitad del rango: si el número es mayor que el intento, nada desde `menor` hasta el intento puede ser la respuesta, así que `menor` salta a `intento + 1`. Por eso nunca hacen falta más de 7 intentos para 100 números. El espacio en `" %c"` hace que `scanf` ignore los espacios y saltos de línea entre respuestas. Esta misma idea es la búsqueda binaria que vas a ver con los arreglos.
+
+<!-- pasos -->
+1. Guarda los dos extremos del rango posible, que al principio son 1 y 100.
+2. En cada vuelta calcula el número del medio, cuéntalo como intento y muéstralo.
+3. Lee la respuesta y mueve uno de los extremos, dejando fuera el número que ya probaste.
+4. Repite mientras la respuesta no sea el signo igual.
+5. Muestra en qué intento lo encontró.
+
+<!-- ojo -->
+El número que falló ya no puede ser: el extremo nuevo queda justo después o justo antes de él.
+
+<!-- pregunta -->
+```quiz
+question: El primer intento es 50 y la respuesta es >. ¿Cuál es el segundo?
+options:
+  - "75"
+  - "76"
+  - "51"
+answer: 0
+explain: Ahora el rango va de 51 a 100. La mitad de 151, con división entera, es 75.
+```

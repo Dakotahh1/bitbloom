@@ -36,6 +36,17 @@ El invariante del ciclo externo es: **al comienzo de la vuelta de p, los múltip
 
 Ese mismo argumento explica dos detalles: se puede empezar a tachar en p · p, porque los múltiplos menores tienen un factor primo más chico, y el ciclo externo puede parar en √n. La criba es O(n log log n), casi lineal.
 
+```pip
+idea: "La criba no pregunta si cada número es primo. Lo mira al revés: tacha los que seguro no lo son."
+question: ¿Con qué primos basta tachar para encontrar todos los primos hasta 30?
+options:
+  - "2, 3 y 5"
+  - "2, 3, 5 y 7"
+  - Todos los primos hasta 30
+answer: 0
+explain: "7 · 7 es 49 y ya pasa de 30. Todo compuesto hasta 30 tiene un factor 2, 3 o 5."
+```
+
 ## La partición
 
 Partition reordena una parte de la lista, `a[lo..hi]`, alrededor de un **pivote**: deja a la izquierda los elementos menores o iguales que él, después el pivote y a la derecha los mayores. Esta versión, la de Lomuto, usa como pivote el último elemento:
@@ -72,6 +83,10 @@ Al comienzo de cada vuelta de j, la lista tiene cuatro zonas:
 - **Inicialización:** con i = lo − 1 y j = lo, las dos primeras zonas están vacías.
 - **Mantención:** si `a[j]` es mayor que el pivote, basta avanzar j: la segunda zona crece. Si es menor o igual, se intercambia con el primer elemento de la zona de mayores y se avanza i: la primera zona crece y la segunda se corre un lugar.
 - **Terminación:** con j = hi no quedan elementos sin revisar. El último intercambio pone el pivote entre las dos zonas, en la posición i + 1, que es su lugar definitivo en la lista ordenada.
+
+```pip
+idea: "Con las zonas bien definidas, cada vuelta responde una sola pregunta: a qué zona va el elemento que toca revisar."
+```
 
 Partition recorre la parte una vez: es Θ(n). En el próximo módulo vas a ver cómo Quicksort la usa para ordenar.
 

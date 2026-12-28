@@ -276,3 +276,12 @@ int main(void) {
 Las tres operaciones empiezan igual: `posicion` encuentra en pocas comparaciones dónde está `x` o dónde debería estar. Que la casilla tenga justo `x` responde si está; si no está, esa misma posición es donde se inserta para mantener el orden.
 
 Buscar cuesta unas 20 comparaciones aunque haya un millón de datos, pero agregar y quitar todavía corren los datos mayores. En el segundo módulo vas a ver árboles que mantienen el orden y además insertan y eliminan sin correr nada.
+
+<!-- pasos -->
+1. Para la posición, parte el tramo por la mitad: si el del medio es menor, sigue a la derecha. Si no, sigue a la izquierda, sin descartarlo.
+2. Un dato está en el conjunto si en esa posición hay algo, y es justo ese dato.
+3. Para agregar, si ya está, termina. Si no, asegura el espacio, corre los mayores a la derecha y escríbelo.
+4. Para quitar, si no está, termina. Si está, corre los que siguen a la izquierda.
+
+<!-- ojo -->
+Si el dato es mayor que todos, su posición es igual al tamaño, y ahí no hay nada que leer.

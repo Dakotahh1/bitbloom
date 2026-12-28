@@ -1,0 +1,150 @@
+- question: ¿Qué es un invariante?
+  also:
+    - invariante de ciclo
+    - para qué sirve un invariante
+    - ejemplo de un invariante
+  lesson: invariantes-de-ciclo#que-es-un-invariante
+  answer: |
+    Es una afirmación sobre las variables que es verdadera **al comienzo de cada vuelta** de un ciclo. Sirve para demostrar que el algoritmo es correcto con cualquier entrada, y no solo con las que probaste.
+
+    Si un ciclo busca el mayor de una lista, un invariante es: `mayor` es el más grande de los que ya se revisaron.
+- question: ¿Cómo se demuestra que un algoritmo es correcto?
+  also:
+    - demostrar que mi algoritmo funciona
+    - inicialización, mantención y terminación
+    - los tres pasos de una demostración
+    - demostrar con un invariante
+  lesson: invariantes-de-ciclo#que-es-un-invariante
+  answer: |
+    Con un invariante y tres pasos:
+
+    - **Inicialización:** es verdadero antes de la primera vuelta.
+    - **Mantención:** si es verdadero al comenzar una vuelta, sigue siéndolo al comenzar la siguiente.
+    - **Terminación:** cuando el ciclo termina, el invariante dice que el resultado es el correcto.
+
+    También hay que mostrar que el ciclo termina.
+- question: ¿Cómo encuentro el invariante de un ciclo?
+  also:
+    - no sé qué invariante escribir
+    - escribir un buen invariante
+  lesson: invariantes-de-ciclo#como-encontrar-un-invariante
+  answer: |
+    Describe lo que ya se hizo: qué cumplen los datos que el ciclo revisó, según sus variables. Ejecutar dos o tres vueltas a mano ayuda a verlo.
+
+    Después revisa el final: junto con la condición de salida, el invariante tiene que decir que el resultado es correcto. Si no lo dice, es demasiado débil.
+- question: ¿Qué significa a[0..i-1]?
+  also:
+    - la parte de la lista hasta i - 1
+    - qué significan los dos puntos en a[lo..hi]
+  lesson: invariantes-de-ciclo#ejemplo-busqueda-lineal
+  answer: |
+    Es la parte de la lista que va desde la posición 0 hasta la i - 1, con las dos incluidas. En Python se escribe `a[:i]`, porque un corte no incluye el final.
+
+    Si i vale 0, es una parte vacía.
+- question: ¿Cómo sé que un ciclo termina?
+  also:
+    - mi while no termina
+    - ciclo infinito
+    - mi ciclo es infinito
+    - demostrar que un ciclo termina
+  lesson: invariantes-de-ciclo#como-encontrar-un-invariante
+  answer: |
+    Busca una cantidad que baje en cada vuelta y que no pueda bajar para siempre, como los elementos que faltan por revisar. Si existe, el ciclo termina.
+
+    Si tu programa se queda dando vueltas, hay una vuelta en que esa cantidad no cambió. Muestra las variables en cada una y la vas a encontrar.
+- question: ¿Qué es la búsqueda binaria?
+  also:
+    - cómo funciona la búsqueda binaria
+    - buscar en una lista ordenada
+    - descartar la mitad en cada paso
+  lesson: busqueda-binaria
+  answer: |
+    Es buscar en una lista **ordenada** mirando el elemento del medio. Si es menor que el buscado, se descarta la mitad izquierda, y si es mayor, la derecha. Se repite con lo que queda.
+
+    Como cada paso descarta la mitad, con un millón de elementos bastan unas 20 comparaciones.
+- question: ¿Por qué mi búsqueda binaria no termina?
+  also:
+    - la búsqueda binaria queda en un ciclo infinito
+    - lo = medio
+    - por qué va medio + 1 y medio - 1
+  lesson: busqueda-binaria#la-version-con-intervalo-cerrado
+  answer: |
+    Porque en alguna vuelta el intervalo no se achica. Pasa si escribes `lo = medio` cuando `lo` y `hi` son vecinos: el medio vuelve a ser `lo`, y nada cambia.
+
+    Al medio ya lo miraste, así que cada actualización tiene que dejarlo afuera.
+- question: ¿Por qué mi búsqueda binaria no encuentra un valor que sí está?
+  also:
+    - la búsqueda binaria falla con el último elemento
+    - la búsqueda se salta un elemento
+  lesson: busqueda-binaria#la-version-con-intervalo-cerrado
+  answer: |
+    Casi siempre porque mezcla dos versiones. Decide si `hi` está incluido en el intervalo, y revisa con esa idea el valor con que parte, la condición del ciclo y las dos actualizaciones.
+
+    La lección muestra una versión de cada tipo: compáralas con la tuya. Revisa también que la lista esté ordenada.
+- question: ¿Por qué la búsqueda binaria es O(log n)?
+  also:
+    - cuántas vueltas da la búsqueda binaria
+    - cuánto tarda la búsqueda binaria
+  lesson: busqueda-binaria#cuanto-tarda
+  answer: |
+    Porque cada vuelta deja a lo más la mitad: n, n/2, n/4, y así hasta llegar a 1. Eso ocurre cerca de log₂ n veces: 10 con mil elementos y 20 con un millón.
+
+    En el mejor caso es Ω(1), porque el primer medio ya es el buscado.
+- question: ¿Cómo encuentro la primera posición que cumple algo?
+  also:
+    - el primer elemento mayor o igual que x
+    - búsqueda binaria con repetidos
+    - contar cuántos son menores que x
+  lesson: busqueda-binaria#la-primera-posicion-que-cumple-algo
+  answer: |
+    Con una búsqueda binaria que no se detiene al encontrar el valor, sino que sigue achicando hasta que queda una sola posición. Si el medio cumple, podría ser la respuesta, y se conserva. Si no cumple, se descarta junto con todo lo anterior.
+
+    La posición que entrega es también la cantidad de elementos menores que x.
+- question: ¿La lista tiene que estar ordenada para buscar?
+  also:
+    - búsqueda binaria en una lista desordenada
+    - buscar en una lista sin ordenar
+  lesson: busqueda-binaria
+  answer: |
+    Para la búsqueda binaria, sí. Descarta una mitad porque sabe que ahí todos son menores, o todos mayores. En una lista desordenada eso no es cierto, y puede decir que un valor no está cuando sí está.
+
+    Si vas a buscar una sola vez, revisarla completa cuesta menos que ordenarla.
+- question: ¿Qué es la criba de Eratóstenes?
+  also:
+    - encontrar todos los números primos
+    - cómo funciona la criba
+    - tachar los múltiplos
+  lesson: criba-y-particion#la-criba-de-eratostenes
+  answer: |
+    Es una forma de encontrar todos los primos hasta n. Se parte con todos marcados, y por cada primo se tachan sus múltiplos. Los que quedan marcados al final son los primos.
+
+    Es mucho más rápida que probar divisores con cada número: cuesta casi lo mismo que recorrer la lista una vez.
+- question: ¿Por qué la criba llega solo hasta la raíz de n?
+  also:
+    - while p * p <= n
+    - por qué se empieza a tachar en p * p
+  lesson: criba-y-particion#la-criba-de-eratostenes
+  answer: |
+    Porque todo número compuesto hasta n tiene un factor primo que no pasa de √n, así que ese factor ya lo tachó.
+
+    Por lo mismo se empieza a tachar en `p * p`: a los múltiplos más chicos, como 2p o 3p, ya los tachó un primo menor.
+- question: ¿Qué es la partición de Lomuto?
+  also:
+    - qué es el pivote
+    - menores a la izquierda y mayores a la derecha
+    - qué hace partition
+  lesson: criba-y-particion#la-particion
+  answer: |
+    Elige un elemento, el **pivote**, y reordena la lista para que los menores o iguales queden a su izquierda y los mayores a su derecha. El pivote queda en su lugar definitivo, aunque los dos lados sigan desordenados.
+
+    Recorre la lista una sola vez, así que es Θ(n). Quicksort la usa para ordenar.
+- question: ¿Qué indica i en la partición?
+  also:
+    - por qué i parte en lo - 1
+    - las cuatro zonas de la partición
+    - el intercambio final del pivote
+  lesson: criba-y-particion#la-particion
+  answer: |
+    Es la última posición de la zona de los menores o iguales. Parte en `lo - 1` porque al comienzo esa zona está vacía.
+
+    Cuando aparece uno menor o igual que el pivote, `i` avanza y se intercambian. Al final el pivote va a la posición `i + 1`, justo entre las dos zonas.

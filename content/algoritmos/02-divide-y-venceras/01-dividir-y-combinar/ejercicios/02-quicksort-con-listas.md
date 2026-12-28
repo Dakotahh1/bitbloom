@@ -122,3 +122,13 @@ print("Ordenada:", *quicksort(a, 0))
 La traza muestra el árbol de llamadas: cada línea es un nodo, y las líneas con un nivel más de sangría que aparecen debajo son sus hijos. Con la lista al revés el árbol degenera en una cadena: cada pivote deja todos los demás en un solo grupo y la profundidad llega a n − 1. Ese es el peor caso de Quicksort, O(n²).
 
 Con muchos repetidos pasa algo parecido, porque los iguales al pivote siempre van al grupo de mayores. La partición en tres zonas del módulo anterior resuelve justamente eso: los iguales quedan en el centro y no vuelven a procesarse.
+
+<!-- pasos -->
+1. Si la lista tiene 0 o 1 elementos, devuélvela sin mostrar nada.
+2. Toma el primero como pivote y reparte el resto en menores y mayores.
+3. Muestra la línea, con dos espacios por cada nivel.
+4. Ordena los menores y después los mayores, los dos con un nivel más.
+5. Devuelve los menores ordenados, el pivote y los mayores ordenados.
+
+<!-- ojo -->
+Los que son iguales al pivote van con los mayores.

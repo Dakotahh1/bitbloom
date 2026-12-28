@@ -43,6 +43,16 @@ T(n) = 2T(n/3) + T(n − 1) + n²
 
 describe un algoritmo que hace dos llamadas con un tercio de los datos, una llamada con un dato menos, y además un trabajo cuadrático propio.
 
+```pip
+idea: Escribe un término por cada llamada que de verdad se ejecuta. Si la función elige entre dos, cuenta solo una.
+question: "Una función tiene dos llamadas con la mitad: una en el `if` y otra en el `else`. ¿Cuántas cuenta su recurrencia?"
+options:
+  - Una
+  - Dos
+answer: 0
+explain: En cada ejecución ocurre solo una. Es lo que pasa en la búsqueda binaria.
+```
+
 ## Verla en el código
 
 Este algoritmo cuenta cuántos elementos de una lista son pares, partiéndola en mitades. Para escribir su recurrencia no hace falta ejecutarlo, sino mirar su estructura:
@@ -62,6 +72,10 @@ print(pares([3, 8, 6, 1, 4, 7, 2], 0, 6))
 ```
 
 Dos llamadas con la mitad y trabajo constante en cada una: T(n) = 2T(n/2) + Θ(1). Fíjate en que si la función recibiera sublistas copiadas con `a[:medio]` en vez de índices, la copia costaría Θ(n) y la recurrencia sería otra. Dividir no siempre es gratis.
+
+```pip
+idea: "Una línea corta puede esconder un ciclo: `sum`, `max`, `in` y los cortes de una lista recorren sus elementos."
+```
 
 ```quiz
 question: "Un algoritmo parte la entrada en cuatro cuartos, hace una llamada recursiva con tres de ellos y después recorre la entrada completa. ¿Cuál es su recurrencia?"

@@ -1,0 +1,122 @@
+- question: ¿Puedo poner un if dentro de otro?
+  also:
+    - if anidado
+    - revisar algo después de otra condición
+    - una decisión dentro de otra
+  lesson: if-elif-else#decisiones-dentro-de-decisiones
+  answer: |
+    Sí. El de adentro se revisa solo si se cumplió el de afuera, y lleva cuatro espacios más. Si las dos condiciones tienen que cumplirse y no hay nada más que decidir, un solo `if` con `and` se lee mejor.
+- question: ¿Cómo elijo el mayor de tres números?
+  also:
+    - comparar tres números
+    - saber cuál es el más grande
+    - mayor entre a, b y c
+  lesson: if-elif-else#comparaciones
+  answer: |
+    Guarda el primero como el mayor y cámbialo si otro lo supera:
+
+    ```python
+    mayor = a
+    if b > mayor:
+        mayor = b
+    if c > mayor:
+        mayor = c
+    ```
+
+    También existe `max(a, b, c)`, que lo entrega directo.
+- question: ¿Cómo funciona un if?
+  also:
+    - para qué sirve if y else
+    - hacer algo solo si se cumple una condición
+    - elegir entre dos caminos
+    - qué es una condición
+  lesson: if-elif-else
+  answer: |
+    Revisa una condición. Si se cumple, ejecuta las líneas que van corridas debajo. Si no, las salta o entra al `else`:
+
+    ```python
+    if nota >= 4.0:
+        print("Aprobado")
+    else:
+        print("Reprobado")
+    ```
+
+    No olvides los dos puntos.
+- question: ¿Cuándo uso elif y cuándo otro if?
+  also:
+    - diferencia entre elif e if
+    - se ejecutan dos caminos a la vez
+    - elegir entre más de dos opciones
+  lesson: if-elif-else#mas-de-dos-caminos-con-elif
+  answer: |
+    Con `elif` se ejecuta un solo camino: el primero que se cumple. Varios `if` seguidos se revisan todos, y puede ejecutarse más de uno. Usa `elif` cuando las opciones se excluyen entre sí.
+- question: ¿Cuál es la diferencia entre = y ==?
+  also:
+    - asignar o comparar
+    - un solo igual dentro del if
+    - preguntar si dos valores son iguales
+  lesson: if-elif-else#comparaciones
+  answer: |
+    `=` guarda un valor y `==` pregunta si dos valores son iguales. En un `if` va `==`. Con un solo igual, Python marca un `SyntaxError`.
+- question: ¿Para qué son los espacios al comienzo de la línea?
+  also:
+    - qué es la indentación
+    - expected an indented block
+    - cuántos espacios lleva un bloque
+    - por qué hay que dejar espacios
+  lesson: if-elif-else#la-indentacion-es-parte-del-codigo
+  answer: |
+    Son la sangría, o indentación, y dicen qué líneas pertenecen al `if`. Se usan cuatro espacios. Las líneas de un mismo bloque llevan la misma cantidad, y la primera que vuelve al margen ya está fuera.
+- question: ¿Cuándo uso and y cuándo or?
+  also:
+    - dos condiciones a la vez
+    - que se cumpla al menos una
+    - combinar condiciones
+  lesson: and-or-not
+  answer: |
+    `and` pide que se cumplan las dos condiciones y `or`, que se cumpla al menos una. Cada lado tiene que ser una condición completa: `x < 0 or x > 10`, no `x < 0 or > 10`.
+- question: ¿Cómo reviso que un número esté entre dos valores?
+  also:
+    - rango de valores
+    - comparaciones encadenadas
+    - está dentro de un intervalo
+  lesson: and-or-not#comparaciones-encadenadas
+  answer: |
+    Python deja escribirlo como en matemáticas: `if 1 <= x <= 10:`. Es lo mismo que `x >= 1 and x <= 10`.
+- question: ¿Cómo comparo con varias opciones a la vez?
+  also:
+    - para qué sirve in
+    - la respuesta puede ser si o SI
+    - ver si un valor está en un grupo
+  lesson: and-or-not#revisar-si-algo-esta-en-un-grupo
+  answer: |
+    Con `in`, que revisa si un valor está en un grupo:
+
+    ```python
+    if dia in ("sábado", "domingo"):
+        print("Fin de semana")
+    ```
+
+    Escribir `dia == "sábado" or "domingo"` no sirve: esa condición siempre es verdadera.
+- question: ¿Qué hace not?
+  also:
+    - negar una condición
+    - lo contrario de una condición
+    - preguntar si es distinto
+  lesson: and-or-not
+  answer: |
+    Da vuelta una condición: `not (x > 5)` es lo mismo que `x <= 5`. Para preguntar si dos valores son distintos basta con `!=`.
+- question: ¿Qué es un bool?
+  also:
+    - True y False
+    - guardar una condición en una variable
+    - variable verdadera o falsa
+  lesson: and-or-not#variables-booleanas
+  answer: |
+    Un valor que solo puede ser `True` o `False`. Es lo que da una comparación, y se puede guardar para usarlo después:
+
+    ```python
+    es_mayor = edad >= 18
+    if es_mayor:
+        print("Puede pasar")
+    ```

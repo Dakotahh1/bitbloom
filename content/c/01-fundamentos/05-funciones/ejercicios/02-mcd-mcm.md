@@ -95,3 +95,12 @@ int main(void) {
 
 <!-- explicacion -->
 Euclides es mucho más rápido que probar todos los divisores. Como los parámetros son copias, se pueden modificar dentro de `mcd` sin afectar las variables de `main`. Y `mcm` reutiliza `mcd` en vez de repetir la lógica: esa es la gracia de separar en funciones.
+
+<!-- pasos -->
+1. Para el MCD, repite mientras el segundo número no sea cero.
+2. En cada vuelta calcula el resto. Después, el segundo pasa a ser el primero y el resto pasa a ser el segundo.
+3. Cuando el segundo llega a cero, el primero es la respuesta.
+4. Para el MCM, divide uno de los números originales por el MCD y multiplícalo por el otro.
+
+<!-- ojo -->
+Sigue el ejemplo del enunciado: cada pareja nueva es el segundo número y el resto, hasta que el resto sea cero.

@@ -85,3 +85,23 @@ print(concurso.sort_values("escalado", ascending=False))
 
 <!-- explicacion -->
 El mejor puntaje queda en 1 y el peor en 0, y el resto se reparte en proporción. Si todos los puntajes fueran iguales, el máximo menos el mínimo daría 0 y la división no tendría sentido; por eso el enunciado lo descarta.
+
+<!-- pasos -->
+1. Toma la columna del puntaje, y busca su menor y su mayor.
+2. Réstale el menor a todos y divide por la distancia entre los dos.
+3. Redondea y guarda la columna nueva.
+4. Muestra la tabla ordenada de mayor a menor.
+
+<!-- ojo -->
+El puntaje original también se muestra.
+
+<!-- pregunta -->
+```quiz
+question: El menor es 50 y el mayor, 90. ¿En cuánto queda un 70?
+options:
+  - "0.70"
+  - "0.50"
+  - "0.78"
+answer: 1
+explain: Está justo en la mitad entre los dos.
+```

@@ -102,3 +102,12 @@ int main(void) {
 
 <!-- explicacion -->
 Las dos funciones paran en el mismo caso base: un número de una sola cifra. `suma_digitos` separa el último dígito con `% 10` y le pide el resto del trabajo a una llamada con `n / 10`, que tiene un dígito menos. `raiz_digital` no suma nada por su cuenta: delega en `suma_digitos` y se llama de nuevo con un número más chico, hasta llegar a una cifra.
+
+<!-- pasos -->
+1. Para sumar los dígitos, si queda uno solo, esa es la respuesta.
+2. Si hay más, suma el último dígito con la suma de los que quedan.
+3. Para la raíz digital, si el número tiene una sola cifra, ya está lista.
+4. Si no, vuelve a pedir la raíz digital, pero de la suma de sus dígitos.
+
+<!-- ojo -->
+La suma se hace una sola vez; la raíz digital sigue hasta que quede una sola cifra.

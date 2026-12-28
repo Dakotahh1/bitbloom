@@ -116,3 +116,12 @@ int main(void) {
 
 <!-- explicacion -->
 `registrar` cambia dos variables de `main` a la vez, algo que no se puede hacer con un solo `return`. El ciclo tiene dos formas de terminar: la condición `vidas > 0` lo corta cuando el personaje pierde, y el `break` cuando llega la `F`. Por eso, al salir, hay que mirar las vidas para saber cuál de las dos ocurrió.
+
+<!-- pasos -->
+1. En la función, según la letra del evento, cambia los puntos o las vidas apuntadas.
+2. En la función principal, parte con 0 puntos y 3 vidas.
+3. Repite mientras queden vidas: lee un evento, termina si es el de cierre y, si no, regístralo.
+4. Al salir del ciclo, revisa por qué terminó y muestra lo que corresponde.
+
+<!-- ojo -->
+Cuando se acaban las vidas, los eventos que quedan ya no cuentan.

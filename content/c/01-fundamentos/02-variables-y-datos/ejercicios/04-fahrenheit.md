@@ -68,3 +68,12 @@ int main(void) {
 
 <!-- explicacion -->
 La fórmula multiplica por 9/5 y suma 32. Como `celsius` es `double`, `celsius * 9` ya tiene decimales y la división por 5 no pierde nada. Si escribieras `9 / 5 * celsius`, la división entre los enteros 9 y 5 daría 1 y el resultado sería incorrecto.
+
+<!-- pasos -->
+1. Lee la temperatura en una variable que guarde decimales.
+2. Para convertirla, multiplica los grados Celsius por nueve quintos y súmale 32.
+3. Cuida esa fracción: entre dos enteros, la división pierde los decimales.
+4. Muestra las dos temperaturas con un decimal.
+
+<!-- ojo -->
+En la salida van las dos temperaturas, la que leíste y la convertida, cada una con un decimal.

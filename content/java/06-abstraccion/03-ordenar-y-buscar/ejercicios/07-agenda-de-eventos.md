@@ -140,3 +140,24 @@ public class Main {
 
 <!-- explicacion -->
 Como texto, `"02/04/2026"` iría antes que `"28/12/2025"`, porque compara carácter por carácter desde el día. Por eso la fecha se guarda también en números y se compara desde el año. La hora sí se puede comparar como texto, porque `hh:mm` siempre tiene dos cifras y va de lo más grande a lo más chico. Agrupar es fácil una vez ordenado: los eventos de un mismo día quedan juntos.
+
+<!-- pasos -->
+1. El evento guarda la fecha como vino y, aparte, su día, mes y año como números.
+2. Al comparar decide el año, después el mes, después el día y al final la hora.
+3. Lee todos y ordénalos.
+4. Recórrelos recordando la última fecha que mostraste.
+5. Si la fecha cambió, muéstrala. Después van la hora y el nombre, con dos espacios adelante.
+
+<!-- ojo -->
+La hora siempre trae dos cifras, así que se puede comparar como texto. La fecha, no.
+
+<!-- pregunta -->
+```quiz
+question: ¿Qué va primero, el 10/01/2026 o el 28/12/2025?
+options:
+  - El 10/01/2026, porque 10 es menor que 28
+  - El 28/12/2025
+  - El que se leyó primero
+answer: 1
+explain: Decide el año, y 2025 es antes.
+```

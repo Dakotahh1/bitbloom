@@ -209,3 +209,13 @@ public class Main {
 
 <!-- explicacion -->
 El diagrama da los nombres, los tipos y la visibilidad; el enunciado, el comportamiento. En `presionar`, la condición `!encendida && carga > 0` cubre los tres casos: si estaba encendida queda apagada, y si estaba apagada enciende solo con carga. Un método que entrega un `boolean` se suele llamar `is` en vez de `get`, y por eso el diagrama dice `isEncendida`.
+
+<!-- pasos -->
+1. Copia el diagrama: los atributos, el constructor y la primera línea de cada método.
+2. Al presionar cambia de estado, pero sin carga no puede quedar encendida.
+3. Al usarla apagada, alumbra cero minutos.
+4. Encendida, alumbra los minutos pedidos o los que alcance la carga, lo que sea menor, y gasta eso.
+5. Si la carga llegó a cero, se apaga.
+
+<!-- ojo -->
+Recargar no la enciende: queda como estaba.

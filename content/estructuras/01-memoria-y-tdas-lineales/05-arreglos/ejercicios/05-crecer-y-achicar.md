@@ -236,3 +236,12 @@ int main(void) {
 Después de achicar a la mitad, el arreglo queda lleno hasta la mitad: si `tamano` era un cuarto de la capacidad vieja, es la mitad de la nueva. Desde ahí hacen falta muchos `agregar` para volver a crecer y muchos `sacar` para volver a achicar, así que las copias caras siguen siendo escasas.
 
 Con la regla de la mitad, el segundo ejemplo cambiaría de capacidad en casi cada comando: cada `SACAR` dejaría 2 datos en capacidad 4 y achicaría a 2, y el `AGREGAR` siguiente volvería a crecer a 4, copiando todo cada vez. Con la regla del cuarto, la capacidad se queda en 4.
+
+<!-- pasos -->
+1. Al agregar, si el tamaño llegó a la capacidad, pide el doble. Después escribe y suma uno.
+2. Al sacar, si no hay datos, avisa y termina.
+3. Si hay, resta uno al tamaño y toma el dato que quedó afuera.
+4. Recién ahí decide si hay que reducir la capacidad.
+
+<!-- ojo -->
+Para achicar se cuentan los datos que quedan después de sacar, y no los que había.

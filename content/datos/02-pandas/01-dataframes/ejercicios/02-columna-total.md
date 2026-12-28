@@ -96,3 +96,23 @@ print("Venta total:", ventas["total"].sum())
 
 <!-- explicacion -->
 La multiplicación de dos columnas se hace fila por fila, como con los arreglos de NumPy. La comprobación compara las palabras y los números de la salida, así que no importa si tu tabla queda alineada con otros espacios.
+
+<!-- pasos -->
+1. Multiplica la columna de unidades por la del precio, completas.
+2. Guarda el resultado en la tabla como una columna nueva, con el nombre que se pide.
+3. Muestra solo dos columnas, con una lista de nombres.
+4. Suma la columna nueva para tener la venta total.
+
+<!-- ojo -->
+Se muestran solo el producto y el total, aunque la tabla tenga más columnas.
+
+<!-- pregunta -->
+```quiz
+question: Si el pan de la primera fila costara $1000, ¿cuánto sería su total?
+options:
+  - "1012"
+  - "12000"
+  - "14400"
+answer: 1
+explain: Son 12 unidades por $1000.
+```

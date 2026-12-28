@@ -1,0 +1,187 @@
+- question: ¿Qué es la búsqueda local?
+  also:
+    - cómo funciona la búsqueda local
+    - mejorar una solución con cambios pequeños
+  lesson: moverse-entre-soluciones
+  answer: |
+    Es partir de una solución completa y mejorarla de a poco. En cada paso se mira qué pasa con cada cambio pequeño, y se hace uno que mejore. Cuando ninguno mejora, se detiene.
+
+    Un voraz construye desde cero y no revisa nada. La búsqueda local corrige algo que ya está armado, y por eso muchas veces parte de lo que entregó un voraz.
+- question: ¿Qué es un vecindario?
+  also:
+    - vecinos de una solución
+    - qué es un movimiento en la búsqueda local
+  lesson: moverse-entre-soluciones#los-tres-ingredientes
+  answer: |
+    Un **movimiento** es un cambio pequeño, como invertir un tramo del recorrido o cambiar una reina de fila. Los **vecinos** de una solución son las que se obtienen con un solo movimiento, y todas juntas son su **vecindario**.
+
+    Tú decides qué movimientos se permiten. Con más, hay más vecinos y cada paso cuesta más.
+- question: ¿Qué es la función objetivo?
+  also:
+    - el número que se quiere mejorar
+    - qué se minimiza en la búsqueda local
+  lesson: moverse-entre-soluciones#los-tres-ingredientes
+  answer: |
+    Es el número que dice qué tan buena es una solución: el largo del recorrido, la cantidad de conflictos, el makespan. La búsqueda la usa para comparar una solución con sus vecinos.
+
+    Según el problema, se quiere que sea lo más chica o lo más grande posible.
+- question: ¿Qué es una función objetivo fina?
+  also:
+    - función objetivo gruesa
+    - todos los vecinos valen lo mismo y la búsqueda no avanza
+    - suma de los cuadrados de las cargas
+  lesson: primera-y-mejor-mejora#disenar-la-funcion-objetivo
+  answer: |
+    Es una que cambia un poco con casi cualquier movimiento, y así muestra hacia dónde avanzar. La cantidad de cajas es **gruesa**: casi siempre queda igual, y la búsqueda se detiene pronto.
+
+    La suma de los cuadrados de las cargas sí cambia. Crece cuando unas cajas se llenan y otras se vacían, que es justo lo que hace falta para eliminar una.
+- question: ¿Qué es 2-opt?
+  also:
+    - mejorar un recorrido del vendedor viajero
+    - quitar dos arcos y reconectar
+  lesson: moverse-entre-soluciones#2-opt-para-el-vendedor-viajero
+  answer: |
+    Es un movimiento para mejorar recorridos. Quita dos arcos, con lo que quedan dos trozos, y los vuelve a unir de la otra forma posible.
+
+    Muchas veces deshace un cruce: dos caminos que se cruzan casi siempre miden más que los mismos sin cruzarse.
+- question: ¿Por qué 2-opt invierte un tramo?
+  also:
+    - reversed(recorrido[i + 1:j + 1])
+    - recorrer un trozo al revés
+  lesson: moverse-entre-soluciones#2-opt-para-el-vendedor-viajero
+  answer: |
+    Porque al cambiar los arcos (a, b) y (c, d) por (a, c) y (b, d), el trozo que iba de b a c ahora se recorre de c a b. En la lista, eso es dar vuelta esa parte.
+
+    Los arcos de adentro son los mismos y miden lo mismo en los dos sentidos. Por eso solo cambian cuatro distancias.
+- question: ¿Cómo calculo el cambio sin sumar todo de nuevo?
+  also:
+    - evaluación incremental
+    - calcular solo lo que cambia
+    - recalcular desde cero es muy lento
+  lesson: primera-y-mejor-mejora#evaluar-solo-lo-que-cambia
+  answer: |
+    Suma lo que aparece con el movimiento y resta lo que desaparece. Lo demás queda igual.
+
+    En las reinas, lleva la cuenta de cuántas hay en cada fila y en cada diagonal: con eso, el cambio sale en O(1). En 2-opt, basta con las cuatro distancias de los arcos que cambian.
+- question: ¿Qué es un óptimo local?
+  also:
+    - diferencia entre óptimo local y óptimo global
+    - la búsqueda se queda pegada en una solución mala
+  lesson: moverse-entre-soluciones#optimos-locales
+  answer: |
+    Es una solución que no tiene ningún vecino mejor. La búsqueda se detiene ahí, aunque más lejos haya otras mejores. La mejor de todas es el **óptimo global**.
+
+    Depende de los movimientos: con otros más grandes, la misma solución puede tener un vecino mejor.
+- question: ¿La búsqueda local siempre termina?
+  also:
+    - mi búsqueda local no termina nunca
+    - el programa da vueltas entre las mismas soluciones
+  lesson: moverse-entre-soluciones#optimos-locales
+  answer: |
+    Sí, si cada movimiento mejora de verdad y las soluciones son una cantidad finita. Como siempre mejora, nunca vuelve a una anterior.
+
+    Si tu programa no termina, revisa la comparación: con `<=` en vez de `<`, acepta cambios que dejan todo igual y puede ir y volver entre dos soluciones.
+- question: ¿Qué diferencia hay entre primera mejora y mejor mejora?
+  also:
+    - moverse al primer vecino que mejora
+    - revisar todo el vecindario antes de moverse
+  lesson: primera-y-mejor-mejora#primera-mejora-y-mejor-mejora
+  answer: |
+    La **mejor mejora** revisa todos los vecinos y elige el mejor. Cada paso es caro, pero avanza mucho. La **primera mejora** toma el primero que mejora: cada paso es barato, pero hacen falta más.
+
+    Ninguna gana siempre, y pueden terminar en óptimos locales distintos. Con muchos vecinos, la primera suele ser más rápida.
+- question: ¿Cómo sé si dos reinas se atacan?
+  also:
+    - reinas en la misma diagonal
+    - problema de las n reinas
+    - abs(filas[a] - filas[b]) == b - a
+  lesson: primera-y-mejor-mejora#las-reinas-como-busqueda-local
+  answer: |
+    Con una reina por columna solo quedan dos formas. Comparten la **fila** si sus números de fila son iguales. Comparten una **diagonal** si la distancia entre sus filas es igual a la distancia entre sus columnas.
+
+    Las de una diagonal que baja tienen el mismo valor de fila menos columna, y las de una que sube, el mismo de fila más columna.
+- question: ¿Desde qué solución parte la búsqueda local?
+  also:
+    - solución inicial
+    - partir de una solución al azar o de una voraz
+  lesson: primera-y-mejor-mejora#desde-donde-partir
+  answer: |
+    Puede partir de cualquiera. La de un algoritmo **voraz** ya es razonable, y suele llegar antes a un buen resultado. Una **al azar** permite repetir la búsqueda desde muchos puntos distintos.
+
+    Lo común es empezar con la voraz y, si sobra tiempo, probar también con varias al azar.
+- question: ¿Qué es una metaheurística?
+  also:
+    - salir de un óptimo local
+    - escapar de un óptimo local
+    - intensificar y diversificar
+  lesson: escapar-de-optimos-locales
+  answer: |
+    Es una estrategia para seguir buscando después de caer en un óptimo local: reiniciar, perturbar la solución, aceptar a veces una peor o prohibir volver atrás.
+
+    Todas equilibran dos cosas: **intensificar**, que es mejorar lo que ya tienes, y **diversificar**, que es explorar zonas nuevas.
+- question: ¿Para qué sirve reiniciar la búsqueda?
+  also:
+    - repetir la búsqueda desde muchas soluciones al azar
+    - cuántos intentos hacen falta
+  lesson: escapar-de-optimos-locales#reiniciar
+  answer: |
+    Para no depender de un solo punto de partida. Cada intento puede terminar en un óptimo local distinto, y al final te quedas con el mejor.
+
+    Si cada uno tiene una probabilidad p de encontrar una solución, hacen falta en promedio 1/p. Con un 10 % son unos 10.
+- question: ¿Qué es la búsqueda local iterada?
+  also:
+    - perturbar una solución
+    - partir de nuevo sin perder lo avanzado
+  lesson: escapar-de-optimos-locales#busqueda-local-iterada
+  answer: |
+    Es repetir la búsqueda sin partir de cero. Desde el óptimo local haces un cambio más grande que un movimiento, la **perturbación**, y buscas otra vez desde ahí.
+
+    Si lo nuevo es mejor, sigues con eso. Si no, vuelves al anterior y pruebas otra perturbación.
+- question: ¿Qué es el recocido simulado?
+  also:
+    - simulated annealing
+    - aceptar a veces una solución peor
+  lesson: escapar-de-optimos-locales#recocido-simulado
+  answer: |
+    Es una búsqueda que elige un vecino al azar en cada paso. Si mejora, se mueve. Si empeora, a veces también, con una probabilidad que depende de cuánto empeora y de la **temperatura**.
+
+    Al principio acepta casi todo y explora. Después se va enfriando, y acepta cada vez menos.
+- question: ¿Para qué sirve la temperatura en el recocido?
+  also:
+    - math.exp(-delta / T)
+    - probabilidad de aceptar una solución peor
+    - qué tan rápido se enfría
+  lesson: escapar-de-optimos-locales#recocido-simulado
+  answer: |
+    Controla cuánto se acepta empeorar. La probabilidad es e^(-Δ/T): con T grande es cercana a 1, y con T chica, casi 0.
+
+    Con Δ = 2 es de un 82 % si T = 10, y de un 14 % si T = 1. Si baja muy rápido, la búsqueda se queda en un óptimo local. Si baja muy lento, pierde tiempo.
+- question: ¿Qué es la búsqueda tabú?
+  also:
+    - lista tabú
+    - criterio de aspiración
+    - prohibir deshacer un movimiento
+  lesson: escapar-de-optimos-locales#busqueda-tabu
+  answer: |
+    Es una búsqueda que siempre se mueve al mejor vecino, aunque sea peor. Para no volver enseguida a donde estaba, guarda los movimientos recientes en una **lista tabú** y prohíbe deshacerlos por un tiempo.
+
+    El **criterio de aspiración** es la excepción: un movimiento prohibido se permite si lleva a la mejor solución vista hasta ahora.
+- question: ¿La búsqueda puede pasar por soluciones inválidas?
+  also:
+    - penalizar los conflictos
+    - reparar una solución
+    - colorear un grafo con pocos colores
+  lesson: escapar-de-optimos-locales#permitir-soluciones-invalidas
+  answer: |
+    Sí, y a veces conviene. Se agrega un castigo a la función objetivo por cada restricción que no se cumple, y así la búsqueda puede atravesar zonas que de otra forma estarían prohibidas.
+
+    Si al final queda alguna sin cumplir, hay que **reparar** la solución, por ejemplo dándole un color nuevo a un nodo en conflicto.
+- question: ¿Qué es un algoritmo genético?
+  also:
+    - combinar dos soluciones para formar otra
+    - trabajar con muchas soluciones a la vez
+  lesson: escapar-de-optimos-locales#poblaciones
+  answer: |
+    Es una metaheurística que mantiene muchas soluciones a la vez. En cada paso combina partes de dos buenas para formar otras nuevas, les hace cambios pequeños al azar y conserva las mejores.
+
+    Se inspira en la evolución. No asegura encontrar la mejor.

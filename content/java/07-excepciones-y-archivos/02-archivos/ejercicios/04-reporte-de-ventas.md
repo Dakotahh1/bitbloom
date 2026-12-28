@@ -242,3 +242,25 @@ public class Main {
 
 <!-- explicacion -->
 Cada clase hace una parte: `Venta` sabe calcular su total, y `Resumen` acumula, escribe y responde preguntas. `agregar` es público aunque `leer` lo use por dentro: así el resumen también sirve para ventas que no vienen de un archivo. Los dos `try` del `main` son separados porque los dos métodos lanzan la misma excepción, y cada uno necesita su propio mensaje. El `return` dentro de cada `catch` termina el programa para no seguir con datos a medias.
+
+<!-- pasos -->
+1. La venta guarda sus tres datos y calcula su total.
+2. El resumen usa dos mapas ordenados por producto: uno de unidades y otro de dinero.
+3. Al leer, salta el encabezado, corta cada línea por las comas y crea la venta.
+4. Agregar suma en los dos mapas, partiendo de cero si el producto es nuevo.
+5. Escribir crea el archivo con su encabezado y una línea por producto.
+6. El más vendido se busca en el mapa de dinero.
+
+<!-- ojo -->
+La primera columna es la fecha, y no se usa.
+
+<!-- pregunta -->
+```quiz
+question: Se venden 20 panes a $100 y un queso a $5000. ¿Cuál es el más vendido?
+options:
+  - pan
+  - queso
+  - Hay empate
+answer: 1
+explain: "Gana el que junta más dinero: el pan suma $2000."
+```

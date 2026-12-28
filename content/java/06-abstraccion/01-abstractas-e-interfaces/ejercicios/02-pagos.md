@@ -202,3 +202,23 @@ public class Main {
 
 <!-- explicacion -->
 Ninguna de las tres clases hereda de otra, y sin embargo la lista las acepta a todas: lo único que pide es que se puedan pagar. Con una superclase común, una factura y una multa tendrían que compartir atributos que no tienen sentido para ambas.
+
+<!-- pasos -->
+1. Cada clase promete que se puede pagar: dilo en su primera línea.
+2. Guarda lo que llega en el constructor.
+3. Escribe sus dos métodos, con los nombres que tienen en la interfaz.
+4. La factura agrega su IVA, la cuota divide y la multa entrega su valor.
+
+<!-- ojo -->
+Las dos divisiones son enteras, así que se pierden los decimales.
+
+<!-- pregunta -->
+```quiz
+question: Llegan una factura con neto 1000 y una compra de 1000 en 3 cuotas. ¿Cuál es el total del mes?
+options:
+  - "1333"
+  - "1523"
+  - "2190"
+answer: 1
+explain: La factura son 1190 con el IVA, y la cuota, 333.
+```

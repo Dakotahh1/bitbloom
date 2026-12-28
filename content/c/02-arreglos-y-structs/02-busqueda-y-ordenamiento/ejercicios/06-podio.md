@@ -118,3 +118,11 @@ int main(void) {
 
 <!-- explicacion -->
 Selección de mayor a menor es la misma idea de siempre con la comparación invertida: en cada vuelta se busca la posición del mayor entre los que faltan y se lleva al frente. Después de ordenar, el podio son simplemente las primeras posiciones. Calcular `lugares` antes del ciclo evita leer posiciones vacías cuando hay menos de tres participantes.
+
+<!-- pasos -->
+1. Ordena de mayor a menor: en cada posición, busca el mayor de los que faltan y ponlo ahí.
+2. Decide cuántos lugares mostrar: tres, o menos si no hay tantos participantes.
+3. Muestra cada lugar con su número y su puntaje.
+
+<!-- ojo -->
+Puede haber menos de tres participantes.

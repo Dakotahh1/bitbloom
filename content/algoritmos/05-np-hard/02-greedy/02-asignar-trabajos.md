@@ -31,6 +31,17 @@ Cota inferior: 13
 
 Con un montículo, cada asignación cuesta O(log m). La cota inferior viene de dos hechos: ninguna solución termina antes que el trabajo más largo, ni antes que el promedio de trabajo por máquina.
 
+```pip
+idea: Una cota inferior te dice qué tan bien lo hiciste sin conocer el óptimo. Si tu solución la alcanza, no hay ninguna mejor.
+question: Hay 2 máquinas y trabajos de 9, 2 y 3. ¿Cuál es la cota inferior?
+options:
+  - "7"
+  - "9"
+  - "14"
+answer: 1
+explain: El promedio es 7, pero ninguna solución termina antes que el trabajo más largo.
+```
+
 ## Qué tan mal puede salir
 
 Graham nunca entrega más de (2 − 1/m) veces el óptimo. Mira el trabajo que termina último, de duración d, y el instante s en que empezó. Hasta s, todas las máquinas estaban ocupadas, porque se eligió la menos cargada; entonces s ≤ (total − d) / m. Como el óptimo es al menos total / m y al menos d:
@@ -40,6 +51,10 @@ makespan = s + d ≤ total / m + (1 − 1/m) · d ≤ (2 − 1/m) · óptimo
 ```
 
 Esta es una **garantía de aproximación**: no dice que Graham sea óptimo, pero sí que nunca se aleja más de ese factor.
+
+```pip
+idea: Una garantía habla del peor caso. En la práctica, la heurística suele quedar mucho más cerca del óptimo.
+```
 
 ## LPT: los largos primero
 

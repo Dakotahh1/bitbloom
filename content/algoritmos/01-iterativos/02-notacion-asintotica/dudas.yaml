@@ -1,0 +1,133 @@
+- question: ¿Qué significa la notación O?
+  also:
+    - qué es la O grande
+    - qué significa O(n)
+    - cota superior de una función
+  lesson: o-omega-theta#la-o-grande-es-una-cota-superior
+  answer: |
+    Es un techo para el crecimiento. f(n) = O(g(n)) dice que, desde cierto tamaño, f nunca supera a g multiplicada por una constante.
+
+    En la práctica: cuenta las operaciones en función de n, quédate con el término que más crece y quítale la constante. 3n² + 10n + 5 es O(n²).
+- question: ¿Qué son los testigos c y n₀?
+  also:
+    - las constantes c y n0
+    - cómo demuestro que una función es O de otra
+    - cómo encuentro c y n0
+  lesson: o-omega-theta#la-o-grande-es-una-cota-superior
+  answer: |
+    Son los dos números que demuestran la cota: con ellos se cumple f(n) ≤ c · g(n) para todo n desde n₀.
+
+    Elige un c mayor que el coeficiente que manda, y busca desde qué n se cumple la desigualdad. No son únicos: cualquier par que funcione sirve. Probar con algunos valores no lo demuestra, porque tiene que valer para todos.
+- question: ¿Qué diferencia hay entre O, Omega y Theta?
+  also:
+    - qué es omega
+    - qué es theta
+    - cota inferior y cota ajustada
+  lesson: o-omega-theta#es-una-cota-inferior-y-una-ajustada
+  answer: |
+    - **O** es un techo: crece a lo más así.
+    - **Ω** es un piso: crece al menos así.
+    - **Θ** dice las dos cosas: crece justo así, salvo constantes.
+
+    Cuando se habla de un algoritmo completo, en este curso la O describe el peor caso, y la Ω, el mejor.
+- question: ¿Por qué 3n² también es O(n³)?
+  also:
+    - una función puede tener varias O
+    - qué es la cota más ajustada
+  lesson: o-omega-theta#es-una-cota-inferior-y-una-ajustada
+  answer: |
+    Porque la O solo pone un techo, y n³ queda por encima de 3n². Es verdad, pero dice poco, como decir que alguien mide menos de diez metros.
+
+    Por eso se da la cota más ajustada que se pueda: O(n²). Si además es un piso, se escribe Θ(n²).
+- question: ¿Por qué InsertionSort es O(n²) y Ω(n)?
+  also:
+    - cuándo se usa theta en un algoritmo
+    - el mejor y el peor caso crecen distinto
+  lesson: o-omega-theta#la-convencion-de-este-curso
+  answer: |
+    Porque su costo depende de la entrada: con la lista al revés hace cerca de n²/2 comparaciones, y con la lista ordenada, n - 1.
+
+    Como el mejor y el peor caso crecen distinto, no hay una Θ que valga para todas las entradas. Sumar una lista sí es Θ(n), porque siempre la recorre completa.
+- question: ¿Qué función crece más rápido?
+  also:
+    - ordenar funciones por crecimiento
+    - comparar n log n con n²
+    - órdenes de crecimiento
+  lesson: ordenes-de-crecimiento#la-escalera-de-funciones
+  answer: |
+    De la más lenta a la más rápida:
+
+    1, log n, √n, n, n log n, n², n³, 2ⁿ, n!
+
+    Las constantes no cambian el orden: 100n crece menos que n², aunque con n chico sea mayor. Cualquier potencia le gana a un logaritmo, y cualquier exponencial, a una potencia.
+- question: ¿Qué es el factorial?
+  also:
+    - factorial de un número
+    - cuántas formas hay de ordenar n cosas
+  lesson: ordenes-de-crecimiento#la-escalera-de-funciones
+  answer: |
+    n! es el producto de todos los números del 1 al n: 5! es 1 · 2 · 3 · 4 · 5 = 120. Son las formas de ordenar n cosas.
+
+    Crece más rápido que 2ⁿ: 10! pasa de tres millones, y 20!, de dos trillones. Un algoritmo que prueba todos los órdenes solo sirve con n muy chico.
+- question: ¿Cómo sé si mi algoritmo alcanza a terminar?
+  also:
+    - cuánto demora mi programa con n = 100000
+    - cuánto se demora con muchos datos
+    - cuántas operaciones hace Python por segundo
+    - qué complejidad necesito según el tamaño de n
+    - límite de n del enunciado
+  lesson: ordenes-de-crecimiento#lo-que-cabe-en-un-segundo
+  answer: |
+    Python hace unos diez millones de operaciones simples por segundo. En ese tiempo caben, más o menos:
+
+    - O(n): n de 10 millones.
+    - O(n log n): 500 mil.
+    - O(n²): 3 mil.
+    - O(2ⁿ): 23.
+
+    Mira el límite de n en el enunciado y descarta las clases que no caben antes de programar.
+- question: ¿Por qué no importa la base del logaritmo?
+  also:
+    - log en base 2 o en base 10
+    - cambiar la base de un logaritmo
+  lesson: ordenes-de-crecimiento#tres-reglas-para-comparar
+  answer: |
+    Porque cambiar de base solo multiplica por una constante: log₂ n es cerca de 3,32 veces log₁₀ n. La notación O no mira las constantes, así que se escribe log n, sin base.
+- question: ¿Por qué se ignoran las constantes?
+  also:
+    - por qué no se cuentan las constantes
+    - por qué 100n es O(n)
+    - un algoritmo O(n) más lento que uno O(n²)
+  lesson: ordenes-de-crecimiento#tres-reglas-para-comparar
+  answer: |
+    Porque no cambian cómo crece la función. Entre 100n y n², desde n = 100 siempre es menor la primera, y la ventaja no para de aumentar.
+
+    Con entradas chicas sí pueden importar: ahí un algoritmo con peor O y una constante pequeña puede ser más rápido.
+- question: ¿Cómo encuentro el peor caso de un algoritmo?
+  also:
+    - buscar la entrada que da más trabajo
+    - cómo sé cuál es el mejor caso
+  lesson: mejor-y-peor-caso#buscar-los-casos-extremos
+  answer: |
+    Mira qué decide cuánto trabaja: un ciclo que puede cortarse antes, o una condición que a veces no se cumple. El peor caso es la entrada que lo obliga a hacer lo máximo en cada paso, y el mejor, la que lo detiene de inmediato.
+
+    Prueba con listas ordenadas, al revés, con todos iguales o sin lo que se busca.
+- question: ¿Cuál es el peor caso de Euclides?
+  also:
+    - Euclides y los números de Fibonacci
+    - teorema de Lamé
+    - por qué Euclides es O(log b)
+  lesson: mejor-y-peor-caso#euclides-el-peor-caso
+  answer: |
+    Dos números de Fibonacci seguidos, como 144 y 89. Cada división tiene cociente 1, así que los números bajan lo más lento posible.
+
+    Aun así son pocos pasos: los números de Fibonacci crecen tan rápido que los pasos son proporcionales a log b. El mejor caso es que `b` divida a `a`, con un solo paso.
+- question: ¿Qué es el caso promedio?
+  also:
+    - costo esperado con una entrada al azar
+    - diferencia entre el peor caso y el promedio
+  lesson: mejor-y-peor-caso#y-el-caso-promedio
+  answer: |
+    Es el costo esperado cuando la entrada se elige al azar. Cuesta más calcularlo, porque hay que decir qué tan probable es cada entrada.
+
+    A veces cambia la conclusión: Quicksort es O(n²) en el peor caso, pero en promedio es O(n log n), y por eso se usa tanto.

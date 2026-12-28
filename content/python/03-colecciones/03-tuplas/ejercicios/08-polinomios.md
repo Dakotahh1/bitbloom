@@ -188,3 +188,14 @@ print(f"P(x) + Q(x) = {mostrar(sumar(p, q))}")
 
 <!-- explicacion -->
 Con el exponente primero en cada tupla, `sort(reverse=True)` ordena los términos como se escriben. Para sumar coeficientes de un mismo exponente no se puede cambiar la tupla que ya está en la lista, así que se reemplaza por una nueva: `resultado[i] = (exp, resultado[i][1] + coef)`. Mostrar un polinomio se separa en dos funciones: una decide el signo de cada término según su posición y la otra escribe el término sin signo. Sumar un polinomio con la lista vacía lo deja ordenado, y así `mostrar` sirve también para `P` y `Q`.
+
+<!-- pasos -->
+1. Guarda cada término como una tupla con el exponente primero: así se ordena solo.
+2. Para sumar, recorre los términos de los dos y junta los que tengan el mismo exponente.
+3. Descarta los que quedaron en 0 y ordena de mayor a menor.
+4. Para mostrar, arma el texto término por término: el signo y después el número sin signo.
+5. Trata aparte el exponente 0, el exponente 1 y el coeficiente 1.
+6. Si no quedó ningún término, el resultado es 0.
+
+<!-- ojo -->
+El signo del primer término va pegado. El de los demás lleva un espacio a cada lado.

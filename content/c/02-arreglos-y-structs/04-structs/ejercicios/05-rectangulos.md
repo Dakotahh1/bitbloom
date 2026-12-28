@@ -126,3 +126,12 @@ int main(void) {
 
 <!-- explicacion -->
 `r[i].base` se lee de izquierda a derecha: el elemento `i` del arreglo, y de ese rectángulo, su campo `base`. Para `scanf` se antepone `&` a todo eso, porque lo que se necesita es la dirección del campo. Las funciones reciben el rectángulo completo, y así su firma dice qué calculan sin depender de cómo se guardaron los datos en `main`.
+
+<!-- pasos -->
+1. Escribe las funciones del área y del perímetro a partir de los campos.
+2. Lee los dos rectángulos en el arreglo.
+3. Recórrelo y muestra los dos valores de cada uno.
+4. Compara las áreas: hay tres resultados posibles.
+
+<!-- ojo -->
+Se comparan las áreas, no los perímetros, y pueden ser iguales.

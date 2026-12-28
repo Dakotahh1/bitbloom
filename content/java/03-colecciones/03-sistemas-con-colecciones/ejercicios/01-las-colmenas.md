@@ -291,3 +291,12 @@ public class Main {
 
 <!-- explicacion -->
 `cosechar` cambia la colmena que entregó `buscar`, y no hay que volver a meterla en la bolsa: la bolsa y la variable apuntan al mismo objeto. En `mejor`, la condición `mejor == null ||` hace que la primera colmena entre siempre, y como la comparación es `>`, un empate deja a la que ya estaba. Partir con un máximo de 0 en vez de `null` fallaría cuando ninguna ha dado miel.
+
+<!-- pasos -->
+1. Escribe primero la búsqueda: recorre la bolsa y entrega la colmena con ese código, o null al final.
+2. Agregar la usa: si ya existe, responde que no. Si no, la mete.
+3. Cosechar también: si la encuentra, le suma los kilos.
+4. Para la mejor, parte sin ninguna y quédate con cada una que lleve más kilos que la que tienes.
+
+<!-- ojo -->
+Lo que sacas de la bolsa llega como Object. Hay que decirle a Java que es una Colmena.

@@ -219,3 +219,24 @@ int main(void) {
 La vuelta atrás llena las casillas vacías en orden, y en cada una prueba solo los dígitos que no chocan con lo que ya está escrito. Si una casilla se queda sin opciones, alguna decisión anterior fue equivocada: la casilla se vacía, y la recursión vuelve a la anterior para probar su siguiente dígito.
 
 Revisar los 9 dígitos en cada casilla parece mucho, pero la poda es tan fuerte que un sudoku como estos se resuelve en milisegundos. Elegir primero la casilla vacía con menos opciones podaría todavía más.
+
+<!-- pasos -->
+1. Para saber si un dígito cabe, búscalo en su fila, en su columna y en su caja.
+2. Para encontrar dónde empieza la caja, divide la fila y la columna por 3 y vuelve a multiplicar.
+3. Para resolver, avanza hasta la primera casilla vacía. Si no queda ninguna, terminaste.
+4. Prueba ahí cada dígito que quepa e intenta resolver el resto.
+5. Si el resto se pudo, avisa que sí. Si no, vacía la casilla y prueba con el siguiente.
+
+<!-- ojo -->
+La grilla guarda caracteres: el dígito 5 es '5', no el número 5.
+
+<!-- pregunta -->
+```quiz
+question: En la fila de una casilla están 1, 2, 3 y 4, en su columna 4, 5 y 6, y en su caja 6, 7 y 8. ¿Qué dígito va?
+options:
+  - "4"
+  - "5"
+  - "9"
+answer: 2
+explain: Es el único que no está en ninguna de las tres.
+```

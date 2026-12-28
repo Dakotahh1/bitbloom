@@ -72,3 +72,11 @@ public class Main {
 
 <!-- explicacion -->
 El mismo `+` hace dos trabajos. En la primera línea, sin los paréntesis, `"... = " + a + b` pegaría los números en vez de sumarlos, porque a esa altura ya se está armando un texto. En la segunda, `"Unidos: " + a` ya es un texto, así que `b` se pega al final. En Python habrías escrito `str(a) + str(b)`; en Java basta con que haya un texto antes. Fíjate en que, si te saltaras el `parseInt`, `a` y `b` serían textos y la primera línea mostraría `1234` en vez de `46`.
+
+<!-- pasos -->
+1. Lee los dos números y conviértelos en enteros.
+2. En la primera línea muestra la cuenta completa, con la suma entre paréntesis para que se calcule.
+3. En la segunda, parte con el texto y une los números uno por uno, sin sumarlos.
+
+<!-- ojo -->
+En la segunda línea no hay espacio entre los dos números.

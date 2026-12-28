@@ -111,3 +111,12 @@ for _ in range(q):
 El invariante lo^k ≤ n < hi^k dice que la respuesta está en [lo, hi). Parte cierto (0 ≤ n < n + 1, también con k grande) y cada vuelta lo conserva al reemplazar el extremo que corresponde. Cuando hi − lo = 1, la respuesta es lo.
 
 Con n de cien cifras son unas 333 vueltas, una por cada bit de n. Fíjate en que aquí la búsqueda binaria no recorre una lista, sino los posibles valores de la respuesta: sirve cada vez que la pregunta «¿la respuesta es al menos r?» se responde fácil y su resultado cambia una sola vez de sí a no.
+
+<!-- pasos -->
+1. Busca r por mitades, entre 0 y un número que seguro se pasa.
+2. Mantén dos extremos: uno que elevado a k no pasa de n, y otro que sí se pasa.
+3. Prueba el del medio. Si no se pasa, reemplaza al de abajo. Si se pasa, reemplaza al de arriba.
+4. Cuando quedan juntos, el de abajo es la respuesta.
+
+<!-- ojo -->
+El extremo de arriba tiene que pasarse de verdad. Cuando n es 1, el propio n no sirve.

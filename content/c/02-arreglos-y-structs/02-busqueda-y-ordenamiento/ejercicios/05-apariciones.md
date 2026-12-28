@@ -121,3 +121,12 @@ int main(void) {
 
 <!-- explicacion -->
 Es una búsqueda lineal que no se detiene en la primera coincidencia, porque además hay que contarlas todas. La posición se guarda solo cuando `cantidad` todavía es 0, así las siguientes apariciones no la pisan. Se muestra `i + 1` porque los índices del arreglo parten en 0, pero las posiciones se cuentan desde 1.
+
+<!-- pasos -->
+1. Guarda la lista y después lee cada consulta.
+2. Para cada una, recorre la lista completa contando las veces que aparece.
+3. La primera vez que lo encuentres, anota la posición.
+4. Según la cantidad, muestra los dos datos o avisa que no está.
+
+<!-- ojo -->
+La posición que se muestra es la de la primera aparición, contando desde 1.

@@ -80,3 +80,23 @@ plt.show()
 
 <!-- explicacion -->
 Con `plt.subplots(1, 2)` cada histograma queda en su propio eje, y los dos se ven a la vez. Ojo: cada eje elige su propia escala, así que conviene mirar los números del eje x antes de comparar las formas.
+
+<!-- pasos -->
+1. Calcula el promedio de cada línea y muéstralos.
+2. La mejora es cuánto bajó el promedio, comparado con el de antes.
+3. Crea una figura con dos gráficos, uno al lado del otro.
+4. Dibuja un histograma en cada uno, con 5 intervalos y su título.
+
+<!-- ojo -->
+El porcentaje es sobre el promedio de antes, y no sobre el de después.
+
+<!-- pregunta -->
+```quiz
+question: Antes demoraba 20 minutos, y ahora, 15. ¿Cuál es la mejora?
+options:
+  - "5.0 %"
+  - "25.0 %"
+  - "33.3 %"
+answer: 1
+explain: Bajó 5 minutos de los 20 que eran.
+```

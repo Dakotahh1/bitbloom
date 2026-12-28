@@ -133,3 +133,13 @@ int main(void) {
 
 <!-- explicacion -->
 Agrupar día, mes y año en un `Fecha` permite pasar una fecha completa a la función como un solo argumento. La comparación sigue el orden de importancia de los campos: el año decide todo cuando es distinto, y el mes y el día solo desempatan. Devolver -1, 0 o 1 es una convención muy usada, la misma que vas a ver con `qsort`.
+
+<!-- pasos -->
+1. Compara primero los años: si son distintos, ya tienes la respuesta.
+2. Si son iguales, compara los meses.
+3. Si también son iguales, compara los días.
+4. Si nada fue distinto, es la misma fecha.
+5. En la función principal, usa el número devuelto para elegir qué frase mostrar.
+
+<!-- ojo -->
+El día solo importa cuando el año y el mes son iguales. Y la primera fecha leída se muestra siempre primero.

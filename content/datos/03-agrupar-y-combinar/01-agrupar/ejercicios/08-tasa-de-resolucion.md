@@ -109,3 +109,24 @@ print(tabla.sort_values(["tasa", "minutos"], ascending=[False, True]))
 
 <!-- explicacion -->
 Al promediar una columna de `True` y `False`, cada `True` cuenta como 1 y cada `False` como 0, así que el promedio es la proporción de resueltas. El filtro va después de agrupar, sobre la tabla resumen: antes de agrupar todavía no se sabe cuántas llamadas tiene cada agente.
+
+<!-- pasos -->
+1. Crea una columna que diga, con verdadero o falso, si cada llamada se resolvió.
+2. Agrupa por agente y pide tres resúmenes con nombre. El promedio de verdaderos y falsos es la proporción.
+3. Redondea los minutos, y pasa la tasa a porcentaje con un decimal.
+4. Deja a quienes tienen al menos 3 llamadas.
+5. Ordena por tasa, de mayor a menor. En los empates, primero va quien tiene menos minutos.
+
+<!-- ojo -->
+El filtro mira cuántas llamadas tiene cada agente, así que va después de agrupar.
+
+<!-- pregunta -->
+```quiz
+question: Un agente resolvió 3 de sus 4 llamadas. ¿Cuál es su tasa?
+options:
+  - "3.0"
+  - "0.8"
+  - "75.0"
+answer: 2
+explain: "Se pide como porcentaje: 3 de 4 son el 75 %."
+```

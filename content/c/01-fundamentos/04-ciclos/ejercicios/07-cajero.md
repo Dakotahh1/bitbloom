@@ -141,3 +141,13 @@ int main(void) {
 
 <!-- explicacion -->
 El `do-while` lee y atiende una opción en cada vuelta, y revisa la condición al final, cuando la opción ya se conoce. El `case 0` existe solo para que el 0 no caiga en `default` y muestre `Opción no válida`. Leer el monto dentro de los casos 1 y 2, y no antes del `switch`, es lo que permite que la opción 3 venga sola en su línea.
+
+<!-- pasos -->
+1. Lee el saldo inicial.
+2. Repite: lee una opción y decide qué hacer con ella, hasta que llegue el cero.
+3. Solo el depósito y el giro traen un monto: léelo dentro de esas opciones.
+4. Antes de girar, compara el monto con el saldo.
+5. Después del ciclo, muestra el saldo final.
+
+<!-- ojo -->
+Un giro se rechaza solo si supera el saldo, y una opción desconocida no trae monto.

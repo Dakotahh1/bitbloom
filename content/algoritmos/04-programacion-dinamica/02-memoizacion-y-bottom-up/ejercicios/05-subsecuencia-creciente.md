@@ -112,3 +112,24 @@ print("Subsecuencia:", *sub[::-1])
 El estado clave es «la subsecuencia más larga que termina en i»: fijar dónde termina permite saber qué puede venir después, porque basta comparar con a[i]. Una definición como «la más larga entre los primeros i números» no sirve, porque no dice con qué número termina.
 
 Hay n subproblemas y cada uno revisa los anteriores: O(n²), unas 700 000 comparaciones con 1200 números. Existe un algoritmo de O(n log n) que mantiene, para cada largo, el menor final posible y lo actualiza con búsqueda binaria.
+
+<!-- pasos -->
+1. Para cada posición, calcula el largo de la mejor subsecuencia que termina justo ahí.
+2. Para eso, mira las anteriores con un valor menor y suma uno a la más larga. Si no hay ninguna, vale 1.
+3. El largo buscado es el mayor de todos. Parte en la primera posición que lo alcanza.
+4. Hacia atrás, busca el primer elemento de la lista que sea menor y cuyo largo sea uno menos.
+5. Cuando llegues a largo 1, da vuelta lo que juntaste.
+
+<!-- ojo -->
+Tiene que ser estrictamente creciente: dos números iguales no pueden ir los dos.
+
+<!-- pregunta -->
+```quiz
+question: Los datos son 3 1 4 2 5. ¿Qué subsecuencia se muestra?
+options:
+  - "3 4 5"
+  - "1 4 5"
+  - "1 2 5"
+answer: 0
+explain: Las tres tienen largo 3. Hacia atrás se elige siempre el primero de la lista que sirve.
+```

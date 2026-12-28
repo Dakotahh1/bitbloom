@@ -93,3 +93,23 @@ for nivel in sorted(practica["nivel"].unique()):
 
 <!-- explicacion -->
 Con todos los datos, practicar más parece ir con más errores. Pero dentro de cada nivel pasa lo contrario: quien practica más, se equivoca menos. La confusión la produce el nivel, porque los de avanzado practican más y también rinden una prueba más difícil. Es la paradoja de Simpson, y por eso conviene mirar los grupos antes de sacar conclusiones.
+
+<!-- pasos -->
+1. Calcula la correlación con todos los datos.
+2. Recorre los niveles, sin repetir y en orden alfabético.
+3. En cada vuelta, quédate con las filas de ese nivel y calcula la suya.
+4. Muestra cada una con dos decimales.
+
+<!-- ojo -->
+Compara los signos: la general y la de cada nivel no dicen lo mismo.
+
+<!-- pregunta -->
+```quiz
+question: Dentro de un mismo nivel, ¿qué pasa con los errores cuando se practica más?
+options:
+  - Suben
+  - Bajan
+  - Quedan igual
+answer: 1
+explain: La general sale positiva porque en el nivel avanzado se practica más y la prueba es más difícil.
+```

@@ -203,3 +203,12 @@ public class Main {
 
 <!-- explicacion -->
 Dentro de la clase, `size()` y `get(i)` son métodos propios, porque se heredaron, y `this` se puede recorrer con un `for` como cualquier lista. En `entre`, el resultado es un `ArrayList` común: ya sale en orden porque se recorre en orden. La herencia también trajo métodos que rompen la promesa, como `add(posición, texto)`, y ese es el costo de extender una clase tan completa: se hereda todo, también lo que no conviene.
+
+<!-- pasos -->
+1. La clase es una lista. Sus métodos se llaman directo, sin un atributo adentro.
+2. Al agregar, avanza mientras el texto de esa posición vaya antes que el nuevo o sea igual.
+3. Donde te detienes, usa el método de la superclase que agrega en una posición, y responde que sí.
+4. Para el tramo, recorre la lista y copia en una nueva los que no van antes del primero ni después del segundo.
+
+<!-- ojo -->
+Los dos extremos de entre pueden no estar en la lista. Igual sirven para comparar.

@@ -15,6 +15,17 @@ Durante un DFS, cada nodo está en uno de tres estados:
 
 En todo momento, los nodos grises forman un camino desde donde partió el recorrido hasta el nodo actual: son las llamadas recursivas que siguen abiertas. Si desde el nodo actual sale un arco hacia un nodo gris, ese arco cierra un ciclo. Se llama **arco de retroceso**.
 
+```pip
+idea: Gris quiere decir «empecé con él y todavía no termino». Al terminar pasa a negro, y ya no vuelve a cambiar.
+question: El DFS partió en 0, siguió a 3 y ahora está en 5. ¿Qué nodos están grises?
+options:
+  - Solo el 5
+  - El 0, el 3 y el 5
+  - El 0 y el 3
+answer: 1
+explain: "Ninguno de los tres ha terminado: el 0 espera al 3, y el 3 espera al 5."
+```
+
 ## El postorden al revés
 
 Si el grafo no tiene ciclos, para cada arco (u, v) el nodo v se termina antes que u:
@@ -24,6 +35,10 @@ Si el grafo no tiene ciclos, para cada arco (u, v) el nodo v se termina antes qu
 - v no puede estar gris, porque el arco sería de retroceso y habría un ciclo.
 
 Entonces, al dar vuelta el postorden, todos los arcos apuntan hacia adelante: es un orden topológico.
+
+```pip
+idea: El primero en terminar es uno que ya no tiene a dónde seguir. Por eso va al final, y la lista se da vuelta.
+```
 
 ```python run
 def orden_dfs(n, arcos):

@@ -83,11 +83,26 @@ norte --> sur : vecino
 
 `guia` no es una caja más. Es otra variable que apunta al mismo objeto que `norte`, y en el diagrama van objetos, no variables. Contar los `new` que se ejecutaron dice cuántas cajas dibujar.
 
+```pip
+idea: En la fotografía van objetos, no variables. Cuenta los new que se ejecutaron y tendrás las cajas.
+question: Un ciclo de 4 vueltas agrega un new Faro a una lista en cada una. ¿Cuántas cajas de Faro hay?
+options:
+  - Una
+  - Cuatro
+  - Ninguna, porque no tienen nombre
+answer: 1
+explain: Cada vuelta ejecuta un new. Son anónimos, pero son cuatro objetos.
+```
+
 ## Comprobar un diseño
 
 Todo diagrama de objetos tiene que respetar el de clases. Si un enlace no se puede dibujar, o una multiplicidad no se cumple, una de estas dos cosas está mal: el programa dejó los objetos en un estado que no debía, o el diseño no contempla un caso que sí ocurre.
 
 Por eso conviene dibujar uno o dos casos raros antes de programar. Con «un barco tiene exactamente un capitán» en el diagrama, la fotografía de un barco recién construido, que todavía no tiene capitán, muestra de inmediato que ahí iba un `0..1`.
+
+```pip
+idea: "Un diagrama de objetos es un caso concreto: sirve para ver si tu diseño aguanta antes de programarlo."
+```
 
 ```quiz
 question: "Un programa ejecuta Taza a = new Taza(); Taza b = a; b = new Taza(); a = b;. ¿Cuántas tazas hay en el diagrama de objetos del final, contando solo las que alguna variable alcanza?"

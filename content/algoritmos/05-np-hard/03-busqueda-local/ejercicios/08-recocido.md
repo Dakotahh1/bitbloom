@@ -239,3 +239,25 @@ if n <= 20:
 Cada iteración cuesta O(1) para evaluar el movimiento y O(n) cuando se acepta, por la inversión del tramo. A diferencia de 2-opt con mejor mejora, el recocido no revisa todo el vecindario: prueba un vecino al azar por iteración, así que puede hacer muchas más iteraciones en el mismo tiempo.
 
 En una de las pruebas, con 60 paradas, 2-opt se quedaba en 8662 desde el orden de entrada y en 8046 desde el vecino más cercano; el recocido, partiendo del mismo orden de entrada, llega a 7584. Al comienzo acepta muchos movimientos que alargan el recorrido y explora; al enfriarse, acepta cada vez menos y termina puliendo la solución como una búsqueda local. Con otra temperatura inicial u otra velocidad de enfriamiento el resultado cambia, y por eso esos parámetros se ajustan con experimentos.
+
+<!-- pasos -->
+1. Sigue cada iteración en el mismo orden del enunciado. Aquí el orden de los sorteos importa.
+2. El cambio de largo sale de cuatro distancias, como en 2-opt.
+3. Si no alarga el recorrido, acéptalo. Si lo alarga, sortea y compara con la fórmula.
+4. Al aceptarlo, invierte el tramo, actualiza el largo y cuenta si lo alargaba.
+5. Cuando aparezca un recorrido más corto que todos los anteriores, guarda una copia.
+6. Baja la temperatura al final de cada iteración, también si no se hizo nada.
+
+<!-- ojo -->
+Cada llamada a azar avanza la secuencia. Una de más o de menos cambia todo lo que sigue.
+
+<!-- pregunta -->
+```quiz
+question: "El movimiento es válido y deja el largo igual: Δ es 0. ¿Qué se hace?"
+options:
+  - Se acepta, sin sortear u
+  - Se sortea u, para ver si se acepta
+  - Se rechaza
+answer: 0
+explain: Con Δ ≤ 0 se acepta directo. u se sortea solo cuando el recorrido se alarga.
+```

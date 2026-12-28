@@ -158,3 +158,22 @@ rotar n - k = 2: cola 3 2 1 4 5
 ```
 
 Cada dato entra y sale a lo más dos veces, así que el trabajo crece en proporción a `n`. Los casos `k = 0` y `k = n` funcionan sin tratarlos aparte: con `k = 0` la cola da una vuelta completa y con `k = n` no rota nada.
+
+<!-- pasos -->
+1. Saca los que hay que invertir y apílalos.
+2. Devuélvelos a la cola desde la pila: quedan al final, ya invertidos.
+3. Los que no había que tocar quedaron adelante. Pásalos al final, en el mismo orden.
+
+<!-- ojo -->
+Anota cuántos datos tiene la cola antes de empezar a moverlos.
+
+<!-- pregunta -->
+```quiz
+question: La cola es 1 2 3 4 5 y k es 3. Pasas los tres primeros a la pila y los devuelves a la cola. ¿Cómo queda?
+options:
+  - "3 2 1 4 5"
+  - "4 5 3 2 1"
+  - "1 2 3 4 5"
+answer: 1
+explain: Volvieron por el final. Todavía falta pasar el 4 y el 5 detrás de ellos.
+```

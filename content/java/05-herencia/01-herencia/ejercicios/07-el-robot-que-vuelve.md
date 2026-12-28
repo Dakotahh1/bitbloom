@@ -318,3 +318,13 @@ public class Main {
 
 <!-- explicacion -->
 Cada nivel resuelve una sola cosa: `Robot` sabe moverse, `RobotConMemoria` recuerda y `RobotEnSala` cuida las paredes. Un avance en la sala baja por los tres: el de la sala recorta los pasos, el de la memoria guarda el estado y el del robot mueve. `deshacer` necesita escribir `x`, `y` y `rumbo`, y por eso son `protected`; la pila, en cambio, es `private`, porque nadie más tiene que tocarla.
+
+<!-- pasos -->
+1. Antes de cada movimiento, el robot con memoria guarda dónde está y hacia dónde mira. Después deja que se mueva su superclase.
+2. Esos recuerdos van en una pila: el último que entra es el primero que se deshace.
+3. Deshacer saca uno y vuelve a poner sus tres valores, mientras falten veces y queden recuerdos.
+4. El de la sala calcula cuántos pasos hay hasta la pared, según el rumbo.
+5. Después avanza lo pedido o lo que cabe, lo que sea menor, con la versión de su superclase.
+
+<!-- ojo -->
+Un avance contra la pared no lo mueve, pero cuenta como movimiento.

@@ -109,3 +109,12 @@ int main(void) {
 
 <!-- explicacion -->
 `es_bisiesto` devuelve directamente el resultado de la condición, que en C ya es 1 o 0. `dias_del_mes` la usa para febrero, y `main` usa `dias_del_mes` para sumar los meses completos anteriores a la fecha. Cada función se puede probar por separado, y el ciclo de `main` queda corto porque el detalle de los meses vive en otro lado.
+
+<!-- pasos -->
+1. Escribe la función que dice si un año es bisiesto.
+2. Úsala en la que entrega los días de un mes, porque febrero depende del año.
+3. Parte con el día de la fecha y súmale los días de todos los meses anteriores.
+4. Muestra el total.
+
+<!-- ojo -->
+Se suman solo los meses que ya terminaron: el mes de la fecha no entra completo.

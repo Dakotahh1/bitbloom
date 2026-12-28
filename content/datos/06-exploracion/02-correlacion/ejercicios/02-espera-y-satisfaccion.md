@@ -114,3 +114,22 @@ print("Relación:", fuerza)
 
 <!-- explicacion -->
 La espera de 90 minutos aleja los puntos de una recta y baja la correlación de Pearson, pero no cambia el orden: sigue siendo la espera más larga con la peor nota. Spearman, que solo mira el orden, muestra una relación casi perfecta.
+
+<!-- pasos -->
+1. Calcula las dos correlaciones entre la espera y la satisfacción, y muéstralas.
+2. Toma la de Spearman, sin su signo.
+3. Compárala con 0.3 y después con 0.7.
+
+<!-- ojo -->
+La relación se clasifica con la de Spearman, y no con la de Pearson.
+
+<!-- pregunta -->
+```quiz
+question: La correlación es -0.45. ¿Cómo es la relación?
+options:
+  - débil
+  - moderada
+  - fuerte
+answer: 1
+explain: Sin el signo es 0.45, que está entre 0.3 y 0.7.
+```

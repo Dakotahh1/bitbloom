@@ -144,3 +144,24 @@ print("Suma de posiciones:", suma)
 Cada búsqueda da a lo más ⌊log₂ n⌋ + 1 vueltas, unas 17 con cien mil elementos, así que las 50 000 búsquedas cuestan menos de un millón de pasos. Con búsqueda lineal serían miles de millones.
 
 Un diccionario que guarde la posición de cada valor también resolvería este problema, en O(n + q). La búsqueda binaria tiene dos ventajas: no necesita memoria extra y sirve para preguntas que un diccionario no responde, como cuántos elementos hay entre dos valores.
+
+<!-- pasos -->
+1. Guarda los extremos del tramo donde puede estar el valor. Al comienzo es la lista completa.
+2. Mira el elemento del medio. Si es el buscado, terminaste.
+3. Si es menor que el buscado, sigue con la mitad derecha. Si es mayor, con la izquierda.
+4. Si el tramo queda vacío, el valor no está.
+5. Repite con cada valor, cuenta los encontrados y suma sus posiciones.
+
+<!-- ojo -->
+La suma usa posiciones contadas desde 1, pero la lista parte en 0.
+
+<!-- pregunta -->
+```quiz
+question: La lista es 4 9 16 25 36 y buscas el 10. ¿Cuántos elementos miras antes de saber que no está?
+options:
+  - "2"
+  - "3"
+  - "5"
+answer: 1
+explain: El 16, después el 4 y después el 9. Ahí ya no queda ninguno.
+```

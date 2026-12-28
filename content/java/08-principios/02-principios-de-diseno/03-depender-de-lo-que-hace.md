@@ -109,6 +109,17 @@ fila: Archivo SemanaDePrueba Pantalla Impresora
 
 Fíjate en las flechas. Antes salían de `InformeDeLluvia` hacia el archivo y la impresora. Ahora **ninguna flecha baja hasta un detalle**: el informe apunta a las interfaces, y los detalles también apuntan hacia arriba. Esa es la inversión.
 
+```pip
+idea: La clase importante dice qué necesita. Los detalles se acomodan a ella, y no al revés.
+question: El resumen ahora tiene que salir por correo. ¿Qué cambia en InformeDeLluvia?
+options:
+  - Su método generar
+  - Su constructor
+  - Nada
+answer: 2
+explain: Se escribe una Salida que manda correos, y Main se la entrega.
+```
+
 ## Recibir en vez de crear
 
 El cambio más visible está en el constructor. La clase no hace `new` de lo que usa: lo recibe. Eso se llama **inyección de dependencias**, y trae varias ventajas:
@@ -116,6 +127,10 @@ El cambio más visible está en el constructor. La clase no hace `new` de lo que
 - El constructor dice la verdad: se ve de qué depende la clase.
 - `Main` arma el programa. Para cambiar de fuente se toca una línea.
 - Se puede probar con objetos hechos para eso, como `SemanaDePrueba`. No hacen falta archivos ni esperar a que llueva.
+
+```pip
+idea: "Mira los new que hay dentro de una clase: cada uno es una decisión que no se puede cambiar desde afuera."
+```
 
 Compáralo con el Singleton del tema anterior, donde la dependencia queda escondida dentro de los métodos.
 

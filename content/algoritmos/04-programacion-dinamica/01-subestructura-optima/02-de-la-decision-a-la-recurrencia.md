@@ -34,6 +34,10 @@ inf
 
 El infinito hace el trabajo de marcar lo imposible: sumarle 1 sigue dando infinito, y el mínimo lo descarta apenas aparece una alternativa posible.
 
+```pip
+idea: "Antes de escribir código, completa esta frase con palabras: «f(n) es…». Si no te sale, la recurrencia todavía no está lista."
+```
+
 ## Cortar una varilla
 
 Una varilla de largo n se puede vender entera o cortada en trozos de largo entero, y un trozo de largo i se vende a `precio[i]`. ¿Cómo cortarla para ganar lo más posible? La decisión es el largo del primer trozo:
@@ -68,6 +72,17 @@ for n in range(1, 9):
 Aquí un subproblema necesita dos variables de estado: desde qué objeto se decide y cuánta capacidad queda. V(i, c) es el mayor valor que se logra con los objetos i, i + 1, …, n − 1 y capacidad c. La decisión es si llevar el objeto i:
 
 V(i, c) = máx { V(i + 1, c), valor[i] + V(i + 1, c − peso[i]) }, donde la segunda opción existe solo si peso[i] ≤ c, y V(n, c) = 0.
+
+```pip
+idea: El estado es lo que necesitas saber para seguir decidiendo, y nada más.
+question: Ya decidiste sobre algunos objetos de la mochila. ¿Qué **no** hace falta recordar?
+options:
+  - Cuánta capacidad queda
+  - Qué objeto sigue
+  - Cuáles elegiste
+answer: 2
+explain: Para decidir lo que falta solo importa el espacio que dejaron.
+```
 
 ```python run
 def mochila(i, c, peso, valor):

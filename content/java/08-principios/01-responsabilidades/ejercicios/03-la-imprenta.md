@@ -279,3 +279,24 @@ fila: Trabajo
 ```
 
 `Imprenta` no sabe de hojas ni de minutos: compara respuestas. Si mañana las impresoras tardan en calentarse, cambia `terminaria` y nada más. Usar `terminaria` dentro de `imprimir` evita escribir dos veces la misma cuenta.
+
+<!-- pasos -->
+1. El trabajo calcula sus hojas: las de una copia, a la mitad y hacia arriba si es por las dos caras, por la cantidad de copias.
+2. La impresora recuerda cuántas hojas le quedan y en qué minuto se desocupa.
+3. Puede con un trabajo si le alcanzan las hojas y el color. Lo termina cuando se desocupa más lo que demora, hacia arriba.
+4. Al imprimir cambian esos dos datos: las hojas y el minuto.
+5. La imprenta recorre las que pueden, se queda con la que termina antes, le da el trabajo y la entrega.
+
+<!-- ojo -->
+Primero se redondean las hojas de cada copia, y después se multiplican por las copias.
+
+<!-- pregunta -->
+```quiz
+question: Lila está ocupada hasta el minuto 10 y demoraría 1 en este trabajo. Gris está libre y demoraría 12. ¿Cuál lo recibe?
+options:
+  - Lila
+  - Gris
+  - La que se agregó primero
+answer: 0
+explain: Lila lo termina en el 11 y Gris, en el 12. Importa quién termina antes, no quién está libre.
+```

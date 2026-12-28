@@ -16,6 +16,17 @@ Para comparar problemas conviene mirar su versión de **decisión**, la que se r
 
 Para saber si un sudoku tiene solución, buscarla puede costar mucho; pero si alguien entrega el tablero lleno, revisar que no se repita ningún número en filas, columnas y cajas es rapidísimo. El tablero lleno es el certificado. Lo mismo pasa con un subconjunto de números que suma un valor dado, o con un recorrido que visita todas las ciudades: comprobar es fácil, encontrar parece difícil.
 
+```pip
+idea: Un certificado es lo que le mostrarías a alguien para convencerlo de que la respuesta es sí, sin que tenga que buscar nada.
+question: Dices que un grafo tiene un camino del nodo 0 al 9. ¿Qué sirve como certificado?
+options:
+  - La cantidad de arcos del grafo
+  - La lista de nodos de ese camino
+  - El nodo con más vecinos
+answer: 1
+explain: Con la lista, basta revisar que exista cada arco.
+```
+
 ```python run
 from itertools import combinations
 
@@ -63,6 +74,17 @@ Para un problema NP-hard no se conoce ningún algoritmo polinomial, y los algori
 | 80 | 512 000 | un cuatrillón |
 
 Con mil millones de operaciones por segundo, 2⁸⁰ tarda decenas de millones de años. Por eso, frente a un problema NP-hard se usan algoritmos exactos solo si la instancia es pequeña, y para las grandes se usan **heurísticas**: algoritmos rápidos que entregan buenas soluciones sin garantizar la óptima. Los dos últimos temas del curso tratan sobre ellas.
+
+```pip
+idea: Cada dato que agregas duplica 2ⁿ. Un computador mil veces más rápido apenas alcanza para unos 10 datos más.
+question: Un programa revisa 2ⁿ casos y tarda 1 segundo con n = 30. ¿Cuánto tarda, más o menos, con n = 40?
+options:
+  - "10 segundos"
+  - "17 minutos"
+  - "3 días"
+answer: 1
+explain: "Son 10 datos más, y cada uno duplica el trabajo: 1024 veces."
+```
 
 ```quiz
 question: ¿Qué significa que un problema esté en NP?

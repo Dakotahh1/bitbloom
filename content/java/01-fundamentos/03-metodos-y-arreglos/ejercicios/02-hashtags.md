@@ -71,3 +71,23 @@ public class Main {
 
 <!-- explicacion -->
 `split` entrega un arreglo de `String`, y el `for` mejorado lo recorre sin índices. Con `split(" ")`, los dos espacios entre `en` y `#Bitbloom` dejarían una palabra vacía en medio; el patrón `\\s+` los trata como un solo separador. El `#` solo se descarta con `length() > 1`: empieza con `#`, pero no tiene nada después.
+
+<!-- pasos -->
+1. Corta la línea en palabras, aunque haya varios espacios seguidos.
+2. Recorre las palabras y quédate con las que empiezan con el signo y tienen algo más.
+3. Muestra cada una en minúsculas y cuéntala.
+4. Al final, muestra cuántas fueron.
+
+<!-- ojo -->
+Un signo # suelto no es un hashtag.
+
+<!-- pregunta -->
+```quiz
+question: "¿Cuántos hashtags hay en: Hoy usé # en #Java y en C#?"
+options:
+  - "1"
+  - "2"
+  - "3"
+answer: 0
+explain: "Solo #Java. El signo suelto no tiene nada después, y C# no empieza con él."
+```

@@ -32,6 +32,17 @@ int main(void) {
 
 En el ejemplo, `p` guarda la dirección de `edad`. Por eso `*p` y `edad` son la misma variable vista de dos formas, y cambiar `*p` cambia `edad`.
 
+```pip
+idea: "`*p` y la variable a la que apunta son la misma casilla de memoria: si cambias una, cambia la otra."
+question: int a = 3; int *p = &a; a = 8; ¿Cuánto vale *p?
+options:
+  - "3"
+  - "8"
+  - La dirección de a
+answer: 1
+explain: "p no guarda el 3: guarda dónde está a. Al mirar en ese lugar se encuentra el valor que tiene ahora."
+```
+
 > [!NOTE]
 > El asterisco tiene dos usos que conviene no confundir. En una declaración (`int *p`) indica que `p` es un puntero. En una expresión (`*p = 21`) significa "ir a la variable apuntada".
 
@@ -48,6 +59,10 @@ int *p = NULL;
 if (p != NULL) {
     printf("%d\n", *p);
 }
+```
+
+```pip
+idea: Al declarar un puntero dale una dirección o `NULL`, y revisa que no sea `NULL` antes de usar `*p`.
 ```
 
 En Bitbloom, si intentas usar un puntero `NULL` con `*`, el programa se detiene y te avisa con un error en tiempo de ejecución en vez de seguir con datos basura.

@@ -289,3 +289,24 @@ public class Main {
 
 <!-- explicacion -->
 La interfaz la define `Subasta`, que es quien pregunta. Los tres postores repetían el nombre y la plata, así que la solución agrega una clase abstracta entre la interfaz y ellos: la interfaz dice qué se pide, y `PostorConPlata` guarda lo común. Otro postor podría implementar `Postor` sin pasar por ella, por ejemplo uno sin límite de plata, y la subasta lo aceptaría igual.
+
+<!-- pasos -->
+1. La interfaz pide un nombre y cuánto ofrece con cierto precio.
+2. Los tres guardan nombre y plata: eso puede ir en una clase abstracta entre medio.
+3. Cada uno calcula lo que ofrecería, revisa si le alcanza y responde cero si se retira.
+4. La subasta recuerda el precio y quién va ganando. En cada vuelta les pregunta a todos, menos a ese.
+5. Si alguien subió el precio hay otra vuelta. Si nadie ofreció en una vuelta completa, terminó.
+
+<!-- ojo -->
+Si al audaz no le alcanza para el doble, ofrece todo, pero solo si es más que el precio actual.
+
+<!-- pregunta -->
+```quiz
+question: El precio va en 20000. ¿Cuánto ofrece Sol, que es Redondo y tiene 40000?
+options:
+  - "20000"
+  - "21000"
+  - "30000"
+answer: 2
+explain: Tiene que ser un múltiplo de 10000 y mayor que el precio actual.
+```

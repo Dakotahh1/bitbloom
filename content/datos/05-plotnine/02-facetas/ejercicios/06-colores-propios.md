@@ -90,3 +90,24 @@ p.show()
 
 <!-- explicacion -->
 `scale_fill_manual` reemplaza la paleta automática, y los colores se asignan a los canales en orden alfabético. El subtítulo dice la unidad y la fuente cuenta de dónde salen los datos, dos cosas que el título no alcanza a decir.
+
+<!-- pasos -->
+1. Divide las ventas por su suma, pásalas a porcentaje y guárdalas en una columna nueva. Muestra la tabla.
+2. Indica los datos: el canal en x, las ventas en y, y otra vez el canal en el relleno.
+3. Suma las barras, sin leyenda.
+4. Suma la escala con tus colores y el tema.
+5. Agrega el título, el subtítulo y la fuente, que va como nota al pie.
+
+<!-- ojo -->
+Las barras muestran las ventas, y no el porcentaje.
+
+<!-- pregunta -->
+```quiz
+question: Un canal vendió 20 de un total de 50. ¿Qué porcentaje se muestra?
+options:
+  - "20.0"
+  - "40.0"
+  - "2.5"
+answer: 1
+explain: "20 dividido por 50 es 0.4."
+```

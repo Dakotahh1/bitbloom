@@ -124,3 +124,24 @@ public class Main {
 
 <!-- explicacion -->
 El número se lee antes del `switch`, aunque la dirección no exista. Si solo lo leyeras en los casos conocidos, el `2` de `saltar 2` quedaría esperando y el siguiente `sc.next()` lo tomaría como si fuera una dirección. Los paréntesis alrededor de `Math.abs(x) + Math.abs(y)` hacen la suma antes de unirla al texto; sin ellos se mostraría `32` en vez de `5`.
+
+<!-- pasos -->
+1. Parte en la posición 0, 0, con cero pasos, y lee la primera palabra.
+2. Hasta que llegue la palabra de término, lee también cuántos pasos son.
+3. Según la dirección, suma o resta en la coordenada que corresponde.
+4. Si la dirección no existe, muestra el aviso y no cuentes esos pasos.
+5. Al final, la distancia es la suma de las dos coordenadas sin su signo.
+
+<!-- ojo -->
+Los pasos de un comando desconocido se leen igual, pero no se suman.
+
+<!-- pregunta -->
+```quiz
+question: El robot hace norte 2, oeste 3 y sur 2. ¿A cuántas cuadras queda del inicio?
+options:
+  - "7"
+  - "3"
+  - "1"
+answer: 1
+explain: "Dio 7 pasos, pero norte y sur se anulan: queda en (-3, 0)."
+```

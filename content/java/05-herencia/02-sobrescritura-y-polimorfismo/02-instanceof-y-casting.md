@@ -85,6 +85,17 @@ El casting **no transforma el objeto**. `g` y `e` apuntan al mismo gerente de si
 
 Desde Java 16 los dos pasos se pueden juntar. `if (e instanceof Gerente g)` pregunta y, si la respuesta es sí, deja el objeto en `g` con el tipo `Gerente`. Las dos formas hacen lo mismo.
 
+```pip
+idea: "Primero pregunta con instanceof y después haz el cast. El objeto no cambia: cambia lo que el compilador te deja llamar."
+question: Ejecutas Gerente g = (Gerente) e;. ¿Cuántos objetos hay ahora?
+options:
+  - Uno más que antes
+  - Los mismos que antes
+  - Depende de la clase
+answer: 1
+explain: El cast no crea ni transforma nada. Las dos variables apuntan al mismo.
+```
+
 ## Si te equivocas de clase
 
 El compilador acepta el casting si *podría* ser cierto, y confía en ti. Si al ejecutar el objeto no era de esa clase, el programa se detiene con un `ClassCastException`:
@@ -123,6 +134,10 @@ if (e instanceof Gerente) {
 ```
 
 Cada clase nueva obliga a volver aquí a agregar un caso. Con un `sueldo()` que cada subclase sobrescribe, la línea es `total += e.sueldo()` para siempre. Deja `instanceof` para lo que de verdad pertenece a una sola clase, y para cuando recibes un `Object` y no sabes qué trae.
+
+```pip
+idea: Si preguntas qué es cada objeto para decidir qué calcular, seguramente falta un método que cada clase sobrescriba.
+```
 
 ```quiz
 question: "¿Qué pasa con Empleado e = new Gerente(); Practicante p = (Practicante) e;?"

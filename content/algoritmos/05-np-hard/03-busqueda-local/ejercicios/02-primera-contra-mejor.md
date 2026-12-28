@@ -196,3 +196,25 @@ print("Cota inferior:", max(max(duraciones), -(-sum(duraciones) // m)))
 Cada revisión completa cuesta O(n · m), y cada vecino se evalúa en O(1) porque un movimiento solo cambia dos cargas. La mejor mejora hace una revisión completa por movimiento; la primera mejora suele detenerse mucho antes, pero da más pasos, porque cada uno mejora menos.
 
 En el ejemplo, la primera mejora revisa 35 vecinos y la mejor mejora 60, y ambas terminan en el mismo makespan. Pero no siempre gana la primera: en una de las pruebas, con 200 trabajos y 10 máquinas, la primera mejora hace 100 movimientos pequeños y revisa más de 33 000 vecinos, mientras que la mejor mejora necesita 12 movimientos y 23 400 vecinos, y además termina en la cota inferior, así que su solución es óptima. Cuál conviene depende del problema y se decide con experimentos.
+
+<!-- pasos -->
+1. Arma la asignación inicial y la carga de cada máquina.
+2. Revisa los vecinos en el orden del enunciado: trabajo por trabajo y, en cada uno, máquina por máquina.
+3. Un cambio mejora si la máquina de destino, con el trabajo puesto, queda con menos carga que la que tenía la de origen.
+4. La primera mejora lo aplica apenas lo encuentra y vuelve al comienzo.
+5. La mejor mejora los revisa todos y aplica el que más baja la suma de cuadrados.
+6. Cuenta cada vecino que miras, sirva o no.
+
+<!-- ojo -->
+La última revisión, la que no encuentra nada, también suma vecinos revisados.
+
+<!-- pregunta -->
+```quiz
+question: Hay 5 trabajos y 3 máquinas, y ningún cambio mejora. ¿Cuántos vecinos se revisan?
+options:
+  - "5"
+  - "10"
+  - "15"
+answer: 1
+explain: Cada trabajo puede ir a las 2 máquinas distintas de la suya.
+```

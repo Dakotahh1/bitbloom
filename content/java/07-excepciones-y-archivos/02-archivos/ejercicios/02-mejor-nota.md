@@ -216,3 +216,23 @@ public class Main {
 
 <!-- explicacion -->
 Cada línea del archivo se convierte en un objeto apenas se lee, y desde ahí el programa trabaja con alumnos, no con textos. Por eso `reprobados` le pregunta a cada alumno `aprobo()` en vez de comparar notas: la regla del 4.0 vive en un solo lugar. Si el archivo no existe, `cargar` se detiene en la primera línea y el `main` salta directo al `catch`, sin llegar a pedir la mejor nota de una lista vacía.
+
+<!-- pasos -->
+1. Al cargar, lee un nombre y una nota mientras quede algo en el archivo. Crea el alumno y agrégalo.
+2. Para el mejor, parte con el primero y cámbialo solo por una nota más alta.
+3. El promedio es la suma de las notas dividida por cuántas son.
+4. Para los reprobados, cuenta los que no aprobaron. El alumno ya sabe responder eso.
+
+<!-- ojo -->
+Si dos empatan en la mejor nota, gana el que aparece antes en el archivo.
+
+<!-- pregunta -->
+```quiz
+question: Leo tiene un 4.0. ¿Cuenta entre los reprobados?
+options:
+  - Sí
+  - "No"
+  - Solo si todos los demás tienen más
+answer: 1
+explain: Reprueban los que tienen menos de 4.0.
+```

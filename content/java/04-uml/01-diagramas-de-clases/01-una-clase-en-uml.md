@@ -40,6 +40,17 @@ El nombre va con mayúscula y en negrita. Lo demás se escribe al revés que en 
 
 Una operación que no devuelve nada termina en el paréntesis, sin tipo. Los parámetros siguen la misma regla: `nombre: tipo`, separados por comas.
 
+```pip
+idea: En UML va primero el nombre y después el tipo, al revés que en Java.
+question: ¿Cómo se escribe private String nombre;?
+options:
+  - '"- String nombre"'
+  - '"- nombre: String"'
+  - '"+ nombre: String"'
+answer: 1
+explain: El signo menos es private. Después van el nombre, los dos puntos y el tipo.
+```
+
 `servir` aparece dos veces porque está sobrecargado. Cada versión lleva su propia línea, con sus parámetros.
 
 ## Visibilidad
@@ -65,6 +76,17 @@ Un diagrama no es una copia del código. Muestra lo que se necesita para entende
 - Los getters y setters que no tienen nada especial se suelen omitir.
 - Unos puntos suspensivos indican que hay más miembros de los que se dibujaron.
 - Las variables locales de un método **nunca** aparecen. Solo van los atributos.
+
+```pip
+idea: El diagrama muestra lo que la clase tiene y ofrece, no lo que pasa dentro de sus métodos.
+question: ¿Cuál de estos no aparece en un diagrama de clases?
+options:
+  - Un atributo privado
+  - La variable i de un ciclo
+  - Un método static
+answer: 1
+explain: "Es una variable local: solo existe mientras el método trabaja."
+```
 
 ```quiz
 question: ¿Cómo se escribe en UML el método public double promedio(int desde, int hasta)?

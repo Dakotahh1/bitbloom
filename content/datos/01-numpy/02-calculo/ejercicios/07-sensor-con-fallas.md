@@ -69,3 +69,24 @@ print("Completas:", lecturas.tolist())
 
 <!-- explicacion -->
 Si las fallas se dejaran como `-1`, el promedio bajaría. Marcarlas como `NaN` las saca de la cuenta de `np.nanmean`. La máscara se guarda antes de cambiar los datos, porque después de poner `NaN` ya no hay ningún `-1` que buscar.
+
+<!-- pasos -->
+1. Arma una máscara con las lecturas que son -1, y guárdala.
+2. Suma la máscara para contar las fallas.
+3. Marca esas lecturas como datos que faltan.
+4. Calcula el promedio que ignora lo que falta, y redondéalo.
+5. Con la misma máscara, pon ese promedio donde había fallas.
+
+<!-- ojo -->
+El reemplazo usa el promedio ya redondeado.
+
+<!-- pregunta -->
+```quiz
+question: Las lecturas son 20, -1 y 22. ¿Cuál es el promedio?
+options:
+  - "13.7"
+  - "21.0"
+  - "20.5"
+answer: 1
+explain: "La falla no cuenta: es el promedio de 20 y 22."
+```

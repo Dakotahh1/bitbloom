@@ -100,3 +100,12 @@ print(f"Empieza el día {mejor_inicio + 1}")
 
 <!-- explicacion -->
 Cada día se compara con el anterior, por eso el recorrido parte del índice 1 y usa `temperaturas[i - 1]`. La racha actual crece o se reinicia, y cuando supera a la mejor se calcula dónde empezó: si termina en `i` y tiene largo `actual`, empezó en `i - actual + 1`.
+
+<!-- pasos -->
+1. Lleva el largo de la racha actual y el de la mejor, con el día en que empezó.
+2. Recorre desde el segundo día, comparando cada temperatura con la anterior.
+3. Si subió, la racha crece. Si no, empieza otra de largo 1.
+4. Si la actual supera a la mejor, guárdala con su día de inicio.
+
+<!-- ojo -->
+Dos temperaturas iguales cortan la racha. Si dos rachas empatan, vale la primera.

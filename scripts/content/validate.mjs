@@ -3,6 +3,7 @@
 //   node scripts/content/validate.mjs            check everything
 //   node scripts/content/validate.mjs --fill     write missing expected outputs (tests without `out`)
 //   node scripts/content/validate.mjs --only=c   one language (or --only=python, --only=<topic>)
+//   node scripts/content/validate.mjs --only=ayudas   what Pip helps with, without running code
 //   node scripts/content/validate.mjs --jobs=4   the same checks, split among 4 processes
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { spawn, spawnSync } from 'node:child_process';
@@ -10,6 +11,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as yaml from 'js-yaml';
+import { doubtProblems, exerciseProblems, momentProblems } from './help.mjs';
 import { codeLang, loadCourse, LANGS, runnerOf, splitFrontmatter } from './lib.mjs';
 import { compareOutput, normalize, sameOutput } from '../../src/lib/runtimes/judge-core.js';
 import { breaches, describeBreaches, RULES, topicOrder } from '../../src/lib/content/restrictions.js';
@@ -33,9 +35,12 @@ const mine = () => unit++ % shards === shard - 1;
 /** Checks of a whole list, which only one process has to do. */
 const first = shard === 1;
 
+/** Parts of the content that --only can name instead of a world or a topic. */
+const SECTIONS = ['lecciones', 'juegos', 'tour', 'ayudas'];
+
 /** With --only=<topic> or --only=desafio-<id>, just the worlds that have it. */
 const WORLDS = LANGS.filter((lang) => {
-  if (!only || LANGS.includes(only) || ['lecciones', 'juegos', 'tour'].includes(only)) return true;
+  if (!only || LANGS.includes(only) || SECTIONS.includes(only)) return true;
   const base = join(root, 'content', lang);
   const names = (dir) => readdirSync(join(base, dir), { withFileTypes: true }).filter((d) => d.isDirectory());
   return names('.').some((mod) =>
@@ -353,7 +358,7 @@ const READS_INPUT = {
   python: /\binput\s*\(|\bsys\.stdin\b/,
 };
 // --only=<tema> checks that topic's lessons too.
-const onlyTopic = only && !LANGS.includes(only) && !['lecciones', 'juegos', 'tour'].includes(only) ? only : null;
+const onlyTopic = only && !LANGS.includes(only) && !SECTIONS.includes(only) ? only : null;
 for (const lang of WORLDS) {
   const runSnippet = lessonRunners[runnerOf(lang)];
   if (!runSnippet || (only && only !== lang && only !== 'lecciones' && !onlyTopic)) continue;
@@ -396,6 +401,45 @@ for (const lang of WORLDS) {
         fail(where, `la salida mostrada no coincide\n    mostrada: ${JSON.stringify(shown)}\n    salida:   ${JSON.stringify(r.stdout)}`);
     }
   }
+}
+
+// Pip's help: every exercise has its plan and a case or a question, every topic its doubts, and
+// every lesson the idea Pip stops at. It only reads text, so one process does it all.
+for (const lang of first ? WORLDS : []) {
+  if (only && only !== lang && only !== 'ayudas' && !onlyTopic) continue;
+  const { allExercises, bundles, doubts, index } = course(lang);
+  const here = (topicId) => !onlyTopic || topicId === onlyTopic;
+
+  for (const ex of allExercises) {
+    if (!here(ex.topicId)) continue;
+    const where = `${lang}/${ex.id}`;
+    if (ex.topicId.startsWith('desafio-')) {
+      if (ex.help) fail(where, 'un desafío no lleva ayudas');
+    } else {
+      checked++;
+      for (const p of exerciseProblems(ex)) fail(where, p);
+    }
+  }
+
+  const lessons = Object.values(bundles).flatMap((b) => b.lessons);
+  for (const l of lessons) {
+    if (!here(l.topicId)) continue;
+    const moments = [...l.html.matchAll(/data-moment="([^"]*)"/g)].map((m) => JSON.parse(unescapeHtml(m[1])));
+    checked++;
+    for (const p of momentProblems(moments, l.html)) fail(`${lang}/${l.id}`, p);
+  }
+
+  const lessonHtml = new Map(lessons.map((l) => [l.id, l.html]));
+  checked += doubts.length;
+  for (const p of doubtProblems(doubts, { lessonHtml })) fail(`${lang}/dudas`, p);
+  for (const t of index.modules.flatMap((m) => m.topics)) {
+    const n = doubts.filter((d) => d.topicId === t.id).length;
+    if (n < 6) fail(`${lang}/${t.id}`, `tiene ${n} dudas; se esperan al menos 6`);
+  }
+}
+
+function unescapeHtml(s) {
+  return s.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 }
 
 /** Fewest items a level needs so a full round never runs short. */

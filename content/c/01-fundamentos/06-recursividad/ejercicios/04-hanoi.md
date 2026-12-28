@@ -116,3 +116,22 @@ int main(void) {
 
 <!-- explicacion -->
 La idea recursiva resuelve todo: para mover `n` discos, mueves los `n - 1` de arriba a la torre auxiliar, mueves el más grande a su destino y vuelves a poner los `n - 1` encima. Cada paso usa el mismo procedimiento con un disco menos. La cantidad de movimientos siempre es 2 elevado a `n`, menos 1. La variable `movimientos` está declarada fuera de las funciones, así que es **global**: todas las funciones la ven. Úsalas con cuidado, porque cualquier parte del programa puede cambiarlas.
+
+<!-- pasos -->
+1. Si no quedan discos, no hay nada que mover.
+2. Para mover una pila, pasa primero todos los discos menos el de más abajo a la torre auxiliar.
+3. Mueve el disco grande a su destino, muestra el movimiento y cuéntalo.
+4. Pasa la pila que quedó en la auxiliar encima del disco grande.
+
+<!-- ojo -->
+En cada llamada las torres cambian de papel: la que antes era el destino puede ser ahora la auxiliar.
+
+<!-- pregunta -->
+```quiz
+question: Con 3 discos, ¿a qué torre va primero el disco 1?
+options:
+  - A la B
+  - A la C
+answer: 1
+explain: Los discos 1 y 2 tienen que quedar en la B para liberar el 3. Para que el 2 llegue a la B, el 1 espera en la C.
+```

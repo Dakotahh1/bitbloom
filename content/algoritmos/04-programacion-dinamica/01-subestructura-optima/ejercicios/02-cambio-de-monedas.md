@@ -145,3 +145,24 @@ for _ in range(q):
 La recurrencia prueba cada moneda como la primera y resuelve lo que falta de la misma forma, así que no se le escapa ninguna manera de pagar. La voraz, en cambio, se compromete con la moneda más grande y nunca revisa esa elección.
 
 Con monedas de 4 y 7, la voraz paga 8 con una de 7 y se queda con 1 que no puede pagar, aunque dos monedas de 4 bastaban. Con los sistemas de monedas que se usan en la práctica la voraz suele funcionar, pero eso depende de los valores, no es una propiedad general.
+
+<!-- pasos -->
+1. Para el óptimo, prueba cada moneda que cabe como la primera, y resuelve lo que falta de la misma forma.
+2. Quédate con la menor cantidad. Para pagar 0 no hace falta ninguna.
+3. Si ninguna moneda sirve, el monto es imposible. Puedes representarlo con infinito.
+4. Para la voraz, recorre las monedas de mayor a menor y usa todas las que quepan de cada una.
+5. Si al final le sobra algo por pagar, la voraz no lo logró.
+
+<!-- ojo -->
+Que la voraz no logre pagar no quiere decir que el monto sea imposible.
+
+<!-- pregunta -->
+```quiz
+question: Hay monedas de 1, 4 y 5, y el monto es 8. ¿Cuántas monedas usa la mejor forma, y cuántas la voraz?
+options:
+  - "2 y 2"
+  - "2 y 4"
+  - "4 y 4"
+answer: 1
+explain: La mejor es 4 + 4. La voraz toma 5 + 1 + 1 + 1.
+```

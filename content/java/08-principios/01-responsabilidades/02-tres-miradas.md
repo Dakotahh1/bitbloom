@@ -98,6 +98,17 @@ public class Main {
 
 Desde las dos primeras miradas son lo mismo. Desde la tercera son muy distintas: una guarda todas las notas y puede llegar a borrar la peor, y la otra ocupa siempre el mismo espacio. Elegir entre ellas es una decisión de implementación, y se puede cambiar después sin avisarle a nadie.
 
+```pip
+idea: Si cambias cómo está hecha una clase y nadie más se entera, la separación quedó bien.
+question: ¿Cuál de estas frases es una especificación?
+options:
+  - Un promedio guarda la suma y cuántas notas van
+  - Tiene un método para agregar una nota y otro que entrega el promedio
+  - Sirve para saber cómo le va a un curso
+answer: 1
+explain: Dice qué se le puede pedir, sin contar cómo lo hace.
+```
+
 ## Para qué sirve separarlas
 
 **Para conversar.** Con quien encarga el programa se habla de responsabilidades. Decirle que «el gimnasio es un `HashMap`» no ayuda a saber si se entendió el problema.

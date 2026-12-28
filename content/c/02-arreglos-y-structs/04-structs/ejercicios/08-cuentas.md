@@ -208,3 +208,13 @@ int main(void) {
 
 <!-- explicacion -->
 Si las funciones recibieran un `Cuenta` por valor, trabajarían sobre una copia y los saldos de `main` nunca cambiarían. Con un puntero, `c->saldo` es el saldo de la cuenta original; la flecha es la forma corta de `(*c).saldo`. `transferir` no repite la lógica: si `girar` rechaza el monto, no se deposita nada y ninguna de las dos cuentas cambia.
+
+<!-- pasos -->
+1. Escribe las funciones que reciben un puntero y cambian el saldo de la cuenta apuntada.
+2. La transferencia puede usar las otras dos: solo deposita si el giro resultó.
+3. Lee la letra de la operación y repite hasta la que termina.
+4. Según la letra, lee sus datos y llama a la función que corresponde.
+5. Usa lo que devuelve para elegir el mensaje, y al final muestra los dos saldos.
+
+<!-- ojo -->
+Una operación rechazada no cambia ningún saldo. Y las cuentas 1 y 2 están en las posiciones 0 y 1 del arreglo.

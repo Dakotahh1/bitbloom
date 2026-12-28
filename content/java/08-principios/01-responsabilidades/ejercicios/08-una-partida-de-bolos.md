@@ -223,3 +223,25 @@ public class Main {
 
 <!-- explicacion -->
 `Partida` no conoce las reglas del puntaje, y `Turno` no sabe cuántos turnos hay. `sumar` delega: usa lo que tiene y le pide al siguiente lo que falta, que a su vez puede pedirle al que viene. Por eso tres turnos seguidos de 10 funcionan sin un caso especial, y el último tampoco lo necesita, porque los lanzamientos extra son otro turno más de la cadena.
+
+<!-- pasos -->
+1. Un turno guarda sus lanzamientos y sabe si terminó: con dos, o con uno que botó los 10.
+2. Cada turno conoce al que viene después.
+3. Los puntos de un turno son la suma de los lanzamientos desde él: dos si quedaron palos, tres si botó los 10.
+4. Si los suyos no alcanzan, le pide al siguiente los que faltan. Si no hay siguiente, todavía no se sabe.
+5. La partida pone cada lanzamiento en el último turno, y crea otro cuando ese termina.
+6. Al mostrar, lleva el acumulado y detente en el décimo: los lanzamientos extra quedaron después.
+
+<!-- ojo -->
+Se muestra lo acumulado hasta cada turno, no lo que vale cada uno.
+
+<!-- pregunta -->
+```quiz
+question: Un turno bota los 10 con el primer lanzamiento, y después vienen un 3 y un 4. ¿Cuánto vale ese turno?
+options:
+  - "10"
+  - "13"
+  - "17"
+answer: 2
+explain: Vale 10 más los dos lanzamientos siguientes.
+```

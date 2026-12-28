@@ -243,3 +243,24 @@ public class Main {
 
 <!-- explicacion -->
 Como las cuatro excepciones heredan de `BancoException`, un solo `catch` las atrapa a todas, y los métodos pueden declarar `throws BancoException` aunque lancen cualquiera de ellas. Si más adelante alguna necesitara un trato especial, bastaría con agregar su propio `catch` antes del general. En `transferir`, `saldoDe(destino)` se llama solo para revisar que la cuenta exista: todas las revisiones ocurren antes del primer `put`, y por eso una transferencia rechazada no deja el dinero a medio camino.
+
+<!-- pasos -->
+1. La clase base recibe un mensaje y se lo pasa a su superclase. Las otras cuatro la extienden y arman el suyo.
+2. El banco guarda los saldos en un mapa ordenado por nombre.
+3. Escribe dos ayudas: una revisa el monto, y la otra entrega el saldo de una cuenta o lanza que no existe.
+4. Cada operación revisa todo primero, y recién al final cambia los saldos.
+5. El programa atrapa la clase base: así, un solo catch sirve para las cuatro.
+
+<!-- ojo -->
+Al abrir una cuenta se permite el monto cero. En las demás operaciones, no.
+
+<!-- pregunta -->
+```quiz
+question: Zoe no tiene cuenta. ¿Qué error da «transferir Ana Zoe -10»?
+options:
+  - "monto inválido: -10"
+  - no existe la cuenta Zoe
+  - Ana no tiene $-10
+answer: 0
+explain: El monto se revisa antes que las cuentas.
+```

@@ -201,3 +201,24 @@ print("Componentes de un nodo:", sum(1 for grupo in grupos if len(grupo) == 1))
 Como los recorridos empiezan desde los nodos en orden creciente, cada componente aparece en el orden de su menor nodo, y ese nodo es justamente el que inicia su recorrido. `max` devuelve la primera componente que alcanza el tamaño máximo, que es la del menor nodo más chico.
 
 Aunque se hacen muchos recorridos, cada nodo entra a la pila una sola vez y cada lista se revisa una vez: todo cuesta O(n + m). En el grafo generado con 150 000 arcos sobre 100 000 nodos aparece una componente gigante con más del 90 % de los nodos, y por eso la recursión no sirve.
+
+<!-- pasos -->
+1. Parte con todos los nodos sin visitar.
+2. Recórrelos en orden. Cada uno que siga sin visitar empieza una componente nueva.
+3. Desde él, visita con una pila a todos los que se alcanzan, y guárdalos en su grupo.
+4. Si el grafo es chico, muestra cada grupo ordenado.
+5. Cuenta los grupos, busca el más grande y cuenta los que tienen un solo nodo.
+
+<!-- ojo -->
+Si dos componentes empatan en tamaño, sirve la que encontraste primero.
+
+<!-- pregunta -->
+```quiz
+question: Hay 6 nodos y los arcos 0-1, 2-3 y 1-2. ¿Cuántas componentes hay?
+options:
+  - "1"
+  - "2"
+  - "3"
+answer: 2
+explain: Del 0 al 3 quedan juntos. El 4 y el 5 están solos, y cada uno es una componente.
+```

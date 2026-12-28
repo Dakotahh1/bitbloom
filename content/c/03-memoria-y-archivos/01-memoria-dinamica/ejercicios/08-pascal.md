@@ -152,3 +152,24 @@ int main(void) {
 
 <!-- explicacion -->
 `t` es un arreglo de punteros, y cada puntero apunta a una fila pedida por separado, con su propio largo. Igual se puede escribir `t[i][j]`: `t[i]` entrega la dirección de la fila y `[j]` el elemento dentro de ella. Si alguna fila no se puede reservar, `liberar(t, i)` devuelve las `i` filas que ya existían antes de rendirse. Al final, cada fila se libera antes que el arreglo que guarda sus direcciones.
+
+<!-- pasos -->
+1. Pide el arreglo de filas.
+2. Para cada una, pide solo los enteros que tiene: uno más que la anterior.
+3. Pon un 1 al principio y otro al final.
+4. Llena los del medio sumando los dos que están encima, en la fila anterior.
+5. Muestra el triángulo, suma cuántos enteros reservaste y libera todo.
+
+<!-- ojo -->
+En la primera fila, el 1 del principio y el del final son el mismo.
+
+<!-- pregunta -->
+```quiz
+question: Una fila es 1 3 3 1. ¿Cuál es la siguiente?
+options:
+  - "1 4 4 1"
+  - "1 4 6 4 1"
+  - "1 3 6 3 1"
+answer: 1
+explain: "Cada número del medio suma los dos de encima: 1 y 3, 3 y 3, 3 y 1. Y cada fila tiene un número más que la anterior."
+```

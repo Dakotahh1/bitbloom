@@ -28,6 +28,17 @@ El segundo argumento de `fopen` es el **modo**:
 > [!IMPORTANT]
 > Revisa siempre que `fopen` no haya devuelto `NULL` antes de usar el archivo, y ciérralo con `fclose` al terminar. Lo que escribes puede quedar en memoria y no llegar al archivo hasta que lo cierras.
 
+```pip
+idea: Abrir un archivo puede fallar, y `fopen` lo avisa devolviendo `NULL`. Si no lo revisas, el programa se cae más adelante, al usar ese puntero.
+question: Abres con "r" un archivo que no existe. ¿Qué pasa?
+options:
+  - Se crea vacío
+  - fopen devuelve NULL
+  - fopen devuelve 0 datos leídos
+answer: 1
+explain: Para leer, el archivo ya tiene que existir. Los que lo crean son los modos "w" y "a".
+```
+
 ## Escribir con fprintf
 
 `fprintf` es igual a `printf`, pero recibe primero el archivo donde escribir:
@@ -70,6 +81,17 @@ float nota;
 while (fscanf(f, "%29s %f", nombre, &nota) == 2) {
     printf("%s: %.1f\n", nombre, nota);
 }
+```
+
+```pip
+idea: "`fscanf` devuelve cuántos datos logró leer. Compara ese número con los que esperabas y sabrás cuándo se acabó el archivo."
+question: Cada línea tiene un nombre y dos notas. ¿Con qué número comparas lo que devuelve fscanf?
+options:
+  - "1"
+  - "2"
+  - "3"
+answer: 2
+explain: "Son tres datos por línea: el nombre y las dos notas."
 ```
 
 ## Leer línea por línea con fgets

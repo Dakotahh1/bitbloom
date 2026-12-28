@@ -73,6 +73,17 @@ Total: $46900
 - Una interfaz se usa como tipo, igual que una superclase: la lista de `Pagable` acepta cualquier cosa que se pueda pagar, y el polimorfismo funciona igual.
 - Un método `default` sí tiene cuerpo: es lo que reciben las clases que no lo sobrescriben. `Factura` usa el `detalle` por defecto y `Multa` escribe el suyo.
 
+```pip
+idea: "Una interfaz es una promesa: quien la implementa tiene esos métodos, y se puede tratar igual que los demás."
+question: Escribes una clase Arriendo que implementa Pagable, solo con monto(). ¿Qué hace su detalle()?
+options:
+  - No compila, porque falta
+  - Usa el de la interfaz
+  - Entrega null
+answer: 1
+explain: "detalle es default: tiene cuerpo, y lo reciben las que no lo escriben."
+```
+
 ## Varias interfaces
 
 Una clase hereda de una sola clase, pero puede implementar todas las interfaces que quiera: `class Cancion implements Reproducible, Descargable`. Cada interfaz describe una capacidad, y un objeto puede tener varias.
@@ -114,6 +125,17 @@ Resta: 8
 
 La lambda `(a, b) -> a + b` es un objeto que implementa `Operacion`: su método `aplicar` devuelve `a + b`. Java deduce los tipos de `a` y `b` a partir de la interfaz. Así se pueden guardar comportamientos en variables y pasarlos a métodos, que es justo lo que vas a hacer con los comparadores.
 
+```pip
+idea: Una lambda es una forma corta de implementar una interfaz que tiene un solo método.
+question: Operacion medio = (a, b) -> (a + b) / 2;. ¿Qué entrega medio.aplicar(4, 8)?
+options:
+  - "4"
+  - "6"
+  - "12"
+answer: 1
+explain: aplicar calcula lo que está después de la flecha, con a en 4 y b en 8.
+```
+
 ## En un diagrama
 
 Una interfaz lleva `«interfaz»` sobre su nombre. Las clases que la implementan se unen a ella con una línea punteada y la misma punta de la herencia:
@@ -148,6 +170,10 @@ Pagable <|.. Multa
 | Cuántas | se hereda de una sola | se implementan varias |
 
 Cuando dudes, empieza por una interfaz: es más flexible, porque no ocupa el único `extends` de la clase.
+
+```pip
+idea: Si comparten atributos y código, clase abstracta. Si solo comparten lo que saben hacer, interfaz.
+```
 
 ```quiz
 question: ¿Cuál de estas declaraciones compila, si Reproducible y Descargable son interfaces y Archivo es una clase?

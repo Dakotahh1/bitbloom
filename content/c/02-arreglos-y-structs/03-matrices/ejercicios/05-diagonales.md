@@ -115,3 +115,12 @@ int main(void) {
 
 <!-- explicacion -->
 Para recorrer una diagonal no hace falta un ciclo doble: basta un índice, porque en cada fila hay un único elemento de cada diagonal. En la principal está en la columna `i`; en la secundaria, contando desde la derecha, en la columna `n - 1 - i`. Cuando `n` es impar, el elemento del centro pertenece a las dos, y se suma en ambas.
+
+<!-- pasos -->
+1. Lee la matriz.
+2. Recorre las filas una sola vez: en cada una hay un elemento de cada diagonal.
+3. En la principal, la columna es igual a la fila. En la secundaria, la columna retrocede mientras la fila avanza.
+4. Acumula cada diagonal por separado y muéstralas.
+
+<!-- ojo -->
+La diagonal secundaria parte en la esquina superior derecha.

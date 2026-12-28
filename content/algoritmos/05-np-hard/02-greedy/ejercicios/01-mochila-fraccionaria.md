@@ -499,3 +499,24 @@ print(f"Valor total: {total:.2f}")
 Este voraz es óptimo para la mochila fraccionaria. Si una solución lleva menos de lo posible del producto con mejor valor por kilo y algo de uno peor, cambiar kilos del peor por kilos del mejor no baja el valor; repitiendo el cambio se llega a la solución voraz. Ordenar cuesta O(n log n) y el recorrido, O(n).
 
 Solo el último producto queda a medias: todos los anteriores caben completos. Si los productos no se pudieran partir, este mismo criterio dejaría de ser óptimo, como verás en el ejercicio «Cuando falla el voraz».
+
+<!-- pasos -->
+1. Calcula el valor por kilo de cada producto y ordénalos de mayor a menor. Si empatan, va primero el de menor número.
+2. Recórrelos en ese orden y toma lo más que puedas: todo el stock, o el espacio que queda.
+3. Suma la parte del valor que corresponde a lo que tomaste.
+4. Muestra cada producto según si lo llevaste entero o en parte, y descuenta el espacio.
+5. Cuando la bolsa se llene, detente. Si sobró espacio, muéstralo antes del total.
+
+<!-- ojo -->
+El valor que trae la entrada es por todo el stock, no por kilo.
+
+<!-- pregunta -->
+```quiz
+question: La bolsa resiste 5 kilos. Hay 4 kilos que valen 20 y 3 kilos que valen 18. ¿Cuál es el valor total?
+options:
+  - "26.00"
+  - "28.00"
+  - "38.00"
+answer: 1
+explain: Van los 3 kilos que valen 6 cada uno, y después 2 de los que valen 5.
+```

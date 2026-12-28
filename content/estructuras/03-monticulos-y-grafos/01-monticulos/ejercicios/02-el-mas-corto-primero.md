@@ -151,3 +151,13 @@ int main(void) {
 Con la duración cambiada de signo, el trabajo más corto tiene la prioridad más alta y sale primero. Los empates se resuelven solos, porque `heap.h` saca primero al que entró antes.
 
 Hacer primero lo más corto da la menor espera promedio posible: cada trabajo hace esperar a todos los que vienen después, así que conviene que los que hacen esperar sean los cortos. Como los trabajos viven en un arreglo, la cola guarda punteros a sus casillas y no hace falta pedir memoria.
+
+<!-- pasos -->
+1. Agrega todos los trabajos a la cola con prioridad, de modo que salga primero el más corto.
+2. Lleva un reloj que parte en cero.
+3. Saca un trabajo. Su espera es lo que marca el reloj, y termina cuando pasa su duración.
+4. Suma la espera al total y avanza el reloj.
+5. Al final, divide el total por la cantidad de trabajos.
+
+<!-- ojo -->
+El promedio lleva decimales. Si divides dos enteros, los pierdes.

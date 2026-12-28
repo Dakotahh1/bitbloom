@@ -29,6 +29,17 @@ Se lee así: por cada pareja de un actor y una obra que están relacionados, hay
 
 La señal para reconocerla es siempre la misma. Aparece en relaciones de muchos a muchos, con un dato que no sabes en qué lado poner: la nota de un alumno en un ramo, el precio de un producto en cada tienda, la fecha en que alguien arrendó algo.
 
+```pip
+idea: "Si un dato depende de los dos objetos a la vez, no es de ninguno: es de la relación."
+question: Varias recetas llevan harina, cada una en distinta cantidad. ¿De quién es la cantidad?
+options:
+  - De la receta
+  - De la harina
+  - De la relación entre las dos
+answer: 2
+explain: La harina va en otra cantidad en cada receta, y una receta tiene muchas cantidades.
+```
+
 ## En el código
 
 Java no tiene una forma especial de escribirla. Es una clase común, que guarda una referencia a cada lado además de sus propios datos:
@@ -145,6 +156,10 @@ Papel "1..*" -- "1" Obra
 ```
 
 Este segundo dibujo también es correcto para el código de arriba, y es el que más se parece a él. El primero dice algo más: que no se repiten parejas.
+
+```pip
+idea: "En el código es una clase común: una referencia a cada lado y sus propios datos. Hay un solo objeto por cada pareja."
+```
 
 ```quiz
 question: En una feria, varios puestos venden los mismos productos, cada uno a su precio. ¿Dónde va el precio?

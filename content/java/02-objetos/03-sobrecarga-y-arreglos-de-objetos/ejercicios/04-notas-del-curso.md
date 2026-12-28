@@ -160,3 +160,12 @@ public class Main {
 
 <!-- explicacion -->
 El promedio no se guarda en un atributo: se calcula cuando se pide, así nunca queda desactualizado. `new double[] {n1, n2, n3}` crea un arreglo con esos valores en una línea; también podrías usar tres atributos, pero el arreglo deja el promedio igual si mañana son cuatro notas.
+
+<!-- pasos -->
+1. Cada alumno guarda su nombre y sus notas, calcula su promedio y responde si aprobó.
+2. Lee los alumnos en un arreglo.
+3. Recórrelo una vez: muestra cada uno, suma su promedio, cuenta si aprobó y quédate con el mejor.
+4. Divide la suma por la cantidad de alumnos y muestra los resultados.
+
+<!-- ojo -->
+El promedio de cada alumno va con un decimal y el del curso, con dos.

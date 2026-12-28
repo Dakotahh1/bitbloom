@@ -85,3 +85,24 @@ p.show()
 
 <!-- explicacion -->
 La línea muestra la tendencia y los puntos marcan dónde hay datos de verdad. Como las dos capas comparten el mismo `aes`, basta declararlo una vez en `ggplot`.
+
+<!-- pasos -->
+1. Suma los montos y muéstralos con un decimal.
+2. Busca en qué fila está el mayor y muestra su mes.
+3. Indica los datos y qué columna va en cada eje.
+4. Suma dos capas: la línea y los puntos.
+5. Agrega el título y los nombres de los ejes, y muéstralo.
+
+<!-- ojo -->
+El mejor mes se muestra con su número, como viene en el archivo.
+
+<!-- pregunta -->
+```quiz
+question: Las ventas de tres meses son 10.5, 12.0 y 11.5. ¿Qué total se muestra?
+options:
+  - "12.0"
+  - "34.0"
+  - "11.3"
+answer: 1
+explain: Es la suma de los tres.
+```

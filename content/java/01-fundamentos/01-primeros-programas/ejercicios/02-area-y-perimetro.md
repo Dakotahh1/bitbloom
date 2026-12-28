@@ -65,3 +65,12 @@ public class Main {
 
 <!-- explicacion -->
 `readLine` entrega textos, así que cada uno pasa por `Integer.parseInt` antes de calcular. En la primera línea que se muestra no hacen falta paréntesis: `*` se calcula antes que `+`, así que primero se multiplica y después se une al texto. En la segunda sí: sin ellos, Java uniría `"Perímetro: " + 2 * base` como texto y después le pegaría el resto.
+
+<!-- pasos -->
+1. Lee la base y la altura, y convierte cada línea en un entero.
+2. El área es una multiplicada por la otra.
+3. El perímetro es la suma de los cuatro lados.
+4. Muestra cada resultado con su nombre adelante.
+
+<!-- ojo -->
+La suma del perímetro va entre paréntesis: después de un texto, el signo más une en vez de sumar.

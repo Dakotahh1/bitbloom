@@ -102,3 +102,12 @@ print("Entera:", precio[n])
 Cualquier forma de cortar la varilla tiene un primer trozo, y lo que queda después de cortarlo es una varilla más corta que conviene vender de la mejor forma posible. Por eso basta probar todos los largos del primer trozo.
 
 La recursión hace 2ⁿ llamadas, tantas como formas de cortar la varilla en orden, y por eso las pruebas llegan solo hasta largo 16. Hay apenas n + 1 subproblemas distintos, r(0) a r(n): el próximo tema los resuelve una sola vez cada uno.
+
+<!-- pasos -->
+1. Define la función: lo más que se gana con una varilla de cierto largo.
+2. Prueba todos los largos posibles para el primer trozo, incluso el de la varilla entera.
+3. Para cada uno, suma su precio y lo mejor que se puede hacer con lo que queda.
+4. Quédate con el máximo. Una varilla de largo 0 no vale nada.
+
+<!-- ojo -->
+Se puede cortar varias veces, y pueden salir varios trozos del mismo largo.

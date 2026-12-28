@@ -113,3 +113,13 @@ public class Main {
 
 <!-- explicacion -->
 Contar desde el final evita preocuparse de cuántos modificadores hay: con `static`, con `final` o con los dos, el nombre es siempre la última palabra y el tipo la penúltima. Los espacios en `contains(" static ")` importan, porque sin ellos un atributo llamado `estatica` también calzaría.
+
+<!-- pasos -->
+1. Saca el punto y coma y corta la línea en palabras.
+2. La primera palabra da el símbolo.
+3. El nombre es la última y el tipo, la penúltima.
+4. Arma el símbolo, el nombre, los dos puntos y el tipo.
+5. Si la línea trae static, agrega la marca al final.
+
+<!-- ojo -->
+static y final pueden venir o no. Por eso conviene contar las palabras desde el final.

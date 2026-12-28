@@ -110,6 +110,17 @@ Error: no existe la tarea 5
 - `getTareas` entrega una copia de la lista, para que nadie de afuera pueda agregar o borrar tareas saltándose las reglas.
 - Cambiar la interfaz, por ejemplo de órdenes escritas a un menú numerado, no toca ni una línea de `Tarea` ni de `GestorTareas`.
 
+```pip
+idea: Cada capa sabe una sola cosa. El modelo, sus reglas. La lógica, las operaciones. La interfaz, cómo conversar con la persona.
+question: Ahora las tareas tienen una prioridad que va de 1 a 3. ¿Dónde se revisa?
+options:
+  - En Tarea
+  - En Main
+  - En el archivo
+answer: 0
+explain: Es una regla de cada tarea, así que la cuida el modelo.
+```
+
 ## El diseño en UML
 
 Antes de escribir un sistema, conviene dibujar sus clases. El diagrama de este ejemplo es:
@@ -148,6 +159,10 @@ Esta forma de separar tiene un nombre muy usado: **MVC**, por modelo, vista y co
 2. Anota los verbos: suelen ser los métodos de la lógica.
 3. Para cada regla ("no se puede prestar un libro prestado"), decide qué método la revisa y qué excepción lanza.
 4. Dibuja el diagrama, escribe el modelo, después la lógica y al final la interfaz.
+
+```pip
+idea: "Parte por lo que no depende de nadie: el modelo se puede probar antes de que exista el resto."
+```
 
 ```quiz
 question: En un sistema por capas, ¿dónde debería ir System.out.println("No hay stock")?

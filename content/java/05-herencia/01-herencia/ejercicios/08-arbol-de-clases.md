@@ -197,3 +197,13 @@ public class Main {
 
 <!-- explicacion -->
 Como en Java cada clase tiene una sola superclase, basta un mapa de cada clase a la suya, y subir es seguir el mapa hasta que no haya nada. `Object` no está como clave, así que `get` devuelve `null` y el ciclo termina. Todas las preguntas se apoyan en `jerarquia`: ser un tipo de otra clase es estar en ese camino, y juntarse es compartir un punto de él.
+
+<!-- pasos -->
+1. Guarda en un mapa la superclase de cada clase. Si no dice ninguna, es Object.
+2. Escribe un método que arme el camino de una clase hacia arriba, hasta que no haya más.
+3. Con él respondes dos preguntas: la jerarquía es el camino, y una clase es otra si esa otra aparece en él.
+4. La más cercana en común es la primera de un camino que también está en el otro.
+5. Las hijas son las clases cuya superclase es la que te preguntan.
+
+<!-- ojo -->
+Object no se declara, pero también pueden preguntar por ella.

@@ -233,3 +233,13 @@ public class Main {
 
 <!-- explicacion -->
 En el diagrama, el rombo del lado de `ListaDeEspera` dice que la lista contiene a sus grupos, y el `1` y el `*`, que una lista tiene muchos. `remove(i)` devuelve el elemento que quitó, así que `sentar` saca al grupo de la fila y se lo entrega al `main` en el mismo paso. Que `sentar` devuelva `null` cuando nadie cabe deja la decisión del mensaje en el `main`: la clase solo maneja la fila.
+
+<!-- pasos -->
+1. El grupo guarda su nombre y cuántos son, y sabe mostrarse.
+2. Al llegar va al final de la lista, y su lugar es cuántos hay ahora.
+3. Para sentar, recorre desde el primero y saca al que quepa. Si nadie cabe, entrega null.
+4. Para irse, búscalo por su nombre, sácalo y responde si estaba.
+5. El principal lee cada orden y elige el mensaje según lo que respondió la lista.
+
+<!-- ojo -->
+Un grupo cabe también cuando son justo tantos como la mesa.

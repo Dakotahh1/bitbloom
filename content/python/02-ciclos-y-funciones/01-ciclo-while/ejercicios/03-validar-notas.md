@@ -92,3 +92,12 @@ print(f"Promedio: {suma / 3:.1f}")
 
 <!-- explicacion -->
 Hay un ciclo dentro de otro: el externo cuenta las notas válidas y el interno insiste con cada una hasta que sirva. Los datos inválidos no se suman, solo se cuentan.
+
+<!-- pasos -->
+1. Repite hasta tener tres notas válidas.
+2. Lee un dato. Mientras esté fuera del rango, cuéntalo como inválido y lee otro.
+3. Cuando sea válido, súmalo y cuéntalo.
+4. Muestra los inválidos y el promedio de las tres notas.
+
+<!-- ojo -->
+Puede haber varios datos inválidos seguidos, y ninguno entra en el promedio.

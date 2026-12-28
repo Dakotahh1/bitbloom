@@ -147,3 +147,13 @@ int main(void) {
 Es el esquema de contar de la lección: buscar, y crear con cuenta 1 o sumar 1. La palabra se copia solo cuando es nueva, y esa copia la comparten el mapa, como clave, y la lista, que recuerda el orden.
 
 Por eso la memoria se libera recorriendo el mapa, y la lista se destruye sin liberar sus datos: si se liberaran por los dos lados, cada palabra se liberaría dos veces.
+
+<!-- pasos -->
+1. Crea un mapa para las cuentas y una lista para recordar el orden.
+2. Busca cada palabra que lees. Si está, suma uno a su cuenta.
+3. Si no está, cópiala, agrégala al mapa con cuenta uno y ponla también en la lista.
+4. Al terminar, recorre la lista y pídele al mapa la cuenta de cada palabra.
+5. Muestra cuántas claves tiene el mapa y libera la memoria.
+
+<!-- ojo -->
+El mapa y la lista guardan la misma copia de cada palabra, así que se libera una sola vez.

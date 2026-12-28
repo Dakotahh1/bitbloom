@@ -409,3 +409,24 @@ public class Main {
 
 <!-- explicacion -->
 `Puerto` y `Muelle` tienen métodos con el mismo nombre y cada uno responde por lo suyo: el muelle suma sus contenedores y el puerto suma lo que le contestan los muelles. `agregarMuelle` cabe en una línea porque `archivar` ya devuelve `false` si la clave está repetida. En cambio, el código de un contenedor no es la clave de nada en el puerto, así que para encontrarlo hay que preguntar muelle por muelle.
+
+<!-- pasos -->
+1. En el muelle, escribe la búsqueda de un contenedor por su código.
+2. Agregar la usa para no repetir, y las toneladas son la suma de lo que hay.
+3. En el puerto, el fichero ya sabe guardar un muelle por su nombre y avisar si estaba.
+4. Al descargar, busca el muelle y pídele que agregue el contenedor. Su respuesta es la tuya.
+5. Para buscar o sumar en todos, recorre los muelles y pregúntale a cada uno.
+
+<!-- ojo -->
+La búsqueda no puede terminar en el primer muelle que no lo tiene.
+
+<!-- pregunta -->
+```quiz
+question: El K10 está en el muelle Sur. ¿Se puede descargar otro K10 en el muelle Norte?
+options:
+  - Sí
+  - "No"
+  - Solo si pesa lo mismo
+answer: 0
+explain: Se rechaza solo si ese mismo muelle ya tiene uno con ese código.
+```

@@ -123,3 +123,12 @@ print(f"Total: {mejor}")
 
 <!-- explicacion -->
 Hay que revisar todos los períodos posibles, y cada uno se define por un inicio `i` y un final `j`. La clave es no volver a sumar desde cero: para un mismo inicio, alargar el período en un día solo agrega `ganancias[j]` a la suma que ya se tenía. El primer día sirve como punto de partida, y no 0, porque si todas las ganancias son negativas el mejor período sigue siendo el día que perdió menos. La comparación estricta respeta el desempate pedido.
+
+<!-- pasos -->
+1. Prueba cada día como el inicio del período.
+2. Desde ahí, ve sumando los días que siguen y revisa el total en cada paso.
+3. Si el total supera al mejor, guárdalo con su primer y su último día.
+4. Muestra el período, distinguiendo si tiene un solo día.
+
+<!-- ojo -->
+Si todos los días hubo pérdidas, el mejor total es negativo.

@@ -45,6 +45,17 @@ int main(void) {
 
 Fíjate en los tres cambios: los parámetros son `int *`, dentro de la función se usa `*a` y `*b`, y en la llamada se entrega `&x` y `&y`.
 
+```pip
+idea: Para que una función cambie una variable tuya, entrégale su dirección con `&` y, dentro, trabaja con `*`.
+question: Dentro de intercambiar escribes a = b; en vez de *a = *b;. ¿Qué cambia afuera?
+options:
+  - Nada, solo cambian las copias de las direcciones
+  - Se intercambian los valores
+  - El programa no compila
+answer: 0
+explain: Los parámetros son copias de las direcciones. Para llegar a las variables hay que ir a lo apuntado, con el asterisco.
+```
+
 ## Devolver más de un resultado
 
 `return` entrega un solo valor. Cuando una función tiene que producir varios resultados, se le pasan punteros donde dejarlos. Por ejemplo, convertir minutos en horas y minutos:

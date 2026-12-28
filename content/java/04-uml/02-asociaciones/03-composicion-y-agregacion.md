@@ -44,6 +44,17 @@ Equipo "0..*" o-- "0..* integrantes" Ciclista
 
 La pregunta que mejor los separa es qué pasa cuando el todo desaparece. Si se disuelve el equipo, los ciclistas siguen existiendo. Si se funde una bicicleta, sus ruedas se fueron con ella.
 
+```pip
+idea: "Rombo relleno: las partes son solo suyas y se van con él. Rombo vacío: las partes existen por su cuenta."
+question: Una lista de reproducción junta canciones, y la misma canción puede estar en varias. ¿Qué rombo va?
+options:
+  - Relleno
+  - Vacío
+  - Uno en cada extremo
+answer: 1
+explain: Si se borra la lista, las canciones siguen ahí.
+```
+
 ## Se nota en el código
 
 Un atributo es un atributo, y Java no distingue entre las dos. La diferencia está en **quién crea la parte y quién más la conoce**:
@@ -132,6 +143,17 @@ Ana (45 y 30)
 - `Equipo` recibe ciclistas que ya existían. `Main` los conoce, y los dos equipos comparten a Ana. Eso es agregación.
 
 Por eso un `getDelantera()` que devolviera la rueda rompería la composición: quien la reciba podría cambiarla sin que la bicicleta lo sepa. Es la misma razón por la que no se exportan colecciones.
+
+```pip
+idea: En el código, mira quién hace el new. Si el todo crea sus partes y no las entrega, es composición. Si las recibe ya creadas, es agregación.
+question: Un acuario recibe peces que Main ya había creado. ¿Qué es?
+options:
+  - Composición
+  - Agregación
+  - Dependencia
+answer: 1
+explain: Main los creó y los sigue conociendo, así que existen sin el acuario.
+```
 
 | | Composición | Agregación |
 | --- | --- | --- |

@@ -392,3 +392,23 @@ int main(void) {
 Un camino más barato hasta `v` termina con una arista desde algún `u` tal que `dist[u] + peso = dist[v]`, y antes de esa arista es un camino más barato hasta `u`. Por eso la cantidad de caminos hasta `v` es la suma de las cantidades de todos esos `u`.
 
 Como los pesos son al menos 1, cada uno de esos `u` está estrictamente más cerca que `v`, y sale de la cola antes. Cuando `v` sale, ya recibió todos los aportes. Con pesos 0 esto fallaría, porque dos nodos podrían estar a la misma distancia y depender uno del otro.
+
+<!-- pasos -->
+1. Usa Dijkstra, y lleva además cuántos caminos más baratos hay a cada nodo. El de partida tiene uno.
+2. Si encuentras un camino más barato a un vecino, su cantidad pasa a ser la del nodo actual.
+3. Si encuentras uno que cuesta lo mismo, suma la del nodo actual a la que ya tenía.
+4. Responde cada destino con su distancia y su cantidad.
+
+<!-- ojo -->
+Cada nodo reparte su cantidad una sola vez, cuando queda listo. Las copias viejas de la cola se saltan.
+
+<!-- pregunta -->
+```quiz
+question: Del 0 se llega al 1 y al 2, y de cada uno de ellos al 3. Todas las aristas pesan 1. ¿Cuántos caminos más baratos hay al 3?
+options:
+  - "1"
+  - "2"
+  - "4"
+answer: 1
+explain: Uno por el 1 y otro por el 2, los dos con costo 2.
+```

@@ -182,3 +182,13 @@ public class Main {
 
 <!-- explicacion -->
 Un empleado por hora no tiene sueldo fijo, así que su constructor le pasa 0 a la superclase y su `sueldo()` no lo usa. El vendedor sí reutiliza la base con `super.sueldo()`. Ojo con el orden de `ventas * porcentaje / 100`: multiplicar primero conserva la precisión. Con `ventas / 100 * porcentaje`, la división corta antes de multiplicar, y $150 en ventas al 50 % darían $50 de comisión en vez de $75.
+
+<!-- pasos -->
+1. Empleado guarda nombre y sueldo fijo, y su texto usa el método del sueldo.
+2. El que trabaja por hora sobrescribe el sueldo: horas por valor.
+3. El vendedor toma el sueldo que calcula su superclase y le suma el porcentaje de sus ventas.
+4. Al leer, crea cada uno según su tipo y guárdalo en una lista de Empleado.
+5. Recorre la lista: muestra, suma y recuerda al que gana más.
+
+<!-- ojo -->
+Si hay empate gana el primero que llegó.

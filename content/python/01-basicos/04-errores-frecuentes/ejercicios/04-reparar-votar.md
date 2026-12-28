@@ -56,3 +56,12 @@ else:
 
 <!-- explicacion -->
 Los tres errores se detectan antes de ejecutar, así que el programa no hace nada, ni siquiera leer la edad. Faltaban los dos puntos al final del `if`, la comilla de cierre de "Puede votar" y la indentación del `print` que va dentro del `else`. Python informa uno por vez, el primero que encuentra al leer de arriba hacia abajo.
+
+<!-- pasos -->
+1. Ejecuta y mira qué línea marca Python.
+2. Revisa cómo termina la línea que pregunta por la edad.
+3. Revisa que cada texto abra y cierre sus comillas.
+4. Revisa la sangría de las líneas que muestran algo.
+
+<!-- ojo -->
+Python avisa de un error a la vez: al corregir uno aparece el siguiente.

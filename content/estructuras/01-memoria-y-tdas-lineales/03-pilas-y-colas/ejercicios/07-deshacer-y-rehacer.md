@@ -211,3 +211,12 @@ int main(void) {
 Cada palabra existe una sola vez en el heap y va pasando de una pila a otra. Solo se libera cuando ya nadie la puede recuperar: al escribir algo nuevo, las palabras de `deshechos` se descartan, y al final se libera lo que quede en las dos pilas.
 
 `mostrar` necesita el texto del fondo al tope, que es el orden en que se escribió. La pila auxiliar lo invierte una vez y, al devolver cada palabra a `hechos`, la deja tal como estaba.
+
+<!-- pasos -->
+1. Al escribir, apila una copia de la palabra en la primera pila y vacía la segunda.
+2. Deshacer mueve el tope de la primera a la segunda, y rehacer, al revés. Si no hay nada que mover, muestra el mensaje.
+3. Para mostrar, pasa todo a una pila auxiliar.
+4. Devuelve las palabras de a una: de la auxiliar salen en orden, y ahí las muestras.
+
+<!-- ojo -->
+Mostrar el texto no puede cambiarlo: al terminar, la pila tiene que estar igual que antes.

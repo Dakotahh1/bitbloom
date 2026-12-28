@@ -55,6 +55,17 @@ false
 
 Las posiciones parten en 0, como en un arreglo, y pedir una que no existe detiene el programa con un `IndexOutOfBoundsException`.
 
+```pip
+idea: "`add` en una posición corre a los demás y la lista crece. `set` reemplaza al que estaba."
+question: Una lista tiene [a, b, c]. ¿Cómo queda después de add(1, x)?
+options:
+  - "[x, a, b, c]"
+  - "[a, x, b, c]"
+  - "[a, x, c]"
+answer: 1
+explain: x entra en la posición 1 y los siguientes se corren. Con set quedaría [a, x, c].
+```
+
 Para mostrar una lista de textos con otro formato, `String.join(" - ", ramos)` une sus elementos con el separador que elijas: `Cálculo - Programación - Física`.
 
 ## Listas de números
@@ -131,6 +142,10 @@ true
 ```
 
 Para comparar valores que salen de una lista, usa `equals`, o guárdalos antes en un `int`.
+
+```pip
+idea: Los números de una lista son objetos. Compáralos con `equals`, o guárdalos antes en un `int`.
+```
 
 ## Arreglo o lista
 

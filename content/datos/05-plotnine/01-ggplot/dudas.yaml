@@ -1,0 +1,155 @@
+- question: ¿Qué es ggplot?
+  also:
+    - qué es plotnine
+    - la gramática de gráficos
+    - diferencia entre matplotlib y ggplot
+  lesson: capas
+  answer: |
+    Es una forma de hacer gráficos describiéndolos por piezas, que se hizo popular en el lenguaje R. En Python la trae la librería **plotnine**:
+
+    ```python
+    p = (
+        ggplot(curso, aes(x="horas", y="nota"))
+        + geom_point()
+        + labs(title="Horas y nota")
+    )
+    p.show()
+    ```
+
+    Con matplotlib das órdenes de dibujo. Aquí dices qué datos van en qué lugar.
+- question: ¿Qué es aes?
+  also:
+    - las estéticas de un gráfico
+    - qué columna va en cada eje
+  lesson: capas
+  answer: |
+    Dice qué columna va en cada propiedad del gráfico: el eje x, el eje y, el color, el relleno o el tamaño.
+
+    ```python
+    aes(x="horas", y="nota", color="seccion")
+    ```
+
+    Adentro van **nombres de columnas**. Los valores fijos, como un color igual para todos, van afuera.
+- question: ¿Cómo cambio el color de todos los puntos?
+  also:
+    - un color fijo en ggplot
+    - diferencia entre color dentro y fuera de aes
+    - Could not evaluate the 'color' mapping
+  lesson: capas#asignar-o-fijar
+  answer: |
+    Fuera de `aes`, en la geometría:
+
+    ```python
+    geom_point(color="steelblue", size=3)
+    ```
+
+    Dentro de `aes`, plotnine busca una columna con ese nombre. Por eso `aes(color="red")` falla con `Could not evaluate the 'color' mapping`.
+- question: ¿Qué es una geometría?
+  also:
+    - qué significa geom
+    - qué formas se pueden dibujar
+    - para qué sirve geom_point
+  lesson: geometrias
+  answer: |
+    Es la forma con que se dibujan los datos. Las más usadas:
+
+    - `geom_point`: puntos
+    - `geom_line`: una línea
+    - `geom_col` y `geom_bar`: barras
+    - `geom_histogram`: un histograma
+    - `geom_boxplot`: cajas
+
+    Para cambiar de gráfico cambias la geometría. Los datos y `aes` quedan igual.
+- question: ¿Qué diferencia hay entre geom_bar y geom_col?
+  also:
+    - barras en ggplot
+    - geom_bar cuenta filas
+    - stat_count() must not be used with a y aesthetic
+  lesson: geometrias#barras-geom-col-y-geom-bar
+  answer: |
+    `geom_col` dibuja barras con la altura que ya viene en los datos, en `y`. `geom_bar` **cuenta filas**, así que recibe solo `x`:
+
+    ```python
+    ggplot(curso, aes(x="seccion")) + geom_bar()                 # cuántos hay
+    ggplot(precios, aes(x="local", y="precio")) + geom_col()     # altura dada
+    ```
+- question: ¿Por qué el gráfico va entre paréntesis?
+  also:
+    - para qué sirve el + en ggplot
+    - error al poner el + en otra línea
+    - cómo se suman las capas
+  lesson: capas
+  answer: |
+    Cada `+` agrega una capa. Los paréntesis permiten escribir una por línea: sin ellos, Python cree que la instrucción terminó en la primera.
+
+    ```python
+    p = (
+        ggplot(curso, aes(x="horas", y="nota"))
+        + geom_point()
+    )
+    ```
+- question: ¿Cómo le pongo título a un gráfico de ggplot?
+  also:
+    - para qué sirve labs
+    - nombres de los ejes en plotnine
+  lesson: capas
+  answer: |
+    Con `labs`, que se suma como una pieza más:
+
+    ```python
+    + labs(title="Horas y nota", x="Horas a la semana", y="Nota")
+    ```
+- question: ¿Cómo pongo una línea y puntos en ggplot?
+  also:
+    - dos capas en el mismo gráfico
+    - geom_line con geom_point
+  lesson: capas#varias-capas
+  answer: |
+    Suma las dos geometrías. Se dibujan en orden, así que la segunda queda encima.
+
+    Como los ejes ya están en `ggplot(...)`, las dos usan los mismos datos y no hace falta repetirlos.
+- question: ¿Por qué plotnine no encuentra mi columna?
+  also:
+    - graficar un groupby con ggplot
+    - reset_index antes de graficar
+  lesson: geometrias#barras-geom-col-y-geom-bar
+  answer: |
+    Porque solo mira las **columnas** de la tabla. Después de un `groupby`, el grupo queda en el índice.
+
+    Devuélvelo a una columna con `reset_index()` antes de graficar. Si no es eso, revisa cómo está escrito el nombre: las mayúsculas y las tildes cuentan.
+- question: ¿Qué es geom_smooth?
+  also:
+    - la recta de tendencia
+    - qué significa method="lm"
+    - qué es la banda gris
+    - la línea me sale curva
+  lesson: geometrias#tendencias-geom-smooth
+  answer: |
+    Dibuja la tendencia de los puntos. Con `method="lm"` es una recta, y sin eso, una curva que los va siguiendo.
+
+    La banda gris muestra qué tan segura es la recta: mientras más ancha, menos. Se quita con `se=False`.
+- question: ¿Cómo hago un histograma con ggplot?
+  also:
+    - geom_histogram
+    - diferencia entre fill y color
+  lesson: geometrias#distribuciones-geom-histogram-y-geom-boxplot
+  answer: |
+    Con una sola columna, en `x`:
+
+    ```python
+    ggplot(curso, aes(x="nota")) + geom_histogram(bins=5, fill="slateblue", color="white")
+    ```
+
+    `fill` es el relleno de las barras, y `color`, el borde.
+- question: ¿Por qué no se muestra mi gráfico de ggplot?
+  also:
+    - p.show()
+    - el gráfico de plotnine no aparece
+  lesson: capas
+  answer: |
+    Falta llamar a `show()`, sobre el gráfico completo:
+
+    ```python
+    p = ggplot(curso, aes(x="horas", y="nota")) + geom_point()
+    p.show()
+    ```

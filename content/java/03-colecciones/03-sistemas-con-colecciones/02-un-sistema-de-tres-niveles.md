@@ -32,6 +32,17 @@ Invernadero "1" -- "*" Planta
 
 La regla que ordena todo es una sola: **cada clase se encarga de su propia colección**. El vivero no sabe que las plantas están en una `Bolsa`. Cuando necesita algo de ellas, se lo pide al invernadero.
 
+```pip
+idea: Cada clase se encarga de su propia colección. Si necesitas algo de otra, se lo pides con un método.
+question: El vivero busca una planta. ¿Quién revisa la Bolsa donde están?
+options:
+  - El vivero
+  - Cada invernadero
+  - Main
+answer: 1
+explain: El vivero les pregunta a sus invernaderos, uno por uno.
+```
+
 ## De adentro hacia afuera
 
 Conviene escribir primero la clase que no depende de ninguna otra, después la que la usa y al final el sistema:
@@ -165,6 +176,10 @@ Mira cómo se reparten el trabajo:
 - **Buscar en todos es preguntar de a uno.** La primera respuesta distinta de `null` es la buena. Si nadie la tiene, el `return null` del final queda fuera del ciclo.
 
 El error más común es poner ese `return null` dentro del ciclo, en un `else`: así el programa solo le pregunta al primer invernadero.
+
+```pip
+idea: "Al buscar, el `return null` va después del ciclo: recién ahí les preguntaste a todos."
+```
 
 ## No exportes tus colecciones
 

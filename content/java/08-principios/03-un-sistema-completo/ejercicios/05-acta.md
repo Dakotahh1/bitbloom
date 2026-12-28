@@ -262,3 +262,25 @@ public class Main {
 
 <!-- explicacion -->
 `escribirActa` reutiliza `promedio`, con su regla de "sin notas" incluida: atrapa la excepción y escribe la línea que corresponde. Así la regla vive en un solo lugar. Un `TreeMap` con una lista por estudiante es una estructura muy común: la clave identifica a cada uno y la lista crece con sus notas.
+
+<!-- pasos -->
+1. El curso guarda, por cada nombre, la lista de sus notas.
+2. Un método privado entrega esa lista, o lanza tu excepción si el nombre no está.
+3. Inscribir crea una lista vacía, si el nombre es nuevo.
+4. Agregar una nota revisa el nombre y después el rango.
+5. El promedio necesita al menos una nota.
+6. El acta recorre a todos en orden alfabético, y escribe distinto a quien no tiene notas.
+
+<!-- ojo -->
+Las líneas del acta van en el archivo. En la pantalla se muestra solo cuántos estudiantes tiene.
+
+<!-- pregunta -->
+```quiz
+question: Hay 3 personas en el curso y llega «acta» dos veces seguidas. ¿Cuántas líneas tiene acta.txt?
+options:
+  - "3"
+  - "6"
+  - "1"
+answer: 0
+explain: Cada vez se escribe el archivo de nuevo, y reemplaza al anterior.
+```

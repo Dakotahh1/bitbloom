@@ -322,3 +322,13 @@ public class Main {
 
 <!-- explicacion -->
 `CuadroDeHonor` no sabe si más es mejor o si menos es mejor. En un salto gana el número grande y en una carrera el chico, y cada clase lo resuelve en su `superaA`. Agregar primero y recortar después evita un caso especial para el que no alcanza: si su lugar es el último, es él mismo quien sale. `Main` lo reconoce comparando con `==`, porque pregunta si es el mismo objeto.
+
+<!-- pasos -->
+1. El cuadro no sabe de saltos ni de carreras: solo pregunta si una marca supera a otra.
+2. Al postular, avanza mientras la nueva no supere a la que está. Ponla donde te detienes.
+3. Si quedaron más que el cupo, saca la última y entrégala.
+4. El salto convierte al otro en un salto, y compara centímetros. Si empatan, compara intentos.
+5. La carrera supera a otra si tiene menos segundos.
+
+<!-- ojo -->
+En los intentos gana el que tiene menos, al revés que en los centímetros.

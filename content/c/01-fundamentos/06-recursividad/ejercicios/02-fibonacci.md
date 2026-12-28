@@ -75,3 +75,11 @@ int main(void) {
 
 <!-- explicacion -->
 Los dos casos base se pueden escribir juntos, porque `fib(0)` es 0 y `fib(1)` es 1: en ambos la respuesta es el mismo `n`. Esta versión es elegante pero lenta para valores grandes, porque calcula los mismos términos muchas veces: `fib(30)` hace más de un millón de llamadas. Con un ciclo se resuelve en 30 pasos.
+
+<!-- pasos -->
+1. Escribe la respuesta directa para los dos primeros términos.
+2. Para los demás, pide los dos términos anteriores a la misma función y súmalos.
+3. En la función principal, lee el número y muestra lo que devuelve.
+
+<!-- ojo -->
+Los términos se cuentan desde el cero, no desde el uno.

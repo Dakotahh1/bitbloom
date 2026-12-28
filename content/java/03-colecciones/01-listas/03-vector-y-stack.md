@@ -46,6 +46,17 @@ Norte y Costa
 
 El tamaño es cuántos elementos hay; la **capacidad**, cuántos caben en el arreglo que la lista usa por dentro. Al crear un `Vector` puedes elegir la capacidad inicial y de a cuánto crece: `new Vector<>(3, 2)` parte con 3 y suma 2 cada vez que se llena. Sin el segundo número, la capacidad se duplica.
 
+```pip
+idea: Tamaño es cuántos hay. Capacidad es cuántos caben antes de tener que crecer.
+question: Un Vector tiene capacidad 10 y 3 elementos. ¿Qué entrega size()?
+options:
+  - "3"
+  - "7"
+  - "10"
+answer: 0
+explain: size cuenta los que hay. Los que caben los dice capacity.
+```
+
 La otra diferencia no se ve en el código: los métodos de `Vector` están **sincronizados**. Si un programa hace varias tareas a la vez y todas tocan la misma lista, cada llamada espera a que termine la anterior. Esa espera cuesta tiempo aunque el programa haga una sola cosa, y por eso hoy la opción normal es `ArrayList`.
 
 ## Stack
@@ -86,6 +97,17 @@ Volviste a noticias
 Así funciona el botón para volver de un navegador. Al mostrar la pila, la cima queda a la derecha.
 
 Con la pila vacía, `pop()` y `peek()` detienen el programa con un `EmptyStackException`. Pregunta antes con `isEmpty()`.
+
+```pip
+idea: En una pila sale primero lo último que entró. `pop` lo saca y `peek` solo lo mira.
+question: Pones 4, 7 y 9 en una pila y llamas dos veces a peek(). ¿Qué entrega?
+options:
+  - "9 y 7"
+  - "9 y 9"
+  - "4 y 7"
+answer: 1
+explain: peek no saca nada, así que el 9 sigue encima.
+```
 
 Como es un `Vector`, una `Stack` también acepta `get(i)` o `add(0, x)`. Evítalos: quien lee tu código espera que en una pila solo se toque la cima. En el tema que sigue vas a conocer `ArrayDeque`, la clase que hoy se recomienda para pilas y colas.
 

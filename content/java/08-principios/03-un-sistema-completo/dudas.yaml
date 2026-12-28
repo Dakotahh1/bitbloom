@@ -1,0 +1,145 @@
+- question: ¿Cómo ordeno un programa con muchas opciones?
+  also:
+    - mi main es muy largo
+    - un método por cada opción
+    - el switch quedó enorme
+  lesson: menus#las-tres-ideas
+  answer: |
+    Escribe un método por opción. El `main` solo muestra el menú y reparte el trabajo:
+
+    ```java
+    switch (opcion) {
+        case 1:
+            agregar();
+            break;
+        case 2:
+            ver();
+            break;
+    }
+    ```
+
+    Si una opción crece, crece su método y no el `switch`.
+- question: ¿Cómo reviso que venga un número antes de leerlo?
+  also:
+    - para qué sirve hasNextInt
+    - leer un entero sin usar try
+  lesson: menus#las-tres-ideas
+  answer: |
+    Con `hasNextInt()`, que mira lo que viene sin leerlo. Si no es un entero, sácalo con `next()` y vuelve a preguntar:
+
+    ```java
+    while (!sc.hasNextInt()) {
+        System.out.print(sc.next() + " no es un número: ");
+    }
+    int n = sc.nextInt();
+    ```
+
+    Es más simple que atrapar el `InputMismatchException`.
+- question: ¿Por qué el Scanner es static en algunos programas?
+  also:
+    - usar el mismo Scanner en varios métodos
+    - compartir una variable entre los métodos de Main
+  lesson: menus#las-tres-ideas
+  answer: |
+    Para que todos los métodos `static` de esa clase usen el mismo, sin pasarlo como parámetro.
+
+    Sirve en programas chicos. Si el programa crece, conviene repartir el trabajo en objetos, y que solo la interfaz lea del teclado.
+- question: ¿Cómo leo órdenes escritas?
+  also:
+    - un programa que recibe comandos
+    - separar la orden de sus datos
+    - leer el resto de la línea después de una palabra
+  lesson: menus#ordenes-en-vez-de-numeros
+  answer: |
+    La primera palabra dice qué hacer, y lo que sigue son sus datos:
+
+    ```java
+    String orden = sc.next();
+    if (orden.equals("agregar")) {
+        String descripcion = sc.nextLine().trim();
+    } else if (orden.equals("quitar")) {
+        int n = sc.nextInt();
+    }
+    ```
+
+    `nextLine` entrega lo que queda de la línea, con el espacio del principio: `trim` lo quita.
+- question: ¿Qué es un programa por capas?
+  also:
+    - dividir un programa en capas
+    - separar un programa en capas
+    - qué va en cada capa
+    - modelo, lógica, persistencia e interfaz
+  lesson: capas
+  answer: |
+    Es un programa separado en partes, cada una con un solo trabajo:
+
+    - **Modelo**: los datos y sus reglas, como `Tarea`.
+    - **Lógica**: las operaciones del sistema. Lanza una excepción cuando algo no se puede.
+    - **Persistencia**: carga y guarda los archivos.
+    - **Interfaz**: lee las órdenes y muestra los resultados.
+
+    Así puedes cambiar una sin tocar las demás.
+- question: ¿Dónde pongo los mensajes en un programa por capas?
+  also:
+    - la lógica no muestra nada
+    - mostrar un error desde una clase
+    - System.out.println fuera del main
+  lesson: capas
+  answer: |
+    En la interfaz, que casi siempre es la clase con el `main`. La lógica avisa lanzando una excepción con el motivo, y la interfaz decide cómo mostrarlo:
+
+    ```java
+    try {
+        gestor.completar(n);
+    } catch (TareaException e) {
+        System.out.println("Error: " + e.getMessage());
+    }
+    ```
+
+    Así la misma lógica sirve para un menú, una ventana o una página.
+- question: ¿En qué parte del programa atrapo las excepciones?
+  also:
+    - el try va en main o en la clase
+    - quién atrapa la excepción
+  lesson: capas
+  answer: |
+    Donde puedas hacer algo útil con ella. En un programa por capas suele ser la interfaz, que muestra el mensaje y sigue con la orden siguiente.
+
+    El método que la lanza no la atrapa: solo la declara con `throws`.
+- question: ¿Qué es la persistencia?
+  also:
+    - guardar los datos para la próxima vez
+    - cargar los datos al empezar
+    - que no se pierdan los datos al cerrar el programa
+  lesson: capas
+  answer: |
+    Es que los datos sigan ahí después de cerrar el programa. Se cargan desde un archivo al empezar y se guardan al terminar.
+
+    Déjala en métodos aparte, como `cargar` y `guardar`, que no decidan ninguna regla.
+- question: ¿Qué es MVC?
+  also:
+    - modelo, vista y controlador
+    - qué es la vista
+    - qué es el controlador
+  lesson: capas#modelo-vista-y-controlador
+  answer: |
+    Es una forma muy usada de separar un programa:
+
+    - **Modelo**: los datos y sus reglas.
+    - **Vista**: lo que se muestra.
+    - **Controlador**: recibe lo que hace la persona y llama al modelo.
+
+    En un programa de consola, la vista y el controlador suelen estar juntos en la clase del `main`.
+- question: ¿Por dónde empiezo un sistema completo?
+  also:
+    - el enunciado es muy largo
+    - en qué orden escribo las clases
+    - cómo parto un proyecto
+  lesson: capas#por-donde-empezar-un-sistema
+  answer: |
+    1. Subraya los sustantivos: suelen ser las clases del modelo.
+    2. Subraya los verbos: suelen ser los métodos de la lógica.
+    3. Para cada regla, decide qué método la revisa y qué excepción lanza.
+    4. Dibuja el diagrama y escribe en ese orden: modelo, lógica e interfaz.
+
+    Prueba cada clase apenas la termines, antes de pasar a la siguiente.

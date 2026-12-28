@@ -77,3 +77,23 @@ else:
 
 <!-- explicacion -->
 El `for` entrega los caracteres uno por uno, pero no su posición; el contador `posicion` la lleva a mano. Las primeras cuatro posiciones tienen que ser letras y el resto, dígitos. Al terminar, el mismo contador dice cuántos caracteres tenía la patente, lo que descarta las de largo distinto de 6. La variable `valida` empieza suponiendo que todo está bien y cualquier problema la cambia a `False`.
+
+<!-- pasos -->
+1. Recorre los caracteres llevando la cuenta de la posición.
+2. Los primeros cuatro tienen que ser letras mayúsculas.
+3. Los que siguen tienen que ser dígitos.
+4. Al terminar, revisa que hayan sido seis.
+
+<!-- ojo -->
+Puede llegar una patente más corta o más larga.
+
+<!-- pregunta -->
+```quiz
+question: ¿Cuál de estas patentes es válida?
+options:
+  - BCDF1
+  - bcdf12
+  - XKPQ07
+answer: 2
+explain: A la primera le falta un dígito, y la segunda está en minúsculas.
+```

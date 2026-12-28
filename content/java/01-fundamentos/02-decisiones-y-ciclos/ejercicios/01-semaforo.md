@@ -70,3 +70,11 @@ public class Main {
 
 <!-- explicacion -->
 En C, `switch` solo acepta enteros y caracteres; Java también acepta textos y los compara con `equals`, así que no cae en la trampa de `==`. Como `toLowerCase` entrega un texto nuevo, `color` conserva lo que escribió el usuario y el `default` lo muestra tal cual. Con la forma de flechas de Java 14 cada caso cabe en una línea y no necesita `break`: `case "verde" -> System.out.println("Avanza");`.
+
+<!-- pasos -->
+1. Lee el color y pásalo a minúsculas para comparar.
+2. Compáralo con los tres colores y muestra lo que corresponde a cada uno.
+3. Si no es ninguno, muestra el aviso con el color.
+
+<!-- ojo -->
+El aviso muestra el color tal como llegó, no el que pasaste a minúsculas.

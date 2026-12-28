@@ -114,3 +114,13 @@ public class Main {
 
 <!-- explicacion -->
 Las dos colecciones ordenadas hacen casi todo el trabajo: el `TreeMap` ordena las palabras y cada `TreeSet` ordena sus líneas y descarta las repetidas, como en la línea 3, donde `el` aparece dos veces. Que el índice cuente sus líneas evita que el `main` le pase un número equivocado: el estado vive en un solo lugar. Las líneas vacías igual cuentan, aunque no aporten palabras.
+
+<!-- pasos -->
+1. Guarda un mapa de cada palabra a las líneas donde aparece, y lleva la cuenta de las líneas.
+2. Al agregar una línea, aumenta la cuenta y corta el texto en palabras en minúsculas.
+3. Si la palabra es nueva, crea su conjunto de líneas, vacío.
+4. Agrega el número de la línea a ese conjunto.
+5. Para mostrar, recorre las palabras: el mapa y los conjuntos ya están ordenados.
+
+<!-- ojo -->
+Una línea en blanco no tiene palabras, pero también cuenta como línea.

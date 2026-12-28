@@ -95,3 +95,13 @@ public class Main {
 
 <!-- explicacion -->
 `Arrays.sort` ordena el mismo arreglo, no una copia, así que después de llamarlo las notas quedan ordenadas para todo el resto del programa. Por eso el método puede saltarse la posición 0 sin buscar la menor. En C habrías escrito tu propio ordenamiento; en Java viene hecho en la clase `Arrays`, igual que `Arrays.toString`, que evita el ciclo para mostrar el arreglo.
+
+<!-- pasos -->
+1. Lee las notas en un arreglo de decimales.
+2. Ordénalo y muéstralo completo.
+3. La peor quedó en la primera posición: muéstrala.
+4. En el método, suma desde la segunda nota hasta la última.
+5. Divide por la cantidad de notas que sumaste.
+
+<!-- ojo -->
+Se divide por una nota menos, porque la peor no cuenta.

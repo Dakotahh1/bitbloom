@@ -41,6 +41,17 @@ soluciones: 4 de 40, en los intentos [26, 29, 30, 31]
 
 Cada búsqueda por separado rara vez encuentra una solución: aquí, 4 de 40, un 10 %. Pero basta con que una lo logre, y si cada intento tiene una probabilidad p de éxito, se necesitan en promedio 1/p intentos.
 
+```pip
+idea: "Repetir conviene cuando cada intento es rápido. No importa que casi todos fallen: basta con uno bueno."
+question: Cada intento falla 9 de cada 10 veces. ¿Qué tan probable es que fallen 20 seguidos?
+options:
+  - Cerca de un 12 %
+  - Cerca de un 50 %
+  - Cerca de un 90 %
+answer: 0
+explain: Es 0,9 multiplicado 20 veces por sí mismo.
+```
+
 ## Búsqueda local iterada
 
 Reiniciar desde cero desperdicia lo aprendido. La **búsqueda local iterada** perturba el óptimo local con un cambio más grande que un movimiento, por ejemplo, mover varias reinas al azar, y vuelve a hacer búsqueda local desde ahí. Si el nuevo óptimo es mejor, lo adopta; si no, vuelve al anterior y prueba otra perturbación.
@@ -84,6 +95,10 @@ La temperatura inicial y la velocidad de enfriamiento se ajustan con experimento
 ## Búsqueda tabú
 
 La **búsqueda tabú** se mueve en cada paso al mejor vecino, aunque sea peor que la solución actual. Para no volver de inmediato al óptimo que acaba de dejar, guarda una **lista tabú** con los movimientos recientes y prohíbe deshacerlos durante algunas iteraciones. Un movimiento tabú se permite igual si lleva a una solución mejor que todas las vistas, lo que se llama **criterio de aspiración**.
+
+```pip
+idea: Si la búsqueda acepta empeorar, la última solución puede no ser la mejor que viste. Guarda una copia cada vez que aparece una mejor.
+```
 
 ## Permitir soluciones inválidas
 

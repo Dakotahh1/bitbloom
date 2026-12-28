@@ -1,0 +1,172 @@
+- question: ¿Qué es encapsular?
+  also:
+    - qué es el encapsulamiento
+    - para qué sirve esconder los datos
+    - proteger los atributos
+  lesson: private-getters-setters
+  answer: |
+    Es esconder los datos de un objeto y dejar que cambien solo a través de sus métodos, que revisan que todo quede bien.
+
+    En la práctica: atributos `private` y métodos `public`. Así nadie escribe `cuenta.saldo = -1000000;` desde otra parte del programa.
+- question: ¿Qué significa private?
+  also:
+    - diferencia entre public y private
+    - has private access in
+    - saldo es privado en Cuenta
+    - modificadores de acceso
+  lesson: private-getters-setters#modificadores-de-acceso
+  answer: |
+    Que solo lo puede usar el código de la misma clase. `public` lo puede usar cualquiera, y sin ninguno de los dos, las clases del mismo paquete.
+
+    Si Java dice que algo `has private access`, lo estás usando desde otra clase. Pídelo con un método, como `c.getSaldo()`.
+- question: ¿Qué es un getter y un setter?
+  also:
+    - los getters y los setters
+    - para qué sirven get y set
+    - cómo leo un atributo privado
+    - cómo cambio un atributo privado
+  lesson: private-getters-setters#getters-y-setters
+  answer: |
+    Un **getter** entrega el valor de un atributo y un **setter** lo cambia, después de revisar que sirva:
+
+    ```java
+    public double getPrecio() {
+        return precio;
+    }
+
+    public void setPrecio(double precio) {
+        if (precio > 0) {
+            this.precio = precio;
+        }
+    }
+    ```
+- question: ¿Tengo que escribir getter y setter para todo?
+  also:
+    - cuándo no usar setter
+    - un getter para cada atributo
+    - qué atributos no llevan set
+  lesson: private-getters-setters#no-todo-atributo-necesita-getter-y-setter
+  answer: |
+    No. Piensa qué se necesita desde afuera: el saldo de una cuenta se consulta, pero cambia solo al depositar o girar, así que tiene getter y no setter.
+
+    Una contraseña no debería tener ninguno de los dos.
+- question: ¿Qué hace final?
+  also:
+    - un atributo que no se puede cambiar
+    - cannot assign a value to final variable
+    - "es final: su valor no se puede cambiar"
+  lesson: private-getters-setters#no-todo-atributo-necesita-getter-y-setter
+  answer: |
+    Deja que un atributo se asigne una sola vez, al declararlo o en el constructor. Si después intentas cambiarlo, el programa no compila.
+
+    Sirve para lo que nunca cambia, como un RUT.
+- question: ¿Qué significa static?
+  also:
+    - qué es un atributo static
+    - diferencia entre static y no static
+    - un dato compartido por todos los objetos
+    - contar cuántos objetos se crearon
+  lesson: static#atributos-static
+  answer: |
+    Que es de la clase y no de cada objeto. Un atributo `static` existe una sola vez y lo comparten todos:
+
+    ```java
+    private static int siguiente = 1;
+    ```
+
+    Si le falta el `static`, cada objeto tiene su propio contador, que siempre parte en 1.
+- question: ¿Por qué no puedo usar un atributo desde main?
+  also:
+    - non-static variable cannot be referenced from a static context
+    - no puedes usar la variable desde un método static sin un objeto
+    - usar un atributo en un método static
+  lesson: static#metodos-static
+  answer: |
+    Porque `main` es `static`: trabaja sin objeto, y el atributo es de cada objeto. Java no sabe de cuál le hablas.
+
+    Crea uno y pídeselo: `Ticket t = new Ticket("Ana");` y después `t.getNumero()`. No lo arregles poniendo `static` a todo.
+- question: ¿Cuándo conviene que algo sea static?
+  also:
+    - cuándo uso static
+    - qué métodos deberían ser static
+    - cuándo conviene un método static
+    - static en todos los métodos
+  lesson: static#cuando-usar-static
+  answer: |
+    Cuando el dato o el método tiene sentido sin un objeto concreto: un contador de la clase, una constante, un cálculo como `Math.sqrt`.
+
+    Si usa los datos de un objeto, no lleva `static`.
+- question: ¿Cómo hago una constante para toda la clase?
+  also:
+    - hacer una constante
+    - static final
+    - por qué se escribe en mayúsculas
+    - constante pública
+  lesson: static#constantes
+  answer: |
+    Con `static final` y el nombre en mayúsculas:
+
+    ```java
+    public static final double IVA = 0.19;
+    ```
+
+    Desde afuera se usa con el nombre de la clase: `Boleta.IVA`. Puede ser `public`, porque nadie la puede cambiar.
+- question: ¿Para qué sirve toString?
+  also:
+    - me sale Producto@1b6d3586 al mostrar un objeto
+    - mostrar un objeto con println
+    - convertir un objeto en texto
+  lesson: tostring-y-colaboracion#tostring
+  answer: |
+    Para elegir el texto con que se muestra un objeto. Sin él, `println` muestra la clase y un código.
+
+    ```java
+    @Override
+    public String toString() {
+        return nombre + " ($" + precio + ")";
+    }
+    ```
+
+    `println` lo llama solo. El método devuelve el texto, no lo imprime.
+- question: ¿Qué significa @Override?
+  also:
+    - para qué sirve override
+    - el arroba antes del método
+    - method does not override or implement a method from a supertype
+  lesson: tostring-y-colaboracion#tostring
+  answer: |
+    Le pide al compilador que revise que de verdad estás reemplazando un método que ya existía, como `toString`.
+
+    Es opcional, pero avisa si te equivocas: con `tostring` en minúsculas, sin `@Override` no pasa nada, y con él no compila.
+- question: ¿Un objeto puede tener otros objetos adentro?
+  also:
+    - un atributo que es de otra clase
+    - una clase que usa otra clase
+    - guardar un arreglo de alumnos en un curso
+  lesson: tostring-y-colaboracion#objetos-dentro-de-objetos
+  answer: |
+    Sí. Un atributo puede ser de cualquier clase, o un arreglo de objetos:
+
+    ```java
+    class Curso {
+        private Alumno[] alumnos;
+        private int cantidad;
+    }
+    ```
+
+    Cada clase se encarga de lo suyo y le pide a la otra lo que necesita con sus métodos.
+- question: ¿Por qué se recorre hasta cantidad y no hasta length?
+  also:
+    - un arreglo a medio llenar
+    - agregar un elemento a un arreglo
+    - NullPointerException al recorrer un arreglo de objetos
+  lesson: tostring-y-colaboracion#objetos-dentro-de-objetos
+  answer: |
+    Porque el arreglo tiene más espacio que objetos. Solo las primeras `cantidad` posiciones están ocupadas, y el resto sigue en `null`.
+
+    Al agregar uno, va en la posición `cantidad`, y después la aumentas:
+
+    ```java
+    alumnos[cantidad] = a;
+    cantidad++;
+    ```

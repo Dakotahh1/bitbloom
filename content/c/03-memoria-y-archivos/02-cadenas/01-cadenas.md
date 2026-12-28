@@ -21,6 +21,17 @@ int main(void) {
 
 En memoria, `saludo` queda así: `'H' 'o' 'l' 'a' '\0'` y cinco casillas sin usar. El `'\0'` lo agrega C automáticamente cuando escribes un texto entre comillas dobles.
 
+```pip
+idea: El texto termina donde está el `'\0'`, no donde termina el arreglo. Por eso se recorre hasta encontrarlo.
+question: Guardas "sol" en un arreglo de 10 caracteres. ¿Cuántas letras visita un ciclo que avanza hasta el '\0'?
+options:
+  - "3"
+  - "4"
+  - "10"
+answer: 0
+explain: Se detiene al llegar al '\0', que está justo después de la l. Las casillas que sobran no se visitan.
+```
+
 > [!IMPORTANT]
 > Una cadena siempre necesita una casilla extra para el `'\0'`. Para guardar una palabra de 8 letras, el arreglo debe tener al menos 9.
 
@@ -82,6 +93,17 @@ printf("%zu\n", strlen(nombre));   // 8, no 50
 ```
 
 `strlen` devuelve un tipo `size_t`, que se muestra con `%zu`. Si lo guardas en un `int`, se muestra con `%d` como siempre.
+
+```pip
+idea: "`fgets` guarda también el Enter del final. Quítalo antes de medir el texto o de compararlo."
+question: Escribes hola, lo lees con fgets y no quitas el Enter. ¿Cuánto da strlen?
+options:
+  - "4"
+  - "5"
+  - "6"
+answer: 1
+explain: Son las cuatro letras más el salto de línea. El '\0' no se cuenta.
+```
 
 ```quiz
 question: ¿Cuántos char ocupa como mínimo la cadena "casa"?

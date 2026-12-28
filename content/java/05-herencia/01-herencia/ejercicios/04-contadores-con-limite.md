@@ -236,3 +236,12 @@ public class Main {
 
 <!-- explicacion -->
 Ninguna subclase toca `valor`, y ninguna lo necesita: `getValor`, `super.sumar` y `reiniciar` alcanzan. Los métodos heredados se llaman como propios, sin `super`; solo hace falta escribirlo en `super.sumar()`, porque `sumar()` a secas sería la versión de la subclase y se llamaría a sí misma sin parar. Los constructores tampoco dicen `super()`: Java lo agrega.
+
+<!-- pasos -->
+1. Cada subclase guarda su número, que llega en el constructor.
+2. El que tiene tope está lleno cuando su valor llega al tope.
+3. Al sumar, si no está lleno, deja que sume su superclase.
+4. El circular suma primero y mira después: si llegó al largo, reinicia y cuenta una vuelta.
+
+<!-- ojo -->
+Con largo 4 nunca se ve un 4: después del 3 viene el 0.

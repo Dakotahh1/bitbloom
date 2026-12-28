@@ -299,3 +299,24 @@ int main(void) {
 Es la misma mezcla que hiciste con dos listas ordenadas en el tema del TDA Lista, ahora con nodos propios. Como los dos polinomios están ordenados por exponente, el término de mayor exponente que falta siempre está al comienzo de `a` o de `b`, y los términos con el mismo exponente se encuentran al mismo tiempo.
 
 El resultado se arma con `cabeza` y `cola` locales para agregar al final sin recorrer. Al saltarse los coeficientes 0, `x^2 - x^2` da una lista vacía, que `mostrar` escribe como `0`.
+
+<!-- pasos -->
+1. Recorre las dos listas al mismo tiempo, mirando el primer término que queda en cada una.
+2. Si un exponente es mayor, copia ese término y avanza solo en su lista.
+3. Si son iguales, suma los coeficientes y avanza en las dos.
+4. Si una se acabó, sigue copiando de la otra.
+5. Agrega cada término al final de la lista nueva.
+
+<!-- ojo -->
+Los términos vienen de mayor a menor exponente, y la suma tiene que quedar igual.
+
+<!-- pregunta -->
+```quiz
+question: Uno tiene el término 2x^2 y el otro, -2x^2. ¿Qué pasa con ese exponente en la suma?
+options:
+  - Queda con coeficiente 0
+  - No aparece
+  - Aparecen los dos términos
+answer: 1
+explain: Un polinomio en este formato no tiene términos con coeficiente 0.
+```

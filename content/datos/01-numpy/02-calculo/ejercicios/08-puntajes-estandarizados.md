@@ -97,3 +97,24 @@ print("Mejor estudiante:", suma.argmax() + 1)
 
 <!-- explicacion -->
 Un 92 de 100 y un 6.8 de 7 no se pueden sumar tal cual. Después de estandarizar, cada puntaje dice cuántas desviaciones está sobre o bajo el promedio de su prueba, y ahí sí se comparan. `tabla.mean(axis=0)` tiene forma `(3,)`, así que el broadcasting la resta fila por fila.
+
+<!-- pasos -->
+1. La tabla tiene una fila por estudiante y una columna por prueba.
+2. Calcula el promedio y la desviación de cada columna.
+3. Réstale a la tabla los promedios y divide por las desviaciones: cada columna usa los suyos.
+4. Muestra la tabla con dos decimales.
+5. Suma hacia el lado para tener el total de cada estudiante, y busca la posición del mayor.
+
+<!-- ojo -->
+Las sumas se hacen con los valores completos, y se redondean recién al mostrarlas.
+
+<!-- pregunta -->
+```quiz
+question: Alguien saca justo el promedio en una prueba. ¿Cuál es su puntaje estandarizado?
+options:
+  - El mismo promedio
+  - "0"
+  - "1"
+answer: 1
+explain: Se le resta el promedio, así que no queda nada.
+```

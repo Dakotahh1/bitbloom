@@ -131,3 +131,24 @@ print("Total:", total)
 Con repetidos, buscar «un» elemento igual a l no basta: hay que saber dónde empieza el bloque. La búsqueda de la primera posición con `a[i] >= x` lo resuelve, y su invariante, todo lo de la izquierda es menor que x y todo lo de la derecha es mayor o igual, dice que la posición final es exactamente la cantidad de elementos menores que x.
 
 Restar dos de esas posiciones da la cantidad en el rango, en O(log n) por consulta. Es el mismo truco de la resta que en «Primos por tramos», pero sin tabla: la propia lista ordenada hace de lista acumulada.
+
+<!-- pasos -->
+1. Escribe la búsqueda que entrega la primera posición con un valor mayor o igual que x. Esa posición dice cuántos son menores.
+2. Con ella, cuenta cuántos son menores que l.
+3. Cuenta también cuántos son menores o iguales que r. Como son enteros, son los menores que r + 1.
+4. La resta es lo que hay en el tramo.
+5. Suma los resultados de todas las consultas.
+
+<!-- ojo -->
+La lista puede tener repetidos: encontrar un l no dice cuántos hay.
+
+<!-- pregunta -->
+```quiz
+question: La lista es 2 2 4 6 7 y la consulta es 2-6. ¿Cuántos elementos cuenta?
+options:
+  - "3"
+  - "4"
+  - "5"
+answer: 1
+explain: Son 2, 2, 4 y 6. Los extremos entran, y los repetidos se cuentan todos.
+```

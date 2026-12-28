@@ -129,3 +129,24 @@ public class Main {
 
 <!-- explicacion -->
 Los dos métodos trabajan sobre el mismo arreglo, que reciben como parámetro: no se copia, solo se pasa la referencia. Codificar es directo, porque la letra dice la posición; decodificar obliga a buscar, porque el código no dice dónde está. Después de `sc.next()` lee `decodificar`, `nextLine()` entrega lo que queda de esa línea, con el espacio del principio incluido; por eso va `trim()` antes de `split`.
+
+<!-- pasos -->
+1. Para codificar, recorre la palabra en minúsculas: la distancia de cada letra a la a es su posición en la tabla.
+2. Junta los códigos con un espacio entre ellos.
+3. Para decodificar, corta la línea en códigos y busca cada uno en la tabla.
+4. La posición donde lo encuentras, contada desde la a, te da la letra. Si no está, va un signo de pregunta.
+5. En el principal, lee cada orden y llama al método que corresponde.
+
+<!-- ojo -->
+Al codificar no puede sobrar un espacio al comienzo ni al final.
+
+<!-- pregunta -->
+```quiz
+question: La a está en la posición 0 de la tabla. ¿En cuál está la d?
+options:
+  - "4"
+  - "3"
+  - "2"
+answer: 1
+explain: "Es la cuarta letra, pero se cuenta desde 0: 'd' - 'a' da 3."
+```

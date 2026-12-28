@@ -344,3 +344,24 @@ int main(void) {
 Cada arista se relaja a lo más una vez por cada extremo, y cada relajación que mejora una distancia empuja un Estado, así que la cola recibe O(m) elementos y el total cuesta O((n + m) log n). Con 200 000 aristas son unas pocas millones de operaciones.
 
 Las copias viejas de un nodo que quedan en la cola se reconocen porque el nodo ya está listo, y se descartan sin revisar sus aristas otra vez. El nodo 4 del ejemplo no tiene aristas, así que queda con distancia INFINITO y no cuenta entre los alcanzables.
+
+<!-- pasos -->
+1. Parte con todas las distancias en infinito, salvo la del nodo de partida, y ponlo en la cola con prioridad.
+2. Saca el más cercano. Si ya estaba listo, sáltalo.
+3. Márcalo como listo y mira cada una de sus aristas.
+4. Si llegar a un vecino por ahí cuesta menos que lo que se conocía, actualiza su distancia y ponlo en la cola.
+5. Repite hasta que la cola quede vacía.
+
+<!-- ojo -->
+La cola entrega la prioridad mayor, y aquí hace falta la distancia menor.
+
+<!-- pregunta -->
+```quiz
+question: Las aristas son 0-1 con peso 10, 0-2 con peso 3 y 2-1 con peso 4. ¿Cuál es la distancia del 0 al 1?
+options:
+  - "10"
+  - "7"
+  - "17"
+answer: 1
+explain: Pasando por el 2 cuesta 3 + 4, menos que ir directo.
+```

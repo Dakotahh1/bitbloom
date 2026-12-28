@@ -1,0 +1,181 @@
+- question: ¿Qué es un grafo?
+  also:
+    - vértices y aristas
+    - qué es una arista
+    - nodos y arcos
+    - para qué sirve un grafo
+    - ejemplos de grafos
+  lesson: representar-grafos
+  answer: |
+    Es un conjunto de **nodos** unidos por **arcos**. Sirve para todo lo que está hecho de relaciones: ciudades y caminos, personas que se conocen, tareas que dependen de otras.
+
+    Su tamaño se mide con dos números: n, la cantidad de nodos, y m, la cantidad de arcos.
+- question: ¿Qué diferencia hay entre un grafo dirigido y uno no dirigido?
+  also:
+    - arcos en un solo sentido
+    - cuándo guardo el arco en los dos sentidos
+    - ady[v].append(u)
+  lesson: representar-grafos#leer-un-grafo
+  answer: |
+    En uno **dirigido**, el arco va de u a v, como una calle de un sentido. En uno **no dirigido** se puede recorrer en los dos, y por eso se guarda dos veces:
+
+    ```python
+    ady[u].append(v)
+    ady[v].append(u)
+    ```
+
+    Si es dirigido, va solo la primera línea.
+- question: ¿Qué es el grado de un nodo?
+  also:
+    - cuántos vecinos tiene un nodo
+    - grado de entrada y grado de salida
+    - por qué la suma de los grados es 2m
+  lesson: representar-grafos#contar-en-funcion-de-n-y-m
+  answer: |
+    Es la cantidad de arcos que lo tocan. En un grafo dirigido se separa en dos: los que salen de él y los que llegan.
+
+    Si sumas todos los grados da 2m, porque cada arco se cuenta una vez en cada extremo.
+- question: ¿Qué son las listas de adyacencia?
+  also:
+    - leer un grafo de la entrada
+    - ady = [[] for _ in range(n)]
+    - cómo guardo un grafo en Python
+    - lista de vecinos de cada nodo
+  lesson: representar-grafos#matriz-o-listas
+  answer: |
+    Son una lista por cada nodo, con sus vecinos. `ady[2]` tiene los nodos a los que se llega directo desde el 2.
+
+    ```python
+    ady = [[] for _ in range(n)]
+    ```
+
+    No uses `[[]] * n`: repite la misma lista n veces, y el vecino que agregas a un nodo aparece en todos.
+- question: ¿Qué es una matriz de adyacencia?
+  also:
+    - matriz[u][v] = 1
+    - guardar un grafo en una matriz
+  lesson: representar-grafos#matriz-o-listas
+  answer: |
+    Es una tabla donde la celda [u][v] vale 1 si existe el arco de u a v. Dice al instante si dos nodos están unidos, pero ocupa n² celdas, aunque haya pocos arcos.
+- question: ¿Uso una matriz o listas de adyacencia?
+  also:
+    - diferencia entre la matriz y las listas
+    - grafo denso o disperso
+  lesson: representar-grafos#densos-y-dispersos
+  answer: |
+    Casi siempre listas: ocupan O(n + m) y recorren rápido a los vecinos. Casi todos los grafos reales son **dispersos**, con pocos arcos por nodo.
+
+    La matriz conviene si el grafo es pequeño o **denso**, con m cercano a n², o si preguntas muchas veces si un arco existe.
+- question: ¿Qué significa O(n + m)?
+  also:
+    - por qué la complejidad de un grafo tiene dos letras
+    - costo de recorrer un grafo
+  lesson: representar-grafos#contar-en-funcion-de-n-y-m
+  answer: |
+    Que el costo es proporcional a los nodos más los arcos. Un recorrido visita cada nodo una vez y mira cada arco dos veces, una desde cada extremo.
+
+    Se usan dos letras porque un grafo puede tener pocos arcos o muchísimos: con n nodos, m puede llegar a cerca de n²/2.
+- question: ¿Cómo funciona el recorrido en anchura?
+  also:
+    - qué es BFS
+    - recorrer un grafo por capas
+    - BFS con una cola
+  lesson: anchura
+  answer: |
+    Parte en un nodo, sigue con todos sus vecinos, después con los vecinos de ellos, y así por capas. Usa una **cola**: lo que se descubre primero se explora primero.
+
+    Entrega la distancia de cada nodo, contada en arcos, y cuesta O(n + m).
+- question: ¿Por qué se usa deque y no una lista?
+  also:
+    - pop(0) es lento
+    - popleft
+    - from collections import deque
+  lesson: anchura
+  answer: |
+    Porque sacar el primero de una lista con `pop(0)` corre todos los demás un lugar, y cuesta O(n). Con muchos nodos, el recorrido se vuelve cuadrático.
+
+    `deque` saca por los dos lados en O(1): `cola.popleft()` saca el primero, y `cola.append(v)` agrega al final.
+- question: ¿Cuándo marco un nodo como visitado?
+  also:
+    - marcar al descubrir y no al sacar de la cola
+    - mi BFS no termina
+    - if dist[v] == -1
+  lesson: anchura#cuanto-cuesta
+  answer: |
+    Cuando lo descubres, antes de ponerlo en la cola. Si esperas a que salga, otros vecinos lo pueden agregar de nuevo mientras tanto.
+
+    Si no lo marcas nunca, un ciclo del grafo hace que el recorrido no termine. La distancia sirve de marca: mientras vale -1, no se ha visto.
+- question: ¿Cómo obtengo el camino más corto?
+  also:
+    - para qué sirve la lista padre
+    - reconstruir el camino
+    - el camino sale al revés
+  lesson: anchura
+  answer: |
+    Al descubrir un nodo, guarda desde cuál llegaste: `padre[v] = u`. Al final, parte en el destino y sigue los padres hasta el origen.
+
+    El camino sale al revés, así que dalo vuelta con `camino[::-1]`. Si el destino no se descubrió, no hay camino.
+- question: ¿Cómo recorro una grilla o un laberinto?
+  also:
+    - camino más corto en un laberinto
+    - salir de un laberinto
+    - los cuatro vecinos de una celda
+    - for df, dc in [(-1, 0), (1, 0), (0, -1), (0, 1)]
+    - recorrer una matriz como un grafo
+  lesson: anchura#grillas-como-grafos
+  answer: |
+    Cada celda libre es un nodo, y sus vecinas son las de arriba, abajo, izquierda y derecha. Se calculan sumando a la fila y a la columna:
+
+    ```python
+    for df, dc in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
+        nf, nc = f + df, c + dc
+    ```
+
+    Revisa que la nueva fila y la nueva columna estén dentro **antes** de mirar la celda.
+- question: ¿Cómo funciona el recorrido en profundidad?
+  also:
+    - qué es DFS
+    - DFS recursivo
+    - avanzar hasta el fondo y retroceder
+  lesson: profundidad
+  answer: |
+    Avanza por un camino lo más lejos posible, y cuando no quedan vecinos nuevos, retrocede al último nodo que sí los tiene. Se escribe con recursión o con una pila propia.
+
+    No entrega distancias, pero sirve para encontrar componentes, ciclos y el orden topológico.
+- question: ¿Qué diferencia hay entre preorden y postorden?
+  also:
+    - qué es el postorden
+    - en qué orden termina el DFS
+  lesson: profundidad
+  answer: |
+    El **preorden** anota un nodo al llegar a él. El **postorden** lo anota al terminar, cuando ya se exploró todo lo que se alcanza desde él.
+
+    En el código es cuestión de lugar: una línea va antes del ciclo que visita a los vecinos, y la otra, después.
+- question: ¿Cómo hago un DFS sin recursión?
+  also:
+    - DFS con una pila
+    - el DFS se cae con un grafo muy largo
+    - iter(ady[u])
+  lesson: profundidad#el-limite-de-recursion
+  answer: |
+    Con una pila propia. Python permite cerca de mil llamadas una dentro de otra, y un camino largo del grafo las supera.
+
+    Si solo importa qué nodos se alcanzan, basta una pila de nodos. Si necesitas el preorden o el postorden, guarda con cada nodo por dónde vas en su lista de vecinos.
+- question: ¿Qué es una componente conexa?
+  also:
+    - contar los grupos de un grafo
+    - nodos que no están unidos con el resto
+  lesson: profundidad#componentes-conexas
+  answer: |
+    Es un grupo de nodos en que se puede llegar de cualquiera a cualquier otro, sin caminos hacia el resto.
+
+    Para encontrarlas, recorre los nodos: cada uno que siga sin visitar empieza una nueva, y un recorrido desde él marca a todo su grupo. Un nodo sin arcos es una componente él solo.
+- question: ¿Uso anchura o profundidad?
+  also:
+    - diferencia entre BFS y DFS
+    - cuándo conviene BFS
+  lesson: profundidad#anchura-o-profundidad
+  answer: |
+    **Anchura** si necesitas distancias o el camino con menos arcos. **Profundidad** si necesitas el postorden, buscar ciclos o un orden topológico.
+
+    Para saber qué nodos se alcanzan, o para contar componentes, sirve cualquiera. Las dos cuestan O(n + m).

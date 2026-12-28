@@ -77,3 +77,12 @@ int main(void) {
 
 <!-- explicacion -->
 `main` entrega las direcciones de `x` e `y`, así que todo lo que la función hace con `*a` y `*b` ocurre directamente sobre esas variables. Por eso, después de la llamada, `x` e `y` ya quedaron ordenadas.
+
+<!-- pasos -->
+1. Dentro de la función, compara los dos valores apuntados, no las direcciones.
+2. Si el primero es mayor, guarda uno de los dos en una variable auxiliar.
+3. Cambia los valores de lugar usando esa copia.
+4. En la función principal, entrega las direcciones de tus dos variables.
+
+<!-- ojo -->
+Si ya vienen en orden, tienen que salir igual que entraron.

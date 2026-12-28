@@ -70,6 +70,17 @@ Valor de la bodega: $48750
 
 `buscar` devuelve el puntero al producto que está **dentro** de la lista. Si el programa le cambia el stock, el cambio queda guardado en la lista, porque es el mismo struct.
 
+```pip
+idea: "Pasar punteros de un lado a otro no crea productos nuevos: hay uno solo, y todos miran el mismo."
+question: Sacas un producto con list_popFront y lo guardas en p. ¿Qué pasó con el producto?
+options:
+  - Se liberó
+  - Sigue en la memoria, y p es la forma de llegar a él
+  - Quedó al final de la lista
+answer: 1
+explain: La lista solo lo soltó. Si no lo vas a usar más, te toca liberarlo.
+```
+
 ## Dos listas con los mismos structs
 
 Para separar productos, no hace falta copiarlos: una segunda lista puede guardar las mismas direcciones.
@@ -84,6 +95,10 @@ for (Producto *p = list_first(bodega); p != NULL; p = list_next(bodega)) {
 ```
 
 Ahora cada producto agotado está en las dos listas. Al liberar, cada struct se libera **una sola vez**: por ejemplo, vaciando `bodega` con `free` y destruyendo `agotados` sin liberar sus datos.
+
+```pip
+idea: Elige una sola lista como dueña, que es la que libera. Las demás solo miran.
+```
 
 ## Listas dentro de structs
 

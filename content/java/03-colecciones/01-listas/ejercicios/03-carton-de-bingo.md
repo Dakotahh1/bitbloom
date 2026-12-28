@@ -186,3 +186,12 @@ public class Main {
 
 <!-- explicacion -->
 `ArrayList` tiene dos `remove`: uno recibe una posición (`int`) y otro un objeto. Con `numeros.remove(n)`, Java elige el de la posición, porque `n` es `int`. En el cartón `[10, 20, 30]`, marcar el 1 quitaría el 20, y marcar el 50 detendría el programa con un `IndexOutOfBoundsException`. `Integer.valueOf(n)` convierte el número en objeto, y entonces se usa el `remove` que busca por valor y devuelve si lo encontró.
+
+<!-- pasos -->
+1. Agregar pone el número en la lista, y los que faltan son los que quedan en ella.
+2. Para marcar, quita de la lista ese número, no el que está en esa posición.
+3. La lista responde si lo encontró. Eso mismo entregas.
+4. El texto es el de la propia lista.
+
+<!-- ojo -->
+Si le pasas un int a remove, borra una posición.

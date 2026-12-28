@@ -94,3 +94,22 @@ print()
 
 <!-- explicacion -->
 Primero se busca el máximo y después se recorre la lista otra vez para encontrarlo: no se puede saber en qué posiciones está antes de conocerlo. Como hace falta la posición de cada elemento, el recorrido es sobre los índices, con `range(len(numeros))`, y no directamente sobre los valores.
+
+<!-- pasos -->
+1. Busca el mayor de la lista.
+2. Recorre las posiciones y compara cada elemento con él.
+3. Muestra las que coincidan, todas en la misma línea.
+
+<!-- ojo -->
+Las posiciones se cuentan desde 1, y el mayor puede repetirse.
+
+<!-- pregunta -->
+```quiz
+question: Los números son 6, 2, 6 y 6. ¿Qué posiciones se muestran?
+options:
+  - "0 2 3"
+  - "1"
+  - "1 3 4"
+answer: 2
+explain: El 6 está en el primer, el tercer y el cuarto lugar, contando desde 1.
+```

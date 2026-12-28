@@ -1,0 +1,152 @@
+- question: ¿Qué es divide y vencerás?
+  also:
+    - dividir y conquistar
+    - dividir y vencer
+    - dividir, resolver y combinar
+    - partir un problema en partes más pequeñas
+    - cuándo conviene divide y vencerás
+  lesson: dividir-resolver-combinar#las-tres-etapas
+  answer: |
+    Es partir un problema en otros más pequeños del mismo tipo, resolverlos y armar con sus soluciones la del problema completo. Tiene tres etapas: **dividir**, **resolver** y **combinar**.
+
+    Conviene cuando las partes se resuelven por separado y juntar sus soluciones cuesta poco.
+- question: ¿Cómo funciona MergeSort?
+  also:
+    - merge sort
+    - merge sort paso a paso
+    - ordenamiento por mezcla
+    - ordenar dividiendo la lista por la mitad
+  lesson: dividir-resolver-combinar#mergesort
+  answer: |
+    Divide la lista en dos mitades, ordena cada una de la misma forma y después las mezcla. Una lista de 0 o 1 elementos ya está ordenada: ese es el caso base.
+
+    Las primeras en quedar ordenadas son las partes más chicas, y la última mezcla entrega la lista completa.
+- question: ¿Cómo mezclo dos listas ordenadas?
+  also:
+    - merge de dos listas
+    - unir dos listas ordenadas en una
+    - resultado.extend(izq[i:])
+  lesson: dividir-resolver-combinar#mergesort
+  answer: |
+    Compara los primeros de cada lista, saca el menor y repite con lo que queda. Basta mirar esos dos, porque las listas vienen ordenadas. Cuando una se termina, se agrega el resto de la otra sin comparar.
+
+    Cuesta O(n), porque cada elemento pasa al resultado una sola vez.
+- question: ¿Qué es la recursión?
+  also:
+    - recursividad
+    - una función que se llama a sí misma
+    - qué es el caso base
+    - cómo se detiene una función recursiva
+  lesson: dividir-resolver-combinar#las-tres-etapas
+  answer: |
+    Es cuando una función se llama a sí misma con una versión más pequeña del problema. El **caso base** es el que se responde directo, sin más llamadas, y es lo que la detiene.
+
+    Revisa dos cosas: que cada llamada reciba algo más chico, y que siempre se llegue a un caso base.
+- question: ¿Cómo entiendo un algoritmo recursivo?
+  also:
+    - me pierdo siguiendo las llamadas recursivas
+    - confiar en la recursión
+    - no entiendo la recursión
+  lesson: dividir-resolver-combinar#como-explicar-un-algoritmo-recursivo
+  answer: |
+    No sigas todas las llamadas. Supón que cada una resuelve bien su parte, y revisa solo tres cosas: cómo se divide el problema, cómo se combinan las respuestas y qué pasa en los casos base.
+
+    Si todavía tienes dudas, ejecútalo a mano con tamaños 0, 1, 2 y 3.
+- question: ¿Por qué me sale RecursionError?
+  also:
+    - maximum recursion depth exceeded
+    - la función recursiva no se detiene nunca
+  lesson: induccion#la-demostracion-en-tres-partes
+  answer: |
+    Porque la función se llamó a sí misma demasiadas veces: Python permite cerca de 1000 llamadas una dentro de otra. Casi siempre falta el caso base, o alguna llamada recibe un problema igual de grande.
+
+    Muestra el argumento al comienzo de la función y mira si de verdad se achica.
+- question: ¿Cómo se demuestra que un algoritmo recursivo es correcto?
+  also:
+    - demostración por inducción
+    - caso base, hipótesis y paso inductivo
+    - qué es la hipótesis inductiva
+  lesson: induccion#la-demostracion-en-tres-partes
+  answer: |
+    Con inducción sobre el tamaño:
+
+    - **Caso base:** es correcto con los tamaños que resuelve sin recursión.
+    - **Hipótesis:** supón que es correcto con todos los tamaños menores que n.
+    - **Paso inductivo:** usa esa suposición para mostrar que también lo es con n.
+
+    Solo vale si las llamadas reciben entradas más pequeñas.
+- question: ¿Cuándo uso inducción y cuándo un invariante?
+  also:
+    - diferencia entre inducción e invariante
+    - inducción para la recursión e invariante para los ciclos
+  lesson: induccion#las-piezas-tambien-se-demuestran
+  answer: |
+    **Inducción** para la parte recursiva: supones que las llamadas resuelven bien los problemas más chicos. **Invariante** para los ciclos: qué es verdad al comienzo de cada vuelta.
+
+    Muchos algoritmos usan los dos. En MergeSort, la recursión se demuestra por inducción, y la mezcla, que es un ciclo, con un invariante.
+- question: ¿Cómo funciona Quicksort?
+  also:
+    - quick sort
+    - quicksort paso a paso
+    - ordenar con un pivote
+    - menores, pivote y mayores
+  lesson: induccion#ejemplo-quicksort-con-listas
+  answer: |
+    Elige un elemento como **pivote**, separa el resto en menores y en mayores o iguales, ordena cada grupo de la misma forma y los junta: menores, pivote, mayores.
+
+    El pivote queda fuera de los dos grupos. Así cada llamada recibe menos elementos, y el algoritmo siempre termina.
+- question: ¿Qué diferencia hay entre MergeSort y Quicksort?
+  also:
+    - cuál es mejor, merge sort o quick sort
+    - quicksort o mergesort
+    - cuál ordenamiento conviene usar
+  lesson: induccion#ejemplo-quicksort-con-listas
+  answer: |
+    MergeSort divide por la mitad sin mirar los datos, y trabaja al mezclar. Quicksort trabaja al separar con el pivote, y después solo junta.
+
+    MergeSort siempre divide parejo. En Quicksort depende del pivote: si siempre es el menor o el mayor, un grupo recibe casi todo, y el algoritmo se vuelve lento.
+- question: ¿Qué es el subarreglo de suma máxima?
+  also:
+    - el tramo con la mayor suma
+    - suma máxima de posiciones consecutivas
+    - el tramo que cruza el medio
+  lesson: subarreglo-y-karatsuba#el-subarreglo-de-suma-maxima
+  answer: |
+    Es el tramo de posiciones seguidas que suma más. Al partir la lista por la mitad, el mejor está completo en la izquierda, completo en la derecha, o cruza el medio.
+
+    Los dos primeros se buscan con recursión. El que cruza se arma con el mejor final de la izquierda y el mejor comienzo de la derecha.
+- question: ¿Qué pasa si todos los números son negativos?
+  also:
+    - suma máxima con números negativos
+    - por qué la mejor suma no parte en 0
+  lesson: subarreglo-y-karatsuba#el-subarreglo-de-suma-maxima
+  answer: |
+    El mejor tramo es el número más cercano a cero, él solo. Un tramo tiene al menos un elemento, así que la respuesta no puede ser 0.
+
+    Por eso, al buscar la mejor suma, se parte con el primer elemento y no con un cero.
+- question: ¿Qué es el algoritmo de Karatsuba?
+  also:
+    - multiplicar números de muchos dígitos
+    - tres multiplicaciones en vez de cuatro
+    - (a + b)(c + d) = ac + ad + bc + bd
+  lesson: subarreglo-y-karatsuba#multiplicar-numeros-enormes
+  answer: |
+    Es una forma de multiplicar números enormes. Parte cada uno en dos mitades, y en vez de hacer las cuatro multiplicaciones entre ellas, hace tres: el término del medio sale de (a + b)(c + d), restando las otras dos.
+
+    Con números de 32 dígitos hace 337 multiplicaciones de un dígito en vez de 1024.
+- question: ¿Por qué ahorrar una multiplicación cambia tanto?
+  also:
+    - por qué Karatsuba es más rápido
+    - una llamada recursiva menos en cada nivel
+  lesson: subarreglo-y-karatsuba#multiplicar-numeros-enormes
+  answer: |
+    Porque se ahorra en todos los niveles. Cada vez que el tamaño se duplica, con cuatro llamadas el trabajo se multiplica por 4, y con tres, por 3.
+
+    Después de duplicar 10 veces, son más de un millón de multiplicaciones contra 59 049.
+- question: ¿Qué es el algoritmo de Strassen?
+  also:
+    - multiplicar matrices más rápido
+    - siete productos en vez de ocho
+  lesson: subarreglo-y-karatsuba#multiplicar-numeros-enormes
+  answer: |
+    Es la idea de Karatsuba aplicada a matrices: parte cada una en cuatro bloques y las multiplica con 7 productos de bloques en vez de 8. Así baja el costo de n³ a cerca de n^2,81.

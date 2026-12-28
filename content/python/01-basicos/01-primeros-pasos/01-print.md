@@ -17,6 +17,17 @@ print(7 * 6)
 
 Los textos van entre comillas, simples o dobles, da lo mismo: `"hola"` y `'hola'` son el mismo texto. Los números van sin comillas, y si escribes una operación, Python muestra el resultado.
 
+```pip
+idea: Entre comillas va un texto, y Python lo muestra tal cual. Sin comillas, Python intenta calcularlo.
+question: ¿Qué muestra print("7 * 6")?
+options:
+  - "42"
+  - "7 * 6"
+  - Un error
+answer: 1
+explain: Está entre comillas, así que es un texto y sale como lo escribiste.
+```
+
 ## Varios valores en un print
 
 Si separas valores con comas, `print` los muestra en la misma línea con un espacio entre ellos:
@@ -33,6 +44,17 @@ Dos parámetros cambian ese comportamiento:
 
 - `sep` define qué se pone **entre** los valores (por defecto, un espacio).
 - `end` define qué se pone **al final** (por defecto, un salto de línea `"\n"`).
+
+```pip
+idea: "`sep` va entre los valores de un mismo `print`. `end` va al final, en lugar del salto de línea."
+question: ¿Qué muestra print(1, 2, sep="-", end="!")?
+options:
+  - "1-2-!"
+  - "1-2!"
+  - "1 2!"
+answer: 1
+explain: El guion va solo entre los valores, y el signo reemplaza al salto de línea del final.
+```
 
 ```python run
 print("2026", "03", "15", sep="-")

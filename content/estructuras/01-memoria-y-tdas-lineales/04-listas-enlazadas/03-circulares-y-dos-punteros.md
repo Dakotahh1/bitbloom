@@ -79,6 +79,17 @@ int main(void) {
 
 Para sacar el nodo que sigue a `p`, se salta: `x = p->sig; p->sig = x->sig; free(x);`. Si `x` era el último, el nuevo último es `p`, y si `x` era el único nodo, la lista queda vacía.
 
+```pip
+idea: En una lista circular no hay final. Antes de recorrerla, decide cómo vas a saber que ya diste la vuelta.
+question: ¿Qué pasa si la recorres como siempre, hasta encontrar NULL?
+options:
+  - Muestra cada dato una vez
+  - No termina nunca
+  - No muestra nada
+answer: 1
+explain: El último apunta al primero, así que NULL no aparece.
+```
+
 ## Dos punteros a distinta velocidad
 
 Algunas preguntas sobre una lista se responden en una sola pasada con dos punteros que avanzan a ritmos distintos. Para encontrar el nodo del medio sin conocer el tamaño, `lento` avanza de a uno y `rapido` de a dos: cuando `rapido` llega al final, `lento` va en la mitad.
@@ -136,6 +147,10 @@ Con 6 nodos, el medio es 4
 ```
 
 Con una cantidad par queda en el segundo de los dos del medio.
+
+```pip
+idea: Dos punteros que avanzan distinto miden sin contar. Sirve cuando no quieres recorrer la lista dos veces.
+```
 
 La misma idea detecta **ciclos**. Si por un error un `sig` apunta hacia atrás, un recorrido normal no termina nunca. Con dos punteros, en cambio, el rápido entra al ciclo, da vueltas y termina alcanzando al lento: si alguna vez apuntan al mismo nodo, hay un ciclo. Si el rápido llega a `NULL`, no lo hay. Lo vas a programar en los ejercicios.
 

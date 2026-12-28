@@ -75,3 +75,12 @@ public class Main {
 
 <!-- explicacion -->
 Los valores de un `enum` tienen un orden, el de su declaración, y `ordinal()` entrega la posición. Dentro del enum, `this` es el valor sobre el que se llamó el método, y se puede comparar con `==` porque cada valor existe una sola vez. Con textos, en cambio, habría que usar `equals` y cuidar cada letra.
+
+<!-- pasos -->
+1. El enum lleva los siete días en orden, y un método que dice si es sábado o domingo.
+2. Pasa cada palabra a mayúsculas y conviértela en un día.
+3. Si es fin de semana, dilo.
+4. Si no, lo que falta es la posición del sábado menos la del día.
+
+<!-- ojo -->
+El viernes falta «1 día», en singular.

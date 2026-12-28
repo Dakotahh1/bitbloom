@@ -117,3 +117,23 @@ int main(void) {
 `list_popFront` devuelve el puntero que saca, y se le puede pasar directo a `list_pushBack`: el dato no se copia ni se libera, solo cambia de lugar.
 
 Con `k % n` el programa nunca rota más de `n - 1` veces. Rotar un millón de veces una lista de un elemento funcionaría igual, pero haría un millón de operaciones para dejarla como estaba.
+
+<!-- pasos -->
+1. Lee los dos números y guarda los datos en la lista.
+2. Rotar una vez es sacar el primero y agregarlo al final.
+3. Después de tantas rotaciones como datos hay, la lista queda como al comienzo. Haz solo las que sobran.
+4. Muestra la lista con un espacio entre los números.
+
+<!-- ojo -->
+Al rotar no hace falta pedir memoria: el dato que sacas es el mismo que agregas.
+
+<!-- pregunta -->
+```quiz
+question: La lista es 1 2 3 y hay que rotarla 4 veces. ¿Cómo queda?
+options:
+  - "1 2 3"
+  - "2 3 1"
+  - "3 1 2"
+answer: 1
+explain: Con 3 rotaciones vuelve a estar igual, y falta una más.
+```

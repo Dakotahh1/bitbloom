@@ -79,3 +79,22 @@ public class Main {
 
 <!-- explicacion -->
 Si `a / b` falla, las dos líneas siguientes del `try` se saltan y el programa pasa al `catch`; después, el ciclo sigue con el próximo par. Con números enteros, Java corta el cociente hacia el cero, y el resto tiene el signo del dividendo: por eso `-9 / 4` da `-2` con resto `-1`.
+
+<!-- pasos -->
+1. Lee pares mientras queden enteros.
+2. Dentro del try, calcula el cociente y el resto, y muestra la línea.
+3. Si el divisor era cero, la cuenta lanza la excepción: atrápala y muestra el aviso.
+
+<!-- ojo -->
+El enunciado pide no revisar el divisor con un if.
+
+<!-- pregunta -->
+```quiz
+question: ¿Qué se muestra con «0 5»?
+options:
+  - "0 / 5: no se puede dividir por cero"
+  - "0 / 5 = 0, resto 0"
+  - Nada, porque el resultado es cero
+answer: 1
+explain: El problema es dividir por cero, no dividir un cero.
+```

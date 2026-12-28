@@ -133,3 +133,12 @@ int main(void) {
 
 <!-- explicacion -->
 El menor de todos los que faltan siempre está al frente de una de las dos listas, porque cada una viene ordenada. Por eso basta comparar `a[i]` con `b[j]`, copiar el menor y avanzar en esa lista. Cuando una se agota, lo que queda de la otra ya está en orden y se copia completo. Cada elemento se mira una sola vez, mucho menos trabajo que juntar todo y ordenar de nuevo. Esta mezcla es la base del método de ordenamiento por mezcla, *merge sort*.
+
+<!-- pasos -->
+1. Usa una posición para cada lista, las dos al principio.
+2. Compara los dos elementos que están en esas posiciones y copia el menor al resultado.
+3. Avanza solo en la lista de donde lo sacaste.
+4. Cuando una lista se acabe, copia todo lo que queda de la otra.
+
+<!-- ojo -->
+Un valor que está en las dos listas aparece dos veces, y una lista puede acabarse mucho antes que la otra.

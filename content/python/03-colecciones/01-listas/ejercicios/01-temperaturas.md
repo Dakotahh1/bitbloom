@@ -104,3 +104,12 @@ print(f"Días sobre el promedio: {sobre}")
 
 <!-- explicacion -->
 El promedio solo se conoce después de leer todos los datos, y recién entonces se puede comparar cada día con él. Por eso hay que guardarlos en una lista: sin ella, habría que pedirle los datos dos veces al usuario.
+
+<!-- pasos -->
+1. Lee los 7 datos y agrégalos a la lista.
+2. Calcula el promedio: la suma dividida por la cantidad.
+3. Recorre la lista otra vez y cuenta los que superan el promedio.
+4. Muestra el promedio con un decimal y la cuenta.
+
+<!-- ojo -->
+Un día que quedó justo en el promedio no cuenta.

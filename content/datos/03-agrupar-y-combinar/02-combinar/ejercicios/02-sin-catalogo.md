@@ -116,3 +116,23 @@ else:
 
 <!-- explicacion -->
 Con `how="left"` ninguna venta se pierde, y la columna `nombre` vacía marca las que no encontraron pareja. Es el control que conviene hacer antes de confiar en un `inner`, que las habría descartado sin avisar.
+
+<!-- pasos -->
+1. Une las ventas con el catálogo, pero sin perder ninguna venta.
+2. Las que no tienen pareja quedan con el nombre vacío. Quédate con esas.
+3. Si no hay ninguna, muestra que todas tienen producto.
+4. Si hay, muestra cuántas son y sus códigos, sin repetir y ordenados.
+
+<!-- ojo -->
+Los códigos van ordenados, y no como se fueron vendiendo.
+
+<!-- pregunta -->
+```quiz
+question: Hay dos ventas de P05 y una de P09, y ninguno está en el catálogo. ¿Cuántas ventas sin producto se muestran?
+options:
+  - "2"
+  - "3"
+  - "1"
+answer: 1
+explain: Son tres ventas, de dos códigos distintos.
+```

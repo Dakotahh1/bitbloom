@@ -285,3 +285,25 @@ public class Main {
 
 <!-- explicacion -->
 La solución aplica la misma regla que revisa: `deberiaIr` está en `Metodo`, porque ahí están los usos. Partir la cuenta con la clase propia en 0 y reemplazar solo cuando otra tiene *más* resuelve los dos empates, porque un `LinkedHashMap` recorre las claves en orden de llegada. A este problema se le conoce como «envidia de atributos», y los editores como NetBeans traen una opción para mover un método de clase.
+
+<!-- pasos -->
+1. Guarda cada método con su clase y con la clase de cada atributo que usa. Los atributos van en su propia clase, sin repetir.
+2. Para mover un método, cuenta cuántos atributos usa de cada clase.
+3. Parte con la suya como la mejor, y cámbiala solo por una que tenga más. Así los empates se resuelven solos.
+4. Cuando todos estén en su lugar, busca las clases que quedaron sin métodos.
+5. De cada una, junta las clases de los métodos que usan sus datos. Si es una sola, pásale los atributos y quítala.
+6. Muestra en orden alfabético las clases que quedan.
+
+<!-- ojo -->
+Las uniones se deciden con los métodos ya instalados en su clase nueva.
+
+<!-- pregunta -->
+```quiz
+question: "Llega «A.uno: B.x C.y». ¿En qué clase queda el método uno?"
+options:
+  - En A
+  - En B
+  - En C
+answer: 1
+explain: B y C empatan con un atributo, y A no tiene ninguno. Entre ellas gana la que aparece primero.
+```

@@ -140,6 +140,17 @@ n->ant = a;   n->sig = b;   a->sig = n;   b->ant = n;
 
 Si `a` era la cola, no hay `b`: el último paso no se hace y el nodo nuevo pasa a ser la cola.
 
+```pip
+idea: Primero conecta el nodo nuevo con sus vecinos, y después cambia a los vecinos. En ese orden nunca pierdes el resto de la lista.
+question: Lo primero que haces es a->sig = n, y no habías guardado b. ¿Qué pasa?
+options:
+  - Nada, el orden no importa
+  - Ya no puedes llegar a b desde a
+  - Se pierde el nodo nuevo
+answer: 1
+explain: a->sig era el camino hacia b, y lo acabas de cambiar.
+```
+
 Para eliminar un nodo `x` que está entre `a` y `b`, basta con que sus vecinos se apunten entre sí:
 
 ```text

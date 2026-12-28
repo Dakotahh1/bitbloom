@@ -74,3 +74,23 @@ print("En milímetros:", (marcas * 10).tolist())
 
 <!-- explicacion -->
 `linspace` es la herramienta para "n puntos parejos entre dos valores", con los dos extremos incluidos. Con `arange` tendrías que calcular el paso tú y cuidar que el último valor no quede fuera.
+
+<!-- pasos -->
+1. Crea tantos valores como marcas, repartidos en partes iguales entre 0 y el largo.
+2. La separación es la diferencia entre las dos primeras.
+3. Las que no son puntas son todas, menos la primera y la última.
+4. Para los milímetros, multiplica todas por 10.
+
+<!-- ojo -->
+La cantidad de marcas cuenta las dos puntas.
+
+<!-- pregunta -->
+```quiz
+question: Una regla de 10 cm tiene 3 marcas. ¿Cuánto hay entre dos seguidas?
+options:
+  - "3.3 cm"
+  - "5.0 cm"
+  - "10.0 cm"
+answer: 1
+explain: Están en 0, 5 y 10. Tres marcas dejan dos espacios.
+```

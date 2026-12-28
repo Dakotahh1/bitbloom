@@ -166,3 +166,13 @@ int main(void) {
 Cada alumno existe una sola vez en el heap y aparece en dos listas: en `curso` y en uno de los grupos. Si cambiaras una nota a través de `aprobados`, el cambio también se vería en `curso`.
 
 Por lo mismo, se liberan solo desde `curso`. Liberar también desde los grupos sería un doble free, y `list_destroy` libera los nodos de cada lista pero no los alumnos.
+
+<!-- pasos -->
+1. Lee cada alumno, créalo en el heap y agrégalo al curso.
+2. Recorre el curso sumando las notas.
+3. En ese mismo recorrido, agrega el puntero a la lista que le toca según su nota.
+4. Muestra cada grupo. Conviene una función, porque se hace dos veces.
+5. Libera los alumnos desde una sola lista, y después las tres listas.
+
+<!-- ojo -->
+Con un 4.0 justo se aprueba.

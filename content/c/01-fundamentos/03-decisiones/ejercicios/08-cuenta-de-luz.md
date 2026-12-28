@@ -95,3 +95,13 @@ int main(void) {
 
 <!-- explicacion -->
 El error típico es cobrar todo el consumo al precio del último tramo. Cada tramo cobra solo su parte: con 180 kWh, los primeros 100 se cobran a $120 y los 80 que sobran a $150. En el último caso, los dos primeros tramos van completos (100 y 150 kWh) y solo el exceso sobre 250 se cobra a $190. El cargo fijo se suma una vez, al comienzo.
+
+<!-- pasos -->
+1. Parte con el cargo fijo, que lo pagan todas las cuentas.
+2. Decide en qué tramo termina el consumo.
+3. Cobra completos los tramos anteriores, cada uno a su precio.
+4. Del último tramo cobra solo los kWh que caen en él.
+5. Muestra el consumo y el total.
+
+<!-- ojo -->
+Cada tramo cobra solo sus propios kWh: llegar al último no cambia el precio de los primeros.

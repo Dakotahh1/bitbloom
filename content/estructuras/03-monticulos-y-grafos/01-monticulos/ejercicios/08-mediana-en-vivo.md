@@ -158,3 +158,24 @@ int main(void) {
 Los dos montículos parten los datos en dos mitades: todo lo de `menores` es menor o igual que todo lo de `mayores`. Con `menores` igual o un dato más grande que `mayores`, el mayor de la mitad baja es justo la mediana, y está arriba de su montículo.
 
 Cada dato entra en una mitad y, si los tamaños se descuadran, un dato pasa de una mitad a la otra. Son unas pocas operaciones de O(log n), así que cada dato cuesta O(log n) y el total es O(n log n). Las colas guardan punteros a las casillas de `datos`, que viven hasta el final.
+
+<!-- pasos -->
+1. Separa los datos en dos mitades: los más chicos y los más grandes.
+2. De los chicos interesa el mayor, y de los grandes, el menor. Usa una cola con prioridad para cada mitad.
+3. Cada dato nuevo se compara con el mayor de los chicos, y entra en la mitad que le corresponde.
+4. Si una mitad quedó demasiado grande, pasa su dato de arriba a la otra.
+5. La mediana es el mayor de los chicos.
+
+<!-- ojo -->
+Con cantidad impar, el dato que sobra se queda en la mitad de los chicos.
+
+<!-- pregunta -->
+```quiz
+question: Van los datos 8, 3, 10 y 5. ¿Cuál es la mediana?
+options:
+  - "8"
+  - "5"
+  - "6"
+answer: 1
+explain: Ordenados son 3, 5, 8 y 10. Con cantidad par se usa el menor de los dos del medio.
+```

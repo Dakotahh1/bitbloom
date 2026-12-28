@@ -40,6 +40,10 @@ public class Main {
 
 Cada llamada a `next()` avanza. Si necesitas el elemento dos veces en la misma vuelta, guárdalo en una variable, como `nota` en el ejemplo.
 
+```pip
+idea: Llama a `next()` una sola vez por vuelta y guarda lo que entregó. Si lo llamas dos veces, te saltas uno.
+```
+
 Los conjuntos también tienen `iterator()`. Un mapa no, pero sí sus partes: `mapa.keySet().iterator()` recorre las claves y `mapa.values().iterator()` los valores. Si quitas uno con el iterador, el par completo sale del mapa.
 
 ## Hashtable

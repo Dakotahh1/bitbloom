@@ -172,3 +172,24 @@ public class Main {
 
 <!-- explicacion -->
 Cada clase hace su parte: `Item` sabe calcular su subtotal y mostrarse, y `Carro` sabe juntar ítems y sumar. El `return` dentro del ciclo de `agregar` termina el método apenas encuentra el producto repetido, así que la parte que crea un ítem nuevo solo se ejecuta si no lo encontró. `sb.append(items[i])` usa el `toString` de cada ítem.
+
+<!-- pasos -->
+1. Cada ítem guarda su nombre, su precio y su cantidad, y calcula su subtotal.
+2. El carro guarda un arreglo de ítems y cuántos lleva.
+3. Al agregar, busca primero si el producto ya está. Si está, súmale la cantidad.
+4. Si no está, crea un ítem en la primera posición libre.
+5. El total suma los subtotales, y el texto junta una línea por ítem.
+
+<!-- ojo -->
+Los nombres son textos: hay que comparar lo que dicen.
+
+<!-- pregunta -->
+```quiz
+question: Agregas 2 de Cuaderno, 5 de Lapiz y otra vez 1 de Cuaderno. ¿Cuántos ítems hay en el carro?
+options:
+  - "3"
+  - "2"
+  - "8"
+answer: 1
+explain: El último se suma al Cuaderno que ya estaba, que queda en 3.
+```

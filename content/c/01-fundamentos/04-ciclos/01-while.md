@@ -37,6 +37,17 @@ Dos patrones aparecen en casi todos los ciclos:
 
 Los dos se inicializan antes del ciclo, casi siempre en cero.
 
+```pip
+idea: El contador y el acumulador parten antes del ciclo. Si los declaras dentro, vuelven a cero en cada vuelta.
+question: ¿Qué pasa si escribes int suma = 0; dentro del ciclo?
+options:
+  - Nada, es lo mismo
+  - Se pierde lo sumado en las vueltas anteriores
+  - El programa no compila
+answer: 1
+explain: Cada vuelta crea la variable otra vez en cero, así que al final queda solo el último dato.
+```
+
 ```c run
 #include <stdio.h>
 
@@ -73,6 +84,17 @@ int main(void) {
 ```
 
 Fíjate en la estructura: se lee un dato antes del ciclo y otro al final de cada vuelta. Así el centinela nunca se suma al total.
+
+```pip
+idea: Con un centinela se lee un dato antes del ciclo y otro al final de cada vuelta. Así el valor de término nunca se cuenta.
+question: Lees precios hasta el 0 y llegan 500, 300 y 0. ¿Cuántas vueltas da el ciclo?
+options:
+  - "1"
+  - "2"
+  - "3"
+answer: 1
+explain: El 0 se lee al final de la segunda vuelta. La condición falla y el ciclo termina sin contarlo.
+```
 
 ```quiz
 question: "¿Cuántas veces se muestra Hola? int i = 0; while (i < 3) { printf(\"Hola\\n\"); i++; }"

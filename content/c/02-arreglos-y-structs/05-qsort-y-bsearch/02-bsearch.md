@@ -44,6 +44,17 @@ bsearch(&clave, arreglo, cantidad, tamaño, funcionComparar);
 
 Para saber en qué posición quedó, resta el inicio del arreglo: `encontrado - v`. Restar dos punteros al mismo arreglo da la distancia entre ellos, contada en elementos.
 
+```pip
+idea: "`bsearch` devuelve un puntero al elemento, no su posición, y `NULL` si no lo encuentra."
+question: Buscas un valor que no está y usas *p sin preguntar nada, donde p es lo que devolvió bsearch. ¿Qué pasa?
+options:
+  - "*p vale 0"
+  - "*p vale -1"
+  - El programa se cae
+answer: 2
+explain: p vale NULL, así que no hay nada que leer. Por eso primero se pregunta si p es distinto de NULL.
+```
+
 ## Buscar structs por un campo
 
 Para buscar un struct por su código, armas un struct "de mentira" con solo ese campo lleno y lo usas como clave. La función de comparación solo mira el código:

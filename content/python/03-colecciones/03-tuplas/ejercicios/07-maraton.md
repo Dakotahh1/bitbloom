@@ -90,3 +90,23 @@ for i in range(n):
 
 <!-- explicacion -->
 El orden de los elementos de la tupla decide cómo se ordena la lista: con los segundos primero, `sort` compara tiempos, y el nombre solo entra en juego cuando dos tiempos son iguales. Pasar todo a segundos convierte tres números en uno solo, fácil de comparar y de restar; al mostrarlo se hace el camino inverso. `corredores[0][0]` es el primer elemento de la primera tupla, el tiempo del ganador.
+
+<!-- pasos -->
+1. Convierte cada tiempo a segundos.
+2. Guarda una tupla con el tiempo primero y el nombre después, y ordena la lista.
+3. Recórrela volviendo a separar cada tiempo en horas, minutos y segundos.
+4. Desde el segundo lugar, muestra también cuánto más tardó que el primero.
+
+<!-- ojo -->
+El primer lugar no lleva diferencia. Quien empata con él sí, y es de 0 segundos.
+
+<!-- pregunta -->
+```quiz
+question: El primero tardó 1 h 0 min 50 s y el segundo, 1 h 2 min 0 s. ¿Qué diferencia se muestra?
+options:
+  - (+110 s)
+  - (+70 s)
+  - (+1 min 10 s)
+answer: 1
+explain: Son 3720 menos 3650 segundos, y la diferencia va solo en segundos.
+```

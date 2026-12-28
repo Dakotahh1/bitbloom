@@ -148,3 +148,24 @@ public class Main {
 
 <!-- explicacion -->
 Un mapa responde rápido en una sola dirección: de la bicicleta a la persona. Al revés, de la persona a sus bicicletas, no queda otra que mirar todos los valores. Si esa pregunta se hiciera muy seguido, convendría un segundo mapa de persona a lista de bicicletas. `remove` entrega el valor que quitó, así que sirve para mostrar quién la devolvió en la misma línea. Como `Hashtable` no acepta `null`, no sirve guardar `null` para decir que nadie la tiene; que la clave no esté dice lo mismo.
+
+<!-- pasos -->
+1. Guarda en la tabla qué persona tiene cada bicicleta. La clave es la bicicleta.
+2. Al prestar, mira si ya está en la tabla. Si está, muestra quién la tiene. Si no, guárdala.
+3. Al devolver, quítala y muestra quién la tenía.
+4. Para saber cuántas tiene una persona, recorre los valores y cuenta.
+5. Las que quedaron afuera son las que siguen en la tabla.
+
+<!-- ojo -->
+Prestar una bicicleta que estaba libre no muestra nada.
+
+<!-- pregunta -->
+```quiz
+question: B7 la tiene Ana y llega prestar B7 Rosa. ¿Quién la tiene después?
+options:
+  - Ana
+  - Rosa
+  - Nadie
+answer: 0
+explain: "Ya estaba prestada: se avisa quién la tiene y nada cambia."
+```

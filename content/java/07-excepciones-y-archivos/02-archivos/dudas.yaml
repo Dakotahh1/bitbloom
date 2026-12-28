@@ -1,0 +1,149 @@
+- question: ¿Cómo leo un archivo?
+  also:
+    - abrir un archivo de texto
+    - Scanner con un archivo
+    - para qué sirve new File
+  lesson: leer-archivos#con-scanner
+  answer: |
+    Con un `Scanner`, igual que el teclado, pero sobre un `File`:
+
+    ```java
+    try (Scanner archivo = new Scanner(new File("notas.txt"))) {
+        while (archivo.hasNext()) {
+            String nombre = archivo.next();
+            double nota = archivo.nextDouble();
+        }
+    } catch (FileNotFoundException e) {
+        System.out.println("No encontré notas.txt");
+    }
+    ```
+
+    Todos los métodos que ya conoces funcionan igual.
+- question: ¿Qué es un try con recursos?
+  also:
+    - un try con paréntesis
+    - cerrar un archivo automáticamente
+    - try-with-resources
+  lesson: leer-archivos#con-scanner
+  answer: |
+    Es un `try` que abre algo entre paréntesis y lo **cierra solo** al terminar, haya fallado o no:
+
+    ```java
+    try (PrintWriter salida = new PrintWriter("datos.txt")) {
+        salida.println("hola");
+    }
+    ```
+
+    Puedes abrir varias cosas, separadas por punto y coma. Es la forma recomendada de trabajar con archivos.
+- question: ¿Qué significa FileNotFoundException?
+  also:
+    - el programa no encuentra el archivo
+    - saber si un archivo existe
+    - qué hago si el archivo no existe
+  lesson: leer-archivos#si-el-archivo-no-existe
+  answer: |
+    Que el archivo que quieres abrir no está. Revisa que el nombre sea exacto, con su extensión, y que esté en la carpeta del programa.
+
+    Es obligatorio decidir qué hacer: atraparla y avisar, o declararla con `throws`. Para preguntar sin abrirlo, usa `new File("notas.txt").exists()`.
+- question: ¿Cómo leo un archivo línea por línea?
+  also:
+    - recorrer las líneas de un archivo
+    - hasNextLine con un archivo
+  lesson: leer-archivos#linea-por-linea
+  answer: |
+    Con `hasNextLine` y `nextLine`:
+
+    ```java
+    while (archivo.hasNextLine()) {
+        String linea = archivo.nextLine();
+        System.out.println(linea);
+    }
+    ```
+
+    Las líneas vacías también llegan, como un texto vacío.
+- question: ¿Cómo leo un archivo CSV?
+  also:
+    - un archivo separado por comas
+    - saltar el encabezado de un archivo
+    - cortar una línea por las comas
+  lesson: leer-archivos#linea-por-linea
+  answer: |
+    Lee una línea a la vez y córtala por las comas. La primera casi siempre trae los nombres de las columnas, así que sáltala:
+
+    ```java
+    archivo.nextLine();   // el encabezado
+    while (archivo.hasNextLine()) {
+        String[] campos = archivo.nextLine().split(",");
+        int cantidad = Integer.parseInt(campos[1]);
+    }
+    ```
+- question: ¿Cómo leo un archivo con BufferedReader?
+  also:
+    - para qué sirve FileReader
+    - readLine entrega null al final del archivo
+  lesson: leer-archivos#con-bufferedreader
+  answer: |
+    Ponlo sobre un `FileReader`. `readLine()` entrega la línea siguiente, o `null` cuando se acabó:
+
+    ```java
+    try (BufferedReader lector = new BufferedReader(new FileReader("notas.txt"))) {
+        String linea;
+        while ((linea = lector.readLine()) != null) {
+            System.out.println(linea);
+        }
+    }
+    ```
+
+    Sus métodos lanzan `IOException`.
+- question: ¿Cómo escribo en un archivo?
+  also:
+    - crear un archivo desde el programa
+    - para qué sirve PrintWriter
+    - guardar los datos en un archivo
+  lesson: escribir-archivos
+  answer: |
+    Con un `PrintWriter`, que tiene los mismos métodos que `System.out`:
+
+    ```java
+    try (PrintWriter salida = new PrintWriter("aprobados.txt")) {
+        salida.println("Ana 6.5");
+        salida.printf("%s %.1f%n", nombre, nota);
+    }
+    ```
+
+    Si el archivo no existe, lo crea. Si ya existía, **lo reemplaza**.
+- question: ¿Por qué mi archivo queda vacío?
+  also:
+    - no se guarda lo que escribo en el archivo
+    - olvidé cerrar el archivo
+    - para qué sirve close
+  lesson: escribir-archivos#cerrar-importa
+  answer: |
+    Porque no se cerró. El `PrintWriter` junta lo que escribes en la memoria y lo manda al archivo al cerrarse.
+
+    Ábrelo en un try con recursos y se cierra solo. Si no lo usas, llama a `close()` cuando termines.
+- question: ¿Cómo agrego líneas sin borrar el archivo?
+  also:
+    - escribir al final de un archivo
+    - FileWriter con true
+    - se borra lo que tenía el archivo
+  lesson: escribir-archivos#agregar-al-final
+  answer: |
+    Ábrelo con un `FileWriter` y un `true`, que significa «agregar»:
+
+    ```java
+    try (PrintWriter registro = new PrintWriter(new FileWriter("registro.txt", true))) {
+        registro.println("2026-12-03 Marta");
+    }
+    ```
+
+    `new PrintWriter("registro.txt")` a secas borra lo que había. El constructor de `FileWriter` lanza `IOException`.
+- question: ¿Dónde queda el archivo que crea mi programa?
+  also:
+    - ver el archivo de salida
+    - en qué carpeta se guarda un archivo
+  lesson: escribir-archivos
+  answer: |
+    Aquí, debajo de la salida: Bitbloom muestra los archivos que tu programa creó o cambió.
+
+    En tu computador quedan en la carpeta desde la que corres el programa, si usas solo el nombre.

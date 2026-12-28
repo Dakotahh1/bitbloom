@@ -259,3 +259,12 @@ public class Main {
 
 <!-- explicacion -->
 Cuatro idiomas y ningún cambio en `Traductor`. Lo que se repite, separar la frase en palabras y volver a unirla, está una sola vez ahí, y cada idioma se preocupa solo de una palabra. `soloe` y `soloi` son dos objetos de la misma clase: no toda variación necesita una clase nueva, a veces basta un atributo.
+
+<!-- pasos -->
+1. Las tres clases cumplen la misma interfaz: reciben una palabra y entregan otra.
+2. Para dar vuelta la palabra, pon cada letra delante de lo que llevas.
+3. En jerigonza, copia cada letra y, si es una vocal, agrega la p y la misma vocal.
+4. El último guarda su vocal en el constructor. Copia las consonantes y cambia todas las vocales por la suya.
+
+<!-- ojo -->
+Traductor no se modifica: separa la frase y le pasa a cada idioma una palabra a la vez.

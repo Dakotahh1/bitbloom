@@ -214,3 +214,13 @@ public class Main {
 
 <!-- explicacion -->
 El `main` llama a `girar` sin saber qué cuenta es, y cada una aplica su regla: eso es polimorfismo. El interés, en cambio, solo existe en las de ahorro, y por eso hay que preguntar con `instanceof` antes de usarlo. `saldo` es `protected` para que las subclases lo cambien; como alternativa, `Cuenta` podría ofrecerles un método protegido para hacerlo.
+
+<!-- pasos -->
+1. La cuenta guarda titular y saldo, y sabe mostrarse.
+2. La de ahorro gira solo si el saldo alcanza, y agrega el método del interés.
+3. La corriente guarda su sobregiro. Gira si el saldo que quedaría no baja de menos ese número.
+4. Girar responde si se pudo, y el programa elige el mensaje.
+5. Para el interés, pregunta si es una cuenta de ahorro y recién ahí conviértela.
+
+<!-- ojo -->
+El porcentaje se calcula con división entera: multiplica antes de dividir.

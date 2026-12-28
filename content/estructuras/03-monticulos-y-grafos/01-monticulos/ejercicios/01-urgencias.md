@@ -188,3 +188,13 @@ int main(void) {
 La cola con prioridad hace todo el trabajo: `heap_push` ubica al paciente según su prioridad, y `heap_pop` entrega siempre al más grave. Como `heap.h` desempata por orden de llegada, beto sale antes que dani aunque los dos tengan prioridad 5.
 
 Los pacientes se piden con `malloc` porque la cola guarda punteros: si se guardara la dirección de una variable local, todos los punteros apuntarían al mismo lugar.
+
+<!-- pasos -->
+1. Crea la cola con prioridad antes de leer los comandos.
+2. Cuando llega alguien, agrégalo con su gravedad como prioridad.
+3. Al atender, sácalo. Si no había nadie, avisa. Si había, muéstralo y libéralo.
+4. Para ver al siguiente, míralo sin sacarlo.
+5. Al final muestra cuántos quedan y libera a los que siguen esperando.
+
+<!-- ojo -->
+No tienes que resolver los empates: la cola ya entrega primero al que llegó antes.

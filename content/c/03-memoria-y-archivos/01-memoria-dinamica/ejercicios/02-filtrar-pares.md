@@ -140,3 +140,13 @@ int main(void) {
 
 <!-- explicacion -->
 La función devuelve dos cosas: el arreglo con `return` y su tamaño a través del puntero `cantidad`. Contar primero permite pedir exactamente la memoria necesaria. La memoria creada dentro de la función sigue viva al volver a `main`, que es quien la libera al final.
+
+<!-- pasos -->
+1. Cuenta primero cuántos pares hay, para saber cuánta memoria pedir.
+2. Deja esa cantidad en la variable apuntada. Si no hay ninguno, devuelve un puntero nulo.
+3. Pide el arreglo nuevo y recorre el original otra vez, copiando los pares uno detrás del otro.
+4. Devuelve el puntero nuevo.
+5. En la función principal, muestra el resultado y libera la memoria.
+
+<!-- ojo -->
+Si no hay pares, la segunda línea no se muestra, ni siquiera vacía.

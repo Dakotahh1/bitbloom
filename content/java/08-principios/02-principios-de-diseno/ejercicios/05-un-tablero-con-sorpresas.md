@@ -489,3 +489,24 @@ public class Main {
 
 <!-- explicacion -->
 `Juego` nunca pregunta de qué tipo es una casilla. Le avisa que alguien llegó y ella decide, así que una casilla que devuelve a todos al inicio sería una clase nueva y una línea en `crear`. Recibir el `Juego` completo, aunque solo `Cambio` lo use, es el precio de tener un mismo método para todas. En `Cambio` hace falta guardar el lugar antes de mover: después del primer `irA`, el dato original ya no está.
+
+<!-- pasos -->
+1. La interfaz tiene el único método que Juego le pide a una casilla.
+2. Cada casilla usa los métodos que ya tiene Jugador para hacer lo suyo, y entrega su texto.
+3. Salto y Pozo guardan su número en el constructor.
+4. Cambio le pregunta al juego quién va primero. Si es la misma persona, solo lo dice.
+5. Si es otra, guarda uno de los dos lugares antes de cambiarlos.
+
+<!-- ojo -->
+Un salto lleva a otra casilla, pero la sorpresa de esa no se activa.
+
+<!-- pregunta -->
+```quiz
+question: Ana va en la 3 y Luis, en la 9. Ana saca un 2 y cae en un Cambio. ¿Dónde quedan?
+options:
+  - Ana en la 9 y Luis en la 3
+  - Ana en la 9 y Luis en la 5
+  - Ana en la 5 y Luis en la 9
+answer: 1
+explain: Ana ya llegó a la 5, y desde ahí cambia de lugar con Luis.
+```

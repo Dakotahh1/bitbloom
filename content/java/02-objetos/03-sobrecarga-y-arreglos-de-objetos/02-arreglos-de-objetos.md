@@ -47,6 +47,17 @@ Son dos pasos: `new Lampara[5]` crea cinco posiciones en `null`, y cada `new Lam
 
 Para llenar el arreglo necesitas el índice. Con un for-each no resulta: `for (Lampara l : guirnalda) l = new Lampara();` cambia solo la variable `l`, y el arreglo sigue en `null`. Para usar los objetos que ya están, en cambio, el for-each es lo más cómodo.
 
+```pip
+idea: "Son dos pasos: un `new` hace los espacios y otro `new` por cada posición crea los objetos."
+question: ¿Cuántas veces se ejecuta new para tener un arreglo con 5 lámparas?
+options:
+  - "1"
+  - "5"
+  - "6"
+answer: 2
+explain: Una crea el arreglo y cinco crean las lámparas.
+```
+
 ## El mismo objeto en varias posiciones
 
 Como cada posición es una flecha, dos pueden apuntar al mismo objeto. A veces es justo lo que quieres. Otras veces es un error difícil de ver:
@@ -183,6 +194,17 @@ false
 - **Sacar** corre un lugar a la izquierda a todos los que venían después. La última posición se deja en `null` para no guardar una flecha de más.
 - **Crecer** crea un arreglo más grande y copia las flechas. Las macetas son las mismas de antes.
 - `buscar` y `crecer` son `private`, porque son detalles del balcón que nadie de afuera necesita.
+
+```pip
+idea: Al sacar un objeto del medio, los que venían después se corren un lugar. Así nunca quedan huecos.
+question: Hay 5 objetos y sacas el de la posición 1. ¿Cuántos se corren?
+options:
+  - "1"
+  - "3"
+  - "4"
+answer: 1
+explain: Los que estaban en las posiciones 2, 3 y 4.
+```
 
 ## Ordenar objetos
 

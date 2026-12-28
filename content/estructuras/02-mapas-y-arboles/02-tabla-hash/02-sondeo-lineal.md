@@ -104,6 +104,10 @@ lobo: no esta (pasos: 4)
 
 `puma` debía ir en la 11, que tenía a `gato`. La 12 tenía a `raton`, y al dar la vuelta quedó en la 0. Buscarla repite ese camino: 11, 12 y 0. `lobo` también empieza en la 11 y no está: la búsqueda pasa por 11, 12 y 0 y se detiene en la 1, que está vacía.
 
+```pip
+idea: Insertar y buscar tienen que seguir exactamente el mismo camino. Si uno se desvía, el otro deja de encontrar las claves.
+```
+
 ```quiz
 question: Al buscar una clave con sondeo lineal, ¿cuándo se puede concluir que no está?
 options:
@@ -163,6 +167,17 @@ Al insertar una clave nueva, puede usarse la primera casilla marcada del camino 
 
 1. Buscar la clave. Si está, actualizar su valor y terminar.
 2. Si no está, recorrer de nuevo el camino y dejarla en la primera casilla vacía o marcada.
+
+```pip
+idea: Una casilla puede estar vacía, ocupada o marcada. En cada ciclo que escribas, pregúntate qué haces con cada una.
+question: Estás buscando una clave y llegas a una casilla marcada. ¿Qué haces?
+options:
+  - Te detienes, porque no está
+  - Sigues con la siguiente
+  - Vuelves a empezar
+answer: 1
+explain: La marca dice que ahí hubo algo. Lo único que detiene la búsqueda es una casilla vacía.
+```
 
 ```quiz
 question: Al borrar una clave de una tabla con sondeo lineal, ¿por qué no basta con dejar su casilla en NULL?

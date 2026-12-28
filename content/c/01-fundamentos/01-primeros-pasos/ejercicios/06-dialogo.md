@@ -50,3 +50,23 @@ int main(void) {
 
 <!-- explicacion -->
 Dentro de `printf`, la barra invertida empieza una secuencia de escape. `\"` muestra una comilla sin cerrar el texto y `\\` muestra una barra. Por eso, para que se vea `\n` hay que escribir `\\n`, y para que se vean dos barras hay que escribir cuatro.
+
+<!-- pasos -->
+1. Escribe cada línea por separado y marca las comillas: todas las que se ven necesitan su secuencia de escape.
+2. En la segunda línea, haz que se vean la barra y la letra, en vez de saltar de línea.
+3. En la tercera, cuenta cuántas barras se ven y escribe el doble.
+4. Termina cada línea con un salto de verdad.
+
+<!-- ojo -->
+Una cosa es el salto que termina cada frase y otra la barra y la letra que tienen que verse en la pantalla.
+
+<!-- pregunta -->
+```quiz
+question: En la segunda línea, ¿qué se tiene que ver después de «Te faltó el»?
+options:
+  - Un salto de línea
+  - Una barra invertida seguida de la letra n
+  - Nada, porque es una secuencia de escape
+answer: 1
+explain: Pip está mostrando cómo se escribe el salto, así que la barra y la letra se ven como dos caracteres.
+```

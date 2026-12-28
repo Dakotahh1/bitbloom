@@ -196,3 +196,13 @@ if n <= 20:
 Cada recorrido cuesta O(n²): n pasos, y en cada uno se revisan las paradas pendientes. Probar todos los inicios multiplica por n, O(n³), lo que todavía es razonable para unas cien paradas. Como `min` devuelve el primero de los mínimos y la lista de pendientes está ordenada, el empate queda resuelto sin código extra.
 
 El inicio importa: el vecino más cercano decide todo según dónde parte, y las paradas que deja para el final pueden costar caro. Probar varios inicios y quedarse con el mejor es una forma simple de mejorar una heurística constructiva, y anticipa la idea de los reinicios de la búsqueda local.
+
+<!-- pasos -->
+1. Calcula una sola vez las distancias entre todas las paradas.
+2. Escribe una función que arme el recorrido desde una parada: en cada paso va a la no visitada más cercana.
+3. Suma cada tramo, y al final el de vuelta a la parada inicial.
+4. Úsala con la parada 0. Después pruébala con todas y quédate con el menor largo.
+5. Muestra los recorridos solo si son pocas paradas.
+
+<!-- ojo -->
+La vuelta a la parada inicial se suma al largo, pero no se escribe en el recorrido.

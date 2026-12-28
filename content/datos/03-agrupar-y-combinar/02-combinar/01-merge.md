@@ -36,6 +36,17 @@ print(completa)
 
 Para cada venta, `merge` busca en `productos` la fila con el mismo código y le agrega sus columnas. Mira lo que pasó con la venta de `P05`: no aparece, porque ese código no está en el catálogo.
 
+```pip
+idea: "Imagina que revisas tus filas con el catálogo al lado: buscas cada código y copias lo que encuentras. Eso hace merge."
+question: Hay 100 ventas y un catálogo de 4 productos, y todas tienen su código ahí. ¿Cuántas filas quedan?
+options:
+  - "4"
+  - "104"
+  - "100"
+answer: 2
+explain: Cada venta encuentra su producto y sigue siendo una fila.
+```
+
 ## Qué filas se quedan: how
 
 | `how` | Conserva |
@@ -58,6 +69,10 @@ print(completa[completa["nombre"].isna()])
 ```
 
 Este es un control de calidad que conviene hacer siempre: si un `merge` deja filas fuera, quieres saber cuáles y por qué.
+
+```pip
+idea: Cuenta las filas antes y después de unir. Si el número cambió, hay códigos sin pareja o códigos repetidos.
+```
 
 Con `indicator=True`, `merge` agrega una columna `_merge` que dice de dónde vino cada fila: `both`, `left_only` o `right_only`.
 

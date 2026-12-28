@@ -16,6 +16,17 @@ print(promedio)
 
 Muestra `8.5`, una nota imposible. La división se calcula antes que la suma, así que en realidad se hizo `5.0 + 3.5`. Faltan paréntesis: `(nota1 + nota2) / 2`.
 
+```pip
+idea: Que un programa termine no significa que esté bien. Pruébalo con datos de los que ya sabes el resultado.
+question: El programa termina sin avisos, pero dice que el promedio de 5 y 7 es 8.5. ¿Qué tipo de error tiene?
+options:
+  - De sintaxis
+  - De ejecución
+  - De lógica
+answer: 2
+explain: Python hizo lo que está escrito. Lo que está mal es la cuenta.
+```
+
 ## Condiciones imposibles o siempre verdaderas
 
 ```python

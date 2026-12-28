@@ -137,3 +137,22 @@ int main(void) {
 A es O(n²): la suma (n - 1) + (n - 2) + ... + 1 + 0 es n(n - 1) / 2. Con mil millones da casi 5 × 10¹⁷, que cabe en un `long long` pero que ningún computador alcanza a contar de a uno.
 
 B es O(log n): `i` toma los valores 1, 2, 4, 8... y llegar a mil millones toma 30 vueltas. Por eso contarlo con un ciclo es perfectamente rápido. C es un ciclo de `n` vueltas con B adentro, O(n log n), y su cuenta es el producto de las dos.
+
+<!-- pasos -->
+1. En A, el ciclo de adentro da cada vez una vuelta menos. Sumarlas todas es contar las parejas distintas, y eso tiene fórmula.
+2. En B, el contador se duplica: da tan pocas vueltas que se pueden contar con un ciclo.
+3. En C, el de adentro da siempre las mismas vueltas que B, y se repite en cada vuelta del de afuera.
+
+<!-- ojo -->
+En B también cuenta la vuelta en que el contador es igual a n.
+
+<!-- pregunta -->
+```quiz
+question: Con n = 4, ¿cuántas veces se llama a paso() en A?
+options:
+  - "4"
+  - "6"
+  - "16"
+answer: 1
+explain: El ciclo de adentro da 3, 2, 1 y 0 vueltas.
+```

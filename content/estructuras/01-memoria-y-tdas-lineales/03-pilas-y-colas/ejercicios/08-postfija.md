@@ -201,3 +201,23 @@ El orden de los operandos importa en la resta y la división. En `5 1 -` se apil
 La pila nunca guarda operadores, solo números a la espera de su operador. Por eso al final debe quedar exactamente uno: si quedan más, como en `1 2 3`, faltaron operadores; si no queda ninguno, la línea no tenía números.
 
 `esOperador` revisa que el token tenga un solo carácter, y así `-3` se lee como número y `-` como resta.
+
+<!-- pasos -->
+1. Recorre la expresión por partes. Si es un número, apílalo.
+2. Si es un operador, saca dos números. Si no alcanzan, hay un error.
+3. Opera en el orden correcto y apila el resultado.
+4. Antes de dividir, revisa que no sea entre cero.
+5. Al terminar tiene que quedar un solo número.
+
+<!-- ojo -->
+Si al final quedan dos números también es un error: a uno nadie lo usó.
+
+<!-- pregunta -->
+```quiz
+question: En «10 4 -», ¿cuál de los dos números sale primero de la pila?
+options:
+  - El 10
+  - El 4
+answer: 1
+explain: Entró último. Por eso, el primero que sale es el que va a la derecha del operador.
+```

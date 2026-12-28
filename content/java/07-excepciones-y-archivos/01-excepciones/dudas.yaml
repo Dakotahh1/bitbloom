@@ -1,0 +1,183 @@
+- question: ¿Qué es una excepción?
+  also:
+    - el programa se detiene con un error al ejecutar
+    - qué significa Exception in thread main
+    - cómo leo un error de ejecución
+  lesson: try-catch
+  answer: |
+    Es un objeto que representa un problema que aparece mientras el programa corre: dividir por cero, convertir `hola` en un número, usar un `null`.
+
+    Si nadie la atrapa, el programa se detiene y muestra tres cosas: su nombre, un mensaje y la línea donde ocurrió. Parte por mirar esa línea.
+- question: ¿Cómo funcionan try y catch?
+  also:
+    - para qué sirve try
+    - qué hace catch
+    - atrapar un error para que el programa siga
+  lesson: try-catch#try-y-catch
+  answer: |
+    En el `try` va lo que puede fallar, y en el `catch`, qué hacer si falla:
+
+    ```java
+    try {
+        int n = Integer.parseInt(texto);
+        System.out.println("Sumé " + n);
+    } catch (NumberFormatException e) {
+        System.out.println(texto + " no es un entero");
+    }
+    ```
+
+    Si una línea falla, el resto del `try` se salta. Después del `catch` el programa sigue como siempre.
+- question: ¿Cómo evito que el programa se caiga con un dato que no es un número?
+  also:
+    - atrapar un NumberFormatException
+    - revisar si un texto es un número
+    - el programa se detiene si escriben letras
+  lesson: try-catch#try-y-catch
+  answer: |
+    Pon la conversión dentro de un `try`:
+
+    ```java
+    try {
+        int n = Integer.parseInt(texto);
+        suma += n;
+    } catch (NumberFormatException e) {
+        System.out.println(texto + " no es un entero");
+    }
+    ```
+
+    `parseInt` rechaza las letras, los espacios y los decimales. Con `Double.parseDouble`, el decimal va con punto: `6,5` tampoco sirve.
+- question: ¿Qué significa InputMismatchException?
+  also:
+    - nextInt cuando escriben letras
+    - el ciclo se repite sin parar al leer un dato malo
+  lesson: try-catch#datos-del-teclado
+  answer: |
+    Que `nextInt` esperaba un entero y encontró otra cosa. El dato malo **sigue ahí**, así que hay que sacarlo con `next()`, o el próximo `nextInt` falla con el mismo:
+
+    ```java
+    try {
+        edad = sc.nextInt();
+    } catch (InputMismatchException e) {
+        System.out.println(sc.next() + " no es un número");
+    }
+    ```
+- question: ¿Para qué sirve finally?
+  also:
+    - un bloque que se ejecuta siempre
+    - qué es finally
+  lesson: try-catch#varios-catch-y-finally
+  answer: |
+    Es un bloque que se ejecuta al final, haya fallado o no. Va después de los `catch` y sirve para cerrar lo que se abrió.
+
+    Si no tienes nada que cerrar, no lo necesitas.
+- question: ¿Puedo atrapar varias excepciones?
+  also:
+    - poner varios catch
+    - exception has already been caught
+    - en qué orden van los catch
+  lesson: try-catch#la-familia-de-las-excepciones
+  answer: |
+    Sí, con un `catch` por cada una. Se usa el primero que calce, así que los tipos más específicos van arriba: si pones antes uno general, el de abajo nunca se usaría y Java no compila.
+
+    Si dos se manejan igual, júntalas: `catch (NumberFormatException | ArithmeticException e)`.
+- question: ¿Por qué no conviene atrapar Exception?
+  also:
+    - catch (Exception e)
+    - atrapar cualquier error de una vez
+  lesson: try-catch#la-familia-de-las-excepciones
+  answer: |
+    Porque atrapa casi todo, también los errores que no esperabas, como un `NullPointerException` de tu propio código. El programa sigue como si nada, y el error de verdad queda escondido.
+
+    Atrapa solo las que sabes cómo manejar.
+- question: ¿Cuándo uso un if y cuándo un try?
+  also:
+    - revisar antes o atrapar después
+    - ArrayIndexOutOfBoundsException con try
+  lesson: try-catch#lo-que-no-se-atrapa-se-evita
+  answer: |
+    Si lo puedes revisar fácilmente, usa un `if`: que el índice sea menor que el largo, o que la variable no sea `null`. Esos son errores del programa, y se corrigen.
+
+    Usa `try` para lo que no depende de ti, como lo que escribe una persona o lo que trae un archivo.
+- question: ¿Cómo muestro el mensaje de una excepción?
+  also:
+    - para qué sirve getMessage
+    - mostrar qué error ocurrió
+  lesson: try-catch#try-y-catch
+  answer: |
+    Con `getMessage()`, sobre el objeto que recibe el `catch`:
+
+    ```java
+    } catch (IllegalArgumentException e) {
+        System.out.println("Error: " + e.getMessage());
+    }
+    ```
+
+    El mensaje es el texto que le dieron al crearla con `new`.
+- question: ¿Cómo lanzo una excepción?
+  also:
+    - para qué sirve throw
+    - rechazar un dato en el constructor
+    - cuándo uso IllegalArgumentException
+  lesson: lanzar-y-propias
+  answer: |
+    Con `throw` y un objeto nuevo, que lleva el mensaje:
+
+    ```java
+    if (precio < 0) {
+        throw new IllegalArgumentException("precio negativo: " + precio);
+    }
+    ```
+
+    El método termina ahí, y la excepción sube hasta el primer `catch` que la atrape. `IllegalArgumentException` es la indicada cuando un parámetro no tiene sentido.
+- question: ¿Para qué sirve throws en la firma de un método?
+  also:
+    - diferencia entre throw y throws
+    - avisar que un método puede fallar
+  lesson: lanzar-y-propias#excepciones-obligatorias
+  answer: |
+    `throw` **lanza** una excepción en ese momento. `throws` va en la firma y **avisa** que el método podría lanzar una:
+
+    ```java
+    public void girar(int monto) throws SaldoInsuficienteException {
+        if (monto > saldo) {
+            throw new SaldoInsuficienteException(monto - saldo);
+        }
+    }
+    ```
+- question: ¿Por qué me obliga a atrapar una excepción?
+  also:
+    - unreported exception; must be caught or declared to be thrown
+    - la excepción tiene que atraparse o declararse
+    - agregar throws IOException al main
+  lesson: lanzar-y-propias#excepciones-obligatorias
+  answer: |
+    Porque hay excepciones obligatorias: todas las de `Exception` que no vienen de `RuntimeException`, como `IOException`. El compilador exige que decidas qué hacer con ellas.
+
+    Tienes dos salidas: atraparla con `try` y `catch`, o agregar `throws` a tu método para que decida quien lo llama.
+- question: ¿Cómo creo mi propia excepción?
+  also:
+    - una clase que extiende Exception
+    - guardar datos dentro de una excepción
+    - para qué sirve una excepción propia
+  lesson: lanzar-y-propias#tus-propias-excepciones
+  answer: |
+    Es una clase que extiende `Exception` y le pasa el mensaje a `super`:
+
+    ```java
+    class SaldoInsuficienteException extends Exception {
+        public SaldoInsuficienteException(int faltante) {
+            super("faltan $" + faltante);
+        }
+    }
+    ```
+
+    Puede tener atributos, como cualquier clase. Si extiende `RuntimeException`, no es obligatorio atraparla.
+- question: ¿Puedo dejar un catch vacío?
+  also:
+    - ignorar una excepción
+    - un catch sin nada adentro
+  lesson: lanzar-y-propias#buenas-costumbres
+  answer: |
+    Compila, pero no lo hagas: el error desaparece sin aviso, y después nadie sabe por qué el programa se comporta raro.
+
+    Muestra al menos qué pasó y con qué dato. Si no sabes qué hacer con ella, no la atrapes ahí.

@@ -84,3 +84,23 @@ int main(void) {
 
 <!-- explicacion -->
 Todo camino empieza con un paso hacia abajo o con uno hacia la derecha, y esos dos grupos no se repiten entre sí. Por eso el total es la suma de los caminos que quedan después de cada primer paso, y cada uno de esos es el mismo problema con una cuadra menos. Cuando ya no quedan cuadras en una dirección, solo se puede seguir en línea recta: un único camino.
+
+<!-- pasos -->
+1. Piensa en el caso más simple: cuando solo queda avanzar en una dirección.
+2. Si quedan cuadras en las dos, el primer paso puede ser hacia abajo o hacia la derecha.
+3. Pide a la misma función cuántos caminos hay después de cada una de esas dos opciones.
+4. Suma las dos cantidades.
+
+<!-- ojo -->
+Fíjate en el borde: piensa qué opciones quedan cuando ya no hay nada que avanzar en una dirección.
+
+<!-- pregunta -->
+```quiz
+question: Si f es 0 y c es 5, ¿cuántos caminos hay?
+options:
+  - "0"
+  - "1"
+  - "5"
+answer: 1
+explain: Solo se puede avanzar hacia la derecha, así que hay un único camino.
+```

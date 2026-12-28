@@ -103,3 +103,13 @@ print("Cargas:", (total + d) // 2, "y", (total - d) // 2)
 El estado (i, dif) resume todo lo que importa de las decisiones ya tomadas: no hace falta saber qué cajas fueron a cada lado, solo cuánto más carga una persona que la otra. Esa es la idea de estado de la lección: la información mínima que identifica un subproblema.
 
 La recursión prueba los 2ⁿ repartos. Pero los valores de dif están acotados por la suma total, así que hay a lo más n · (2S + 1) estados distintos: con pesos chicos, guardar las respuestas vuelve el problema mucho más barato, aunque con pesos enormes sigue siendo difícil.
+
+<!-- pasos -->
+1. Decide caja por caja: va para una persona o para la otra.
+2. El estado es qué caja toca y cuánta diferencia hay hasta ahora entre las dos.
+3. Si la caja va para una, la diferencia sube. Si va para la otra, baja.
+4. Cuando no quedan cajas, el resultado es la diferencia sin signo. Quédate con la menor.
+5. Con la suma de todos los pesos y la diferencia se despeja cuánto carga cada una.
+
+<!-- ojo -->
+Solo importa el peso: las dos pueden llevar distinta cantidad de cajas.

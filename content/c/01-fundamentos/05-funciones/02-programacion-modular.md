@@ -62,6 +62,17 @@ int main(void) {
 
 La `x` de `main` sigue valiendo 5. Cuando llamas a `cambiar(x)`, la función recibe una **copia** del valor. Esto se llama **paso por valor**. Si necesitas que una función modifique una variable de quien la llama, vas a necesitar punteros, que vienen más adelante.
 
+```pip
+idea: Una función recibe copias. Para que su resultado llegue a quien la llamó, tiene que devolverlo, y tú tienes que guardarlo.
+question: int n = 3; y en la línea siguiente cuadrado(n);, sin nada más. ¿Cuánto vale n?
+options:
+  - "3"
+  - "9"
+  - "0"
+answer: 0
+explain: La función trabajó con una copia y nadie guardó lo que devolvió. Para cambiarla hay que escribir n = cuadrado(n);
+```
+
 > [!TIP]
 > Una buena función hace una sola cosa y su nombre lo dice: `sumaDivisores`, `esPerfecto`, `mostrarMenu`. Si te cuesta ponerle nombre, probablemente está haciendo demasiado.
 

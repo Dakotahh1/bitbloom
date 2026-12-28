@@ -1,0 +1,64 @@
+- question: ¿Qué es una función recursiva?
+  also:
+    - qué es la recursividad
+    - función que se llama a sí misma
+    - resolver un problema con uno más chico
+  lesson: pensar-recursivo
+  answer: |
+    Una función que se llama a sí misma para resolver una versión más chica del mismo problema. Necesita un caso base, que se responde directo, y un paso que se acerque a él en cada llamada.
+- question: ¿Qué es el caso base?
+  also:
+    - cuándo se detiene la recursividad
+    - la condición para dejar de llamarse
+    - partes de una función recursiva
+  lesson: pensar-recursivo#las-dos-partes-obligatorias
+  answer: |
+    La situación más simple, que se responde sin volver a llamar a la función. En el factorial es `n == 0`, que vale 1. Va al principio de la función, antes de la llamada recursiva.
+- question: ¿Por qué me sale stack overflow?
+  also:
+    - la función se llama sin fin
+    - se acaba la memoria de las llamadas
+    - segmentation fault en una función recursiva
+  lesson: pensar-recursivo#las-dos-partes-obligatorias
+  answer: |
+    Porque las llamadas no terminan: falta el caso base, o cada llamada no se acerca a él. Prueba la función a mano con el número más chico y mira si llega a responder sin llamarse otra vez.
+- question: ¿Cómo sigo lo que hace una función recursiva?
+  also:
+    - hacer la traza de las llamadas
+    - pila de llamadas
+    - no entiendo en qué orden se ejecuta
+  lesson: pensar-recursivo#que-pasa-por-dentro
+  answer: |
+    Escribe una llamada debajo de otra, con un número chico, hasta llegar al caso base. Después sube reemplazando cada llamada por el valor que devolvió. Cada una queda en espera hasta que la de abajo responde.
+- question: ¿Cuándo conviene la recursividad y cuándo un ciclo?
+  also:
+    - recursivo o iterativo
+    - es mejor usar for que recursividad
+    - para qué sirve que una función se llame a sí misma
+  lesson: pensar-recursivo#recursivo-o-con-ciclos
+  answer: |
+    Los ciclos suelen usar menos memoria. La recursividad conviene cuando el problema se divide solo en versiones más chicas de sí mismo, como las torres de Hanoi. Todo lo que resuelves con una se puede resolver con el otro.
+- question: ¿Cómo empiezo a escribir una función recursiva?
+  also:
+    - no se me ocurre la llamada recursiva
+    - pensar el problema más chico
+    - pasos para hacer recursividad
+  lesson: pensar-recursivo#recursivo-o-con-ciclos
+  answer: |
+    Con dos preguntas. ¿Cuál es el caso más simple y cuánto vale? Y si ya tuviera la respuesta para un problema un poco más chico, ¿cómo la uso para este? No intentes seguir todas las llamadas en tu cabeza.
+- question: ¿Por qué los números salen al revés?
+  also:
+    - mostrar antes o después de la llamada
+    - orden en que se muestran los resultados
+    - quiero que salga de menor a mayor
+  lesson: pensar-recursivo#que-pasa-por-dentro
+  answer: |
+    Depende de dónde muestras. Lo que está antes de la llamada recursiva se ejecuta al bajar, y lo que está después, al volver. Cambia ese orden y la salida se invierte.
+- question: ¿Cómo separo los dígitos de un número?
+  also:
+    - último dígito y el resto del número
+    - n % 10 y n / 10
+    - sumar los dígitos
+  lesson: pensar-recursivo#recursividad-con-digitos
+  answer: |
+    `n % 10` entrega el último dígito y `n / 10` el número sin él. Repite hasta que no queden dígitos, con un ciclo o con una función recursiva. Los dígitos salen del último al primero.

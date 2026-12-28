@@ -112,3 +112,24 @@ p.show()
 
 <!-- explicacion -->
 La recta de `geom_smooth(method="lm")` resume la relación en una línea: cada grado más se asocia a unos 23 helados más. La franja que la rodea es la incertidumbre de esa recta; es más angosta donde hay más días.
+
+<!-- pasos -->
+1. Busca la fila con la temperatura más alta, y muestra su día y sus ventas.
+2. Separa las ventas de los días con 28 °C o más y las de los demás.
+3. Muestra el promedio de cada grupo, con un decimal.
+4. Dibuja los puntos, con la temperatura en el eje x y las ventas en el eje y.
+5. Súmale la recta de tendencia, el título y los nombres de los ejes.
+
+<!-- ojo -->
+Se pide una recta: si no dices el método, sale una curva.
+
+<!-- pregunta -->
+```quiz
+question: Un día hubo 28 °C justos. ¿En qué grupo van sus ventas?
+options:
+  - En el de 28 °C o más
+  - En el de los más frescos
+  - En ninguno
+answer: 0
+explain: "«O más» incluye el 28."
+```

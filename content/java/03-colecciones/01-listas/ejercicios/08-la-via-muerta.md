@@ -142,3 +142,24 @@ public class Main {
 
 <!-- explicacion -->
 Cada vagón entra una vez y sale una vez, así que el programa da a lo más `2n` pasos. En `4 1 2 3`, para sacar el 4 hay que hacer entrar todos, y entonces en la cima queda el 3, no el 1. `peek()` nunca se llama con la vía vacía: o el vagón acaba de entrar, o ya había entrado y sigue adentro. En `via.peek() != vagon` se compara un `Integer` con un `int`, y Java convierte el primero a `int`; entre dos `Integer` habría que usar `equals`.
+
+<!-- pasos -->
+1. Usa una pila como vía y lleva la cuenta de cuál es el próximo vagón en entrar.
+2. Por cada vagón que debe salir, haz entrar los que falten hasta que él esté adentro.
+3. Mira el que está encima de la pila. Si es el que buscas, sácalo.
+4. Si es otro, el que buscas quedó tapado y ese orden no se puede.
+5. Guarda las maniobras en una lista y muéstralas solo si todo salió bien.
+
+<!-- ojo -->
+Si es imposible, no puede aparecer ninguna maniobra antes del mensaje.
+
+<!-- pregunta -->
+```quiz
+question: Llegan los vagones 1, 2 y 3. ¿Cuál de estos órdenes de salida no se puede lograr?
+options:
+  - "3, 2, 1"
+  - "2, 1, 3"
+  - "3, 1, 2"
+answer: 2
+explain: Para que salga el 3 tienen que entrar los tres, y el 2 queda encima del 1.
+```

@@ -78,3 +78,22 @@ else:
 
 <!-- explicacion -->
 El ciclo deja `n` en 0, por eso hay que guardar `original` antes de empezar. Un número que termina en 0 nunca es capicúa (salvo el 0), porque su invertido pierde ese cero: 1230 se convierte en 321.
+
+<!-- pasos -->
+1. Guarda una copia del número, porque el ciclo lo va a gastar.
+2. Saca cada dígito y agrégalo a la derecha del invertido.
+3. Compara el invertido con la copia.
+
+<!-- ojo -->
+Se muestra el invertido siempre, sea capicúa o no.
+
+<!-- pregunta -->
+```quiz
+question: ¿Cuál es el invertido de 500?
+options:
+  - "005"
+  - "5"
+  - "500"
+answer: 1
+explain: Es un número, y los ceros a la izquierda no se escriben.
+```

@@ -84,3 +84,13 @@ int main(void) {
 
 <!-- explicacion -->
 Guardar el semiperímetro en una variable evita repetir `(a + b + c) / 2` cuatro veces dentro de la raíz. Como los lados son `double`, la división por 2 conserva los decimales. `sqrt` viene de `math.h` y recibe el producto completo.
+
+<!-- pasos -->
+1. Lee los tres lados en variables con decimales.
+2. Súmalos para tener el perímetro.
+3. Calcula el semiperímetro, que es la mitad, y guárdalo: aparece cuatro veces en la fórmula.
+4. Multiplica los cuatro factores y saca la raíz cuadrada del producto.
+5. Muestra el perímetro y el área con dos decimales.
+
+<!-- ojo -->
+Se muestra el perímetro completo. El semiperímetro solo sirve para calcular el área.

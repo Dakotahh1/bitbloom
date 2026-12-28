@@ -133,3 +133,23 @@ public class Main {
 
 <!-- explicacion -->
 `Collections.sort` y `Collections.reverse` cambian la lista que reciben. Si `ordenada` ordenara `nombres` directamente, la última línea ya no mostraría el orden de llegada; por eso cada método trabaja sobre una copia. Mira el último ejemplo: `Ana` y `Zoe` quedan antes que `beto` y `carla`, porque las mayúsculas van antes que las minúsculas. Para un orden que no distinga mayúsculas existe `copia.sort(String.CASE_INSENSITIVE_ORDER)`.
+
+<!-- pasos -->
+1. Invitar agrega al final de la lista.
+2. Para la ordenada, haz una copia de la lista, ordénala y entrégala.
+3. Para la otra, parte de la ordenada y da vuelta la copia.
+4. El texto es el de la lista original.
+
+<!-- ojo -->
+Al revés es el orden alfabético contrario, no el orden de llegada dado vuelta.
+
+<!-- pregunta -->
+```quiz
+question: Llegan beto, Ana y Zoe. ¿Qué entrega ordenada()?
+options:
+  - "[Ana, beto, Zoe]"
+  - "[Ana, Zoe, beto]"
+  - "[beto, Ana, Zoe]"
+answer: 1
+explain: Las mayúsculas van antes que las minúsculas, así que beto queda al final.
+```
