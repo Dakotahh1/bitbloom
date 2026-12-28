@@ -8,47 +8,47 @@ tags:
 summary: Normaliza una lista de correos y encuentra los repetidos.
 hints:
   - str.strip() quita los espacios de los bordes y str.lower() deja todo en minúsculas.
-  - text: Después de normalizar, duplicated(subset=["correo"]) marca los repetidos, y str.contains("@gmail.") encuentra los de Gmail.
+  - text: Después de normalizar, duplicated(subset=["correo"]) marca los repetidos, y str.contains("@correo.cl") encuentra los de ese dominio.
     after: 2
 tests:
   - files:
       contactos.csv: |
         nombre,correo
-        Ana, Ana.Rojas@gmail.com
-        Bruno,bruno.diaz@outlook.com 
-        Carla,carla@GMAIL.com
-        Diego,diego.paz@yahoo.com
-        Ana R.,ana.rojas@gmail.com
-        Elena,ELENA@uv.cl
+        Ana, Ana.Rojas@correo.cl
+        Bruno,bruno.diaz@mensajes.cl 
+        Carla,carla@CORREO.cl
+        Diego,diego.paz@buzon.cl
+        Ana R.,ana.rojas@correo.cl
+        Elena,ELENA@campus.cl
     out: |
       Contactos: 6
       Repetidos: 1
-      De Gmail: 2
-      ['ana.rojas@gmail.com', 'bruno.diaz@outlook.com', 'carla@gmail.com', 'diego.paz@yahoo.com', 'elena@uv.cl']
+      De correo.cl: 2
+      ['ana.rojas@correo.cl', 'bruno.diaz@mensajes.cl', 'carla@correo.cl', 'diego.paz@buzon.cl', 'elena@campus.cl']
   - files:
       contactos.csv: |
         nombre,correo
-        Isa,isa@uv.cl
-        Juan,juan@uv.cl
+        Isa,isa@campus.cl
+        Juan,juan@campus.cl
     hidden: true
     out: |
       Contactos: 2
       Repetidos: 0
-      De Gmail: 0
-      ['isa@uv.cl', 'juan@uv.cl']
+      De correo.cl: 0
+      ['isa@campus.cl', 'juan@campus.cl']
 check: tokens
 ---
 
-En `contactos.csv`, los correos se escribieron con mayúsculas al azar y con espacios de más. Déjalos sin espacios en los bordes y en minúsculas. Muestra cuántos contactos hay y cuántos correos están repetidos. Después deja solo la primera aparición de cada correo y muestra cuántos de los que quedan son de Gmail y la lista de correos.
+En `contactos.csv`, los correos se escribieron con mayúsculas al azar y con espacios de más. Déjalos sin espacios en los bordes y en minúsculas. Muestra cuántos contactos hay y cuántos correos están repetidos. Después deja solo la primera aparición de cada correo y muestra cuántos de los que quedan son de `correo.cl` y la lista de correos.
 
 ```csv file=contactos.csv
 nombre,correo
-Ana, Ana.Rojas@gmail.com
-Bruno,bruno.diaz@outlook.com 
-Carla,carla@GMAIL.com
-Diego,diego.paz@yahoo.com
-Ana R.,ana.rojas@gmail.com
-Elena,ELENA@uv.cl
+Ana, Ana.Rojas@correo.cl
+Bruno,bruno.diaz@mensajes.cl 
+Carla,carla@CORREO.cl
+Diego,diego.paz@buzon.cl
+Ana R.,ana.rojas@correo.cl
+Elena,ELENA@campus.cl
 ```
 
 Con ese archivo:
@@ -56,8 +56,8 @@ Con ese archivo:
 ```output
 Contactos: 6
 Repetidos: 1
-De Gmail: 2
-['ana.rojas@gmail.com', 'bruno.diaz@outlook.com', 'carla@gmail.com', 'diego.paz@yahoo.com', 'elena@uv.cl']
+De correo.cl: 2
+['ana.rojas@correo.cl', 'bruno.diaz@mensajes.cl', 'carla@correo.cl', 'diego.paz@buzon.cl', 'elena@campus.cl']
 ```
 
 <!-- plantilla -->
@@ -78,22 +78,22 @@ print("Contactos:", len(contactos))
 print("Repetidos:", contactos.duplicated(subset=["correo"]).sum())
 
 unicos = contactos.drop_duplicates(subset=["correo"])
-print("De Gmail:", unicos["correo"].str.contains("@gmail.").sum())
+print("De correo.cl:", unicos["correo"].str.contains("@correo.cl").sum())
 print(unicos["correo"].tolist())
 ```
 
 <!-- explicacion -->
-Antes de normalizar, ` Ana.Rojas@gmail.com` y `ana.rojas@gmail.com` son textos distintos y nadie los vería como el mismo correo. Las direcciones de correo no distinguen mayúsculas, así que pasarlas a minúsculas no cambia a quién le llegan.
+Antes de normalizar, ` Ana.Rojas@correo.cl` y `ana.rojas@correo.cl` son textos distintos y nadie los vería como el mismo correo. Las direcciones de correo no distinguen mayúsculas, así que pasarlas a minúsculas no cambia a quién le llegan.
 
 <!-- pasos -->
 1. Limpia la columna: quita los espacios de los bordes y pasa todo a minúsculas.
 2. Muestra cuántos contactos hay.
 3. Cuenta cuántos correos repiten uno que ya apareció.
 4. Quédate con la primera aparición de cada uno.
-5. Entre los que quedan, cuenta los que contienen el dominio de Gmail, y muestra la lista.
+5. Entre los que quedan, cuenta los que contienen `@correo.cl`, y muestra la lista.
 
 <!-- ojo -->
-Los de Gmail se cuentan después de sacar los repetidos.
+Los de `correo.cl` se cuentan después de sacar los repetidos.
 
 <!-- pregunta -->
 ```quiz
