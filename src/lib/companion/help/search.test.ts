@@ -51,11 +51,16 @@ describe('words', () => {
     expect(stem('muestra')).toBe(stem('mostrar'));
     expect(stem('cierro')).toBe(stem('cerrar'));
     expect(stem('salgo')).toBe(stem('salir'));
+    expect(stem('repito')).toBe(stem('repetir'));
+    expect(stem('leo')).toBe(stem('leer'));
     expect(stem('salida')).not.toBe(stem('salir'));
     expect(stem('parar')).not.toBe(stem('par'));
     expect(stem('fuera')).not.toBe('for');
     expect(stem('fila')).not.toBe(stem('file'));
     expect(stem('resto')).not.toBe(stem('restar'));
+    expect(stem('range')).not.toBe(stem('rango'));
+    expect(stem('contador')).not.toBe(stem('contar'));
+    expect(stem('orden')).toBe(stem('ordenar'));
   });
 
   it('keep the symbols of the code, but not the ones of normal writing', () => {
@@ -66,6 +71,13 @@ describe('words', () => {
     expect(stemsOf('para que son los :')).toEqual([':']);
     expect(stemsOf('por qué es O(n log n)')).toEqual(['o(nlogn)']);
     expect(stemsOf('la f antes de las comillas')).toContain('f');
+    expect(stemsOf('qué hace del')).toEqual(['del']);
+    expect(stemsOf('el final del ciclo')).not.toContain('del');
+  });
+
+  it('hear "entre" only when it is about a range', () => {
+    expect(stemsOf('un número entre 1 y 10')).toEqual(['numero', 'rango'].map(stem).concat('1', '10'));
+    expect(stemsOf('diferencia entre while y for')).toEqual([stem('while'), 'for']);
   });
 
   it('counts the edits between two words', () => {

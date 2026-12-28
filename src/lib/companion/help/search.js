@@ -13,7 +13,7 @@
 
 const STOP = new Set(
   (
-    'a al algo alguna alguno ante aqui asi cada como con cosa cual cuales cuando cuanto cuantos de debe del donde dos el ella ellos en entonces entre era es esa ese eso esta estan este esto estoy fue ha haber hace hacen hacer hago han hay la las le les lo los mas me mi mis mismo mucho muy ni nos o otra otro para parte pero poner pongo por porque puede puedo que quiero quien se sea ser si significa sirve sobre son su sus tambien tan te tengo tiene todo todos tu un una uno unos usa usar uso va ve veces y ya yo ' +
+    'a al algo alguna alguno ante aqui asi cada como con cosa cual cuales cuando de debe del dos el ella ellos en entonces entre era es esa ese eso esta estan este esto estoy fue ha haber hace hacen hacer hago han hay la las le les lo los mas me mi mis mismo mucho muy ni nos o otra otro para parte pero poner pongo por porque puede puedo que quiero quien se sea ser si significa sirve sobre son su sus tambien tan te tengo tiene todo todos tu un una uno unos usa usar uso va ve veo ver veces y ya yo ' +
     'necesito entiendo entender explica explicame ayuda duda pregunta diferencia ejemplo sale salen'
   ).split(' '),
 );
@@ -24,7 +24,7 @@ const SYNONYMS = [
   ['ciclo', 'bucle', 'loop', 'repetir'],
   ['cadena', 'string', 'str', 'texto', 'palabra'],
   ['imprimir', 'mostrar', 'print', 'printf', 'pantalla', 'escribir'],
-  ['leer', 'lee', 'leo', 'lectura', 'scanf', 'input', 'teclado', 'entrada', 'pedir'],
+  ['leer', 'lectura', 'scanf', 'input', 'teclado', 'entrada', 'pedir', 'ingresar'],
   ['devolver', 'devuelve', 'return', 'retornar', 'entregar'],
   ['funcion', 'metodo', 'procedimiento'],
   ['entero', 'int'],
@@ -54,6 +54,10 @@ const SYNONYMS = [
   ['programa', 'codigo'],
   ['par', 'impar'],
   ['0', 'cero'],
+  ['redondear', 'round'],
+  ['juntar', 'unir', 'concatenar'],
+  ['cambiar', 'modificar', 'reemplazar'],
+  ['invertir', 'reves', 'voltear'],
 ];
 
 /** @param {string} s */
@@ -61,12 +65,14 @@ const bare = (s) =>
   s
     .toLowerCase()
     .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '');
+    .replace(/[\u0300-\u036f]/g, '')
+    // "Entre" is filler in "diferencia entre", but not in "un número entre 1 y 10".
+    .replace(/\bentre (?=-?\d|dos (?:valor|numer))/g, 'rango ');
 
 const SUFFIX =
   /(?:aciones|acion|iciones|icion|ciones|cion|iendo|ando|adores|ador|ados|adas|idos|idas|ado|ada|ido|ida|amos|emos|imos|ar|er|ir|an|en|as|es|os|a|e|o|s)$/;
 
-/** Words the rules below would get wrong: the salida of a program is not salir, nor a fila a file. */
+/** Words the rules below would get wrong: the salida of a program is not salir, nor a range a rango. */
 const OWN = new Map(
   Object.entries({
     salida: 'salida salidas',
@@ -82,7 +88,13 @@ const OWN = new Map(
     valid: 'valido valida validos validas',
     sal: 'salgo salga',
     ped: 'pido pide piden',
+    leer: 'leo lee leen leido leida leidos',
+    repet: 'repito repite repiten',
+    eleg: 'elijo elige eligen',
     deten: 'paro pare parar parara',
+    orden: 'orden ordenes',
+    contador: 'contador contadores',
+    range: 'range',
   }).flatMap(([stem, forms]) => forms.split(' ').map((w) => /** @type {const} */ ([w, stem]))),
 );
 
@@ -111,8 +123,11 @@ const TOKENS =
 export function stemsOf(text) {
   /** @type {string[]} */
   const out = [];
-  for (const [t] of bare(text).matchAll(TOKENS)) {
-    if (t.startsWith('o(')) out.push(t.replace(/\s/g, ''));
+  const tokens = [...bare(text).matchAll(TOKENS)].map(([t]) => t);
+  for (const [i, t] of tokens.entries()) {
+    // A phrase only ends in "del" when it asks about the one in Python: "qué hace del".
+    if (t === 'del' && i === tokens.length - 1) out.push(t);
+    else if (t.startsWith('o(')) out.push(t.replace(/\s/g, ''));
     else if (/^%[^a-z]*l?[a-z]$/.test(t)) {
       // %.2f is also %f, but asking for %f is not asking for %.2f.
       if (/\d/.test(t)) out.push(t);
@@ -196,6 +211,16 @@ function meanings(s, df) {
   return out;
 }
 
+/** Verbs that go with anything: "sacar el promedio", "calcular el largo". */
+const LIGHT = new Set(['sacar', 'calcular', 'obtener', 'saber'].map(stem));
+
+/**
+ * How rare a word is. A light verb says less than the others, and so does a number, except 0.
+ * @param {string} s @param {number} n @param {number} total
+ */
+const rarity = (s, n, total) =>
+  (LIGHT.has(s) || /^[1-9]\d*$/.test(s) ? 0.4 : 1) * Math.log(1 + total / (1 + n));
+
 /** @param {string[]} stems @param {Map<string, number>} df @param {number} total */
 function weigh(stems, df, total) {
   // Neither a filler word with a typo nor a number nobody wrote about ("una matriz de 3x3").
@@ -206,7 +231,7 @@ function weigh(stems, df, total) {
     const words = meanings(s, df);
     // A word nobody wrote about weighs as much as the rarest: the doubt may be about it.
     const n = Math.max(0, ...[...words.keys()].map((w) => df.get(w) ?? 0));
-    return { words, idf: Math.log(1 + total / (1 + n)) };
+    return { words, idf: rarity(s, n, total) };
   });
 }
 
@@ -225,7 +250,7 @@ export function search(index, query, here = {}) {
   const words = weigh(stemsOf(query), df, docs.length);
   const total = words.reduce((n, w) => n + w.idf, 0);
   if (!total) return [];
-  const idf = (/** @type {string} */ s) => Math.log(1 + docs.length / (1 + (df.get(s) ?? 0)));
+  const idf = (/** @type {string} */ s) => rarity(s, df.get(s) ?? 0, docs.length);
 
   /** @type {Found[]} */
   const found = [];
