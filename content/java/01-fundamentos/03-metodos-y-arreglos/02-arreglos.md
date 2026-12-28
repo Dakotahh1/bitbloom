@@ -1,6 +1,6 @@
 ---
 title: Arreglos y matrices
-minutes: 20
+minutes: 25
 ---
 
 Un arreglo guarda varios valores del mismo tipo, uno al lado del otro. Se crea con `new` y un tamaño que ya no cambia:
@@ -169,6 +169,34 @@ public class Main {
 ```
 
 `m.length` es la cantidad de filas y `m[f].length` la cantidad de columnas de la fila `f`. También se puede escribir con llaves: `int[][] t = {{1, 2}, {3, 4}};`.
+
+Como cada fila es un arreglo por su cuenta, no todas tienen que medir lo mismo. Con `new int[3][]` creas solo el arreglo de filas, y después le das a cada una su largo:
+
+```java run
+public class Main {
+    public static void main(String[] args) {
+        int[][] escalera = new int[3][];
+        for (int f = 0; f < escalera.length; f++) {
+            escalera[f] = new int[f + 1];
+        }
+        escalera[2][1] = 8;
+        for (int[] fila : escalera) {
+            for (int x : fila) {
+                System.out.print(x + " ");
+            }
+            System.out.println();
+        }
+    }
+}
+```
+
+```output
+0
+0 0
+0 8 0
+```
+
+Hasta que le asignas un arreglo, cada fila vale `null`, y usarla detiene el programa con un `NullPointerException`. Y por las filas de distinto largo el ciclo de adentro va hasta `m[f].length`, no hasta un número fijo.
 
 ```quiz
 question: Después de int[] a = {1, 2, 3}; int[] b = a; b[0] = 9; ¿cuánto vale a[0]?

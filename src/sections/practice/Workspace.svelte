@@ -679,7 +679,9 @@
     padding: 6px 6px 0;
     border-bottom: 2px solid var(--line);
     background: var(--surface-2);
-    overflow-x: auto;
+    /* The buttons hang 2px over the border: without hidden, that alone shows a vertical scrollbar. */
+    overflow: auto hidden;
+    scrollbar-width: none;
     flex-shrink: 0;
   }
   .tabs button {

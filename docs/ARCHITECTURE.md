@@ -169,6 +169,9 @@ Detalle importante para el contenido: en wasm32, `long` mide 32 bits. Para núme
   que rompe los programas interactivos y la detección de mensajes como "Ingrese un número:". Por eso el
   archivo del estudiante se compila con `Scanner`, `System.in` y `System.exit` apuntando a clases pequeñas
   que leen una línea a la vez, o un dato a la vez al corregir. El validador usa las mismas fuentes.
+- **Colecciones dadas** (`java/library.js`): `Bolsa`, `Riel`, `Estante`, `Fichero` y `FilaPorFecha`, que
+  los ejercicios tipo cátedra dan por hechas. El motor suma al programa las que nombra y no declara, y el
+  validador se las pasa también al JDK.
 - **Diagnósticos** (`java/diagnostics.ts`): explica en español los mensajes de javac y las excepciones no
   capturadas, con la línea del archivo del estudiante donde ocurrieron.
 

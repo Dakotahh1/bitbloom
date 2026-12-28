@@ -1,5 +1,6 @@
 // Last checks of each exercise with the code that was tested, so any version can be restored.
 import { idbGet, idbSave } from './persist';
+import { migrateExerciseKeys } from './renames';
 
 export interface Attempt {
   at: string;
@@ -14,6 +15,7 @@ let cache: Record<string, Attempt[]> = {};
 
 export async function loadAttempts() {
   cache = await idbGet<Record<string, Attempt[]>>('attempts', {});
+  migrateExerciseKeys(cache);
 }
 
 export function getAttempts(key: string): Attempt[] {

@@ -42,12 +42,12 @@ Corta: 15/12/26
 
 <!-- solucion -->
 ```java
-import java.util.Scanner;
+import java.io.*;
 
 public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        String fecha = sc.next();
+    public static void main(String[] args) throws IOException {
+        BufferedReader lector = new BufferedReader(new InputStreamReader(System.in));
+        String fecha = lector.readLine();
         String anio = fecha.substring(0, 4);
         String mes = fecha.substring(5, 7);
         String dia = fecha.substring(8, 10);

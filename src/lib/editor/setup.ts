@@ -230,6 +230,11 @@ const JAVA_SNIPPETS: Completion[] = [
     detail: 'mostrar con formato',
     type: 'function',
   }),
+  snippetCompletion('BufferedReader ${lector} = new BufferedReader(new InputStreamReader(System.in));', {
+    label: 'BufferedReader',
+    detail: 'leer líneas',
+    type: 'class',
+  }),
   snippetCompletion('Scanner ${sc} = new Scanner(System.in);', {
     label: 'Scanner',
     detail: 'leer datos',

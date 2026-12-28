@@ -58,12 +58,12 @@ Centro: i
 
 <!-- solucion -->
 ```java
-import java.util.Scanner;
+import java.io.*;
 
 public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        String palabra = sc.next();
+    public static void main(String[] args) throws IOException {
+        BufferedReader lector = new BufferedReader(new InputStreamReader(System.in));
+        String palabra = lector.readLine();
         int n = palabra.length();
         System.out.println("Letras: " + n);
         System.out.println("Centro: " + palabra.substring((n - 1) / 2, n / 2 + 1));

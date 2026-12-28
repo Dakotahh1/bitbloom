@@ -32,13 +32,19 @@ const TEMPLATES = {
   c: '#include <stdio.h>\n\nint main(void) {\n    \n    return 0;\n}\n',
   java: 'public class Main {\n    public static void main(String[] args) {\n        \n    }\n}\n',
 };
-/** In Java, an exercise that reads data starts with the Scanner already made. */
-const JAVA_INPUT_TEMPLATE =
-  'import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}\n';
+/** In Java, an exercise that reads data starts with its reader already made: the one its solution uses. */
+const JAVA_READER_TEMPLATES = {
+  BufferedReader:
+    'import java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        BufferedReader lector = new BufferedReader(new InputStreamReader(System.in));\n        \n    }\n}\n',
+  Scanner:
+    'import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}\n',
+};
 
-function defaultTemplate(lang, tests) {
+export function defaultTemplate(lang, tests, solution = '') {
   const code = codeLang(lang);
-  if (code === 'java' && tests.some((t) => t.input)) return JAVA_INPUT_TEMPLATE;
+  if (code === 'java' && tests.some((t) => t.input)) {
+    return JAVA_READER_TEMPLATES[/\bnew BufferedReader\(new InputStreamReader\(System\.in\)\)/.test(solution) ? 'BufferedReader' : 'Scanner'];
+  }
   return TEMPLATES[code] ?? '';
 }
 const XP = { facil: 10, media: 20, dificil: 35 };
@@ -132,7 +138,7 @@ export function loadExerciseFile(path, { lang, id, topicId, moduleId, render }) 
     tags: Array.isArray(meta.tags) ? meta.tags.map(String) : [],
     summary: String(meta.summary ?? toText(statementHtml).slice(0, 140)),
     statementHtml,
-    template: parts.template || defaultTemplate(lang, tests),
+    template: parts.template || defaultTemplate(lang, tests, parts.solution),
     solution: parts.solution,
     explanationHtml: parts.explanation ? render(parts.explanation) : '',
     hints: (meta.hints ?? []).map((h) =>

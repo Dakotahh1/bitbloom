@@ -75,27 +75,27 @@ Una oficina atiende por orden de llegada. El archivo `pendientes.txt`, si existe
 
 Organiza el programa como en este diagrama, con una clase `Fila` que lanza la excepción:
 
-```text
-                                                  +-----------+
-                                                  | Exception |
-                                                  +-----------+
-                                                        ^
-                                                        |
-+------------------------------------+  lanza   +---------------+
-| Fila                               |--------->| FilaException |
-+------------------------------------+          +---------------+
-| - personas: ArrayDeque<String>     |
-+------------------------------------+
-| + cargar(archivo: String)          |
-| + guardar(archivo: String)         |
-| - revisarQueNoEste(nombre: String) |
-| + llega(nombre: String): int       |
-| + urgente(nombre: String)          |
-| + atender(): String                |
-| + sale(nombre: String)             |
-| + tamano(): int                    |
-| + toString(): String               |
-+------------------------------------+
+```uml
+class Fila
+  - personas: ArrayDeque<String>
+  + cargar(archivo: String)
+  + guardar(archivo: String)
+  - revisarQueNoEste(nombre: String)
+  + llega(nombre: String): int
+  + urgente(nombre: String)
+  + atender(): String
+  + sale(nombre: String)
+  + tamano(): int
+  + toString(): String
+
+class Exception
+class FilaException
+
+Fila ..> FilaException : lanza
+Exception <|-- FilaException
+
+fila: Exception
+fila: Fila FilaException
 ```
 
 Lee órdenes hasta que se acabe la entrada:

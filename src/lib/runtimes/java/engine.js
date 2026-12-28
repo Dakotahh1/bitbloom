@@ -1,6 +1,7 @@
 // Java in the browser: OpenJDK's javac and TeaVM compiled to WebAssembly (the LiveCodes build).
 // javac checks the program and TeaVM turns its classes into a WebAssembly module that runs it.
 // Shared by the compiler and runner workers and by the content validator (Node), like ../c/flags.js.
+import { libraryFiles } from './library.js';
 import { archivoSource, entradaSource, inicioSource, salidaSource, scannerSource } from './support.js';
 
 export const JAVA_WASM_VERSION = '0.1.0';
@@ -109,7 +110,8 @@ function findTypes(code) {
 
 /**
  * Turns the student's file into what the engine compiles: the file itself (named after its public
- * class) with System.in, Scanner and System.exit pointed at our helpers, plus those helpers.
+ * class) with System.in, Scanner and System.exit pointed at our helpers, plus those helpers and
+ * the given collections it uses (library.js).
  * Replacements keep every line where it was; `columns` maps a diagnostic back to the original.
  * @param {string} code
  */
@@ -185,7 +187,12 @@ export function prepareJava(code) {
   }
   source += code.slice(last);
 
-  const sources = { [fileName]: source, 'BitbloomInicio.java': inicioSource(pkg, mainClass) };
+  const library = libraryFiles(
+    masked,
+    types.map((t) => t.name),
+    pkg,
+  );
+  const sources = { [fileName]: source, 'BitbloomInicio.java': inicioSource(pkg, mainClass), ...library };
   if (/BitbloomEntrada|BitbloomScanner/.test(source)) sources['BitbloomEntrada.java'] = entradaSource(pkg);
   if (/BitbloomArchivo/.test(source)) sources['BitbloomArchivo.java'] = archivoSource(pkg);
   if (/BitbloomSalida/.test(source)) sources['BitbloomSalida.java'] = salidaSource(pkg);
@@ -207,7 +214,14 @@ export function prepareJava(code) {
   };
   const qualified = (name) => (pkg ? `${pkg}.${name}` : name);
   // mainClass is what the engine starts (our wrapper); entry is the student's class with main.
-  return { sources, fileName, mainClass: qualified('BitbloomInicio'), entry: qualified(mainClass), columns };
+  return {
+    sources,
+    library,
+    fileName,
+    mainClass: qualified('BitbloomInicio'),
+    entry: qualified(mainClass),
+    columns,
+  };
 }
 
 /** Our helpers' names, put back to what the student wrote, in a compiler or runtime message. */

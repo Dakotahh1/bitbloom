@@ -88,7 +88,7 @@ p.show()
 ```
 
 > [!WARNING]
-> Pide siempre `method="lm"`. Sin él, plotnine elige una curva suavizada (`loess`) que necesita la librería `scikit-misc`, que no viene incluida, y el gráfico falla con un error que lo pide.
+> Si quieres una recta, pide siempre `method="lm"`. Sin él, plotnine dibuja una curva suavizada (`lowess`) que se dobla para seguir a los puntos, no tiene banda y deja un aviso en la consola.
 
 `lm` viene de *linear model*: es la misma recta de la regresión lineal. La banda gris se puede quitar con `se=False`.
 

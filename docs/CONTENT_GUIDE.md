@@ -76,7 +76,7 @@ minutes: 10
 Un ciclo repite instrucciones mientras una condición se cumpla...
 ```
 
-Además del Markdown normal (títulos, listas, tablas, código), hay cuatro bloques especiales.
+Además del Markdown normal (títulos, listas, tablas, código), hay seis bloques especiales.
 
 **Código ejecutable.** El estudiante puede editarlo y ejecutarlo en la página:
 
@@ -127,6 +127,38 @@ answer: 1
 explain: i toma los valores 0, 1 y 2. Cuando llega a 3, la condición es falsa y el ciclo termina.
 ```
 ````
+
+**Diagrama de clases.** Se escribe como texto y se dibuja al construir el contenido, con una descripción
+para lectores de pantalla:
+
+````markdown
+```uml
+abstract class Figura
+  - nombre: String
+  + area(): double {abstracto}
+
+class Circulo
+  - radio: double
+  + area(): double
+
+class Lamina
+  + total: int {static}
+
+Figura <|-- Circulo
+Lamina "1" o-- "0..*" Figura : contiene
+```
+````
+
+- Una caja por `class`, `abstract class`, `interface` o `enum`, con sus miembros sangrados. Un miembro con
+  `(` es un método. `{static}` lo subraya y `{abstracto}` lo pone en cursiva. Una línea con más sangría
+  continúa la anterior.
+- Un objeto se escribe `object ana: Alumno` u `object :Alumno as a1`, con sus valores como `nota = 6.5`.
+- Las líneas: `<|--` herencia, `<|..` implementa, `--` asociación, `-->` navegable, `o--` agregación, `*--`
+  composición y `..>` dependencia. En cada extremo va, entre comillas, la multiplicidad y el rol
+  (`"0..* alumnos"`), y después de `:` el nombre. Una clase de asociación se une con `(A, B) .. C`.
+- El orden de las cajas se calcula solo, con cada clase sobre las que la extienden. Una fila de clases
+  asociadas que no cabe en el panel del enunciado se dibuja como columna. Para elegir el orden, agrega una
+  línea `fila: A B` por cada fila.
 
 **Avisos**, con la sintaxis de GitHub: `NOTE`, `TIP`, `IMPORTANT`, `WARNING` o `CAUTION`.
 
@@ -270,6 +302,25 @@ Al escribir enunciados y soluciones conviene tener presente que:
 En el mundo de estructuras, cada TDA se puede usar desde el tema que lo presenta: la lista en `tda-lista`,
 la pila y la cola en `pilas-y-colas`, el mapa en `mapas`, el mapa ordenado en `arboles` y la cola con
 prioridad en `monticulos`. Antes de eso, los ejercicios piden programar la estructura a mano.
+
+## Las colecciones dadas de Java
+
+Los ejercicios de `sistemas-con-colecciones`, las cátedras y el examen parten de colecciones que «ya existen»: el
+enunciado da sus métodos y el estudiante las usa sin ver ni escribir su código. Son cinco clases de
+`src/lib/runtimes/java/library.js`, y la app y el validador compilan junto al programa solo las que nombra.
+Si el programa declara una clase con el mismo nombre, vale la del programa.
+
+| Clase          | Qué es                                                                               |
+| -------------- | ------------------------------------------------------------------------------------ |
+| `Bolsa`        | Lista por posición, contando desde 0                                                 |
+| `Estante`      | Lista con una posición actual que se elige con `ir`, contando desde 1                |
+| `Riel`         | Lista con un elemento actual que avanza de a uno. `quitar` deja como actual al siguiente |
+| `Fichero`      | Mapa con claves `String`. `archivar` no reemplaza: devuelve `false` si la clave ya está |
+| `FilaPorFecha` | Cola de 3 cupos ordenada por una fecha `String`                                      |
+
+Guardan `Object`, así que lo que sale de ellas necesita un cast. Ninguna lanza excepciones: una posición o una
+clave que no existe entrega `null`. El enunciado incluye la tabla de métodos de cada una que se use, y el
+frontmatter lleva `forbid` con `listas` y `mapas`, para que el sistema se arme con las dadas.
 
 ## Restricciones
 
@@ -457,6 +508,7 @@ npm run content:check                         # todo el curso
 npm run content:check -- --only=python        # un lenguaje
 npm run content:check -- --only=ciclos        # un tema o desafío (por ejemplo desafio-control-1)
 npm run content:check -- --only=ciclos --fill # escribe las salidas que falten
+npm run content:check -- --only=java --jobs=5  # lo mismo, repartido entre 5 procesos
 ```
 
 El validador compila cada solución en C con el mismo Clang de la app, con la biblioteca de estructuras si

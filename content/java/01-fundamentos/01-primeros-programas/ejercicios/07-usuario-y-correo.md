@@ -14,23 +14,31 @@ hints:
   - text: Pasa el usuario completo a minúsculas al final, después de unir la inicial con el pedazo del apellido.
     after: 3
 tests:
-  - in: martina ROJAS
+  - in: |-
+      martina
+      ROJAS
     out: |
       Nombre: Martina Rojas
       Usuario: mrojas
       Correo: mrojas@alumnos.cl
-  - in: IGNACIO fuenzalida
+  - in: |-
+      IGNACIO
+      fuenzalida
     out: |
       Nombre: Ignacio Fuenzalida
       Usuario: ifuenzal
       Correo: ifuenzal@alumnos.cl
-  - in: ana PAZ
+  - in: |-
+      ana
+      PAZ
     hidden: true
     out: |
       Nombre: Ana Paz
       Usuario: apaz
       Correo: apaz@alumnos.cl
-  - in: tomas BARRIENTOS
+  - in: |-
+      tomas
+      BARRIENTOS
     hidden: true
     out: |
       Nombre: Tomas Barrientos
@@ -38,13 +46,20 @@ tests:
       Correo: tbarrien@alumnos.cl
 ---
 
-Cada estudiante recibe una cuenta que se arma con su nombre y su apellido. Lee los dos, que pueden venir escritos con cualquier mezcla de mayúsculas y minúsculas, y muestra:
+Cada estudiante recibe una cuenta que se arma con su nombre y su apellido. Lee los dos, uno por línea, que pueden venir escritos con cualquier mezcla de mayúsculas y minúsculas, y muestra:
 
 - el nombre completo, con la primera letra de cada palabra en mayúscula y el resto en minúscula;
 - el usuario: la inicial del nombre seguida de las primeras 7 letras del apellido, o del apellido entero si es más corto, todo en minúsculas;
 - el correo: el usuario seguido de `@alumnos.cl`.
 
-Con la entrada `martina ROJAS`, la salida es:
+Con esta entrada:
+
+```text
+martina
+ROJAS
+```
+
+la salida es:
 
 ```output
 Nombre: Martina Rojas
@@ -52,7 +67,7 @@ Usuario: mrojas
 Correo: mrojas@alumnos.cl
 ```
 
-Con `IGNACIO fuenzalida`:
+Con `IGNACIO` y `fuenzalida`:
 
 ```output
 Nombre: Ignacio Fuenzalida
@@ -62,13 +77,13 @@ Correo: ifuenzal@alumnos.cl
 
 <!-- solucion -->
 ```java
-import java.util.Scanner;
+import java.io.*;
 
 public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        String nombre = sc.next();
-        String apellido = sc.next();
+    public static void main(String[] args) throws IOException {
+        BufferedReader lector = new BufferedReader(new InputStreamReader(System.in));
+        String nombre = lector.readLine();
+        String apellido = lector.readLine();
         String nombreBien = nombre.substring(0, 1).toUpperCase() + nombre.substring(1).toLowerCase();
         String apellidoBien = apellido.substring(0, 1).toUpperCase() + apellido.substring(1).toLowerCase();
         String usuario = (nombre.substring(0, 1) + apellido.substring(0, Math.min(7, apellido.length()))).toLowerCase();

@@ -83,7 +83,7 @@ export const languages: Record<LangId, LanguageDef> = {
     course: 'Programación Avanzada',
     tagline: 'Modela el problema con clases y objetos.',
     description:
-      'Clases y objetos, encapsulamiento, colecciones, herencia, interfaces, excepciones y archivos. Compilado con javac dentro de tu navegador.',
+      'Clases y objetos, colecciones, diagramas UML, herencia, interfaces, excepciones, archivos y principios de diseño. Compilado con javac dentro de tu navegador.',
     fileName: 'Main.java',
     icon: 'coffee',
     runtimeLabel: 'javac de OpenJDK 25 y TeaVM (WebAssembly)',

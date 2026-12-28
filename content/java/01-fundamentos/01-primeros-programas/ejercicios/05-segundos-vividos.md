@@ -49,12 +49,12 @@ Segundos: 2207520000
 
 <!-- solucion -->
 ```java
-import java.util.Scanner;
+import java.io.*;
 
 public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int edad = sc.nextInt();
+    public static void main(String[] args) throws IOException {
+        BufferedReader lector = new BufferedReader(new InputStreamReader(System.in));
+        int edad = Integer.parseInt(lector.readLine());
         int dias = edad * 365;
         long segundos = (long) dias * 24 * 60 * 60;
         System.out.println("Días: " + dias);

@@ -116,18 +116,22 @@ PRG200 [Martina]
 
 ## En un diagrama
 
-Cuando una clase guarda en una lista objetos que son parte de ella, el diagrama de clases marca la relación con un rombo `<>` del lado de la clase que los contiene. Esa relación se llama **composición**. El `1` y el `*` dicen que un pedido tiene muchos ítems:
+Cuando una clase guarda en una lista objetos que son parte de ella, el diagrama de clases marca la relación con un rombo relleno del lado de la clase que los contiene. Esa relación se llama **composición**. El `1` y el `*` dicen que un pedido tiene muchos ítems:
 
-```text
-+--------------------------+          +--------------------+
-| Pedido                   |          | Item               |
-+--------------------------+          +--------------------+
-| - numero: int            | 1      * | - producto: String |
-| - items: ArrayList<Item> |<>--------| - cantidad: int    |
-+--------------------------+          | - precio: int      |
-| + agregar(item: Item)    |          +--------------------+
-| + total(): int           |          | + subtotal(): int  |
-+--------------------------+          +--------------------+
+```uml
+class Pedido
+  - numero: int
+  - items: ArrayList<Item>
+  + agregar(item: Item)
+  + total(): int
+
+class Item
+  - producto: String
+  - cantidad: int
+  - precio: int
+  + subtotal(): int
+
+Pedido "1" *-- "*" Item
 ```
 
 Un ítem no tiene sentido sin su pedido: si el pedido se borra, sus ítems también. Cuando las partes pueden existir solas, como los alumnos de un curso, el diagrama usa una línea simple, como la del diagrama de `Curso` y `Alumno` del módulo de objetos.

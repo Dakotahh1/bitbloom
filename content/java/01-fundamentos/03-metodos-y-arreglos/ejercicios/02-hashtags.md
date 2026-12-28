@@ -7,7 +7,7 @@ tags:
   - startsWith
 summary: Separa una publicación en palabras y muestra las que son hashtags.
 hints:
-  - Lee la línea completa con nextLine y córtala con split("\\s+"), que separa por uno o más espacios.
+  - Lee la línea completa con readLine y córtala con split("\\s+"), que separa por uno o más espacios.
   - text: Una palabra es un hashtag si startsWith("#") y tiene más de un carácter.
     after: 2
   - text: Si la línea empieza con espacios, split deja un primer pedazo vacío. trim() antes de cortar lo evita.
@@ -50,12 +50,12 @@ Hashtags: 3
 
 <!-- solucion -->
 ```java
-import java.util.Scanner;
+import java.io.*;
 
 public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        String publicacion = sc.nextLine();
+    public static void main(String[] args) throws IOException {
+        BufferedReader lector = new BufferedReader(new InputStreamReader(System.in));
+        String publicacion = lector.readLine();
         String[] palabras = publicacion.trim().split("\\s+");
         int cantidad = 0;
         for (String palabra : palabras) {

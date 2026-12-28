@@ -64,19 +64,24 @@ tests:
 
 El archivo `gastos.csv` tiene un encabezado y un gasto por línea, con la fecha, la categoría y el monto. Implementa este diagrama:
 
-```text
-+--------------------------------------------+     +------------------------------+
-| Presupuesto                                |     | Gasto                        |
-+--------------------------------------------+     +------------------------------+
-| - totales: HashMap<String, Integer>        |     | - categoria: String          |
-+--------------------------------------------+     | - monto: int                 |
-| + agregar(g: Gasto)                        |     +------------------------------+
-| + categoriasOrdenadas(): ArrayList<String> |     | + desdeCsv(l: String): Gasto |
-| + escribir(nombre: String)                 |     | + getCategoria(): String     |
-| + total(): int                             |     | + getMonto(): int            |
-| + mayor(): String                          |     +------------------------------+
-| + estaVacio(): boolean                     |
-+--------------------------------------------+
+```uml
+class Presupuesto
+  - totales: HashMap<String, Integer>
+  + agregar(g: Gasto)
+  + categoriasOrdenadas(): ArrayList<String>
+  + escribir(nombre: String)
+  + total(): int
+  + mayor(): String
+  + estaVacio(): boolean
+
+class Gasto
+  - categoria: String
+  - monto: int
+  + desdeCsv(l: String): Gasto {static}
+  + getCategoria(): String
+  + getMonto(): int
+
+Presupuesto ..> Gasto
 ```
 
 - El constructor de `Gasto` lanza un `IllegalArgumentException` si el monto no es positivo.

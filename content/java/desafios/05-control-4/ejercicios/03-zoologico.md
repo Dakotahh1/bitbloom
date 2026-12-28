@@ -57,41 +57,36 @@ Escribe una clase abstracta `Animal`, con nombre y un método abstracto para la 
 
 El diagrama de clases es:
 
-```text
-                     +------------------------------------+
-                     | Animal {abstracta}                 |
-                     +------------------------------------+
-                     | - nombre: String                   |
-                     +------------------------------------+
-                     | + getNombre(): String              |
-                     | + kilosDeComida(): int {abstracto} |
-                     +------------------------------------+
-                                        ^
-                                        |
-            +---------------------------+---------------------------+
-            |                           |                           |
-+------------------------+  +------------------------+  +------------------------+
-| Leon                   |  | Elefante               |  | Serpiente              |
-+------------------------+  +------------------------+  +------------------------+
-| + kilosDeComida(): int |  | - peso: int            |  | - metros: int          |
-| + nivelPeligro(): int  |  +------------------------+  +------------------------+
-+------------------------+  | + kilosDeComida(): int |  | + kilosDeComida(): int |
-                            +------------------------+  | + nivelPeligro(): int  |
-                                                        +------------------------+
+```uml
+abstract class Animal
+  - nombre: String
+  + getNombre(): String
+  + kilosDeComida(): int {abstracto}
 
-+-----------------------+
-| <<interfaz>>          |
-| Peligroso             |
-+-----------------------+
-| + nivelPeligro(): int |
-+-----------------------+
-            ^
-            :
-     +......+.......+
-     :              :
-+----------+  +-----------+
-| Leon     |  | Serpiente |
-+----------+  +-----------+
+interface Peligroso
+  + nivelPeligro(): int
+
+class Leon
+  + kilosDeComida(): int
+  + nivelPeligro(): int
+
+class Elefante
+  - peso: int
+  + kilosDeComida(): int
+
+class Serpiente
+  - metros: int
+  + kilosDeComida(): int
+  + nivelPeligro(): int
+
+Animal <|-- Leon
+Animal <|-- Elefante
+Animal <|-- Serpiente
+Peligroso <|.. Leon
+Peligroso <|.. Serpiente
+
+fila: Animal Peligroso
+fila: Elefante Leon Serpiente
 ```
 
 Lee animales hasta que se acabe la entrada: `leon nombre`, `elefante nombre peso` o `serpiente nombre metros`. Muestra la comida de cada uno, el total, y los peligrosos del más peligroso al menos, por nombre si empatan. Si no hay peligrosos, muestra `Peligrosos: ninguno`.
