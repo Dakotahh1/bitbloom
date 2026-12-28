@@ -11,7 +11,8 @@ export function buildContent(root = fileURLToPath(new URL('../..', import.meta.u
   for (const lang of LANGS) {
     const { index, bundles, games, doubts } = loadCourse(root, lang);
     const out = join(outRoot, lang);
-    rmSync(out, { recursive: true, force: true });
+    // On Windows this fails for a moment while the dev server is reading the old files.
+    rmSync(out, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
     mkdirSync(join(out, 'topics'), { recursive: true });
     writeFileSync(join(out, 'index.json'), JSON.stringify(index));
     writeFileSync(join(out, 'games.json'), JSON.stringify(games));
