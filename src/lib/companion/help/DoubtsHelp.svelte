@@ -8,7 +8,7 @@
   import { courses, loadAllLessons, loadDoubts } from '$lib/content/loader.svelte';
   import { nav, openLesson } from '$lib/state/nav.svelte';
   import { closeHelp, type Bench } from './help.svelte';
-  import { buildIndex, GOOD, search, searchLessons, type Index } from './search.js';
+  import { ALIKE, buildIndex, GOOD, search, searchLessons, type Index } from './search.js';
 
   interface Props {
     bench: Bench | null;
@@ -47,14 +47,15 @@
   });
 
   const asked = $derived(query.trim().length >= 3);
-  const found = $derived(
-    asked && index
-      ? search(index, query, { topicId: here })
-          .filter((r) => r.score >= GOOD)
-          .slice(0, 4)
-          .map((r) => r.doubt)
-      : [],
-  );
+  const results = $derived(asked && index ? search(index, query, { topicId: here }) : []);
+  const pick = (from: number, max: number) =>
+    results
+      .filter((r) => r.score >= from)
+      .slice(0, max)
+      .map((r) => r.doubt);
+  const found = $derived(pick(GOOD, 4));
+  /** Not what was asked, but close enough to be worth a look. */
+  const alike = $derived(found.length ? [] : pick(ALIKE, 2));
   const usual = $derived(doubts.filter((d) => d.topicId === here).slice(0, 4));
 
   // The lessons are only read when no written doubt answers.
@@ -67,7 +68,9 @@
       })
       .catch(() => (lessons = []));
   });
-  const near = $derived(asked && !found.length && lessons ? searchLessons(lessons, query) : []);
+  const near = $derived(
+    asked && !found.length && lessons ? searchLessons(lessons, query).slice(0, alike.length ? 2 : 3) : [],
+  );
 
   onMount(() => {
     if (matchMedia('(pointer: fine)').matches) field?.focus({ preventScroll: true });
@@ -128,8 +131,13 @@
       <p class="more">Buscando…</p>
     {:else if found.length}
       {@render options(found)}
-    {:else if near.length}
-      <p class="more">Esa duda no la tengo escrita. Lo más cercano está en estas lecciones:</p>
+    {:else if alike.length || near.length}
+      <p class="more">
+        {alike.length
+          ? 'Esa duda no la tengo escrita. Esto es lo más parecido:'
+          : 'Esa duda no la tengo escrita. Lo más cercano está en estas lecciones:'}
+      </p>
+      {@render options(alike)}
       {#each near as l (l.lessonId)}
         <button class="option" onclick={() => read(l.lessonId, l.section)}>
           <Icon name="books" size={18} />

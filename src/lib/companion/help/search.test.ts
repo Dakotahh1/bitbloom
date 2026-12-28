@@ -38,14 +38,31 @@ describe('words', () => {
     expect(stem('ciclos')).toBe(stem('ciclo'));
     expect(stem('imprimir')).toBe(stem('imprime'));
     expect(stem('funciones')).toBe(stem('funcion'));
+    expect(stem('datos')).toBe(stem('dato'));
+    expect(stem('lados')).toBe(stem('lado'));
+    expect(stem('paso')).toBe(stem('pasar'));
+    expect(stem('matrices')).toBe(stem('matriz'));
+    expect(stem('char')).toBe('char');
     expect(stemsOf('¿Qué es una Función?')).toEqual([stem('funcion')]);
+  });
+
+  it('bring together the forms of a verb that changes a vowel', () => {
+    expect(stem('cuento')).toBe(stem('contar'));
+    expect(stem('muestra')).toBe(stem('mostrar'));
+    expect(stem('cierro')).toBe(stem('cerrar'));
+    expect(stem('salgo')).toBe(stem('salir'));
+    expect(stem('salida')).not.toBe(stem('salir'));
+    expect(stem('parar')).not.toBe(stem('par'));
+    expect(stem('fuera')).not.toBe('for');
+    expect(stem('fila')).not.toBe(stem('file'));
+    expect(stem('resto')).not.toBe(stem('restar'));
   });
 
   it('keep the symbols of the code, but not the ones of normal writing', () => {
     expect(stemsOf('if (a == b)')).toEqual(['if', '==']);
     expect(stemsOf('scanf("%d", &n);')).toContain('%d');
     expect(stemsOf('scanf("%d", &n);')).toContain('&');
-    expect(stemsOf('Hola, mundo. (Chao)')).toEqual(['hola', 'mund', 'chao']);
+    expect(stemsOf('Hola, mundo. (Chao)')).toEqual(['hola', 'mundo', 'chao'].map(stem));
     expect(stemsOf('para que son los :')).toEqual([':']);
     expect(stemsOf('por qué es O(n log n)')).toEqual(['o(nlogn)']);
     expect(stemsOf('la f antes de las comillas')).toContain('f');
@@ -74,6 +91,19 @@ describe('search', () => {
     // Filler words say nothing either way: with a typo they are still filler.
     expect(first('cual es la diferensia entre un igual y dos iguales').doubt.id).toBe('decisiones/1');
     expect(first('cual es la diferensia entre un igual y dos iguales').score).toBeGreaterThan(GOOD);
+  });
+
+  it('tells apart the same words in another order', () => {
+    const sorts = buildIndex([
+      doubt('ordenar/1', '¿Cómo ordeno un arreglo?', ['ordenar de menor a mayor']),
+      doubt('ordenar/2', '¿Cómo ordeno al revés?', ['ordenar de mayor a menor']),
+    ]);
+    expect(search(sorts, 'como ordeno de menor a mayor')[0].doubt.id).toBe('ordenar/1');
+    expect(search(sorts, 'como ordeno de mayor a menor')[0].doubt.id).toBe('ordenar/2');
+  });
+
+  it('leaves out the numbers nobody wrote about', () => {
+    expect(first('como recorro un arreglo de 3x3').score).toBe(first('como recorro un arreglo').score);
   });
 
   it('prefers the topic at hand when two answers are as good', () => {

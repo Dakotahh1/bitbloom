@@ -14,7 +14,7 @@
 const STOP = new Set(
   (
     'a al algo alguna alguno ante aqui asi cada como con cosa cual cuales cuando cuanto cuantos de debe del donde dos el ella ellos en entonces entre era es esa ese eso esta estan este esto estoy fue ha haber hace hacen hacer hago han hay la las le les lo los mas me mi mis mismo mucho muy ni nos o otra otro para parte pero poner pongo por porque puede puedo que quiero quien se sea ser si significa sirve sobre son su sus tambien tan te tengo tiene todo todos tu un una uno unos usa usar uso va ve veces y ya yo ' +
-    'necesito entiendo entender explica explicame ayuda duda pregunta diferencia ejemplo'
+    'necesito entiendo entender explica explicame ayuda duda pregunta diferencia ejemplo sale salen'
   ).split(' '),
 );
 
@@ -36,7 +36,7 @@ const SYNONYMS = [
   ['puntero', 'asterisco', '*'],
   ['resto', 'modulo', '%'],
   ['error', 'falla', 'problema'],
-  ['salir', 'terminar', 'cortar', 'detener', 'parar', 'break'],
+  ['salir', 'terminar', 'cortar', 'detener', 'break'],
   ['infinito', 'nunca', 'pegado', 'colgado'],
   ['largo', 'tamano', 'longitud', 'len', 'cantidad'],
   ['vacio', 'null', 'none'],
@@ -47,6 +47,13 @@ const SYNONYMS = [
   ['archivo', 'fichero', 'file'],
   ['posicion', 'indice', 'lugar'],
   ['parametro', 'argumento'],
+  ['mayor', 'maximo', 'max'],
+  ['menor', 'minimo', 'min'],
+  ['caracter', 'char', 'letra'],
+  ['calcular', 'sacar', 'obtener'],
+  ['programa', 'codigo'],
+  ['par', 'impar'],
+  ['0', 'cero'],
 ];
 
 /** @param {string} s */
@@ -59,11 +66,39 @@ const bare = (s) =>
 const SUFFIX =
   /(?:aciones|acion|iciones|icion|ciones|cion|iendo|ando|adores|ador|ados|adas|idos|idas|ado|ada|ido|ida|amos|emos|imos|ar|er|ir|an|en|as|es|os|a|e|o|s)$/;
 
-/** A word without its ending: ciclos and ciclo, imprime and imprimir. @param {string} w */
+/** Words the rules below would get wrong: the salida of a program is not salir, nor a fila a file. */
+const OWN = new Map(
+  Object.entries({
+    salida: 'salida salidas',
+    entrada: 'entrada entradas',
+    estado: 'estado estados',
+    resto: 'resto restos',
+    file: 'file files',
+    date: 'date dates',
+    pass: 'pass',
+    raiz: 'raiz raices',
+    matriz: 'matriz matrices',
+    interfaz: 'interfaz interfaces interface',
+    valid: 'valido valida validos validas',
+    sal: 'salgo salga',
+    ped: 'pido pide piden',
+    deten: 'paro pare parar parara',
+  }).flatMap(([stem, forms]) => forms.split(' ').map((w) => /** @type {const} */ ([w, stem]))),
+);
+
+/**
+ * A word without its ending: ciclos and ciclo, imprime and imprimir. Verbs that change a vowel
+ * go back to it: cuento and contar, cierro and cerrar. @param {string} w
+ */
 export function stem(w) {
-  if (!/^[a-z]/.test(w) || w.length < 5) return w.length > 3 ? w.replace(/s$/, '') : w;
-  const cut = w.replace(SUFFIX, '');
-  return cut.length >= 3 ? cut : w;
+  const own = OWN.get(w);
+  if (own) return own;
+  if (!/^[a-z]/.test(w) || w.length < 4) return w;
+  let cut = w.replace(SUFFIX, '');
+  if (cut.length < 3) cut = w.replace(/s$/, '').replace(/[aeo]$/, '');
+  if (cut.length < 3) return w;
+  const root = cut.replace(/(?<!q)ue/, 'o').replace('ie', 'e');
+  return root.length >= 4 ? root : cut;
 }
 
 const WORD = /[\p{L}_][\p{L}\p{N}_]*/u;
@@ -78,8 +113,11 @@ export function stemsOf(text) {
   const out = [];
   for (const [t] of bare(text).matchAll(TOKENS)) {
     if (t.startsWith('o(')) out.push(t.replace(/\s/g, ''));
-    else if (/^%[^a-z]*l?[a-z]$/.test(t)) out.push(`%${t.at(-1)}`);
-    else if (!WORD.test(t) || t.startsWith('\\')) out.push(t);
+    else if (/^%[^a-z]*l?[a-z]$/.test(t)) {
+      // %.2f is also %f, but asking for %f is not asking for %.2f.
+      if (/\d/.test(t)) out.push(t);
+      out.push(`%${t.at(-1)}`);
+    } else if (!WORD.test(t) || t.startsWith('\\')) out.push(t);
     // The name of a variable says nothing, but the f before a Python string does.
     else if (!STOP.has(t) && (t.length > 1 || t === 'f')) out.push(stem(t));
   }
@@ -160,8 +198,9 @@ function meanings(s, df) {
 
 /** @param {string[]} stems @param {Map<string, number>} df @param {number} total */
 function weigh(stems, df, total) {
+  // Neither a filler word with a typo nor a number nobody wrote about ("una matriz de 3x3").
   const filler = (/** @type {string} */ s) =>
-    s.length >= 5 && !df.has(s) && FILLER.some((w) => distance(s, w, 1) <= 1);
+    !df.has(s) && (/^[a-z]?\d+$/.test(s) || (s.length >= 5 && FILLER.some((w) => distance(s, w, 1) <= 1)));
   const said = new Set(stems.filter((s) => !filler(s)));
   return [...said].map((s) => {
     const words = meanings(s, df);
@@ -171,8 +210,10 @@ function weigh(stems, df, total) {
   });
 }
 
-/** Below this, what was found is about something else. */
+/** From here on, it is the doubt that was asked. */
 export const GOOD = 0.5;
+/** Below this, what was found is about something else. In between, it may still help. */
+export const ALIKE = 0.34;
 
 /**
  * Doubts that match what was typed, the best first. The ones of the topic at hand go ahead of
@@ -189,24 +230,31 @@ export function search(index, query, here = {}) {
   /** @type {Found[]} */
   const found = [];
   for (const { doubt, phrases, body } of docs) {
-    // How well one way of asking it matches: what it covers of the search, and how much of it is used.
+    // How well one way of asking it matches: what it covers of the search, how much of it is used
+    // and, to tell "de mayor a menor" from "de menor a mayor", how many words keep their order.
     let best = 0;
     for (const phrase of phrases) {
       const used = new Set();
       let hit = 0;
+      let last = -1;
+      let inOrder = 0;
       for (const w of words) {
         let k = 0;
-        let which = '';
-        for (const s of phrase) {
+        let at = -1;
+        phrase.forEach((s, i) => {
           const v = w.words.get(s) ?? 0;
-          if (v > k) [k, which] = [v, s];
-        }
+          if (v > k) [k, at] = [v, i];
+        });
         hit += k * w.idf;
-        if (which) used.add(which);
+        if (at < 0) continue;
+        used.add(phrase[at]);
+        if (at > last) inOrder++;
+        last = at;
       }
       const all = [...new Set(phrase)].reduce((n, s) => n + idf(s), 0);
       const part = [...used].reduce((n, s) => n + idf(s), 0);
-      best = Math.max(best, (hit / total) * (0.75 + 0.25 * (all ? part / all : 0)));
+      const fit = 0.72 + 0.25 * (all ? part / all : 0) + 0.03 * (inOrder / words.length);
+      best = Math.max(best, (hit / total) * fit);
     }
     // Or with the words spread among all its ways of asking and its answer.
     const every = new Set(phrases.flat());
