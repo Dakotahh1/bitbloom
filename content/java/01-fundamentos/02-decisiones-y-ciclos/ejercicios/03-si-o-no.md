@@ -22,7 +22,11 @@ tests:
   - in: 'No'
     out: |
       No recibirás avisos
-  - in: bueno ya talvez nO
+  - in: |-
+      bueno
+      ya
+      talvez
+      nO
     hidden: true
     out: |
       Responde si o no
@@ -35,7 +39,7 @@ tests:
       Recibirás avisos
 ---
 
-Un formulario pregunta si quieres recibir avisos y solo acepta `si` o `no`, escritos con mayúsculas o minúsculas. Lee respuestas, una palabra cada vez, hasta que llegue una válida. Por cada respuesta que no sirva, muestra `Responde si o no`. Al final, muestra `Recibirás avisos` o `No recibirás avisos`.
+Un formulario pregunta si quieres recibir avisos y solo acepta `si` o `no`, escritos con mayúsculas o minúsculas. Lee respuestas, una por línea, hasta que llegue una válida. Por cada respuesta que no sirva, muestra `Responde si o no`. Al final, muestra `Recibirás avisos` o `No recibirás avisos`.
 
 Con esta entrada:
 
@@ -53,15 +57,15 @@ Recibirás avisos
 
 <!-- solucion -->
 ```java
-import java.util.Scanner;
+import java.io.*;
 
 public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+    public static void main(String[] args) throws IOException {
+        BufferedReader lector = new BufferedReader(new InputStreamReader(System.in));
         String respuesta;
         boolean valida;
         do {
-            respuesta = sc.next();
+            respuesta = lector.readLine();
             valida = respuesta.equalsIgnoreCase("si") || respuesta.equalsIgnoreCase("no");
             if (!valida) {
                 System.out.println("Responde si o no");

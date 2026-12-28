@@ -8,7 +8,7 @@ tags:
   - break
 summary: Da tres intentos para escribir una clave.
 hints:
-  - Lee cada intento con nextLine y compáralo con equals, nunca con ==.
+  - Lee cada intento con readLine y compáralo con equals, nunca con ==.
   - text: Un for de 1 a 3 con break cuando la clave es correcta. Para saber después si se acertó, guarda el resultado en un boolean.
     after: 2
 tests:
@@ -53,14 +53,14 @@ Acceso permitido en el intento 2
 
 <!-- solucion -->
 ```java
-import java.util.Scanner;
+import java.io.*;
 
 public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+    public static void main(String[] args) throws IOException {
+        BufferedReader lector = new BufferedReader(new InputStreamReader(System.in));
         boolean acerto = false;
         for (int intento = 1; intento <= 3; intento++) {
-            String clave = sc.nextLine();
+            String clave = lector.readLine();
             if (clave.equals("pip2026")) {
                 System.out.println("Acceso permitido en el intento " + intento);
                 acerto = true;

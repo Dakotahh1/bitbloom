@@ -51,7 +51,7 @@ false
 true
 ```
 
-Pasa lo mismo con lo que lee un `Scanner`: el texto llega en un objeto nuevo. Para preguntar si dos textos tienen las mismas letras, usa siempre `equals`. Si no importan las mayúsculas, `equalsIgnoreCase`.
+Pasa lo mismo con lo que se lee del teclado: cada texto llega en un objeto nuevo. Para preguntar si dos textos tienen las mismas letras, usa siempre `equals`. Si no importan las mayúsculas, `equalsIgnoreCase`.
 
 ## switch
 
@@ -103,7 +103,7 @@ menor
 ```
 
 ```quiz
-question: Tienes String r = sc.next(); y el usuario escribe "si". ¿Qué condición es verdadera?
+question: Tienes String r = lector.readLine(); y el usuario escribe "si". ¿Qué condición es verdadera?
 options:
   - r == "si"
   - r.equals("si")

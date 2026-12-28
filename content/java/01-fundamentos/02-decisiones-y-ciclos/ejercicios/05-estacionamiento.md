@@ -47,12 +47,12 @@ A pagar: $0
 
 <!-- solucion -->
 ```java
-import java.util.Scanner;
+import java.io.*;
 
 public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int minutos = sc.nextInt();
+    public static void main(String[] args) throws IOException {
+        BufferedReader lector = new BufferedReader(new InputStreamReader(System.in));
+        int minutos = Integer.parseInt(lector.readLine());
         int cobro = 0;
         if (minutos > 30) {
             int bloques = (minutos - 30 + 14) / 15;

@@ -66,7 +66,7 @@ es_mayor_de_edad
 
 <!-- solucion -->
 ```java
-import java.util.Scanner;
+import java.io.*;
 
 public class Main {
     static String aSnake(String nombre) {
@@ -83,12 +83,12 @@ public class Main {
         return sb.toString();
     }
 
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        String nombre = sc.next();
+    public static void main(String[] args) throws IOException {
+        BufferedReader lector = new BufferedReader(new InputStreamReader(System.in));
+        String nombre = lector.readLine();
         while (!nombre.equals("fin")) {
             System.out.println(aSnake(nombre));
-            nombre = sc.next();
+            nombre = lector.readLine();
         }
     }
 }
