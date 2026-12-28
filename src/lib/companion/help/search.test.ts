@@ -1,0 +1,102 @@
+import { describe, expect, it } from 'vitest';
+import type { Doubt } from '$lib/content/types';
+import { buildIndex, distance, GOOD, search, searchLessons, stem, stemsOf } from './search.js';
+
+const doubt = (id: string, question: string, also: string[], html = ''): Doubt => ({
+  id,
+  topicId: id.split('/')[0],
+  question,
+  also,
+  html,
+  lessonId: 'x/x',
+});
+
+const index = buildIndex([
+  doubt('decisiones/1', '¿Cuál es la diferencia entre = y ==?', [
+    'un solo igual en el if',
+    'comparar o asignar',
+  ]),
+  doubt('decisiones/2', '¿Para qué sirve el break en un switch?', ['se ejecutan todos los case']),
+  doubt('ciclos/1', '¿Cómo corto un ciclo antes de que termine?', ['salir de un while', 'break en un for']),
+  doubt('ciclos/2', '¿Por qué mi ciclo no termina nunca?', ['while infinito', 'el programa se queda pegado']),
+  doubt('punteros/1', '¿Qué significa & en scanf?', [
+    'por qué se pone ampersand',
+    'dirección de una variable',
+  ]),
+  doubt(
+    'punteros/2',
+    '¿Qué es un puntero?',
+    ['asterisco en la declaración', 'guardar una dirección'],
+    'Guarda la dirección de otra variable.',
+  ),
+  doubt('vectores/1', '¿Cómo recorro un arreglo?', ['pasar por todos los elementos', 'for con índice']),
+]);
+const first = (q: string, topicId?: string) => search(index, q, { topicId })[0];
+
+describe('words', () => {
+  it('forget plurals, endings and accents', () => {
+    expect(stem('ciclos')).toBe(stem('ciclo'));
+    expect(stem('imprimir')).toBe(stem('imprime'));
+    expect(stem('funciones')).toBe(stem('funcion'));
+    expect(stemsOf('¿Qué es una Función?')).toEqual([stem('funcion')]);
+  });
+
+  it('keep the symbols of the code, but not the ones of normal writing', () => {
+    expect(stemsOf('if (a == b)')).toEqual(['if', '==']);
+    expect(stemsOf('scanf("%d", &n);')).toContain('%d');
+    expect(stemsOf('scanf("%d", &n);')).toContain('&');
+    expect(stemsOf('Hola, mundo. (Chao)')).toEqual(['hola', 'mund', 'chao']);
+    expect(stemsOf('para que son los :')).toEqual([':']);
+    expect(stemsOf('por qué es O(n log n)')).toEqual(['o(nlogn)']);
+    expect(stemsOf('la f antes de las comillas')).toContain('f');
+  });
+
+  it('counts the edits between two words', () => {
+    expect(distance('puntero', 'puntro', 2)).toBe(1);
+    expect(distance('puntero', 'putnero', 2)).toBe(1);
+    expect(distance('puntero', 'ciclo', 2)).toBe(3);
+  });
+});
+
+describe('search', () => {
+  it('finds a doubt asked in other words', () => {
+    expect(first('que es un puntero').doubt.id).toBe('punteros/2');
+    expect(first('mi while no para nunca').doubt.id).toBe('ciclos/2');
+    expect(first('como salgo de un bucle').doubt.id).toBe('ciclos/1');
+    expect(first('para que sirve el & ').doubt.id).toBe('punteros/1');
+    expect(first('igual o doble igual ==').doubt.id).toBe('decisiones/1');
+    expect(first('recorrer un vector').doubt.id).toBe('vectores/1');
+  });
+
+  it('forgives typos and works while the word is still being typed', () => {
+    expect(first('que es un puntreo').doubt.id).toBe('punteros/2');
+    expect(first('punte').doubt.id).toBe('punteros/2');
+  });
+
+  it('prefers the topic at hand when two answers are as good', () => {
+    expect(first('break', 'decisiones').doubt.id).toBe('decisiones/2');
+    expect(first('break', 'ciclos').doubt.id).toBe('ciclos/1');
+  });
+
+  it('does not pretend to know what nobody wrote', () => {
+    for (const q of ['como instalo visual studio', 'que es la recursividad', 'polimorfismo'])
+      expect(first(q)?.score ?? 0).toBeLessThan(GOOD);
+    expect(search(index, '¿qué es?')).toEqual([]);
+  });
+});
+
+describe('searchLessons', () => {
+  it('goes to the section that talks about it', () => {
+    const lessons = [
+      {
+        id: 'a/uno',
+        title: 'Punteros',
+        topicTitle: 'Punteros',
+        html: '<p>Hola</p><h2 id="nulo">El puntero nulo</h2><p>NULL</p>',
+      },
+      { id: 'b/dos', title: 'Ciclos', topicTitle: 'Ciclos', html: '<p>while</p>' },
+    ];
+    expect(searchLessons(lessons, 'puntero nulo')[0]).toMatchObject({ lessonId: 'a/uno', section: 'nulo' });
+    expect(searchLessons(lessons, 'polimorfismo')).toEqual([]);
+  });
+});
