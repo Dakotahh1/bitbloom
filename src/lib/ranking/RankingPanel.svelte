@@ -84,7 +84,7 @@
     {:else if page && page.entries.length === 0}
       <p class="state">
         {period === 'week'
-          ? 'Nadie ha entrado al ranking esta semana.'
+          ? 'El tablero semanal empieza de cero cada lunes y todavía nadie ha entrado.'
           : 'Todavía nadie ha entrado a este ranking.'}
         {ranking.me
           ? challenge
@@ -122,8 +122,8 @@
 
     <p class="rule">
       {challenge
-        ? 'Gana quien resuelve más. Si empatan, el menor tiempo: la suma de los minutos en que resolviste cada ejercicio, más 5 por cada comprobación fallida antes de resolverlo.'
-        : 'Gana el puntaje más alto. Si empatan, quien jugó menos tiempo.'}
+        ? 'Cuenta tu mejor intento. Gana quien resuelve más. Si empatan, el menor tiempo: la suma de los minutos en que resolviste cada ejercicio, más 5 por cada comprobación fallida antes de resolverlo.'
+        : 'Cuenta tu mejor partida. Gana el puntaje más alto. Si empatan, quien jugó menos tiempo.'}
     </p>
 
     {#if !ranking.me}

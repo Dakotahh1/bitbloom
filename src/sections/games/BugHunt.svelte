@@ -28,7 +28,6 @@
   let deck = $state<GameSnippet[]>([]);
   let index = $state(0);
   let score = $state(0);
-  let timeLeft = $state(TOTAL);
   let played = $state(0);
   let finished = $state(false);
   let newBest = $state(false);
@@ -39,6 +38,7 @@
   let roundStart = 0;
   let stop: (() => void) | undefined;
 
+  const timeLeft = $derived(TOTAL - played);
   const best = $derived(progress.games[recordKey(lang, 'bugHunt', level)]?.best ?? 0);
   const card = $derived(deck[index]);
   const lines = $derived(card ? highlightCode(card.code, lang).split('\n') : []);
@@ -52,7 +52,6 @@
     solved = false;
     gotIt = false;
     rounds = [];
-    timeLeft = TOTAL;
     played = 0;
     roundStart = 0;
     finished = false;
@@ -60,9 +59,8 @@
     stop?.();
     stop = startTicker(
       (dt) => {
-        timeLeft = Math.max(0, timeLeft - dt);
-        played += dt;
-        if (timeLeft <= 0) end();
+        played = Math.min(TOTAL, played + dt);
+        if (played >= TOTAL) end();
       },
       () => solved || paused || finished,
     );

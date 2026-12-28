@@ -28,12 +28,16 @@ describe('boards', () => {
 
 describe('game results', () => {
   it('accept a plausible round', () => {
-    expect(checkGame(rush, 120, 60_000, 75_000)).toBeNull();
+    expect(checkGame(rush, 120, 48_203, 65_000)).toEqual({ score: 120, timeMs: 48_203 });
+  });
+  it('accept a round that ran out of time, which reports a bit more than the clock', () => {
+    expect(checkGame(rush, 120, 60_003, 75_000)).toEqual({ score: 120, timeMs: 60_000 });
+    // A page that was frozen for a while can report much more.
+    expect(checkGame(rush, 120, 340_000, 400_000)).toEqual({ score: 120, timeMs: 60_000 });
   });
   it('reject impossible scores and times', () => {
     expect(checkGame(rush, rush.maxScore + 1, 60_000, 75_000)).toBe('puntaje imposible');
     expect(checkGame(rush, -5, 60_000, 75_000)).toBe('puntaje imposible');
-    expect(checkGame(rush, 50, 61_000, 75_000)).toBe('tiempo imposible');
     expect(checkGame(rush, 50, 500, 75_000)).toBe('tiempo imposible');
     expect(checkGame(rush, 50.5, 30_000, 75_000)).toBe('datos inválidos');
     expect(checkGame(rush, '50', 30_000, 75_000)).toBe('datos inválidos');
@@ -42,26 +46,27 @@ describe('game results', () => {
     expect(checkGame(rush, 50, 30_000, 500)).toBe('la partida duró muy poco');
   });
   it('accept more time than the round took, as Parejas adds seconds per mistake', () => {
-    expect(checkGame(rush, 50, 60_000, 20_000)).toBeNull();
+    expect(checkGame(rush, 50, 60_000, 20_000)).toEqual({ score: 50, timeMs: 60_000 });
   });
 });
 
 describe('challenge results', () => {
   const rules = { kind: 'challenge' as const, exercises: 3, limitMs: 90 * 60_000 };
   it('add the solve times and five minutes per failed check', () => {
-    expect(checkChallenge(rules, [600_000, 1_200_000], [0, 2], 1_500_000)).toEqual({
+    expect(checkChallenge(rules, [600_000, 1_200_000], [0, 2])).toEqual({
       solved: 2,
       timeMs: 1_800_000 + 2 * PENALTY_MS,
     });
-    expect(checkChallenge(rules, [], [], 60_000)).toEqual({ solved: 0, timeMs: 0 });
+    expect(checkChallenge(rules, [], [])).toEqual({ solved: 0, timeMs: 0 });
   });
   it('reject results that do not fit the challenge', () => {
-    expect(checkChallenge(rules, [1, 2, 3, 4], [0, 0, 0, 0], 60_000)).toBe(
-      'más ejercicios que los del desafío',
-    );
-    expect(checkChallenge(rules, [100_000], [0], 30_000)).toBe('tiempo imposible');
-    expect(checkChallenge(rules, [100_000], [0, 1], 300_000)).toBe('datos inválidos');
-    expect(checkChallenge(rules, [100_000], [-1], 300_000)).toBe('datos inválidos');
+    expect(checkChallenge(rules, [1, 2, 3, 4], [0, 0, 0, 0])).toBe('más ejercicios que los del desafío');
+    expect(checkChallenge(rules, [rules.limitMs + 60_000], [0])).toBe('tiempo imposible');
+    expect(checkChallenge(rules, [100_000], [0, 1])).toBe('datos inválidos');
+    expect(checkChallenge(rules, [100_000], [-1])).toBe('datos inválidos');
+  });
+  it('count as the limit an exercise whose check ended just after it', () => {
+    expect(checkChallenge(rules, [rules.limitMs + 800], [0])).toEqual({ solved: 1, timeMs: rules.limitMs });
   });
 });
 

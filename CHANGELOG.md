@@ -6,6 +6,18 @@ Todos los cambios relevantes del proyecto se registran aquí. El formato sigue
 
 ## [Sin publicar]
 
+### Corregido
+
+- El ranking guarda también las partidas que terminan porque se acabó el tiempo. En «Predice la salida»,
+  «Completa» y «Caza el bug» solo entraban las que respondían todo antes de que el reloj llegara a cero.
+- Un desafío entregado con una conexión lenta ya no se queda fuera del ranking.
+- Si sales de la app en medio de un juego y vuelves después, el reloj sigue donde estaba. En el celular se
+  descontaba de golpe el tiempo que estuviste fuera.
+
+### Cambiado
+
+- El ranking explica que cuenta tu mejor resultado y que el tablero semanal empieza de cero cada lunes.
+
 ## [1.6.1] - 2026-12-28
 
 ### Corregido
