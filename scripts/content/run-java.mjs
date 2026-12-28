@@ -88,12 +88,11 @@ export async function runJava(code, input = '', files = {}, opts = {}) {
 function findJava() {
   const home = process.env.JAVA_HOME;
   const exe = process.platform === 'win32' ? '.exe' : '';
-  if (home && existsSync(join(home, 'bin', `java${exe}`))) {
-    return { java: join(home, 'bin', `java${exe}`), javac: join(home, 'bin', `javac${exe}`) };
-  }
+  if (home && existsSync(join(home, 'bin', `java${exe}`))) return { java: join(home, 'bin', `java${exe}`) };
   try {
+    // A folder in the PATH with javac is a JDK, not just a runtime.
     execFileSync('javac', ['-version'], { stdio: 'ignore' });
-    return { java: 'java', javac: 'javac' };
+    return { java: 'java' };
   } catch {
     return null;
   }
@@ -128,6 +127,40 @@ function run(command, args, { cwd, input = '', timeout }) {
   });
 }
 
+let javac = null;
+
+/** The compiler process (JdkCompiler.java), which takes one job per line and answers in order. */
+function getJavac() {
+  if (javac) return javac;
+  const child = spawn(jdk.java, ['-XX:+UseSerialGC', fileURLToPath(new URL('JdkCompiler.java', import.meta.url))], {
+    stdio: ['pipe', 'pipe', 'inherit'],
+  });
+  const waiting = [];
+  let buffer = '';
+  child.stdout.setEncoding('utf8').on('data', (s) => {
+    const lines = (buffer + s).split('\n');
+    buffer = lines.pop();
+    for (const line of lines) {
+      const [status, messages] = line.trim().split('\t');
+      waiting.shift()({ status: Number(status), messages: Buffer.from(messages ?? '', 'base64').toString('utf8') });
+    }
+  });
+  const stopped = () => {
+    for (const resolve of waiting.splice(0)) resolve({ status: 1, messages: 'el compilador del JDK se detuvo' });
+  };
+  child.on('error', stopped).on('close', stopped);
+  child.stdin.on('error', () => {});
+  javac = {
+    compile: (dir, file) =>
+      new Promise((resolve) => {
+        waiting.push(resolve);
+        child.stdin.write(`${dir}\t${file}\n`);
+      }),
+    close: () => child.stdin.end(),
+  };
+  return javac;
+}
+
 /** Code to the promise of its build: { dir, mainClass, error }. */
 const jdkBuilds = new Map();
 
@@ -151,8 +184,8 @@ async function compileJdk(code) {
   if (prep.error) build.error = prep.error;
   else {
     writeFileSync(join(dir, prep.fileName), code);
-    const r = await run(jdk.javac, ['-encoding', 'UTF-8', '-nowarn', '-d', join(dir, 'out'), prep.fileName], { cwd: dir });
-    if (r.status !== 0) build.error = r.stderr || r.stdout || 'javac falló';
+    const r = await getJavac().compile(dir, prep.fileName);
+    if (r.status !== 0) build.error = r.messages || 'javac falló';
     else build.mainClass = prep.entry;
   }
   return build;
@@ -236,8 +269,9 @@ export async function compileJavaChecked(code) {
   return { ok: true, error: null };
 }
 
-/** Removes the JDK builds left in the temporary folder. */
+/** Closes the compiler and removes the builds left in the temporary folder. */
 export async function cleanJdk() {
+  javac?.close();
   for (const b of await Promise.all(jdkBuilds.values())) rmSync(b.dir, { recursive: true, force: true });
   jdkBuilds.clear();
 }
