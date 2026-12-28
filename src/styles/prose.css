@@ -66,6 +66,7 @@
   background: var(--surface-3);
   border: 1px solid var(--line);
   white-space: break-spaces;
+  overflow-wrap: break-word;
 }
 
 .prose hr {
