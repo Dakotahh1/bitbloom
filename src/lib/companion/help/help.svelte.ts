@@ -45,19 +45,36 @@ const pages = $state<Record<string, Page>>({});
 
 const keyOf = (b: Bench) => `${b.lang}:${b.exercise.id}`;
 
+/**
+ * The key of that exercise. A plain variable on purpose: while an effect cleans up, Svelte reads
+ * the state from before the change, so the exercise you leave would clear the one you go to.
+ */
+let onScreen = '';
+
 /** The exercise on screen, or null when there is none that Pip can help with. */
 export const currentBench = () => bench;
 export const benchPage = () => (bench ? pages[keyOf(bench)] : undefined);
 
 /** The workspace on screen calls this every time something changes. */
 export function setBench(b: Bench) {
-  untrack(() => (pages[keyOf(b)] ??= { typed: '', tries: 0, done: false, picked: [], steps: 0 }));
+  const key = keyOf(b);
+  untrack(() => {
+    if (key !== onScreen) closeExerciseHelp();
+    pages[key] ??= { typed: '', tries: 0, done: false, picked: [], steps: 0 };
+  });
+  onScreen = key;
   bench = b;
 }
 
 export function clearBench(lang: LangId, id: string) {
-  if (bench?.lang !== lang || bench.exercise.id !== id) return;
+  if (onScreen !== `${lang}:${id}`) return;
+  onScreen = '';
   bench = null;
+  closeExerciseHelp();
+}
+
+/** The card is about one exercise. A doubt about the material stays open wherever you go. */
+function closeExerciseHelp() {
   if (help.view && help.view !== 'doubts') closeHelp();
 }
 

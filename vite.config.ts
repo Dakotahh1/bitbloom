@@ -34,7 +34,26 @@ export default defineConfig({
     port: 5173,
   },
   test: {
-    include: ['src/**/*.test.ts', 'scripts/**/*.test.mjs', 'ranking/src/**/*.test.ts'],
-    environment: 'node',
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: 'node',
+          include: ['src/**/*.test.ts', 'scripts/**/*.test.mjs', 'ranking/src/**/*.test.ts'],
+          exclude: ['src/**/*.svelte.test.ts'],
+          environment: 'node',
+        },
+      },
+      {
+        // Tests that need Svelte's effects to run.
+        extends: true,
+        resolve: { conditions: ['browser'] },
+        test: {
+          name: 'svelte',
+          include: ['src/**/*.svelte.test.ts'],
+          environment: './scripts/test/svelte-client.mjs',
+        },
+      },
+    ],
   },
 });
