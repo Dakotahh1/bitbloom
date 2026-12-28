@@ -29,12 +29,18 @@ export function initPwa() {
   if (matchMedia('(display-mode: standalone)').matches) navigator.storage?.persist?.().catch(() => {});
 }
 
-function watchUpdates(reg: ServiceWorkerRegistration) {
-  if (reg.waiting && navigator.serviceWorker.controller) offerUpdate(reg.waiting);
+export function watchUpdates(reg: ServiceWorkerRegistration) {
+  // A new version waits for the one in charge to leave. The first install has nobody to replace,
+  // and Safari can tell that it finished when it is already the one in charge.
+  const offerIfNew = (worker: ServiceWorker) => {
+    const current = reg.active;
+    if (navigator.serviceWorker.controller && current && current !== worker) offerUpdate(worker);
+  };
+  if (reg.waiting) offerIfNew(reg.waiting);
   reg.addEventListener('updatefound', () => {
     const next = reg.installing;
     next?.addEventListener('statechange', () => {
-      if (next.state === 'installed' && navigator.serviceWorker.controller) offerUpdate(next);
+      if (next.state === 'installed') offerIfNew(next);
     });
   });
   // Long study sessions still find out about new versions.
