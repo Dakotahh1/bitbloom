@@ -211,3 +211,12 @@ public class Main {
 
 <!-- explicacion -->
 El teléfono se guarda como texto, no como número: no se suma ni se multiplica, y como texto conserva un posible cero al principio. Aquí `HashMap` basta, porque la agenda nunca se recorre: solo se busca por nombre. Que `buscar` devuelva `null` es una forma común en Java de decir "no hay": por eso el `main` lo compara con `==` antes de usar el resultado.
+
+<!-- pasos -->
+1. Al guardar, pregunta primero si el nombre ya está y recuerda la respuesta.
+2. Guarda el teléfono, que reemplaza al anterior, y entrega esa respuesta.
+3. Buscar es pedirle al mapa el valor de ese nombre.
+4. Al borrar, revisa si está. Si está, quítalo y responde que sí.
+
+<!-- ojo -->
+Si preguntas después de guardar, el nombre siempre va a estar.

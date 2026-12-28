@@ -95,3 +95,23 @@ public class Main {
 
 <!-- explicacion -->
 La suma se reinicia en 0 al empezar cada fila o columna, por eso se declara dentro del ciclo de afuera. El `f + 1` va entre paréntesis para que se sume antes de unirse al texto.
+
+<!-- pasos -->
+1. Lee las dos medidas y llena la matriz fila por fila.
+2. Para cada fila, parte una suma en cero y recorre sus columnas.
+3. Para cada columna haz lo contrario: deja fija la columna y recorre las filas.
+4. Muestra cada suma con su número, contando desde 1.
+
+<!-- ojo -->
+La suma vuelve a cero al empezar cada fila y cada columna.
+
+<!-- pregunta -->
+```quiz
+question: Las filas de la matriz son 1 2 y 3 4. ¿Cuánto suma la columna 1?
+options:
+  - "3"
+  - "4"
+  - "7"
+answer: 1
+explain: "La columna 1 es el primer valor de cada fila: 1 y 3."
+```

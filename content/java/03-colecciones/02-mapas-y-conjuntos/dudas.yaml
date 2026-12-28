@@ -1,0 +1,177 @@
+- question: ¿Qué es un mapa?
+  also:
+    - qué es un HashMap
+    - para qué sirve un HashMap
+    - un diccionario en java
+    - guardar una clave con su valor
+  lesson: mapas
+  answer: |
+    Guarda pares de **clave** y **valor**, como un diccionario de Python. Le das la clave y te entrega su valor de inmediato, sin recorrer nada.
+
+    ```java
+    HashMap<String, Integer> stock = new HashMap<>();
+    stock.put("Lápiz", 100);
+    System.out.println(stock.get("Lápiz"));
+    ```
+
+    El primer tipo es el de las claves y el segundo, el de los valores.
+- question: ¿Cómo agrego o cambio un dato en un mapa?
+  also:
+    - qué hacen put y get
+    - cambiar el valor de una clave
+    - borrar una clave del mapa
+  lesson: mapas
+  answer: |
+    - `m.put(clave, valor)` guarda el par. Si la clave ya estaba, cambia su valor.
+    - `m.get(clave)` entrega el valor.
+    - `m.remove(clave)` quita el par.
+
+    Un mapa nunca tiene dos veces la misma clave.
+- question: ¿Qué pasa si la clave no está en el mapa?
+  also:
+    - get devuelve null
+    - para qué sirve getOrDefault
+    - saber si una clave existe
+    - NullPointerException al usar get de un mapa
+  lesson: mapas
+  answer: |
+    `get` entrega `null`. Si lo guardas en un `int`, el programa se detiene.
+
+    Pregunta antes con `m.containsKey(clave)`, o usa `m.getOrDefault(clave, 0)`, que entrega el valor que elijas cuando no está.
+- question: ¿Cómo cuento cuántas veces aparece cada cosa?
+  also:
+    - contar repetidos con un mapa
+    - contar palabras de un texto
+    - frecuencia de cada elemento
+  lesson: mapas#recorrer-un-mapa-y-el-orden
+  answer: |
+    Con un mapa de cada cosa a su cuenta:
+
+    ```java
+    for (String v : votos) {
+        conteo.put(v, conteo.getOrDefault(v, 0) + 1);
+    }
+    ```
+
+    La primera vez parte de 0, y después suma sobre lo que llevaba.
+- question: ¿Cómo recorro un mapa?
+  also:
+    - qué son keySet y values
+    - qué es entrySet
+    - mostrar las claves y los valores
+    - para qué sirve Map.Entry
+  lesson: mapas#recorrer-un-mapa-y-el-orden
+  answer: |
+    Por sus claves, pidiendo cada valor:
+
+    ```java
+    for (String k : m.keySet()) {
+        System.out.println(k + ": " + m.get(k));
+    }
+    ```
+
+    `m.values()` entrega solo los valores, y `m.entrySet()` los pares completos, como `Map.Entry`.
+- question: ¿Qué diferencia hay entre HashMap y TreeMap?
+  also:
+    - mi mapa sale desordenado
+    - un mapa ordenado por clave
+    - cuándo uso LinkedHashMap
+    - orden alfabético en un mapa
+  lesson: mapas#recorrer-un-mapa-y-el-orden
+  answer: |
+    Se usan igual. Cambia el orden al recorrerlos:
+
+    - `HashMap`: ninguno en particular.
+    - `TreeMap`: por clave, de menor a mayor o en orden alfabético.
+    - `LinkedHashMap`: el orden en que agregaste las claves.
+- question: ¿Uso un mapa o una lista?
+  also:
+    - cuándo conviene un HashMap
+    - buscar rápido por código
+    - mapa de objetos
+  lesson: mapas#mapas-de-objetos
+  answer: |
+    Si buscas por algo único, como un código o un nombre, un mapa: llega directo, sin revisar uno por uno. Si solo te importa el orden, o puede haber repetidos, una lista.
+
+    Un `HashMap<String, Producto>` guarda cada producto bajo su código.
+- question: ¿Qué es un conjunto?
+  also:
+    - qué es un HashSet
+    - qué es un TreeSet
+    - guardar elementos sin repetidos
+    - quitar los repetidos de una lista
+  lesson: conjuntos-pilas-y-colas#conjuntos
+  answer: |
+    Una colección que no guarda repetidos. Si agregas algo que ya está, no pasa nada, y `add` entrega `false`.
+
+    `TreeSet` los mantiene ordenados, `LinkedHashSet` en el orden en que llegaron y `HashSet` en ninguno en particular. No tienen posiciones: se recorren con un for-each.
+- question: ¿Cómo saco lo que tienen en común dos conjuntos?
+  also:
+    - unión e intersección
+    - para qué sirve retainAll
+    - lo que está en uno y no en el otro
+  lesson: conjuntos-pilas-y-colas#conjuntos
+  answer: |
+    Sobre una copia, porque estas operaciones cambian el conjunto que las llama:
+
+    ```java
+    TreeSet<Integer> comunes = new TreeSet<>(a);
+    comunes.retainAll(b);
+    ```
+
+    `addAll` hace la unión y `removeAll` quita los que están en el otro.
+- question: ¿Cómo guardo varios valores para una misma clave?
+  also:
+    - un mapa de listas
+    - HashMap con un ArrayList adentro
+    - agrupar elementos por categoría
+  lesson: conjuntos-pilas-y-colas#colecciones-dentro-de-colecciones
+  answer: |
+    Usa una lista como valor, y créala la primera vez que aparece la clave:
+
+    ```java
+    if (!ramos.containsKey(ramo)) {
+        ramos.put(ramo, new ArrayList<>());
+    }
+    ramos.get(ramo).add(alumno);
+    ```
+- question: ¿Qué es una cola?
+  also:
+    - diferencia entre pila y cola
+    - qué es un ArrayDeque
+    - offer y poll
+    - lo primero que llega es lo primero que sale
+  lesson: conjuntos-pilas-y-colas#pilas-y-colas
+  answer: |
+    Una fila: sale primero el que llegó primero. En una pila sale primero el último.
+
+    `ArrayDeque` sirve para las dos. Como cola se usa con `offer` y `poll`, y como pila con `push` y `pop`. `peek` mira el que sigue sin sacarlo.
+- question: ¿Qué es un iterador?
+  also:
+    - para qué sirve Iterator
+    - hasNext y next en una lista
+    - quitar elementos con it.remove
+  lesson: iterator-y-hashtable#un-objeto-que-recorre
+  answer: |
+    Un objeto que recuerda por dónde va en una colección. `hasNext()` dice si queda algo y `next()` lo entrega y avanza.
+
+    Sirve para quitar mientras recorres:
+
+    ```java
+    Iterator<Integer> it = notas.iterator();
+    while (it.hasNext()) {
+        if (it.next() < 40) {
+            it.remove();
+        }
+    }
+    ```
+- question: ¿Qué es una Hashtable?
+  also:
+    - diferencia entre HashMap y Hashtable
+    - qué es un Enumeration
+    - hasMoreElements y nextElement
+  lesson: iterator-y-hashtable#hashtable
+  answer: |
+    Es la versión antigua de `HashMap`. Tiene los mismos `put`, `get` y `remove`, pero no acepta `null` y está sincronizada, lo que la hace algo más lenta.
+
+    Se puede recorrer con un `Enumeration`: `hasMoreElements()` y `nextElement()` son como `hasNext()` y `next()`.

@@ -82,3 +82,12 @@ public class Main {
 
 <!-- explicacion -->
 El `boolean valida` guarda el resultado de la comparación para no repetirla en el `if` y en el `while`. En Java una condición siempre es un `boolean`: no hay números que hagan de verdadero o falso, como en C. `respuesta` se declara antes del `do` porque una variable declarada dentro de las llaves deja de existir al cerrarlas, y la condición del `while` y el `if` final la necesitan.
+
+<!-- pasos -->
+1. Lee una respuesta dentro de un ciclo que dé al menos una vuelta.
+2. Revisa si es una de las dos aceptadas, sin importar las mayúsculas.
+3. Si no lo es, muestra el aviso y vuelve a leer.
+4. Al salir del ciclo, muestra el mensaje que corresponde a la respuesta.
+
+<!-- ojo -->
+La respuesta se usa también después del ciclo, así que se declara antes.

@@ -307,3 +307,13 @@ public class Main {
 
 <!-- explicacion -->
 Los tres rombos rellenos se convierten en tres atributos que `Submarino` crea él mismo. Los dos roles, `proa` y `popa`, son dos objetos distintos de la misma clase, y `pasar` recibe cuál es cuál para no escribir el movimiento dos veces. Como nadie recibe los tanques, la regla de que inclinar no pierde agua no se puede romper desde afuera.
+
+<!-- pasos -->
+1. El tanque mueve lo que puede: al llenar, hasta que no quepa más, y al vaciar, hasta que se acabe. Siempre responde cuánto movió.
+2. El motor gasta solo si alcanza, y responde si pudo.
+3. El submarino crea sus dos tanques y su motor. Al bajar, reparte los litros entre los dos.
+4. Al inclinar, saca del tanque de origen, echa en el otro y devuelve lo que no cupo.
+5. Al avanzar, cada minuto cuesta uno, o tres si hay agua en algún tanque.
+
+<!-- ojo -->
+Si los litros son impares, la proa recibe menos. Y si son negativos al inclinar, el agua va hacia el otro lado.

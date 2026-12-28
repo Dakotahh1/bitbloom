@@ -96,3 +96,24 @@ public class Main {
 
 <!-- explicacion -->
 `apellido.substring(0, 7)` funciona con `Fuenzalida`, pero con `Paz` detiene el programa con un `StringIndexOutOfBoundsException`, porque la posición 7 no existe. `Math.min` elige el menor entre 7 y el largo real, así que el mismo código sirve para los dos casos sin necesidad de un `if`. Cada método entrega un texto nuevo, así que puedes encadenarlos: `nombre.substring(1).toLowerCase()` primero corta y después pasa a minúsculas lo que cortó.
+
+<!-- pasos -->
+1. Lee el nombre y el apellido.
+2. Escribe bien cada uno: la primera letra en mayúscula y el resto en minúsculas.
+3. Calcula cuántas letras del apellido vas a usar: el menor entre 7 y su largo.
+4. Arma el usuario con la inicial del nombre y esas letras, todo en minúsculas.
+5. Muestra las tres líneas. El correo es el usuario seguido del dominio.
+
+<!-- ojo -->
+Si el apellido tiene menos de 7 letras, pedirle 7 detiene el programa.
+
+<!-- pregunta -->
+```quiz
+question: ¿Qué usuario le toca a Pedro Soto?
+options:
+  - pesoto
+  - psoto
+  - psotoxx
+answer: 1
+explain: Es la inicial del nombre y el apellido entero, porque tiene menos de 7 letras.
+```

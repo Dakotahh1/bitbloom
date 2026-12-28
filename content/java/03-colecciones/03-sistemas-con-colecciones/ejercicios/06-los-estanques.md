@@ -498,3 +498,25 @@ public class Main {
 
 <!-- explicacion -->
 `trasladar` busca los dos estanques antes de tocar nada. Si sacara el pez y después descubriera que el destino no existe, el pez ya no estaría en ninguna parte. También importa que las dos búsquedas terminen antes de seguir: las dos usan el mismo `Riel`, que tiene un solo elemento actual, y una dentro del recorrido de la otra lo dejaría en cualquier lugar. La `Bolsa` de `conEspecie` guarda los mismos objetos `Estanque` del acuario, no copias, pero quien la recibe no puede cambiar qué estanques tiene el acuario.
+
+<!-- pasos -->
+1. El estanque sabe agregar un pez, sacarlo, decir si lo tiene y si tiene una especie.
+2. Su estado compara los litros con lo que necesitan todos sus peces juntos.
+3. En el acuario, escribe dos búsquedas: un estanque por su código, y el estanque donde está un pez.
+4. Agregar y trasladar las usan, y revisan todo antes de cambiar algo.
+5. El resumen les pregunta su estado a los estanques y cuenta las respuestas en un arreglo de tres.
+6. Para una especie, junta en una bolsa nueva los estanques que la tienen.
+
+<!-- ojo -->
+El nombre de un pez no se puede repetir en todo el acuario, no solo en su estanque.
+
+<!-- pregunta -->
+```quiz
+question: E1 tiene 100 litros y dos peces que necesitan 40 y 60. ¿Qué devuelve estado?
+options:
+  - "1"
+  - "0"
+  - "-1"
+answer: 1
+explain: Entre los dos necesitan 100, que es justo lo que hay.
+```

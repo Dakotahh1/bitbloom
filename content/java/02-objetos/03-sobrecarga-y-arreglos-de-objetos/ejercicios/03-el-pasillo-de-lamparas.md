@@ -104,3 +104,23 @@ public class Main {
 
 <!-- explicacion -->
 Si te faltara el primer ciclo, `pasillo[k - 1].alternar()` se detendría con un `NullPointerException`, porque el arreglo recién creado está lleno de `null`. Los atributos `boolean` parten en `false`, así que las lámparas nacen apagadas sin escribir un constructor. ¿Por qué quedan encendidas la 1, la 4, la 9, la 16? A la lámpara `k` la tocan sus divisores, que vienen en parejas, como 2 y 6 para el 12. Solo en los cuadrados perfectos sobra uno sin pareja y el total de toques es impar.
+
+<!-- pasos -->
+1. Crea el arreglo y después una lámpara en cada posición.
+2. Por cada persona, recorre las lámparas partiendo en su número y avanzando de a esa misma cantidad.
+3. Pídele a cada una de esas lámparas que cambie de estado.
+4. Al final recorre el pasillo, muestra cada lámpara y cuenta las encendidas.
+
+<!-- ojo -->
+Las lámparas se numeran desde 1 y las posiciones del arreglo desde 0.
+
+<!-- pregunta -->
+```quiz
+question: Con 4 personas, ¿cuántas tocan el interruptor de la lámpara 4?
+options:
+  - "4"
+  - "3"
+  - "1"
+answer: 1
+explain: La tocan la 1, la 2 y la 4. Con tres toques queda encendida.
+```

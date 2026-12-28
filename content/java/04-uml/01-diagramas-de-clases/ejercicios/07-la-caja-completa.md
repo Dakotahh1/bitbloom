@@ -312,3 +312,24 @@ public class Main {
 
 <!-- explicacion -->
 El ancho depende de todas las líneas, así que no se puede dibujar mientras se lee: primero se guarda todo y después se dibuja. `Caja` usa a `Traductor` sin guardarlo en un atributo, y por eso el diagrama las une con una flecha punteada. `(ancho - nombre.length()) / 2` es una división entera, que descarta la mitad que sobra, y `fila` completa lo que falte a la derecha.
+
+<!-- pasos -->
+1. Al agregar, traduce la declaración. Si trae paréntesis va con las operaciones, y si no, con los atributos.
+2. El ancho es el de la línea más larga, contando también el nombre.
+3. Escribe un método que repita un signo y otro que arme una fila, rellenando con espacios.
+4. Para centrar el nombre, reparte los espacios que sobran: la mitad va adelante.
+5. Arma la caja en orden: borde, nombre, borde, atributos, borde, operaciones y borde.
+
+<!-- ojo -->
+El nombre de la clase puede ser más largo que todos sus miembros.
+
+<!-- pregunta -->
+```quiz
+question: La línea más larga tiene 14 letras. ¿Cuántos guiones lleva el borde, sin contar los signos más?
+options:
+  - "14"
+  - "16"
+  - "18"
+answer: 1
+explain: Hay un espacio a cada lado del texto.
+```

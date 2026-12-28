@@ -218,3 +218,24 @@ public class Main {
 
 <!-- explicacion -->
 `unir` es una sola asignación. Después de ella hay dos posiciones que apuntan al mismo semáforo, y `avanzar` cambia ese objeto, así que el cambio se ve desde los dos cruces sin copiar nada. El semáforo que tenía antes el cruce `b` queda sin uso, a menos que otro cruce también lo tenga; por eso en `unir 5 2`, con el 2 ya conectado al 1 y al 3, esos dos siguen juntos. Casi siempre los objetos se comparan con un método, pero aquí la pregunta es si son el mismo objeto, y para eso existe `==`.
+
+<!-- pasos -->
+1. El semáforo guarda en qué color va y sabe pasar al siguiente. Después del rojo vuelve al verde.
+2. La avenida crea un semáforo propio para cada cruce.
+3. Unir es hacer que un cruce apunte al mismo objeto que el otro.
+4. Para contar, mira si cada cruce usa un objeto que ya apareció en un cruce anterior.
+5. Para ver, recorre los cruces y junta sus letras con un espacio.
+
+<!-- ojo -->
+Dos semáforos en verde no son el mismo semáforo.
+
+<!-- pregunta -->
+```quiz
+question: Hay 3 cruces. Llega unir 1 2 y después unir 3 1. ¿Cuántos semáforos distintos quedan en uso?
+options:
+  - "1"
+  - "2"
+  - "3"
+answer: 1
+explain: El cruce 1 pasa al semáforo del 3, pero el 2 se queda con el que compartían.
+```

@@ -134,6 +134,17 @@ public class Main {
 
 Si lo nuevo va al final, el ciclo termina con `lugar` en `largo() + 1`, y `ponerEn` lo agrega ahí. No hace falta un caso aparte para la lista vacía ni para el último.
 
+```pip
+idea: Para insertar en orden, avanza mientras los que hay vayan antes que el nuevo. Donde te detienes, va.
+question: La mesa tiene 12, 33 y 85. ¿En qué lugar, contando desde 1, queda el 40?
+options:
+  - En el 2
+  - En el 3
+  - En el 4
+answer: 1
+explain: Pasa el 12 y el 33, y se detiene en el 85, que estaba en el lugar 3.
+```
+
 ## Una colección por cada clave
 
 `Fichero` es un mapa: guarda cada objeto con una clave de texto. Y ese objeto puede ser otra colección.
@@ -193,6 +204,10 @@ public class Main {
 ```
 
 Después de archivar la bolsa no hay que volver a guardarla: el fichero tiene una referencia, y `riegos.meter(litros)` cambia la misma bolsa que está adentro.
+
+```pip
+idea: La primera vez que aparece una clave, crea su colección y archívala. Después solo búscala y agrega.
+```
 
 Como un `Fichero` ya encuentra por clave, no se recorre para buscar. Se recorre, con `todos()`, solo cuando la pregunta es sobre algo que no es la clave.
 

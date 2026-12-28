@@ -204,3 +204,24 @@ public class Main {
 
 <!-- explicacion -->
 Todo el criterio de orden vive en `vaAntesQue`, que revisa una regla a la vez y solo pasa a la siguiente si hay empate. Con eso, el ordenamiento es el mismo de siempre: no sabe nada de puntos ni de goles, solo pregunta quién va antes. En el tema de ordenar y buscar vas a ver que Java tiene una forma estándar de escribir esa comparación, `Comparable`, y un `sort` que la usa.
+
+<!-- pasos -->
+1. El equipo guarda sus partidos y sus goles, y calcula sus puntos y su diferencia.
+2. Al registrar un partido, suma los goles y decide si lo ganó, lo empató o lo perdió.
+3. Cada partido se registra en los dos equipos. Para la visita, los goles van al revés.
+4. Un método responde si un equipo va antes que otro, comparando un criterio a la vez.
+5. Ordena el arreglo con ese método y muestra la tabla.
+
+<!-- ojo -->
+Se pasa al criterio siguiente solo cuando el anterior empata.
+
+<!-- pregunta -->
+```quiz
+question: Dos equipos tienen 4 puntos. Uno hizo 5 goles y recibió 4. El otro hizo 3 y recibió 1. ¿Cuál va primero?
+options:
+  - El que hizo 5
+  - El que hizo 3
+  - El primero por nombre
+answer: 1
+explain: Su diferencia es 2, contra 1. Los goles a favor se miran solo si la diferencia también empata.
+```

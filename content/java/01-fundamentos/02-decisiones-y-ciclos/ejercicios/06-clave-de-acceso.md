@@ -76,3 +76,11 @@ public class Main {
 
 <!-- explicacion -->
 `equals` distingue mayúsculas, así que `PIP2026` no sirve, y tampoco `pip 2026`, que tiene un espacio. El `break` detiene el ciclo apenas se acierta: si la entrada tuviera más líneas, no se leerían. El `boolean` recuerda qué pasó dentro del ciclo para decidir después.
+
+<!-- pasos -->
+1. Repite hasta tres veces: lee un intento y compáralo con la clave.
+2. Si coincide, muestra el número del intento, anota que acertó y sal del ciclo.
+3. Al terminar, si nunca acertó, muestra que la cuenta quedó bloqueada.
+
+<!-- ojo -->
+Cuando aciertan no se lee ningún intento más.

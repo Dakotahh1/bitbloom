@@ -126,3 +126,23 @@ public class Main {
 
 <!-- explicacion -->
 El compilador elige el método según cuántos argumentos le pasas, así que las tres llamadas a `area` del `main` van a métodos distintos. En C tendrías que inventar tres nombres, como `area_circulo`, y en Python la última definición reemplazaría a las anteriores. Hay otro detalle propio de Java: los argumentos se evalúan siempre de izquierda a derecha, así que en `area(sc.nextDouble(), sc.nextDouble())` el primer número leído es la base. En C ese orden no está garantizado.
+
+<!-- pasos -->
+1. Escribe tres métodos con el mismo nombre. Se distinguen por cuántos datos reciben.
+2. El de un dato usa la constante pi y el radio al cuadrado.
+3. El de dos multiplica la base por la altura.
+4. El de tres suma las bases, multiplica por la altura y divide por 2.
+
+<!-- ojo -->
+Los tres reciben y entregan números con decimales.
+
+<!-- pregunta -->
+```quiz
+question: ¿Cómo sabe Java cuál de los tres métodos area usar?
+options:
+  - Por el orden en que están escritos
+  - Por los datos que le pasas
+  - Por el nombre de la figura
+answer: 1
+explain: Se llaman igual, pero cada uno recibe una cantidad distinta de datos.
+```

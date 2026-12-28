@@ -189,3 +189,13 @@ public class Main {
 
 <!-- explicacion -->
 El constructor hace todo el trabajo de entender el texto y `toString` solo arma la respuesta. Al sacar `static` de la línea antes de separarla, quedan tres palabras en un método y dos en un constructor, y con eso se distinguen. Revisar `isEmpty()` antes de `split` es necesario: separar un texto vacío entrega un arreglo con un elemento vacío, no un arreglo sin elementos, y `par[1]` se saldría del arreglo.
+
+<!-- pasos -->
+1. Separa la línea en dos: lo que va antes del paréntesis y lo que va adentro.
+2. En la primera parte, anota si es static y saca esa palabra.
+3. De las que quedan, la primera es la visibilidad y la última, el nombre. Si hay otra en medio, es el tipo.
+4. Si adentro hay algo, córtalo en parámetros y da vuelta cada uno.
+5. Al mostrar, escribe el tipo solo si el método devuelve algo.
+
+<!-- ojo -->
+Un constructor no trae tipo, y hay métodos sin nada entre los paréntesis.

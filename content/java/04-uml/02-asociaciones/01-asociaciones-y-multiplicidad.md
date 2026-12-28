@@ -36,6 +36,17 @@ Párate en **un** objeto de una clase y mira el número del otro extremo:
 
 El error clásico es ponerla al revés. El `0..*` va al lado de `Barco`, porque lo que se cuenta son barcos.
 
+```pip
+idea: "Párate en un solo objeto y mira el número del otro extremo: eso es cuántos puede tener."
+question: Taller "1" -- "0..*" Bicicleta. ¿Cuántos talleres tiene una bicicleta?
+options:
+  - Uno
+  - Ninguno o varios
+  - No se puede saber
+answer: 0
+explain: Parado en la bicicleta, se mira el número que está junto a Taller.
+```
+
 Cada multiplicidad se programa de una forma distinta en la clase del **otro** extremo:
 
 | Multiplicidad | Significa | En Java |
@@ -121,6 +132,17 @@ Gaviota, de Ancud
 ```
 
 Como la base es exactamente una, llega en el constructor y no hay forma de crear un barco sin puerto. `this` es el propio barco, que se entrega para que el puerto lo anote. Si `cambiarBase` olvidara despedirse, la Gaviota estaría en dos flotas a la vez y el diagrama dejaría de ser cierto.
+
+```pip
+idea: Si los dos lados se conocen, un solo método debe cambiar las dos puntas. Si no, cada clase cuenta una historia distinta.
+question: ¿Quién agrega un barco nuevo a la flota de su puerto?
+options:
+  - Main, después de crearlo
+  - El constructor de Barco
+  - El constructor de Puerto
+answer: 1
+explain: Al construirse, el barco se entrega a su puerto con this.
+```
 
 ## Navegabilidad
 

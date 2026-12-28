@@ -87,6 +87,17 @@ public class Main {
 
 En la segunda línea se convierte solo `puntos`, y `partidos` se promueve para poder dividir. En la tercera, los paréntesis hacen primero la división entera, y cuando llega la conversión ya se perdió la mitad.
 
+```pip
+idea: "Importa dónde va el casting: `(double) a / b` convierte antes de dividir. `(double) (a / b)` llega tarde."
+question: ¿Cuánto da (double) (7 / 2)?
+options:
+  - "3.0"
+  - "3.5"
+  - "4.0"
+answer: 0
+explain: El paréntesis hace primero la división entera, que da 3. Después lo convierte.
+```
+
 ## Dos errores de compilación típicos
 
 Los cálculos con `byte` y `short` se hacen como `int`. Por eso esto no compila, aunque 30 quepa de sobra:
@@ -131,6 +142,17 @@ true
 ```
 
 Por eso dos `double` no se comparan con `==`. Se pregunta si la distancia entre ellos es más chica que una tolerancia que tú eliges. Y si trabajas con plata, usa enteros: en pesos chilenos no hay decimales que perder.
+
+```pip
+idea: No compares decimales con `==`. Pregunta si la distancia entre los dos es muy chica.
+question: ¿Qué revisa Math.abs(a - b) < 0.001?
+options:
+  - Que a sea menor que b
+  - Que estén a menos de una milésima
+  - Que sean idénticos
+answer: 1
+explain: Math.abs quita el signo, así que da lo mismo cuál sea el mayor.
+```
 
 ```quiz
 question: ¿Cuál de estas líneas compila?

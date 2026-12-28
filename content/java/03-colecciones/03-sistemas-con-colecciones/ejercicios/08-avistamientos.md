@@ -456,3 +456,24 @@ public class Main {
 
 <!-- explicacion -->
 Las tres clases se reparten el problema: `Avistamiento` sabe si es el de cierta especie y fecha, `Sendero` maneja su lista y `Reserva` junta las respuestas. En `masVisto`, partir con `maximo = 0` y comparar con `>` resuelve dos cosas a la vez: si nadie ha visto la especie, `mejor` se queda en `null`, y en un empate gana el primero. En `contiene` no hace falta un cast, porque `equals` es de los pocos métodos que tiene `Object`, y al ejecutarse compara como texto.
+
+<!-- pasos -->
+1. El avistamiento guarda sus datos y puede responder si es de cierta especie y cierta fecha.
+2. En el sendero, agregar, quitar y contar son el mismo recorrido con distinta tarea.
+3. Las especies se juntan en una bolsa nueva, mirando antes que no estén.
+4. En la reserva, el fichero encuentra el sendero por su nombre, y registrar le pasa el trabajo.
+5. Para corregir y para el más visto, recorre todos los senderos y pregúntale a cada uno.
+
+<!-- ojo -->
+Contar suma las cantidades de aves, no los registros.
+
+<!-- pregunta -->
+```quiz
+question: Laguna tiene garza el día 2, con 3 aves. Llega garza el día 2, con 1 ave. ¿Qué pasa?
+options:
+  - Se suman y quedan 4
+  - No se anota
+  - Reemplaza a la primera
+answer: 1
+explain: La especie y la fecha juntas identifican el registro, y ese ya está.
+```

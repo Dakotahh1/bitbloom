@@ -203,3 +203,24 @@ public class Main {
 
 <!-- explicacion -->
 Los dos mapas responden dos preguntas distintas con rapidez: qué libros tiene un socio, y quién tiene un libro. El precio es mantenerlos de acuerdo, y para eso sirve la clase: como los mapas son privados, solo `prestar` y `devolver` los cambian, y los dos se actualizan siempre juntos. El `main` nunca puede dejar un libro anotado en un mapa y olvidado en el otro.
+
+<!-- pasos -->
+1. Son dos mapas: uno dice qué libros tiene cada socio y el otro, quién tiene cada libro.
+2. Al prestar, revisa primero el libro y después cuántos tiene el socio.
+3. Si se puede, anota el préstamo en los dos mapas.
+4. Al devolver, quita el libro de los dos. Si el socio queda sin libros, sácalo también.
+5. El reporte recorre los socios, que ya salen en orden alfabético.
+
+<!-- ojo -->
+Un socio que devolvió todo no puede aparecer en el reporte con una lista vacía.
+
+<!-- pregunta -->
+```quiz
+question: Ana tiene 3 libros y pide uno que tiene Luis. ¿Qué se muestra?
+options:
+  - Que Ana ya tiene 3 libros
+  - Que el libro lo tiene Luis
+  - Los dos mensajes
+answer: 1
+explain: El enunciado mira primero si el libro está prestado.
+```

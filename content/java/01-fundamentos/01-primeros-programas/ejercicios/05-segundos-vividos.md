@@ -65,3 +65,22 @@ public class Main {
 
 <!-- explicacion -->
 Los segundos de 70 años no caben en un `int`. Si escribes `int segundos = dias * 24 * 60 * 60;`, Java no avisa: el número da la vuelta y muestra `-2087447296`. Tampoco sirve `long segundos = dias * 24 * 60 * 60;`, porque la multiplicación se hace entre `int` y recién después se guarda en el `long`. Con `(long) dias` la primera multiplicación ya es entre `long`, y todas las que siguen también. Los días sí caben en un `int` hasta edades de millones de años.
+
+<!-- pasos -->
+1. Lee la edad y multiplícala por los días del año.
+2. De días pasa a segundos: horas del día, minutos de la hora y segundos del minuto.
+3. Haz esa cuenta con un tipo que aguante números más grandes que un entero normal.
+
+<!-- ojo -->
+El tipo grande tiene que estar desde la primera multiplicación, no solo al guardar el resultado.
+
+<!-- pregunta -->
+```quiz
+question: ¿Por qué los segundos se guardan en un long?
+options:
+  - Porque tienen decimales
+  - Porque pueden pasar de 2.100 millones
+  - Porque así se muestran con puntos
+answer: 1
+explain: Un int llega hasta unos 2.100 millones. Con 70 años ya son más de 2.200 millones.
+```

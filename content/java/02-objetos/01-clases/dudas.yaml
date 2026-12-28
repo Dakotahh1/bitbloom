@@ -1,0 +1,234 @@
+- question: ¿Qué es una clase?
+  also:
+    - para qué sirven las clases
+    - cómo creo una clase
+    - diferencia entre struct y clase
+  lesson: de-struct-a-clase
+  answer: |
+    Es un molde que junta los datos de algo, sus **atributos**, con lo que se puede hacer con él, sus **métodos**. En C, un `struct` guarda solo los datos.
+
+    ```java
+    class Rectangulo {
+        double ancho;
+        double alto;
+
+        double area() {
+            return ancho * alto;
+        }
+    }
+    ```
+- question: ¿Qué es un objeto?
+  also:
+    - qué es una instancia
+    - diferencia entre clase y objeto
+    - crear un objeto
+    - qué hace new
+  lesson: de-struct-a-clase#clase-y-objeto
+  answer: |
+    Es algo concreto hecho con el molde de una clase. Se crea con `new`, y cada uno guarda sus propios datos:
+
+    ```java
+    Rectangulo r = new Rectangulo();
+    r.ancho = 3;
+    ```
+
+    La clase es una sola y los objetos son todos los que quieras. **Instancia** es otra palabra para objeto.
+- question: ¿Qué es un atributo?
+  also:
+    - los datos de una clase
+    - variables dentro de la clase
+    - qué valor tiene un atributo al comienzo
+    - diferencia entre atributo y variable
+  lesson: de-struct-a-clase#metodos-que-cambian-el-objeto
+  answer: |
+    Es una variable que pertenece al objeto. Se declara dentro de la clase, fuera de los métodos, y dura lo que dura el objeto.
+
+    Si no le das un valor parte en `0`, `false` o `null`. Una variable declarada dentro de un método no tiene valor inicial.
+- question: ¿Cómo le pido algo a un objeto?
+  also:
+    - qué significa el punto en r.area()
+    - llamar al método de un objeto
+    - cómo uso los métodos de mi clase
+  lesson: de-struct-a-clase#clase-y-objeto
+  answer: |
+    Con un punto después de la variable: `r.area()` le pide a `r` que calcule su área, y `r.ancho` es su ancho.
+
+    El método trabaja con los datos del objeto que está antes del punto. Por eso `area` no necesita recibir el ancho ni el alto.
+- question: ¿Dónde escribo mis clases?
+  also:
+    - varias clases en un mismo archivo
+    - class X is public, should be declared in a file named
+    - la clase no puede ser public aquí
+  lesson: de-struct-a-clase#clase-y-objeto
+  answer: |
+    Aquí, en el mismo `Main.java`, antes o después de `Main`, pero nunca dentro de `main`. Solo `Main` lleva `public`: si le pones `public` a otra, no compila.
+
+    En un proyecto más grande va una clase por archivo, con su mismo nombre.
+- question: ¿Qué es un constructor?
+  also:
+    - para qué sirve un constructor
+    - darle los datos al objeto al crearlo
+    - método con el mismo nombre de la clase
+  lesson: constructores
+  answer: |
+    Es lo que se ejecuta al hacer `new`, y recibe los datos con los que parte el objeto:
+
+    ```java
+    Punto(int x, int y) {
+        this.x = x;
+        this.y = y;
+    }
+    ```
+
+    Se llama igual que la clase y no lleva tipo de retorno, ni siquiera `void`.
+- question: ¿Qué significa this?
+  also:
+    - para qué sirve this
+    - this.nombre = nombre
+    - el parámetro se llama igual que el atributo
+  lesson: constructores#this
+  answer: |
+    Es el objeto con el que se está trabajando. `this.nombre` es su atributo, y `nombre` solo es el parámetro que llegó.
+
+    Se necesita cuando los dos se llaman igual. Si lo olvidas, `nombre = nombre;` compila, pero el atributo queda en `null`.
+- question: ¿Por qué mi constructor no guarda los datos?
+  also:
+    - los atributos quedan en 0 o en null
+    - le puse void al constructor
+    - invalid method declaration; return type required
+    - falta el tipo de retorno del método
+  lesson: constructores
+  answer: |
+    Revisa dos cosas:
+
+    - Que use `this`. `edad = edad;` guarda el parámetro en sí mismo.
+    - Que no diga `void`. Con `void` es un método cualquiera, y `new` no lo llama.
+
+    Si Java dice que falta el tipo de retorno, el constructor no se llama igual que la clase. Fíjate en las mayúsculas.
+- question: ¿Por qué no puedo hacer new sin parámetros?
+  also:
+    - los argumentos no calzan con el constructor
+    - constructor cannot be applied to given types
+    - qué es el constructor vacío
+  lesson: constructores#el-constructor-vacio
+  answer: |
+    Porque la clase ya tiene un constructor que pide datos. Java solo regala uno vacío cuando no escribiste ninguno.
+
+    Pasa los datos que pide, en su orden, o escribe también un constructor sin parámetros.
+- question: ¿Puedo tener varios constructores?
+  also:
+    - qué hace this con paréntesis
+    - llamar a un constructor desde otro
+    - sobrecargar el constructor
+  lesson: constructores#varios-constructores
+  answer: |
+    Sí, si reciben datos distintos. Conviene que uno haga el trabajo y que los demás lo llamen:
+
+    ```java
+    Producto(String nombre, int precio) {
+        this(nombre, precio, 0);
+    }
+    ```
+
+    `this(...)` tiene que ser la primera línea.
+- question: ¿Qué es una referencia?
+  also:
+    - qué guarda una variable de tipo objeto
+    - copiar un objeto en otra variable
+    - cambio un objeto y cambia el otro
+  lesson: referencias#dos-variables-un-objeto
+  answer: |
+    Es una flecha hacia un objeto. Una variable de tipo objeto guarda esa flecha, no el objeto.
+
+    Por eso `Punto b = a;` no hace una copia: los dos nombres llegan al mismo punto, y lo que cambias por uno se ve por el otro. Para tener otro hay que crearlo con `new`.
+- question: ¿Cómo comparo dos objetos?
+  also:
+    - dos objetos iguales me dan false
+    - comparar objetos con ==
+    - saber si dos puntos son iguales
+  lesson: referencias#dos-variables-un-objeto
+  answer: |
+    `==` solo dice si son **el mismo** objeto. Para saber si tienen los mismos datos, compáralos en un método:
+
+    ```java
+    boolean igualA(Punto otro) {
+        return x == otro.x && y == otro.y;
+    }
+    ```
+- question: ¿Por qué el método cambió mi objeto?
+  also:
+    - pasar un objeto a un método
+    - el objeto cambia dentro del método y también afuera
+    - objetos como parámetros
+  lesson: referencias#objetos-como-parametros
+  answer: |
+    Porque el método recibe una copia de la flecha, y esa flecha llega a tu mismo objeto. Si le cambia un atributo, el cambio se ve afuera.
+
+    Lo que no puede hacer es que tu variable apunte a otro objeto.
+- question: ¿Qué es null?
+  also:
+    - una variable sin objeto
+    - para qué sirve null
+    - cómo pregunto si es null
+  lesson: referencias#null
+  answer: |
+    Es una flecha que no apunta a nada. Así parten los atributos de tipo objeto, como un `String`, y las posiciones de un arreglo de objetos.
+
+    Antes de usar algo que podría estar vacío, pregunta con `==`:
+
+    ```java
+    if (p != null) {
+        System.out.println(p.x);
+    }
+    ```
+- question: ¿Qué significa NullPointerException?
+  also:
+    - because "p" is null
+    - cannot invoke because is null
+    - el programa se detiene al usar un objeto
+  lesson: referencias#null
+  answer: |
+    Le pediste algo a una variable que no tiene ningún objeto. El mensaje dice cuál: `because "p" is null`.
+
+    Suele faltar un `new`, o un método que busca no encontró nada y devolvió `null`. Mira la línea que indica el error y revisa quién debía llenar esa variable.
+- question: ¿Cómo hago un arreglo de objetos?
+  also:
+    - arreglo de productos
+    - guardar varios objetos
+    - las posiciones del arreglo están en null
+  lesson: referencias#null
+  answer: |
+    Primero creas el arreglo y después cada objeto:
+
+    ```java
+    Punto[] ruta = new Punto[3];
+    ruta[0] = new Punto(0, 0);
+    ```
+
+    `new Punto[3]` no crea ningún punto: son tres espacios en `null`.
+- question: ¿Un método puede devolver un objeto?
+  also:
+    - devolver dos valores a la vez
+    - entregar un objeto nuevo desde un método
+    - qué devuelve un método que busca y no encuentra
+  lesson: referencias#null
+  answer: |
+    Sí, con el nombre de la clase como tipo de retorno:
+
+    ```java
+    static Punto origen() {
+        return new Punto(0, 0);
+    }
+    ```
+
+    Sirve para entregar varios datos juntos. Si el método busca algo y no lo encuentra, suele devolver `null`.
+- question: ¿Hay que liberar la memoria en Java?
+  also:
+    - free en java
+    - qué es el recolector de basura
+    - cómo borro un objeto
+  lesson: referencias#nadie-libera-la-memoria
+  answer: |
+    No. Cuando ninguna variable apunta a un objeto, el **recolector de basura** lo borra solo. Por eso no existe `free`.
+
+    Si ya no necesitas un objeto, basta con que nada lo apunte.

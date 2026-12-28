@@ -289,3 +289,13 @@ public class Main {
 
 <!-- explicacion -->
 Los dos roles de la asociación, `anterior` y `siguiente`, son dos atributos de tipo `Estacion` dentro de `Estacion`. Un `private` protege de las otras clases, no de otros objetos de la misma: por eso `nueva.anterior = this` compila. Cada punta tiene un `null`, y es lo que obliga a preguntar antes de tocar a una vecina.
+
+<!-- pasos -->
+1. Cada estación guarda su nombre, su anterior y su siguiente.
+2. Al abrir una después, la nueva queda entre esta y la que le seguía. Dibújalo: cambian cuatro uniones.
+3. Une primero la nueva con sus dos vecinas. Al final cambia la siguiente de esta.
+4. Al cerrar, une a la anterior con la siguiente, en los dos sentidos.
+5. Para contar tramos, avanza desde esta hasta encontrar la otra. Si no aparece, vuelve a partir y retrocede restando.
+
+<!-- ojo -->
+En las puntas falta una vecina. Revisa que no sea null antes de usarla.

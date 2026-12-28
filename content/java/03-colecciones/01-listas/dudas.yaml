@@ -1,0 +1,228 @@
+- question: ¿Qué es un ArrayList?
+  also:
+    - cómo creo una lista en java
+    - un arreglo que crece solo
+    - qué significa lo que va entre < y >
+    - guardar datos sin saber cuántos son
+  lesson: arraylist
+  answer: |
+    Es una lista que crece sola: no hay que decir cuántos caben. Entre `<` y `>` va lo que guarda.
+
+    ```java
+    import java.util.ArrayList;
+
+    ArrayList<String> ramos = new ArrayList<>();
+    ramos.add("Cálculo");
+    System.out.println(ramos.get(0));
+    ```
+
+    `size()` dice cuántos elementos tiene.
+- question: ¿Cómo agrego y quito elementos de una lista?
+  also:
+    - qué hacen add y remove
+    - agregar al principio de la lista
+    - eliminar un elemento de un ArrayList
+    - vaciar una lista
+  lesson: arraylist#lo-que-se-puede-hacer-con-una-lista
+  answer: |
+    - `lista.add(x)` agrega al final, y `lista.add(0, x)` al principio.
+    - `lista.remove(i)` quita el de la posición `i` y te lo entrega.
+    - `lista.remove(x)` quita la primera aparición de `x`.
+    - `lista.clear()` la vacía.
+- question: ¿Qué diferencia hay entre add y set?
+  also:
+    - reemplazar un elemento de la lista
+    - cambiar el valor de una posición de la lista
+    - qué hace set
+  lesson: arraylist#lo-que-se-puede-hacer-con-una-lista
+  answer: |
+    `add(i, x)` mete a `x` en la posición `i` y corre al resto: la lista crece. `set(i, x)` cambia al que estaba ahí por `x`, y la lista mide lo mismo.
+
+    `set` sirve solo en posiciones que ya existen.
+- question: ¿Cómo recorro un ArrayList?
+  also:
+    - for each con una lista
+    - usar size y get en un ciclo
+    - pasar por todos los elementos de la lista
+  lesson: arraylist#listas-de-numeros
+  answer: |
+    Si solo necesitas los valores, con un for-each:
+
+    ```java
+    for (String r : ramos) {
+        System.out.println(r);
+    }
+    ```
+
+    Si necesitas la posición, con un `for` desde 0 hasta antes de `ramos.size()`, usando `ramos.get(i)`.
+- question: ¿Por qué ArrayList<int> no compila?
+  also:
+    - lista de números enteros
+    - qué es Integer
+    - unexpected type, required reference
+    - diferencia entre int e Integer
+  lesson: arraylist#listas-de-numeros
+  answer: |
+    Una lista solo guarda objetos, y un `int` no lo es. Usa la clase que lo envuelve:
+
+    ```java
+    ArrayList<Integer> numeros = new ArrayList<>();
+    numeros.add(5);
+    ```
+
+    `Double` es para `double` y `Character` para `char`. Java convierte solo de uno a otro.
+- question: ¿Por qué remove quita el número equivocado?
+  also:
+    - quitar un número de una lista de enteros
+    - remove borra la posición y no el valor
+    - para qué sirve Integer.valueOf
+  lesson: arraylist#dos-trampas-con-integer
+  answer: |
+    Porque con un `int`, `remove` entiende que le das una **posición**. Para quitar el número, envuélvelo:
+
+    ```java
+    v.remove(Integer.valueOf(10));
+    ```
+- question: ¿Por qué dos números iguales de una lista dan false?
+  also:
+    - comparar Integer con ==
+    - comparar dos elementos de un ArrayList
+    - get(0) == get(1) falla
+  lesson: arraylist#dos-trampas-con-integer
+  answer: |
+    Porque en la lista hay objetos `Integer`, y `==` pregunta si son el mismo objeto. Entre -128 y 127 parece funcionar, y con 1000 falla.
+
+    Usa `a.get(0).equals(a.get(1))`, o guarda uno en un `int` antes de comparar.
+- question: ¿Uso un arreglo o un ArrayList?
+  also:
+    - diferencia entre arreglo y ArrayList
+    - cuándo conviene una lista
+    - length o size
+  lesson: arraylist#arreglo-o-lista
+  answer: |
+    Si la cantidad se conoce y no cambia, un arreglo: `v[i]` y `v.length`. Si los datos llegan y se van, un `ArrayList`: `lista.get(i)` y `lista.size()`.
+
+    Un arreglo guarda `int` directamente. Una lista necesita `Integer`.
+- question: ¿Qué significa IndexOutOfBoundsException en una lista?
+  also:
+    - pedir una posición que la lista no tiene
+    - get con un índice fuera de la lista
+    - set en una lista vacía
+  lesson: arraylist#lo-que-se-puede-hacer-con-una-lista
+  answer: |
+    Pediste una posición que la lista no tiene. Las que existen van de 0 a `size() - 1`, y una lista nueva no tiene ninguna.
+
+    Revisa que el ciclo llegue hasta `i < lista.size()`, y que no uses `set` en una lista vacía: para agregar está `add`.
+- question: ¿Cómo busco un objeto en una lista?
+  also:
+    - contains con mis objetos da false
+    - buscar un producto en un ArrayList
+    - encontrar por nombre en la lista
+  lesson: listas-de-objetos
+  answer: |
+    Recorre la lista y compara el dato que buscas:
+
+    ```java
+    for (Producto p : productos) {
+        if (p.getNombre().equals(nombre)) {
+            return p;
+        }
+    }
+    return null;
+    ```
+
+    Con tus clases, por ahora, `contains` solo encuentra el mismo objeto, no uno con los mismos datos.
+- question: ¿Qué significa ConcurrentModificationException?
+  also:
+    - quitar elementos mientras recorro la lista
+    - borrar dentro de un for each
+    - al eliminar se salta un elemento
+  lesson: listas-de-objetos#quitar-mientras-recorres
+  answer: |
+    Cambiaste la lista mientras la recorrías con un for-each. Para quitar, recorre con el índice y desde el final:
+
+    ```java
+    for (int i = notas.size() - 1; i >= 0; i--) {
+        if (notas.get(i) < 40) {
+            notas.remove(i);
+        }
+    }
+    ```
+- question: ¿Por qué se devuelve una copia de la lista?
+  also:
+    - copiar un ArrayList
+    - getter de una lista privada
+    - new ArrayList con otra lista entre paréntesis
+  lesson: listas-de-objetos#una-clase-con-una-lista-adentro
+  answer: |
+    Porque si entregas la tuya, quien la recibe puede agregar o quitar sin pasar por tus métodos, aunque sea `private`.
+
+    ```java
+    return new ArrayList<>(alumnos);
+    ```
+
+    Esto crea otra lista con los mismos objetos adentro.
+- question: ¿Qué es una pila?
+  also:
+    - qué es Stack
+    - push y pop
+    - lo último que entra es lo primero que sale
+    - diferencia entre pop y peek
+  lesson: vector-y-stack#stack
+  answer: |
+    Una lista en que solo se toca la cima: sale primero lo último que entró.
+
+    ```java
+    Stack<String> p = new Stack<>();
+    p.push("a");
+    p.push("b");
+    System.out.println(p.pop());
+    ```
+
+    Muestra `b`. `peek()` entrega la cima sin sacarla.
+- question: ¿Qué significa EmptyStackException?
+  also:
+    - pop con la pila vacía
+    - sacar de una pila sin elementos
+  lesson: vector-y-stack#stack
+  answer: |
+    Llamaste a `pop()` o a `peek()` con la pila vacía. Pregunta antes:
+
+    ```java
+    if (!p.isEmpty()) {
+        System.out.println(p.pop());
+    }
+    ```
+- question: ¿Qué es un Vector?
+  also:
+    - diferencia entre Vector y ArrayList
+    - qué es la capacidad
+    - addElement y elementAt
+  lesson: vector-y-stack#vector
+  answer: |
+    La lista antigua de Java. Hace lo mismo que `ArrayList`, con algunos nombres más largos, y es un poco más lenta porque sus métodos están sincronizados. Hoy se usa `ArrayList`.
+
+    Su **capacidad** es cuántos caben antes de crecer. No es lo mismo que cuántos hay.
+- question: ¿Por qué algunos escriben List en vez de ArrayList?
+  also:
+    - List<String> lista = new ArrayList<>()
+    - qué es List
+  lesson: arraylist#arreglo-o-lista
+  answer: |
+    `List` describe lo que puede hacer cualquier lista, y `ArrayList` es una de ellas. Declararla como `List` funciona igual y deja cambiar la clase más adelante.
+
+    El `new` sí necesita una clase concreta: `new ArrayList<>()`.
+- question: ¿Cómo muestro una lista separada por comas?
+  also:
+    - String.join
+    - unir los elementos de una lista en un texto
+    - mostrar la lista sin corchetes
+  lesson: arraylist#lo-que-se-puede-hacer-con-una-lista
+  answer: |
+    Si es de textos, con `String.join`:
+
+    ```java
+    System.out.println(String.join(", ", ramos));
+    ```
+
+    Si es de otra cosa, recórrela y arma el texto con un `StringBuilder`. `println(ramos)` la muestra con corchetes.

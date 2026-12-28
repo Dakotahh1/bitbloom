@@ -236,3 +236,13 @@ public class Main {
 
 <!-- explicacion -->
 `posicion` es privado porque es una ayuda interna que usan `inscribir` y `retirar`. Quitar por posición, con `remove(i)`, evita depender de cómo `Alumno` compara con `equals`. El curso vacío se revisa antes de calcular el promedio, porque dividir por cero con `double` no detiene el programa: da `NaN`, "no es un número".
+
+<!-- pasos -->
+1. El alumno guarda su nombre y su nota, y sabe mostrarse.
+2. En el curso, escribe un método que entregue la posición de un nombre, o -1 si no está.
+3. Al inscribir, úsalo: si ya está, responde que no. Si no está, agrégalo.
+4. Al retirar es al revés: si está, quítalo de esa posición.
+5. El promedio suma las notas y divide por cuántos alumnos hay.
+
+<!-- ojo -->
+Con el curso vacío no se calcula nada: cada orden tiene su mensaje.

@@ -121,3 +121,23 @@ public class Main {
 
 <!-- explicacion -->
 Tres veces 0.1 da 0.30000000000000004, así que con `suma == total` el primer ejemplo diría que sobran 0.000 kg. La tolerancia arregla eso, y además tiene sentido para el problema: la balanza no distingue menos de un gramo. Con `casiIguales` en un método aparte, el `if` se lee como la pregunta que quieres hacer, y la tolerancia queda escrita en un solo lugar.
+
+<!-- pasos -->
+1. Lee el total de la boleta y después suma las bolsas hasta que no queden líneas.
+2. En el método, calcula la distancia entre los dos números, sin signo, y pregunta si es menor que la tolerancia.
+3. Si la suma y el total son casi iguales, la boleta cuadra.
+4. Si no, mira cuál es mayor para saber si faltan o sobran, y muestra la diferencia.
+
+<!-- ojo -->
+La diferencia se muestra siempre positiva y con tres decimales.
+
+<!-- pregunta -->
+```quiz
+question: ¿Por qué no basta con comparar los dos pesos con ==?
+options:
+  - Porque == no sirve con double
+  - Porque los decimales se guardan con un error mínimo
+  - Porque los pesos son textos
+answer: 1
+explain: Sumar 0.1 tres veces no da exactamente 0.3. Por eso se acepta una distancia muy chica.
+```

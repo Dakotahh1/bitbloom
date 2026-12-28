@@ -117,3 +117,12 @@ public class Main {
 
 <!-- explicacion -->
 Guardar todas las notas en una lista por ramo permite agregarle a la clase lo que se necesite después, como la nota más alta o cuántas son rojas, sin cambiar el `main`. Dentro de `mostrar`, la llamada `promedio(ramo)` no lleva objeto delante: un método puede llamar a otro del mismo objeto directamente.
+
+<!-- pasos -->
+1. Cada ramo guarda una lista de notas. Si el ramo es nuevo, crea primero su lista vacía.
+2. Agrega la nota a la lista de ese ramo.
+3. El promedio suma las notas de la lista y divide por cuántas hay.
+4. Para mostrar, recorre los ramos, que ya salen en orden alfabético.
+
+<!-- ojo -->
+Fíjate en cómo se escribe la palabra nota cuando hay una sola.

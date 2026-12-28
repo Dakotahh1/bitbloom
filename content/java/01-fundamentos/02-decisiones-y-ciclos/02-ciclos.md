@@ -52,6 +52,17 @@ Para probarlo, escribe un número por línea y después presiona **Fin de datos*
 
 En muchos programas vas a encontrar la misma idea en una sola línea: `while ((linea = lector.readLine()) != null)`. Los paréntesis de adentro leen y guardan primero, y después se compara.
 
+```pip
+idea: "`readLine` entrega `null` cuando ya no quedan líneas. Esa es la señal para terminar el ciclo."
+question: El usuario presiona Enter sin escribir nada. ¿Qué entrega readLine?
+options:
+  - "null"
+  - Un texto vacío
+  - Un error
+answer: 1
+explain: Hubo una línea, aunque vacía. El null llega recién cuando no quedan más.
+```
+
 Con un `Scanner`, `sc.hasNextInt()` responde si lo que viene es un entero, sin leerlo. El ciclo se detiene cuando se acaban los datos y también cuando aparece algo que no es un número:
 
 ```java run
@@ -92,6 +103,10 @@ public class Main {
 ```
 
 `nota` se declara antes del ciclo porque la condición del `while` está fuera de las llaves, y una variable declarada dentro de un bloque solo existe dentro de él.
+
+```pip
+idea: Lo que declaras entre llaves existe solo ahí. Si lo necesitas después del ciclo, decláralo antes.
+```
 
 ## Un menú
 

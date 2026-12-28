@@ -167,3 +167,12 @@ public class Main {
 
 <!-- explicacion -->
 Parece que `sumar` se llamara a sí mismo, pero cada llamada va a otro método: el compilador mira los argumentos y elige la versión que calza. El texto se convierte en minutos y segundos, eso en segundos, y solo el primer método toca el atributo. La orden `doble` pasa el mismo temporizador como argumento, `t.sumar(t)`. Funciona porque `otro.segundos` se lee antes de empezar a sumar.
+
+<!-- pasos -->
+1. El que recibe segundos los suma a los que ya hay.
+2. El de minutos y segundos pasa todo a segundos y llama al primero.
+3. El del texto lo corta en los dos puntos, convierte cada parte y llama al segundo.
+4. El que recibe otro temporizador suma los segundos que le quedan a ese.
+
+<!-- ojo -->
+Ninguno de los cuatro muestra nada: de eso se encarga el main.

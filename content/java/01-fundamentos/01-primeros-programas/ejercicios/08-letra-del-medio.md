@@ -73,3 +73,23 @@ public class Main {
 
 <!-- explicacion -->
 Con 4 letras, `(4 - 1) / 2` es 1 y `4 / 2 + 1` es 3: el centro va de la posición 1 a la 2. Con 5 letras, `(5 - 1) / 2` y `5 / 2` valen 2, así que `substring(2, 3)` entrega una sola letra. La división entera descarta los decimales justo de la forma que hace falta. Funciona incluso con una palabra de una letra: `substring(0, 1)`.
+
+<!-- pasos -->
+1. Lee la palabra y obtén su largo.
+2. El centro empieza en el largo menos uno, dividido por 2.
+3. El centro termina en el largo dividido por 2.
+4. Muestra el pedazo entre esas dos posiciones, con la última incluida.
+
+<!-- ojo -->
+Al sacar un pedazo, la posición final no se incluye: hay que pedir una más.
+
+<!-- pregunta -->
+```quiz
+question: En una palabra de 6 letras, ¿en qué posiciones están las dos del medio, contando desde 0?
+options:
+  - "2 y 3"
+  - "3 y 4"
+  - "1 y 2"
+answer: 0
+explain: "Las posiciones van de 0 a 5: quedan dos letras antes y dos después."
+```

@@ -35,6 +35,17 @@ La primera línea de un método dice todo lo que necesitas saber para usarlo:
 
 A diferencia de C, no hace falta escribir el método antes de usarlo ni declarar prototipos: Java lee la clase completa antes de compilar.
 
+```pip
+idea: "La primera línea de un método lo dice todo: qué entrega, cómo se llama y qué recibe."
+question: ¿Qué entrega static double promedio(int a, int b)?
+options:
+  - Un int
+  - Un double
+  - Nada
+answer: 1
+explain: El tipo que va antes del nombre es el de lo que entrega. Los dos int son lo que recibe.
+```
+
 ## return
 
 `return` entrega el resultado y termina el método en el acto, aunque queden líneas abajo. Un método que no es `void` tiene que devolver algo en todos los caminos posibles; si a uno le falta, el programa no compila:
@@ -90,6 +101,17 @@ Fuera: 10
 ```
 
 Para que el cambio salga del método, devuélvelo y guárdalo: `puntos = duplicar(puntos);`, con un `duplicar` que haga `return n * 2;`. Las variables declaradas dentro de un método tampoco existen fuera de él.
+
+```pip
+idea: El método recibe una copia del número, y cambiarla no cambia el original. Devuelve el resultado y guárdalo.
+question: puntos vale 10 y duplicar devuelve n * 2. ¿Cuánto vale puntos después de escribir duplicar(puntos);?
+options:
+  - "10"
+  - "20"
+  - No compila
+answer: 0
+explain: El método entrega 20, pero nadie lo guarda. Falta escribir puntos = duplicar(puntos);
+```
 
 ## Sobrecarga
 

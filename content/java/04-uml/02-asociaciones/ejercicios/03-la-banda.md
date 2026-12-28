@@ -275,3 +275,13 @@ public class Main {
 
 <!-- explicacion -->
 La relación está escrita en dos lugares, el atributo `banda` y la lista `integrantes`, y el riesgo es que uno cambie sin el otro. Por eso `irseA` es la única puerta: hace las dos cosas, y `entrar` y `salir` solo tocan su lista. `remove(m)` busca al músico en la lista y lo quita, y `this` es el músico que se está cambiando.
+
+<!-- pasos -->
+1. La banda guarda su nombre y una lista de músicos. Entrar agrega y salir quita.
+2. El músico guarda su nombre y su banda, que parte en null.
+3. Al irse, si tenía banda, primero avísale que sale.
+4. Después cambia su banda por la nueva. Si hay una nueva, avísale que entra.
+5. Cada texto revisa antes su caso vacío: sin integrantes, o sin banda.
+
+<!-- ojo -->
+La banda nueva puede ser null. Y si es la misma de antes, el músico no puede quedar dos veces.

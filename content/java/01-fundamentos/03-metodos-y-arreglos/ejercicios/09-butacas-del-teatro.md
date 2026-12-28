@@ -183,3 +183,24 @@ public class Main {
 
 <!-- explicacion -->
 En Java una matriz es un arreglo de arreglos, así que cada fila se crea por separado y con su propio largo. En C, `int sala[3][6]` reserva un rectángulo completo, y para tener filas de distinto largo necesitarías punteros y `malloc`. `mayorGrupo` recibe una sola fila: como `sala[f]` ya es un `int[]`, se puede pasar tal cual. El método que lee también lleva `throws IOException`, porque usa `readLine`.
+
+<!-- pasos -->
+1. Para leer la sala, crea primero solo el arreglo de filas.
+2. Corta cada línea en sus números y crea esa fila con esa cantidad de butacas.
+3. Para el grupo mayor, cuenta las libres seguidas mientras recorres la fila.
+4. Cada vez que la cuenta crece, revisa si es la mayor hasta ahora.
+5. Al encontrar una ocupada, la cuenta vuelve a cero.
+
+<!-- ojo -->
+Las filas no miden lo mismo: cada una se crea recién al leer su línea.
+
+<!-- pregunta -->
+```quiz
+question: ¿De cuántas butacas es el grupo libre más grande en 0 0 1 0 0 0 1 0?
+options:
+  - "6"
+  - "3"
+  - "2"
+answer: 1
+explain: Hay 6 libres en total, pero seguidas son 3 como máximo.
+```

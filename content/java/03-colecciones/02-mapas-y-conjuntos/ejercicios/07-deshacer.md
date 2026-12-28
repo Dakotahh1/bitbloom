@@ -173,3 +173,12 @@ public class Main {
 
 <!-- explicacion -->
 La pila deja arriba el último estado guardado, así que cada `pop` retrocede un paso más, en el orden contrario al de los cambios. Guardar el texto completo en vez del cambio hace que deshacer sea solo recuperar la foto. Esto funciona porque un `String` no cambia nunca: `texto + " " + palabra` crea un texto nuevo y deja intacto el que quedó en la pila. Si guardaras el texto en un `StringBuilder`, tendrías que apilar una copia, con `toString()`, en vez del objeto mismo.
+
+<!-- pasos -->
+1. Antes de cada cambio, guarda en la pila cómo está el texto.
+2. Al escribir, agrega la palabra, con un espacio antes si ya había texto.
+3. Al borrar, quédate con el comienzo del texto. Si piden borrar más de lo que hay, queda vacío.
+4. Al deshacer, si la pila tiene algo, sácalo: ese vuelve a ser el texto.
+
+<!-- ojo -->
+Un cambio que no modificó nada también se guarda.

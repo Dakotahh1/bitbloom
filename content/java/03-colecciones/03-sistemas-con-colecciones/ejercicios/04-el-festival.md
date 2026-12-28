@@ -409,3 +409,24 @@ public class Main {
 
 <!-- explicacion -->
 El método privado `en(lugar)` junta el `ir`, el `aqui` y el cast, que si no se repetirían en cada recorrido. Para saber si dos funciones se topan basta una condición: cada una empieza antes de que termine la otra. Enumerar los casos por separado, una dentro de otra, por la izquierda, por la derecha, es más largo y se olvida alguno. Como en una carpa nunca hay dos a la vez, `enElMinuto` puede terminar en la primera que encuentra.
+
+<!-- pasos -->
+1. Dos funciones se topan si cada una empieza antes de que termine la otra.
+2. Al agregar, revisa que no se tope con ninguna. Después avanza mientras las que hay empiecen antes, y ponla ahí.
+3. El programa recorre los lugares y junta cada función con una coma entre ellas.
+4. En el festival, busca la carpa. Si es su primera función, créala y archívala.
+5. Para un minuto, pregúntale a cada carpa y junta en una bolsa nueva las respuestas que no sean null.
+
+<!-- ojo -->
+Una función ya no se está presentando en el minuto en que termina.
+
+<!-- pregunta -->
+```quiz
+question: En una carpa hay una función del minuto 10 al 20. ¿Cuál de estas no se puede agregar?
+options:
+  - Del 0 al 10
+  - Del 20 al 25
+  - Del 5 al 30
+answer: 2
+explain: La cubre entera. Las otras dos solo la tocan en el borde, y eso está permitido.
+```

@@ -19,6 +19,17 @@ public class Main {
 - `public static void main(String[] args)` es el método donde parte el programa, como `main` en C. Cada palabra tiene su razón y las vas a ir entendiendo en el curso. Por ahora se escribe siempre así.
 - `System.out.println` muestra un texto y salta de línea. Cada instrucción termina en `;` y los bloques van entre llaves, igual que en C.
 
+```pip
+idea: Todo el código va dentro de una clase, y el programa siempre parte en el método `main`.
+question: ¿Qué pasa si escribes un println fuera de la clase?
+options:
+  - Se ejecuta antes que main
+  - El programa no compila
+  - Java lo ignora
+answer: 1
+explain: Las instrucciones van dentro de un método, y los métodos, dentro de una clase.
+```
+
 Al principio parece mucho código para mostrar una línea. A cambio, cuando el programa crece, esa estructura ordena todo: cada clase en su archivo, cada método con su tipo.
 
 ## print y println
@@ -49,6 +60,10 @@ En C, el compilador convierte tu archivo en un programa para tu sistema operativ
 2. `java Main` le pide a la **máquina virtual de Java** (la JVM) que lo ejecute.
 
 Por eso el mismo `.class` corre en Windows, Linux o macOS. NetBeans, IntelliJ o VS Code hacen los dos pasos cuando presionas ejecutar. En Bitbloom, `javac` corre dentro de tu navegador y te muestra los errores con su línea, como cualquiera de esos editores.
+
+```pip
+idea: Se compila una sola vez, a bytecode. Después, la máquina virtual de cada sistema sabe ejecutarlo.
+```
 
 ## Comentarios
 

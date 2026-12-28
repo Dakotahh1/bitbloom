@@ -432,3 +432,24 @@ public class Main {
 
 <!-- explicacion -->
 Las dos colecciones se vacían con el mismo cuidado. En la `Bolsa`, `i` avanza solo cuando no se sacó nada; en el `Riel`, se avanza solo cuando no se quitó. Otra opción con la `Bolsa` es recorrerla desde la última posición hacia la primera: al sacar una, las que se corren ya fueron revisadas. `cancelarVacios` no pregunta cuántas canciones hay, sino si el programa está vacío, y así `Radio` no depende de cómo las guarda.
+
+<!-- pasos -->
+1. En el programa, para quitar recorre la bolsa: si es la canción, sácala y cuéntala. Si no, pasa a la siguiente.
+2. La duración suma los segundos de sus canciones.
+3. En la radio, escribe una búsqueda de programas por nombre. La usan casi todos los métodos.
+4. Quitar una canción es pedírselo a cada programa y sumar sus respuestas.
+5. Para cancelar, recorre el riel: si el programa está vacío, quítalo. Si no, avanza.
+
+<!-- ojo -->
+Al sacar una canción de la bolsa, la que sigue queda en esa misma posición.
+
+<!-- pregunta -->
+```quiz
+question: Madrugada tiene Luna, Luna y Tren, y Clasicos tiene Luna. ¿Qué devuelve quitarCancion con Luna?
+options:
+  - "2"
+  - "3"
+  - "4"
+answer: 1
+explain: Cuenta las canciones eliminadas, no los programas.
+```

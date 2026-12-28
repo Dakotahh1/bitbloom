@@ -46,3 +46,10 @@ public class Main {
 
 <!-- explicacion -->
 `readLine()` entrega la línea entera, con sus espacios y sin el salto de línea del final. Es como `input()` en Python; en C habrías usado `fgets`, que sí deja el salto al final. Con un `Scanner`, `next()` solo leería `Ana`, porque se detiene en el primer espacio; habría que usar `nextLine()`.
+
+<!-- pasos -->
+1. Lee la línea completa y guárdala como texto.
+2. Muestra el saludo uniendo tres partes: lo que va antes del nombre, el nombre y el signo final.
+
+<!-- ojo -->
+Hay signo de exclamación al abrir y al cerrar, y una coma antes del nombre.

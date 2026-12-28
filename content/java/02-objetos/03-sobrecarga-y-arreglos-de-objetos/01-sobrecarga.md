@@ -67,6 +67,17 @@ El compilador distingue dos métodos por su **firma**: el nombre, más la cantid
 
 Lo que devuelve un método no es parte de la firma. Tiene sentido: en `avisar("hola", 2);` nadie usa el resultado, y Java no tendría cómo saber cuál de los dos quieres. Cuando dos firmas son iguales, el programa no compila y el mensaje dice `is already defined`.
 
+```pip
+idea: "Java distingue dos métodos por lo que reciben: cuántos datos, de qué tipo y en qué orden. Nada más cuenta."
+question: ¿Pueden estar en la misma clase void sumar(int n) y void sumar(double n)?
+options:
+  - Sí, cambia el tipo
+  - No, los dos reciben un solo dato
+  - Solo si uno devuelve algo
+answer: 0
+explain: La cantidad es la misma, pero el tipo es distinto, y con eso basta.
+```
+
 ## Qué versión se elige
 
 Si no hay una versión exacta para lo que pasas, Java promueve el argumento a la más cercana, con la misma regla de menor a mayor de las conversiones:
@@ -106,6 +117,10 @@ El `byte` va a la versión con `int`, que es la más cercana. El `long` no cabe 
 ## Cuándo usarla
 
 Sobrecarga cuando todas las versiones hacen **lo mismo** con datos distintos. Quien llama a `agregar(Libro l)` o a `agregar(String titulo, int paginas)` espera que el libro quede agregado, y no se sorprende con ninguna. Si una versión hace otra cosa, merece otro nombre.
+
+```pip
+idea: Mismo nombre, mismo trabajo. Si una versión hace otra cosa, ponle otro nombre.
+```
 
 Y como con los constructores, conviene que una llame a la otra:
 

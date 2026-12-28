@@ -109,3 +109,24 @@ public class Main {
 
 <!-- explicacion -->
 Cada cambio de capacidad es un arreglo nuevo al que se copia todo lo anterior. Creciendo de a poco se copia muy seguido; duplicando, cada vez menos: para guardar mil elementos, con incremento 2 hay cientos de copias y duplicando solo una decena. El precio es el espacio que queda sin usar. `ArrayList` hace lo mismo por dentro, crece en la mitad de su tamaño y no te deja ver su capacidad.
+
+<!-- pasos -->
+1. Lee los tres números y crea el Vector con la capacidad y el incremento.
+2. Muestra la capacidad con la que parte.
+3. Antes de agregar cada número, guarda la capacidad que hay en ese momento.
+4. Después de agregarlo, compárala: si cambió, muestra cuántos elementos hay y la capacidad nueva.
+5. Los espacios libres son la capacidad menos los elementos.
+
+<!-- ojo -->
+No calcules tú cuánto crece: pregúntaselo al Vector antes y después.
+
+<!-- pregunta -->
+```quiz
+question: Un Vector parte con capacidad 2 y crece de a 3. Con 6 elementos, ¿cuántos espacios libres quedan?
+options:
+  - "0"
+  - "2"
+  - "5"
+answer: 1
+explain: Llega a 5 con el tercero y a 8 con el sexto. 8 - 6 son 2.
+```

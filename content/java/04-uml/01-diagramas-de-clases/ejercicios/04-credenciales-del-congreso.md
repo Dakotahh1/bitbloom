@@ -258,3 +258,13 @@ public class Main {
 
 <!-- explicacion -->
 `anulada` y `anuladas` se parecen y son cosas distintas: la primera es un dato de cada credencial y la segunda un contador de la clase, por eso solo una va subrayada en el diagrama. Los métodos `getEmitidas` y `getVigentes` son `static` porque la pregunta no es sobre una credencial, y `Main` los llama con el nombre de la clase. Las vigentes no necesitan su propio contador: se calculan con los otros dos y así nunca quedan desfasadas.
+
+<!-- pasos -->
+1. Copia el diagrama y fíjate en lo que es de la clase: el prefijo y las dos cuentas.
+2. Al crear una credencial, aumenta las emitidas y usa ese número para el código, con tres dígitos.
+3. Al anular, si ya lo estaba, responde que no. Si no, márcala y aumenta las anuladas.
+4. Las vigentes son las emitidas menos las anuladas.
+5. El texto agrega la marca solo cuando corresponde.
+
+<!-- ojo -->
+El código de una anulada no se vuelve a usar, así que las emitidas nunca bajan.

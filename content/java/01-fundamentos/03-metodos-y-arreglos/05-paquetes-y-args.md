@@ -43,6 +43,17 @@ public class Main {
 - `java.lang` se importa solo. Por eso nunca escribiste un `import` para `String` ni para `Math`.
 - El `*` no entra en otros paquetes. `import java.*;` no trae `java.util` ni `java.io`.
 
+```pip
+idea: "`import` solo le dice al compilador dónde buscar un nombre. No agrega código a tu programa."
+question: ¿Qué trae import java.util.*;?
+options:
+  - Las clases de java.util
+  - También las de java.io
+  - Todo Java
+answer: 0
+explain: El asterisco vale para ese paquete y no entra en los demás.
+```
+
 ## Tus propios paquetes
 
 En un proyecto con muchos archivos, tus clases también se ordenan en paquetes. Cada archivo dice en su primera línea a cuál pertenece, y se guarda en una carpeta con ese nombre:

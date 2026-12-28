@@ -87,3 +87,12 @@ public class Main {
 
 <!-- explicacion -->
 Se inserta de derecha a izquierda para que cada punto nuevo no corra las posiciones que faltan: con `1234567`, el primer punto entra en la posición 4 y el segundo en la 1. Si partieras por la izquierda, tendrías que corregir cada posición por los puntos ya insertados. Al llamar `conPuntos(monto)` con un `int`, Java lo convierte solo en `long`, porque no se pierde nada. Para el total, 4.000 millones no caben en un `int`. `printf` tiene `%,d` para separar miles, pero usa la configuración del computador y en muchos sale con coma; armarlo a mano asegura el punto.
+
+<!-- pasos -->
+1. En el método, pasa el monto a un texto que se pueda modificar.
+2. Parte tres cifras antes del final e inserta un punto. Sigue hacia el comienzo, de tres en tres.
+3. Detente antes de llegar al comienzo, para que no quede un punto adelante.
+4. En el principal, muestra cada monto con su formato y súmalo al total.
+
+<!-- ojo -->
+El total puede no caber en un int, aunque cada monto sí quepa.

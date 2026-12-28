@@ -356,3 +356,24 @@ public class Main {
 
 <!-- explicacion -->
 Una colección que solo deja formar y atender obliga a vaciarla para mirarla, y a devolver todo a su lugar. Para ver la primera parece que bastaría atenderla y formarla de nuevo, pero si hay otra con la misma fecha, la que vuelve queda detrás y el orden cambió. Sacarlas todas y formarlas en el orden en que salieron no tiene ese problema. `mirar` deja la fila igual que antes y entrega una copia, y con ella `pendientes` y `masAntigua` son directos.
+
+<!-- pasos -->
+1. Al recibir, busca la fila del departamento. Si no existe, créala y archívala. Después forma la encomienda.
+2. Entregar es atender esa fila, si existe.
+3. La fila no deja mirar sin sacar. Para contar, saca todo a una bolsa y vuelve a formarlo.
+4. Ese mismo método te muestra cuál es la primera de cada fila.
+5. Para la más antigua, recorre las filas y quédate con la de fecha menor.
+
+<!-- ojo -->
+Después de preguntar, las encomiendas tienen que seguir ahí y en el mismo orden.
+
+<!-- pregunta -->
+```quiz
+question: Al 101 le llegan encomiendas del 12, del 3 y del 20 de mayo. Preguntas cuántas tiene y después retira una. ¿Cuál se lleva?
+options:
+  - La del 12
+  - La del 3
+  - La del 20
+answer: 1
+explain: Sale la de fecha más antigua, y preguntar no cambia nada.
+```

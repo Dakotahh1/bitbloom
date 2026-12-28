@@ -310,3 +310,13 @@ public class Main {
 
 <!-- explicacion -->
 La multiplicidad es parte del diseño y tiene que aparecer en el código: aquí es la constante `CUPO` y la condición de `colgar`. La colección no la conoce, un `ArrayList` acepta cuantas obras le den, así que la clase es la que debe cuidarla. En `descolgar` no hace falta un `if`: si `buscar` entrega `null`, `obras.remove(null)` no encuentra nada que sacar y el método devuelve ese mismo `null`.
+
+<!-- pasos -->
+1. La obra guarda sus datos y calcula su superficie.
+2. En la exposición, escribe una búsqueda por título.
+3. Al colgar, revisa el espacio y que el título no esté. Al descolgar, búscala, sácala y entrégala.
+4. Para la mayor, parte sin ninguna y cámbiala solo por una más grande.
+5. Las de un autor van en una lista nueva.
+
+<!-- ojo -->
+Mira qué entrega cada método cuando no hay nada: en uno es null y en otro, una lista vacía.

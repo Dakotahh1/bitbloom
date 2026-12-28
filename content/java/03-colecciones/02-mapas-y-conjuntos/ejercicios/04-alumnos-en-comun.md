@@ -114,3 +114,12 @@ public class Main {
 
 <!-- explicacion -->
 Sin las copias, `alumnos.retainAll(...)` dejaría en el ramo solo los comunes, y la siguiente pregunta partiría de un ramo ya cambiado. Fíjate en `b.soloAqui(a)`: el mismo método responde las dos últimas líneas, cambiando qué ramo pregunta y cuál se pasa como parámetro. `private` impide que el `main` toque los conjuntos, pero no que un `Ramo` lea los de otro `Ramo`.
+
+<!-- pasos -->
+1. El ramo guarda los nombres en un conjunto ordenado.
+2. Para los que están en los dos, copia tu conjunto y deja en la copia solo a los que también tiene el otro.
+3. Para los que están solo aquí, copia tu conjunto y quítale los del otro.
+4. El principal lee los dos ramos de la misma forma, así que conviene un método.
+
+<!-- ojo -->
+Esas operaciones cambian el conjunto que las llama. Por eso se hacen sobre una copia.

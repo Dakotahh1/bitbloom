@@ -258,3 +258,13 @@ public class Main {
 
 <!-- explicacion -->
 La clave es lo mismo que usa Java para decidir si dos métodos sobrecargados son distintos: el nombre y los tipos de los parámetros, sin contar el tipo que devuelve. Por eso `servir(int)` y `servir()` no se comparan entre sí, y uno falta en cada lado. Un `LinkedHashMap` encuentra rápido por clave y además conserva el orden de llegada, que es el que pide la salida.
+
+<!-- pasos -->
+1. Cada miembro necesita una clave: su nombre y, si es un método, los tipos de sus parámetros.
+2. Traduce los del código y guárdalos por su clave en un mapa que respete el orden de llegada.
+3. Recorre los del diagrama. Si su clave no está en el mapa, falta en el código.
+4. Si está, compara los dos sin los nombres de los parámetros. Si algo cambia, es distinto.
+5. Saca del mapa los que ya viste. Los que quedan faltan en el diagrama.
+
+<!-- ojo -->
+Dos métodos con el mismo nombre y otros tipos de parámetros son miembros diferentes.

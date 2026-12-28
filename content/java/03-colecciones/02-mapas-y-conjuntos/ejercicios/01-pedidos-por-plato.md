@@ -224,3 +224,24 @@ public class Main {
 
 <!-- explicacion -->
 `getOrDefault` evita preguntar con `containsKey` si el plato ya estaba: la primera vez parte de 0. Consultar un plato que nunca se pidió no lo agrega al mapa, porque solo `put` agrega claves, así que `empanada` no aparece en el cierre hasta que alguien la pide. El `main` no sabe que hay un mapa: si mañana la cocina guardara los pedidos de otra forma, solo cambiaría la clase.
+
+<!-- pasos -->
+1. Al pedir, toma lo que lleva ese plato, o cero si es nuevo, súmale la cantidad y guárdalo.
+2. Para consultar, entrega lo que lleva, o cero si no está.
+3. El total suma los valores del mapa.
+4. Para el más pedido, recorre los platos y cambia el mejor solo cuando otro lo supera.
+5. Para mostrar, recorre los platos: el mapa ya los tiene en orden alfabético.
+
+<!-- ojo -->
+Consultar un plato que nadie pidió no lo agrega a la carta.
+
+<!-- pregunta -->
+```quiz
+question: Hay 5 pedidos de completo y 5 de sopaipilla. ¿Cuál es el más pedido?
+options:
+  - completo
+  - sopaipilla
+  - Los dos
+answer: 0
+explain: Si empatan, gana el primero en orden alfabético.
+```

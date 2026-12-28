@@ -73,6 +73,17 @@ false
 
 `habia` es una variable local de `vaciar`. Existe solo mientras el método se ejecuta y no aparece en el diagrama.
 
+```pip
+idea: Cada línea del diagrama es una declaración. Cópialas primero, y después piensa qué hace cada método.
+question: "¿Cómo queda en Java la línea - usados: int, si está subrayada?"
+options:
+  - private int usados;
+  - private static int usados;
+  - public static int usados;
+answer: 1
+explain: Subrayado quiere decir static, y el signo menos, private.
+```
+
 ## Del código al diagrama
 
 El camino inverso también se pide. Conviene hacerlo en este orden:
@@ -106,6 +117,17 @@ fila: Mochila Balanza
 
 - **Asociación**, con línea continua: una clase guarda a la otra en un atributo. La tienda tiene sus mochilas, y las sigue teniendo cuando el método termina.
 - **Dependencia**, con línea punteada y flecha: la usa un momento, porque la recibe como parámetro o la crea dentro de un método. La tienda ocupa una balanza para pesar y después no la recuerda.
+
+```pip
+idea: "Si la guarda en un atributo, línea continua: es una asociación. Si solo la usa un momento, punteada: es una dependencia."
+question: Curso tiene un atributo de tipo Sala. ¿Qué línea va entre las dos?
+options:
+  - Una continua
+  - Una punteada con flecha
+  - Ninguna
+answer: 0
+explain: La guarda, así que la sigue conociendo cuando el método termina.
+```
 
 La asociación es la más importante y tiene todo el tema que viene. La otra gran relación, «es un tipo de», llega con la herencia.
 

@@ -40,6 +40,17 @@ Oferta: Cuaderno ($1990)
 
 `println` y la unión de textos con `+` llaman a `toString` solos. El método tiene que ser exactamente `public String toString()`, sin parámetros.
 
+```pip
+idea: "`toString` entrega el texto, no lo muestra. El `println` lo pone quien usa la clase."
+question: Muestras un objeto y sale Producto@1b6d3586. ¿Qué falta?
+options:
+  - Escribir toString en su clase
+  - Importar una clase
+  - Usar printf
+answer: 0
+explain: Todo objeto trae un toString, pero ese solo dice la clase y un código.
+```
+
 La línea `@Override` es opcional, pero conviene ponerla: le pide al compilador que revise que de verdad estás reemplazando el `toString` que todo objeto ya trae. Si escribes `tostring` o le pones un parámetro, te avisa en vez de ignorarlo en silencio. En el módulo de herencia vas a ver de dónde viene ese `toString`.
 
 ## Objetos dentro de objetos
@@ -122,6 +133,17 @@ Mejor nota: Tomás
 El arreglo tiene un tamaño fijo, el cupo, y `cantidad` dice cuántas posiciones están ocupadas: las primeras `cantidad`. Por eso los ciclos recorren hasta `cantidad` y no hasta `alumnos.length`, donde quedan posiciones en `null`. En el próximo módulo vas a ver `ArrayList`, que crece sola y lleva esa cuenta por ti.
 
 Fíjate en el reparto: `Curso` maneja el cupo y la búsqueda del mejor, pero no toca la nota de un alumno directamente; se la pide con `getNota()`. Si mañana `Alumno` guarda varias notas y calcula un promedio, `Curso` no cambia.
+
+```pip
+idea: "Cada clase cuida sus datos. Las demás no los tocan: se los piden."
+question: Hay que calcular el promedio de las notas de un alumno. ¿En qué clase va ese método?
+options:
+  - Curso
+  - Alumno
+  - Main
+answer: 1
+explain: Va en la clase que tiene los datos que necesita.
+```
 
 ## Diagramas de clases
 

@@ -263,3 +263,13 @@ public class Main {
 
 <!-- explicacion -->
 Cada clase sabe lo suyo: un `Vagon` no deja pasar más personas de las que caben, y el `Tren` solo reparte y lleva la cuenta. Por eso `Tren.subir` le pide a cada vagón que suba a las que faltan y suma lo que cada uno aceptó, sin conocer su capacidad. Fíjate en la lectura de `bajar`: los dos números se leen antes de revisar si el vagón existe, para que un vagón inexistente no deje un número sin leer que después se confunda con una orden.
+
+<!-- pasos -->
+1. El vagón sube solo a los que caben y baja solo a los que hay. Siempre responde cuántos movió.
+2. Al subir al tren, recorre los vagones y ofrécele a cada uno las personas que todavía no suben.
+3. Bajar y quitar se lo piden al vagón que corresponde. Para quitarlo tiene que estar vacío.
+4. El principal revisa primero si ese vagón existe.
+5. En el andén quedan los que llegaron menos los que subieron.
+
+<!-- ojo -->
+La línea del andén aparece solo si alguien quedó abajo.

@@ -118,3 +118,13 @@ public class Main {
 
 <!-- explicacion -->
 Como el ciclo va desde el final, los agotados aparecen al revés; `add(0, ...)` los agrega al principio y así quedan en el orden original. `String.join(" ", lista)` une los textos de una lista con un espacio entre cada uno; con un ciclo y un `StringBuilder` también se puede.
+
+<!-- pasos -->
+1. Lee los productos y guárdalos en una lista hasta la palabra de término.
+2. Recórrela desde el final y quita los que no tienen stock, anotando sus nombres en otra lista.
+3. Como vas al revés, pon cada nombre al comienzo de los agotados.
+4. Junta los nombres de los que quedaron.
+5. Muestra cada grupo con espacios, o el mensaje del enunciado si está vacío.
+
+<!-- ojo -->
+Los dos grupos van en el orden en que llegaron los productos.

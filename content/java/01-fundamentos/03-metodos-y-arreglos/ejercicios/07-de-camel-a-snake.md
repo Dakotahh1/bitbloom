@@ -96,3 +96,13 @@ public class Main {
 
 <!-- explicacion -->
 Un `StringBuilder` se puede modificar, así que cada `append` agrega al mismo objeto. Con un `String` y `+=`, cada vuelta crearía un texto nuevo y copiaría todo lo anterior. `Character.toLowerCase` es la pareja de `Character.toUpperCase`: recibe un `char` y entrega otro. Fíjate en que `getURL` queda como `get_u_r_l`: la regla cambia cada mayúscula, aunque vengan seguidas.
+
+<!-- pasos -->
+1. En el método, parte con un texto vacío que puedas ir armando.
+2. Recorre el nombre letra por letra.
+3. Si la letra es mayúscula, agrega un guion bajo y la letra en minúscula. Si no, agrégala igual.
+4. Devuelve el texto armado.
+5. En el principal, lee nombres y muéstralos convertidos hasta la palabra de término.
+
+<!-- ojo -->
+El método devuelve el texto. Quien lo muestra es el main.

@@ -33,6 +33,17 @@ miércoles
 
 Si usas una posición que no existe, por ejemplo `notas[4]`, el programa se detiene con un `ArrayIndexOutOfBoundsException` que dice qué posición pediste. En C habrías leído memoria ajena sin aviso.
 
+```pip
+idea: Las posiciones van de 0 a `length - 1`. Pedir la posición `length` detiene el programa.
+question: ¿Cuál es la última posición de new int[5]?
+options:
+  - "5"
+  - "4"
+  - "1"
+answer: 1
+explain: Son cinco posiciones, pero la primera es la 0.
+```
+
 ## Recorrer un arreglo
 
 Con un `for` clásico tienes la posición de cada elemento. Si solo necesitas los valores, el **for-each** es más corto: se lee "para cada `n` en `numeros`":
@@ -115,6 +126,17 @@ Máximo: 30
 ```
 
 Es lo mismo que pasaba en C al entregar un arreglo a una función. Vas a ver que todos los objetos de Java se comportan así.
+
+```pip
+idea: Un método que recibe un arreglo recibe el mismo, no una copia. Lo que cambie adentro se ve afuera.
+question: Un método recibe un int[] y un int, y cambia los dos. ¿Qué cambio se ve afuera?
+options:
+  - Solo el del arreglo
+  - Los dos
+  - Ninguno
+answer: 0
+explain: El int llega como copia. El arreglo es el mismo de afuera.
+```
 
 ## La clase Arrays
 

@@ -39,9 +39,31 @@ public class Main {
 
 La clase es el molde: dice qué datos tiene un rectángulo y qué se puede hacer con él. Cada rectángulo concreto es un **objeto**, también llamado **instancia** de la clase, y se crea con `new`. Aquí hay dos objetos, `r` y `otro`, y cada uno guarda su propio `ancho` y su propio `alto`.
 
+```pip
+idea: La clase es el molde y los objetos son lo que sale de él. Cada objeto tiene sus propios datos.
+question: Escribes dos veces new Rectangulo(). ¿Cuántos anchos hay en total?
+options:
+  - Uno, el de la clase
+  - Dos, uno por objeto
+  - Ninguno todavía
+answer: 1
+explain: Cada objeto trae su propio ancho, aunque los dos salgan del mismo molde.
+```
+
 Con el punto llegas a lo que tiene un objeto: `r.ancho` es el ancho de `r`, y `r.area()` le pide a `r` que calcule su área. Por eso `area` no recibe parámetros: usa el ancho y el alto del objeto que lo llamó. En C habrías escrito una función `area(struct Rectangulo r)`; en Java el método viaja con los datos.
 
 Fíjate en que `area` no lleva `static`. Un método sin `static` es un método **de cada objeto**: para llamarlo necesitas un objeto. Los métodos `static` del módulo anterior pertenecían a la clase y se llamaban sin crear nada.
+
+```pip
+idea: Un método sin `static` se le pide a un objeto, y trabaja con los datos de ese objeto.
+question: ¿Qué ancho usa otro.area()?
+options:
+  - El de r
+  - El de otro
+  - El último que se asignó
+answer: 1
+explain: Usa los datos del objeto que está antes del punto.
+```
 
 > [!NOTE]
 > En Bitbloom escribes todo en `Main.java`, y las clases sin `public` pueden ir en el mismo archivo. En NetBeans o IntelliJ lo normal es una clase por archivo, con su mismo nombre: `Rectangulo.java`.

@@ -322,3 +322,24 @@ public class Main {
 
 <!-- explicacion -->
 El programa trata a las clases y a las asociaciones como objetos: `Asociacion` es una línea del diagrama y `Objeto` una caja de la fotografía. `enlazar` anota las dos puntas a la vez, así que da lo mismo en qué orden vengan los nombres. En `error` está la regla que más se confunde: a un objeto de la izquierda se le exige la multiplicidad que está escrita a la derecha.
+
+<!-- pasos -->
+1. Guarda cada asociación con sus dos clases y sus dos multiplicidades.
+2. Guarda cada objeto por su nombre, en el orden en que llega, con su clase y una lista de enlaces.
+3. Por cada enlace, busca una asociación entre esas dos clases. Si no hay, muestra el error y no lo anotes.
+4. Si hay, enlaza los dos objetos, uno con el otro.
+5. Por cada asociación recorre los objetos. Si uno es de sus clases, cuenta sus enlaces con la otra clase y revisa si esa cantidad se permite.
+
+<!-- ojo -->
+Un enlace puede venir al revés que su asociación: «gaviota quintero» es de Puerto con Barco.
+
+<!-- pregunta -->
+```quiz
+question: El diagrama dice Equipo 0..* 2..3 Ciclista. Hay un equipo con un solo ciclista. ¿Qué está mal?
+options:
+  - Nada
+  - El equipo, que debe tener 2..3 de Ciclista
+  - El ciclista, que debe tener 2..3 de Equipo
+answer: 1
+explain: El número junto a Ciclista dice cuántos ciclistas puede tener un equipo.
+```
