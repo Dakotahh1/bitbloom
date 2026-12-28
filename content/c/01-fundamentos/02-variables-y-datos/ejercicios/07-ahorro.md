@@ -8,7 +8,7 @@ tags:
 summary: Calcula cuánto crece un ahorro con interés compuesto después de varios años.
 hints:
   - Cada año el monto se multiplica por (1 + tasa / 100).
-  - text: Después de n años, el monto es capital * (1 + tasa / 100) elevado a n. Para la potencia usa pow, de math.h.
+  - text: Después de n años, el capital se multiplicó n veces por ese número. Para la potencia usa pow, de math.h.
     after: 2
   - text: Los intereses ganados son la diferencia entre el monto final y el capital.
     after: 3
@@ -40,7 +40,7 @@ tests:
 
 Un banco ofrece un depósito con interés compuesto: cada año, los intereses se suman al monto y al año siguiente también ganan intereses. Después de `n` años, el monto es:
 
-`monto = capital · (1 + tasa / 100) elevado a n`
+`monto = capital · (1 + tasa / 100)ⁿ`
 
 Lee el capital y la tasa anual en porcentaje (los dos pueden tener decimales) y la cantidad de años (un entero). Muestra el monto final y los intereses ganados, con dos decimales.
 

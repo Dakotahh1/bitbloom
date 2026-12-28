@@ -7,7 +7,7 @@ tags:
   - inventario
 summary: Revisa un inventario guardado en un arreglo de structs y calcula cuánto comprar de cada producto con poco stock.
 hints:
-  - Lee cada producto con scanf("%s %d %d", ...). El nombre es un arreglo de char, así que va sin &.
+  - Lee cada producto con scanf("%19s %d %d", ...). El nombre es un arreglo de char, así que va sin &.
   - text: Un producto se repone si su stock es menor que su mínimo, y se compra lo necesario para llegar al doble del mínimo.
     after: 2
 tests:
@@ -43,7 +43,7 @@ tests:
       pegamento: comprar 11
 ---
 
-Una librería guarda, para cada producto, su nombre (una sola palabra), el stock actual y el stock mínimo. Define el tipo `Producto` con esos tres campos y guarda el inventario en un arreglo.
+Una librería guarda, para cada producto, su nombre (una sola palabra, de hasta 19 letras), el stock actual y el stock mínimo. Define el tipo `Producto` con esos tres campos y guarda el inventario en un arreglo.
 
 Lee la cantidad de productos (entre 1 y 50) y sus datos. Para cada producto con stock **menor** que su mínimo, muestra cuántas unidades hay que comprar para llegar al doble del mínimo, en el mismo orden de la entrada. Si ninguno lo necesita, muestra `Todo el inventario está en orden`.
 
@@ -98,7 +98,7 @@ int main(void) {
     int n;
     scanf("%d", &n);
     for (int i = 0; i < n; i++) {
-        scanf("%s %d %d", inventario[i].nombre, &inventario[i].stock, &inventario[i].minimo);
+        scanf("%19s %d %d", inventario[i].nombre, &inventario[i].stock, &inventario[i].minimo);
     }
     int por_reponer = 0;
     for (int i = 0; i < n; i++) {

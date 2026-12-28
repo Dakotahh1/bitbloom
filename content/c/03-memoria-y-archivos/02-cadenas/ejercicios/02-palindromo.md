@@ -44,7 +44,6 @@ Es palíndromo
 <!-- plantilla -->
 ```c
 #include <stdio.h>
-#include <string.h>
 #include <ctype.h>
 
 int main(void) {
@@ -58,7 +57,6 @@ int main(void) {
 <!-- solucion -->
 ```c
 #include <stdio.h>
-#include <string.h>
 #include <ctype.h>
 
 int main(void) {

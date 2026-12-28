@@ -44,6 +44,12 @@ Con la entrada `K 10`:
 10.00 km = 6.21 millas
 ```
 
+Con la entrada `M 26.2`:
+
+```output
+26.20 millas = 42.16 km
+```
+
 <!-- plantilla -->
 ```c
 #include <stdio.h>
@@ -103,3 +109,13 @@ Cada función guarda una sola fórmula, así que el factor 1.609344 no queda rep
 
 <!-- ojo -->
 La letra dice en qué unidad viene el dato, no a cuál quieres llegar.
+
+<!-- pregunta -->
+```quiz
+question: La entrada es M 10. ¿Qué cuenta hace el programa?
+options:
+  - "10 · 1.609344"
+  - "10 / 1.609344"
+answer: 0
+explain: Son 10 millas, y una milla es más larga que un kilómetro. Por eso en kilómetros tiene que salir un número mayor.
+```

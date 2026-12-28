@@ -43,8 +43,8 @@ tests:
 
 Una ecuación de segundo grado `ax² + bx + c = 0` puede tener dos, una o ninguna solución real, según su discriminante `b² − 4ac`:
 
-- si es positivo, las soluciones son `(−b − √d) / 2a` y `(−b + √d) / 2a`;
-- si es 0, hay una sola: `−b / 2a`;
+- si es positivo, las soluciones son `(−b − √d) / (2a)` y `(−b + √d) / (2a)`;
+- si es 0, hay una sola: `−b / (2a)`;
 - si es negativo, no hay soluciones reales.
 
 Escribe la función `int resolver(double a, double b, double c, double *x1, double *x2)`, que devuelve cuántas soluciones hay y deja los valores en `*x1` y `*x2`, con la menor en `*x1`. Lee `a`, `b` y `c` (con `a` distinto de 0) y muestra el resultado con dos decimales.
@@ -53,6 +53,12 @@ Con la entrada `1 -3 2`:
 
 ```output
 Dos soluciones: 1.00 y 2.00
+```
+
+Con la entrada `1 2 1`, que tiene una sola:
+
+```output
+Una solución: -1.00
 ```
 
 Si no hay soluciones, muestra `Sin soluciones reales`.
@@ -128,3 +134,14 @@ La función combina las dos formas de entregar resultados: con `return` dice cu�
 
 <!-- ojo -->
 Cuando a es negativo, la solución que lleva la resta ya no es la menor.
+
+<!-- pregunta -->
+```quiz
+question: Con la entrada 1 -4 4, ¿qué número devuelve la función?
+options:
+  - "0"
+  - "1"
+  - "2"
+answer: 1
+explain: El discriminante es 16 - 16, que da 0. Entonces hay una sola solución.
+```

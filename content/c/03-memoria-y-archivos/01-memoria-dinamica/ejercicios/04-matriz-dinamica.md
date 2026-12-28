@@ -81,20 +81,24 @@ int main(void) {
 #include <stdio.h>
 #include <stdlib.h>
 
-int **crearMatriz(int f, int c) {
-    int **m = malloc(f * sizeof(int *));
-    if (m == NULL) return NULL;
-    for (int i = 0; i < f; i++) {
-        m[i] = malloc(c * sizeof(int));
-    }
-    return m;
-}
-
 void liberarMatriz(int **m, int f) {
     for (int i = 0; i < f; i++) {
         free(m[i]);
     }
     free(m);
+}
+
+int **crearMatriz(int f, int c) {
+    int **m = malloc(f * sizeof(int *));
+    if (m == NULL) return NULL;
+    for (int i = 0; i < f; i++) {
+        m[i] = malloc(c * sizeof(int));
+        if (m[i] == NULL) {
+            liberarMatriz(m, i);
+            return NULL;
+        }
+    }
+    return m;
 }
 
 int main(void) {
@@ -131,7 +135,7 @@ int main(void) {
 ```
 
 <!-- explicacion -->
-`int **m` es un puntero a punteros: `m[i]` es la dirección de la fila `i`, y `m[i][j]` es el entero de esa fila en la columna `j`. Cada fila es un bloque aparte, así que hay `f + 1` llamadas a `malloc` y otras tantas a `free`. Separar la creación y la liberación en funciones deja el `main` más limpio y evita olvidar alguna fila.
+`int **m` es un puntero a punteros: `m[i]` es la dirección de la fila `i`, y `m[i][j]` es el entero de esa fila en la columna `j`. Cada fila es un bloque aparte, así que hay `f + 1` llamadas a `malloc` y otras tantas a `free`. Separar la creación y la liberación en funciones deja el `main` más limpio y evita olvidar alguna fila. Si falta memoria a mitad de camino, `liberarMatriz(m, i)` libera las `i` filas que ya se habían pedido.
 
 <!-- pasos -->
 1. Pide memoria para los punteros, uno por fila.

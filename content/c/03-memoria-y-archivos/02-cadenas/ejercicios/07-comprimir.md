@@ -62,7 +62,7 @@ Caracteres ahorrados: 2
 int main(void) {
     char palabra[101];
     char comprimida[201];
-    scanf("%s", palabra);
+    scanf("%100s", palabra);
 
     return 0;
 }
@@ -76,7 +76,7 @@ int main(void) {
 int main(void) {
     char palabra[101];
     char comprimida[201];
-    scanf("%s", palabra);
+    scanf("%100s", palabra);
     int k = 0;
     int i = 0;
     while (palabra[i] != '\0') {

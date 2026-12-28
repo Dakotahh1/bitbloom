@@ -45,7 +45,7 @@ tests:
       zeta 1
 ---
 
-Lee la cantidad de contactos `n` y después, en cada línea, un nombre (una palabra, máximo 30 letras) y un teléfono (9 dígitos, guárdalo como `long long` o como texto). Guárdalos en un arreglo pedido con `malloc`, ordénalos alfabéticamente por nombre con `qsort` y muéstralos.
+Lee la cantidad de contactos `n` y después, en cada línea, un nombre (una palabra, máximo 30 letras) y un teléfono (9 dígitos, guárdalo como texto). Guárdalos en un arreglo pedido con `malloc`, ordénalos alfabéticamente por nombre con `qsort` y muéstralos.
 
 Con la entrada:
 
@@ -123,7 +123,7 @@ int main(void) {
 ```
 
 <!-- explicacion -->
-Guardar el teléfono como texto es una buena decisión: no se hacen cuentas con él, puede empezar con 0 y así no hay riesgo de que no quepa en un `int`. Los límites `%30s` y `%9s` protegen los arreglos de entradas demasiado largas.
+Guardar el teléfono como texto es una buena decisión: no se hacen cuentas con él y puede empezar con 0, que un número perdería. Además, con el código del país ya no cabría en un `int`. Los límites `%30s` y `%9s` protegen los arreglos de entradas demasiado largas.
 
 <!-- pasos -->
 1. Pide memoria para la cantidad de contactos que se lee.

@@ -42,7 +42,7 @@ La fórmula de Herón calcula el área de un triángulo usando solo sus lados. P
 
 y después el área:
 
-`área = raíz de s · (s − a) · (s − b) · (s − c)`
+`área = √(s · (s − a) · (s − b) · (s − c))`
 
 Lee los tres lados (pueden tener decimales) y muestra el perímetro y el área con dos decimales. Los lados siempre forman un triángulo.
 
