@@ -82,3 +82,22 @@ int main(void) {
 
 <!-- explicacion -->
 Se revisan los dos casos especiales y el `else` final atrapa todo lo demás. Ojo con los bordes: a los 12 años ya se paga tarifa general (por eso es `< 12`) y a los 65 ya corresponde adulto mayor (por eso es `>= 65`).
+
+<!-- pasos -->
+1. Lee la edad.
+2. Pregunta primero si es menor de 12 y muestra la tarifa infantil.
+3. Si no lo es, pregunta si alcanza la edad de la tarifa de adulto mayor.
+4. Todos los demás pagan la tarifa general.
+
+<!-- ojo -->
+Fíjate en los bordes: qué paga quien tiene justo 12 años y quien tiene justo 65.
+
+<!-- pregunta -->
+```quiz
+question: Una persona cumple hoy 65 años. ¿Cuánto paga?
+options:
+  - "800, la tarifa general"
+  - "400, la de adulto mayor"
+answer: 1
+explain: Dice «desde los 65», así que los 65 ya cuentan. En cambio, «menores de 12» deja fuera a quien tiene 12 justos.
+```

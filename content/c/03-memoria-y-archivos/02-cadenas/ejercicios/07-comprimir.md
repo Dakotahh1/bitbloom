@@ -104,3 +104,13 @@ int main(void) {
 
 <!-- explicacion -->
 El `while` interno se detiene solo al llegar a una letra distinta, y el `'\0'` del final también cuenta como distinto, así que nunca se sale de la palabra. Los dígitos son caracteres consecutivos en la tabla, por eso `'0' + 3` es el carácter `'3'`. La cadena comprimida se arma a mano, de a dos caracteres por grupo, y recién el `'\0'` final la convierte en una cadena que `printf` y `strlen` pueden usar.
+
+<!-- pasos -->
+1. Parte en una letra y avanza mientras la siguiente sea la misma.
+2. Escribe en el otro arreglo la letra y cuántas veces salió, convertida en carácter.
+3. Sigue desde la primera letra distinta, hasta el final de la palabra.
+4. Cierra el texto nuevo con el carácter nulo y muéstralo.
+5. Compara los dos largos para elegir el segundo mensaje.
+
+<!-- ojo -->
+Una letra que aparece sola también lleva su cantidad.

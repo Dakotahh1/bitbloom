@@ -14,7 +14,7 @@
 - question: ¿Cómo reviso que un número esté entre dos valores?
   also:
     - rango con dos comparaciones
-    - 1 <= x <= 10 no funciona
+    - "1 <= x <= 10 no funciona"
     - está dentro de un intervalo
   lesson: if-y-else#combinar-condiciones
   answer: |
@@ -25,3 +25,48 @@
     ```
 
     `1.0 <= nota <= 7.0` compila, pero compara el 0 o el 1 de la primera parte con 7.0, así que siempre es verdadero.
+- question: ¿Qué diferencia hay entre varios if y else if?
+  also:
+    - cuándo uso else if
+    - se ejecutan dos caminos a la vez
+    - encadenar condiciones
+  lesson: if-y-else#varios-caminos-con-else-if
+  answer: |
+    Varios `if` seguidos se revisan todos, y pueden ejecutarse dos o más. Con `else if` se ejecuta solo el primero que se cumple y los demás ni se revisan. Úsalo cuando las opciones se excluyen entre sí, como los tramos de una tabla.
+- question: ¿Cuándo conviene switch y cuándo if?
+  also:
+    - switch con decimales o rangos
+    - elegir entre switch e if
+    - hacer un menú de opciones
+  lesson: switch#cuando-usar-cada-uno
+  answer: |
+    `switch` sirve para comparar una variable entera o un carácter con valores exactos, como las opciones de un menú. Para rangos, decimales o condiciones combinadas necesitas `if`.
+- question: ¿Por qué mi switch ejecuta varios casos?
+  also:
+    - olvidé el break
+    - se muestran todas las opciones
+    - sigue con el caso de abajo
+  lesson: switch#no-olvides-el-break
+  answer: |
+    Porque a un `case` le falta su `break`. Sin él, el programa sigue ejecutando los casos de abajo aunque no coincidan, hasta encontrar un `break` o el final del `switch`.
+- question: ¿Qué diferencia hay entre && y ||?
+  also:
+    - y u o en una condición
+    - que se cumplan las dos o al menos una
+    - operadores lógicos
+  lesson: if-y-else#combinar-condiciones
+  answer: |
+    Con `&&` se tienen que cumplir las dos condiciones. Con `||` basta con que se cumpla una.
+
+    ```c
+    if (edad >= 18 && edad < 65)   // las dos
+    if (dia == 6 || dia == 7)      // una de las dos
+    ```
+- question: ¿Existe verdadero y falso en C?
+  also:
+    - tipo booleano
+    - usar true y false
+    - cuánto vale una condición
+  lesson: if-y-else#verdadero-y-falso-en-c
+  answer: |
+    C usa números: 0 es falso y cualquier otro valor es verdadero. Una comparación que se cumple vale 1. Si incluyes `<stdbool.h>` puedes usar `bool`, `true` y `false`, que se leen mejor.

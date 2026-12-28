@@ -105,3 +105,13 @@ int main(void) {
 
 <!-- explicacion -->
 Restar `'a'` convierte la letra en un número de 0 a 25, el módulo 26 hace que la cuenta dé la vuelta al llegar al final y sumar `'a'` la vuelve a convertir en letra. La línea `while (getchar() != '\n');` descarta el Enter que quedó después de leer `k`, para que `fgets` lea el mensaje y no una línea vacía.
+
+<!-- pasos -->
+1. Recorre el mensaje y mira qué es cada carácter: minúscula, mayúscula u otra cosa.
+2. Si es letra, averigua su lugar en el alfabeto, contando desde cero.
+3. Súmale el desplazamiento y usa el resto al dividir por 26, para volver al comienzo si se pasa.
+4. Convierte ese lugar otra vez en letra, desde la a o desde la A.
+5. Lo que no es letra queda igual.
+
+<!-- ojo -->
+Las mayúsculas siguen siendo mayúsculas, y los espacios y los signos no cambian.

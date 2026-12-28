@@ -32,6 +32,17 @@ int main(void) {
 
 En el ejemplo, `p` guarda la dirección de `edad`. Por eso `*p` y `edad` son la misma variable vista de dos formas, y cambiar `*p` cambia `edad`.
 
+```pip
+idea: "`*p` y la variable a la que apunta son la misma casilla de memoria: si cambias una, cambia la otra."
+question: int a = 3; int *p = &a; a = 8; ¿Cuánto vale *p?
+options:
+  - "3"
+  - "8"
+  - La dirección de a
+answer: 1
+explain: "p no guarda el 3: guarda dónde está a. Al mirar en ese lugar se encuentra el valor que tiene ahora."
+```
+
 > [!NOTE]
 > El asterisco tiene dos usos que conviene no confundir. En una declaración (`int *p`) indica que `p` es un puntero. En una expresión (`*p = 21`) significa "ir a la variable apuntada".
 
@@ -42,6 +53,10 @@ Un `int *` apunta a un `int`, un `float *` apunta a un `float`, y así. El tipo 
 ## Punteros sin inicializar y NULL
 
 Un puntero declarado sin valor apunta a cualquier parte. Usarlo así es uno de los errores más peligrosos en C. Si todavía no tienes a dónde apuntar, inicialízalo en `NULL`, que significa "no apunta a nada":
+
+```pip
+idea: Al declarar un puntero dale una dirección o `NULL`, y revisa que no sea `NULL` antes de usar `*p`.
+```
 
 ```c
 int *p = NULL;

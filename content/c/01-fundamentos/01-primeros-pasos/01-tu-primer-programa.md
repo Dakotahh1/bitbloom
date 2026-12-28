@@ -49,6 +49,17 @@ Primera parte, misma línea.
 Esta va abajo.
 ```
 
+```pip
+idea: 'El salto de línea lo pones tú: sin `\n`, lo próximo que muestres sale pegado al texto anterior.'
+question: Dos printf seguidos y ninguno lleva \n. ¿Dónde queda el segundo texto?
+options:
+  - En la misma línea, pegado al primero
+  - En la línea de abajo
+  - En la misma línea, separado por un espacio
+answer: 0
+explain: "printf no agrega nada por su cuenta: ni saltos ni espacios."
+```
+
 A `\n` se le llama **secuencia de escape**. Hay otras que vas a usar seguido:
 
 | Secuencia | Qué muestra |
@@ -81,3 +92,7 @@ explain: "\\n es un salto de línea, así que B aparece en la línea siguiente."
 
 > [!TIP]
 > Cuando el compilador marque un error, empieza por la línea que indica. Si ahí todo se ve bien, revisa las de arriba: una llave `{` que nunca se cerró, por ejemplo, hace que el error aparezca recién al final del archivo.
+
+```pip
+idea: "Si aparecen varios errores, arregla primero el de más arriba y vuelve a ejecutar: muchas veces los demás eran consecuencia de ese."
+```

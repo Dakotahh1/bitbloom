@@ -25,6 +25,17 @@ El tipo le dice al compilador qué clase de dato vas a guardar y cuánto espacio
 
 Fíjate que un `char` va entre comillas simples (`'A'`) y un texto entre comillas dobles (`"Hola"`). No son lo mismo.
 
+```pip
+idea: "El tipo decide qué cabe en la variable: un `int` guarda solo la parte entera y pierde los decimales."
+question: Escribes int precio = 8.9; ¿Qué queda guardado?
+options:
+  - "8"
+  - "9"
+  - "8.9"
+answer: 0
+explain: "Un int no tiene lugar para los decimales, así que los corta: no redondea. Para conservarlos se usa float o double."
+```
+
 ## Declarar y dar un valor
 
 Puedes declarar y asignar en pasos separados, o hacer las dos cosas a la vez, que es lo que se llama **inicializar**:

@@ -96,3 +96,23 @@ int main(void) {
 
 <!-- explicacion -->
 Mostrar la traspuesta es recorrer la matriz por columnas en vez de por filas: el ciclo externo va por `j` y el interno por `i`. Cada columna de la original se convierte en una línea de la salida.
+
+<!-- pasos -->
+1. Lee la matriz como viene.
+2. Recórrela al revés de lo normal: por afuera las columnas y por dentro las filas.
+3. Cada columna de la original se muestra como una línea.
+4. Separa los números con un espacio, sin dejar uno al final.
+
+<!-- ojo -->
+Si la matriz no es cuadrada, también cambia la cantidad de líneas.
+
+<!-- pregunta -->
+```quiz
+question: Las filas son 1 2 3 4 y 5 6 7 8. ¿Cuál es la segunda línea de la traspuesta?
+options:
+  - "5 6 7 8"
+  - "2 6"
+  - "3 4"
+answer: 1
+explain: La segunda línea de la traspuesta es la segunda columna de la original.
+```

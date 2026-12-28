@@ -1,0 +1,78 @@
+- question: ¿Cuándo uso for y cuándo while?
+  also:
+    - qué ciclo elegir
+    - diferencia entre for, while y do-while
+    - sé cuántas veces se repite
+  lesson: for-y-do-while#el-ciclo-for
+  answer: |
+    Usa `for` cuando sabes cuántas vueltas vas a dar, `while` cuando dependes de una condición, como un centinela, y `do-while` cuando el bloque debe ejecutarse al menos una vez. Los tres pueden hacer lo mismo: cambia cuál se lee mejor.
+- question: ¿Por qué mi ciclo no termina nunca?
+  also:
+    - ciclo infinito
+    - se acabó el tiempo
+    - el programa queda pegado repitiendo
+  lesson: while
+  answer: |
+    Porque la condición nunca se vuelve falsa. Revisa que dentro del ciclo cambie la variable que miras en la condición, y que cambie en la dirección correcta. Ojo también con un punto y coma justo después del `while (...)`: deja el ciclo vacío.
+- question: ¿Qué diferencia hay entre break y continue?
+  also:
+    - salir de un ciclo
+    - saltarse una vuelta
+    - cortar el for antes de tiempo
+  lesson: for-y-do-while#break-y-continue
+  answer: |
+    `break` termina el ciclo completo y sigue después de él. `continue` corta solo la vuelta actual y pasa a la siguiente.
+- question: ¿Qué es un valor centinela?
+  also:
+    - leer hasta que llegue un cero
+    - no sé cuántos datos vienen
+    - repetir hasta un valor de término
+  lesson: while#valor-centinela
+  answer: |
+    Un valor especial que avisa que no hay más datos. Se lee un dato antes del ciclo y otro al final de cada vuelta, así el centinela no se procesa:
+
+    ```c
+    scanf("%d", &x);
+    while (x != 0) {
+        total += x;
+        scanf("%d", &x);
+    }
+    ```
+- question: ¿Qué diferencia hay entre un contador y un acumulador?
+  also:
+    - contar o sumar en un ciclo
+    - cantidad++ o total += precio
+    - dónde pongo la suma en cero
+  lesson: while#contadores-y-acumuladores
+  answer: |
+    El contador suma de a uno para saber cuántas veces pasó algo. El acumulador junta valores, como el total de una compra. Los dos parten en cero antes del ciclo; si los pones dentro, se borran en cada vuelta.
+- question: ¿Por qué mi ciclo da una vuelta de más o de menos?
+  also:
+    - uso < o <= en el for
+    - falta el último número
+    - parto en 0 o en 1
+  lesson: for-y-do-while#el-ciclo-for
+  answer: |
+    Mira juntos el valor inicial y la condición. `i = 1; i <= n` y `i = 0; i < n` dan las dos `n` vueltas. Si mezclas una parte de cada una, sobra o falta una vuelta.
+- question: ¿Cómo pido un dato hasta que sea válido?
+  also:
+    - validar la entrada
+    - volver a preguntar si está mal
+    - para qué sirve do-while
+  lesson: for-y-do-while#do-while-al-menos-una-vez
+  answer: |
+    Con `do-while`, porque el dato hay que pedirlo al menos una vez. La condición dice cuándo hay que **volver** a pedirlo:
+
+    ```c
+    do {
+        scanf("%f", &nota);
+    } while (nota < 1.0 || nota > 7.0);
+    ```
+- question: ¿Cómo funcionan los ciclos anidados?
+  also:
+    - un for dentro de otro for
+    - filas y columnas
+    - dibujar un rectángulo
+  lesson: for-y-do-while#ciclos-anidados
+  answer: |
+    Por cada vuelta del de afuera, el de adentro da todas las suyas. En un dibujo, el de afuera recorre las filas y el de adentro las columnas; el salto de línea va al terminar el de adentro.

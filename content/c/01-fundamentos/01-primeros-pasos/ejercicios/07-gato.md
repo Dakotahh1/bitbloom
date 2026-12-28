@@ -49,3 +49,23 @@ int main(void) {
 
 <!-- explicacion -->
 Cada barra invertida del dibujo se escribe doble en el código. En la primera línea quedan juntas la `\\` de la oreja y el `\n` del salto, por eso termina en `\\\n`: tres barras y una `n`. Las comillas del maullido se escriben `\"`.
+
+<!-- pasos -->
+1. Cuenta los espacios de cada línea: la primera y la tercera empiezan con uno.
+2. Escribe las cuatro líneas por separado, con las barras invertidas escritas dos veces.
+3. En la segunda, deja dos espacios después del gato y usa la secuencia de escape de las comillas.
+4. Compara tu gato con el del enunciado antes de comprobar.
+
+<!-- ojo -->
+El maullido va entre comillas, y esas comillas también son parte del dibujo.
+
+<!-- pregunta -->
+```quiz
+question: ¿Cuál de estas líneas del gato no lleva ninguna barra invertida?
+options:
+  - La primera
+  - La tercera
+  - La cuarta
+answer: 1
+explain: La primera lleva dos y la cuarta una, al final. En el código, cada una se escribe dos veces.
+```

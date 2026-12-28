@@ -90,3 +90,12 @@ int main(void) {
 
 <!-- explicacion -->
 Cada llamada muestra su número y le pasa el resto del trabajo a la siguiente con `n - 1`. Cuando `n` llega a 0 se muestra el mensaje y el `return` corta la cadena. Si cambias el orden y pones el `printf` después de la llamada recursiva, la cuenta sale al revés: primero se llega al fondo y después se muestran los números mientras las llamadas "suben".
+
+<!-- pasos -->
+1. Decide cuál es el caso más simple: el número en que ya no queda nada que contar.
+2. En ese caso muestra la palabra final y termina.
+3. Si no, muestra el número.
+4. Llama a la misma función con el número anterior.
+
+<!-- ojo -->
+La palabra final sale una sola vez, y la cuenta termina en 1.

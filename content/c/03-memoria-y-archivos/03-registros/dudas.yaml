@@ -1,0 +1,80 @@
+- question: ¿Cómo leo un nombre con espacios?
+  also:
+    - leer nombre y apellido
+    - scanf corta el nombre
+    - el formato %[^\n]
+  lesson: registros-dinamicos#leer-nombres-con-espacios
+  answer: |
+    Con un formato que lee hasta el fin de la línea:
+
+    ```c
+    scanf(" %29[^\n]", p.nombre);
+    ```
+
+    El espacio del comienzo salta el Enter pendiente, y el 29 evita que el texto se salga de un arreglo de 30.
+- question: ¿Por qué hay un espacio antes del % en scanf?
+  also:
+    - scanf lee el enter anterior
+    - se salta un nombre al leer
+    - espacio al comienzo del formato
+  lesson: registros-dinamicos#leer-nombres-con-espacios
+  answer: |
+    Salta los espacios y los Enter que quedaron de la lectura anterior. Sin él, `%[^\n]` se encuentra de inmediato con un fin de línea y no lee nada.
+- question: ¿Cómo ordeno por nombre?
+  also:
+    - orden alfabético con qsort
+    - strcmp en la función de comparación
+    - ordenar una agenda
+  lesson: registros-dinamicos#ordenar-por-nombre
+  answer: |
+    La función de comparación puede devolver directamente lo que diga `strcmp`, que ya es negativo, cero o positivo:
+
+    ```c
+    return strcmp(x->nombre, y->nombre);
+    ```
+- question: ¿Cómo busco a alguien por su nombre?
+  also:
+    - bsearch con nombres
+    - armar la clave de búsqueda
+    - encontrar un contacto
+  lesson: registros-dinamicos#buscar-por-nombre
+  answer: |
+    Ordena por nombre, arma un struct que solo tenga ese nombre y entrégalo como clave a `bsearch`, con la misma función de comparación. El nombre se copia en la clave con `strcpy`.
+- question: ¿Cuánta memoria pido para n registros?
+  also:
+    - malloc con structs
+    - sizeof de un struct
+    - arreglo dinámico de structs
+  lesson: registros-dinamicos#pedir-memoria-para-n-registros
+  answer: |
+    La cantidad por lo que ocupa cada uno:
+
+    ```c
+    Persona *grupo = malloc(n * sizeof(Persona));
+    ```
+
+    `sizeof` considera todos los campos. Después se usa como cualquier arreglo: `grupo[i].edad`.
+- question: ¿Uso punto o flecha en un arreglo dinámico?
+  also:
+    - grupo[i].nombre o grupo[i]->nombre
+    - malloc devuelve un puntero y no sé cómo llegar al campo
+    - acceder a un campo del elemento i
+  lesson: registros-dinamicos#pedir-memoria-para-n-registros
+  answer: |
+    Con los corchetes va el punto, `grupo[i].nombre`, porque `grupo[i]` ya es el struct. La flecha se usa con un puntero a un registro, como los que recibe la función de comparación o el que devuelve `bsearch`.
+- question: ¿qsort respeta el orden de llegada en un empate?
+  also:
+    - los iguales cambian de orden
+    - desempatar por orden de llegada
+    - quién va primero si son iguales
+  lesson: registros-dinamicos#ordenar-por-nombre
+  answer: |
+    No lo promete. Si ese orden importa, guárdalo en un campo al leer y úsalo como segundo criterio en la función de comparación.
+- question: ¿Cómo muestro columnas alineadas?
+  also:
+    - alinear texto a la izquierda
+    - ancho de una columna en printf
+    - qué significa %-12s
+  lesson: registros-dinamicos#ordenar-por-nombre
+  answer: |
+    Pon el ancho en el formato: `%-12s` ocupa 12 espacios y alinea el texto a la izquierda. Sin el signo menos queda a la derecha, que es lo usual con los números: `%5d`.

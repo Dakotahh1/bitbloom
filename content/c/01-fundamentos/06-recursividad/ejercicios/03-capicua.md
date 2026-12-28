@@ -99,3 +99,24 @@ int main(void) {
 
 <!-- explicacion -->
 En cada llamada, el último dígito de `n` pasa al final de `acumulado` y `n` pierde ese dígito. Para 123: (123, 0), luego (12, 3), luego (1, 32), luego (0, 321), y ahí se devuelve 321. Un parámetro extra como `acumulado`, que lleva el resultado parcial, es una técnica muy útil en recursividad.
+
+<!-- pasos -->
+1. Si ya no quedan dígitos, la respuesta es lo acumulado.
+2. Si quedan, saca el último dígito del número.
+3. Agrégalo al final de lo acumulado, corriendo los que ya estaban un lugar a la izquierda.
+4. Llama a la función con el número sin ese dígito y con lo nuevo acumulado.
+5. En la función principal, compara el inverso con el número original.
+
+<!-- ojo -->
+Piensa qué pasa con los ceros del final cuando quedan al principio.
+
+<!-- pregunta -->
+```quiz
+question: ¿Cuál es el inverso de 2500?
+options:
+  - "0052"
+  - "52"
+  - "5200"
+answer: 1
+explain: Al darlo vuelta, los ceros quedan al principio, y un número no lleva ceros a la izquierda.
+```

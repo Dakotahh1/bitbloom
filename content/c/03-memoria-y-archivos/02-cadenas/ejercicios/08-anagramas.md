@@ -120,3 +120,23 @@ int main(void) {
 
 <!-- explicacion -->
 Comparar las frases letra por letra no sirve, porque el orden no importa. Contar sí: dos frases son anagramas cuando sus 26 contadores coinciden. `tolower(c) - 'a'` convierte cada letra en un número entre 0 y 25, y `'a' + distinta` hace el camino inverso para mostrar la letra. El salto de línea que deja `fgets` no molesta, porque `isalpha` lo descarta.
+
+<!-- pasos -->
+1. Escribe una función que cuente cuántas veces está cada letra del alfabeto en un texto.
+2. Úsala con las dos líneas, cada una con su propio arreglo de contadores.
+3. Recorre los contadores desde la a y detente en la primera letra con cantidades distintas.
+4. Si no hay ninguna, son anagramas.
+
+<!-- ojo -->
+Se muestra la primera letra distinta según el alfabeto, no según el orden del texto.
+
+<!-- pregunta -->
+```quiz
+question: Las líneas son casa y cosa. ¿Qué letra se muestra?
+options:
+  - La a
+  - La o
+  - Ninguna, son anagramas
+answer: 0
+explain: La a está 2 veces en casa y 1 en cosa. La o también es distinta, pero viene después en el alfabeto.
+```

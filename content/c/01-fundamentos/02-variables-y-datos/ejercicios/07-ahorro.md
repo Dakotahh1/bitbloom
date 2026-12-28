@@ -83,3 +83,12 @@ int main(void) {
 
 <!-- explicacion -->
 `pow(base, exponente)` calcula la potencia de una vez, sin necesidad de repetir la multiplicación año por año. La tasa se divide por 100 porque viene en porcentaje: un 6 % es 0.06. Los intereses no necesitan otra fórmula: son lo que el monto creció respecto del capital.
+
+<!-- pasos -->
+1. Lee el capital y la tasa con decimales y la cantidad de años como entero.
+2. Convierte la tasa en el número por el que crece el monto cada año.
+3. Eleva ese número a la cantidad de años y multiplícalo por el capital.
+4. Los intereses son la diferencia entre el monto final y el capital. Muestra los dos valores.
+
+<!-- ojo -->
+La tasa viene en porcentaje: 3.5 significa 3.5 de cada 100.

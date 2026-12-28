@@ -190,3 +190,14 @@ int main(void) {
 
 <!-- explicacion -->
 El arreglo crece solo cuando aparece un candidato nuevo y ya no hay espacio. `realloc` puede mover el bloque a otra dirección, por eso su resultado se guarda primero en `mas`: si falla, `c` sigue apuntando a los datos y se pueden liberar. Después de ordenar, el empate en el primer lugar se reconoce mirando solo las dos primeras posiciones, porque nadie puede tener más votos que el primero.
+
+<!-- pasos -->
+1. Lee un nombre y repite mientras no sea el que marca el final.
+2. Busca ese candidato entre los que ya tienes.
+3. Si no está, agrégalo con cero votos. Si el arreglo está lleno, duplícalo antes.
+4. Súmale un voto y lee el siguiente nombre.
+5. Al terminar, ordena por votos y, si empatan, por nombre.
+6. Muestra los resultados y revisa si los dos primeros quedaron iguales.
+
+<!-- ojo -->
+Puede no llegar ningún voto, y puede haber un solo candidato, sin nadie con quien empatar.

@@ -148,3 +148,13 @@ int main(void) {
 
 <!-- explicacion -->
 Redondear el promedio a un decimal con `round(x * 10) / 10` hace que lo que se compara sea lo mismo que se muestra: así, dos estudiantes con 6.0 empatan de verdad y el desempate por apellido funciona. La comparación usa `<` y `>` en vez de restar, porque restar decimales y convertir el resultado a `int` perdería las diferencias menores que 1.
+
+<!-- pasos -->
+1. Para cada estudiante, lee su apellido y sus notas, y ve sumándolas.
+2. Calcula su promedio, redondéalo a un decimal y guárdalo.
+3. En la comparación va antes el promedio mayor. Si son iguales, decide el apellido.
+4. Ordena, muestra cada línea con su posición y cuenta los reprobados.
+5. Muestra ese total y libera la memoria.
+
+<!-- ojo -->
+Dos promedios que se ven iguales con un decimal tienen que empatar de verdad.

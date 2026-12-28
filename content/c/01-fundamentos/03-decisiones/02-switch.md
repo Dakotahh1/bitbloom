@@ -34,6 +34,17 @@ int main(void) {
 
 `break` termina el `switch`. Si lo omites, el programa sigue ejecutando los casos de abajo aunque no coincidan. A veces eso se usa a propósito para agrupar casos:
 
+```pip
+idea: Cada `case` termina con su `break`. Sin él, el programa sigue de largo por los casos de abajo.
+question: En el menú del ejemplo borras todos los break y la opción es 1. ¿Qué se muestra?
+options:
+  - Solo Ver saldo
+  - Las cuatro líneas
+  - Nada
+answer: 1
+explain: Entra en el caso 1 y sigue hacia abajo, con el default incluido, porque nada lo detiene.
+```
+
 ```c run
 #include <stdio.h>
 

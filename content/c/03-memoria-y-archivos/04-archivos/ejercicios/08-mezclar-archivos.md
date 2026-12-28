@@ -137,3 +137,24 @@ int main(void) {
 
 <!-- explicacion -->
 Cada archivo tiene siempre un número "en la mano", el último que se leyó y todavía no se escribe, y una variable que dice si ese número existe. En cada vuelta se escribe el menor de los disponibles y se repone solo ese. Cuando un archivo se termina, su variable queda en 0 y la condición escribe siempre del otro. En memoria nunca hay más de dos números, sin importar el tamaño de los archivos.
+
+<!-- pasos -->
+1. Lee el primer número de cada archivo y anota si lo conseguiste.
+2. Escribe en la salida el menor de los dos.
+3. Lee otro número, solo del archivo de donde salió ese.
+4. Si uno de los archivos se acaba, sigue con lo que queda del otro.
+5. Cuenta cada número que escribes y muestra el total al final.
+
+<!-- ojo -->
+Cualquiera de los dos archivos puede estar vacío.
+
+<!-- pregunta -->
+```quiz
+question: Tienes a mano un 4 de a.txt y un 2 de b.txt. ¿Qué haces?
+options:
+  - Escribes el 4 y lees otro de a.txt
+  - Escribes el 2 y lees otro de b.txt
+  - Escribes los dos y lees uno de cada archivo
+answer: 1
+explain: "El 4 tiene que esperar: en b.txt todavía podría venir un 3."
+```

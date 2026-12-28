@@ -137,3 +137,24 @@ int main(void) {
 
 <!-- explicacion -->
 Ordenar convierte el problema de contar en el de medir bloques. El índice `i` marca el inicio de cada bloque y `j` avanza hasta el primer valor distinto, así que `j - i` es cuántas veces aparece `v[i]`. Después, `i = j` salta directo al siguiente bloque. La comparación estricta `veces > mas_veces` deja la moda en el primer valor que alcanzó la mayor frecuencia, que es el menor porque la lista está ordenada.
+
+<!-- pasos -->
+1. Ordena la lista: los valores iguales quedan juntos.
+2. Parte en el primero y avanza mientras el valor no cambie: lo que avanzaste es cuántas veces aparece.
+3. Muestra el valor y su cuenta.
+4. Si esa cuenta supera a la mayor que llevabas, el valor pasa a ser la moda.
+5. Sigue desde donde quedaste, hasta el final.
+
+<!-- ojo -->
+Relee quién gana cuando varios valores empatan.
+
+<!-- pregunta -->
+```quiz
+question: La lista es 5 2 5 2 9. ¿Cuál es la moda?
+options:
+  - "5"
+  - "2"
+  - "9"
+answer: 1
+explain: El 2 y el 5 aparecen dos veces, y en un empate la moda es el menor.
+```

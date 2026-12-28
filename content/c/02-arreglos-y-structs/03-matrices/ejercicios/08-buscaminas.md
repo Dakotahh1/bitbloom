@@ -128,3 +128,24 @@ int main(void) {
 
 <!-- explicacion -->
 Las ocho vecinas de `(i, j)` forman un cuadrado de 3 por 3 centrado en ella, así que dos ciclos chicos las recorren todas. La casilla del centro también se visita, pero como no es una mina no suma nada. Las condiciones de borde van antes que `tablero[x][y] == '*'` en el `&&`: si la posición está fuera del tablero, la comparación ni siquiera se evalúa y nunca se lee una casilla que no existe.
+
+<!-- pasos -->
+1. Lee el tablero carácter por carácter.
+2. Recorre las casillas. Si hay una mina, muéstrala tal cual.
+3. Si no, revisa sus ocho vecinas y cuenta las minas.
+4. Antes de mirar una vecina, comprueba que esté dentro del tablero.
+5. Muestra la cuenta y salta de línea al terminar cada fila.
+
+<!-- ojo -->
+Las diagonales también cuentan, y las casillas del borde tienen menos vecinas.
+
+<!-- pregunta -->
+```quiz
+question: Una casilla vacía está en una esquina del tablero. ¿Cuántas vecinas tiene?
+options:
+  - "8"
+  - "4"
+  - "3"
+answer: 2
+explain: En una esquina solo existen la del lado, la de arriba o la de abajo, y la que está en diagonal.
+```

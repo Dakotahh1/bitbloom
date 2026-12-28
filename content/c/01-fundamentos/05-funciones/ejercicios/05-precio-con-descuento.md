@@ -115,3 +115,13 @@ int main(void) {
 
 <!-- explicacion -->
 La función hace una sola cosa, calcular un precio, y no sabe nada de cómo se leen los datos ni de cómo se muestran. Eso permite usarla dentro del ciclo con cada producto. La multiplicación va antes de la división: `precio * descuento / 100` conserva el resultado, mientras que `descuento / 100 * precio` daría 0 para cualquier descuento menor que 100, por la división entera.
+
+<!-- pasos -->
+1. En la función, calcula el descuento en pesos y réstaselo al precio.
+2. Lee cuántos productos vienen y repite esa cantidad de veces.
+3. En cada vuelta lee el precio y el descuento, y guarda lo que devuelve la función.
+4. Muestra el producto con su número y agrega su precio final al total.
+5. Después del ciclo, muestra el total.
+
+<!-- ojo -->
+El total suma los precios ya rebajados, y los productos se numeran desde el 1.

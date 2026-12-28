@@ -124,3 +124,12 @@ int main(void) {
 
 <!-- explicacion -->
 Un solo recorrido junta toda la información y después cada regla se decide por separado. Los cinco `if` son independientes a propósito: con `else if`, el programa mostraría solo el primer problema y el usuario tendría que adivinar el resto. El contador `problemas` sirve únicamente para saber si hay que felicitar al final.
+
+<!-- pasos -->
+1. Averigua el largo de la contraseña.
+2. Recórrela contando mayúsculas, minúsculas, dígitos y espacios.
+3. Revisa las reglas en el orden de la tabla y muestra el mensaje de cada una que falle.
+4. Lleva la cuenta de las que fallaron: si no hubo ninguna, es segura.
+
+<!-- ojo -->
+Pueden fallar varias reglas a la vez, y los mensajes salen en el orden de la tabla.

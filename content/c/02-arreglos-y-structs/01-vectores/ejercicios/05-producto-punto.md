@@ -99,3 +99,11 @@ int main(void) {
 
 <!-- explicacion -->
 Los dos vectores llegan uno después del otro, así que hay que guardar el primero completo antes de leer el segundo. Después, un solo ciclo recorre las dos listas con el mismo índice: `a[i]` y `b[i]` son siempre los elementos de la misma posición.
+
+<!-- pasos -->
+1. Lee el largo y después los dos vectores, cada uno en su arreglo.
+2. Recorre las posiciones y multiplica los dos elementos de cada una.
+3. Acumula esos productos y muestra el total.
+
+<!-- ojo -->
+Primero viene un vector completo y después el otro: no llegan de a pares.

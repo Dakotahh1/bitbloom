@@ -78,3 +78,12 @@ int main(void) {
 
 <!-- explicacion -->
 El `for` parte en 2 y avanza con `i += 2`, así que solo pasa por los pares y no necesita revisar cada número con `%`. El contador y la suma parten en 0 antes del ciclo; si `n` es 1, el ciclo no da ninguna vuelta y los dos quedan en 0, que es justo lo correcto.
+
+<!-- pasos -->
+1. Prepara un contador y una suma en cero.
+2. Recorre los pares: parte en el 2 y avanza de dos en dos hasta el número leído.
+3. En cada vuelta, cuenta uno más y agrégalo a la suma.
+4. Muestra los dos resultados.
+
+<!-- ojo -->
+El número leído también cuenta si es par, y puede que no haya ningún par.

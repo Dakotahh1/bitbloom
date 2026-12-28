@@ -86,3 +86,12 @@ int main(void) {
 
 <!-- explicacion -->
 Con enteros, `n / k` descarta los decimales y entrega justo lo que recibe cada persona, y `n % k` lo que sobra. Para dar uno más a cada uno se necesitan `k * (cada_uno + 1)` dulces en total; los que faltan son la diferencia con los `n` que ya hay. No hace falta ningún `if`: la cuenta funciona aunque no sobre ninguno.
+
+<!-- pasos -->
+1. Lee los dos enteros.
+2. Cada persona recibe la parte entera de la división, y lo que sobra es el resto.
+3. Piensa cuántos dulces harían falta en total si cada persona recibiera uno más.
+4. Réstale a esa cantidad los dulces que hay: eso es lo que falta.
+
+<!-- ojo -->
+Piensa qué pasa con la última línea cuando no sobra ningún dulce.

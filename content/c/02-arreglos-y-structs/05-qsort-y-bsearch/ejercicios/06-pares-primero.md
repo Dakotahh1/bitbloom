@@ -113,3 +113,23 @@ int main(void) {
 
 <!-- explicacion -->
 `x_impar` vale 1 si el número es impar y 0 si es par. Cuando las paridades difieren, `x_impar - y_impar` es -1 si `x` es el par (va primero) y 1 si es el impar. Solo cuando las dos coinciden se llega a comparar los valores, con el ternario. Preguntar `x % 2 != 0` en vez de `x % 2 == 1` hace que los impares negativos, cuyo resto es -1, se clasifiquen bien.
+
+<!-- pasos -->
+1. En la función de comparación, averigua si cada número es par o impar.
+2. Si uno es par y el otro no, el par va antes.
+3. Si los dos son del mismo tipo, va antes el menor.
+4. Ordena la lista una sola vez y muéstrala.
+
+<!-- ojo -->
+Los negativos también pueden ser impares, y entonces su resto al dividir por 2 no es 1.
+
+<!-- pregunta -->
+```quiz
+question: ¿Cómo queda la lista 3 8 1 2?
+options:
+  - "1 2 3 8"
+  - "2 8 1 3"
+  - "8 2 3 1"
+answer: 1
+explain: Van primero los pares, de menor a mayor, y después los impares, también de menor a mayor.
+```

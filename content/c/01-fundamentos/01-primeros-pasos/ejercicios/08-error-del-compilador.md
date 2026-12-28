@@ -57,3 +57,23 @@ int main(void) {
 
 <!-- explicacion -->
 Las comillas simples de `';'` no necesitan escape dentro de un texto con comillas dobles. En la segunda línea, cada `\"` muestra una comilla y `\\n` muestra los caracteres `\` y `n`, sin saltar de línea. Las dos últimas solo piden la cantidad exacta de espacios: `printf("Hola\n")` mide 16 caracteres y va después de 4 espacios, así que el símbolo cae en la columna 21.
+
+<!-- pasos -->
+1. Escribe la primera línea tal cual: solo lleva letras, números y signos normales.
+2. En la segunda, pon los 4 espacios del principio y usa secuencias de escape para las comillas y para la barra que se ve.
+3. En la tercera y la cuarta, pon 20 espacios y después el signo que corresponde.
+4. Revisa que la flecha quede justo después del paréntesis de más arriba.
+
+<!-- ojo -->
+La segunda línea muestra una instrucción escrita: ahí la barra y la letra n se ven, no hacen un salto.
+
+<!-- pregunta -->
+```quiz
+question: ¿Cuántos espacios van antes de la flecha?
+options:
+  - "4"
+  - "20"
+  - "21"
+answer: 1
+explain: Está en la columna 21, así que antes van 20 espacios. El punto y coma de abajo queda en la misma columna.
+```

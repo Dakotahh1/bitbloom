@@ -66,3 +66,11 @@ int main(void) {
 
 <!-- explicacion -->
 Los paréntesis hacen que primero se sumen las tres notas y después se divida el total. Sin ellos, `n1 + n2 + n3 / 3` dividiría solo la tercera nota. `%.1f` se encarga de redondear a un decimal al mostrar.
+
+<!-- pasos -->
+1. Lee las tres notas en variables con decimales.
+2. Súmalas primero, todas juntas.
+3. Divide esa suma por tres y muestra el resultado con un decimal.
+
+<!-- ojo -->
+El promedio se muestra con un solo decimal, redondeado.

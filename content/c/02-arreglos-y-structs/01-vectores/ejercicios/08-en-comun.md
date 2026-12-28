@@ -131,3 +131,12 @@ int main(void) {
 
 <!-- explicacion -->
 `contiene` se usa para dos preguntas distintas. Con la segunda lista responde si el valor es común; con la primera, pero pasando `i` como largo, responde si el valor ya había salido antes de la posición actual. Ese segundo uso funciona porque la función solo mira las primeras `n` posiciones que recibe. El texto `En común:` se muestra recién al encontrar el primer valor, para no dejarlo colgando cuando no hay ninguno.
+
+<!-- pasos -->
+1. Escribe una función que diga si un valor está entre los primeros elementos de un arreglo.
+2. Recorre la primera lista y pregunta si cada valor está en la segunda.
+3. Muéstralo solo si no había aparecido antes en la primera.
+4. Cuenta cuántos mostraste para avisar si no hubo ninguno.
+
+<!-- ojo -->
+Un valor que se repite se muestra una sola vez, en el orden de la primera lista.

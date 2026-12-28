@@ -116,3 +116,12 @@ int main(void) {
 
 <!-- explicacion -->
 Cada intercambio de vecinos corrige exactamente un par de elementos que estaban en el orden equivocado. Por eso, si los datos ya vienen ordenados, la cantidad es 0, y si vienen al revés, es la máxima posible: n × (n - 1) / 2.
+
+<!-- pasos -->
+1. Compara cada elemento con su vecino de la derecha, de principio a fin.
+2. Si están en el orden equivocado, intercámbialos y cuenta un intercambio.
+3. Repite la pasada: después de cada una, el mayor de los que faltaban queda al final.
+4. Devuelve la cantidad de intercambios y muestra el arreglo ordenado.
+
+<!-- ojo -->
+Se cuentan los intercambios que de verdad ocurren, no las comparaciones.

@@ -1,0 +1,91 @@
+- question: ¿Cuándo necesito malloc?
+  also:
+    - para qué sirve la memoria dinámica
+    - arreglo de tamaño variable
+    - no sé el tamaño hasta que el usuario lo escribe
+  lesson: malloc-y-free
+  answer: |
+    Cuando el tamaño se conoce recién al ejecutar el programa, o cuando una función tiene que crear un arreglo y devolverlo. Si el máximo es chico y conocido, un arreglo normal es más simple.
+- question: ¿Por qué malloc lleva sizeof?
+  also:
+    - cuántos bytes pido
+    - calcular el tamaño de la memoria
+    - malloc(n) no alcanza
+  lesson: malloc-y-free#paso-a-paso
+  answer: |
+    Porque `malloc` recibe bytes, no elementos. Se multiplica la cantidad por lo que ocupa cada uno:
+
+    ```c
+    int *v = malloc(n * sizeof(int));
+    ```
+- question: ¿Qué pasa si no uso free?
+  also:
+    - fuga de memoria
+    - memory leak
+    - olvidé liberar la memoria
+  lesson: malloc-y-free#por-que-hay-que-liberar
+  answer: |
+    La memoria queda ocupada aunque ya nadie la use: es una fuga. En un programa corto casi no se nota, pero en uno que pide memoria muchas veces termina por agotarla.
+- question: ¿Puedo usar un puntero después de free?
+  also:
+    - usar memoria liberada
+    - liberar dos veces
+    - por qué poner el puntero en NULL
+  lesson: malloc-y-free#por-que-hay-que-liberar
+  answer: |
+    No. El puntero sigue guardando la dirección, pero esa memoria ya no es tuya. Tampoco se puede liberar dos veces. Si el puntero va a seguir existiendo, déjalo en `NULL` después del `free`.
+- question: ¿Cómo agrando un arreglo?
+  also:
+    - usar realloc
+    - se llenó el arreglo
+    - agregar más elementos de los que caben
+  lesson: realloc#como-funciona
+  answer: |
+    Con `realloc`, que conserva lo que había. Guarda el resultado en otra variable y revísalo antes de reemplazar el puntero:
+
+    ```c
+    int *nuevo = realloc(v, capacidad * sizeof(int));
+    if (nuevo == NULL) { free(v); return 1; }
+    v = nuevo;
+    ```
+- question: ¿Por qué se duplica la capacidad en vez de sumarle uno?
+  also:
+    - crecer de a una casilla
+    - capacidad *= 2
+    - es lento agrandar el arreglo
+  lesson: realloc#por-que-duplicar
+  answer: |
+    Porque cada ampliación puede copiar todo el arreglo. De a una casilla, copias en cada dato nuevo; duplicando, solo de vez en cuando: para llegar a mil datos bastan unas diez ampliaciones.
+- question: ¿Puedo devolver un arreglo desde una función?
+  also:
+    - función que crea un arreglo
+    - return de un vector
+    - el arreglo desaparece al terminar la función
+  lesson: malloc-y-free#funciones-que-crean-arreglos
+  answer: |
+    Si lo pediste con `malloc`, sí: devuelves el puntero, y quien lo recibe lo libera. Un arreglo local no sirve, porque deja de existir cuando la función termina.
+- question: ¿Qué diferencia hay entre malloc y calloc?
+  also:
+    - memoria en cero
+    - calloc
+    - reservar e inicializar
+  lesson: malloc-y-free#funciones-que-crean-arreglos
+  answer: |
+    Las dos reservan memoria, pero `calloc(n, sizeof(int))` la entrega en cero y `malloc` la deja con basura. `calloc` recibe la cantidad y el tamaño por separado.
+- question: ¿Cómo creo una matriz con malloc?
+  also:
+    - matriz dinámica
+    - puntero a puntero
+    - int **m
+  lesson: malloc-y-free#funciones-que-crean-arreglos
+  answer: |
+    Con un arreglo de punteros, donde cada uno apunta a su fila. Después se usa como siempre, `m[i][j]`:
+
+    ```c
+    int **m = malloc(f * sizeof(int *));
+    for (int i = 0; i < f; i++) {
+        m[i] = malloc(c * sizeof(int));
+    }
+    ```
+
+    Para liberarla, primero cada fila y al final `m`.

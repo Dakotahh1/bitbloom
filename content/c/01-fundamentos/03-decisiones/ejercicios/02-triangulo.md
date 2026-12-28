@@ -84,3 +84,13 @@ int main(void) {
 
 <!-- explicacion -->
 Lo primero es descartar los casos imposibles: si algún lado es mayor o igual que la suma de los otros dos, no hay triángulo. Después el orden de las condiciones importa: un triángulo equilátero también tiene dos lados iguales, así que hay que preguntar por él antes que por el isósceles.
+
+<!-- pasos -->
+1. Lee los tres lados.
+2. Descarta primero los que no forman un triángulo: basta con que un lado sea igual o mayor que la suma de los otros dos.
+3. Si lo forman, revisa si los tres son iguales.
+4. Si no, revisa si alguna pareja es igual: hay tres parejas posibles.
+5. Si nada se cumplió, los tres son distintos.
+
+<!-- ojo -->
+Antes de mirar si hay lados iguales, comprueba que de verdad formen un triángulo.

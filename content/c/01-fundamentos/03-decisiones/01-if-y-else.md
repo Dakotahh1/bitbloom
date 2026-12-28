@@ -59,10 +59,10 @@ idea: Para preguntar si un valor está entre dos números se escriben dos compar
 question: ¿Qué condición revisa que edad esté entre 18 y 30, incluidos los dos?
 options:
   - "18 <= edad <= 30"
-  - "edad >= 18 && edad <= 30"
-  - "edad >= 18 || edad <= 30"
+  - edad >= 18 && edad <= 30
+  - edad >= 18 || edad <= 30
 answer: 1
-explain: "Las dos comparaciones tienen que cumplirse a la vez. Con || pasaría cualquier edad, porque todas cumplen al menos una."
+explain: Las dos comparaciones tienen que cumplirse a la vez. Con || pasaría cualquier edad, porque todas cumplen al menos una.
 ```
 
 ## Varios caminos con else if
@@ -87,6 +87,17 @@ int main(void) {
 ```
 
 Cambia el valor de `temperatura` y vuelve a ejecutar. Fíjate que en el segundo `if` no hace falta escribir `temperatura >= 10`: si el programa llegó ahí, es porque la primera condición fue falsa.
+
+```pip
+idea: "Con `else if` se ejecuta un solo camino: el primero que se cumple. Por eso importa el orden en que los escribes."
+question: Primero preguntas si la nota es al menos 4.0 y después, con else if, si es al menos 6.0. ¿Qué pasa con un 6.5?
+options:
+  - Entra solo en el primero
+  - Entra solo en el segundo
+  - Entra en los dos
+answer: 0
+explain: Un 6.5 ya cumple la primera condición, así que la segunda ni se revisa. Hay que preguntar primero por la más exigente.
+```
 
 ## Verdadero y falso en C
 

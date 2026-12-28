@@ -1,0 +1,79 @@
+- question: ¿Qué diferencia hay entre mostrar y devolver un valor?
+  also:
+    - printf o return
+    - mi función no entrega el resultado
+    - qué hace return
+  lesson: tus-propias-funciones#las-partes-de-una-funcion
+  answer: |
+    `printf` escribe en la pantalla, y ahí termina. `return` entrega el valor a quien llamó a la función, que puede guardarlo o usarlo en otra cuenta:
+
+    ```c
+    int r = cuadrado(4) + 1;   // 17
+    ```
+- question: ¿Qué es un prototipo y cuándo lo necesito?
+  also:
+    - la función está escrita debajo de main
+    - implicit declaration of function
+    - declarar una función antes de usarla
+  lesson: tus-propias-funciones#prototipos
+  answer: |
+    Es la primera línea de la función terminada en punto y coma. La necesitas cuando la llamas antes de escribirla, porque el compilador lee de arriba hacia abajo.
+
+    ```c
+    int mayor(int a, int b);
+    ```
+- question: ¿Por qué mi función no cambia la variable de main?
+  also:
+    - paso por valor
+    - modifiqué el parámetro y no pasó nada
+    - la función recibe una copia
+  lesson: programacion-modular#variables-locales
+  answer: |
+    Porque recibe una copia del valor. Lo que haga con ella no toca la original. Devuelve el resultado y guárdalo: `x = duplicar(x);`.
+- question: ¿Qué significa void?
+  also:
+    - función que no devuelve nada
+    - función sin return
+    - qué pongo antes del nombre de la función
+  lesson: tus-propias-funciones#varios-parametros-y-funciones-void
+  answer: |
+    Que la función no devuelve ningún valor: hace algo, como mostrar un menú, y termina. Se llama en una línea sola, `mostrarLinea(20);`, sin guardar nada.
+- question: ¿Qué es un parámetro?
+  also:
+    - los datos que van entre paréntesis
+    - diferencia entre parámetro y argumento
+    - cómo le paso datos a una función
+  lesson: tus-propias-funciones#las-partes-de-una-funcion
+  answer: |
+    Una variable de la función que recibe el dato con que la llamas. En `cuadrado(4)`, el 4 se copia en el parámetro `x`. Si hay varios, se copian en orden, así que importa cómo los escribes.
+- question: ¿Qué es una variable local?
+  also:
+    - dos funciones con variables del mismo nombre
+    - usar en main una variable de otra función
+    - la variable no existe fuera de la función
+  lesson: programacion-modular#variables-locales
+  answer: |
+    Una variable declarada dentro de una función. Existe solo mientras esa función se ejecuta y nadie más la ve. Por eso dos funciones pueden usar el mismo nombre sin chocar.
+- question: ¿Cómo divido un problema en funciones?
+  also:
+    - cuántas funciones hago
+    - programación modular
+    - mi main es muy largo
+  lesson: programacion-modular
+  answer: |
+    Escribe en palabras los pasos que darías y mira cuáles se pueden nombrar con un verbo: leer, contar, decidir, mostrar. Cada uno puede ser una función que hace una sola cosa. En `main` queda solo el orden de los pasos.
+- question: ¿Puedo tener varios return en una función?
+  also:
+    - return dentro de un if
+    - terminar antes la función
+    - qué pasa después de un return
+  lesson: tus-propias-funciones#prototipos
+  answer: |
+    Sí. La función termina en el primero que se ejecuta y se salta lo que viene después. Es útil para responder apenas sabes el resultado:
+
+    ```c
+    if (a > b) {
+        return a;
+    }
+    return b;
+    ```

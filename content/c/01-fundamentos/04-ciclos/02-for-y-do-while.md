@@ -20,6 +20,17 @@ int main(void) {
 
 Se lee así: "parte con `i` en 1; mientras `i <= 5`, ejecuta el bloque y después haz `i++`". Es exactamente lo mismo que el `while` de la lección anterior, pero más compacto.
 
+```pip
+idea: En un `for`, el cambio ocurre al final de cada vuelta, y recién ahí se vuelve a revisar la condición.
+question: ¿Cuántas vueltas da for (int i = 0; i < 4; i++)?
+options:
+  - "3"
+  - "4"
+  - "5"
+answer: 1
+explain: La variable toma los valores 0, 1, 2 y 3. Al llegar a 4, la condición ya no se cumple.
+```
+
 El cambio no tiene que ser de a uno. Para contar hacia atrás de dos en dos:
 
 ```c run
@@ -80,6 +91,17 @@ int main(void) {
 ## Ciclos anidados
 
 Un ciclo puede ir dentro de otro. Por cada vuelta del ciclo de afuera, el de adentro da todas sus vueltas. Así se dibuja un rectángulo de 3 filas y 5 columnas:
+
+```pip
+idea: Por cada vuelta del ciclo de afuera, el de adentro parte de nuevo y da todas las suyas.
+question: El ciclo de afuera da 4 vueltas y el de adentro 3. ¿Cuántas veces se ejecuta lo de más adentro?
+options:
+  - "7"
+  - "12"
+  - "3"
+answer: 1
+explain: Son 3 vueltas por cada una de las 4 de afuera, y 4 por 3 es 12.
+```
 
 ```c run
 #include <stdio.h>

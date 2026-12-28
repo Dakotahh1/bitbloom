@@ -104,3 +104,13 @@ int main(void) {
 
 <!-- explicacion -->
 Con un arreglo estático habría que adivinar un máximo. Con `malloc` se pide justo lo necesario, sea 3 o 100000 datos. La suma se guarda en `long long` porque cien mil números grandes pueden superar el límite de un `int`.
+
+<!-- pasos -->
+1. Lee la cantidad y pide memoria para esa cantidad de enteros.
+2. Lee los números y súmalos en una variable donde quepan sumas grandes.
+3. Calcula el promedio con decimales y muéstralo.
+4. Recorre otra vez el arreglo y muestra los que lo superan, separados por un espacio.
+5. Si ninguno lo superó, avisa. Libera la memoria al final.
+
+<!-- ojo -->
+Un número igual al promedio no lo supera.

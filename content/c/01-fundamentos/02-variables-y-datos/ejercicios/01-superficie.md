@@ -60,3 +60,11 @@ int main(void) {
 
 <!-- explicacion -->
 Como las medidas pueden tener decimales, se guardan en `float` y se leen con `%f`. El producto se calcula directo dentro del `printf` y `%.2f` lo muestra con dos decimales.
+
+<!-- pasos -->
+1. Prepara dos variables que puedan guardar decimales, una para el largo y otra para el ancho.
+2. Lee las dos medidas.
+3. Multiplícalas y muestra el resultado con dos decimales.
+
+<!-- ojo -->
+Las medidas pueden traer decimales, y la respuesta lleva siempre dos.

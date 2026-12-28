@@ -89,3 +89,13 @@ int main(void) {
 
 <!-- explicacion -->
 El ciclo externo recorre los candidatos y el interno busca divisores. No hace falta probar todos: si un número tiene un divisor, alguno de ellos es menor o igual que su raíz cuadrada, por eso basta con `d * d <= candidato`. El `break` corta la búsqueda apenas aparece un divisor. Probar hasta `candidato - 1` también es correcto, solo que más lento.
+
+<!-- pasos -->
+1. Recorre los candidatos desde el 2 hasta el número leído.
+2. Para cada uno, supón que es primo y prueba si algún número desde el 2 lo divide exacto. Basta con probar hasta su raíz cuadrada.
+3. Si aparece un divisor, ya no es primo y puedes dejar de buscar.
+4. Si sigue siendo primo, muéstralo y cuéntalo, con un espacio antes desde el segundo.
+5. Si al final no encontraste ninguno, avisa.
+
+<!-- ojo -->
+El 1 no es primo, y el número leído también puede estar en la lista.

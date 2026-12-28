@@ -92,3 +92,12 @@ int main(void) {
 
 <!-- explicacion -->
 `switch` compara el número con cada `case` y salta directo al que coincide, lo que se lee mejor que siete `else if` seguidos. El `break` corta la ejecución al terminar cada día; sin él, el programa seguiría mostrando los días siguientes. `default` atrapa todo lo que no calzó con ningún caso.
+
+<!-- pasos -->
+1. Lee el número.
+2. Compáralo con cada valor del 1 al 7 y muestra el nombre del día que le toca.
+3. Cierra cada caso para que no siga con el de abajo.
+4. Deja un caso final para los números que no son ningún día.
+
+<!-- ojo -->
+La semana empieza en lunes, y no todos los números corresponden a un día.

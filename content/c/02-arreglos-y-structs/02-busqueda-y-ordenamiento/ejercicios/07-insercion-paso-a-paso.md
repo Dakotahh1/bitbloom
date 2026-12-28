@@ -132,3 +132,12 @@ int main(void) {
 
 <!-- explicacion -->
 El `while` corre una posición a la derecha cada elemento mayor que `actual`, empezando por el que está justo a su izquierda, y se detiene al encontrar uno menor o igual, o al llegar al inicio. El orden de la condición `j >= 0 && v[j] > actual` importa: si `j` ya es -1, el `&&` no alcanza a leer `v[-1]`. Al salir, `j + 1` es el hueco donde va `actual`.
+
+<!-- pasos -->
+1. Empieza por el segundo elemento y guárdalo aparte.
+2. Corre un lugar a la derecha los de su izquierda que sean mayores que él.
+3. Pon el elemento en el espacio que quedó.
+4. Muestra el arreglo completo y sigue con el que viene.
+
+<!-- ojo -->
+Se muestra una línea por cada paso, aunque el arreglo no haya cambiado.

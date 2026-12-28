@@ -93,3 +93,12 @@ int main(void) {
 
 <!-- explicacion -->
 Separar el problema en dos pasos lo simplifica: primero normalizar el texto y después compararlo. Al copiar solo las letras, los espacios y el `'\n'` final desaparecen solos. Basta con recorrer hasta la mitad, porque cada comparación revisa dos posiciones a la vez.
+
+<!-- pasos -->
+1. Copia en otro arreglo solo las letras, en minúscula, y ciérralo con el carácter nulo.
+2. Compara la primera con la última, la segunda con la penúltima, y así hasta la mitad.
+3. Si alguna pareja no coincide, no es palíndromo.
+4. Muestra el mensaje que corresponde.
+
+<!-- ojo -->
+Los espacios no cuentan, y una mayúscula vale igual que su minúscula.

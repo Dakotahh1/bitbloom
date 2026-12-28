@@ -95,3 +95,12 @@ int main(void) {
 
 <!-- explicacion -->
 Para orden descendente, cuando `x` es mayor la función responde negativo, es decir, "x va antes". `qsort` hace el resto. Fíjate que se le pasa `n` y no 1000: solo se ordenan los elementos que de verdad se usaron.
+
+<!-- pasos -->
+1. Lee los números en el arreglo.
+2. Escribe la función de comparación: convierte los dos punteros y lee sus valores.
+3. Para que el mayor vaya antes, responde negativo cuando el primero es más grande.
+4. Ordena con la función de la biblioteca y muestra el resultado separado por espacios.
+
+<!-- ojo -->
+Entre dos negativos, el mayor es el que está más cerca de cero.

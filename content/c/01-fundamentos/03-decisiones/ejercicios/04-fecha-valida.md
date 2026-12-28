@@ -100,3 +100,24 @@ int main(void) {
 
 <!-- explicacion -->
 Separar el problema en dos pasos lo hace más fácil: primero averiguar cuántos días tiene el mes y después comparar. Si el mes no existe, `diasMes` queda en 31, pero no importa, porque la condición final revisa también que el mes esté entre 1 y 12.
+
+<!-- pasos -->
+1. Averigua cuántos días tiene ese mes: 30, 31 o el caso especial de febrero.
+2. Para febrero, revisa si el año es bisiesto con la regla del enunciado.
+3. Comprueba que el mes esté entre 1 y 12.
+4. Comprueba que el día esté entre 1 y los días de ese mes.
+5. La fecha es válida solo si todo se cumple a la vez.
+
+<!-- ojo -->
+No basta con revisar el día: el mes también puede venir mal.
+
+<!-- pregunta -->
+```quiz
+question: ¿Existe el 29 de febrero de 2100?
+options:
+  - Sí, porque 2100 es divisible por 4
+  - No, porque es divisible por 100 y no por 400
+  - No, porque febrero nunca tiene 29 días
+answer: 1
+explain: Los años que terminan en dos ceros solo son bisiestos si también se dividen por 400, como el 2000.
+```

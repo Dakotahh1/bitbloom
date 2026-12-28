@@ -132,3 +132,13 @@ int main(void) {
 
 <!-- explicacion -->
 El ciclo interno parte en `j = i + 1`, así que solo visita las posiciones sobre la diagonal: cada par se compara una sola vez y la diagonal, que siempre coincide consigo misma, se salta. El `return 0` dentro de los dos ciclos los corta de una vez en cuanto aparece la primera diferencia, sin necesidad de una variable que avise a los dos niveles.
+
+<!-- pasos -->
+1. Recorre solo las posiciones que están sobre la diagonal.
+2. Compara cada una con su espejo: la que tiene la fila y la columna cambiadas.
+3. Si alguna no coincide, guarda su posición en las variables apuntadas y responde que no es simétrica.
+4. Si todas coinciden, responde que sí.
+5. En la función principal, muestra el resultado con las posiciones contadas desde 1.
+
+<!-- ojo -->
+Si varias no coinciden, se informa solo la primera, recorriendo fila por fila.

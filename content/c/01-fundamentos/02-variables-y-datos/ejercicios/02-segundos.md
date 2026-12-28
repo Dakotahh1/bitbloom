@@ -64,3 +64,12 @@ int main(void) {
 
 <!-- explicacion -->
 `total / 3600` cuenta las horas completas. `total % 3600` es lo que sobra después de quitar esas horas, y al dividirlo por 60 salen los minutos. Los segundos que quedan son el resto de dividir por 60. Todo es división entera, así que no hace falta ningún `if`.
+
+<!-- pasos -->
+1. Guarda el total de segundos en una variable entera.
+2. Piensa cuántos segundos tiene una hora: las horas son las veces completas que cabe en el total.
+3. Con los segundos que sobran, calcula los minutos de la misma manera.
+4. Lo que sobra de los minutos son los segundos. Muestra los tres valores en una línea.
+
+<!-- ojo -->
+Los tres valores se muestran siempre, aunque alguno sea cero.

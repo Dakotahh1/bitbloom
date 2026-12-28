@@ -9,6 +9,17 @@ Buscar un dato es una de las tareas más comunes de un programa: un RUT en una l
 
 Recorres el arreglo desde el principio y comparas cada elemento con lo que buscas. Si lo encuentras, devuelves su posición. Si llegas al final sin encontrarlo, devuelves un valor que no puede ser una posición, como -1.
 
+```pip
+idea: Solo sabes que un valor no está después de revisar todo el arreglo. Por eso el `return -1` va después del ciclo, no adentro.
+question: Pones el return -1 en un else dentro del ciclo. ¿Qué pasa si el valor está en la tercera posición?
+options:
+  - Lo encuentra igual
+  - Responde que no está
+  - El programa no termina
+answer: 1
+explain: La primera posición no coincide, entra al else y devuelve -1 sin mirar las demás.
+```
+
 ```c run
 #include <stdio.h>
 
@@ -74,6 +85,17 @@ int main(void) {
 
 > [!IMPORTANT]
 > La búsqueda binaria solo funciona si el arreglo está ordenado. Sobre datos desordenados da resultados equivocados sin avisar.
+
+```pip
+idea: "La búsqueda binaria confía en el orden: con datos desordenados descarta la mitad equivocada y no avisa."
+question: El arreglo es {8, 3, 10, 1}, sin ordenar. ¿Qué responde la búsqueda binaria si buscas el 8?
+options:
+  - La posición 0
+  - Que no está
+  - Un error al compilar
+answer: 1
+explain: Primero mira el 3. Como 8 es mayor, descarta todo lo que está a la izquierda, justo donde estaba.
+```
 
 ```quiz
 question: En la búsqueda binaria, si v[medio] es menor que el valor buscado, ¿qué se hace?

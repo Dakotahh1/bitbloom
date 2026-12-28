@@ -40,6 +40,16 @@ int main(void) {
 
 Para encontrar el elemento con el mayor valor en algún campo, guarda la **posición** del mejor y no solo el valor. Así después puedes mostrar todos sus datos:
 
+```pip
+idea: "Cuando busques el mejor, guarda su posición y no su valor: con la posición llegas a todos sus datos."
+question: Guardaste solo el precio más alto, 24990. ¿Puedes mostrar el nombre de ese producto?
+options:
+  - Sí, el precio trae el nombre
+  - No, hay que volver a buscar de quién es
+answer: 1
+explain: "Un número suelto no dice de dónde salió. La posición sí: bodega[mejor] tiene todos los campos."
+```
+
 ```c
 int mejor = 0;
 for (int i = 1; i < n; i++) {

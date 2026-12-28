@@ -45,3 +45,23 @@ int main(void) {
 
 <!-- explicacion -->
 Aquí aparecen juntas tres secuencias de escape: `\t` para la tabulación, `\"` para cada comilla y `\\` para cada barra de la ruta. Un detalle traicionero: si escribes `\t` dentro de la ruta pensando en la carpeta `tareas`, C lo interpreta como tabulación. Por eso la ruta lleva `\\tareas`.
+
+<!-- pasos -->
+1. Mira la primera línea y marca lo que no se puede escribir directo: la tabulación, las comillas y las barras invertidas.
+2. Cambia cada uno por su secuencia de escape y deja el resto como texto normal.
+3. Haz lo mismo con la segunda línea.
+4. Termina las dos con un salto.
+
+<!-- ojo -->
+Entre los dos puntos y la comilla hay una tabulación, no espacios.
+
+<!-- pregunta -->
+```quiz
+question: ¿Cuántas barras invertidas se tienen que ver en la ruta?
+options:
+  - "4"
+  - "5"
+  - "8"
+answer: 0
+explain: "Se ven cuatro: una antes de cada carpeta y otra antes del archivo. En el código escribes el doble, porque cada una lleva su secuencia de escape."
+```

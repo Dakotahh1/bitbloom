@@ -1,0 +1,82 @@
+- question: ¿Para qué sirve un struct?
+  also:
+    - agrupar datos de una misma cosa
+    - guardar nombre, edad y promedio juntos
+    - diferencia entre struct y arreglo
+  lesson: struct
+  answer: |
+    Junta en una sola variable los datos que describen una cosa, aunque sean de distinto tipo: el nombre, el stock y el precio de un producto. Un arreglo, en cambio, guarda muchos valores del mismo tipo.
+- question: ¿Qué diferencia hay entre el punto y la flecha?
+  also:
+    - cuándo uso -> en un struct
+    - acceder a un campo con un puntero
+    - p->precio o p.precio
+  lesson: struct#punteros-a-struct
+  answer: |
+    El punto se usa con la variable y la flecha con un puntero a ella:
+
+    ```c
+    e.promedio = 6.1;    // e es un Estudiante
+    p->promedio = 6.1;   // p es un Estudiante *
+    ```
+
+    `p->promedio` es una forma corta de `(*p).promedio`.
+- question: ¿Para qué sirve typedef?
+  also:
+    - ponerle nombre a un struct
+    - definir un tipo nuevo
+    - typedef struct
+  lesson: struct#como-se-lee
+  answer: |
+    Le da un nombre al tipo. Con `typedef struct { ... } Producto;` después escribes `Producto p;`, igual que con `int`. Sin él tendrías que repetir la palabra `struct` en cada declaración.
+- question: ¿Por qué el nombre no lleva & en scanf?
+  also:
+    - leer un texto dentro de un struct
+    - scanf con %s sin ampersand
+    - leer los campos de un struct
+  lesson: struct#leer-un-struct
+  answer: |
+    Porque el nombre es un arreglo de caracteres, y el nombre de un arreglo ya es una dirección. Los demás campos son variables normales y sí llevan `&`:
+
+    ```c
+    scanf("%s %f", e.nombre, &e.promedio);
+    ```
+- question: ¿Puedo copiar un struct con un igual?
+  also:
+    - asignar un struct a otro
+    - comparar dos structs
+    - copiar todos los campos a la vez
+  lesson: struct#copiar-y-pasar-structs
+  answer: |
+    Sí: `b = a;` copia todos los campos. Lo que no se puede es compararlos con `==`: hay que comparar campo por campo.
+- question: ¿Por qué mi función no cambia el struct?
+  also:
+    - modificar un struct dentro de una función
+    - pasar un struct por referencia
+    - el saldo queda igual después de llamar a la función
+  lesson: struct#punteros-a-struct
+  answer: |
+    Porque recibió una copia. Haz que reciba un puntero, usa la flecha dentro y entrega la dirección al llamarla:
+
+    ```c
+    void depositar(Cuenta *c, int monto) {
+        c->saldo += monto;
+    }
+    depositar(&cuenta, 5000);
+    ```
+- question: ¿Cómo hago una lista de structs?
+  also:
+    - arreglo de structs
+    - guardar muchos productos
+    - acceder al campo de un elemento del arreglo
+  lesson: arreglos-de-structs
+  answer: |
+    Con un arreglo del tipo que definiste: `Producto bodega[50];`. Primero eliges el elemento y después el campo: `bodega[2].precio` es el precio del tercero.
+- question: ¿Cómo ordeno un arreglo de structs?
+  also:
+    - ordenar por un campo
+    - intercambiar structs completos
+    - ordenar productos por precio
+  lesson: arreglos-de-structs#ordenar-structs
+  answer: |
+    Igual que un arreglo de números, con dos cambios: comparas un campo y, al intercambiar, mueves el struct completo con una auxiliar de su mismo tipo.

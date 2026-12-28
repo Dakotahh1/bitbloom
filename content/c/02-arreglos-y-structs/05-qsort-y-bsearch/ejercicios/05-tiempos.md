@@ -107,3 +107,12 @@ int main(void) {
 
 <!-- explicacion -->
 `qsort` sirve para cualquier tipo porque no sabe qué está ordenando: le entregas el tamaño de cada elemento con `sizeof(double)` y una función que compara dos de ellos. La tentación de escribir `return x - y;` falla con decimales, porque el resultado se convierte a `int` y cualquier diferencia menor que 1 se vuelve 0, como si los tiempos fueran iguales.
+
+<!-- pasos -->
+1. Lee los tiempos en el arreglo de decimales.
+2. En la función de comparación, convierte los punteros al tipo real de los datos, que aquí no son enteros.
+3. Responde según cuál es menor, sin restarlos.
+4. Ordena indicando el tamaño de ese mismo tipo y muestra los tiempos con dos decimales.
+
+<!-- ojo -->
+Son números con decimales: fíjate en el tipo que usas al comparar y en cuántos decimales muestras.

@@ -1,0 +1,75 @@
+- question: ¿Qué es un puntero?
+  also:
+    - variable que guarda una dirección
+    - no entiendo los punteros
+    - qué significa int *p
+  lesson: direcciones
+  answer: |
+    Una variable que guarda la dirección de otra, o sea, en qué lugar de la memoria está. Con esa dirección puedes leer y cambiar la variable original:
+
+    ```c
+    int *p = &edad;
+    *p = 21;   // edad ahora vale 21
+    ```
+- question: ¿Qué diferencia hay entre & y *?
+  also:
+    - cuándo uso asterisco y cuándo ampersand
+    - dirección de una variable
+    - acceder a lo apuntado
+  lesson: direcciones#los-dos-operadores
+  answer: |
+    `&x` entrega la dirección de `x`: dónde está. `*p` hace el camino contrario: va a la dirección que guarda `p` y entrega lo que hay ahí. En una declaración, como `int *p`, el asterisco solo dice que `p` es un puntero.
+- question: ¿Por qué se cae mi programa cuando uso un puntero?
+  also:
+    - segmentation fault
+    - usar un puntero sin inicializar
+    - error en tiempo de ejecución con punteros
+  lesson: direcciones#punteros-sin-inicializar-y-null
+  answer: |
+    Casi siempre porque el puntero no apunta a una variable tuya: no le diste una dirección o vale `NULL`. Revisa que antes de usar `*p` haya un `p = &algo`.
+- question: ¿Cómo hago que una función cambie una variable?
+  also:
+    - paso por referencia
+    - intercambiar dos valores en una función
+    - que el cambio se note en main
+  lesson: paso-por-referencia#pasar-la-direccion
+  answer: |
+    Pásale la dirección. El parámetro es un puntero, dentro usas `*` y al llamarla escribes `&`:
+
+    ```c
+    void duplicar(int *n) {
+        *n = *n * 2;
+    }
+    duplicar(&x);
+    ```
+- question: ¿Cómo devuelvo más de un valor en una función?
+  also:
+    - return de dos resultados
+    - función con varias respuestas
+    - usar punteros para entregar resultados
+  lesson: paso-por-referencia#devolver-mas-de-un-resultado
+  answer: |
+    `return` entrega uno solo. Para los demás, la función recibe punteros y deja cada resultado donde apuntan. Quien la llama declara las variables y entrega sus direcciones con `&`.
+- question: ¿Qué es NULL?
+  also:
+    - puntero que no apunta a nada
+    - inicializar un puntero
+    - comparar un puntero con NULL
+  lesson: direcciones#punteros-sin-inicializar-y-null
+  answer: |
+    Un valor especial que significa «no apunta a nada». Sirve para inicializar un puntero que todavía no tiene destino y para preguntar después si ya lo tiene, con `if (p != NULL)`. Nunca uses `*p` si `p` vale `NULL`.
+- question: ¿Por qué un puntero tiene tipo?
+  also:
+    - int * o float *
+    - incompatible pointer types
+    - un puntero a double
+  lesson: direcciones#el-tipo-importa
+  answer: |
+    Porque el tipo dice cuántos bytes leer en esa dirección y cómo interpretarlos. Un `int *` solo debe apuntar a un `int`; si lo haces apuntar a un `float`, el valor que leas no tendrá sentido.
+- question: ¿Para qué sirven los punteros?
+  also:
+    - por qué usar punteros en vez de variables
+    - cuándo necesito un puntero
+  lesson: paso-por-referencia#pasar-la-direccion
+  answer: |
+    Por ahora, para que una función pueda cambiar variables de quien la llama y entregar varios resultados. Si solo necesita leer el valor, basta con un parámetro normal.

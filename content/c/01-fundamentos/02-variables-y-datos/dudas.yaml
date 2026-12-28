@@ -1,0 +1,76 @@
+- question: ¿Por qué mi división da cero o pierde los decimales?
+  also:
+    - "1/2 me da 0"
+    - división entera
+    - el promedio sale sin decimales
+  lesson: operaciones#operadores-aritmeticos
+  answer: |
+    Porque los dos números son enteros, y entre enteros `/` descarta los decimales. Convierte uno de los dos antes de dividir:
+
+    ```c
+    float promedio = (float)suma / cantidad;
+    ```
+- question: ¿Qué diferencia hay entre float y double?
+  also:
+    - cuál tipo de decimal uso
+    - más precisión en los decimales
+    - "%f o %lf"
+  lesson: variables-y-tipos#los-tipos-basicos
+  answer: |
+    Los dos guardan decimales, pero `double` conserva más cifras exactas. Con `printf` los dos usan `%f`; con `scanf`, `float` se lee con `%f` y `double` con `%lf`.
+- question: ¿Para qué sirve el & en scanf?
+  also:
+    - por qué lleva ampersand
+    - scanf no guarda el dato
+    - mi programa se cae al leer
+  lesson: leer-datos#el-antes-de-la-variable
+  answer: |
+    Le dice a `scanf` en qué lugar de la memoria guardar lo que lee. Sin el `&` recibe el valor de la variable en vez de su dirección, y el programa falla.
+
+    ```c
+    scanf("%d", &edad);
+    ```
+- question: ¿Por qué scanf se salta la lectura de un carácter?
+  also:
+    - leer un char después de un número
+    - "%c no espera a que escriba"
+    - el espacio antes de %c
+  lesson: leer-datos#los-formatos-de-scanf
+  answer: |
+    Porque el Enter de la lectura anterior sigue ahí, y `%c` lo toma como si fuera tu carácter. Un espacio antes de `%c` se salta los espacios y los saltos pendientes:
+
+    ```c
+    scanf(" %c", &letra);
+    ```
+- question: ¿Cómo muestro un número con dos decimales?
+  also:
+    - cantidad de decimales en printf
+    - redondear al mostrar
+    - me salen seis decimales
+  lesson: variables-y-tipos#declarar-y-dar-un-valor
+  answer: |
+    Con `%.2f`: el número después del punto dice cuántos decimales se ven. `%.0f` no muestra ninguno. La variable no cambia: solo se redondea lo que aparece en la pantalla.
+- question: ¿Para qué sirve el operador %?
+  also:
+    - módulo o resto de la división
+    - saber si un número es par
+    - sacar el último dígito
+  lesson: operaciones#operadores-aritmeticos
+  answer: |
+    Entrega lo que sobra de una división entera: `17 % 5` es 2. Sirve para saber si un número es par (`n % 2` da 0), para sacar su último dígito (`n % 10`) o para separar minutos y segundos.
+- question: ¿Por qué mi variable muestra un número raro?
+  also:
+    - valor basura
+    - variable sin inicializar
+    - sale un número gigante que no guardé
+  lesson: variables-y-tipos#declarar-y-dar-un-valor
+  answer: |
+    Casi siempre porque la usaste antes de darle un valor: parte con lo que haya en esa memoria. Dale uno al declararla, por ejemplo `int suma = 0;`. También pasa si el formato no corresponde al tipo, como mostrar un `float` con `%d`.
+- question: ¿Cómo calculo una raíz o una potencia?
+  also:
+    - elevar al cuadrado
+    - sqrt y pow
+    - el ^ no eleva
+  lesson: operaciones#la-biblioteca-math-h
+  answer: |
+    Con `math.h`: `sqrt(x)` es la raíz cuadrada y `pow(b, e)` es `b` elevado a `e`. Para un cuadrado basta con multiplicar: `x * x`. En C, `^` no es una potencia.

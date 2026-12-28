@@ -1,0 +1,84 @@
+- question: ¿Qué devuelve la función de comparación?
+  also:
+    - negativo, cero o positivo
+    - cómo sabe qsort quién va primero
+    - escribir el comparador de qsort
+  lesson: qsort#la-funcion-de-comparacion
+  answer: |
+    Un número negativo si el primero va antes, positivo si va antes el segundo y cero si da lo mismo. `qsort` la llama muchas veces, con dos elementos cada vez, y ordena según lo que respondas.
+- question: ¿Qué significa const void *?
+  also:
+    - puntero genérico
+    - por qué convierto el puntero antes de comparar
+    - "*(const int *)a no lo entiendo"
+  lesson: qsort#la-funcion-de-comparacion
+  answer: |
+    Un puntero que puede apuntar a cualquier tipo, sin modificarlo. `qsort` no sabe qué ordena, así que tú lo conviertes al tipo real y lees el valor:
+
+    ```c
+    int x = *(const int *)a;
+    ```
+- question: ¿Cómo ordeno de mayor a menor con qsort?
+  also:
+    - qsort descendente
+    - invertir el comparador
+    - ordenar al revés
+  lesson: qsort#orden-descendente
+  answer: |
+    Invierte las respuestas de la función de comparación: devuelve negativo cuando el primero es **mayor**. Lo demás queda igual.
+- question: ¿Cómo ordeno structs con dos criterios?
+  also:
+    - desempatar al ordenar
+    - ordenar por precio y después por código
+    - qsort con structs
+  lesson: qsort#ordenar-structs
+  answer: |
+    Compara el primer campo. Si son distintos, responde con él; si son iguales, compara el segundo:
+
+    ```c
+    if (p->precio != q->precio) {
+        return (p->precio < q->precio) ? -1 : 1;
+    }
+    ```
+
+    Después de ese `if` va la comparación del otro campo.
+- question: ¿Por qué no conviene devolver la resta en el comparador?
+  also:
+    - return x - y
+    - la resta se sale del rango
+    - qsort ordena mal los números grandes
+  lesson: qsort#la-funcion-de-comparacion
+  answer: |
+    Porque con números muy grandes o de signos distintos la resta puede no caber en un `int`, el signo queda al revés y el orden falla. Con decimales también se pierde la parte decimal. Es más seguro comparar con `<` y `>`.
+- question: ¿Cómo sé en qué posición encontró bsearch?
+  also:
+    - bsearch devuelve un puntero
+    - restar punteros
+    - índice del elemento encontrado
+  lesson: bsearch#que-recibe-y-que-devuelve
+  answer: |
+    Réstale el comienzo del arreglo: `encontrado - v` es la posición. Antes revisa que no sea `NULL`, que significa que no está.
+- question: ¿Por qué bsearch no encuentra un valor que sí está?
+  also:
+    - bsearch devuelve NULL
+    - ordenar y buscar con la misma función
+    - bsearch falla en silencio
+  lesson: bsearch#buscar-structs-por-un-campo
+  answer: |
+    Casi siempre porque el arreglo no está ordenado, o lo ordenaste con otro criterio. Ordena con `qsort` y busca usando la misma función de comparación. Revisa también que el primer argumento sea la dirección de lo que buscas.
+- question: ¿Para qué sirve sizeof?
+  also:
+    - cuánto ocupa un tipo
+    - tercer argumento de qsort
+    - tamaño en bytes
+  lesson: qsort#los-cuatro-argumentos
+  answer: |
+    Dice cuántos bytes ocupa un tipo. `qsort` lo necesita para saber dónde termina un elemento y empieza el siguiente. Pasa el tamaño de un elemento, `sizeof(Producto)`, no el del arreglo completo.
+- question: ¿Qué es el operador ternario?
+  also:
+    - signo de pregunta y dos puntos
+    - if en una sola línea
+    - "condición ? valor1 : valor2"
+  lesson: qsort#ordenar-structs
+  answer: |
+    Un `if` que devuelve un valor: si la condición se cumple entrega el primero, y si no, el segundo. `(a < b) ? a : b` es el menor de los dos.
