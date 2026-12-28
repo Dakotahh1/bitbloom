@@ -6,6 +6,11 @@ Todos los cambios relevantes del proyecto se registran aquí. El formato sigue
 
 ## [Sin publicar]
 
+### Corregido
+
+- Las pestañas que estaban abiertas y los enlaces a los ejercicios de Java que cambiaron de tema en la 1.6.0
+  vuelven a abrirlos.
+
 ## [1.6.0] - 2026-12-28
 
 ### Agregado

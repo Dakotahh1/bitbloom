@@ -44,6 +44,9 @@ export function currentExercise(lang: LangId, id: string): string {
   return id;
 }
 
+/** The id a lesson has now. */
+export const currentLesson = (lang: LangId, id: string): string => MOVED_LESSONS[lang]?.[id] ?? id;
+
 /** Moves the values saved under an old key, unless the new one already has something. */
 function moveKeys(map: Record<string, unknown>, rename: (key: string) => string) {
   for (const key of Object.keys(map)) {
@@ -73,7 +76,7 @@ export function migrateRenames(
     moveKeys(p.challenges, (id) => RENAMED_CHALLENGES[lang]?.[id] ?? id);
     for (const map of [p.exercises, p.review]) moveKeys(map, (id) => currentExercise(lang, id));
     if (p.lastExercise) p.lastExercise = currentExercise(lang, p.lastExercise);
-    moveKeys(p.lessons, (id) => MOVED_LESSONS[lang]?.[id] ?? id);
+    moveKeys(p.lessons, (id) => currentLesson(lang, id));
     const lesson = MOVED_LESSONS[lang]?.[p.lastLesson?.lessonId ?? ''];
     if (lesson) p.lastLesson = { topicId: lesson.split('/')[0], lessonId: lesson };
   }
