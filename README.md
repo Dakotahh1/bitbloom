@@ -40,7 +40,7 @@ próximamente: C++, SQL y JavaScript.
 | **Juegos**    | Siete juegos en tres niveles cada uno: Predice la salida, Traza, Completa, Caza el bug, Ordena el código (problemas de Parsons), Parejas y Teclado veloz. El reloj se detiene al responder y al final se repasa cada ronda. |
 | **Ranking**   | Opcional: con un apodo, tu mejor resultado en cada nivel de los juegos y en cada desafío entra a un ranking semanal y a uno histórico. Muestra a los diez primeros y a quienes van justo antes y después de ti. Solo se guardan el apodo y los resultados. |
 | **Progreso**  | XP, niveles, racha diaria, 29 logros, mapa de actividad y una agenda para planificar controles, certámenes y entregas.                                                                                       |
-| **Pip**       | Un compañero que te acompaña en toda la app: explica cada sección, da pistas cuando te atascas, recuerda tomar pausas y celebra tus avances. Habla sin que le preguntes solo cuando importa. Su nombre, aspecto y personalidad se pueden cambiar. |
+| **Pip**       | Un compañero que te ayuda sin darte la respuesta: hace un caso a mano contigo para entender el enunciado, te dice los pasos en palabras, explica en qué se diferencia tu salida y responde dudas de la materia (hay 1187 escritas). En las lecciones se detiene en lo importante. Parte de la ayuda gasta una de sus cinco hojas diarias, y resolver sin ayuda las recupera. También recuerda tomar pausas y celebra tus avances. Su nombre, aspecto y personalidad se pueden cambiar. |
 | **Ajustes**   | Ocho temas o el del sistema, entre ellos uno de alto contraste y tres que cambian de color solos (con tu meta del día, con la hora y como una aurora), seis fondos, escala y densidad de la interfaz, animaciones, fuente y tamaño del código, ligaduras, sonido y respaldo del progreso. Los temas y fondos más vistosos se desbloquean subiendo de nivel. |
 
 La primera vez, una presentación corta y un recorrido guiado muestran cada sección con un ejemplo que se
@@ -69,7 +69,7 @@ matplotlib y plotnine aparecen en la misma consola, en el orden en que el progra
 
 Algunas decisiones para que la app sea liviana:
 
-- La carga inicial pesa unos 98 kB comprimidos. El editor, los juegos y cada tema del curso se descargan
+- La carga inicial pesa unos 104 kB comprimidos. El editor, los juegos y cada tema del curso se descargan
   recién cuando se abren.
 - Los compiladores se descargan solo la primera vez que ejecutas código (cerca de 22 MB para C, 6 MB para
   Python y 8 MB para Java; las librerías de datos suman unos 25 MB, y plotnine otros 24 MB) y se pueden
@@ -122,7 +122,7 @@ scripts/
   pwa/                Plantilla y plugin del service worker
 src/
   lib/
-    companion/        Pip: comportamiento, frases, aspecto y movimiento
+    companion/        Pip: comportamiento, frases, aspecto, movimiento y ayuda
     components/       Componentes de interfaz reutilizables
     content/          Carga y presentación de lecciones
     editor/           CodeMirror y resaltado de sintaxis

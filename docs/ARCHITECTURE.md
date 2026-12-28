@@ -39,8 +39,9 @@ organizan las piezas y por qué.
   vez que se visita y desde entonces solo se oculta, así que cambiar de pestaña conserva el editor, el
   scroll, la consola y el código a medio escribir (`src/lib/shell/World.svelte`).
 - **Carga bajo demanda.** Fuera del inicio, cada sección y cada pantalla global (ajustes, acerca de,
-  bienvenida, recorrido guiado) es su propio chunk, cargado con `Deferred.svelte`. El chunk inicial pesa unos 98 kB
-  comprimidos; CodeMirror y los parsers solo llegan al abrir algo que los use.
+  bienvenida, recorrido guiado) es su propio chunk, cargado con `Deferred.svelte`. La tarjeta de ayuda de Pip
+  también va aparte y llega al abrir un ejercicio o su menú. El chunk inicial pesa unos 104 kB comprimidos;
+  CodeMirror y los parsers solo llegan al abrir algo que los use.
 - **Transiciones** con la View Transitions API cuando el navegador la soporta, respetando
   `prefers-reduced-motion` y el ajuste de animaciones.
 - **Recorrido guiado** (`src/sections/tour/`). Cada paso es una versión en miniatura de su sección, hecha
@@ -70,12 +71,14 @@ y se compila en el build:
 1. `scripts/content/lib.mjs` recorre módulos, temas, lecciones, ejercicios, desafíos y juegos, y valida
    la estructura de cada archivo.
 2. `scripts/content/markdown.mjs` convierte el Markdown a HTML con `marked` y extensiones propias: bloques
-   ejecutables, salidas esperadas, preguntas y avisos. El resaltado de sintaxis se hace en ese momento con
-   los mismos parsers Lezer del editor, así que el navegador no lo recalcula.
-3. El resultado queda en `src/generated/<lenguaje>/`: un índice liviano con la estructura del curso, un
-   archivo por tema y los datos de los juegos.
-4. `src/lib/content/loader.svelte.ts` importa cada tema con `import.meta.glob`, de modo que abrir un
-   ejercicio descarga solo su tema.
+   ejecutables, salidas esperadas, preguntas, avisos e ideas de Pip. El resaltado de sintaxis se hace en ese
+   momento con los mismos parsers Lezer del editor, así que el navegador no lo recalcula.
+3. `scripts/content/help.mjs` lee lo que Pip usa para ayudar: los pasos, el detalle y el caso de cada
+   ejercicio, y las dudas de cada tema.
+4. El resultado queda en `src/generated/<lenguaje>/`: un índice liviano con la estructura del curso, un
+   archivo por tema, las dudas y los datos de los juegos.
+5. `src/lib/content/loader.svelte.ts` importa cada tema con `import.meta.glob`, de modo que abrir un
+   ejercicio descarga solo su tema. Las dudas de un mundo llegan la primera vez que se pregunta algo.
 
 Las soluciones y los casos ocultos viajan dentro del tema, pero la interfaz los muestra solo cuando
 corresponde. Esconderlos de verdad exigiría un servidor, y en una herramienta de estudio no hace falta.
@@ -117,6 +120,9 @@ Un ejercicio puede levantar una regla con `allow` cuando su enunciado pide justo
   valor de cada pareja;
 - ejecuta los ejemplos del recorrido guiado y comprueba la salida que muestran, el error que aparece con
   el espacio vacío y la respuesta correcta del juego;
+- revisa las ayudas de Pip: que cada ejercicio tenga su plan sin código y un caso corto o una pregunta, que
+  cada lección marque sus ideas y que cada duda apunte a una sección que existe y se encuentre a sí misma con
+  el mismo buscador de la app;
 - en todos los mundos menos Python, ejecuta los ejemplos de las lecciones, con los archivos de datos que
   muestra la lección, y compara la salida que aparece justo después de cada uno.
 
@@ -206,14 +212,14 @@ recientes quedan en un caché pequeño, para no recompilar el mismo código al c
 
 ## Estado y persistencia
 
-| Dato                                | Dónde                     | Módulo                       |
-| ----------------------------------- | ------------------------- | ---------------------------- |
-| Ajustes y perfil                    | localStorage              | `state/settings.svelte.ts`   |
-| Progreso (XP, logros, ejercicios)   | IndexedDB                 | `state/progress.svelte.ts`   |
-| Borradores de código                | IndexedDB                 | `state/drafts.ts`            |
-| Historial de intentos               | IndexedDB                 | `state/attempts.ts`          |
-| Navegación de cada lenguaje         | memoria y hash de la URL  | `state/nav.svelte.ts`        |
-| Apodo del ranking                   | localStorage              | `ranking/ranking.svelte.ts`  |
+| Dato                                             | Dónde                    | Módulo                      |
+| ------------------------------------------------ | ------------------------ | --------------------------- |
+| Ajustes y perfil                                 | localStorage             | `state/settings.svelte.ts`  |
+| Progreso (XP, logros, ejercicios y hojas de Pip) | IndexedDB                | `state/progress.svelte.ts`  |
+| Borradores de código                             | IndexedDB                | `state/drafts.ts`           |
+| Historial de intentos                            | IndexedDB                | `state/attempts.ts`         |
+| Navegación de cada lenguaje                      | memoria y hash de la URL | `state/nav.svelte.ts`       |
+| Apodo del ranking                                | localStorage             | `ranking/ranking.svelte.ts` |
 
 Las escrituras en IndexedDB se agrupan con un pequeño retardo y se vacían al ocultar o cerrar la página.
 El progreso se puede exportar e importar como JSON desde Ajustes. El respaldo incluye el apodo del ranking,
@@ -239,6 +245,26 @@ Las secciones no llaman directamente al sistema de XP ni al compañero: emiten e
   conversación se descarta. Su cuerpo es un SVG animado que crece con el nivel del estudiante.
 
 Así, sumar una sección nueva no obliga a tocar la gamificación: basta con emitir los eventos.
+
+### La ayuda de Pip
+
+Pip ayuda con reglas y con textos escritos junto al curso (ver la
+[guía de contenido](CONTENT_GUIDE.md#las-ayudas-de-pip)). No usa un modelo de lenguaje, así que no inventa,
+funciona sin conexión y nada de lo que se le escribe sale del navegador. El porqué está en
+[RESEARCH.md](RESEARCH.md#10-cómo-ayudar-sin-dar-la-respuesta). Vive en `src/lib/companion/help/`:
+
+- **Qué está en pantalla** (`help.svelte.ts`): el espacio de trabajo deja ahí su estado (`setBench`) y la
+  tarjeta (`HelpCard.svelte`) muestra una ayuda a la vez. Cerrar la tarjeta no pierde lo avanzado.
+- **"Mi salida no coincide"** (`diagnose.ts`, `explain.ts`): elige qué mirar de la última comprobación y pone
+  en palabras la diferencia entre dos salidas: un dato corrido, una línea de más, un decimal redondeado, un
+  mensaje con otra letra. No muestra los datos de las pruebas ocultas.
+- **Dudas** (`search.js`): busca entre las dudas del mundo. Cada palabra pesa según lo rara que es, y se
+  entienden sinónimos, plurales, verbos conjugados, errores de tecleo y los símbolos del código. El tema
+  abierto tiene ventaja. Si ninguna duda alcanza el puntaje mínimo, busca en las lecciones.
+- **Hojas** (`leaves.ts`): cinco al día, guardadas con el progreso junto a lo que ya se pagó en cada
+  ejercicio.
+- **Ideas en las lecciones** (`Moment.svelte`): un `IntersectionObserver` avisa cuando el estudiante se
+  detiene en una idea, y `visit()` de `motion.svelte.ts` lleva a Pip hasta ahí y lo devuelve.
 
 ## Ranking
 
@@ -271,7 +297,7 @@ después de que elige un apodo en Ajustes o en el mismo panel del ranking.
 archivos y una versión calculada a partir de su contenido.
 
 - **Instalación:** precarga la app completa, con todos los cursos, en un caché con la versión en el nombre.
-  Son 2,8 MB de descarga, que ocupan 11,5 MB en el equipo.
+  Son 3,1 MB de descarga, que ocupan 13,1 MB en el equipo.
 - **Archivos de la app:** se sirven desde el caché; como llevan hash en el nombre, nunca quedan obsoletos.
 - **Compiladores:** los archivos de jsDelivr (Clang, Pyodide, javac y TeaVM) y las librerías de PyPI se
   guardan en un caché aparte la primera vez que se usan y sobreviven a las actualizaciones. Ajustes muestra
@@ -303,7 +329,9 @@ La interfaz, el progreso, los juegos y el compañero no dependen del mundo. Para
 
 - `svelte-check` y TypeScript estricto, ESLint y Prettier.
 - Pruebas unitarias con Vitest para la comparación de salidas, las restricciones, el motor de Java y sus
-  diagnósticos, los paquetes de Python, los temas de color y el ranking.
+  diagnósticos, los paquetes de Python, la ayuda de Pip, los temas de color y el ranking. Las que se llaman
+  `*.svelte.test.ts` corren con la versión de Svelte para navegadores, porque necesitan que se ejecuten los
+  efectos.
 - Validación completa del contenido con los compiladores reales.
 - La integración continua corre todo lo anterior y el build en cada pull request; cada push a `main` publica
   el sitio en GitHub Pages.

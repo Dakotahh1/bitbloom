@@ -145,7 +145,8 @@ explain: La condición se revisa antes de entrar. El que da al menos una vuelta 
 ````
 
 Cada lección lleva entre uno y tres, después del párrafo que explica esa idea. La idea resume lo que hay que
-recordar; no repite el párrafo ni agrega materia.
+recordar; no repite el párrafo ni agrega materia. Nunca va entre una frase que termina en dos puntos y su
+ejemplo, y su pregunta no adelanta la respuesta del `quiz` del final.
 
 **Diagrama de clases.** Se escribe como texto y se dibuja al construir el contenido, con una descripción
 para lectores de pantalla:
@@ -348,6 +349,8 @@ lecciones más cercanas.
     `=` guarda un valor en una variable y `==` pregunta si dos valores son iguales.
 ```
 
+- El archivo parte con las preguntas básicas del tema ("¿Qué es…?", "¿Cómo se usa…?"), sigue con los símbolos y
+  los errores tal como aparecen en pantalla, y termina con las confusiones más comunes.
 - `also` son otras formas de preguntar lo mismo, como las escribiría un estudiante. Solo las usa el buscador.
 - `lesson` es el archivo de la lección, sin el número, y el título de la sección después de `#` (en minúsculas,
   sin tildes y con guiones). Si la explicación está en otro tema, se escribe `tema/leccion#seccion`.

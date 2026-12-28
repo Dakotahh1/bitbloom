@@ -8,6 +8,16 @@ Todos los cambios relevantes del proyecto se registran aquí. El formato sigue
 
 ### Agregado
 
+- Pip ayuda con los ejercicios sin dar la respuesta. Con el botón «Ayuda» o desde su menú pregunta dónde te
+  quedaste: hace un caso a mano contigo para entender el enunciado, dice los pasos en palabras, de a uno, o
+  explica en qué se diferencia tu salida de la esperada y dónde conviene mirar.
+- Dudas de la materia: escribe la tuya con tus palabras y Pip responde corto y abre la lección en la sección
+  donde está. Hay 1187 dudas escritas en los seis mundos, y si la tuya no está, muestra lo más parecido.
+- Pip en las lecciones: camina hasta las ideas importantes, las dice, a veces suma una pregunta corta y vuelve
+  a su esquina. Mientras ayuda crece a casi el doble, con letra más grande.
+- Hojas de Pip: tiene cinco al día. Ver los pasos o revisar la salida gasta una, y resolver un ejercicio sin
+  ayuda la devuelve. Entender el enunciado y preguntar por la materia no gastan, y durante un desafío no hay
+  ayuda. Todo funciona sin conexión.
 - Mundo Algoritmos en Python, para el ramo Análisis y Diseño de Algoritmos. Tiene cinco módulos (algoritmos
   iterativos, divide y vencerás, grafos, programación dinámica y problemas NP-difíciles) con 13 temas, 39
   lecciones y 104 ejercicios con su solución de referencia. Las pruebas grandes generan sus datos con una
@@ -35,6 +45,7 @@ Todos los cambios relevantes del proyecto se registran aquí. El formato sigue
   el formato del ramo, un sistema de tres niveles sobre colecciones dadas; la segunda y el examen empiezan
   con uno. Sus tableros del ranking parten de cero.
 - El módulo de plotnine del mundo de datos se llama ahora «ggplot con plotnine», para que se reconozca.
+- El recorrido guiado muestra en qué ayuda Pip.
 - Los ejercicios y lecciones que cambiaron de tema o de nombre conservan su progreso, sus notas y su código.
 
 ### Corregido
@@ -45,6 +56,9 @@ Todos los cambios relevantes del proyecto se registran aquí. El formato sigue
 - La lección de geometrías decía que `geom_smooth()` falla sin `method`. En realidad dibuja una curva
   suavizada.
 - Las pestañas del espacio de trabajo ya no muestran barras de desplazamiento.
+- La barra superior ya no tapa el botón para cerrar el material de apoyo.
+- En el celular, los botones del editor caben en la pantalla y el nombre de la sección se lee completo.
+- Pip ya no queda sobre el menú lateral cuando vive a la izquierda.
 
 ## [1.5.0] - 2026-12-16
 

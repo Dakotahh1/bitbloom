@@ -184,7 +184,7 @@ En los temas que cambian solos es el peor valor de todo su ciclo. Los números d
 Las curvas son `ease-out` para lo que entra, `ease-in-out` para lo que cambia de lugar y una curva con
 rebote (`--ease-spring`) solo para recompensas. Los cambios de sección usan la View Transitions API cuando
 el navegador la soporta. Con "Animaciones: reducidas", o si el sistema pide reducir el movimiento, todas
-las duraciones bajan a 1 ms y Pip se queda quieto en su esquina.
+las duraciones bajan a 1 ms y Pip no se pasea.
 
 ## Marca
 
@@ -209,6 +209,44 @@ pantalla y reacciona a los aciertos y errores.
   dice al terminar.
 - **Discreto:** tiene un modo mini que se mueve igual que el normal, una opción para que no pasee y una
   cola que evita que sus mensajes se pisen.
+
+### Pip ayuda
+
+Pip ayuda a entender, no a terminar antes: hace pensar en el enunciado, en el orden de los pasos y en lo que
+el programa muestra, pero nunca dice qué escribir. Se le pide con el botón "Ayuda" del ejercicio o desde su
+menú. Cuando algo falla, su ampolleta trae además el botón "Lo vemos juntos".
+
+En un ejercicio pregunta "¿Dónde te quedaste?" y da cuatro salidas:
+
+- **"No entiendo lo que me piden":** muestra una entrada y pide escribir a mano lo que debería salir. Quien
+  puede hacerlo ya entendió el enunciado. Si no hay un caso corto, hace una pregunta sobre el enunciado.
+- **"No sé por dónde empezar":** dice el plan en palabras y sin código, un paso a la vez.
+- **"Mi salida no coincide":** mira la última comprobación, dice qué está bien, en qué se diferencia lo que
+  falta y dónde conviene mirar. Si solo falla una prueba oculta, no muestra sus datos: recuerda el detalle
+  del enunciado que más se pasa por alto.
+- **"Tengo una duda de la materia":** busca mientras se escribe entre las dudas del curso, responde corto y
+  abre la lección en la sección donde está. Si nadie escribió esa duda, lo dice y ofrece lo más parecido.
+
+Las cinco **hojas** del día ponen el límite. El plan y la lectura de la salida gastan una, una sola vez por
+ejercicio. Entender el enunciado y preguntar por la materia son gratis, y repasar un ejercicio resuelto,
+también. Resolver un ejercicio sin ayuda hace crecer una hoja de vuelta. Sin hojas siguen las pistas del
+ejercicio, que se abren con los intentos. Durante un desafío no hay ayuda.
+
+**Tamaño.** Mientras ayuda, Pip crece de 74 a 136 px y su tarjeta usa letra más grande que el resto de la
+app. Salta desde donde esté hasta quedar junto a ella y vuelve a su tamaño al cerrarla. En el celular, la
+tarjeta sube sobre el teclado y el campo en que se escribe queda a la vista.
+
+### Pip en las lecciones
+
+Cada lección tiene de una a tres ideas marcadas. Cuando el estudiante se detiene en una, Pip deja su esquina,
+se para al lado, crece y la dice; a veces suma una pregunta corta. Vuelve a su esquina con "Entendido" o
+cuando se sigue leyendo.
+
+- La idea es parte del texto: sin Pip, en el material de apoyo o al volver a la lección queda como una nota,
+  "Lo importante".
+- No la repite: cada idea la dice una sola vez desde que se abrió la app.
+- Con las animaciones reducidas o "Pasear por la pantalla" apagado, aparece junto a la idea sin caminar.
+- Lo que se está leyendo no se mueve cuando Pip se va.
 
 ### Pip por la pantalla
 
