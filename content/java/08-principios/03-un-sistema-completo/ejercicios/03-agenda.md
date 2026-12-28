@@ -81,26 +81,26 @@ El archivo `contactos.txt` tiene un contacto por línea, con su nombre y su tel�
 
 El diagrama de clases es:
 
-```text
-                                                            +-----------+
-                                                            | Exception |
-                                                            +-----------+
-                                                                  ^
-                                                                  |
-+---------------------------------------------+  lanza   +-----------------+
-| Agenda                                      |--------->| AgendaException |
-+---------------------------------------------+          +-----------------+
-| - contactos: TreeMap<String,String>         |
-+---------------------------------------------+
-| + cargar(archivo: String)                   |
-| + guardar(archivo: String)                  |
-| - revisarQueExista(nombre: String)          |
-| + buscar(nombre: String): String            |
-| + agregar(nombre: String, telefono: String) |
-| + cambiar(nombre: String, telefono: String) |
-| + borrar(nombre: String)                    |
-| + getContactos(): TreeMap<String,String>    |
-+---------------------------------------------+
+```uml
+class Agenda
+  - contactos: TreeMap<String,String>
+  + cargar(archivo: String)
+  + guardar(archivo: String)
+  - revisarQueExista(nombre: String)
+  + buscar(nombre: String): String
+  + agregar(nombre: String, telefono: String)
+  + cambiar(nombre: String, telefono: String)
+  + borrar(nombre: String)
+  + getContactos(): TreeMap<String,String>
+
+class Exception
+class AgendaException
+
+Agenda ..> AgendaException : lanza
+Exception <|-- AgendaException
+
+fila: Exception
+fila: Agenda AgendaException
 ```
 
 Lee órdenes hasta que se acabe la entrada:

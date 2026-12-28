@@ -89,23 +89,23 @@ Escribe una clase `Curso` con la lógica de un ramo y una excepción propia `Cur
 
 El diagrama de clases es:
 
-```text
-                                                             +-----------+
-                                                             | Exception |
-                                                             +-----------+
-                                                                   ^
-                                                                   |
-+----------------------------------------------+  lanza   +----------------+
-| Curso                                        |--------->| CursoException |
-+----------------------------------------------+          +----------------+
-| - notas: TreeMap<String,ArrayList<Double>>   |
-+----------------------------------------------+
-| - notasDe(nombre: String): ArrayList<Double> |
-| + inscribir(nombre: String)                  |
-| + agregarNota(nombre: String, nota: double)  |
-| + promedio(nombre: String): double           |
-| + escribirActa(archivo: String): int         |
-+----------------------------------------------+
+```uml
+class Curso
+  - notas: TreeMap<String,ArrayList<Double>>
+  - notasDe(nombre: String): ArrayList<Double>
+  + inscribir(nombre: String)
+  + agregarNota(nombre: String, nota: double)
+  + promedio(nombre: String): double
+  + escribirActa(archivo: String): int
+
+class Exception
+class CursoException
+
+Curso ..> CursoException : lanza
+Exception <|-- CursoException
+
+fila: Exception
+fila: Curso CursoException
 ```
 
 Lee órdenes hasta que se acabe la entrada:

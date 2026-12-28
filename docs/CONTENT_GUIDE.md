@@ -76,7 +76,7 @@ minutes: 10
 Un ciclo repite instrucciones mientras una condición se cumpla...
 ```
 
-Además del Markdown normal (títulos, listas, tablas, código), hay cuatro bloques especiales.
+Además del Markdown normal (títulos, listas, tablas, código), hay seis bloques especiales.
 
 **Código ejecutable.** El estudiante puede editarlo y ejecutarlo en la página:
 
@@ -127,6 +127,37 @@ answer: 1
 explain: i toma los valores 0, 1 y 2. Cuando llega a 3, la condición es falsa y el ciclo termina.
 ```
 ````
+
+**Diagrama de clases.** Se escribe como texto y se dibuja al construir el contenido, con una descripción
+para lectores de pantalla:
+
+````markdown
+```uml
+abstract class Figura
+  - nombre: String
+  + area(): double {abstracto}
+
+class Circulo
+  - radio: double
+  + area(): double
+
+class Lamina
+  + total: int {static}
+
+Figura <|-- Circulo
+Lamina "1" o-- "0..*" Figura : contiene
+```
+````
+
+- Una caja por `class`, `abstract class`, `interface` o `enum`, con sus miembros sangrados. Un miembro con
+  `(` es un método. `{static}` lo subraya y `{abstracto}` lo pone en cursiva. Una línea con más sangría
+  continúa la anterior.
+- Un objeto se escribe `object ana: Alumno` u `object :Alumno as a1`, con sus valores como `nota = 6.5`.
+- Las líneas: `<|--` herencia, `<|..` implementa, `--` asociación, `-->` navegable, `o--` agregación, `*--`
+  composición y `..>` dependencia. En cada extremo va, entre comillas, la multiplicidad y el rol
+  (`"0..* alumnos"`), y después de `:` el nombre. Una clase de asociación se une con `(A, B) .. C`.
+- El orden de las cajas se calcula solo, con cada clase sobre las que la extienden. Para elegirlo, agrega
+  una línea `fila: A B` por cada fila.
 
 **Avisos**, con la sintaxis de GitHub: `NOTE`, `TIP`, `IMPORTANT`, `WARNING` o `CAUTION`.
 

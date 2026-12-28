@@ -356,37 +356,39 @@ El carro guarda solo códigos y cantidades, y el catálogo sabe todo lo demás: 
 
 Este es el diagrama de clases de la solución:
 
-```text
-+----------------------------------------------------+         +-----------+
-| Tienda                                             |         | Exception |
-+----------------------------------------------------+         +-----------+
-| - catalogo: TreeMap<String,Producto>               |               ^
-| - carro: LinkedHashMap<String,Integer>             |               |
-+----------------------------------------------------+      +-----------------+
-| + cargar(archivo: String)                          |      | TiendaException |
-| + guardar(archivo: String)                         |      +-----------------+
-| - buscar(codigo: String): Producto                 |
-| + agregar(codigo: String, cantidad: int): Producto |
-| + quitar(codigo: String): Producto                 |
-| + carroVacio(): boolean                            |
-| + detalle(lineas: StringBuilder): int              |
-| + pagar(archivo: String): int                      |
-+----------------------------------------------------+
-                          <> 1
-                          |
-                          | *
-            +----------------------------+
-            | Producto                   |
-            +----------------------------+
-            | - codigo: String           |
-            | - nombre: String           |
-            | - precio: int              |
-            | - stock: int               |
-            +----------------------------+
-            | + getNombre(): String      |
-            | + getPrecio(): int         |
-            | + getStock(): int          |
-            | + descontar(cantidad: int) |
-            | + aCsv(): String           |
-            +----------------------------+
+```uml
+class Tienda
+  - catalogo: TreeMap<String,Producto>
+  - carro: LinkedHashMap<String,Integer>
+  + cargar(archivo: String)
+  + guardar(archivo: String)
+  - buscar(codigo: String): Producto
+  + agregar(codigo: String, cantidad: int): Producto
+  + quitar(codigo: String): Producto
+  + carroVacio(): boolean
+  + detalle(lineas: StringBuilder): int
+  + pagar(archivo: String): int
+
+class Producto
+  - codigo: String
+  - nombre: String
+  - precio: int
+  - stock: int
+  + getNombre(): String
+  + getPrecio(): int
+  + getStock(): int
+  + descontar(cantidad: int)
+  + aCsv(): String
+
+Tienda "1" *-- "*" Producto
+
+fila: Tienda
+fila: Producto
+
+```
+
+```uml
+class Exception
+class TiendaException
+Exception <|-- TiendaException
 ```

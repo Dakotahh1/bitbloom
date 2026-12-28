@@ -89,31 +89,28 @@ Ese patrón es muy común: la clase abstracta escribe el procedimiento general y
 
 ## En un diagrama
 
-En un diagrama de clases, una clase abstracta lleva `{abstracta}` junto a su nombre, y cada método abstracto lleva `{abstracto}` al final. Las subclases se unen a ella con la misma flecha de la herencia:
+En un diagrama de clases, el nombre de una clase abstracta va en cursiva, con `{abstracta}` debajo, y cada método abstracto va en cursiva, con `{abstracto}` al final. Las subclases se unen a ella con la misma flecha de la herencia:
 
-```text
-       +-----------------------------------+
-       | Figura {abstracta}                |
-       +-----------------------------------+
-       | - nombre: String                  |
-       +-----------------------------------+
-       | + area(): double {abstracto}      |
-       | + perimetro(): double {abstracto} |
-       | + describir(): String             |
-       +-----------------------------------+
-                         ^
-                         |
-            +------------+-------------+
-            |                          |
-+-----------------------+  +-----------------------+
-| Circulo               |  | Rectangulo            |
-+-----------------------+  +-----------------------+
-| - radio: double       |  | - ancho: double       |
-+-----------------------+  | - alto: double        |
-| + area(): double      |  +-----------------------+
-| + perimetro(): double |  | + area(): double      |
-+-----------------------+  | + perimetro(): double |
-                           +-----------------------+
+```uml
+abstract class Figura
+  - nombre: String
+  + area(): double {abstracto}
+  + perimetro(): double {abstracto}
+  + describir(): String
+
+class Circulo
+  - radio: double
+  + area(): double
+  + perimetro(): double
+
+class Rectangulo
+  - ancho: double
+  - alto: double
+  + area(): double
+  + perimetro(): double
+
+Figura <|-- Circulo
+Figura <|-- Rectangulo
 ```
 
 Las subclases repiten `area` y `perimetro` porque los escriben ellas. `describir` aparece solo en `Figura`, porque lo heredan tal cual.

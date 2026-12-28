@@ -67,19 +67,24 @@ Escribe una clase `Alumno`, con nombre y nota, y una clase `Curso` que guarde su
 
 El diagrama de clases es:
 
-```text
-+----------------------------------------------------+          +-----------------------+
-| Curso                                              |          | Alumno                |
-+----------------------------------------------------+ 1      * +-----------------------+
-| - alumnos: ArrayList<Alumno>                       |----------| - nombre: String      |
-+----------------------------------------------------+          | - nota: double        |
-| - posicion(nombre: String): int                    |          +-----------------------+
-| + inscribir(nombre: String, nota: double): boolean |          | + getNombre(): String |
-| + retirar(nombre: String): boolean                 |          | + getNota(): double   |
-| + estaVacio(): boolean                             |          | + toString(): String  |
-| + promedio(): double                               |          +-----------------------+
-| + mostrar()                                        |
-+----------------------------------------------------+
+```uml
+class Curso
+  - alumnos: ArrayList<Alumno>
+  - posicion(nombre: String): int
+  + inscribir(nombre: String, nota: double): boolean
+  + retirar(nombre: String): boolean
+  + estaVacio(): boolean
+  + promedio(): double
+  + mostrar()
+
+class Alumno
+  - nombre: String
+  - nota: double
+  + getNombre(): String
+  + getNota(): double
+  + toString(): String
+
+Curso "1" -- "*" Alumno
 ```
 
 Lee órdenes hasta `fin`:

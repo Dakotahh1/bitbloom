@@ -57,46 +57,39 @@ Escribe un `enum Zona`, una clase abstracta `Envio` y una subclase por tipo.
 
 El diagrama de clases es:
 
-```text
-                     +------------------+
-                     | <<enum>>         |
-                     | Zona             |
-                     +------------------+
-                     | NORTE            |
-                     | CENTRO           |
-                     | SUR              |
-                     +------------------+
-                     | - base: int      |
-                     +------------------+
-                     | + getBase(): int |
-                     +------------------+
-                              | 1
-                              |
-                              | *
-               +------------------------------+
-               | Envio {abstracta}            |
-               +------------------------------+
-               | - codigo: String             |
-               | - peso: int                  |
-               | - zona: Zona                 |
-               +------------------------------+
-               | + getCodigo(): String        |
-               | + getZona(): Zona            |
-               | # costoNormal(): int         |
-               | + costo(): int {abstracto}   |
-               | + tipo(): String {abstracto} |
-               | + toString(): String         |
-               +------------------------------+
-                               ^
-                               |
-         +---------------------+---------------------+
-         |                     |                     |
-+------------------+  +------------------+  +------------------+
-| Normal           |  | Express          |  | Fragil           |
-+------------------+  +------------------+  +------------------+
-| + costo(): int   |  | + costo(): int   |  | + costo(): int   |
-| + tipo(): String |  | + tipo(): String |  | + tipo(): String |
-+------------------+  +------------------+  +------------------+
+```uml
+enum Zona
+  NORTE
+  CENTRO
+  SUR
+  - base: int
+  + getBase(): int
+
+abstract class Envio
+  - codigo: String
+  - peso: int
+  - zona: Zona
+  + getCodigo(): String
+  + getZona(): Zona
+  # costoNormal(): int
+  + costo(): int {abstracto}
+  + tipo(): String {abstracto}
+  + toString(): String
+
+class Normal
+  + costo(): int
+  + tipo(): String
+class Express
+  + costo(): int
+  + tipo(): String
+class Fragil
+  + costo(): int
+  + tipo(): String
+
+Envio "*" --> "1" Zona
+Envio <|-- Normal
+Envio <|-- Express
+Envio <|-- Fragil
 ```
 
 Lee envíos hasta que se acabe la entrada, cada uno como `tipo código peso zona`. Muéstralos del más caro al más barato, y si cuestan lo mismo, por código; después, el total de cada zona en el orden en que se declararon.

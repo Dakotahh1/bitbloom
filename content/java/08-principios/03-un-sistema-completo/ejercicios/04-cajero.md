@@ -271,21 +271,21 @@ El PIN se lee y se compara como texto, porque una clave como `0420` perdería su
 
 Este es el diagrama de clases de la solución:
 
-```text
-                                                      +-----------+
-                                                      | Exception |
-                                                      +-----------+
-                                                            ^
-                                                            |
-+---------------------------------------+  lanza   +-----------------+
-| Cajero                                |--------->| CajeroException |
-+---------------------------------------+          +-----------------+
-| - saldo: int                          |
-| - movimientos: ArrayList<String>      |
-+---------------------------------------+
-| + getSaldo(): int                     |
-| + getMovimientos(): ArrayList<String> |
-| + girar(monto: int)                   |
-| + depositar(monto: int)               |
-+---------------------------------------+
+```uml
+class Cajero
+  - saldo: int
+  - movimientos: ArrayList<String>
+  + getSaldo(): int
+  + getMovimientos(): ArrayList<String>
+  + girar(monto: int)
+  + depositar(monto: int)
+
+class Exception
+class CajeroException
+
+Cajero ..> CajeroException : lanza
+Exception <|-- CajeroException
+
+fila: Exception
+fila: Cajero CajeroException
 ```

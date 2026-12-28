@@ -69,21 +69,27 @@ tests:
 
 El archivo `ventas.csv` tiene una venta por línea, con la fecha, el producto, la cantidad y el precio unitario, y un encabezado. Implementa este diagrama:
 
-```text
-+---------------------------------------+     +-------------------------+
-| Resumen                               |     | Venta                   |
-+---------------------------------------+     +-------------------------+
-| - unidades: TreeMap<String, Integer>  |     | - producto: String      |
-| - dinero: TreeMap<String, Integer>    |     | - cantidad: int         |
-+---------------------------------------+     | - precio: int           |
-| + leer(nombre: String)                |     +-------------------------+
-| + agregar(v: Venta)                   |     | + getProducto(): String |
-| + escribir(nombre: String)            |     | + getCantidad(): int    |
-| + productos(): int                    |     | + total(): int          |
-| + totalVendido(): int                 |     +-------------------------+
-| + masVendido(): String                |
-| + dineroDe(producto: String): int     |
-+---------------------------------------+
+```uml
+class Resumen
+  - unidades: TreeMap<String, Integer>
+  - dinero: TreeMap<String, Integer>
+  + leer(nombre: String)
+  + agregar(v: Venta)
+  + escribir(nombre: String)
+  + productos(): int
+  + totalVendido(): int
+  + masVendido(): String
+  + dineroDe(producto: String): int
+
+class Venta
+  - producto: String
+  - cantidad: int
+  - precio: int
+  + getProducto(): String
+  + getCantidad(): int
+  + total(): int
+
+Resumen ..> Venta
 ```
 
 - `Venta.total()` es la cantidad por el precio.

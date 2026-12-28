@@ -77,19 +77,25 @@ tests:
 
 Un tren está hecho de vagones, numerados desde 1 en el orden en que se engancharon. Implementa este diagrama:
 
-```text
-+-------------------------------------+         +-----------------------------+
-| Tren                                |         | Vagon                       |
-+-------------------------------------+ 1     * +-----------------------------+
-| - vagones: ArrayList<Vagon>         |<>-------| - capacidad: int            |
-+-------------------------------------+         | - ocupados: int             |
-| + agregar(capacidad: int): int      |         +-----------------------------+
-| + subir(personas: int): int         |         | + subir(personas: int): int |
-| + bajar(n: int, personas: int): int |         | + bajar(personas: int): int |
-| + quitar(n: int): boolean           |         | + estaVacio(): boolean      |
-| + existe(n: int): boolean           |         | + toString(): String        |
-| + mostrar()                         |         +-----------------------------+
-+-------------------------------------+
+```uml
+class Tren
+  - vagones: ArrayList<Vagon>
+  + agregar(capacidad: int): int
+  + subir(personas: int): int
+  + bajar(n: int, personas: int): int
+  + quitar(n: int): boolean
+  + existe(n: int): boolean
+  + mostrar()
+
+class Vagon
+  - capacidad: int
+  - ocupados: int
+  + subir(personas: int): int
+  + bajar(personas: int): int
+  + estaVacio(): boolean
+  + toString(): String
+
+Tren "1" *-- "*" Vagon
 ```
 
 - `Vagon.subir` y `Vagon.bajar` mueven solo las personas que pueden y devuelven cuántas movieron. Un vagón se muestra como `ocupados/capacidad`.

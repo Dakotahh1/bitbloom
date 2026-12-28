@@ -64,20 +64,16 @@ tests:
 
 Una biblioteca presta hasta 3 libros por socio, y cada libro se identifica por un título de una palabra. Implementa este diagrama:
 
-```text
-+--------------------------------------------------+
-| Biblioteca                                       |
-+--------------------------------------------------+
-| - porSocio: TreeMap<String, ArrayList<String>>   |
-| - quienLoTiene: HashMap<String, String>          |
-+--------------------------------------------------+
-| + quienTiene(libro: String): String              |
-| + puedePedir(socio: String): boolean             |
-| + prestar(socio: String, libro: String)          |
-| + devolver(libro: String): String                |
-| + estaVacia(): boolean                           |
-| + mostrar()                                      |
-+--------------------------------------------------+
+```uml
+class Biblioteca
+  - porSocio: TreeMap<String, ArrayList<String>>
+  - quienLoTiene: HashMap<String, String>
+  + quienTiene(libro: String): String
+  + puedePedir(socio: String): boolean
+  + prestar(socio: String, libro: String)
+  + devolver(libro: String): String
+  + estaVacia(): boolean
+  + mostrar()
 ```
 
 `quienTiene` devuelve el socio que tiene el libro, o `null`; `devolver` devuelve el socio que lo tenía, o `null` si no estaba prestado. `mostrar` muestra cada socio con libros, en orden alfabético, con sus libros en el orden en que los pidió.

@@ -116,28 +116,24 @@ La lambda `(a, b) -> a + b` es un objeto que implementa `Operacion`: su método 
 
 ## En un diagrama
 
-Una interfaz lleva `<<interfaz>>` sobre su nombre. Las clases que la implementan se unen a ella con una línea punteada y la misma punta de la herencia:
+Una interfaz lleva `«interfaz»` sobre su nombre. Las clases que la implementan se unen a ella con una línea punteada y la misma punta de la herencia:
 
-```text
-         +---------------------+
-         | <<interfaz>>        |
-         | Pagable             |
-         +---------------------+
-         | + monto(): int      |
-         | + detalle(): String |
-         +---------------------+
-                    ^
-                    :
-         +..........+..........+
-         :                     :
-+----------------+  +---------------------+
-| Factura        |  | Multa               |
-+----------------+  +---------------------+
-| - neto: int    |  | - valor: int        |
-+----------------+  +---------------------+
-| + monto(): int |  | + monto(): int      |
-+----------------+  | + detalle(): String |
-                    +---------------------+
+```uml
+interface Pagable
+  + monto(): int
+  + detalle(): String
+
+class Factura
+  - neto: int
+  + monto(): int
+
+class Multa
+  - valor: int
+  + monto(): int
+  + detalle(): String
+
+Pagable <|.. Factura
+Pagable <|.. Multa
 ```
 
 `Multa` también escribe su propio `detalle`, así que lo muestra; `Factura` usa el `default` de la interfaz. Cuando una clase hereda de otra e implementa una interfaz, el diagrama tiene las dos líneas: la continua hacia la superclase y la punteada hacia la interfaz. Si se cruzan demasiado, se suele dibujar la interfaz aparte, con las clases que la implementan en cajas solo con su nombre.

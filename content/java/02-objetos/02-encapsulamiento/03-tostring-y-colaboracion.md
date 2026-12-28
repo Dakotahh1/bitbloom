@@ -127,20 +127,24 @@ Fíjate en el reparto: `Curso` maneja el cupo y la búsqueda del mejor, pero no 
 
 Antes de programar un sistema, se suele dibujar un **diagrama de clases UML**. Cada clase es una caja con tres partes: el nombre, los atributos y los métodos. Un `-` marca lo privado y un `+` lo público:
 
-```text
-+------------------------------+          +---------------------------+
-| Curso                        |          | Alumno                    |
-+------------------------------+          +---------------------------+
-| - sigla: String              | 1      * | - nombre: String          |
-| - alumnos: Alumno[]          |----------| - nota: double            |
-| - cantidad: int              |          +---------------------------+
-+------------------------------+          | + getNombre(): String     |
-| + inscribir(a: Alumno): bool |          | + getNota(): double       |
-| + mejor(): Alumno            |          +---------------------------+
-+------------------------------+
+```uml
+class Curso
+  - sigla: String
+  - alumnos: Alumno[]
+  - cantidad: int
+  + inscribir(a: Alumno): boolean
+  + mejor(): Alumno
+
+class Alumno
+  - nombre: String
+  - nota: double
+  + getNombre(): String
+  + getNota(): double
+
+Curso "1" -- "*" Alumno
 ```
 
-La línea entre las cajas dice que un curso tiene muchos alumnos: el `1` en un extremo y el `*` en el otro. Un atributo o un método `static` lleva `{static}` al final, porque es de la clase y no de cada objeto. Vas a leer y dibujar diagramas como este durante todo el ramo.
+La línea entre las cajas dice que un curso tiene muchos alumnos: el `1` en un extremo y el `*` en el otro. Un atributo o un método `static` se subraya, porque es de la clase y no de cada objeto. Vas a leer y dibujar diagramas como este durante todo el ramo.
 
 ```quiz
 question: Una clase Pedido tiene private Producto[] items = new Producto[10]; private int cantidad;. ¿Por qué el ciclo que suma el total recorre hasta cantidad y no hasta items.length?

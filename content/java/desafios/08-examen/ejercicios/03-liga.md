@@ -67,30 +67,32 @@ Escribe una clase `Equipo` que implemente `Comparable` con el orden de la tabla:
 
 El diagrama de clases es:
 
-```text
-          +--------------------+
-          | <<interfaz>>       |                        +-----------+
-          | Comparable<Equipo> |                        | Exception |
-          +--------------------+                        +-----------+
-                     ^                                        ^
-                     :                                        |
-+----------------------------------------+  lanza   +------------------+
-| Equipo                                 |--------->| PartidoException |
-+----------------------------------------+          +------------------+
-| - nombre: String                       |
-| - ganados: int                         |
-| - empatados: int                       |
-| - perdidos: int                        |
-| - aFavor: int                          |
-| - enContra: int                        |
-+----------------------------------------+
-| + getNombre(): String                  |
-| + registrar(propios: int, ajenos: int) |
-| + puntos(): int                        |
-| + diferencia(): int                    |
-| + compareTo(otro: Equipo): int         |
-| + toString(): String                   |
-+----------------------------------------+
+```uml
+interface Comparable<Equipo>
+
+class Equipo
+  - nombre: String
+  - ganados: int
+  - empatados: int
+  - perdidos: int
+  - aFavor: int
+  - enContra: int
+  + getNombre(): String
+  + registrar(propios: int, ajenos: int)
+  + puntos(): int
+  + diferencia(): int
+  + compareTo(otro: Equipo): int
+  + toString(): String
+
+class Exception
+class PartidoException
+
+Comparable<Equipo> <|.. Equipo
+Exception <|-- PartidoException
+Equipo ..> PartidoException : lanza
+
+fila: Comparable<Equipo> Exception
+fila: Equipo PartidoException
 ```
 
 Escribe `tabla.txt` con una línea por equipo: su posición, su nombre, sus puntos, los partidos jugados, ganados, empatados y perdidos, los goles a favor y en contra, y la diferencia, separados por un espacio. Al final, muestra cuántos partidos fueron válidos y el campeón.

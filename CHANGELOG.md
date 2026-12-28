@@ -18,6 +18,8 @@ Todos los cambios relevantes del proyecto se registran aquí. El formato sigue
   a mano, como ordenar o buscar.
 - Los siete juegos en el mundo nuevo, con tres niveles cada uno, y sus tableros en el ranking.
 - Pétalo orquídea para el mundo nuevo, con su versión para cada tema.
+- Diagramas de clases dibujados en las lecciones y ejercicios de Java, con sus relaciones, multiplicidades y
+  roles, en lugar de los que estaban hechos con texto. Los lectores de pantalla reciben una descripción.
 
 ## [1.5.0] - 2026-12-16
 

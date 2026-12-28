@@ -71,18 +71,23 @@ tests:
 
 El archivo `mediciones.txt` tiene una medición por línea: el nombre de un sensor y un valor. Algunas líneas vienen dañadas: una línea sirve solo si tiene exactamente dos partes y la segunda es un número. Implementa este diagrama:
 
-```text
-+---------------------------------------------+     +-----------------------------------+
-| Sensores                                    |     | Medicion                          |
-+---------------------------------------------+     +-----------------------------------+
-| - suma: TreeMap<String, Double>             |     | - sensor: String                  |
-| - cantidad: TreeMap<String, Integer>        |     | - valor: double                   |
-+---------------------------------------------+     +-----------------------------------+
-| + procesar(entrada: String, salida: String) |     | + desdeLinea(l: String): Medicion |
-| + agregar(m: Medicion)                      |     | + getSensor(): String             |
-| + mostrarPromedios()                        |     | + getValor(): double              |
-+---------------------------------------------+     | + toString(): String              |
-                                                    +-----------------------------------+
+```uml
+class Sensores
+  - suma: TreeMap<String, Double>
+  - cantidad: TreeMap<String, Integer>
+  + procesar(entrada: String, salida: String)
+  + agregar(m: Medicion)
+  + mostrarPromedios()
+
+class Medicion
+  - sensor: String
+  - valor: double
+  + desdeLinea(l: String): Medicion {static}
+  + getSensor(): String
+  + getValor(): double
+  + toString(): String
+
+Sensores ..> Medicion
 ```
 
 - `Medicion.desdeLinea` es `static`: convierte una línea en una medición, o lanza un `NumberFormatException` si la línea está dañada, igual que `Double.parseDouble` con un texto que no es número.

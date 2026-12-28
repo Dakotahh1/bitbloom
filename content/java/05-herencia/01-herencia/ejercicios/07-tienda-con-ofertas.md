@@ -51,28 +51,24 @@ Una tienda vende productos a precio normal, con un porcentaje de descuento, o en
 
 El diagrama de clases es:
 
-```text
-                +-----------------------------+
-                | Producto                    |
-                +-----------------------------+
-                | - nombre: String            |
-                | # precio: int               |
-                +-----------------------------+
-                | + getNombre(): String       |
-                | + total(cantidad: int): int |
-                +-----------------------------+
-                               ^
-                               |
-               +---------------+----------------+
-               |                                |
-+-----------------------------+  +-----------------------------+
-| ConDescuento                |  | EnPack                      |
-+-----------------------------+  +-----------------------------+
-| - porcentaje: int           |  | - lleva: int                |
-+-----------------------------+  | - paga: int                 |
-| + total(cantidad: int): int |  +-----------------------------+
-+-----------------------------+  | + total(cantidad: int): int |
-                                 +-----------------------------+
+```uml
+class Producto
+  - nombre: String
+  # precio: int
+  + getNombre(): String
+  + total(cantidad: int): int
+
+class ConDescuento
+  - porcentaje: int
+  + total(cantidad: int): int
+
+class EnPack
+  - lleva: int
+  - paga: int
+  + total(cantidad: int): int
+
+Producto <|-- ConDescuento
+Producto <|-- EnPack
 ```
 
 Lee la definición de los productos y después las compras, hasta que se acabe la entrada:

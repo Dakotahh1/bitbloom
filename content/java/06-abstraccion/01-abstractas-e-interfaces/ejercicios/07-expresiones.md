@@ -191,33 +191,31 @@ Cada operación guarda dos expresiones que pueden ser números u otras operacion
 
 Este es el diagrama de clases de la solución:
 
-```text
-           +-------------------------------+
-           | Expr {abstracta}              |
-           +-------------------------------+
-           | + valor(): int {abstracto}    |
-           | + texto(): String {abstracto} |
-           +-------------------------------+
-                           ^
-                           |
-          +----------------+-----------------+
-          |                                  |
-+-------------------+  +-------------------------------------------+
-| Numero            |  | Operacion {abstracta}                     |
-+-------------------+  +-------------------------------------------+
-| - n: int          |  | - izq: Expr                               |
-+-------------------+  | - der: Expr                               |
-| + valor(): int    |  +-------------------------------------------+
-| + texto(): String |  | # simbolo(): String {abstracto}           |
-+-------------------+  | # operar(a: int, b: int): int {abstracto} |
-                       | + valor(): int                            |
-                       | + texto(): String                         |
-                       +-------------------------------------------+
-                                             ^
-                                             |
-                               +-------------+-------------+
-                               |             |             |
-                          +----------+  +----------+  +----------+
-                          | Suma     |  | Resta    |  | Producto |
-                          +----------+  +----------+  +----------+
+```uml
+abstract class Expr
+  + valor(): int {abstracto}
+  + texto(): String {abstracto}
+
+class Numero
+  - n: int
+  + valor(): int
+  + texto(): String
+
+abstract class Operacion
+  - izq: Expr
+  - der: Expr
+  # simbolo(): String {abstracto}
+  # operar(a: int, b: int): int {abstracto}
+  + valor(): int
+  + texto(): String
+
+class Suma
+class Resta
+class Producto
+
+Expr <|-- Numero
+Expr <|-- Operacion
+Operacion <|-- Suma
+Operacion <|-- Resta
+Operacion <|-- Producto
 ```

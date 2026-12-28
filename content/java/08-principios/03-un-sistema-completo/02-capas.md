@@ -114,20 +114,28 @@ Error: no existe la tarea 5
 
 Antes de escribir un sistema, conviene dibujar sus clases. El diagrama de este ejemplo es:
 
-```text
-+--------------+         +---------------------------+         +--------------------+
-| Main         |         | GestorTareas              |         | Tarea              |
-+--------------+  usa    +---------------------------+ 1     * +--------------------+
-| + main()     |-------->| - tareas: List<Tarea>     |<>-------| - descripcion: Str |
-+--------------+         +---------------------------+         | - hecha: boolean   |
-                         | + agregar(d: String)      |         +--------------------+
-                         | + completar(n: int)       |         | + completar()      |
-                         | + getTareas(): List<Tarea>|         | + estaHecha(): bool|
-                         +---------------------------+         +--------------------+
+```uml
+class Main
+  + main(args: String[]) {static}
+
+class GestorTareas
+  - tareas: ArrayList<Tarea>
+  + agregar(d: String)
+  + completar(n: int)
+  + getTareas(): ArrayList<Tarea>
+
+class Tarea
+  - descripcion: String
+  - hecha: boolean
+  + completar()
+  + estaHecha(): boolean
+
+Main ..> GestorTareas : usa
+GestorTareas "1" *-- "*" Tarea
 ```
 
-- La flecha de `Main` a `GestorTareas` dice que `Main` **usa** al gestor.
-- El rombo `<>` del lado de `GestorTareas` dice que el gestor **contiene** las tareas: son parte de él. El `1` y el `*` dicen que un gestor tiene muchas tareas.
+- La flecha punteada de `Main` a `GestorTareas` dice que `Main` **usa** al gestor.
+- El rombo relleno del lado de `GestorTareas` dice que el gestor **contiene** las tareas: son parte de él. El `1` y el `*` dicen que un gestor tiene muchas tareas.
 - `-` marca lo privado y `+` lo público, igual que en los diagramas anteriores.
 
 ## Modelo, vista y controlador

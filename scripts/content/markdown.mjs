@@ -2,6 +2,7 @@
 // - Code blocks are highlighted with the same Lezer parsers the editor uses.
 // - ```c run / ```python run / ```java run blocks become runnable snippets (hydrated in the app).
 // - ```quiz blocks become quick check questions.
+// - ```uml blocks become class and object diagrams (see uml.mjs).
 // - GitHub style alerts (> [!TIP]) become callouts.
 import { Marked } from 'marked';
 import * as yaml from 'js-yaml';
@@ -9,6 +10,7 @@ import { highlightCode, classHighlighter } from '@lezer/highlight';
 import { parser as cppParser } from '@lezer/cpp';
 import { parser as javaParser } from '@lezer/java';
 import { parser as pythonParser } from '@lezer/python';
+import { renderUml } from './uml.mjs';
 
 const PARSERS = { c: cppParser, cpp: cppParser, python: pythonParser, py: pythonParser, java: javaParser };
 
@@ -93,6 +95,8 @@ export function createRenderer(defaultLang) {
           }
           return `<div class="quiz" data-quiz="${escapeHtml(JSON.stringify(data))}"></div>\n`;
         }
+
+        if (language === 'uml') return renderUml(text);
 
         if (language === 'output' || language === 'text' || language === 'console') {
           const label = language === 'output' ? 'Salida' : language === 'console' ? 'Consola' : '';

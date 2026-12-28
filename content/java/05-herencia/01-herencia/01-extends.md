@@ -77,24 +77,17 @@ Usa herencia cuando la frase "un X **es un** Y" tenga sentido: un gerente es un 
 
 En un diagrama de clases, la herencia se dibuja con una flecha de punta triangular hueca, desde la subclase hacia la superclase:
 
-```text
-+-------------------------+
-| Empleado                |
-+-------------------------+
-| - nombre: String        |
-| - sueldoBase: int       |
-+-------------------------+
-| + sueldo(): int         |
-+-------------------------+
-            ^
-            |
-+-------------------------+
-| Gerente                 |
-+-------------------------+
-| - bono: int             |
-+-------------------------+
-| + sueldo(): int         |
-+-------------------------+
+```uml
+class Empleado
+  - nombre: String
+  - sueldoBase: int
+  + sueldo(): int
+
+class Gerente
+  - bono: int
+  + sueldo(): int
+
+Empleado <|-- Gerente
 ```
 
 En los diagramas, lo `protected` se marca con `#`: es más visible que lo privado, que lleva `-`, y menos que lo público, que lleva `+`.

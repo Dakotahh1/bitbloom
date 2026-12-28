@@ -87,32 +87,38 @@ El archivo `libros.txt` tiene un libro por línea, con su código, su título y 
 
 El diagrama de clases es:
 
-```text
-+-------------------------------------------------+          +---------------------------+
-| Biblioteca                                      |          | Libro                     |
-+-------------------------------------------------+          +---------------------------+
-| - libros: TreeMap<String,Libro>                 |          | - codigo: String          |
-+-------------------------------------------------+ 1      * | - titulo: String          |
-| + cargar(archivo: String)                       |<>--------| - autor: String           |
-| - buscar(codigo: String): Libro                 |          | - prestadoA: String       |
-| + librosDe(socio: String): ArrayList<Libro>     |          +---------------------------+
-| + prestar(codigo: String, socio: String): Libro |          | + getCodigo(): String     |
-| + devolver(codigo: String): Libro               |          | + getTitulo(): String     |
-| + disponibles(): ArrayList<Libro>               |          | + getPrestadoA(): String  |
-| + guardarPrestamos(archivo: String): int        |          | + estaPrestado(): boolean |
-+-------------------------------------------------+          | + prestar(socio: String)  |
-                                                             | + devolver()              |
-                                                             | + toString(): String      |
-                                                             +---------------------------+
+```uml
+class Biblioteca
+  - libros: TreeMap<String,Libro>
+  + cargar(archivo: String)
+  - buscar(codigo: String): Libro
+  + librosDe(socio: String): ArrayList<Libro>
+  + prestar(codigo: String, socio: String): Libro
+  + devolver(codigo: String): Libro
+  + disponibles(): ArrayList<Libro>
+  + guardarPrestamos(archivo: String): int
 
-     +-----------+
-     | Exception |
-     +-----------+
-           ^
-           |
-+---------------------+
-| BibliotecaException |
-+---------------------+
+class Libro
+  - codigo: String
+  - titulo: String
+  - autor: String
+  - prestadoA: String
+  + getCodigo(): String
+  + getTitulo(): String
+  + getPrestadoA(): String
+  + estaPrestado(): boolean
+  + prestar(socio: String)
+  + devolver()
+  + toString(): String
+
+Biblioteca "1" *-- "*" Libro
+
+```
+
+```uml
+class Exception
+class BibliotecaException
+Exception <|-- BibliotecaException
 ```
 
 Lee órdenes hasta que se acabe la entrada:

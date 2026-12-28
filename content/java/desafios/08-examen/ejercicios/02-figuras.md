@@ -76,39 +76,41 @@ El archivo `figuras.txt` tiene una figura por línea: `circulo radio`, `rectangu
 
 El diagrama de clases es:
 
-```text
-                     +-----------------------------------+
-                     | Figura {abstracta}                |
-                     +-----------------------------------+
-                     | - nombre: String                  |
-                     +-----------------------------------+
-                     | + area(): double {abstracto}      |
-                     | + perimetro(): double {abstracto} |
-                     | + toString(): String              |
-                     +-----------------------------------+
-                                       ^
-                                       |
-            +--------------------------+--------------------------+
-            |                          |                          |
-+-----------------------+  +-----------------------+  +-----------------------+
-| Circulo               |  | Rectangulo            |  | Triangulo             |
-+-----------------------+  +-----------------------+  +-----------------------+
-| - r: double           |  | - ancho: double       |  | - a: double           |
-+-----------------------+  | - alto: double        |  | - b: double           |
-| + area(): double      |  +-----------------------+  | - c: double           |
-| + perimetro(): double |  | + area(): double      |  +-----------------------+
-+-----------------------+  | + perimetro(): double |  | + area(): double      |
-                           +-----------------------+  | + perimetro(): double |
-                                                      +-----------------------+
+```uml
+abstract class Figura
+  - nombre: String
+  + area(): double {abstracto}
+  + perimetro(): double {abstracto}
+  + toString(): String
 
-   +-----------+
-   | Exception |
-   +-----------+
-         ^
-         |
-+-----------------+
-| FiguraException |
-+-----------------+
+class Circulo
+  - r: double
+  + area(): double
+  + perimetro(): double
+
+class Rectangulo
+  - ancho: double
+  - alto: double
+  + area(): double
+  + perimetro(): double
+
+class Triangulo
+  - a: double
+  - b: double
+  - c: double
+  + area(): double
+  + perimetro(): double
+
+Figura <|-- Circulo
+Figura <|-- Rectangulo
+Figura <|-- Triangulo
+
+```
+
+```uml
+class Exception
+class FiguraException
+Exception <|-- FiguraException
 ```
 
 Por cada línea que falle, muestra `Línea N: ` y el motivo. Después, muestra las figuras válidas de la de mayor a la de menor área, como `Nombre: área A, perímetro P`, con dos decimales y los nombres `Círculo`, `Rectángulo` y `Triángulo`, y escribe esas mismas líneas en `areas.txt`. Al final, muestra el área total con dos decimales. El área del triángulo se calcula con la fórmula de Herón.

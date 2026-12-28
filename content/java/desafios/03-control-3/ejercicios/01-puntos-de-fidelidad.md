@@ -53,18 +53,22 @@ Escribe una clase `Cliente`, con su nombre y sus puntos, que sepa sumar los punt
 
 El diagrama de clases es:
 
-```text
-+-----------------------------------------+          +-----------------------+
-| Tienda                                  |          | Cliente               |
-+-----------------------------------------+ 1      * +-----------------------+
-| - clientes: TreeMap<String,Cliente>     |<>--------| - nombre: String      |
-+-----------------------------------------+          | - puntos: int         |
-| + registrar(nombre: String, monto: int) |          +-----------------------+
-| + ranking(): ArrayList<Cliente>         |          | + comprar(monto: int) |
-| + puntosEntregados(): int               |          | + getNombre(): String |
-+-----------------------------------------+          | + getPuntos(): int    |
-                                                     | + toString(): String  |
-                                                     +-----------------------+
+```uml
+class Tienda
+  - clientes: TreeMap<String,Cliente>
+  + registrar(nombre: String, monto: int)
+  + ranking(): ArrayList<Cliente>
+  + puntosEntregados(): int
+
+class Cliente
+  - nombre: String
+  - puntos: int
+  + comprar(monto: int)
+  + getNombre(): String
+  + getPuntos(): int
+  + toString(): String
+
+Tienda "1" *-- "*" Cliente
 ```
 
 Muestra el ranking numerado, con `punto` o `puntos` según corresponda, y al final el total de puntos entregados.

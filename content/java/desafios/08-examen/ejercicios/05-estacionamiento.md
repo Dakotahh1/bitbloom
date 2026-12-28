@@ -65,51 +65,46 @@ Un estacionamiento cobra por cada bloque de 30 minutos o fracción, con un míni
 
 El diagrama de clases, con la clase `Estacionamiento` que guarda los vehículos que están adentro, es:
 
-```text
-               +------------------------------------------------------+
-               | Estacionamiento                                      |
-               +------------------------------------------------------+
-               | - adentro: TreeMap<String,Vehiculo>                  |
-               | - caja: int                                          |
-               +------------------------------------------------------+
-               | + minutos(hora: String): int {static}                |
-               | + entra(patente: String, tipo: String, hora: String) |
-               | + sale(patente: String, hora: String): int[]         |
-               | + patentes(): ArrayList<String>                      |
-               | + getCaja(): int                                     |
-               +------------------------------------------------------+
-                                          | 1
-                                          |
-                                          | *
-                       +--------------------------------------+
-                       | Vehiculo {abstracta}                 |
-                       +--------------------------------------+
-                       | - patente: String                    |
-                       | - entrada: int                       |
-                       +--------------------------------------+
-                       | + getPatente(): String               |
-                       | + getEntrada(): int                  |
-                       | + tarifaPorBloque(): int {abstracto} |
-                       | + cobro(minutos: int): int           |
-                       +--------------------------------------+
-                                           ^
-                                           |
-             +-----------------------------+-----------------------------+
-             |                             |                             |
-+--------------------------+  +--------------------------+  +--------------------------+
-| Moto                     |  | Auto                     |  | Camioneta                |
-+--------------------------+  +--------------------------+  +--------------------------+
-| + tarifaPorBloque(): int |  | + tarifaPorBloque(): int |  | + tarifaPorBloque(): int |
-+--------------------------+  +--------------------------+  +--------------------------+
+```uml
+class Estacionamiento
+  - adentro: TreeMap<String,Vehiculo>
+  - caja: int
+  + minutos(hora: String): int {static}
+  + entra(patente: String, tipo: String, hora: String)
+  + sale(patente: String, hora: String): int[]
+  + patentes(): ArrayList<String>
+  + getCaja(): int
 
-        +-----------+
-        | Exception |
-        +-----------+
-              ^
-              |
-+--------------------------+
-| EstacionamientoException |
-+--------------------------+
+abstract class Vehiculo
+  - patente: String
+  - entrada: int
+  + getPatente(): String
+  + getEntrada(): int
+  + tarifaPorBloque(): int {abstracto}
+  + cobro(minutos: int): int
+
+class Moto
+  + tarifaPorBloque(): int
+class Auto
+  + tarifaPorBloque(): int
+class Camioneta
+  + tarifaPorBloque(): int
+
+Estacionamiento "1" o-- "*" Vehiculo
+Vehiculo <|-- Moto
+Vehiculo <|-- Auto
+Vehiculo <|-- Camioneta
+
+fila: Estacionamiento
+fila: Vehiculo
+fila: Moto Auto Camioneta
+
+```
+
+```uml
+class Exception
+class EstacionamientoException
+Exception <|-- EstacionamientoException
 ```
 
 Lee órdenes hasta que se acabe la entrada, con las horas en formato `HH:MM` de un mismo día:

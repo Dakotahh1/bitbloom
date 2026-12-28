@@ -341,53 +341,52 @@ El `enum` hace dos trabajos: rechaza los días que no son hábiles y da el orden
 
 Este es el diagrama de clases de la solución:
 
-```text
-                +---------------------+
-                | <<interfaz>>        |
-                | Comparable<Reserva> |
-                +---------------------+
-                           ^
-                           :
-+-----------------------------------------------------+          +-----------+
-| Reserva                                             |          | <<enum>>  |
-+-----------------------------------------------------+          | Dia       |
-| - sala: String                                      | *      1 +-----------+
-| - dia: Dia                                          |----------| LUNES     |
-| - hora: int                                         |          | MARTES    |
-| - personas: int                                     |          | MIERCOLES |
-| - responsable: String                               |          | JUEVES    |
-+-----------------------------------------------------+          | VIERNES   |
-| + getSala(): String                                 |          +-----------+
-| + getResponsable(): String                          |
-| + ocupa(sala: String, dia: Dia, hora: int): boolean |
-| + enAgenda(): String                                |
-| + compareTo(otra: Reserva): int                     |
-| + toString(): String                                |
-+-----------------------------------------------------+
-                                      | *
-                                      |
-                                      <> 1
-          +-------------------------------------------------------+
-          | Agenda                                                |
-          +-------------------------------------------------------+
-          | - capacidad: HashMap<String,Integer>                  |
-          | - reservas: ArrayList<Reserva>                        |
-          +-------------------------------------------------------+
-          | + cargar(archivo: String)                             |
-          | + dia(texto: String): Dia {static}                    |
-          | - buscar(sala: String, dia: Dia, hora: int): Reserva  |
-          | + reservar(sala: String, textoDia: String, hora: int, |
-          |            personas: int, responsable: String)        |
-          | + cancelar(sala: String, dia: Dia, hora: int)         |
-          | + ordenadas(): ArrayList<Reserva>                     |
-          +-------------------------------------------------------+
+```uml
+interface Comparable<Reserva>
 
-    +-----------+
-    | Exception |
-    +-----------+
-          ^
-          |
-+------------------+
-| ReservaException |
-+------------------+
+class Reserva
+  - sala: String
+  - dia: Dia
+  - hora: int
+  - personas: int
+  - responsable: String
+  + getSala(): String
+  + getResponsable(): String
+  + ocupa(sala: String, dia: Dia, hora: int): boolean
+  + enAgenda(): String
+  + compareTo(otra: Reserva): int
+  + toString(): String
+
+enum Dia
+  LUNES
+  MARTES
+  MIERCOLES
+  JUEVES
+  VIERNES
+
+class Agenda
+  - capacidad: HashMap<String,Integer>
+  - reservas: ArrayList<Reserva>
+  + cargar(archivo: String)
+  + dia(texto: String): Dia {static}
+  - buscar(sala: String, dia: Dia, hora: int): Reserva
+  + reservar(sala: String, textoDia: String, hora: int,
+      personas: int, responsable: String)
+  + cancelar(sala: String, dia: Dia, hora: int)
+  + ordenadas(): ArrayList<Reserva>
+
+Comparable<Reserva> <|.. Reserva
+Reserva "*" --> "1" Dia
+Agenda "1" *-- "*" Reserva
+
+fila: Comparable<Reserva>
+fila: Reserva Dia
+fila: Agenda
+
+```
+
+```uml
+class Exception
+class ReservaException
+Exception <|-- ReservaException
 ```

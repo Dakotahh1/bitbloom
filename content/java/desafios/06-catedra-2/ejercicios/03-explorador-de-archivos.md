@@ -52,31 +52,28 @@ Escribe una clase abstracta `Elemento`, con nombre y un método abstracto `taman
 
 El diagrama de clases es:
 
-```text
-            +----------------------------------------+
-            | Elemento {abstracta}                   |
-            +----------------------------------------+
-            | - nombre: String                       |
-            +----------------------------------------+
-            | + getNombre(): String                  |
-            | + tamano(): int {abstracto}            |
-            | + mostrar(sangria: String) {abstracto} |
-            +----------------------------------------+
-                                 ^
-                                 |
-              +------------------+------------------+
-              |                                     |
-+----------------------------+  +---------------------------------------+
-| Archivo                    |  | Carpeta                               |
-+----------------------------+  +---------------------------------------+
-| - tamano: int              |  | - hijos: ArrayList<Elemento>          |
-+----------------------------+  +---------------------------------------+
-| + tamano(): int            |  | + agregar(e: Elemento)                |
-| + mostrar(sangria: String) |  | + subcarpeta(nombre: String): Carpeta |
-+----------------------------+  | + getHijos(): ArrayList<Elemento>     |
-                                | + tamano(): int                       |
-                                | + mostrar(sangria: String)            |
-                                +---------------------------------------+
+```uml
+abstract class Elemento
+  - nombre: String
+  + getNombre(): String
+  + tamano(): int {abstracto}
+  + mostrar(sangria: String) {abstracto}
+
+class Archivo
+  - tamano: int
+  + tamano(): int
+  + mostrar(sangria: String)
+
+class Carpeta
+  - hijos: ArrayList<Elemento>
+  + agregar(e: Elemento)
+  + subcarpeta(nombre: String): Carpeta
+  + getHijos(): ArrayList<Elemento>
+  + tamano(): int
+  + mostrar(sangria: String)
+
+Elemento <|-- Archivo
+Elemento <|-- Carpeta
 ```
 
 Todo parte en una carpeta raíz llamada `/`. Lee órdenes hasta que se acabe la entrada:

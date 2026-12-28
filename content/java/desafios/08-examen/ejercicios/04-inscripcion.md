@@ -101,35 +101,37 @@ Una inscripción se rechaza, revisando en este orden, si el ramo no existe (`no 
 
 Organiza el programa como en este diagrama, con una excepción propia para los rechazos:
 
-```text
-+----------------------------------------------------------+            +-----------+
-| Universidad                                              |            | Exception |
-+----------------------------------------------------------+            +-----------+
-| - ramos: TreeMap<String,Ramo>                            |                  ^
-| - aprobados: HashSet<String>                             |                  |
-+----------------------------------------------------------+      +----------------------+
-| + cargar(archivoRamos: String, archivoAprobados: String) |      | InscripcionException |
-| + ramo(sigla: String): Ramo                              |      +----------------------+
-| + inscribir(estudiante: String, sigla: String)           |
-| + retirar(estudiante: String, sigla: String)             |
-| + guardar(archivo: String): int                          |
-+----------------------------------------------------------+
-                             <> 1
-                             |
-                             | *
-           +-----------------------------------+
-           | Ramo                              |
-           +-----------------------------------+
-           | - sigla: String                   |
-           | - cupo: int                       |
-           | - prerrequisito: String           |
-           | - inscritos: TreeSet<String>      |
-           +-----------------------------------+
-           | + getPrerrequisito(): String      |
-           | + tieneCupo(): boolean            |
-           | + getInscritos(): TreeSet<String> |
-           | + toString(): String              |
-           +-----------------------------------+
+```uml
+class Universidad
+  - ramos: TreeMap<String,Ramo>
+  - aprobados: HashSet<String>
+  + cargar(archivoRamos: String, archivoAprobados: String)
+  + ramo(sigla: String): Ramo
+  + inscribir(estudiante: String, sigla: String)
+  + retirar(estudiante: String, sigla: String)
+  + guardar(archivo: String): int
+
+class Ramo
+  - sigla: String
+  - cupo: int
+  - prerrequisito: String
+  - inscritos: TreeSet<String>
+  + getPrerrequisito(): String
+  + tieneCupo(): boolean
+  + getInscritos(): TreeSet<String>
+  + toString(): String
+
+Universidad "1" *-- "*" Ramo
+
+fila: Universidad
+fila: Ramo
+
+```
+
+```uml
+class Exception
+class InscripcionException
+Exception <|-- InscripcionException
 ```
 
 Con estos archivos:

@@ -46,29 +46,26 @@ Una empresa paga de tres formas: un sueldo fijo; por hora, con las horas trabaja
 
 El diagrama de clases es:
 
-```text
-        +-----------------------+
-        | Empleado              |
-        +-----------------------+
-        | - nombre: String      |
-        | - sueldoFijo: int     |
-        +-----------------------+
-        | + getNombre(): String |
-        | + sueldo(): int       |
-        | + toString(): String  |
-        +-----------------------+
-                    ^
-                    |
-         +----------+-----------+
-         |                      |
-+------------------+  +-------------------+
-| PorHora          |  | Vendedor          |
-+------------------+  +-------------------+
-| - horas: int     |  | - ventas: int     |
-| - valorHora: int |  | - porcentaje: int |
-+------------------+  +-------------------+
-| + sueldo(): int  |  | + sueldo(): int   |
-+------------------+  +-------------------+
+```uml
+class Empleado
+  - nombre: String
+  - sueldoFijo: int
+  + getNombre(): String
+  + sueldo(): int
+  + toString(): String
+
+class PorHora
+  - horas: int
+  - valorHora: int
+  + sueldo(): int
+
+class Vendedor
+  - ventas: int
+  - porcentaje: int
+  + sueldo(): int
+
+Empleado <|-- PorHora
+Empleado <|-- Vendedor
 ```
 
 Lee empleados hasta que se acabe la entrada, cada uno en una línea: `fijo nombre sueldo`, `hora nombre horas valor` o `vendedor nombre base ventas porcentaje`. Muestra el sueldo de cada uno, el total de la planilla y quién gana más; si hay empate, el primero que llegó.

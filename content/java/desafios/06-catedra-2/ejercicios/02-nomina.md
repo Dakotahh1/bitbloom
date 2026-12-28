@@ -53,46 +53,43 @@ Escribe una clase abstracta `Empleado`, con nombre, departamento y un método ab
 
 El diagrama de clases es:
 
-```text
-                   +---------------------------------+
-                   | Empleado {abstracta}            |
-                   +---------------------------------+
-                   | - nombre: String                |
-                   | - depto: String                 |
-                   +---------------------------------+
-                   | + getNombre(): String           |
-                   | + getDepto(): String            |
-                   | + sueldoBase(): int {abstracto} |
-                   | + total(): int                  |
-                   | + toString(): String            |
-                   +---------------------------------+
-                                    ^
-                                    |
-           +------------------------+------------------------+
-           |                        |                        |
-+---------------------+  +---------------------+  +---------------------+
-| Planta              |  | Vendedor            |  | Jefe                |
-+---------------------+  +---------------------+  +---------------------+
-| - sueldo: int       |  | - base: int         |  | - sueldo: int       |
-+---------------------+  | - ventas: int       |  | - personas: int     |
-| + sueldoBase(): int |  +---------------------+  +---------------------+
-+---------------------+  | + sueldoBase(): int |  | + sueldoBase(): int |
-                         | + bono(): int       |  | + bono(): int       |
-                         +---------------------+  +---------------------+
+```uml
+abstract class Empleado
+  - nombre: String
+  - depto: String
+  + getNombre(): String
+  + getDepto(): String
+  + sueldoBase(): int {abstracto}
+  + total(): int
+  + toString(): String
 
-    +---------------+
-    | <<interfaz>>  |
-    | Bonificable   |
-    +---------------+
-    | + bono(): int |
-    +---------------+
-            ^
-            :
-     +......+......+
-     :             :
-+----------+  +----------+
-| Vendedor |  | Jefe     |
-+----------+  +----------+
+interface Bonificable
+  + bono(): int
+
+class Planta
+  - sueldo: int
+  + sueldoBase(): int
+
+class Vendedor
+  - base: int
+  - ventas: int
+  + sueldoBase(): int
+  + bono(): int
+
+class Jefe
+  - sueldo: int
+  - personas: int
+  + sueldoBase(): int
+  + bono(): int
+
+Empleado <|-- Planta
+Empleado <|-- Vendedor
+Empleado <|-- Jefe
+Bonificable <|.. Vendedor
+Bonificable <|.. Jefe
+
+fila: Empleado Bonificable
+fila: Planta Vendedor Jefe
 ```
 
 Lee empleados hasta que se acabe la entrada, cada uno como `planta nombre depto sueldo`, `ventas nombre depto base ventas` o `jefe nombre depto sueldo personas`.

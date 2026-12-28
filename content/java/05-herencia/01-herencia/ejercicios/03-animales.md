@@ -32,24 +32,22 @@ Escribe una clase `Animal`, con nombre, y las subclases `Perro`, `Gato` y `Vaca`
 
 El diagrama de clases es:
 
-```text
-                       +--------------------+
-                       | Animal             |
-                       +--------------------+
-                       | - nombre: String   |
-                       +--------------------+
-                       | + sonido(): String |
-                       | + hablar(): String |
-                       +--------------------+
-                                  ^
-                                  |
-          +-----------------------+-----------------------+
-          |                       |                       |
-+--------------------+  +--------------------+  +--------------------+
-| Perro              |  | Gato               |  | Vaca               |
-+--------------------+  +--------------------+  +--------------------+
-| + sonido(): String |  | + sonido(): String |  | + sonido(): String |
-+--------------------+  +--------------------+  +--------------------+
+```uml
+class Animal
+  - nombre: String
+  + sonido(): String
+  + hablar(): String
+
+class Perro
+  + sonido(): String
+class Gato
+  + sonido(): String
+class Vaca
+  + sonido(): String
+
+Animal <|-- Perro
+Animal <|-- Gato
+Animal <|-- Vaca
 ```
 
 Lee pares de tipo y nombre hasta que se acabe la entrada, guárdalos en una lista de `Animal` y después haz hablar a cada uno. Un tipo que no es `perro`, `gato` ni `vaca` se guarda como un `Animal` común.

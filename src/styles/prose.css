@@ -177,3 +177,94 @@
 .prose .runnable {
   min-height: 40px;
 }
+
+/* Class and object diagrams from ```uml blocks (scripts/content/uml.mjs). */
+.uml {
+  margin: var(--sp-4) 0;
+  padding: var(--sp-3);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--code-bg);
+  overflow-x: auto;
+}
+
+/* The drawing shrinks to 80 % on a narrow screen; past that, the figure scrolls. */
+.uml svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  font-family: var(--font-mono);
+}
+
+.uml text {
+  fill: var(--ink-2);
+  font-size: 13px;
+}
+
+.uml .uml-name {
+  fill: var(--ink);
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.uml .uml-object {
+  fill: var(--ink);
+}
+
+.uml .uml-stereo,
+.uml .uml-label {
+  fill: var(--ink-3);
+  font-size: 12px;
+}
+
+.uml .uml-assoc {
+  font-style: italic;
+}
+
+.uml .uml-abstract {
+  font-style: italic;
+}
+
+.uml .uml-box {
+  fill: var(--surface-1);
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+}
+
+.uml .uml-head {
+  fill: var(--accent-soft, var(--surface-2));
+}
+
+.uml .uml-sep {
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+}
+
+.uml .uml-rule {
+  stroke: currentColor;
+  color: var(--ink-2);
+  stroke-width: 1;
+}
+
+.uml .uml-edge {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 1.5;
+}
+
+.uml .uml-dashed {
+  stroke-dasharray: 6 4;
+}
+
+.uml .uml-hollow {
+  fill: var(--surface-1);
+  stroke: var(--ink-3);
+  stroke-width: 1.5;
+}
+
+.uml .uml-filled {
+  fill: var(--ink-3);
+  stroke: var(--ink-3);
+  stroke-width: 1.5;
+}

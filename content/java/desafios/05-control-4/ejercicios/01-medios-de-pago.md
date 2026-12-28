@@ -47,19 +47,19 @@ Escribe una clase abstracta `MedioPago` con un método abstracto `int comision(i
 
 El diagrama de clases es:
 
-```text
-      +-----------------------------------------+
-      | MedioPago {abstracta}                   |
-      +-----------------------------------------+
-      | + comision(monto: int): int {abstracto} |
-      +-----------------------------------------+
-                           ^
-                           |
-     +-------------+-------+-----+----------------+
-     |             |             |                |
-+----------+  +----------+  +----------+  +---------------+
-| Efectivo |  | Debito   |  | Credito  |  | Transferencia |
-+----------+  +----------+  +----------+  +---------------+
+```uml
+abstract class MedioPago
+  + comision(monto: int): int {abstracto}
+
+class Efectivo
+class Debito
+class Credito
+class Transferencia
+
+MedioPago <|-- Efectivo
+MedioPago <|-- Debito
+MedioPago <|-- Credito
+MedioPago <|-- Transferencia
 ```
 
 Lee pagos hasta que se acabe la entrada, cada uno con el medio y el monto. Muestra la comisión de cada pago y el total de comisiones.

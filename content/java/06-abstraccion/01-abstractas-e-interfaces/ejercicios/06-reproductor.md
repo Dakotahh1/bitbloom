@@ -45,44 +45,45 @@ Escribe dos interfaces: `Reproducible`, con un título, una duración en segundo
 
 El diagrama de clases es:
 
-```text
-                       +---------------------+
-                       | <<interfaz>>        |
-                       | Reproducible        |
-                       +---------------------+
-                       | + titulo(): String  |
-                       | + duracion(): int   |
-                       | + resumen(): String |
-                       +---------------------+
-                                  ^
-                                  :
-          +.......................+.......................+
-          :                       :                       :
-+--------------------+  +--------------------+  +--------------------+
-| Cancion            |  | Video              |  | Podcast            |
-+--------------------+  +--------------------+  +--------------------+
-| - titulo: String   |  | - titulo: String   |  | - titulo: String   |
-| - segundos: int    |  | - segundos: int    |  | - segundos: int    |
-| - megas: int       |  | - megas: int       |  +--------------------+
-+--------------------+  +--------------------+  | + titulo(): String |
-| + titulo(): String |  | + titulo(): String |  | + duracion(): int  |
-| + duracion(): int  |  | + duracion(): int  |  +--------------------+
-| + megas(): int     |  | + megas(): int     |
-+--------------------+  +--------------------+
+```uml
+interface Reproducible
+  + titulo(): String
+  + duracion(): int
+  + resumen(): String
 
-   +----------------+
-   | <<interfaz>>   |
-   | Descargable    |
-   +----------------+
-   | + megas(): int |
-   +----------------+
-            ^
-            :
-     +......+......+
-     :             :
-+----------+  +----------+
-| Cancion  |  | Video    |
-+----------+  +----------+
+interface Descargable
+  + megas(): int
+
+class Cancion
+  - titulo: String
+  - segundos: int
+  - megas: int
+  + titulo(): String
+  + duracion(): int
+  + megas(): int
+
+class Video
+  - titulo: String
+  - segundos: int
+  - megas: int
+  + titulo(): String
+  + duracion(): int
+  + megas(): int
+
+class Podcast
+  - titulo: String
+  - segundos: int
+  + titulo(): String
+  + duracion(): int
+
+Reproducible <|.. Cancion
+Reproducible <|.. Video
+Reproducible <|.. Podcast
+Descargable <|.. Cancion
+Descargable <|.. Video
+
+fila: Reproducible Descargable
+fila: Podcast Cancion Video
 ```
 
 Lee contenidos hasta que se acabe la entrada: `cancion título segundos megas`, `podcast título segundos` o `video título segundos megas`. Muestra el resumen de cada uno, la duración total en minutos y segundos, y cuántos megas ocupa descargar todo lo descargable.

@@ -66,18 +66,23 @@ tests:
 
 Un restaurante anota a los grupos que esperan mesa. Cuando se desocupa una, pasa el primer grupo de la fila que quepa en ella, aunque no sea el primero en llegar. Implementa este diagrama:
 
-```text
-+---------------------------------+          +------------------------+
-| ListaDeEspera                   |          | Grupo                  |
-+---------------------------------+ 1      * +------------------------+
-| - grupos: ArrayList<Grupo>      |<>--------| - nombre: String       |
-+---------------------------------+          | - personas: int        |
-| + llegar(g: Grupo): int         |          +------------------------+
-| + sentar(capacidad: int): Grupo |          | + getNombre(): String  |
-| + irse(nombre: String): boolean |          | + getPersonas(): int   |
-| + estaVacia(): boolean          |          | + toString(): String   |
-| + toString(): String            |          +------------------------+
-+---------------------------------+
+```uml
+class ListaDeEspera
+  - grupos: ArrayList<Grupo>
+  + llegar(g: Grupo): int
+  + sentar(capacidad: int): Grupo
+  + irse(nombre: String): boolean
+  + estaVacia(): boolean
+  + toString(): String
+
+class Grupo
+  - nombre: String
+  - personas: int
+  + getNombre(): String
+  + getPersonas(): int
+  + toString(): String
+
+ListaDeEspera "1" *-- "*" Grupo
 ```
 
 `llegar` devuelve el lugar del grupo en la fila, `sentar` devuelve el grupo que pasa o `null`, e `irse` devuelve si el grupo estaba. Un grupo se muestra como `nombre (personas)`, y la lista, con sus grupos separados por coma. Los nombres no se repiten.

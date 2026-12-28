@@ -63,31 +63,31 @@ Escribe una clase abstracta `Material`, con título, si está prestado y el día
 
 El diagrama de clases es:
 
-```text
-                   +----------------------------------+
-                   | Material {abstracta}             |
-                   +----------------------------------+
-                   | - titulo: String                 |
-                   | - prestado: boolean              |
-                   | - diaPrestamo: int               |
-                   +----------------------------------+
-                   | + getTitulo(): String            |
-                   | + estaPrestado(): boolean        |
-                   | + plazo(): int {abstracto}       |
-                   | + multaDiaria(): int {abstracto} |
-                   | + prestar(dia: int)              |
-                   | + devolver(dia: int): int        |
-                   +----------------------------------+
-                                     ^
-                                     |
-           +-------------------------+-------------------------+
-           |                         |                         |
-+----------------------+  +----------------------+  +----------------------+
-| Libro                |  | Revista              |  | Pelicula             |
-+----------------------+  +----------------------+  +----------------------+
-| + plazo(): int       |  | + plazo(): int       |  | + plazo(): int       |
-| + multaDiaria(): int |  | + multaDiaria(): int |  | + multaDiaria(): int |
-+----------------------+  +----------------------+  +----------------------+
+```uml
+abstract class Material
+  - titulo: String
+  - prestado: boolean
+  - diaPrestamo: int
+  + getTitulo(): String
+  + estaPrestado(): boolean
+  + plazo(): int {abstracto}
+  + multaDiaria(): int {abstracto}
+  + prestar(dia: int)
+  + devolver(dia: int): int
+
+class Libro
+  + plazo(): int
+  + multaDiaria(): int
+class Revista
+  + plazo(): int
+  + multaDiaria(): int
+class Pelicula
+  + plazo(): int
+  + multaDiaria(): int
+
+Material <|-- Libro
+Material <|-- Revista
+Material <|-- Pelicula
 ```
 
 Lee materiales, cada uno como `tipo código título` con un título de una palabra, hasta la primera orden de préstamo o `fin`. Después, lee órdenes hasta `fin`, con el día como un número:

@@ -51,32 +51,28 @@ Dos personajes pelean por turnos. Cada uno tiene nombre, vida y ataque, y hay do
 
 Los dos heredan de una clase `Personaje`:
 
-```text
-              +----------------------------+
-              | Personaje                  |
-              +----------------------------+
-              | - nombre: String           |
-              | - vida: int                |
-              | # ataque: int              |
-              +----------------------------+
-              | + getNombre(): String      |
-              | + getVida(): int           |
-              | + vive(): boolean          |
-              | + recibir(danio: int): int |
-              | + fuerzaDelGolpe(): int    |
-              | + atacar(otro: Personaje)  |
-              +----------------------------+
-                             ^
-                             |
-              +--------------+---------------+
-              |                              |
-+----------------------------+  +-------------------------+
-| Guerrero                   |  | Mago                    |
-+----------------------------+  +-------------------------+
-| - armadura: int            |  | - ataques: int          |
-+----------------------------+  +-------------------------+
-| + recibir(danio: int): int |  | + fuerzaDelGolpe(): int |
-+----------------------------+  +-------------------------+
+```uml
+class Personaje
+  - nombre: String
+  - vida: int
+  # ataque: int
+  + getNombre(): String
+  + getVida(): int
+  + vive(): boolean
+  + recibir(danio: int): int
+  + fuerzaDelGolpe(): int
+  + atacar(otro: Personaje)
+
+class Guerrero
+  - armadura: int
+  + recibir(danio: int): int
+
+class Mago
+  - ataques: int
+  + fuerzaDelGolpe(): int
+
+Personaje <|-- Guerrero
+Personaje <|-- Mago
 ```
 
 Lee dos personajes, cada uno como `guerrero nombre vida ataque armadura` o `mago nombre vida ataque`. Ataca primero el que se leyó primero, y se turnan hasta que uno llegue a 0 de vida; la vida no baja de 0. Por cada ataque, muestra `atacante golpea a defensor: daño (vida que le queda)`, y al final `Gana` y el nombre del que quedó con vida.

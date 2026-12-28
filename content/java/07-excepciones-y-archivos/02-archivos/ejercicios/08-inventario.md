@@ -266,32 +266,31 @@ public class Main {
 
 Este es el diagrama de clases de la solución:
 
-```text
-+--------------------------------------------------------+           +-----------+
-| Inventario                                             |           | Exception |
-+--------------------------------------------------------+           +-----------+
-| - productos: LinkedHashMap<String,Producto>            |                 ^
-+--------------------------------------------------------+                 |
-| + cargar(archivo: String)                              |      +---------------------+
-| + guardar(archivo: String)                             |      | InventarioException |
-| - buscar(codigo: String): Producto                     |      +---------------------+
-| + entrada(codigo: String, cantidad: int): Producto     |
-| + salida(codigo: String, cantidad: int): Producto      |
-| + nuevo(codigo: String, nombre: String, cantidad: int) |
-+--------------------------------------------------------+
-                            <> 1
-                            |
-                            | *
-            +-------------------------------+
-            | Producto                      |
-            +-------------------------------+
-            | - codigo: String              |
-            | - nombre: String              |
-            | - stock: int                  |
-            +-------------------------------+
-            | + getNombre(): String         |
-            | + getStock(): int             |
-            | + cambiarStock(cantidad: int) |
-            | + toString(): String          |
-            +-------------------------------+
+```uml
+class Inventario
+  - productos: LinkedHashMap<String,Producto>
+  + cargar(archivo: String)
+  + guardar(archivo: String)
+  - buscar(codigo: String): Producto
+  + entrada(codigo: String, cantidad: int): Producto
+  + salida(codigo: String, cantidad: int): Producto
+  + nuevo(codigo: String, nombre: String, cantidad: int)
+
+class Producto
+  - codigo: String
+  - nombre: String
+  - stock: int
+  + getNombre(): String
+  + getStock(): int
+  + cambiarStock(cantidad: int)
+  + toString(): String
+
+Inventario "1" *-- "*" Producto
+
+```
+
+```uml
+class Exception
+class InventarioException
+Exception <|-- InventarioException
 ```
