@@ -12,13 +12,24 @@ export const RENAMED_CHALLENGES: PerWorld = {
   java: { 'certamen-2': 'catedra-2', 'certamen-global': 'examen' },
 };
 
-/** Exercises that left a challenge to be part of a topic. */
+/** Exercises that left a challenge or a topic to be part of another topic. */
 export const MOVED_EXERCISES: PerWorld = {
   java: {
     'desafio-certamen-1/notas-del-curso': 'sobrecarga-y-arreglos-de-objetos/notas-del-curso',
     'desafio-certamen-1/bodega': 'sobrecarga-y-arreglos-de-objetos/bodega-con-alertas',
     'desafio-certamen-1/tabla-del-torneo': 'sobrecarga-y-arreglos-de-objetos/tabla-del-torneo',
+    'herencia/animales': 'sobrescritura-y-polimorfismo/animales',
+    'herencia/cuentas': 'sobrescritura-y-polimorfismo/cuentas',
+    'herencia/planilla': 'sobrescritura-y-polimorfismo/planilla',
+    'herencia/puntos-distintos': 'sobrescritura-y-polimorfismo/puntos-distintos',
+    'herencia/tienda-con-ofertas': 'sobrescritura-y-polimorfismo/tienda-con-ofertas',
+    'herencia/batalla': 'sobrescritura-y-polimorfismo/batalla',
   },
+};
+
+/** Lessons that went to another topic. The id of a lesson starts with the one of its topic. */
+export const MOVED_LESSONS: PerWorld = {
+  java: { 'herencia/polimorfismo': 'sobrescritura-y-polimorfismo/polimorfismo' },
 };
 
 /** The id an exercise has now. */
@@ -51,7 +62,7 @@ export function migrateExerciseKeys(map: Record<string, unknown>): void {
   });
 }
 
-/** Moves the results of the challenges and exercises that changed their name to the new one. */
+/** Moves the results of the challenges, exercises and lessons that changed their name to the new one. */
 export function migrateRenames(
   langs: Partial<Record<LangId, LangProgress>>,
   notes: Record<string, string> = {},
@@ -60,6 +71,9 @@ export function migrateRenames(
     moveKeys(p.challenges, (id) => RENAMED_CHALLENGES[lang]?.[id] ?? id);
     for (const map of [p.exercises, p.review]) moveKeys(map, (id) => currentExercise(lang, id));
     if (p.lastExercise) p.lastExercise = currentExercise(lang, p.lastExercise);
+    moveKeys(p.lessons, (id) => MOVED_LESSONS[lang]?.[id] ?? id);
+    const lesson = MOVED_LESSONS[lang]?.[p.lastLesson?.lessonId ?? ''];
+    if (lesson) p.lastLesson = { topicId: lesson.split('/')[0], lessonId: lesson };
   }
   migrateExerciseKeys(notes);
 }

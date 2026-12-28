@@ -270,7 +270,9 @@ export const RULES = {
       re: /\b(?:Comparable|Comparator|Collections)\b|::/,
     },
     { id: 'lambdas', what: 'lambdas', topic: 'abstractas-e-interfaces', test: (code) => /(?:\)|\b\w+)\s*->/.test(code.replace(/\b(?:case\b[^:;\n]*|default\s*)->/g, ' ')) },
-    { id: 'herencia', what: 'herencia', topic: 'herencia', re: /\bextends\s+(?!\w*Exception\b)\w|\bsuper\s*[.(]|\bprotected\b|\binstanceof\b/ },
+    { id: 'herencia', what: 'herencia', topic: 'herencia', re: /\bextends\s+(?!\w*Exception\b)\w|\bsuper\s*[.(]|\bprotected\b/ },
+    { id: 'instanceof', what: 'instanceof', topic: 'sobrescritura-y-polimorfismo', re: /\binstanceof\b/ },
+    { id: 'equals', what: 'equals y hashCode propios', topic: 'sobrescritura-y-polimorfismo', re: /\bequals\s*\(\s*Object\b|\bint\s+hashCode\s*\(/ },
     {
       id: 'abstractas',
       what: 'clases abstractas, interfaces y enum',

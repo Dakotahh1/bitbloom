@@ -53,29 +53,19 @@ Luis: 900000
 Ana: 1900000
 ```
 
-- `Gerente extends Empleado` dice que un gerente **es un** empleado, con todo lo que eso trae: tiene nombre, sueldo base y el método `getNombre`, sin escribirlos de nuevo. `Empleado` es la **superclase** y `Gerente` la **subclase**.
+- `Gerente extends Empleado` dice que un gerente **es un** empleado, con todo lo que eso trae: tiene nombre, sueldo base y el método `getNombre`, sin escribirlos de nuevo. `Empleado` es la **superclase**, o clase padre, y `Gerente` la **subclase**, o clase hija.
 - El constructor de `Gerente` llama primero al de `Empleado` con `super(...)`, que tiene que ser su primera línea. La parte heredada la arma su propia clase.
 - `Gerente` **sobrescribe** `sueldo`: escribe su propia versión, con la misma firma. Dentro, `super.sueldo()` llama a la versión de `Empleado` para no repetir el cálculo.
 
-## Lo privado no se hereda a la vista
-
-Un gerente tiene un `sueldoBase`, pero el código de `Gerente` no puede escribir `sueldoBase`: es `private` de `Empleado`. Para llegar a él usa los métodos públicos, como hizo con `super.sueldo()`.
-
-Si quieres que las subclases sí lo vean, existe `protected`: visible para la clase, sus subclases y su paquete. Úsalo con cuidado, porque cualquier subclase podría dejar el atributo en un estado inválido. Lo más seguro sigue siendo `private` con métodos.
+Una subclase, entonces, hace dos cosas con lo que recibe: **agrega** miembros nuevos, como `bono`, y **cambia** algunos de los heredados, como `sueldo`. Lo que no menciona queda igual.
 
 ## @Override
 
 `@Override` le pide al compilador que revise que el método de verdad sobrescribe uno de la superclase. Si escribes `public int Sueldo()`, con mayúscula, sin `@Override` Java crea un método nuevo y el de la superclase se sigue usando en silencio; con `@Override`, el programa no compila y te muestra el error.
 
-## Todo objeto es un Object
+## Jerarquías
 
-Toda clase que no dice `extends` hereda de `Object`, la raíz de todas las clases de Java. De ahí vienen `toString`, `equals` y `hashCode`, que todo objeto tiene. Por eso escribías `@Override` sobre `toString`: lo estabas sobrescribiendo. En la lección siguiente vas a hacer lo mismo con `equals`.
-
-## ¿Herencia o un atributo?
-
-Usa herencia cuando la frase "un X **es un** Y" tenga sentido: un gerente es un empleado, un camión es un vehículo. Si lo que dices es "un X **tiene un** Y", como un curso que tiene alumnos, la relación es un atributo: eso es **composición**, lo que hiciste en el módulo de objetos.
-
-En un diagrama de clases, la herencia se dibuja con una flecha de punta triangular hueca, desde la subclase hacia la superclase:
+Una subclase puede tener sus propias subclases, y así se forma una **jerarquía**. En un diagrama de clases, la herencia se dibuja con una flecha de punta triangular hueca, desde la subclase hacia la superclase:
 
 ```uml
 class Empleado
@@ -87,20 +77,45 @@ class Gerente
   - bono: int
   + sueldo(): int
 
+class Practicante
+  - tutor: String
+
+class GerenteRegional
+  - region: String
+
 Empleado <|-- Gerente
+Empleado <|-- Practicante
+Gerente <|-- GerenteRegional
 ```
 
-En los diagramas, lo `protected` se marca con `#`: es más visible que lo privado, que lleva `-`, y menos que lo público, que lleva `+`.
+Cada clase tiene todo lo que está sobre ella: un `GerenteRegional` tiene región, bono, nombre y sueldo base, y su sueldo es el que calcula `Gerente`. En la caja de cada una se escribe solo lo que agrega o cambia.
 
-Java permite heredar de una sola clase. Una clase marcada `final`, como `String`, no se puede extender.
+Java permite **una sola** superclase por clase. Eso se llama herencia simple, y evita dudas como cuál de dos métodos iguales se hereda. Una clase marcada `final`, como `String`, no se puede extender.
+
+## ¿Herencia o un atributo?
+
+Usa herencia cuando la frase "un X **es un** Y" tenga sentido siempre: un gerente es un empleado, una guitarra es un instrumento. Si lo que dices es "un X **tiene un** Y", como un curso que tiene alumnos, la relación es una asociación, con un atributo.
+
+Que dos clases tengan atributos parecidos no basta. Un barco y una persona tienen nombre, pero ninguno es un tipo del otro, y no hay una frase razonable para la superclase.
 
 ```quiz
-question: Una subclase tiene un constructor sin super(...). La superclase solo tiene el constructor Empleado(String nombre, int sueldo). ¿Qué pasa?
+question: "¿En cuál de estos casos corresponde usar herencia?"
 options:
-  - Java llama a super() sin argumentos, que no existe, y el programa no compila
-  - Los atributos heredados quedan en null y 0
-  - Java copia el constructor de la superclase
-  - Compila, pero el programa se detiene al crear el objeto
+  - Un auto y su motor
+  - Un pedido y el cliente que lo hizo
+  - Un piano y un instrumento musical
+  - Una biblioteca y sus libros
+answer: 2
+explain: Un piano es un instrumento musical, siempre. Un auto tiene un motor, un pedido tiene un cliente y una biblioteca tiene libros, y todo eso se programa con atributos.
+```
+
+```quiz
+question: GerenteRegional extiende a Gerente y no escribe sueldo(). ¿Qué pasa con new GerenteRegional(...).sueldo()?
+options:
+  - Usa la versión de Gerente, con el bono
+  - Usa la versión de Empleado, sin el bono
+  - No compila
+  - Devuelve 0
 answer: 0
-explain: Si no escribes super(...), Java intenta llamar a super() sin argumentos. Como Empleado no tiene un constructor vacío, javac rechaza el programa.
+explain: Java busca el método desde la clase del objeto hacia arriba y usa el primero que encuentra. GerenteRegional no tiene uno, y el siguiente es el de Gerente.
 ```

@@ -65,6 +65,32 @@ describe('migrateRenames', () => {
     expect(Object.keys(c.challenges)).toEqual(['certamen-2']);
   });
 
+  it('follows a lesson and its exercises to their new topic', () => {
+    const java = lang({
+      exercises: { 'herencia/batalla': solved, 'herencia/vehiculos': solved },
+      lessons: { 'herencia/extends': '2026-12-01', 'herencia/polimorfismo': '2026-12-02' },
+      lastLesson: { topicId: 'herencia', lessonId: 'herencia/polimorfismo' },
+    });
+    migrateRenames({ java });
+    expect(Object.keys(java.exercises).sort()).toEqual([
+      'herencia/vehiculos',
+      'sobrescritura-y-polimorfismo/batalla',
+    ]);
+    expect(java.lessons).toEqual({
+      'herencia/extends': '2026-12-01',
+      'sobrescritura-y-polimorfismo/polimorfismo': '2026-12-02',
+    });
+    expect(java.lastLesson).toEqual({
+      topicId: 'sobrescritura-y-polimorfismo',
+      lessonId: 'sobrescritura-y-polimorfismo/polimorfismo',
+    });
+
+    const reading = { topicId: 'herencia', lessonId: 'herencia/extends' };
+    const other = lang({ lastLesson: { ...reading } });
+    migrateRenames({ java: other });
+    expect(other.lastLesson).toEqual(reading);
+  });
+
   it('keeps results already saved under the new name and runs twice without harm', () => {
     const better = { ...result, best: 3, stars: 3 };
     const java = lang({ challenges: { 'certamen-global': result, examen: better } });
