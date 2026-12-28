@@ -1,3 +1,33 @@
+- question: ¿Puedo poner un if dentro de otro?
+  also:
+    - if anidado
+    - revisar algo después de otra condición
+    - una decisión dentro de otra
+  lesson: if-y-else#varios-caminos-con-else-if
+  answer: |
+    Sí. El de adentro se revisa solo si se cumplió el de afuera. Pon llaves en los dos, para que se vea qué pertenece a cada uno. Si solo quieres que se cumplan las dos condiciones, un `if` con `&&` se lee mejor.
+- question: ¿Cómo elijo el mayor de tres números?
+  also:
+    - comparar tres números
+    - saber cuál es el más grande
+    - mayor entre a, b y c
+  lesson: if-y-else#operadores-de-comparacion
+  answer: |
+    Guarda el primero como el mayor y cámbialo si otro lo supera:
+
+    ```c
+    int mayor = a;
+    if (b > mayor) mayor = b;
+    if (c > mayor) mayor = c;
+    ```
+- question: ¿Qué pasa si divido por cero?
+  also:
+    - floating point exception
+    - dividir por 0
+    - sacar el promedio de cero datos
+  lesson: if-y-else
+  answer: |
+    Con enteros, el programa se detiene con un error. Con decimales sigue, pero el resultado no sirve. Pregunta antes con un `if` si el divisor es 0 y decide qué mostrar en ese caso.
 - question: ¿Cómo funciona un if?
   also:
     - para qué sirve if y else
@@ -70,6 +100,7 @@
     - y u o en una condición
     - que se cumplan las dos o al menos una
     - operadores lógicos
+    - comparar varias condiciones
   lesson: if-y-else#combinar-condiciones
   answer: |
     Con `&&` se tienen que cumplir las dos condiciones. Con `||` basta con que se cumpla una.

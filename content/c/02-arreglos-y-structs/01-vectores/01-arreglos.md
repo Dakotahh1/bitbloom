@@ -92,6 +92,15 @@ int main(void) {
 
 Muchas veces no sabes cuántos datos vendrán, pero sí el máximo. Se declara el arreglo con la capacidad máxima y se lleva aparte la cantidad realmente usada:
 
+```c
+int datos[100];   // capacidad
+int n;            // cantidad usada
+scanf("%d", &n);
+for (int i = 0; i < n; i++) {
+    scanf("%d", &datos[i]);
+}
+```
+
 ```pip
 idea: La capacidad es cuánto cabe y la cantidad usada es cuánto hay. Los ciclos llegan hasta la cantidad usada.
 question: El arreglo tiene capacidad 100 y leíste 3 datos. Si sumas las 100 casillas, ¿qué obtienes?
@@ -101,15 +110,6 @@ options:
   - Un error de compilación
 answer: 1
 explain: Nadie les dio un valor a las otras 97 casillas, así que contienen lo que haya quedado en la memoria.
-```
-
-```c
-int datos[100];   // capacidad
-int n;            // cantidad usada
-scanf("%d", &n);
-for (int i = 0; i < n; i++) {
-    scanf("%d", &datos[i]);
-}
 ```
 
 ```quiz

@@ -1,3 +1,18 @@
+- question: ¿Cómo leo un número?
+  also:
+    - qué hace scanf
+    - pedir un dato al usuario
+    - leer dos números en la misma línea
+  lesson: leer-datos
+  answer: |
+    Con `scanf`, el formato de su tipo y un `&` antes de la variable:
+
+    ```c
+    int edad;
+    scanf("%d", &edad);
+    ```
+
+    Para leer varios de una vez, `scanf("%d %d", &a, &b);`. Pueden venir separados por espacios o por Enter.
 - question: ¿Qué es una variable?
   also:
     - crear o declarar una variable

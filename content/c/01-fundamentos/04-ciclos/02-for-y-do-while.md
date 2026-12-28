@@ -92,17 +92,6 @@ int main(void) {
 
 Un ciclo puede ir dentro de otro. Por cada vuelta del ciclo de afuera, el de adentro da todas sus vueltas. Así se dibuja un rectángulo de 3 filas y 5 columnas:
 
-```pip
-idea: Por cada vuelta del ciclo de afuera, el de adentro parte de nuevo y da todas las suyas.
-question: El ciclo de afuera da 4 vueltas y el de adentro 3. ¿Cuántas veces se ejecuta lo de más adentro?
-options:
-  - "7"
-  - "12"
-  - "3"
-answer: 1
-explain: Son 3 vueltas por cada una de las 4 de afuera, y 4 por 3 es 12.
-```
-
 ```c run
 #include <stdio.h>
 
@@ -115,6 +104,17 @@ int main(void) {
     }
     return 0;
 }
+```
+
+```pip
+idea: Por cada vuelta del ciclo de afuera, el de adentro parte de nuevo y da todas las suyas.
+question: El ciclo de afuera da 4 vueltas y el de adentro 3. ¿Cuántas veces se ejecuta lo de más adentro?
+options:
+  - "7"
+  - "12"
+  - "3"
+answer: 1
+explain: Son 3 vueltas por cada una de las 4 de afuera, y 4 por 3 es 12.
 ```
 
 ```quiz

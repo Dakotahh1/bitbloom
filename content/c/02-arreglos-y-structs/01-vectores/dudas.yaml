@@ -1,3 +1,35 @@
+- question: ¿Cómo cambio un elemento de un arreglo?
+  also:
+    - guardar un valor en una posición
+    - modificar un arreglo
+    - reemplazar un dato del arreglo
+  lesson: arreglos#los-indices-parten-en-0
+  answer: |
+    Asignando en su posición: `v[2] = 10;` cambia el tercero, porque se cuenta desde 0. Los demás quedan igual.
+- question: ¿Cómo sé el largo de un arreglo?
+  also:
+    - cuántos elementos tiene un arreglo
+    - tamaño de un arreglo
+    - hasta dónde recorro el arreglo
+  lesson: arreglos#capacidad-y-cantidad-usada
+  answer: |
+    C no lo guarda por ti: lleva en una variable, como `n`, cuántos elementos usaste, y pásala a las funciones junto con el arreglo. El número de la declaración es la capacidad, es decir, cuántos caben.
+- question: ¿Cómo copio un arreglo?
+  also:
+    - copiar un arreglo en otro
+    - b = a no compila
+    - duplicar un arreglo
+  lesson: arreglos#recorrer-un-arreglo
+  answer: |
+    Elemento por elemento, con un ciclo que haga `b[i] = a[i];`. Asignar el arreglo completo, `b = a`, no compila.
+- question: ¿Cómo doy vuelta un arreglo?
+  also:
+    - invertir un arreglo
+    - arreglo al revés
+    - mostrar del último al primero
+  lesson: arreglos#recorrer-un-arreglo
+  answer: |
+    Si solo quieres mostrarlo al revés, recórrelo desde `n - 1` hasta 0. Para invertirlo de verdad, intercambia el primero con el último, el segundo con el penúltimo y así. Detente en la mitad: si sigues, lo dejas como estaba.
 - question: ¿Qué es un arreglo?
   also:
     - qué es un vector
@@ -11,6 +43,7 @@
     - pasar por todos los elementos
     - mostrar un arreglo completo
     - for con un arreglo
+    - sumar los elementos de un arreglo
   lesson: arreglos#recorrer-un-arreglo
   answer: |
     Con un `for` que pase por todas las posiciones, desde 0 hasta la última:

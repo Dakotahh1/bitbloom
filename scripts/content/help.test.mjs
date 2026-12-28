@@ -62,6 +62,8 @@ describe('lesson moments', () => {
     expect(moment.idea).toBe('Usa <code>==</code> para comparar.');
     expect(momentProblems([moment])).toEqual([]);
     expect(momentProblems([])).toHaveLength(1);
+    const split = render('Se escribe así:\n\n```pip\nidea: Lleva punto y coma.\n```\n\n```c\nint a;\n```');
+    expect(momentProblems([moment], split).join()).toMatch(/separa una frase/);
     expect(momentProblems([{ idea: 'x', question: '¿Y?', options: ['a'], answer: 0 }])).toHaveLength(1);
   });
 });

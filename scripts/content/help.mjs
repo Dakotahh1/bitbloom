@@ -154,8 +154,10 @@ export function doubtProblems(doubts, { lessonHtml }) {
 }
 
 /** The ideas of a lesson: one or two, short, with a well formed question if it has one. */
-export function momentProblems(moments) {
+export function momentProblems(moments, html = '') {
   const out = [];
+  if (/:(?:<\/\w+>)*<\/p>\s*<div class="pip-moment"/.test(html))
+    out.push('un bloque pip separa una frase que termina en «:» de lo que presenta');
   if (moments.length < 1 || moments.length > 3) out.push(`tiene ${moments.length} bloques pip; se esperan entre 1 y 3`);
   moments.forEach((m, i) => {
     const text = plain(String(m.idea ?? ''));

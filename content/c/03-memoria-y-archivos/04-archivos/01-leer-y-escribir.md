@@ -75,6 +75,14 @@ El ciclo sigue mientras `fscanf` consiga leer un número. Al llegar al final dev
 
 Si cada línea tiene varios datos, comparas con la cantidad esperada:
 
+```c
+char nombre[30];
+float nota;
+while (fscanf(f, "%29s %f", nombre, &nota) == 2) {
+    printf("%s: %.1f\n", nombre, nota);
+}
+```
+
 ```pip
 idea: "`fscanf` devuelve cuántos datos logró leer. Compara ese número con los que esperabas y sabrás cuándo se acabó el archivo."
 question: Cada línea tiene un nombre y dos notas. ¿Con qué número comparas lo que devuelve fscanf?
@@ -84,14 +92,6 @@ options:
   - "3"
 answer: 2
 explain: "Son tres datos por línea: el nombre y las dos notas."
-```
-
-```c
-char nombre[30];
-float nota;
-while (fscanf(f, "%29s %f", nombre, &nota) == 2) {
-    printf("%s: %.1f\n", nombre, nota);
-}
 ```
 
 ## Leer línea por línea con fgets

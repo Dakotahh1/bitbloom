@@ -1,3 +1,36 @@
+- question: ¿Cómo sumo los números del 1 al n?
+  also:
+    - hacer una suma acumulada
+    - sumar varios números con un ciclo
+    - ir sumando en cada vuelta
+  lesson: while#contadores-y-acumuladores
+  answer: |
+    Con un acumulador que parte en 0 y suma el número de cada vuelta:
+
+    ```c
+    int suma = 0;
+    for (int i = 1; i <= n; i++) {
+        suma += i;
+    }
+    ```
+
+    La suma se muestra **después** del ciclo.
+- question: ¿Cómo cuento hacia atrás o de dos en dos?
+  also:
+    - hacer una cuenta regresiva
+    - un for que baja
+    - contar al revés
+  lesson: for-y-do-while#el-ciclo-for
+  answer: |
+    Cambia las partes del `for`. Para bajar, parte del valor más alto y resta en cada vuelta: `for (int i = 10; i >= 1; i--)`. Para avanzar de a dos, usa `i += 2` en la última parte.
+- question: ¿Cómo sé si un número es primo?
+  also:
+    - buscar los divisores de un número
+    - un número divisible por otro
+    - solo se divide por 1 y por sí mismo
+  lesson: for-y-do-while#break-y-continue
+  answer: |
+    Busca un divisor: algún `d`, desde el 2, con `n % d == 0`. Si aparece uno, no es primo y puedes dejar de buscar con `break`. Si revisaste todos y no apareció ninguno, es primo. El 1 no lo es.
 - question: ¿Cómo funciona un for?
   also:
     - las tres partes del for
@@ -100,6 +133,7 @@
     - filas y columnas
     - dibujar un rectángulo
     - hacer una figura con asteriscos
+    - dibujar un triángulo
   lesson: for-y-do-while#ciclos-anidados
   answer: |
     Por cada vuelta del de afuera, el de adentro da todas las suyas. En un dibujo, el de afuera recorre las filas y el de adentro las columnas; el salto de línea va al terminar el de adentro.

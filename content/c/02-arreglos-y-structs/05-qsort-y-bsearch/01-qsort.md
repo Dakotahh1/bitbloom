@@ -83,10 +83,6 @@ int descendente(const void *a, const void *b) {
 
 La función de comparación recibe punteros a los structs. Puedes ordenar por el campo que quieras y usar un segundo criterio en caso de empate:
 
-```pip
-idea: Para ordenar con dos criterios, compara por el primero y pasa al segundo solo si empatan.
-```
-
 ```c run
 #include <stdio.h>
 #include <stdlib.h>
@@ -113,6 +109,10 @@ int main(void) {
     }
     return 0;
 }
+```
+
+```pip
+idea: Para ordenar con dos criterios, compara por el primero y pasa al segundo solo si empatan.
 ```
 
 La expresión `condición ? valor1 : valor2` es el **operador ternario**: vale `valor1` si la condición es verdadera y `valor2` si no. Es un `if` compacto que devuelve un valor.

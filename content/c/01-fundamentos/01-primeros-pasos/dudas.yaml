@@ -1,3 +1,11 @@
+- question: ¿Por qué mi salida se ve igual y está mala?
+  also:
+    - mi salida no coincide
+    - salida distinta a la esperada
+    - dice que está mal y es lo mismo
+  lesson: tu-primer-programa#saltos-de-linea
+  answer: |
+    Casi siempre es un detalle: un espacio de más, una mayúscula, una tilde, un punto o un `\n` que falta. Compara tu salida con la esperada línea por línea.
 - question: ¿Cómo muestro algo en la pantalla?
   also:
     - qué hace printf
@@ -46,6 +54,8 @@
     - función principal
     - dónde empieza el programa
     - puedo escribir código fuera de main
+    - qué significa int main
+    - undefined reference to main
   lesson: tu-primer-programa#la-estructura-minima
   answer: |
     Es el punto de partida: al ejecutar el programa, lo primero que corre es `main`. Las instrucciones van entre sus llaves, y se ejecutan de arriba hacia abajo.

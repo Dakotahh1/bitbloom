@@ -54,15 +54,15 @@ Un `int *` apunta a un `int`, un `float *` apunta a un `float`, y así. El tipo 
 
 Un puntero declarado sin valor apunta a cualquier parte. Usarlo así es uno de los errores más peligrosos en C. Si todavía no tienes a dónde apuntar, inicialízalo en `NULL`, que significa "no apunta a nada":
 
-```pip
-idea: Al declarar un puntero dale una dirección o `NULL`, y revisa que no sea `NULL` antes de usar `*p`.
-```
-
 ```c
 int *p = NULL;
 if (p != NULL) {
     printf("%d\n", *p);
 }
+```
+
+```pip
+idea: Al declarar un puntero dale una dirección o `NULL`, y revisa que no sea `NULL` antes de usar `*p`.
 ```
 
 En Bitbloom, si intentas usar un puntero `NULL` con `*`, el programa se detiene y te avisa con un error en tiempo de ejecución en vez de seguir con datos basura.
