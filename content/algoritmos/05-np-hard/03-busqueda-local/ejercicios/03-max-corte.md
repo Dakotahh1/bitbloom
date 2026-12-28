@@ -224,3 +224,14 @@ if n <= 20:
 Cada cambio aumenta el peso del corte en al menos 1, así que la búsqueda termina, y cada pasada cuesta O(n + m). En un óptimo local, ningún nodo gana al cambiar de lado: para cada nodo, el peso de sus arcos que cruzan es al menos el de los que no cruzan. Sumando sobre todos los nodos, el corte pesa al menos la mitad del total.
 
 Esa es una **garantía** para una búsqueda local: cualquier óptimo local está a lo más a un factor 2 del óptimo, porque el corte óptimo no puede pesar más que el total. En el grafo completo de cinco nodos de una de las pruebas, el corte máximo separa 2 y 3 nodos y cruza 6 de los 10 arcos.
+
+<!-- pasos -->
+1. Guarda los vecinos de cada nodo con el peso de cada arco.
+2. Parte con todos los nodos en el lado 0.
+3. Para cada nodo, suma los pesos hacia los de su mismo lado y resta los que van al otro. Esa es la ganancia.
+4. Si es positiva, cámbialo de lado en ese momento, antes de mirar el siguiente.
+5. Repite pasadas completas hasta que en una no cambie nadie.
+6. Al final, suma los arcos que unen lados distintos.
+
+<!-- ojo -->
+La pasada en que nadie cambia también se cuenta.

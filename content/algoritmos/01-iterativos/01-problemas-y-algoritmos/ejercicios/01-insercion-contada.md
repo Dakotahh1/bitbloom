@@ -132,3 +132,13 @@ print("Movimientos:", movimientos)
 Cada comparación que da verdadero produce un movimiento, y las que dan falso son a lo más una por cada clave. Por eso las comparaciones son los movimientos más n − 1, menos las claves que llegaron hasta el principio sin encontrar un menor.
 
 Los movimientos cuentan algo que no depende del algoritmo: las **inversiones** de la lista, es decir, los pares que están en el orden equivocado. Una lista ordenada no tiene ninguna y el algoritmo hace n − 1 comparaciones. Una lista al revés tiene todos sus pares invertidos: n(n − 1)/2 movimientos, el peor caso.
+
+<!-- pasos -->
+1. Recorre la lista desde el segundo elemento. Ese es la clave de la vuelta.
+2. Compárala con los de su izquierda, partiendo por el más cercano, y suma una comparación cada vez.
+3. Si el otro es mayor, córrelo una posición a la derecha y suma un movimiento.
+4. Si no es mayor, detente.
+5. Pon la clave en el hueco que quedó.
+
+<!-- ojo -->
+La comparación que detiene el ciclo también se cuenta.

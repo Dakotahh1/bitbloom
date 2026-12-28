@@ -168,3 +168,12 @@ print("DFS postorden:", *post)
 BFS se abre en abanico: visita todos los vecinos de s antes de alejarse. DFS se interna por el primer vecino hasta el fondo y recién después vuelve. En el árbol de la segunda prueba se ve clarísimo: BFS lo recorre por niveles y DFS rama por rama.
 
 El postorden pone cada nodo después de todos los que se alcanzan desde él por el recorrido, y por eso s siempre queda al final. Esa propiedad es la que usa el orden topológico del próximo tema.
+
+<!-- pasos -->
+1. Ordena la lista de vecinos de cada nodo antes de empezar.
+2. Para BFS, usa una cola y anota cada nodo cuando sale.
+3. Para DFS, usa una función recursiva. Anota el nodo al llegar, visita a los vecinos sin marcar y, al terminar, anótalo en la otra lista.
+4. Usa marcas nuevas en cada recorrido.
+
+<!-- ojo -->
+Solo van los nodos que se alcanzan desde el origen.

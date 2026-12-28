@@ -140,3 +140,24 @@ print("Pasos:", pasos)
 Euclides funciona porque cualquier número que divide a `a` y a `b` también divide al resto `a − cociente·b`, y al revés. Por eso mcd(a, b) = mcd(b, a mod b): el par cambia, pero su máximo común divisor no.
 
 El resto siempre es menor que `b`, así que el algoritmo termina. Y termina rápido: en dos pasos el número mayor queda, como mucho, en la mitad. El peor caso son dos números de Fibonacci consecutivos, como 832040 y 514229, que necesitan 28 pasos. Por eso Euclides es O(log b).
+
+<!-- pasos -->
+1. Repite mientras el segundo número no sea cero.
+2. Calcula el cociente y el resto de dividir el primero por el segundo.
+3. Muestra la división y suma un paso.
+4. El segundo pasa a ser el primero, y el resto pasa a ser el segundo.
+5. Cuando el segundo llega a cero, el primero es el máximo común divisor.
+
+<!-- ojo -->
+Si el segundo número es 0 desde el comienzo, no hay ninguna división que mostrar.
+
+<!-- pregunta -->
+```quiz
+question: La entrada es 20 8. ¿Cuántos pasos hay?
+options:
+  - "1"
+  - "2"
+  - "3"
+answer: 1
+explain: Son 20 = 2 * 8 + 4 y después 8 = 2 * 4 + 0. El MCD es 4.
+```

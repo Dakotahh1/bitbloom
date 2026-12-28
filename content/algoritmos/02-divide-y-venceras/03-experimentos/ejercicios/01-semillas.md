@@ -145,3 +145,23 @@ for _ in range(k):
 Cada tipo de caso pone a prueba una parte distinta del análisis: los ordenados y los inversos suelen ser el mejor o el peor caso, los aleatorios aproximan el caso promedio, los repetidos castigan a los algoritmos que no manejan bien los empates, y los casi ordenados premian a los que aprovechan el orden existente.
 
 Generarlos con una semilla hace que el experimento sea reproducible. El generador de la plantilla es determinista: con la misma semilla produce la misma secuencia en cualquier computador, y por eso las dos líneas de la segunda prueba son idénticas.
+
+<!-- pasos -->
+1. Separa el pedido en palabras: el tipo, n y, si viene, la semilla.
+2. Arma la lista que dice la tabla para ese tipo. La función que genera los números ya está escrita.
+3. En el caso casi ordenado, parte con la lista en orden y haz los intercambios uno por uno, como van saliendo.
+4. Muestra el tipo, dos puntos y la lista.
+
+<!-- ojo -->
+En los intercambios, las posiciones se cuentan desde 0.
+
+<!-- pregunta -->
+```quiz
+question: "El pedido es: inverso 4. ¿Qué línea se muestra?"
+options:
+  - "inverso: 4 3 2 1"
+  - "inverso: 3 2 1 0"
+  - "4 3 2 1"
+answer: 0
+explain: Va el tipo, dos puntos y los números desde n hasta 1.
+```

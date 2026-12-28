@@ -163,3 +163,24 @@ else:
 La clave es un hecho sobre árboles: desde cualquier nodo, el nodo más lejano es extremo de algún camino de largo máximo. Si no lo fuera, combinando el camino hasta él con un camino más largo se obtendría uno todavía más largo, lo que es imposible. Entonces, un BFS desde 0 encuentra un extremo u, y un BFS desde u encuentra el otro: dos recorridos, O(n) en total.
 
 La alternativa directa, un BFS desde cada nodo, cuesta O(n²): con 100 000 nodos son 10 000 millones de pasos. Y como el árbol largo tiene caminos de decenas de miles de nodos, un DFS recursivo superaría el límite de recursión; BFS no tiene ese problema. El centro sale gratis del camino de u a v, y no depende de cuál camino más largo se elija.
+
+<!-- pasos -->
+1. Arma las listas de vecinos con los padres que genera la plantilla.
+2. Haz un recorrido en anchura desde el 0 y quédate con el más lejano. Ese es el primer extremo.
+3. Haz otro desde ese extremo. El más lejano es el segundo, y su distancia es el diámetro.
+4. Con los padres del segundo recorrido, arma el camino entre los dos.
+5. El centro es el nodo del medio, o los dos del medio si el diámetro es impar.
+
+<!-- ojo -->
+El diámetro cuenta arcos, no nodos.
+
+<!-- pregunta -->
+```quiz
+question: El 1 y el 2 cuelgan del 0, el 3 cuelga del 1 y el 4 cuelga del 3. ¿Cuál es el diámetro?
+options:
+  - "3"
+  - "4"
+  - "5"
+answer: 1
+explain: El camino más largo es 2 0 1 3 4, que pasa por 4 arcos.
+```

@@ -7,6 +7,17 @@ En un grafo dirigido, poder ir de u a v no garantiza poder volver. Dos nodos est
 
 En una ciudad con calles de un sentido, una componente es un sector donde se puede ir y volver entre cualquier par de esquinas sin salir de él. En una red de páginas, es un grupo en que, siguiendo enlaces, se llega de cualquier página a cualquier otra.
 
+```pip
+idea: Para saber si dos nodos van juntos, busca un camino de ida y otro de vuelta. No hace falta que pasen por los mismos nodos.
+question: Los arcos son 0 → 1, 1 → 2, 2 → 0 y 2 → 3. ¿Cuántas componentes fuertemente conexas hay?
+options:
+  - "1"
+  - "2"
+  - "4"
+answer: 1
+explain: El 0, el 1 y el 2 forman un ciclo. Desde el 3 no se puede volver, así que va solo.
+```
+
 Si cada componente se reduce a un solo nodo, queda el **grafo reducido**, y ese grafo siempre es un DAG: si dos componentes se alcanzaran mutuamente, serían una sola.
 
 ## El algoritmo de Kosaraju
@@ -59,6 +70,10 @@ componente de cada nodo: [1, 1, 1, 2, 2, 2, 0, 0]
 ```
 
 Las componentes son {6, 7}, {0, 1, 2} y {3, 4, 5}, numeradas en el orden en que Kosaraju las encuentra: el nodo 6 fue el último en terminar el primer DFS. En el grafo reducido hay dos arcos, de {6, 7} a {3, 4, 5} y de {0, 1, 2} a {3, 4, 5}. Fíjate en que la numeración es un orden topológico del grafo reducido: eso no es casualidad, como muestra la explicación que sigue.
+
+```pip
+idea: "Dar vuelta todos los arcos no cambia las componentes: la ida pasa a ser vuelta, y la vuelta, ida. Solo cambia hacia dónde se sale de cada una."
+```
 
 ## Por qué funciona
 

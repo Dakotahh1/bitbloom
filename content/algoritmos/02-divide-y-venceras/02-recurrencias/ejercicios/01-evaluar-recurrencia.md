@@ -114,3 +114,24 @@ for _ in range(q):
 Todas las llamadas de un mismo nivel reciben el mismo tamaño, así que basta calcular una. La función queda con una sola llamada recursiva por nivel y unos log_b n niveles: aunque T(n) sea un número enorme, se calcula al instante.
 
 Los resultados confirman lo que dice el teorema maestro. Con a = 2, b = 2, d = 1, T(2ᵏ) = (k + 1) · 2ᵏ, es decir, n(log₂ n + 1): Θ(n log n). Con a = 1, b = 2, d = 0, T(n) es el número de bits de n: Θ(log n).
+
+<!-- pasos -->
+1. Escribe una función que haga exactamente lo que dice la recurrencia.
+2. Si n es menor que b, devuelve 1.
+3. Si no, llama a la función con n dividido por b.
+4. Multiplica ese resultado por a y suma n elevado a d. Con una sola llamada basta.
+5. Aplícala a cada valor de la entrada.
+
+<!-- ojo -->
+La división se redondea hacia abajo. Con números tan grandes, usa la división entera.
+
+<!-- pregunta -->
+```quiz
+question: Con a = 2, b = 3 y d = 1, ¿cuánto vale T(10)?
+options:
+  - "15"
+  - "20"
+  - "23"
+answer: 1
+explain: T(3) es 2 · 1 + 3 = 5, y T(10) es 2 · 5 + 10.
+```

@@ -163,3 +163,24 @@ print("Cota inferior:", max(max(duraciones), -(-sum(duraciones) // m)))
 Con un montículo de pares (carga, máquina), elegir la menos cargada y actualizarla cuesta O(log m), así que Graham completo cuesta O(n log m). La lista de trabajos de cada máquina se arma en el mismo recorrido.
 
 La cota inferior no dice cuánto mide el óptimo, pero sí cuánto mide como mínimo: si Graham la alcanza, su solución es óptima, y si no, la diferencia acota cuánto se podría mejorar. La garantía de la lección asegura además que Graham nunca pasa de 2 − 1/m veces el óptimo.
+
+<!-- pasos -->
+1. Guarda la carga de cada máquina en un montículo, junto con su número.
+2. Para cada trabajo, saca la menos cargada, súmale la duración y devuélvela.
+3. Anota en qué máquina quedó cada trabajo.
+4. El makespan es la mayor de las cargas.
+5. Para la cota, toma el mayor entre el trabajo más largo y el promedio por máquina, redondeado hacia arriba.
+
+<!-- ojo -->
+Los trabajos se asignan en el orden en que llegan: aquí no se ordenan.
+
+<!-- pregunta -->
+```quiz
+question: Hay 2 máquinas y los trabajos duran 3, 1, 1 y 4. ¿Con qué carga termina cada una?
+options:
+  - La 0 con 3 y la 1 con 6
+  - La 0 con 7 y la 1 con 2
+  - La 0 con 4 y la 1 con 5
+answer: 0
+explain: Los dos de 1 van a la máquina 1. Como lleva 2 y la otra lleva 3, el último también.
+```

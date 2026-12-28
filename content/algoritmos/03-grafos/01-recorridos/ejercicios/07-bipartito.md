@@ -165,3 +165,23 @@ else:
 Si el grafo es bipartito, cada arco cruza de un turno al otro, así que recorrer un camino alterna los turnos: los nodos a distancia par de s quedan en el turno de s y los de distancia impar en el otro. Por eso la paridad de la distancia de BFS da un reparto válido siempre que exista alguno.
 
 Si un arco une dos nodos de la misma paridad, los caminos más cortos desde s hasta sus extremos, más ese arco, forman un ciclo de largo impar, y un ciclo impar no se puede repartir en dos turnos que se alternan. Un grafo es bipartito si y solo si no tiene ciclos impares. Todo cuesta O(n + m).
+
+<!-- pasos -->
+1. Recorre los nodos en orden. Cada uno que siga sin distancia es el menor de su componente: parte ahí un recorrido en anchura.
+2. Guarda la distancia de cada nodo.
+3. Si es par, va en el turno A. Si es impar, en el B.
+4. Revisa los arcos en el orden de la entrada. El primero que une a dos del mismo turno es la respuesta.
+5. Si no hay ninguno, muestra los dos turnos.
+
+<!-- ojo -->
+Puede haber varias componentes, y cada una empieza en su propio nodo.
+
+<!-- pregunta -->
+```quiz
+question: Las restricciones son 0-1, 1-2 y 2-0. ¿Se puede repartir en dos turnos?
+options:
+  - Sí
+  - "No"
+answer: 1
+explain: El 1 y el 2 quedan a distancia 1 del 0, así que van en el mismo turno.
+```

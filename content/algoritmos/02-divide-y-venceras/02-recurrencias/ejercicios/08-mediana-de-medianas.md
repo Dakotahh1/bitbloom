@@ -153,3 +153,24 @@ print(f"El {k}-ésimo menor es {seleccionar(a, k)}")
 La mitad de los grupos tiene su mediana menor o igual que el pivote, y en cada uno de esos grupos hay al menos tres elementos menores o iguales que él (la mediana y los dos de abajo). Eso da al menos unos 3n/10 elementos de cada lado: en la prueba grande, más de 6000 de 20 000 a cada lado, aunque los datos sean cualesquiera.
 
 Por eso la llamada que sigue tiene a lo más unos 7n/10 elementos, y con la llamada para el pivote la recurrencia es T(n) ≤ T(n/5) + T(7n/10) + O(n). Como 1/5 + 7/10 < 1, cada nivel del árbol cuesta una fracción fija del anterior y el total es O(n) en el peor caso. En la práctica, Quickselect con un pivote al azar suele ser más rápido, pero no tiene esta garantía.
+
+<!-- pasos -->
+1. Parte la lista en grupos de 5 seguidos, y ordena cada uno con InsertionSort para tomar su mediana.
+2. El pivote es la mediana de esas medianas. Búscala con la misma función de selección.
+3. Para seleccionar, separa en menores, iguales y mayores que el pivote, y sigue solo en el grupo donde cae k.
+4. Si sigues en los mayores, resta a k los que dejaste atrás.
+5. Con 5 elementos o menos, ordena y responde directo.
+
+<!-- ojo -->
+El último grupo puede tener menos de 5 elementos, y su mediana también cuenta.
+
+<!-- pregunta -->
+```quiz
+question: Las medianas de los grupos son 40, 10, 30 y 20. ¿Cuál es el pivote?
+options:
+  - "10"
+  - "20"
+  - "30"
+answer: 1
+explain: Con 4 elementos, la mediana del enunciado es el segundo menor.
+```

@@ -188,3 +188,13 @@ print("Preorden:", *orden)
 Elegir la raíz de un tramo parte el problema en dos tramos independientes, y cada búsqueda del tramo paga una comparación con la raíz más lo que cueste en su lado. Hay O(n²) tramos y cada uno prueba O(n) raíces: O(n³). Como un tramo depende de tramos más cortos, la tabla se llena por largo creciente, no fila por fila.
 
 Poner la palabra más buscada en la raíz parece natural pero no siempre es óptimo: si está en un extremo del orden alfabético, deja todo el resto en un solo lado. La PD equilibra las dos cosas.
+
+<!-- pasos -->
+1. Ordena las palabras. Cada subárbol tiene un tramo de palabras seguidas en ese orden.
+2. En cada tramo, prueba cada palabra como raíz: a cada lado queda un tramo más chico.
+3. El costo es el de los dos lados, más todas las búsquedas del tramo, porque cada una pasa por la raíz.
+4. Calcula los tramos del más corto al más largo, y guarda la mejor raíz de cada uno.
+5. Con esas raíces, recorre el árbol en preorden.
+
+<!-- ojo -->
+El promedio es por búsqueda, no por palabra: las que más se buscan pesan más.

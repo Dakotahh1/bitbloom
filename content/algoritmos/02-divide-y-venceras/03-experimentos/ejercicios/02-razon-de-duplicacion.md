@@ -184,3 +184,24 @@ print("Coincide con lo esperado" if espera[esperada] == parece else "No coincide
 Si t(n) ≈ c · nᵏ, entonces t(2n)/t(n) ≈ 2ᵏ: la constante c se cancela, y por eso el test funciona sin saber nada del computador. Con n log n la razón es 2 · log(2n)/log n, un poco más que 2, y se acerca a 2 a medida que n crece.
 
 El test no distingue bien clases parecidas, como n y n log n, y con tamaños pequeños los costos fijos lo confunden. Pero detecta muy bien las contradicciones gruesas, como un supuesto O(n log n) que se comporta como O(n²).
+
+<!-- pasos -->
+1. Lee la línea completa de la clase, porque puede tener espacios.
+2. Guarda las mediciones y calcula cada razón: el tiempo dividido por el anterior.
+3. Promedia las tres últimas.
+4. Con ese promedio, busca en la tabla lo que parece.
+5. Compáralo con lo que se espera de la clase que dice el informe.
+
+<!-- ojo -->
+El promedio usa las razones completas, no las que redondeaste para mostrar.
+
+<!-- pregunta -->
+```quiz
+question: Los tiempos son 5, 10, 21, 40 y 82 ms. ¿Qué parece el algoritmo?
+options:
+  - constante o logarítmico
+  - lineal o n log n
+  - cuadrático
+answer: 1
+explain: Cada vez que n se duplica, el tiempo queda cerca del doble.
+```

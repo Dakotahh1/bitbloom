@@ -154,3 +154,13 @@ print("Total revisados:", total)
 La búsqueda lineal revisa tantos elementos como la posición donde encuentra el valor. El mejor caso es que esté al principio: un solo elemento, Ω(1). El peor caso es que no esté o que esté al final: los n elementos, O(n).
 
 Como el mejor y el peor caso no coinciden, la búsqueda lineal no tiene una cota ajustada que valga para todas las entradas. Eso es justamente lo que formaliza la notación asintótica del próximo tema.
+
+<!-- pasos -->
+1. Por cada valor buscado, parte con cero revisados.
+2. Recorre la lista desde el comienzo y suma uno por cada elemento que miras.
+3. Si es el buscado, guarda su posición y detente.
+4. Suma los revisados al total.
+5. Muestra la línea que corresponde, según si apareció o no.
+
+<!-- ojo -->
+El elemento donde lo encuentras también cuenta como revisado.

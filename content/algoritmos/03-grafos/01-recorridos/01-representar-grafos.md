@@ -11,6 +11,16 @@ Un **grafo** modela relaciones entre cosas: ciudades unidas por caminos, persona
 
 El **grado** de un nodo es la cantidad de arcos que lo tocan. En un grafo dirigido se distingue el grado de salida, la cantidad de sus sucesores, y el de entrada, la de sus predecesores.
 
+```pip
+idea: Antes de programar, escribe qué es un nodo, qué es un arco y si va en un sentido o en los dos. Con eso queda decidido medio programa.
+question: "«Cada ramo tiene otros como requisito.» ¿Qué grafo es?"
+options:
+  - Dirigido
+  - No dirigido
+answer: 0
+explain: El requisito va antes que el ramo, y no al revés.
+```
+
 ## Matriz o listas
 
 Hay dos formas habituales de guardar un grafo, con los nodos numerados de 0 a n − 1:
@@ -84,6 +94,10 @@ for _ in range(m):
 ```
 
 En un grafo dirigido se guarda solo `ady[u].append(v)`. Algunos algoritmos necesitan además los **predecesores** de cada nodo, que se guardan en otra lista con `pred[v].append(u)`.
+
+```pip
+idea: Si el grafo es no dirigido y olvidas guardar la vuelta, algunos nodos van a parecer inalcanzables. Es el error más común al leerlo.
+```
 
 ```quiz
 question: Un grafo tiene 100 000 nodos y 250 000 arcos. ¿Qué representación conviene?

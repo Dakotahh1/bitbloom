@@ -36,6 +36,17 @@ CASA COSA 3
 
 Emparejar dos caracteres iguales al final nunca empeora la solución: si la LCS óptima no los empareja, se puede cambiar su último emparejamiento por este sin perder largo. Ese es otro argumento de cortar y pegar.
 
+```pip
+idea: Una subsecuencia se puede saltar letras, pero no cambiarlas de orden.
+question: ¿Cuál es una subsecuencia de «PLANETA»?
+options:
+  - TAPA
+  - LATA
+  - NALA
+answer: 1
+explain: La L, la A, la T y la última A aparecen en ese orden.
+```
+
 ## La distancia de edición
 
 ¿Cuántas operaciones hacen falta, como mínimo, para convertir una palabra en otra? Las operaciones son insertar un carácter, borrar uno o cambiar uno por otro, y cada una cuesta 1. Ese mínimo es la **distancia de edición**, o distancia de Levenshtein.
@@ -70,6 +81,10 @@ lunes martes 4
 ```
 
 De «casa» a «calle» hay tres operaciones: cambiar la s por l, cambiar la a por l e insertar una e al final.
+
+```pip
+idea: Mira siempre el final de los dos prefijos. Si coincide, no cuesta nada. Si no, pagas una operación y sigues con algo más corto.
+```
 
 ## El mismo patrón
 

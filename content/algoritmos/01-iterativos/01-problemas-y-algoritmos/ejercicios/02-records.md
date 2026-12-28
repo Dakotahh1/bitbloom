@@ -106,3 +106,13 @@ print(f"Récords bajos ({len(bajos)}):", *bajos)
 Cada récord es una vez que el algoritmo cambia el valor de `mayor`. En el peor caso, con las ventas siempre subiendo, cambia en los n días; en el mejor, cuando el primer día es el máximo, una sola vez.
 
 Lo interesante es el caso promedio: si las ventas llegan en un orden al azar, el día i es récord con probabilidad 1/i, y el total esperado es 1 + 1/2 + 1/3 + … + 1/n, que crece como ln n. Con mil días hay unos 7 récords. El recorrido sigue siendo O(n), pero las actualizaciones son muchas menos.
+
+<!-- pasos -->
+1. El primer día entra en las dos listas, y su venta es el mayor y el menor hasta ahora.
+2. Recorre los días siguientes.
+3. Si la venta supera al mayor, es un récord alto: anota el día y actualiza el mayor.
+4. Si es más baja que el menor, es un récord bajo: anota el día y actualiza el menor.
+5. Al final muestra cuántos hay de cada uno y en qué días.
+
+<!-- ojo -->
+Los días se cuentan desde 1, pero las posiciones de la lista parten en 0.

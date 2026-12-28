@@ -116,3 +116,12 @@ print("Comparaciones:", comparaciones)
 El invariante de la mezcla es: al comienzo de cada vuelta, `resultado` tiene los i + j elementos más pequeños de las dos listas, en orden. Se mantiene porque el menor de lo que queda está al principio de alguna de las dos listas, y esos son justo los que se comparan.
 
 Cada comparación agrega un elemento, así que hay a lo más n + m − 1: la mezcla es O(n + m). Hay menos cuando una lista se acaba pronto, como en la última prueba, donde basta con 3 comparaciones. Que la combinación sea lineal es lo que hace a MergeSort O(n log n).
+
+<!-- pasos -->
+1. Lleva una posición en cada lista, las dos desde el comienzo.
+2. Mientras queden elementos en las dos, compara los que tocan y suma una comparación.
+3. Pasa el menor al resultado y avanza solo en su lista. Si son iguales, pasa el de la primera.
+4. Cuando una se termina, agrega lo que queda de la otra, sin comparar.
+
+<!-- ojo -->
+Una de las listas puede venir vacía, con su línea en blanco.

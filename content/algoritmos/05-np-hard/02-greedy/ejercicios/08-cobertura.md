@@ -249,3 +249,24 @@ print(f"Óptimo: {optimo} personas con los sitios", *sitios)
 El voraz cuesta O(k · m · b). El óptimo revisa todas las combinaciones de hasta k sitios: con 18 sitios y 5 bases son unas 12 600, pero con 60 sitios y 10 bases serían más de 90 mil millones. En el ejemplo, el voraz instala primero el sitio 0, el que más cubre, y después ninguna base logra completar bien lo que falta; los sitios 1 y 2 juntos cubren más, aunque ninguno sea el mejor por sí solo.
 
 Para la cobertura máxima se demuestra que el voraz siempre cubre al menos 1 − (1 − 1/k)ᵏ del óptimo, más del 63 % para cualquier k, y se sabe que ningún algoritmo polinomial puede garantizar más, salvo que P = NP.
+
+<!-- pasos -->
+1. Guarda en un conjunto los barrios que cubre cada sitio.
+2. En cada paso, calcula cuántas personas nuevas sumaría cada sitio: solo las de barrios que aún no están cubiertos.
+3. Elige el que más suma. Si empatan, el de menor número.
+4. Si ninguno suma a nadie, detente y cuenta las bases que sobran.
+5. Para el óptimo, prueba todos los grupos de sitios, empezando por los más chicos. Cambia solo si cubre a más personas.
+
+<!-- ojo -->
+Se cuentan personas, no barrios: uno solo puede valer más que tres.
+
+<!-- pregunta -->
+```quiz
+question: Los barrios 0, 1 y 2 tienen 300, 500 y 200 personas, y el 1 ya está cubierto. ¿Cuánto suma un sitio que cubre el 1 y el 2?
+options:
+  - "200"
+  - "500"
+  - "700"
+answer: 0
+explain: "El barrio 1 no se cuenta dos veces: solo quedan las personas del 2."
+```

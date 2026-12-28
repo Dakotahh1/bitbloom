@@ -118,3 +118,13 @@ for clave in claves:
 Las tres reglas de la lección, aplicadas en orden: una exponencial con base mayor le gana a todo lo demás, entre potencias manda el exponente, y el logaritmo solo desempata funciones con la misma potencia. La constante a nunca decide, aunque sea 100: por eso D = 100n queda antes que B = n log n.
 
 Usar una tupla como clave hace justamente esa comparación en orden. `Fraction` evita sorpresas con decimales: `Fraction("0.5")` es exactamente un medio.
+
+<!-- pasos -->
+1. El coeficiente a no cambia cómo crece la función. Déjalo fuera de la comparación.
+2. Compara primero la parte exponencial, después la potencia y al final el logaritmo.
+3. Dos funciones crecen igual si coinciden en las tres.
+4. Junta las que coinciden, en el orden en que llegaron.
+5. Muestra los grupos del que crece más lento al que crece más rápido.
+
+<!-- ojo -->
+Los nombres no dicen nada sobre el crecimiento. Solo cuentan los números.

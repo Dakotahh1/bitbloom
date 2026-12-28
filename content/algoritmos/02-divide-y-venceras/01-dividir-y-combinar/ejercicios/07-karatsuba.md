@@ -132,3 +132,24 @@ print("Multiplicaciones:", cuenta[0])
 Cada nivel de la recursión triplica la cantidad de subproblemas y parte su tamaño por la mitad. Después de log₂ n niveles quedan 3^(log₂ n) = n^(log₂ 3) ≈ n^1,585 multiplicaciones de coeficientes: con n = 256 son 6561, contra las 65 536 del método escolar.
 
 Las sumas y restas de la combinación cuestan O(n) por llamada, y no cambian la clase. Si hubieras calculado los cuatro productos A0B0, A0B1, A1B0 y A1B1, serían 4^(log₂ n) = n² multiplicaciones: ahorrar una sola llamada por nivel es lo que hace la diferencia.
+
+<!-- pasos -->
+1. Si hay un solo coeficiente, multiplícalo y cuenta una multiplicación.
+2. Parte cada polinomio en su mitad baja y su mitad alta.
+3. Con la misma función, calcula tres productos: el de las bajas, el de las altas y el de las sumas.
+4. El término del medio es el tercero menos los otros dos.
+5. Arma el resultado: el de las bajas va desde la posición 0, el del medio desde m, y el de las altas desde 2m. Donde se topan, se suman.
+
+<!-- ojo -->
+Los coeficientes parten en el término constante, así que la mitad baja es la primera.
+
+<!-- pregunta -->
+```quiz
+question: ¿Cuántas multiplicaciones de coeficientes se hacen con n = 4?
+options:
+  - "6"
+  - "9"
+  - "16"
+answer: 1
+explain: Son 3 productos de tamaño 2, y cada uno hace 3 multiplicaciones.
+```

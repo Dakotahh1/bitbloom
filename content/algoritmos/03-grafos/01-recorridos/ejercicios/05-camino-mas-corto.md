@@ -219,3 +219,24 @@ for _ in range(q):
 En un grafo dirigido, BFS funciona igual que en uno no dirigido: solo hay que seguir los arcos en su sentido. Que se pueda ir de 0 a 7 no dice nada de la vuelta, y por eso la consulta `0 7` no tiene camino aunque exista la calle de 7 a 0.
 
 Cada consulta cuesta O(n + m). La búsqueda se puede cortar apenas sale el destino de la cola, porque su distancia ya es definitiva. Si todas las consultas partieran del mismo origen, un solo BFS bastaría: el árbol de padres sirve para todos los destinos a la vez.
+
+<!-- pasos -->
+1. Guarda cada calle solo en el sentido en que va, y ordena los sucesores.
+2. En cada consulta, haz un recorrido en anchura desde el origen, con marcas nuevas.
+3. Anota para cada nodo desde cuál se descubrió.
+4. Si el destino no se descubrió, no hay camino.
+5. Si se descubrió, sigue los padres desde el destino hasta el origen, y da vuelta lo que juntaste.
+
+<!-- ojo -->
+Ir de una esquina a ella misma es un camino de 0 calles.
+
+<!-- pregunta -->
+```quiz
+question: Las calles van de 0 a 1, de 1 a 2, de 2 a 3 y de 0 a 3. ¿Qué camino se muestra de 0 a 3?
+options:
+  - "0 3"
+  - "0 1 2 3"
+  - "3 0"
+answer: 0
+explain: Usa una sola calle, y el otro usa tres.
+```

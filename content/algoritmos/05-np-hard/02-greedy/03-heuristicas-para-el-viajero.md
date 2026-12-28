@@ -55,6 +55,17 @@ Las variantes difieren en qué ciudad insertar en cada paso:
 
 En todas, la ciudad elegida se inserta en la posición donde aumenta menos el largo. La inserción más barata revisa todas las ciudades pendientes y todas las posiciones en cada paso: O(n²) por paso y O(n³) en total, o menos con más cuidado.
 
+```pip
+idea: Insertar una ciudad es quitar un arco del recorrido y poner dos.
+question: De a hasta b hay 5, de a hasta c hay 4 y de c hasta b hay 3. ¿Cuánto aumenta el largo al insertar c entre a y b?
+options:
+  - "2"
+  - "7"
+  - "12"
+answer: 0
+explain: Se agregan 4 + 3 y se quita el 5.
+```
+
 ```python run
 def d(a, b):
     return abs(a[0] - b[0]) + abs(a[1] - b[1])
@@ -95,6 +106,10 @@ Una heurística distinta mira los arcos en vez de las ciudades: ordena todos los
 ## Comparar heurísticas
 
 Ninguna heurística gana siempre. Lo que se hace en la práctica es probarlas en instancias de distintos tamaños y formas, compararlas con el óptimo cuando se puede calcular, o con una cota inferior cuando no, y medir su tiempo. Es el diseño de experimentos del segundo módulo, ahora aplicado a la calidad de las soluciones además del tiempo.
+
+```pip
+idea: Para comparar dos heurísticas, dales los mismos datos y prueba muchos casos distintos. Con uno solo puede ganar cualquiera.
+```
 
 ```quiz
 question: ¿Cuál es el punto débil típico del vecino más cercano?

@@ -113,3 +113,24 @@ for _ in range(q):
 La cantidad de llamadas sin memoria es otra recurrencia: una por la llamada misma, más las que hacen las dos llamadas internas. Su solución es C(n) = 2 · fib(n + 1) − 1, así que crece igual de rápido que la sucesión, cerca de 1,6ⁿ. Calcularla con una tabla cuesta O(n).
 
 Con memoria, fib(k) se calcula una sola vez para cada k, y la segunda llamada a cada valor encuentra la respuesta guardada: son 2n − 1 llamadas para n ≥ 1. De exponencial a lineal, con un diccionario.
+
+<!-- pasos -->
+1. Calcula los valores de Fibonacci en una lista, de menor a mayor.
+2. Las llamadas sin memoria siguen una recurrencia parecida: las de los dos anteriores, más la propia.
+3. Para 0 y para 1 hay una sola llamada.
+4. La versión con memoria sí la puedes escribir y ejecutar. Suma uno cada vez que se invoca.
+5. Vacía la memoria antes de cada consulta.
+
+<!-- ojo -->
+Con memoria también cuenta la llamada que encuentra la respuesta guardada.
+
+<!-- pregunta -->
+```quiz
+question: ¿Cuántas llamadas hace fib(3) sin memoria?
+options:
+  - "3"
+  - "5"
+  - "8"
+answer: 1
+explain: Se invocan fib(3), fib(2), fib(0) y dos veces fib(1).
+```

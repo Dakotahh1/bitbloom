@@ -217,3 +217,25 @@ if n <= 20:
 Cada paso revisa a lo más n · k movimientos, con k cajas, y evalúa cada uno en O(1). La búsqueda fina siempre termina, porque la suma de cuadrados sube en cada movimiento y tiene un máximo.
 
 En las pruebas, la búsqueda gruesa nunca mejora el primer ajuste: si un objeto quedó solo en una caja es porque no cupo en las anteriores, y es raro que después quepa en otra. La fina, en cambio, mueve objetos hacia las cajas más llenas aunque la cantidad de cajas no cambie, y así termina vaciando alguna. En el ejemplo pasa de 5 a 4 cajas, que es la cota inferior: la solución es óptima.
+
+<!-- pasos -->
+1. Haz el primer ajuste: cada objeto va a la primera caja donde cabe, o abre una nueva.
+2. Escribe una sola búsqueda, y deja como parámetro cuánto mejora cada movimiento.
+3. En cada paso prueba cada objeto en cada caja que no sea la suya, que no esté vacía y donde quepa.
+4. En la gruesa, un movimiento mejora solo si el objeto estaba solo en su caja. En la fina, usa la fórmula.
+5. Aplica el que más mejora y repite hasta que no haya ninguno.
+6. Cuenta las cajas que no quedaron vacías.
+
+<!-- ojo -->
+Las cajas conservan su número aunque otras se vacíen. Mira cuál falta en el ejemplo.
+
+<!-- pregunta -->
+```quiz
+question: La capacidad es 10 y los tamaños son 6, 5 y 4, en ese orden. ¿Qué hace el primer ajuste?
+options:
+  - El 6 y el 4 en una caja, y el 5 en otra
+  - El 6 en una caja, y el 5 y el 4 en otra
+  - Una caja para cada uno
+answer: 0
+explain: El 5 no cabe con el 6. El 4 va a la primera caja donde cabe, que es la del 6.
+```

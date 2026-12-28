@@ -143,3 +143,12 @@ for i in range(1, q + 1):
 Verificar es mucho más fácil que encontrar: con la posición de cada nodo a mano, cada arco se revisa en O(1), y cada propuesta cuesta O(n + m). Buscar `propuesta.index(u)` para cada arco funcionaría, pero costaría O(n) por arco.
 
 Un mismo grafo puede tener muchos órdenes válidos, como muestra la primera prueba. Esta idea de revisar rápido una respuesta propuesta vuelve en el último módulo: es la que define la clase NP.
+
+<!-- pasos -->
+1. Para cada propuesta, anota en qué lugar quedó cada nodo.
+2. Recorre los arcos en el orden de la entrada.
+3. Si el primer nodo del arco quedó después que el segundo, está al revés: muéstralo y no sigas buscando.
+4. Si ninguno está al revés, la propuesta es válida.
+
+<!-- ojo -->
+El arco que se muestra es el primero de la entrada, no el primero que notas al leer la propuesta.

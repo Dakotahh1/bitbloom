@@ -128,3 +128,24 @@ for tipo, a in casos(n, semilla).items():
 Con la lista ordenada o al revés, el primer elemento es siempre el mínimo o el máximo, todo lo demás cae en un grupo y la profundidad llega a n − 2: son n(n − 1)/2 comparaciones, el peor caso O(n²). Con datos aleatorios, la profundidad queda en unas pocas veces log₂ n y las comparaciones cerca de 1,39 n log₂ n.
 
 Los repetidos también son un caso malo para esta versión, porque los iguales al pivote siempre van al grupo de mayores. Un experimento que solo usara listas aleatorias habría concluido que este Quicksort es excelente; los casos de borde muestran cuándo no lo es.
+
+<!-- pasos -->
+1. Parte del Quicksort con listas, y agrega a cada llamada el nivel en que está.
+2. En las llamadas con dos o más elementos, suma uno menos que su tamaño.
+3. Compara también su nivel con el más profundo que llevas.
+4. Las llamadas con 0 o 1 elementos no suman nada.
+5. Repite con cada caso, con los dos contadores en cero.
+
+<!-- ojo -->
+La primera llamada está en el nivel 0, no en el 1.
+
+<!-- pregunta -->
+```quiz
+question: La lista es 1 2 3 4. ¿Cuántas comparaciones se hacen en total?
+options:
+  - "3"
+  - "4"
+  - "6"
+answer: 2
+explain: "El pivote siempre es el menor: se comparan 3, después 2 y después 1."
+```

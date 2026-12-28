@@ -120,3 +120,23 @@ print("Optimización:", mejor if mejor >= 0 else "ninguna")
 Las tres respuestas salen del mismo recorrido por los n(n − 1)/2 pares, así que todo el programa es O(n²). Fíjate en cómo se relacionan: si sabes resolver la búsqueda, la decisión es gratis (hay respuesta si encontraste un par), y si sabes resolver la optimización también respondes la decisión: hay un par que suma k si y solo si la mejor suma es exactamente k.
 
 Esa relación entre versiones vuelve al final del curso. Para los problemas difíciles se suele estudiar la versión de decisión, porque si ni siquiera ella se puede resolver rápido, las otras dos tampoco.
+
+<!-- pasos -->
+1. Revisa todos los pares de productos distintos, con un ciclo dentro de otro.
+2. Si el par suma justo k y es el primero que encuentras, guárdalo.
+3. Si la suma no pasa de k y supera a la mejor que llevas, actualízala.
+4. La decisión y la búsqueda salen de lo mismo: si guardaste un par o no.
+5. Muestra las tres respuestas, con la palabra que corresponde cuando no hubo.
+
+<!-- ojo -->
+La optimización se responde aunque la decisión sea no.
+
+<!-- pregunta -->
+```quiz
+question: k es 100 y los precios son 100, 40 y 50. ¿Qué se responde en la decisión?
+options:
+  - sí
+  - "no"
+answer: 1
+explain: Hay que elegir dos productos distintos, y ningún par suma 100.
+```

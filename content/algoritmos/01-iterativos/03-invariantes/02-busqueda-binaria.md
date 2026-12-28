@@ -37,6 +37,17 @@ print(busqueda_binaria(a, 42), busqueda_binaria(a, 3), busqueda_binaria(a, 20))
 
 El ciclo termina siempre porque el tamaño del intervalo, `hi − lo + 1`, baja en cada vuelta: por eso es importante el `+ 1` y el `− 1`. Si escribieras `lo = medio`, con `lo = 4` y `hi = 5` el medio sería 4 y el intervalo nunca cambiaría.
 
+```pip
+idea: Prueba tu búsqueda con listas de uno y de dos elementos. Ahí aparecen casi todos los errores.
+question: La lista es 3 8 15 21 30 y buscas el 21. ¿Con cuáles se compara?
+options:
+  - "15 y 21"
+  - "3, 8, 15 y 21"
+  - "30 y 21"
+answer: 0
+explain: El medio es 15. Como es menor, queda 21 y 30, y el nuevo medio es 21.
+```
+
 ## Cuánto tarda
 
 Cada vuelta deja a lo más la mitad del intervalo, así que después de k vueltas quedan a lo más n / 2ᵏ elementos. Con k > log₂ n no queda ninguno:
@@ -90,6 +101,10 @@ print(primera_mayor_o_igual(a, 4), primera_mayor_o_igual(a, 5), primera_mayor_o_
 ```
 
 Aquí el intervalo es semiabierto, `hi` parte en n y la actualización es `hi = medio`, sin `− 1`, porque `a[medio]` cumple la condición y podría ser la respuesta. Lo que importa no es memorizar qué versión lleva qué signo, sino escribir el invariante y elegir cada actualización para conservarlo.
+
+```pip
+idea: Antes de escribir la búsqueda, decide si `hi` está incluido en el intervalo. Todo lo demás sale de esa decisión.
+```
 
 ```quiz
 question: "En la versión con intervalo cerrado, ¿qué pasa si se cambia `lo = medio + 1` por `lo = medio`?"

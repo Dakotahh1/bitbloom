@@ -1,0 +1,173 @@
+- question: ¿Qué es un problema de optimización?
+  also:
+    - encontrar la mejor solución
+    - qué significa maximizar o minimizar
+  lesson: optimizacion-y-subestructura
+  answer: |
+    Es un problema con muchas respuestas válidas, donde hay que encontrar la mejor: la de mayor ganancia, la de menor costo, la más corta.
+
+    Tiene tres partes: la **entrada**, las **restricciones**, que dicen qué está permitido, y el **objetivo**, lo que quieres que sea lo más grande o lo más chico posible.
+- question: ¿Qué es una solución factible?
+  also:
+    - diferencia entre factible y óptima
+    - cumplir las restricciones del problema
+  lesson: optimizacion-y-subestructura
+  answer: |
+    Es una que cumple las restricciones, aunque no sea la mejor. En la mochila, cualquier grupo de objetos que no pase del peso máximo es factible.
+
+    La **óptima** es la mejor de todas las factibles. Puede haber varias empatadas.
+- question: ¿Qué es la subestructura óptima?
+  also:
+    - una solución óptima formada por soluciones óptimas más chicas
+    - cómo sé si un problema tiene subestructura óptima
+  lesson: optimizacion-y-subestructura#subestructura-optima
+  answer: |
+    Es que la mejor solución de un problema está hecha con las mejores soluciones de problemas más chicos del mismo tipo.
+
+    Para reconocerla, busca una decisión, como llevar o no el último objeto. Si lo que queda después es el mismo problema con menos datos, y conviene resolverlo lo mejor posible, la tiene.
+- question: ¿Qué es un subproblema?
+  also:
+    - el mismo problema pero más chico
+    - qué queda después de tomar una decisión
+  lesson: optimizacion-y-subestructura#subestructura-optima
+  answer: |
+    Es el mismo problema con menos datos. Si tienes que pagar 15 y usas una moneda de 5, queda uno más chico: pagar 10 con las mismas monedas.
+
+    Tiene que ser del mismo tipo que el original. Si no lo es, la misma función no lo puede resolver.
+- question: ¿Qué es el argumento de cortar y pegar?
+  also:
+    - demostrar la subestructura óptima
+    - reemplazar una parte por otra mejor
+  lesson: optimizacion-y-subestructura#subestructura-optima
+  answer: |
+    Es una demostración por contradicción. Toma una solución óptima y supón que una de sus partes no es la mejor para su subproblema. Entonces podrías **cortar** esa parte y **pegar** una mejor, y el total mejoraría.
+
+    Pero el total ya era el mejor posible. Así que cada parte tiene que ser óptima.
+- question: ¿Por qué elegir lo mejor en cada paso puede fallar?
+  also:
+    - por qué greedy falla con las monedas
+    - la estrategia voraz no siempre sirve
+    - tomar siempre la moneda más grande
+  lesson: optimizacion-y-subestructura#cuando-lo-voraz-no-alcanza
+  answer: |
+    Porque lo que parece mejor ahora puede dejar un resto muy caro. Para pagar 15 con monedas de 1, 5 y 12, partir con la de 12 obliga a usar tres de 1: cuatro monedas. Con tres de 5 bastaba.
+
+    Si no puedes demostrar que la primera elección siempre es buena, prueba todas las alternativas.
+- question: ¿Qué problemas no tienen subestructura óptima?
+  also:
+    - el camino más largo sin repetir nodos
+    - cuándo no se pueden juntar los subproblemas
+  lesson: optimizacion-y-subestructura#no-todos-los-problemas-la-tienen
+  answer: |
+    Los que tienen partes que se estorban entre ellas. El camino más largo sin repetir nodos es uno: el mejor tramo de un lado puede usar nodos que el otro también necesita, y al juntarlos queda algo que no es válido.
+
+    En el camino más **corto** eso no pasa: cada tramo es, por sí solo, el más corto entre sus extremos.
+- question: ¿Cómo paso de una decisión a una recurrencia?
+  also:
+    - los cuatro pasos para armar la recurrencia
+    - f(M) = 1 + mín { f(M - c) }
+    - escribir la fórmula de un problema de optimización
+  lesson: de-la-decision-a-la-recurrencia
+  answer: |
+    1. Di con palabras qué devuelve la función: «f(M) es la menor cantidad de monedas que suman M».
+    2. Busca la decisión: ¿qué moneda va primero?
+    3. Mira qué queda después de cada alternativa, y combínalas con un mínimo o un máximo.
+    4. Escribe los casos más chicos, que se responden solos.
+- question: ¿Qué es el estado de un subproblema?
+  also:
+    - el estado en programación dinámica
+    - variables de estado
+    - qué parámetros le pongo a la función recursiva
+  lesson: de-la-decision-a-la-recurrencia#la-mochila
+  answer: |
+    Son los datos que distinguen a un subproblema de otro: los parámetros de la función. En las monedas basta el monto que falta. En la mochila hacen falta dos: qué objeto toca y cuánta capacidad queda.
+
+    Incluye solo lo que cambia las decisiones que vienen. Las listas de pesos y valores no cambian, así que no son parte del estado.
+- question: ¿Por qué se usa infinito en la recurrencia?
+  also:
+    - para qué sirve el infinito
+    - float("inf")
+    - marcar lo que es imposible
+  lesson: de-la-decision-a-la-recurrencia
+  answer: |
+    Sirve para representar lo que no se puede lograr. Si buscas un mínimo, infinito siempre pierde contra cualquier alternativa posible, y sumarle 1 sigue dando infinito.
+
+    Si al final el resultado es infinito, no había ninguna forma. Para un máximo se usa `float("-inf")`.
+- question: ¿Cómo elijo los casos base de la recurrencia?
+  also:
+    - cuándo se detiene la recurrencia de optimización
+    - qué devuelve la función con monto 0
+  lesson: de-la-decision-a-la-recurrencia
+  answer: |
+    Son los subproblemas donde ya no queda nada que decidir: el monto es 0, no quedan objetos, un prefijo está vacío. Escribe cuánto valen sin pensar en el resto.
+
+    Revisa además que cada llamada se acerque a uno de ellos. Si el estado no se achica, la función no termina.
+- question: ¿Cómo se resuelve la mochila?
+  also:
+    - llevar o no llevar un objeto
+    - problema de la mochila 0/1
+  lesson: de-la-decision-a-la-recurrencia#la-mochila
+  answer: |
+    Decide objeto por objeto. Si no lo llevas, sigues con los demás y la misma capacidad. Si lo llevas, ganas su valor y te queda menos capacidad. La respuesta es la mejor de las dos.
+
+    Si el objeto no cabe, solo queda la primera opción. Cuando no quedan objetos, el valor es 0.
+- question: ¿Cómo sé si mi recurrencia es correcta?
+  also:
+    - cubrir todas las alternativas
+    - mi función no encuentra la mejor solución
+  lesson: de-la-decision-a-la-recurrencia#por-que-es-correcta
+  answer: |
+    Revisa dos cosas:
+
+    - Que cada alternativa sea **válida**: que nunca use algo que no cabe o no existe.
+    - Que estén **todas**: cualquier solución tiene que empezar con alguna de ellas.
+
+    Si falta una, se puede perder la mejor. Si sobra una inválida, puede salir una respuesta que no existe.
+- question: ¿Por qué la recursión directa es tan lenta?
+  also:
+    - la función hace 2ⁿ llamadas
+    - se resuelven muchas veces los mismos subproblemas
+  lesson: de-la-decision-a-la-recurrencia#el-precio-de-recalcular
+  answer: |
+    Porque llega muchas veces al mismo subproblema y lo resuelve de nuevo cada vez. En la varilla de largo 16 se hacen 65 536 llamadas, y solo hay 17 largos distintos.
+
+    Con entradas chicas no se nota. En el próximo tema se guarda cada respuesta la primera vez.
+- question: ¿Qué es una subsecuencia?
+  also:
+    - diferencia entre subsecuencia y substring
+    - letras en el mismo orden pero no juntas
+  lesson: comparar-secuencias#la-subsecuencia-comun-mas-larga
+  answer: |
+    Es lo que queda al borrar algunas letras de una palabra sin cambiar el orden de las demás. «ARO» es subsecuencia de «ALGORITMO».
+
+    En un **substring** las letras tienen que estar juntas: «GORI» lo es, y «ARO» no.
+- question: ¿Cómo se calcula la subsecuencia común más larga?
+  also:
+    - LCS
+    - longest common subsequence
+  lesson: comparar-secuencias#la-subsecuencia-comun-mas-larga
+  answer: |
+    Se comparan las últimas letras de los dos prefijos:
+
+    - Si son iguales, se emparejan: es 1 más lo que se logra sin ellas.
+    - Si son distintas, al menos una sobra. Se prueba quitando una y quitando la otra, y se toma el máximo.
+
+    Si un prefijo está vacío, vale 0.
+- question: ¿Qué es la distancia de edición?
+  also:
+    - distancia de Levenshtein
+    - insertar, borrar o cambiar letras
+  lesson: comparar-secuencias#la-distancia-de-edicion
+  answer: |
+    Es la menor cantidad de operaciones para convertir una palabra en otra. Las operaciones son insertar una letra, borrar una o cambiar una por otra, y cada una cuesta 1.
+
+    De «gato» a «pato» es 1: basta cambiar la g por la p.
+- question: ¿Por qué se usa x[i - 1] y no x[i]?
+  also:
+    - los primeros i caracteres de una palabra
+    - qué es un prefijo
+  lesson: comparar-secuencias#la-subsecuencia-comun-mas-larga
+  answer: |
+    Porque i es una **cantidad** de letras, no una posición. Un prefijo de i letras es `x[:i]`, y como las posiciones parten de 0, la última es `x[i - 1]`.
+
+    Con i = 3 en «CASA», el prefijo es «CAS» y su última letra es `x[2]`. Así, i = 0 es el prefijo vacío.

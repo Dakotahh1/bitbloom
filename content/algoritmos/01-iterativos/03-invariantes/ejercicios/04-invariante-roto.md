@@ -169,3 +169,24 @@ for x in map(int, input().split()):
 Había dos errores, uno por cada rama. Con `lo = medio`, si lo y hi son vecinos el medio es lo y el intervalo nunca cambia: un ciclo infinito. Como `a[medio] < x`, la posición medio ya no es candidata y lo correcto es `lo = medio + 1`.
 
 Con `hi = medio - 1` el problema era el contrario: como hi no se incluye, esa línea descartaba la posición medio − 1 sin revisarla, y x podía estar justo ahí. Como `a[medio] > x` descarta medio y todo lo que está a su derecha, basta `hi = medio`. Ninguno de los dos errores se nota en todos los casos; el invariante es lo que permite encontrarlos sin probar a ciegas.
+
+<!-- pasos -->
+1. Lee el invariante: hi es la primera posición donde x ya no puede estar.
+2. Revisa con qué valores parten lo y hi, para que el tramo sea la lista completa.
+3. Revisa la condición del ciclo: tiene que seguir mientras quede al menos una posición.
+4. Revisa las dos actualizaciones: cada una descarta el medio, sin perder otras posiciones posibles.
+5. Prueba con una lista de un elemento y con un valor que no está.
+
+<!-- ojo -->
+Puede haber más de una línea con problemas.
+
+<!-- pregunta -->
+```quiz
+question: lo vale 2 y hi vale 5. Según el invariante, ¿en qué posiciones puede estar x?
+options:
+  - "2, 3 y 4"
+  - "2, 3, 4 y 5"
+  - "3, 4 y 5"
+answer: 0
+explain: El tramo incluye a lo, pero no a hi.
+```

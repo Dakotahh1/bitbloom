@@ -150,3 +150,13 @@ for _ in range(k):
 A es O(n³): cada trío i > j > t aparece exactamente una vez, y hay n(n − 1)(n − 2)/6 tríos. B es engañoso: tiene un ciclo dentro de otro, pero los internos suman n + n/2 + n/4 + … < 2n, así que es O(n). C es O(n log n), porque el ciclo interno da ⌈log₂ i⌉ vueltas.
 
 En C, los i entre 2^(b−1) + 1 y 2^b dan b vueltas cada uno, así que basta un ciclo por cada bloque: unas 40 vueltas para n = 10¹². Contar por bloques en vez de elemento por elemento es una técnica que vas a volver a usar.
+
+<!-- pasos -->
+1. En A, cada vuelta elige tres números distintos y menores que n. Busca la fórmula que cuenta esos grupos.
+2. En B, el ciclo de afuera da pocas vueltas. Recórrelo de verdad y suma lo que daría el de adentro.
+3. En C, mira cuántas veces hay que duplicar un 1 para alcanzar a i. Muchos i seguidos dan lo mismo.
+4. Junta esos i en grupos: cada grupo es el doble de grande que el anterior. Suma su tamaño por sus vueltas.
+5. El último grupo puede quedar cortado en n.
+
+<!-- ojo -->
+Prueba tus fórmulas con n chico, contando a mano, antes de confiar en ellas.

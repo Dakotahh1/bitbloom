@@ -136,3 +136,13 @@ for _ in range(q):
 El teorema compara cuánto crece el número de subproblemas (a) con cuánto baja el trabajo de cada uno (bᵈ). Si los subproblemas se multiplican más lento de lo que se achica su trabajo, la raíz manda; si se multiplican más rápido, mandan las hojas.
 
 La comparación conviene hacerla con enteros: a < b ** d es exacta, mientras que comparar d con math.log(a, b) puede fallar por redondeo justo en el caso de igualdad, como con a = 8, b = 2, d = 3.
+
+<!-- pasos -->
+1. Compara a con b elevado a d.
+2. Si a es menor o igual, el exponente es d. Si son iguales, además va el logaritmo.
+3. Si a es mayor, busca un entero e tal que b elevado a e sea a. Si no existe, usa el logaritmo con tres decimales.
+4. Escribe el orden en su forma más simple.
+5. Muestra también qué parte del árbol domina.
+
+<!-- ojo -->
+Un logaritmo puede dar 2.9999999 en vez de 3. Revisa con enteros si el exponente es exacto.

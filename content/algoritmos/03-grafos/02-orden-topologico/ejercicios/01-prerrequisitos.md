@@ -152,3 +152,13 @@ else:
 Es el algoritmo de Kahn con un montículo en vez de una cola: un ramo queda disponible cuando ya se tomaron todos sus prerrequisitos, y entre los disponibles se elige el primero alfabéticamente. Cuesta O(n log n + m).
 
 En la segunda prueba, b y c se exigen mutuamente y ninguno llega a estar disponible. El ramo d no es parte del ciclo, pero depende de c, así que también queda fuera: los ramos que faltan son los del ciclo y todos los que dependen de ellos.
+
+<!-- pasos -->
+1. Cuenta cuántos prerrequisitos le faltan a cada ramo, y guarda a cuáles abre cada uno.
+2. Los que no necesitan ninguno están disponibles desde el principio.
+3. Toma siempre el disponible que va primero en orden alfabético. Un montículo lo entrega rápido.
+4. Al tomar un ramo, descuenta uno a cada ramo que abre. Si ya no le falta ninguno, queda disponible.
+5. Si al final quedaron ramos sin tomar, no hay orden. Muéstralos ordenados.
+
+<!-- ojo -->
+Los ramos que nunca se pueden tomar no son solo los que forman el ciclo.

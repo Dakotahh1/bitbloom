@@ -113,3 +113,12 @@ print("Movimientos:", movimientos)
 InsertionSort hace O(n + I) pasos, donde I es la cantidad de inversiones. En una lista donde cada número está a lo más k lugares del suyo, cada elemento forma inversión con a lo más k vecinos, así que I ≤ n · k y el algoritmo es O(n · k): lineal si k es una constante.
 
 Esta es la razón práctica de mirar el mejor caso. Un algoritmo O(n²) y Ω(n) puede ser excelente para datos que llegan casi ordenados, como un registro que se actualiza de a poco. Algunas bibliotecas lo usan justamente así: para tramos cortos o casi ordenados.
+
+<!-- pasos -->
+1. Usa InsertionSort como en «Ordenar contando».
+2. Suma una comparación cada vez que miras un elemento contra la clave, y un movimiento cada vez que corres uno.
+3. Detén el ciclo de adentro apenas encuentres uno que no es mayor que la clave.
+4. No hace falta nada más: cada número está cerca de su lugar, así que el ciclo de adentro da pocas vueltas.
+
+<!-- ojo -->
+Si el ciclo de adentro llega siempre hasta el comienzo de la lista, se pierde toda la ventaja.

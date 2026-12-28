@@ -112,3 +112,23 @@ for nombre, buscados in grupos.items():
 La búsqueda binaria revisa siempre unos log₂ n elementos, esté donde esté el valor. La lineal depende por completo de la posición: al principio gana con holgura, y al final o con valores ausentes repartidos revisa del orden de n.
 
 Por eso la posición del valor buscado es un caso de borde obligatorio en cualquier experimento de búsqueda. Si en la práctica casi siempre se buscan los primeros elementos, como en una lista de recientes, la búsqueda lineal puede ser la mejor opción aunque su peor caso sea peor.
+
+<!-- pasos -->
+1. Arma la lista y los cuatro grupos de valores, con las fórmulas del enunciado.
+2. Haz que la búsqueda lineal y la binaria devuelvan cuántos elementos revisaron.
+3. Para cada grupo, suma lo revisado en todas las búsquedas y divide por k.
+4. Muestra los dos promedios con dos decimales.
+
+<!-- ojo -->
+La búsqueda lineal aprovecha el orden: si el valor no está, no siempre llega al final.
+
+<!-- pregunta -->
+```quiz
+question: La lista es 2 4 6 8 10 y se busca el 5. ¿Cuántos elementos revisa la búsqueda lineal?
+options:
+  - "2"
+  - "3"
+  - "5"
+answer: 1
+explain: Se detiene en el 6, el primero que es mayor o igual que 5.
+```

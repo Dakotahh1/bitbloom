@@ -180,3 +180,13 @@ for i in range(1, q + 1):
 Verificar cuesta O(n + m): armar el conjunto de arcos, una pasada para los repetidos y n consultas en O(1). Si la propuesta tiene n nodos sin repetir, pasa por todos; si además cada par consecutivo está unido, es un ciclo hamiltoniano.
 
 En cambio, para encontrar uno no se conoce nada esencialmente mejor que probar órdenes, y hay hasta (n − 1)!/2. Esa asimetría entre verificar y encontrar es exactamente lo que define a la clase NP.
+
+<!-- pasos -->
+1. Guarda los arcos en un conjunto, de forma que 0-1 y 1-0 sean lo mismo.
+2. En cada propuesta, recorre los nodos de izquierda a derecha y busca el primero que ya apareció.
+3. Si no hay repetidos, revisa cada par de nodos seguidos, y al final el último con el primero.
+4. El primer par sin arco es la falla.
+5. Si nada falla, es un ciclo hamiltoniano.
+
+<!-- ojo -->
+El par se muestra en el orden de la propuesta, aunque el arco venga escrito al revés en la entrada.

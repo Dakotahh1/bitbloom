@@ -197,3 +197,25 @@ if n <= 30:
 Con los contadores, cada vecino se evalúa en O(1) y cada paso revisa los n(n − 1) vecinos: O(n²) por paso. Recalcular los conflictos desde cero costaría O(n²) por vecino, O(n⁴) por paso: con 60 reinas, unos 6 millones de comparaciones en cada paso en vez de 3540 evaluaciones.
 
 Cada movimiento baja los conflictos en al menos 1, así que hay a lo más tantos pasos como conflictos iniciales. Con 2 o 3 reinas no existe ninguna solución, y la búsqueda solo puede terminar en un óptimo local; con más reinas, que termine en una solución o en un óptimo local depende de la posición inicial, como verás en el ejercicio de los reinicios.
+
+<!-- pasos -->
+1. Cuenta cuántas reinas hay en cada fila, en cada diagonal que baja y en cada una que sube.
+2. Con esas cuentas salen los conflictos iniciales: en cada línea, cuántos pares se forman.
+3. Para un movimiento, resta los conflictos que la reina deja y suma los que encuentra en la fila nueva.
+4. Revisa todos y guarda el que más baja. Reemplázalo solo por uno estrictamente mejor.
+5. Al mover una reina, actualiza las tres cuentas.
+6. Detente cuando ninguno baje, y mira si quedaron conflictos.
+
+<!-- ojo -->
+Cuando queda un solo conflicto, se escribe en singular.
+
+<!-- pregunta -->
+```quiz
+question: Las reinas de las columnas 0, 1 y 2 están en las filas 0, 2 y 2. ¿Cuántos conflictos hay?
+options:
+  - "1"
+  - "2"
+  - "3"
+answer: 1
+explain: La 1 y la 2 comparten la fila. La 0 y la 2 están en la misma diagonal.
+```

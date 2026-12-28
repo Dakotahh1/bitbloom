@@ -156,3 +156,24 @@ for tipo, claves in casos(n, semilla).items():
 Con claves aleatorias, el árbol queda con una altura de unas pocas veces log₂ n y cada inserción cuesta O(log n). Con claves ordenadas, inversas o en zigzag, cada clave nueva cae al final de una cadena: el árbol es una lista disfrazada, la altura llega a n − 1 y las inserciones suman n(n − 1)/2 comparaciones.
 
 Este es el caso de borde de la tabla de la primera lección: un experimento que compare un árbol de búsqueda con una tabla hash usando solo claves aleatorias esconde que el árbol sin balancear se degenera con datos que llegan en orden, algo muy común en la práctica. Los árboles balanceados existen justamente para evitarlo.
+
+<!-- pasos -->
+1. Guarda el árbol en tres listas: la clave de cada nodo, su hijo izquierdo y su hijo derecho.
+2. La primera clave es la raíz, y no visita a nadie.
+3. Cada clave baja desde la raíz. Suma una comparación por cada nodo que visita.
+4. En el primer lugar vacío, crea el nodo. Su profundidad es una más que la del último que visitó.
+5. La altura es la mayor de esas profundidades.
+
+<!-- ojo -->
+Con los datos en orden, el árbol tiene un nivel por cada clave. Baja con un ciclo, no con recursión.
+
+<!-- pregunta -->
+```quiz
+question: Se insertan 4, 2, 6 y 1. ¿Cuántas comparaciones se hacen en total?
+options:
+  - "3"
+  - "4"
+  - "6"
+answer: 1
+explain: El 2 y el 6 visitan un nodo, y el 1 visita dos. El 4 llega al árbol vacío.
+```

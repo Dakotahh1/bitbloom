@@ -116,3 +116,12 @@ for _ in range(k):
 Una diferencia entre medias solo significa algo si es grande comparada con la variación de cada algoritmo. Con n = 1000 los dos grupos de mediciones ni se acercan; con n = 2000 la diferencia de medias es menor que lo que varía cada algoritmo entre una repetición y otra, y declarar un ganador sería apresurado.
 
 La regla de los intervalos de dos desviaciones es una aproximación sencilla. Un análisis más fino usaría una prueba estadística, pero la idea es la misma: no confundir el ruido con una diferencia real.
+
+<!-- pasos -->
+1. Calcula la media y la desviación estándar de cada algoritmo.
+2. Cada intervalo va desde la media menos dos desviaciones hasta la media más dos desviaciones.
+3. Se traslapan si la distancia entre las medias no pasa de la suma de los dos márgenes.
+4. Si se traslapan, es ruido. Si no, gana el de menor media.
+
+<!-- ojo -->
+La desviación es la muestral, la que divide por n - 1.

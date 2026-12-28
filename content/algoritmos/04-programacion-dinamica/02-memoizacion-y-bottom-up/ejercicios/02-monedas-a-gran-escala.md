@@ -130,3 +130,24 @@ for m in montos:
 La tabla tiene un casillero por monto y cada uno revisa todas las monedas: O(M · k) para el mayor monto M y k monedas, unas 400 000 operaciones con cuatro monedas. Se llena una sola vez y sirve para todos los montos pedidos.
 
 La reconstrucción desanda la tabla: si f[M − c] = f[M] − 1, existe una solución óptima que empieza con la moneda c, y el resto se resuelve igual. Probar las monedas de mayor a menor fija cuál de las soluciones óptimas se muestra.
+
+<!-- pasos -->
+1. Busca el monto más grande. Con una sola tabla hasta ahí respondes todas las consultas.
+2. Llénala de menor a mayor: en cada monto prueba cada moneda que cabe, y mira lo que falta, que ya está resuelto.
+3. Marca con infinito los montos que no se pueden pagar.
+4. Para saber cuáles usar, parte en el monto y busca la moneda más grande que deja un resto con una moneda menos.
+5. Repite con el resto hasta llegar a 0, contando cuántas van de cada valor.
+
+<!-- ojo -->
+La moneda más grande que cabe no siempre se puede usar: el resto también tiene que quedar óptimo.
+
+<!-- pregunta -->
+```quiz
+question: Hay monedas de 1, 3 y 4, y el monto es 10. ¿Qué detalle se muestra?
+options:
+  - "4 x 2 + 1 x 2"
+  - "4 x 1 + 3 x 2"
+  - "3 x 2 + 4 x 1"
+answer: 1
+explain: Bastan 3 monedas, y las de mayor valor van primero.
+```

@@ -210,3 +210,23 @@ print("Calles nuevas:", 0 if total == 1 else max(fuentes, sumideros))
 Todo se decide en el grafo reducido, que es un DAG. Si tiene más de una componente, cada fuente necesita una calle nueva que entre en ella y cada sumidero una que salga, y una calle nueva entra en un solo lugar y sale de uno solo: hacen falta al menos max(fuentes, sumideros). Se puede demostrar que esa cantidad siempre alcanza, uniendo los sumideros con las fuentes en una cadena circular elegida con cuidado; es un resultado clásico de Eswaran y Tarjan.
 
 Lo caro es calcular las componentes: dos DFS iterativos, O(n + m). Con 100 000 esquinas, un DFS recursivo superaría el límite de recursión, y probar a agregar calles una por una no terminaría nunca.
+
+<!-- pasos -->
+1. Encuentra las componentes fuertemente conexas. Con tantas esquinas, los dos recorridos necesitan una pila propia.
+2. Por cada calle que une dos componentes, la de salida deja de ser sumidero y la de llegada deja de ser fuente.
+3. Cuenta las fuentes y los sumideros que quedan.
+4. Una calle nueva puede arreglar a la vez un sumidero y una fuente. Piensa cuántas hacen falta para que no quede ninguno.
+
+<!-- ojo -->
+Revisa qué responde tu programa cuando ya se puede ir de cualquier esquina a cualquier otra.
+
+<!-- pregunta -->
+```quiz
+question: Hay 3 esquinas, con una calle de 0 a 1 y otra de 0 a 2. ¿Cuántas calles nuevas hacen falta?
+options:
+  - "1"
+  - "2"
+  - "3"
+answer: 1
+explain: Del 1 y del 2 no sale ninguna calle, así que de cada uno tiene que salir al menos una.
+```

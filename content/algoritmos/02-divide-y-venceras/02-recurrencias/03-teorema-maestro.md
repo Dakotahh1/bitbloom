@@ -17,6 +17,17 @@ Si T(n) = aT(n/b) + Θ(nᵈ), con a ≥ 1, b > 1 y d ≥ 0, entonces:
 
 El teorema es el árbol de recursión hecho una vez y para siempre. En el nivel i hay aⁱ nodos de tamaño n/bⁱ, y el costo del nivel es nᵈ · (a/bᵈ)ⁱ. Todo depende de la razón a/bᵈ: si es menor que 1, los costos bajan y la raíz pesa más; si es 1, todos los niveles cuestan nᵈ y hay log n de ellos; si es mayor que 1, los costos suben y las hojas, que son n^(log_b a), pesan más.
 
+```pip
+idea: Antes de usarlo, escribe cuánto valen a, b y d. Si el trabajo propio es constante, d es 0, y no 1.
+question: ¿Qué orden tiene T(n) = 2T(n/2) + Θ(1)?
+options:
+  - Θ(log n)
+  - Θ(n)
+  - Θ(n log n)
+answer: 1
+explain: a es 2, b es 2 y d es 0. Como 2 es mayor que 2⁰, dominan las hojas, que son n.
+```
+
 ## Ejemplos
 
 | Recurrencia | a, b, d | Comparación | Resultado |
@@ -52,6 +63,10 @@ El teorema exige que todas las llamadas tengan el mismo tamaño n/b y que el tra
 - T(n) = T(n − 1) + Θ(n), porque el tamaño baja de a uno, no se divide. Con un árbol, o sumando, sale Θ(n²).
 - T(n) = T(n/5) + T(4n/5) + Θ(n), porque las llamadas tienen tamaños distintos. El árbol muestra que cada nivel completo cuesta a lo más cn y que hay del orden de log n niveles: Θ(n log n).
 - T(n) = 2T(n/2) + Θ(n log n), porque n log n no es una potencia nᵈ (hay versiones extendidas del teorema que sí lo cubren).
+
+```pip
+idea: Si el teorema no se puede usar, vuelve al árbol de recursión. Toma más tiempo, pero sirve para casi todas.
+```
 
 ## La mediana de medianas
 

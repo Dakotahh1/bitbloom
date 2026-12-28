@@ -119,3 +119,13 @@ print("Ordenados:", *ordenados)
 Si los valores se reparten parejo, cada cubeta recibe unos n/k valores y ordenarlas todas cuesta poco: con k = n, BucketSort es O(n) en promedio, mejor que cualquier ordenamiento por comparaciones. Pero si todos caen en la misma cubeta, el algoritmo queda reducido a un InsertionSort sobre la lista completa: O(n²).
 
 Ese contraste es el corazón del análisis por casos. El mejor y el peor caso de BucketSort no dependen del orden de los datos sino de su **distribución**, y un buen análisis tiene que decir para qué entradas rinde mal.
+
+<!-- pasos -->
+1. Crea k listas vacías.
+2. Pon cada valor en su cubeta, con la fórmula del enunciado.
+3. Ordena cada cubeta con InsertionSort y suma sus comparaciones al total.
+4. Junta las cubetas en orden, de la primera a la última.
+5. Muestra los tamaños, el total y la lista.
+
+<!-- ojo -->
+Una cubeta con un solo valor no hace ninguna comparación.

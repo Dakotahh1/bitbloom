@@ -122,3 +122,24 @@ else:
 El costo del nivel i es aⁱ · (n/bⁱ)ᵈ = nᵈ · (a/bᵈ)ⁱ: cada nivel multiplica el anterior por a/bᵈ. Si esa razón es menor que 1, los costos bajan y el total es una constante por el costo de la raíz; si es 1, todos los niveles cuestan nᵈ y el total es nᵈ por la altura; si es mayor que 1, los costos suben y las hojas, que son n^(log_b a), se llevan la mayor parte.
 
 Eso es exactamente el teorema maestro. Con 3T(n/4) + n² la raíz cuesta 4096 y el total es 5035: todo el resto del árbol suma menos de un cuarto de la raíz.
+
+<!-- pasos -->
+1. Parte en el nivel 0, con una llamada de tamaño n.
+2. El costo del nivel es la cantidad de llamadas por el tamaño elevado a d.
+3. Para pasar al siguiente, multiplica las llamadas por a y divide el tamaño por b.
+4. Repite mientras el tamaño sea mayor que 1. Lo que queda son las hojas, que cuestan 1 cada una.
+5. Suma todo, y compara a con b elevado a d.
+
+<!-- ojo -->
+Las hojas también suman al total.
+
+<!-- pregunta -->
+```quiz
+question: Con a = 3, b = 2, d = 1 y n = 8, ¿cuánto cuesta el nivel 1?
+options:
+  - "4"
+  - "8"
+  - "12"
+answer: 2
+explain: Son 3 llamadas de tamaño 4.
+```

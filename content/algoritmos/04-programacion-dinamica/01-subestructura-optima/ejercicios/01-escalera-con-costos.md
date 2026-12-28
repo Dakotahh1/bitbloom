@@ -92,3 +92,12 @@ print("Costo mínimo:", costo(n + 1))
 La decisión es desde dónde se dio el último paso: desde el escalón anterior o desde dos más abajo. Cada alternativa deja el mismo problema con una escalera más corta, y la mejor forma de llegar a i combina la mejor forma de llegar a ese escalón previo con el costo de pisar i.
 
 La cima no cuesta, así que costo(n + 1) es la respuesta. Escrita así, la recursión hace del orden de 1,6ⁿ llamadas, porque costo(i − 2) se calcula una vez directamente y otra dentro de costo(i − 1). Con 22 escalones todavía es rápido; con 60 ya no terminaría.
+
+<!-- pasos -->
+1. Define la función con palabras: lo mínimo que se paga para quedar parado en el escalón i.
+2. A ese escalón se llega desde el anterior o desde dos más abajo. Elige el más barato y suma lo que cuesta pisarlo.
+3. El suelo cuesta 0, y al primer escalón solo se llega desde el suelo.
+4. La cima es como un escalón más, con costo 0.
+
+<!-- ojo -->
+A la cima también se puede llegar sin pisar el último escalón.

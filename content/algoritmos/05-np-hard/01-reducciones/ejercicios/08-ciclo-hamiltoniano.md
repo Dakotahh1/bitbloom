@@ -212,3 +212,24 @@ else:
 El retroceso, o *backtracking*, explora el árbol de caminos simples que parten en 0 y abandona cada rama apenas se atasca. En el peor caso revisa del orden de (n − 1)! caminos, y por eso solo sirve para grafos chicos; pero como los vecinos se prueban en orden creciente, el primer ciclo que encuentra es el menor en orden y la búsqueda termina ahí.
 
 Cuando el grafo no tiene ciclo, como el de la segunda prueba, no hay atajo: hay que agotar todas las ramas para estar seguro, y nadie conoce un certificado corto de que un ciclo **no** existe. Con la reducción de la lección, el mismo resultado diría que el vendedor viajero con distancias 1 y 2 no logra un recorrido de largo n.
+
+<!-- pasos -->
+1. Ordena los vecinos de cada nodo.
+2. Parte en el 0 y avanza a un vecino sin visitar, siempre el menor primero.
+3. Si no puedes seguir, retrocede: desmarca el último nodo y prueba con el vecino que sigue.
+4. Cuando el camino tenga todos los nodos, revisa que el último esté unido con el 0.
+5. El primero que encuentras así es el menor en orden. Detente ahí.
+
+<!-- ojo -->
+Pasar por todos los nodos no basta: también hay que poder volver al 0.
+
+<!-- pregunta -->
+```quiz
+question: Los arcos son 0-1, 1-2, 2-3, 3-0 y 0-2. ¿Qué ciclo se muestra?
+options:
+  - "0 1 2 3 0"
+  - "0 3 2 1 0"
+  - "0 1 2 0"
+answer: 0
+explain: Al revés también es un ciclo, pero el 1 es menor que el 3. El último no pasa por el 3.
+```

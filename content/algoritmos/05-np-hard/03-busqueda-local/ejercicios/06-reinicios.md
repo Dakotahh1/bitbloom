@@ -213,3 +213,24 @@ else:
 Cada intento es independiente y cuesta lo mismo que una búsqueda local, así que R intentos cuestan R veces eso. Si un intento encuentra una solución con probabilidad p, la probabilidad de que fallen los R es (1 − p)ᴿ, que baja muy rápido: con p = 0,1, fallan los 30 intentos menos de 5 veces de cada 100.
 
 Con 8 reinas, aproximadamente una de cada seis búsquedas encuentra una solución: 10 de 60 en una de las pruebas. Con 20 o 40 reinas, la mejor mejora estricta casi nunca lo logra, porque se detiene en mesetas donde ningún movimiento baja los conflictos pero varios los mantienen. Ahí ayuda permitir esos movimientos laterales, o combinar los reinicios con otras técnicas de la lección, como el recocido.
+
+<!-- pasos -->
+1. Deja la búsqueda del ejercicio de las reinas como una función que devuelva los conflictos finales.
+2. En cada intento, pide las filas iniciales a la plantilla y aplícale la búsqueda.
+3. Cuenta los intentos que terminan sin conflictos, y guarda el primero.
+4. Guarda también el menor número de conflictos y en qué intento salió por primera vez.
+5. Las últimas líneas dependen de si alguno encontró una solución.
+
+<!-- ojo -->
+Encontrar una solución no termina el programa: hay que contar en cuántos intentos aparece.
+
+<!-- pregunta -->
+```quiz
+question: La semilla de la entrada es 10. ¿Con cuál se generan las filas del intento 3?
+options:
+  - "3"
+  - "12"
+  - "13"
+answer: 1
+explain: Es semilla + k - 1. El primer intento usa justo la 10.
+```

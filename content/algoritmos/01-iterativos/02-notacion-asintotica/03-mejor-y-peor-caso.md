@@ -28,6 +28,17 @@ print(records([1, 2, 3, 4, 5]), records([5, 4, 3, 2, 1]), records([3, 1, 4, 1, 5
 
 Recorrer la lista es siempre Θ(n), pero la cantidad de actualizaciones de `mayor` va de 1 a n según el orden. Si el análisis cuenta asignaciones en vez de vueltas, el mejor y el peor caso son distintos.
 
+```pip
+idea: Para encontrar el peor caso, pregúntate qué entrada obliga al algoritmo a hacer lo máximo en cada paso.
+question: Un programa compara todos los pares hasta encontrar dos números iguales. ¿Cuál es su peor caso?
+options:
+  - Que todos sean iguales
+  - Que no haya ninguno repetido
+  - Que los iguales estén al comienzo
+answer: 1
+explain: "Sin repetidos, nunca se detiene antes: compara todos los pares."
+```
+
 ## Euclides: el mejor caso
 
 En el algoritmo de Euclides, el mejor caso es que `b` divida a `a`: termina en un paso. Por ejemplo, mcd(1000, 10) o mcd(7, 7). Eso es Ω(1).
@@ -64,6 +75,10 @@ print(f"(1000000, 999999): {pasos(1000000, 999999)} pasos")
 Dos números de Fibonacci consecutivos son el peor caso. Un resultado clásico (el teorema de Lamé) dice que si Euclides necesita k pasos, entonces b es al menos el (k + 1)-ésimo número de Fibonacci. Como los números de Fibonacci crecen como φᵏ, con φ ≈ 1,618, la cantidad de pasos es a lo más proporcional a log b.
 
 Con la convención del curso, Euclides es **O(log b)** y **Ω(1)**.
+
+```pip
+idea: Los peores casos casi nunca salen probando al azar. Hay que construirlos, mirando qué hace avanzar poco al algoritmo.
+```
 
 ## ¿Y el caso promedio?
 

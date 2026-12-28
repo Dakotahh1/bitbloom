@@ -135,3 +135,24 @@ print("Distancia al cuadrado:", d)
 Divide: una línea vertical parte los puntos en dos mitades. Resuelve: la mejor distancia de cada mitad. Combina: solo pueden mejorar los pares que cruzan la línea, y para eso ambos puntos tienen que estar en la franja de ancho √d a cada lado. Dentro de la franja, ordenada por y, un rectángulo de d × 2d contiene muy pocos puntos separados por al menos √d, así que cada punto se compara con una cantidad constante de vecinos.
 
 Si la función devuelve también los puntos ordenados por y, la combinación es una mezcla lineal más ese recorrido, y el algoritmo queda en T(n) = 2T(n/2) + O(n) = O(n log n). Sin esa mezcla, ordenar la franja en cada llamada daría O(n log² n), que también alcanza, pero con menos margen.
+
+<!-- pasos -->
+1. Ordena los puntos por x y divídelos por la mitad.
+2. Resuelve cada mitad. La menor de las dos distancias es la mejor hasta ahora.
+3. Faltan los pares con un punto en cada mitad. Solo sirven los que están cerca de la línea que las separa.
+4. Recórrelos ordenados por y, y compara cada uno con los siguientes mientras la diferencia en y sea menor que la mejor distancia.
+5. Con 2 o 3 puntos, compara todos los pares.
+
+<!-- ojo -->
+Trabajas con distancias al cuadrado, así que compáralas con diferencias al cuadrado.
+
+<!-- pregunta -->
+```quiz
+question: Los puntos son (0, 0), (3, 4) y (3, 4). ¿Qué distancia al cuadrado se muestra?
+options:
+  - "0"
+  - "5"
+  - "25"
+answer: 0
+explain: Dos puntos de la lista están en el mismo lugar, así que entre ellos no hay distancia.
+```

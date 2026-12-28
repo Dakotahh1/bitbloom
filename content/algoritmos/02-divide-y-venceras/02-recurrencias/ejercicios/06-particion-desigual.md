@@ -103,3 +103,23 @@ for _ in range(q):
 Aunque el pivote deje siempre una parte cuatro veces más grande que la otra, el costo sigue siendo Θ(n log n): la razón T(n)/(n log₂ n) se mantiene acotada. Con un millón de datos vale 0,90 si el pivote parte por la mitad, 1,25 si deja 1/5 y 1,92 si deja 1/10, y a la larga se acerca a 1, 1,39 y 2,13. La parte grande se achica en un factor fijo, así que el árbol sigue teniendo altura logarítmica, solo que más alta.
 
 Para que Quicksort caiga a Θ(n²) no basta con pivotes desequilibrados: tienen que dejar una parte de tamaño constante, como cuando el pivote es el mínimo. Por eso elegir el pivote al azar funciona tan bien en la práctica: es muy improbable que caiga en un extremo muchas veces seguidas.
+
+<!-- pasos -->
+1. Calcula el tamaño de la parte chica con la fórmula del enunciado. La otra recibe el resto.
+2. El costo es el de las dos partes más n - 1. Con 0 o 1 elementos es 0.
+3. Muchas llamadas llegan al mismo tamaño. Guarda cada resultado y no lo calcules dos veces.
+4. Calcula la razón con el logaritmo en base 2, y muéstrala con tres decimales.
+
+<!-- ojo -->
+Multiplica antes de dividir. Si divides primero, pierdes lo que se redondea.
+
+<!-- pregunta -->
+```quiz
+question: Con n = 11 y la fracción 1/5, ¿qué tamaños tienen las dos partes?
+options:
+  - "2 y 8"
+  - "2 y 9"
+  - "5 y 5"
+answer: 0
+explain: El pivote no va en ninguna, así que se reparten 10 elementos.
+```

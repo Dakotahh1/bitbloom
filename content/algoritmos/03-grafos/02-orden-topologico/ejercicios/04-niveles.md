@@ -173,3 +173,23 @@ else:
 El semestre de un ramo es uno más que el semestre más tardío entre sus prerrequisitos, así que la cantidad total de semestres es la cantidad de nodos del camino más largo del grafo. En un DAG, el camino más largo se calcula en O(n + m) siguiendo un orden topológico, aunque en un grafo cualquiera es un problema difícil.
 
 Procesar por capas es Kahn con un detalle: los nodos que se liberan mientras se procesa una capa forman la siguiente.
+
+<!-- pasos -->
+1. Cuenta los prerrequisitos que le faltan a cada ramo.
+2. El primer semestre son los que no necesitan ninguno.
+3. Al terminar un semestre, descuenta uno a cada ramo que abren los que tomaste.
+4. Los que quedan en cero forman el semestre siguiente.
+5. Repite hasta que no haya más. Si quedaron ramos sin tomar, es imposible.
+
+<!-- ojo -->
+Dentro de cada semestre, los ramos van en orden creciente.
+
+<!-- pregunta -->
+```quiz
+question: Los arcos son 0 → 1, 1 → 2 y 0 → 2. ¿En qué semestre se toma el 2?
+options:
+  - En el 2
+  - En el 3
+answer: 1
+explain: Espera al 0 y también al 1, que recién se toma en el segundo semestre.
+```

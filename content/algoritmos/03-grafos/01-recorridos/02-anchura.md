@@ -50,6 +50,17 @@ La cola cumple un invariante: en todo momento contiene algunos nodos a distancia
 
 Cuando v se descubre desde u, ya salieron de la cola todos los nodos más cercanos a s que u, y ninguno de ellos era vecino de v: si lo fuera, v se habría descubierto antes. Entonces no hay un camino más corto hasta v, y `dist[u] + 1` es su distancia definitiva.
 
+```pip
+idea: La primera vez que BFS llega a un nodo, llega por un camino más corto. Por eso su distancia ya no cambia.
+question: Solo te interesa la distancia a un nodo. ¿Cuándo puedes detener el BFS?
+options:
+  - Cuando ese nodo sale de la cola
+  - Cuando la cola queda vacía
+  - Cuando visitaste la mitad de los nodos
+answer: 0
+explain: "Su distancia ya es definitiva: nada de lo que falta puede mejorarla."
+```
+
 ## Cuánto cuesta
 
 Cada nodo entra a la cola a lo más una vez, porque se marca al descubrirlo, y cuando sale se revisa su lista de vecinos completa. En total son n operaciones de cola y 2m revisiones de vecinos: **O(n + m)** con listas de adyacencia. Con una matriz, revisar los vecinos de cada nodo cuesta O(n), y el recorrido sube a O(n²).
@@ -60,6 +71,10 @@ Cada nodo entra a la cola a lo más una vez, porque se marca al descubrirlo, y c
 ## Grillas como grafos
 
 Muchos problemas traen un grafo escondido. En un laberinto dibujado como grilla, cada celda libre es un nodo y sus vecinos son las celdas libres de arriba, abajo, izquierda y derecha. No hace falta construir las listas: los vecinos se calculan al vuelo.
+
+```pip
+idea: "Revisa los límites antes de mirar una celda. En Python la posición -1 no da error: lee el otro extremo de la lista."
+```
 
 ```python run
 from collections import deque

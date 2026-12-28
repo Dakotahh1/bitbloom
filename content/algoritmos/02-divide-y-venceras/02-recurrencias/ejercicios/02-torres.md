@@ -138,3 +138,24 @@ for _ in range(q):
 El disco más grande solo se puede mover cuando los n − 1 de arriba están todos en el poste de apoyo. Eso da la recurrencia T(n) = 2T(n − 1) + 1: dos torres de n − 1 discos y un movimiento. No es del tipo del teorema maestro, porque el tamaño baja de a uno.
 
 Por sustitución, si T(n − 1) = 2ⁿ⁻¹ − 1, entonces T(n) = 2(2ⁿ⁻¹ − 1) + 1 = 2ⁿ − 1. Una torre de 64 discos necesita más de 18 trillones de movimientos: a uno por segundo, cientos de miles de millones de años. Las recurrencias con dos llamadas de tamaño n − 1 son exponenciales.
+
+<!-- pasos -->
+1. Para mover n discos, primero pasa los n - 1 de arriba al poste que sobra.
+2. Después mueve el más grande a su destino y muéstralo.
+3. Por último, pasa los n - 1 desde el poste que sobra al destino.
+4. Con 0 discos no hay nada que hacer.
+5. Cada disco nuevo hace dos veces lo anterior, más un movimiento. Busca la fórmula: con m tan grande no se puede contar de a uno.
+
+<!-- ojo -->
+En cada llamada, los tres postes cambian de papel.
+
+<!-- pregunta -->
+```quiz
+question: Hay que pasar 2 discos de A a C. ¿Cuál es el primer movimiento?
+options:
+  - Mover el disco 1 de A a B
+  - Mover el disco 1 de A a C
+  - Mover el disco 2 de A a C
+answer: 0
+explain: El disco 2 tiene que llegar a C, así que el 1 lo espera en B.
+```

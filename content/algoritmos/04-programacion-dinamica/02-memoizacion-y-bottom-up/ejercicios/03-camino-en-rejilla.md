@@ -141,3 +141,24 @@ print("Camino:", "".join(camino))
 Definir la tabla como el costo **desde** cada celda hasta el final permite reconstruir el camino hacia adelante, desde el inicio: en cada celda basta mirar cuál vecino tiene el menor costo restante. Si se define como el costo desde el inicio, el camino se reconstruye desde el final, al revés.
 
 Hay filas × columnas subproblemas y cada uno compara dos vecinos: O(filas · columnas). En cambio, la cantidad de caminos es un coeficiente binomial que, en la grilla grande, tiene más de cien cifras.
+
+<!-- pasos -->
+1. Define la función: lo mínimo que se paga desde una celda hasta el final, contando la propia.
+2. Desde cada celda hay a lo más dos movimientos. Elige el más barato y suma el costo de la celda.
+3. Llena la tabla desde la esquina final hacia atrás, para que los dos vecinos ya estén listos.
+4. En la última fila y en la última columna queda un solo movimiento posible.
+5. Para el camino, parte en la primera celda y sigue siempre el movimiento más barato.
+
+<!-- ojo -->
+También se paga la celda donde partes.
+
+<!-- pregunta -->
+```quiz
+question: "La grilla tiene dos filas: 1 3 arriba y 2 4 abajo. ¿Qué se muestra?"
+options:
+  - Costo mínimo 6, camino BD
+  - Costo mínimo 7, camino BD
+  - Costo mínimo 8, camino DB
+answer: 1
+explain: Hacia abajo se paga 1 + 2 + 4. Por la derecha serían 1 + 3 + 4.
+```

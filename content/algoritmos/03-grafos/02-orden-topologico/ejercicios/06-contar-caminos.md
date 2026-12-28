@@ -378,3 +378,25 @@ if caminos[t]:
 Contar caminos uno por uno cuesta tanto como caminos hay, y en un DAG pueden ser exponencialmente muchos: cada rombo duplica la cuenta. Acumulando en orden topológico, cada arco se usa una sola vez y todo cuesta O(n + m), aunque el resultado tenga catorce cifras.
 
 Funciona porque, al procesar un nodo, ya se procesaron todos sus predecesores y su cuenta está completa. Es la primera aparición de una idea que se desarrolla en el próximo módulo: resolver un problema combinando las respuestas de subproblemas ya resueltos, en el orden correcto.
+
+<!-- pasos -->
+1. Busca un orden topológico. Así, cuando llegas a un nodo, ya pasaste por todos los que llevan a él.
+2. Parte con un camino en s y cero en los demás.
+3. En ese orden, cada nodo suma sus caminos a los de cada uno de sus sucesores.
+4. Al mismo tiempo, guarda el largo del camino más corto y el del más largo hasta cada nodo.
+5. Sáltate los nodos a los que no se llega desde s.
+6. Muestra lo que quedó en t.
+
+<!-- ojo -->
+Si un camino tiene un solo arco, se escribe en singular.
+
+<!-- pregunta -->
+```quiz
+question: Los arcos son 0 → 1, 0 → 2, 1 → 3, 2 → 3, 3 → 4 y 3 → 5. ¿Cuántos caminos van de 0 a 5?
+options:
+  - "1"
+  - "2"
+  - "4"
+answer: 1
+explain: Hay dos formas de llegar al 3, y desde ahí una sola de llegar al 5.
+```

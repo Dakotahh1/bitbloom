@@ -214,3 +214,24 @@ else:
 Verificar una asignación cuesta O(L), con L la cantidad total de literales, pero hay 2ⁿ asignaciones: la fuerza bruta cuesta O(2ⁿ · L). Con 14 variables es instantáneo; con 60 no terminaría en toda una vida. Cada variable más duplica el trabajo.
 
 Los programas que resuelven SAT en la práctica, con miles de variables, no prueban todas las asignaciones: propagan las consecuencias de cada decisión y aprenden de los conflictos. Aun así, existen fórmulas en que su tiempo crece exponencialmente, como se espera de un problema NP-completo.
+
+<!-- pasos -->
+1. Lee cada cláusula y separa la cantidad de los literales.
+2. Una cláusula se cumple si al menos uno de sus literales es verdadero. La fórmula, si se cumplen todas.
+3. Cada asignación es un número binario con un dígito por variable. Recórrelas todas en orden.
+4. Guarda la primera que cumple y cuenta cuántas hay.
+5. Si no hay ninguna, es insatisfacible.
+
+<!-- ojo -->
+x₁ es el dígito de la izquierda, el que cambia más lento.
+
+<!-- pregunta -->
+```quiz
+question: "Hay dos variables y una sola cláusula, que viene así: 2 1 -2. ¿Cuál es la primera asignación que la cumple?"
+options:
+  - x1=0 x2=0
+  - x1=0 x2=1
+  - x1=1 x2=0
+answer: 0
+explain: El primer 2 dice cuántos literales vienen. La cláusula pide x₁ verdadera o x₂ falsa.
+```

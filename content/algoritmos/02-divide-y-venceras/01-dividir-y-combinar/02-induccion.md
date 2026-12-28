@@ -15,6 +15,17 @@ Para demostrar que un algoritmo recursivo es correcto para toda entrada de tama�
 
 La hipótesis es justamente «confiar en la recursión». Solo vale si las llamadas recursivas reciben entradas **estrictamente más pequeñas**: si no, la cadena de razonamiento no tiene dónde apoyarse, y el algoritmo tampoco termina.
 
+```pip
+idea: Antes de escribir una llamada recursiva, revisa que reciba algo más chico. Si no, nunca llega al caso base.
+question: Una función se llama a sí misma con n // 2, y su caso base es n = 1. ¿Con qué n no termina?
+options:
+  - Con 0
+  - Con 7
+  - Con 1000
+answer: 0
+explain: "0 // 2 es 0: el problema no se achica, y nunca llega a 1."
+```
+
 ## Ejemplo: Quicksort con listas
 
 Esta versión de Quicksort elige como pivote el primer elemento, separa el resto en menores y mayores o iguales, ordena cada grupo y los junta:
@@ -48,6 +59,10 @@ Fíjate en el detalle que hace funcionar el paso inductivo: el pivote no va en n
 La demostración de Quicksort usó que la separación en menores y mayores es correcta, y la de MergeSort usaría que `merge` mezcla bien. Cuando esas piezas son ciclos, se demuestran con un invariante. Para `merge`, por ejemplo: al comienzo de cada vuelta, `resultado` tiene los i + j elementos más pequeños de las dos listas, ordenados.
 
 Así se combinan las dos herramientas del curso: inducción para la estructura recursiva e invariantes para los ciclos que hay dentro.
+
+```pip
+idea: "La demostración se lee igual que el código: el caso base es el `if` del comienzo, y la hipótesis son las llamadas recursivas."
+```
 
 ```quiz
 question: En la demostración de Quicksort, ¿por qué se puede aplicar la hipótesis inductiva a menores y mayores?

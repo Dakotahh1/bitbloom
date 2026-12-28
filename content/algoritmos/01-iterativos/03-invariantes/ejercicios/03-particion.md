@@ -131,3 +131,13 @@ print("Pivote en la posición", i + 1)
 La traza muestra el invariante en acción: la primera zona solo tiene elementos menores o iguales que el pivote, la segunda solo mayores, y en cada paso un elemento sale de los pendientes y entra a una de las dos. Cuando no quedan pendientes, basta un intercambio para poner el pivote entre las zonas.
 
 Fíjate en que los elementos de cada zona no quedan ordenados entre sí. Partition no ordena: solo separa. Quicksort, en el próximo módulo, aplica la misma separación a cada zona hasta que la lista completa queda ordenada.
+
+<!-- pasos -->
+1. El código del enunciado ya hace la partición. Falta mostrar las zonas en cada vuelta.
+2. La primera zona llega hasta i, y la segunda va desde la posición siguiente hasta j.
+3. La tercera va desde la posición siguiente a j hasta justo antes del pivote.
+4. Escribe cada zona entre corchetes, con sus números separados por un espacio. Puede estar vacía.
+5. Al terminar, pon el pivote entre las dos zonas, y muestra la lista y su posición.
+
+<!-- ojo -->
+Las zonas se muestran después de procesar cada j, no antes.

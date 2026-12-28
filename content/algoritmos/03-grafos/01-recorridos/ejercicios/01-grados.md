@@ -174,3 +174,24 @@ else:
 Cada arco se guarda dos veces, una en la lista de cada extremo, y por eso la suma de los largos de las listas es exactamente 2m. Esa misma cuenta dice cuánto cuesta recorrer el grafo completo: n listas con 2m vecinos en total, O(n + m).
 
 Armar las listas cuesta O(n + m). Ordenar la lista de cada nodo para mostrarla agrega O(g log g) por un nodo de grado g, que en total no pasa de O(m log n).
+
+<!-- pasos -->
+1. Guarda cada arco en las listas de sus dos extremos.
+2. El grado de un nodo es el tamaño de su lista.
+3. Muestra sus vecinos ordenados, o avisa que no tiene.
+4. Suma todos los grados y busca el máximo.
+5. Junta los nodos que alcanzan ese máximo, y elige la frase según sean uno o varios.
+
+<!-- ojo -->
+Un nodo puede no aparecer en ningún arco, y también se muestra.
+
+<!-- pregunta -->
+```quiz
+question: Hay 4 nodos y los arcos 0-1, 1-2 y 1-3. ¿Qué dice la última línea?
+options:
+  - "Grado máximo: 3, en el nodo 1"
+  - "Grado máximo: 3, en los nodos 1"
+  - "Grado máximo: 1, en los nodos 0 2 3"
+answer: 0
+explain: El 1 toca los tres arcos, y es el único con ese grado.
+```

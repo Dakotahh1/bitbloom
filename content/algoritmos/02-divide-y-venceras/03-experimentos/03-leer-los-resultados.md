@@ -36,6 +36,17 @@ while n <= 16000:
 
 Con tiempos reales las razones bailan más, sobre todo con n pequeños, donde los costos fijos pesan. Por eso se miran las razones de los tamaños más grandes.
 
+```pip
+idea: "La razón también sirve para predecir: si sabes la clase, una medición chica te dice cuánto va a tardar una grande."
+question: Un algoritmo O(n²) tarda 3 segundos con n = 1000. ¿Cuánto tardará, más o menos, con n = 4000?
+options:
+  - "12 segundos"
+  - "48 segundos"
+  - "192 segundos"
+answer: 1
+explain: n se multiplica por 4, así que el tiempo se multiplica por 16.
+```
+
 ## La escala logarítmica
 
 Si t(n) ≈ c · nᵏ, entonces log t = log c + k · log n: en un gráfico con los dos ejes en escala logarítmica, los puntos quedan sobre una recta de pendiente k. Ajustar esa recta con mínimos cuadrados da una estimación del exponente:
@@ -76,6 +87,10 @@ Lo mismo pasa con los tipos de entrada: un resultado como «InsertionSort gana c
 - Comparar implementaciones de calidad distinta.
 - Declarar un ganador cuando la diferencia está dentro de la variabilidad.
 - No anotar el computador, la versión de Python ni las semillas.
+
+```pip
+idea: Antes de entregar un informe, pregúntate si otra persona podría repetir tu experimento solo con lo que escribiste.
+```
 
 ## El informe
 

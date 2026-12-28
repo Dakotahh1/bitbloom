@@ -17,6 +17,17 @@ El tiempo de una programación dinámica se calcula siempre igual: la cantidad d
 
 El último es exponencial, pero mucho mejor que probar los (n − 1)! recorridos: con 20 ciudades, unos 400 millones de operaciones contra más de cien mil billones de recorridos.
 
+```pip
+idea: "El costo sale de dos preguntas: cuántas celdas tiene la tabla, y cuántas cosas miras para llenar una."
+question: Una tabla tiene n filas y m columnas, y cada celda mira toda la fila anterior. ¿Cuánto cuesta llenarla?
+options:
+  - O(n · m)
+  - O(n · m²)
+  - O(n² · m)
+answer: 1
+explain: Son n · m celdas, y cada una mira m valores.
+```
+
 ## Pseudo-polinomial
 
 O(nW) parece polinomial, pero W es un número, y escribirlo en la entrada ocupa unos log₂ W dígitos binarios. Con W = 10¹², que se escribe con 40 bits, la tabla tiene un billón de columnas. El tiempo crece con el **valor** de W y no con el tamaño de la entrada: se dice que es **pseudo-polinomial**. La mochila es uno de los problemas difíciles del último módulo, y este algoritmo no contradice eso.
@@ -76,6 +87,10 @@ print(r[n], trozos)
 ```
 
 Cuando varias decisiones logran el óptimo, la reconstrucción elige una según cómo se escriba la comparación: con `>` se queda con la primera, con `>=` con la última. Si el resultado tiene que ser uno en particular, esa regla hay que fijarla.
+
+```pip
+idea: La tabla dice **cuánto**. Para saber **cómo**, parte en la celda de la respuesta y pregunta en cada paso qué decisión la produjo.
+```
 
 ## Elegir entre intervalos
 

@@ -14,6 +14,10 @@ Un algoritmo **voraz**, o *greedy*, construye la solución paso a paso, partiend
 - las **acciones factibles**: qué se puede agregar sin violar las restricciones;
 - la **heurística**: el criterio para elegir la mejor acción.
 
+```pip
+idea: "Casi siempre se programa igual: ordenas los datos según la heurística y los recorres una sola vez, tomando lo que todavía se puede."
+```
+
 ```text
 estado = solución vacía
 mientras el estado no sea final:
@@ -53,6 +57,17 @@ Otro problema con solución voraz óptima: dada una lista de actividades con hor
 ¿Por qué? Toma una solución óptima cualquiera. Si su primera actividad no es la que termina primero, se puede cambiar por esa: termina antes o a la misma hora, así que no choca con las demás, y la cantidad no cambia. Repitiendo el argumento con el resto, se llega a la solución voraz sin perder actividades. Este **argumento de intercambio** es la forma típica de demostrar que un voraz es óptimo.
 
 Otras heurísticas que parecen razonables no funcionan: la actividad más corta puede chocar con dos que serían compatibles entre sí, y la que empieza primero puede durar todo el día.
+
+```pip
+idea: Que funcione en tus pruebas no demuestra que sea óptimo. Hace falta un argumento, o buscar un ejemplo chico donde falle.
+question: Las actividades van de 1 a 4, de 3 a 5 y de 4 a 8. Si eliges siempre la más corta, ¿cuántas logras?
+options:
+  - "1"
+  - "2"
+  - "3"
+answer: 0
+explain: La de 3 a 5 choca con las otras dos, que sí eran compatibles entre ellas.
+```
 
 ## Cuando no lo es
 

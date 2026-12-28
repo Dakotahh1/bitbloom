@@ -170,3 +170,14 @@ if n <= 20:
 Ordenar por inicio convierte el problema en una secuencia de decisiones: al decidir sobre la reserva i, todas las anteriores ya se decidieron, y si se acepta, la siguiente candidata es la primera que empieza cuando i termina. Como los inicios están ordenados, esa candidata se encuentra con búsqueda binaria.
 
 En total son O(n log n) operaciones: el ordenamiento y una búsqueda binaria por pedido. Elegir siempre la reserva más valiosa o la que termina antes no funciona cuando los pedidos tienen valores distintos; la PD revisa las dos opciones en cada paso.
+
+<!-- pasos -->
+1. Ordena los pedidos por inicio y, si empatan, por número.
+2. Para cada uno, busca el primero que empieza cuando él ya terminó. Con búsqueda binaria es rápido.
+3. Llena una tabla desde el último: lo mejor entre saltarse el pedido, o aceptarlo y seguir en el que encontraste.
+4. Para reconstruir, parte en el primero, y acéptalo si así todavía se logra el máximo.
+5. Si lo aceptas, salta al que encontraste. Si no, sigue con el próximo.
+6. Muestra los números en orden creciente.
+
+<!-- ojo -->
+Una reserva puede empezar justo cuando termina otra.

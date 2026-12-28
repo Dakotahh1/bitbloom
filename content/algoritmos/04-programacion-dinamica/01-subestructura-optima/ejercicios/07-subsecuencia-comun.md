@@ -100,3 +100,13 @@ for _ in range(q):
 La LCS mide cuántos caracteres se pueden emparejar en el mismo orden, y dividir por el largo promedio la convierte en un número entre 0 y 1 que se puede comparar entre pares de distinto largo. Es la misma idea que usan los programas que comparan versiones de un archivo, línea por línea en vez de letra por letra.
 
 «ABCDEF» y «FEDCBA» tienen las mismas letras, pero en orden inverso: solo se puede emparejar una. La subsecuencia exige respetar el orden.
+
+<!-- pasos -->
+1. Compara las dos palabras desde el final.
+2. Si las últimas letras son iguales, suma una y sigue con las dos palabras sin esa letra.
+3. Si son distintas, prueba quitando la última de una, y después la de la otra. Quédate con lo mejor.
+4. Si una de las dos está vacía, no hay nada en común.
+5. Con ese largo calcula la similitud, y muéstrala con dos decimales.
+
+<!-- ojo -->
+No basta con que las palabras tengan las mismas letras: también cuenta el orden.

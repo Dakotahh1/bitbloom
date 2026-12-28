@@ -1070,3 +1070,25 @@ else:
 Cada iteración revisa (k − 1) movimientos por cada nodo en conflicto y evalúa cada uno en O(1) con la tabla `cuenta`; aplicar un movimiento cuesta O(grado). El descenso se detiene en el primer óptimo local, mientras que la búsqueda tabú sigue moviéndose: acepta empeorar y la lista tabú le impide deshacer de inmediato lo que acaba de hacer, así que sale de los óptimos locales.
 
 En el ejemplo, el descenso se detiene con un conflicto, mientras que la búsqueda tabú, que acepta empeorar, encuentra un coloreo sin conflictos en la iteración 10. La duración tabú importa: en las pruebas, un mismo grafo se resuelve en la iteración 210 con T = 10, pero con T = 7 la búsqueda da vueltas entre coloreos parecidos y no baja de un conflicto en 3000 iteraciones. Y si no existe un coloreo con k colores, como pasa con el grafo de la segunda prueba si solo hay 2, ninguna búsqueda puede llegar a cero: lo único que se puede informar es el mejor coloreo encontrado.
+
+<!-- pasos -->
+1. Para cada nodo, cuenta cuántos vecinos tiene de cada color.
+2. Con esas cuentas, el cambio de un movimiento es una resta: los del color nuevo menos los del actual.
+3. El descenso aplica el que más baja los conflictos, y se detiene cuando ninguno los baja.
+4. La búsqueda tabú parte otra vez del coloreo inicial, y aplica el mejor movimiento permitido, aunque los suba.
+5. Anota hasta qué iteración queda prohibido devolverle a un nodo el color que dejó.
+6. Al cambiar un nodo, actualiza las cuentas de sus vecinos.
+
+<!-- ojo -->
+Un movimiento prohibido se permite si deja menos conflictos que el mejor coloreo visto.
+
+<!-- pregunta -->
+```quiz
+question: Hay 2 colores, y los arcos son 0-1, 0-2 y 1-3. ¿Cuántos conflictos tiene el coloreo inicial?
+options:
+  - "0"
+  - "1"
+  - "2"
+answer: 2
+explain: Los colores son 0 1 0 1, así que chocan 0-2 y 1-3.
+```

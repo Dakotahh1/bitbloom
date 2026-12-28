@@ -152,3 +152,23 @@ for tipo, a in casos(n, semilla).items():
 Los conteos muestran a la vez el análisis y sus excepciones. En las entradas aleatorias e inversas, InsertionSort hace del orden de n²/4 y n²/2 comparaciones contra unas n log₂ n de MergeSort. Pero con la lista ordenada InsertionSort hace solo n − 1, menos que MergeSort, que nunca baja de unas (n/2) log₂ n.
 
 Ese es el tipo de conclusión que un buen experimento entrega: no «MergeSort es mejor», sino para qué entradas gana cada uno. Y al contar en vez de cronometrar, el resultado es el mismo en cualquier computador.
+
+<!-- pasos -->
+1. Parte del InsertionSort y de la mezcla que ya escribiste en los temas anteriores.
+2. Haz que cada algoritmo devuelva cuántas comparaciones hizo.
+3. En MergeSort, suma las de la mitad izquierda, las de la derecha y las de la mezcla.
+4. Ejecuta los dos con cada caso.
+
+<!-- ojo -->
+Los dos tienen que recibir los mismos datos. Si uno ordena la lista en su lugar, dale una copia.
+
+<!-- pregunta -->
+```quiz
+question: MergeSort mezcla [1 2] con [3 4]. ¿Cuántas comparaciones cuenta?
+options:
+  - "2"
+  - "3"
+  - "4"
+answer: 0
+explain: Después de sacar el 1 y el 2, una mitad queda vacía. El resto pasa sin comparar.
+```

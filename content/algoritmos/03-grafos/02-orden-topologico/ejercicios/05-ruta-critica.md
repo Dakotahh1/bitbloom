@@ -186,3 +186,25 @@ print("Tareas críticas:", *[u for _, u in criticas])
 Es el método de la ruta crítica, que se usa para planificar obras y proyectos. La pasada hacia adelante calcula el inicio más temprano de cada tarea, que es un camino más largo en un DAG con pesos en los nodos; la pasada hacia atrás calcula el inicio más tardío que no atrasa el final. Las dos siguen un orden topológico y cuestan O(n + m).
 
 Las tareas de holgura 0 forman uno o más caminos que van del comienzo al final del proyecto. Atrasar cualquiera de ellas atrasa todo el proyecto, y adelantar una tarea con holgura no lo acorta en nada.
+
+<!-- pasos -->
+1. Busca un orden topológico de las tareas.
+2. En ese orden, cada tarea empieza cuando termina la última de las que espera. Si no espera a ninguna, empieza en 0.
+3. La duración total es el fin más tardío de todos.
+4. Recorre el orden al revés, y calcula lo más tarde que puede empezar cada una sin atrasar a las que siguen.
+5. La holgura es la diferencia entre ese inicio y el más temprano.
+6. Las de holgura 0 son las críticas. Ordénalas por inicio.
+
+<!-- ojo -->
+Una tarea a la que nadie espera también puede atrasarse, pero solo hasta el final del proyecto.
+
+<!-- pregunta -->
+```quiz
+question: La tarea 0 dura 5 días y la 1 dura 2. La tarea 2 espera a las dos. ¿Qué holgura tiene la 1?
+options:
+  - "0"
+  - "2"
+  - "3"
+answer: 2
+explain: La 2 no puede empezar antes del día 5, así que la 1 puede empezar hasta el día 3.
+```

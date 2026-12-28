@@ -15,6 +15,17 @@ Un invariante es una afirmación sobre las variables del algoritmo que es verdad
 
 Las dos primeras funcionan como una cadena: la primera vuelta cumple el invariante, y cada vuelta se lo pasa a la siguiente. La tercera es la que conecta el invariante con lo que el algoritmo tenía que hacer.
 
+```pip
+idea: Un invariante describe lo que ya está hecho al comenzar cada vuelta, y no lo que esa vuelta va a hacer.
+question: Un ciclo busca el mayor de una lista. ¿Cuál sirve como invariante?
+options:
+  - La vuelta compara el elemento con el mayor
+  - El mayor guardado es el más grande de los ya revisados
+  - Al final se conoce el mayor de la lista
+answer: 1
+explain: Es verdad al comienzo de cada vuelta. Cuando ya se revisaron todos, dice justo lo que querías.
+```
+
 ## Ejemplo: búsqueda lineal
 
 ```python run
@@ -54,6 +65,10 @@ Fíjate en que la mantención de InsertionSort usa otro ciclo, el interno. Una d
 - Nombra las variables que cambian en cada vuelta (i, `lo`, `hi`, un acumulador) y relaciónalas con el objetivo.
 - Revisa la terminación primero: el invariante, junto con la condición de salida, tiene que implicar el resultado. Si no lo hace, el invariante es demasiado débil.
 - No olvides que el ciclo tiene que **terminar**. Para eso basta mostrar una cantidad que disminuye en cada vuelta y no puede bajar para siempre, como `len(a) − i`.
+
+```pip
+idea: Si te cuesta escribir el invariante, ejecuta dos o tres vueltas a mano y anota qué se cumple siempre al comenzar.
+```
 
 ```quiz
 question: "Un ciclo suma los elementos de una lista: total = 0, y para i desde 0 hasta n − 1, total += a[i]. ¿Cuál es un buen invariante?"

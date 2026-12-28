@@ -45,11 +45,26 @@ Python ejecuta del orden de diez millones de operaciones simples por segundo (un
 
 Esta tabla es la primera herramienta para elegir un algoritmo: si el problema trae n = 100 000, un algoritmo O(n²) no sirve, por bien programado que esté.
 
+```pip
+idea: Mira el límite de n antes de programar. Casi siempre te dice qué clase de algoritmo hace falta.
+question: Un enunciado dice que n llega a 200 000. ¿Qué clase alcanza en pocos segundos?
+options:
+  - O(n log n)
+  - O(n²)
+  - O(n³)
+answer: 0
+explain: "n log n son unos 3,5 millones de operaciones. n² son 40 000 millones: más de una hora."
+```
+
 ## Tres reglas para comparar
 
 - **Las constantes no cambian la clase.** 100n sigue siendo O(n), y para n mayor que 10 000 ya es menor que n²/100.
 - **La base del logaritmo no importa.** log₂ n y log₁₀ n difieren en una constante (log₂ n ≈ 3,32 · log₁₀ n), así que se escribe solo log n.
 - **Cualquier potencia le gana a cualquier logaritmo, y cualquier exponencial a cualquier potencia.** n^0.1 termina superando a (log n)¹⁰, y 1,01ⁿ termina superando a n¹⁰⁰, aunque en ambos casos haya que esperar a valores de n enormes.
+
+```pip
+idea: Para comparar dos funciones, divide una por la otra. Si el resultado crece sin parar, la de arriba crece más rápido.
+```
 
 ```quiz
 question: Ordena de menor a mayor crecimiento estas funciones. ¿Qué opción es correcta?

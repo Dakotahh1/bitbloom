@@ -1,0 +1,144 @@
+- question: ¿Qué es una recurrencia?
+  also:
+    - función de recurrencia
+    - qué es T(n) en una recurrencia
+    - caso base y caso recursivo de una recurrencia
+  lesson: de-codigo-a-recurrencia#las-dos-partes-de-una-recurrencia
+  answer: |
+    Es una ecuación que dice cuánto trabajo hace un algoritmo recursivo, escrita en función de sí misma. T(n) es el costo con una entrada de tamaño n.
+
+    Tiene dos partes: el **caso base**, casi siempre una constante, y el **caso recursivo**, que suma el costo de las llamadas y el trabajo que la función hace por su cuenta.
+- question: ¿Cómo escribo la recurrencia de un algoritmo?
+  also:
+    - pasar de código a recurrencia
+    - cuántas llamadas recursivas cuento
+    - sacar la recurrencia de una función
+  lesson: de-codigo-a-recurrencia#leer-cada-termino
+  answer: |
+    1. Por cada llamada recursiva que se ejecuta, escribe T con el tamaño que recibe.
+    2. Suma todo lo demás que hace la función: ciclos, cortes de listas, mezclas.
+    3. Agrega el caso base.
+
+    Si la función elige entre dos llamadas, cuenta una sola: en cada ejecución ocurre solo una.
+- question: ¿Qué significa 2T(n/2) + Θ(n)?
+  also:
+    - T(n) = 2T(n/2) + n
+    - la recurrencia de MergeSort
+  lesson: de-codigo-a-recurrencia#las-dos-partes-de-una-recurrencia
+  answer: |
+    Son dos llamadas con la mitad de los datos, más un trabajo propio proporcional a n. Es la recurrencia de MergeSort: ordena dos mitades y después las mezcla.
+
+    Su solución es Θ(n log n).
+- question: ¿Cortar una lista tiene costo?
+  also:
+    - a[:medio] copia la lista
+    - trabajar con índices en vez de copias
+  lesson: de-codigo-a-recurrencia#verla-en-el-codigo
+  answer: |
+    Sí. `a[:medio]` crea una lista nueva y copia los elementos, así que cuesta Θ(n). Pasar la lista completa con dos índices, `lo` y `hi`, cuesta Θ(1).
+
+    En MergeSort no cambia el resultado, porque mezclar ya cuesta n. En una búsqueda binaria sí: pasaría de O(log n) a O(n).
+- question: ¿Qué es un árbol de recursión?
+  also:
+    - dibujar las llamadas recursivas
+    - costo de cada nivel
+    - cómo resuelvo una recurrencia con un árbol
+  lesson: arbol-y-sustitucion#el-arbol-de-recursion
+  answer: |
+    Es un dibujo donde cada llamada es un nodo con el trabajo que hace por su cuenta. Sirve para encontrar la solución de una recurrencia.
+
+    Responde cuatro preguntas: qué altura tiene, cuántos nodos hay en el nivel i, cuánto cuesta cada uno y cuánto suman todos los niveles.
+- question: ¿Cuántos niveles tiene el árbol de recursión?
+  also:
+    - altura del árbol de recursión
+    - en qué nivel están las hojas
+  lesson: arbol-y-sustitucion#el-arbol-de-recursion
+  answer: |
+    Tantos como veces puedas dividir n hasta llegar al caso base. Si el tamaño se divide por 2 son cerca de log₂ n, y si se divide por 4, la mitad de eso.
+
+    Si en cada llamada el tamaño baja solo en uno, son cerca de n niveles, y por eso esos algoritmos salen más caros.
+- question: ¿Qué es una serie geométrica?
+  also:
+    - sumar niveles que cuestan cada vez menos
+    - "1 + 3/16 + (3/16)² + ..."
+  lesson: arbol-y-sustitucion#cuando-los-niveles-no-cuestan-lo-mismo
+  answer: |
+    Es una suma donde cada término es el anterior multiplicado por un mismo número, la razón. Si la razón es menor que 1, el total no pasa de una constante por el primer término, aunque los términos sean muchos.
+
+    Por eso, cuando el costo de los niveles baja así, el árbol completo cuesta lo mismo que la raíz, salvo una constante.
+- question: ¿Qué es el método de sustitución?
+  also:
+    - demostrar una recurrencia por inducción
+    - adivinar la solución y probarla
+    - llegar a la misma constante en la sustitución
+  lesson: arbol-y-sustitucion#el-metodo-de-sustitucion
+  answer: |
+    Es adivinar la forma de la solución y demostrarla por inducción. Supones que la cota se cumple para los tamaños menores, la reemplazas en la recurrencia y muestras que también se cumple para n.
+
+    Tienes que llegar a la misma forma que supusiste, con la misma constante. Si te sobra un término, todavía no está demostrado.
+- question: ¿Qué es el teorema maestro?
+  also:
+    - cómo uso el teorema maestro
+    - comparar a con b elevado a d
+    - resolver aT(n/b) + Θ(nᵈ)
+  lesson: teorema-maestro#el-enunciado
+  answer: |
+    Es un atajo para las recurrencias de la forma aT(n/b) + Θ(nᵈ). Se compara a con bᵈ:
+
+    - Si a es menor, es Θ(nᵈ).
+    - Si son iguales, es Θ(nᵈ log n).
+    - Si a es mayor, es Θ(n^(log_b a)).
+
+    En MergeSort, a = 2, b = 2 y d = 1. Como 2 es igual a 2¹, es Θ(n log n).
+- question: ¿Cómo identifico los valores a, b y d?
+  also:
+    - valores de a, b y d en el teorema maestro
+    - cuánto vale d si el trabajo es constante
+  lesson: teorema-maestro#el-enunciado
+  answer: |
+    - **a** es cuántas llamadas recursivas se hacen.
+    - **b** es por cuánto se divide el tamaño en cada una.
+    - **d** es el exponente del trabajo propio: 2 si es n², 1 si es n y 0 si es constante.
+
+    En la búsqueda binaria, T(n/2) + Θ(1), son a = 1, b = 2 y d = 0.
+- question: ¿Cuándo no sirve el teorema maestro?
+  also:
+    - llamadas de tamaños distintos
+    - resolver T(n) = T(n - 1) + n
+  lesson: teorema-maestro#cuando-no-se-puede-usar
+  answer: |
+    Cuando las llamadas tienen tamaños distintos, cuando el tamaño baja restando y no dividiendo, o cuando el trabajo propio no es una potencia de n, como n log n.
+
+    En esos casos usa el árbol o suma los términos. T(n) = T(n - 1) + n es n + (n - 1) + ... + 1, o sea Θ(n²).
+- question: ¿Qué significa que dominen las hojas?
+  also:
+    - domina la raíz
+    - qué parte del árbol hace más trabajo
+  lesson: teorema-maestro#el-enunciado
+  answer: |
+    Que la mayor parte del trabajo está en las llamadas más chicas, porque son muchísimas. Pasa cuando a es mayor que bᵈ: cada nivel cuesta más que el de arriba.
+
+    Si domina la raíz, casi todo el trabajo está en la primera llamada. Si todos los niveles pesan igual, se multiplica el costo de uno por la cantidad de niveles.
+- question: ¿Por qué Quicksort puede ser O(n²)?
+  also:
+    - por qué quicksort es n al cuadrado
+    - quicksort cuadrático
+    - el peor pivote en quicksort
+    - pivote que deja todo en un lado
+    - quicksort con una lista ya ordenada
+  lesson: de-codigo-a-recurrencia#leer-cada-termino
+  answer: |
+    Porque depende del pivote. Si siempre es el menor o el mayor, un grupo queda vacío y el otro recibe todo lo demás: T(n) = T(n - 1) + Θ(n), que suma Θ(n²). Pasa con una lista ya ordenada si el pivote es el primero.
+
+    Si el pivote deja siempre una fracción fija a cada lado, como 1/5 y 4/5, es Θ(n log n).
+- question: ¿Qué es la mediana de medianas?
+  also:
+    - quick select
+    - elegir siempre un buen pivote
+    - encontrar el k-ésimo menor en tiempo lineal
+    - quickselect
+  lesson: teorema-maestro#la-mediana-de-medianas
+  answer: |
+    Es una forma de elegir un pivote que nunca es malo. Se parte la lista en grupos de 5, se toma la mediana de cada uno, y el pivote es la mediana de esas medianas.
+
+    Así cada lado recibe al menos cerca de 3/10 de los elementos, y encontrar el k-ésimo menor cuesta O(n) también en el peor caso.

@@ -221,3 +221,25 @@ print("Gana:", min(resultados, key=lambda r: r[0])[1].lower())
 La más cercana y la más lejana guardan, para cada parada pendiente, su distancia al recorrido, y la actualizan en O(n) después de cada inserción; buscar la mejor posición también cuesta O(n), así que ambas son O(n²). La más barata revisa en cada paso todas las paradas pendientes en todas las posiciones: O(n²) por paso y O(n³) en total.
 
 En el ejemplo gana la más cercana, pero con muchas paradas repartidas al azar suele ganar la más lejana: fija primero la forma general del recorrido con las paradas de los extremos, y las demás se acomodan después con poco costo. Ninguna gana siempre, y por eso se comparan con experimentos.
+
+<!-- pasos -->
+1. Calcula las distancias entre todas las paradas.
+2. Escribe una función que busque la mejor posición de una parada: prueba cada par seguido, y al final la última con la primera.
+3. Las tres heurísticas parten igual: con la parada 0 y la más lejana de ella.
+4. Lo único que cambia es qué parada eliges en cada paso. Haz que esa regla sea un parámetro.
+5. Guarda la distancia de cada parada pendiente al recorrido, y actualízala cada vez que insertas una.
+6. Compara los tres largos.
+
+<!-- ojo -->
+La distancia de una parada al recorrido es la que tiene a su parada más cercana, también en la más lejana.
+
+<!-- pregunta -->
+```quiz
+question: El recorrido es 0 2 y toca insertar la parada 1. Las dos posiciones aumentan lo mismo. ¿Cómo queda?
+options:
+  - "0 1 2"
+  - "0 2 1"
+  - "1 0 2"
+answer: 0
+explain: Primero se revisa el lugar entre la primera y la segunda, y en un empate gana ese.
+```

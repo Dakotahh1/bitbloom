@@ -103,3 +103,23 @@ for _ in range(k):
 Los divisores vienen en parejas: si f divide a n, también lo hace n / f, y uno de los dos es a lo más √n. Por eso basta con probar hasta √n, contando dos formaciones por cada divisor encontrado y una sola cuando f · f = n.
 
 La versión simple prueba n candidatos; esta, √n. Con n = 10¹⁰ son diez mil millones contra cien mil: la diferencia entre horas y una fracción de segundo. El último divisor encontrado antes de pasar √n es justamente la formación más cuadrada.
+
+<!-- pasos -->
+1. Si f divide a n, hay una formación de f filas y otra con las filas y las columnas cambiadas.
+2. Por eso basta probar las filas mientras f por f no pase de n.
+3. Cada una que divide a n suma dos formaciones, o solo una si filas y columnas son iguales.
+4. La última que encuentras es la más cuadrada.
+
+<!-- ojo -->
+Para la cantidad, 3 x 4 y 4 x 3 cuentan las dos. La más cuadrada siempre tiene f menor o igual que c.
+
+<!-- pregunta -->
+```quiz
+question: ¿Cuántas formaciones hay con 16 estudiantes?
+options:
+  - "3"
+  - "5"
+  - "6"
+answer: 1
+explain: Son 1 x 16, 2 x 8, 4 x 4, 8 x 2 y 16 x 1. La de 4 x 4 se cuenta una vez.
+```

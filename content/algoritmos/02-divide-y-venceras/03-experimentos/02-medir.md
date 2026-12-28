@@ -31,6 +31,10 @@ print(f"{(fin - inicio) * 1000:.2f} ms")
 
 Este ejemplo no muestra una salida fija porque el tiempo cambia en cada ejecución y en cada computador. Pruébalo varias veces.
 
+```pip
+idea: Mide solo lo que quieres comparar. Si imprimir o generar los datos queda adentro, estás midiendo otra cosa.
+```
+
 ## Repetir y resumir
 
 Una sola medición no sirve: el sistema operativo, otros programas o la memoria caché la desvían. La práctica habitual:
@@ -54,6 +58,17 @@ mediana 12.15
 ```
 
 Una medición atípica, como el 15,8, sube la media y la desviación. La mediana es más resistente a esos valores, y conviene mirarla también.
+
+```pip
+idea: Antes de decir que uno es más rápido, compara la diferencia con la desviación. Si la diferencia es menor, todavía no lo sabes.
+question: A tarda 10,2 ± 0,9 ms y B tarda 10,8 ± 1,1 ms. ¿Qué puedes decir?
+options:
+  - A es más rápido
+  - B es más rápido
+  - Con estos datos, nada seguro
+answer: 2
+explain: La diferencia es de 0,6 ms, menos de lo que varía cada uno entre repeticiones.
+```
 
 ## Contar en vez de cronometrar
 

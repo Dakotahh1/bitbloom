@@ -26,6 +26,17 @@ Escribir la descripción formal parece burocracia, pero obliga a responder pregu
 >
 > **Máximo común divisor.** **Entrada:** dos enteros a, b ≥ 0, no ambos cero. **Salida:** el mayor entero que divide a ambos.
 
+```pip
+idea: Antes de programar, escribe con tus palabras qué entra y qué sale. Si una frase admite dos lecturas, todavía falta definir el problema.
+question: "«Encuentra el mayor de una lista.» ¿Qué falta definir?"
+options:
+  - Qué se responde si la lista está vacía
+  - En qué lenguaje se resuelve
+  - Nada, está completo
+answer: 0
+explain: Una lista vacía no tiene mayor. El problema tiene que decir si puede venir y qué se entrega.
+```
+
 ## Tres tipos de problemas según su salida
 
 | Tipo | La salida es | Ejemplo |
@@ -49,6 +60,10 @@ explain: No basta con una ruta cualquiera; se pide la mejor según una medida (l
 ## Qué es un algoritmo
 
 Un **algoritmo** es una secuencia finita de pasos bien definidos que transforma cualquier entrada válida en la salida correcta. Tiene que terminar siempre: un procedimiento que para algunas entradas da vueltas para siempre no es un algoritmo para ese problema.
+
+```pip
+idea: El problema dice qué se quiere. El algoritmo dice cómo conseguirlo, y para un mismo problema puede haber muchos.
+```
 
 InsertionSort es un algoritmo para ordenar. Recorre el arreglo de izquierda a derecha y va insertando cada elemento en su lugar dentro de la parte que ya está ordenada, como quien ordena las cartas de su mano:
 

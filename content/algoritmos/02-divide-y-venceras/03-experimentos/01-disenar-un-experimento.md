@@ -15,6 +15,17 @@ Una buena hipótesis se puede verificar o refutar con datos, y dice para qué en
 
 También hay que comparar cosas comparables: las dos implementaciones en el mismo lenguaje, con el mismo cuidado, leyendo los datos de la misma forma. Comparar un algoritmo propio contra `sorted`, escrito en C dentro de Python, mide el lenguaje y no el algoritmo.
 
+```pip
+idea: Si puedes cambiar la pregunta después de ver los datos, siempre vas a tener razón. Por eso la hipótesis se escribe antes.
+question: ¿Cuál es una buena hipótesis?
+options:
+  - Quicksort es mejor
+  - Quicksort supera a MergeSort con listas aleatorias de más de 1000 elementos
+  - Quiero saber cuál es más rápido
+answer: 1
+explain: Dice qué se compara, con qué entradas y desde qué tamaño, y los datos pueden desmentirla.
+```
+
 ## La receta de casos de prueba
 
 | Qué incluir | Por qué |
@@ -32,6 +43,10 @@ También hay que comparar cosas comparables: las dos implementaciones en el mism
 - **Tablas hash contra árboles de búsqueda:** claves insertadas en orden, que convierten un árbol sin balancear en una lista; muchas colisiones; distintas mezclas de inserciones y búsquedas.
 - **Grafos:** dispersos y densos, una línea, una estrella, varios componentes desconectados.
 - **Texto:** patrones que casi coinciden muchas veces, como buscar «aaaab» en «aaaaaaaa…a».
+
+```pip
+idea: Los mejores casos de prueba buscan que tu algoritmo falle o se demore. Los que siempre salen bien no enseñan nada.
+```
 
 ## Datos reproducibles
 

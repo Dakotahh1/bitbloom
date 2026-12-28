@@ -154,3 +154,14 @@ print("Recorrido:", *recorrido[::-1])
 Probar los (n − 1)!/2 recorridos es imposible incluso para unas pocas decenas de ciudades. La PD de Held y Karp observa que, para seguir un recorrido, solo importa qué ciudades ya se visitaron y dónde se está, no en qué orden se visitaron: el estado es (S, j). Hay 2ⁿ · n estados y cada uno prueba n ciudades anteriores: O(n² · 2ⁿ).
 
 Sigue siendo exponencial, y no se conoce ningún algoritmo polinomial para este problema: es uno de los problemas difíciles del próximo módulo. Para cientos de ciudades se usan heurísticas, que no garantizan el óptimo.
+
+<!-- pasos -->
+1. El estado son dos cosas: qué ciudades ya visitaste y en cuál estás.
+2. Guarda el menor largo de un camino que parte en 0, visita justo esas ciudades y termina ahí.
+3. Para calcularlo, prueba cuál fue la ciudad anterior entre las ya visitadas.
+4. Representa cada grupo de ciudades con los bits de un número. En orden creciente, un grupo aparece después de los que contiene.
+5. Cuando estén todas, suma la vuelta a 0 y elige la mejor última ciudad.
+6. Reconstruye desde ella, buscando en cada paso la de menor número que logra el mínimo.
+
+<!-- ojo -->
+Los empates se resuelven desde el final del recorrido, no desde el principio.

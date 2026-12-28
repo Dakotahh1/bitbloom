@@ -114,3 +114,24 @@ print("Inversiones:", inversiones)
 Divide: partir por la mitad. Resuelve: contar las inversiones de cada mitad, que además vuelve ordenada. Combina: contar las que cruzan durante la mezcla. Como las mitades están ordenadas, cuando `der[j]` sale antes que `izq[i]`, también es menor que todo lo que queda en la izquierda, y esas len(izq) − i inversiones se cuentan de una vez.
 
 La combinación sigue siendo lineal, así que el total es O(n log n), igual que MergeSort. Las inversiones miden qué tan desordenada está una lista; recuerda que son exactamente los movimientos de InsertionSort, que con esta lista haría más de 600 millones.
+
+<!-- pasos -->
+1. Ordena con MergeSort, y haz que cada llamada devuelva también cuántas inversiones encontró.
+2. Suma las de la mitad izquierda y las de la derecha.
+3. Faltan las que cruzan: uno de la izquierda que es mayor que uno de la derecha.
+4. Al mezclar, cuando pasa uno de la derecha, está invertido con todos los que quedan en la izquierda. Suma esa cantidad.
+5. Con 0 o 1 elementos no hay inversiones.
+
+<!-- ojo -->
+Dos elementos iguales no forman una inversión.
+
+<!-- pregunta -->
+```quiz
+question: ¿Cuántas inversiones tiene la lista 3 1 2?
+options:
+  - "1"
+  - "2"
+  - "3"
+answer: 1
+explain: El 3 está antes que el 1 y antes que el 2. El 1 y el 2 están bien.
+```

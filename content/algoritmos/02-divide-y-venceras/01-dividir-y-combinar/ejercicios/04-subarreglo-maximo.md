@@ -126,3 +126,13 @@ print("Máximo:", max(izquierda, derecha, cruza))
 La primera división muestra por qué el algoritmo es correcto: todo tramo está entero a la izquierda, entero a la derecha o cruza el medio, así que el mejor de los tres candidatos es el mejor de todos. Las dos primeras respuestas vienen de la recursión y la tercera de un recorrido lineal.
 
 Con T(n) = 2T(n/2) + Θ(n) el algoritmo es O(n log n), mejor que los O(n²) de probar todos los tramos. Existe un algoritmo lineal para este problema que recorre la lista una vez guardando la mejor suma que termina en cada posición; compararlo con esta versión es un buen ejercicio de experimentación.
+
+<!-- pasos -->
+1. Para el tramo que cruza, busca la mejor suma que termina en el medio, avanzando hacia la izquierda.
+2. Busca también la mejor que empieza justo después, avanzando hacia la derecha. Súmalas.
+3. Para una mitad se hace lo mismo: el mayor entre su izquierda, su derecha y lo que cruza.
+4. Un tramo de un solo elemento vale lo que vale ese elemento.
+5. Muestra los tres valores de la primera división y el mayor de ellos.
+
+<!-- ojo -->
+Todos los números pueden ser negativos, y un tramo no puede estar vacío.

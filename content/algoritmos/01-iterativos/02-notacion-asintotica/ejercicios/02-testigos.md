@@ -169,3 +169,25 @@ for _ in range(q):
 Todo el ejercicio descansa en una observación: con coeficientes no negativos, f(n) / n^d = a_d + a_(d−1)/n + … + a₀/n^d solo puede bajar cuando n crece. Por eso un par (c, n₀) que funciona en n₀ funciona para siempre, y revisar ese único valor es una demostración, no una prueba con ejemplos.
 
 La misma observación explica cuándo no hay n₀: f(n) / n^d se acerca a a_d pero nunca baja de él, así que una constante menor que a_d no sirve con ningún n₀, y una igual solo sirve si el resto del polinomio es cero.
+
+<!-- pasos -->
+1. Escribe una función que calcule el polinomio para un n.
+2. Dividido por n^d, el polinomio nunca crece. Si la cota se cumple en un n, se cumple en todos los que siguen.
+3. Por eso, para saber si dos testigos sirven, basta revisar la desigualdad en n₀.
+4. Para el menor n₀, descarta primero lo imposible: c tiene que superar al primer coeficiente, o igualarlo si los demás son cero.
+5. Si se puede, avanza n₀ desde 1 hasta que sirva.
+6. Para la menor constante, divide el valor del polinomio en n₀ por n₀^d y redondea hacia arriba.
+
+<!-- ojo -->
+La cota tiene que cumplirse para todos los n desde n₀, no solo para ese.
+
+<!-- pregunta -->
+```quiz
+question: f(n) es 2n² + 6 y c es 3. ¿Cuál es el menor n₀ que sirve?
+options:
+  - "2"
+  - "3"
+  - "6"
+answer: 1
+explain: Hace falta que n² sea al menos 6, y eso ocurre desde n = 3.
+```

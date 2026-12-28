@@ -94,6 +94,17 @@ incremental: 3 desde cero: 3
 
 Esta **evaluación incremental** es lo que hace práctica a una búsqueda local: con ella, revisar todo el vecindario de las reinas cuesta O(n²) en vez de O(n⁴). Lo mismo pasó con 2-opt, cuyo cambio se calcula con cuatro distancias.
 
+```pip
+idea: Antes de recalcular todo, pregunta qué partes de la suma cambian con el movimiento. Casi siempre son muy pocas.
+question: Mueves la reina de la columna 3 a otra fila. ¿Qué conflictos pueden cambiar?
+options:
+  - Solo los de esa reina
+  - Los de las columnas vecinas
+  - Los de todo el tablero
+answer: 0
+explain: Las demás no se movieron, así que los conflictos entre ellas siguen igual.
+```
+
 ## Desde dónde partir
 
 La solución inicial puede ser **voraz**, que suele llegar antes a una buena solución, o **al azar**, que permite repetir la búsqueda desde muchos puntos distintos. Una combinación frecuente es partir de la voraz y, si sobra tiempo, probar también desde soluciones al azar.
@@ -123,6 +134,10 @@ print(len(cajas), cuadrados(cajas))
 ```
 
 Con la cantidad de cajas como objetivo, el primer movimiento no mejora nada y la búsqueda se detiene en 3 cajas. Con la suma de cuadrados, los dos movimientos mejoran y se llega a 2.
+
+```pip
+idea: Una buena función objetivo te dice si vas por buen camino, aunque todavía falten varios pasos para llegar.
+```
 
 ```quiz
 question: ¿Por qué la cantidad de cajas es una mala función objetivo para una búsqueda local de empaquetamiento?

@@ -32,6 +32,17 @@ print(mediana([7, 2, 9, 4, 5]), hay_repetidos([3, 1, 4, 1, 5]), hay_repetidos([2
 
 La mediana se reduce a ordenar, y los repetidos, a armar un conjunto. Un ejemplo menos obvio: la **suma de subconjuntos**, que pregunta si algunos de los números suman exactamente T, se reduce a la mochila. Basta usar cada número como peso y como valor a la vez, con capacidad T: el mejor valor que cabe es T si y solo si algún subconjunto suma T.
 
+```pip
+idea: Antes de inventar un algoritmo, pregúntate a qué se parece tu problema. Muchas veces basta con cambiar los datos y usar uno que ya existe.
+question: Quieres saber si dos palabras tienen las mismas letras. ¿A qué lo puedes reducir?
+options:
+  - A ordenar las letras de cada una y comparar
+  - A buscar un camino más corto
+  - A calcular la mediana de las letras
+answer: 0
+explain: Si al ordenarlas quedan iguales, tienen las mismas letras.
+```
+
 ```python run
 def mochila(pesos, valores, W):
     mejor = [0] * (W + 1)
@@ -64,6 +75,10 @@ Así se construyó el mapa de los problemas NP-completos: a partir de uno solo, 
 ## Reducciones de búsqueda
 
 Una reducción también puede llamar a la subrutina varias veces. Si se tiene un algoritmo que solo dice **si** existe un subconjunto que suma T, se puede encontrar uno: se recorren los números y se intenta quitar cada uno; si sin él la respuesta sigue siendo sí, se quita para siempre. Al final quedan exactamente los números de un subconjunto que suma T. Son n + 1 llamadas a la subrutina: decidir y encontrar son igual de difíciles, salvo por un factor polinomial.
+
+```pip
+idea: "Mira la subrutina como una caja negra: no importa cómo funciona por dentro, solo qué recibe y qué responde."
+```
 
 ```quiz
 question: Sabes que el problema A es NP-hard y quieres demostrar que tu problema B también lo es. ¿Qué reducción necesitas?

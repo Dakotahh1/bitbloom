@@ -47,6 +47,17 @@ print(suma_maxima(a, 0, len(a) - 1))
 
 El mejor tramo es [3, −1, 5], que cruza el medio. Combinar cuesta Θ(n), porque `cruzando` recorre cada mitad una vez, y hay dos subproblemas de la mitad de tamaño: la misma estructura que MergeSort, que en el próximo tema vas a ver que es O(n log n).
 
+```pip
+idea: Lo mejor hacia la izquierda y lo mejor hacia la derecha no dependen entre sí. Por eso basta recorrer cada mitad una vez.
+question: El mejor final de la izquierda suma 6 y el mejor comienzo de la derecha suma -2. ¿Cuánto suma el mejor tramo que cruza?
+options:
+  - "6"
+  - "4"
+  - "8"
+answer: 1
+explain: Para cruzar hay que tomar de los dos lados, aunque uno reste.
+```
+
 ## Multiplicar números enormes
 
 Multiplicar dos números de n dígitos con el método del colegio hace n² multiplicaciones de un dígito. Con divide y vencerás, parte cada número en dos mitades de n/2 dígitos:
@@ -86,6 +97,10 @@ True 337 multiplicaciones de un dígito en vez de 1024
 ```
 
 La misma idea funciona con matrices: el algoritmo de Strassen multiplica matrices usando 7 productos de submatrices en vez de 8, y baja el costo de n³ a cerca de n^2,81. En los dos casos, ahorrar **una** llamada recursiva en cada nivel cambia la clase de complejidad.
+
+```pip
+idea: Karatsuba hace más sumas para ahorrar una multiplicación. Conviene, porque sumar números de n dígitos cuesta n, y multiplicarlos, mucho más.
+```
 
 ```quiz
 question: En el subarreglo máximo, ¿por qué el tramo que cruza el medio se calcula aparte y no recursivamente?

@@ -179,3 +179,13 @@ if n <= 20:
 La banda que termina primero deja el escenario libre lo antes posible. Si una solución óptima empieza con otra banda, se puede cambiar por la que termina primero sin chocar con las demás, y la cantidad no cambia: repitiendo el argumento se llega a la solución voraz, así que el voraz es óptimo.
 
 El costo lo domina el ordenamiento, O(n log n); la pasada que elige es O(n). Una banda que empieza justo cuando termina la anterior es compatible: por eso la comparación es `inicio >= ultimo_fin`.
+
+<!-- pasos -->
+1. Ordena las bandas por la hora en que terminan. Si empatan, por número.
+2. Recórrelas en ese orden, recordando a qué hora termina la última que elegiste.
+3. Si la banda empieza a esa hora o después, elígela y actualiza la hora.
+4. Si empieza antes, sáltatela y no vuelvas a mirarla.
+5. Muestra cuántas elegiste y a qué hora termina la última.
+
+<!-- ojo -->
+Una banda puede empezar justo cuando termina la anterior.

@@ -233,3 +233,25 @@ if n <= 20:
 Cada paso revisa O(n²) movimientos y evalúa cada uno en O(1), gracias a que el cambio de largo solo depende de los cuatro extremos de los arcos. Aplicar el movimiento cuesta O(n), por la inversión del tramo. La cantidad de pasos no tiene una buena cota en teoría, pero en la práctica es moderada.
 
 La solución inicial importa. En el ejemplo, ambas llegan al mismo largo, pero desde el vecino más cercano basta un movimiento. En una de las pruebas, con 60 paradas, 2-opt hace 53 movimientos desde el orden de entrada y se queda en 8662, mientras que desde el vecino más cercano hace 12 y llega a 8046: partir de una buena solución voraz suele dar un mejor óptimo local, y en menos pasos.
+
+<!-- pasos -->
+1. Calcula las distancias entre todas las paradas.
+2. Escribe una función que reciba un recorrido y le aplique 2-opt hasta que nada lo acorte.
+3. En cada paso revisa todos los pares de posiciones válidos, y calcula el cambio con cuatro distancias.
+4. Guarda el que más acorta, y reemplázalo solo por uno estrictamente mejor. Así se respetan los empates.
+5. Invierte el tramo, cuenta el movimiento y vuelve a revisar todo.
+6. Úsala con los dos recorridos iniciales y compara los largos finales.
+
+<!-- ojo -->
+No todos los pares de posiciones valen: revisa qué pasa con la primera y la última.
+
+<!-- pregunta -->
+```quiz
+question: El recorrido es 0 1 2 3 4, y se aplica el movimiento con i = 0 y j = 2. ¿Cómo queda?
+options:
+  - "0 2 1 3 4"
+  - "2 1 0 3 4"
+  - "0 3 2 1 4"
+answer: 0
+explain: Se invierte el tramo de la posición 1 a la 2. La posición i no se mueve.
+```
