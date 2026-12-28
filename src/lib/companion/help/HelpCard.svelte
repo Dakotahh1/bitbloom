@@ -184,6 +184,7 @@
   }
   .body {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 14px;
     padding: 6px 20px 20px;
     overflow: auto;
@@ -239,7 +240,7 @@
     align-items: center;
     gap: 10px;
   }
-  .card :global(code) {
+  .card :global(:not(pre) > code) {
     padding: 0.08em 0.35em;
     border-radius: 6px;
     background: var(--surface-3);

@@ -181,6 +181,14 @@
     view-transition-name: main-view;
   }
 
+  /*
+   * The transition name makes this a layer of its own, below the top bar. A dialog or the
+   * material drawer opened in here has to cover the bar too, or it hides their close button.
+   */
+  .main:has(:global(.drawer), :global([aria-modal='true'])) {
+    z-index: var(--z-overlay);
+  }
+
   @media (max-width: 760px) {
     .main {
       padding-bottom: 68px;
