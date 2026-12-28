@@ -53,11 +53,11 @@ Cada llamada queda en espera hasta que la siguiente le entrega su resultado. Par
 
 ```
 factorial(3) = 3 * factorial(2)
-                   factorial(2) = 2 * factorial(1)
-                                      factorial(1) = 1 * factorial(0)
-                                                         factorial(0) = 1
-                                      factorial(1) = 1 * 1 = 1
-                   factorial(2) = 2 * 1 = 2
+    factorial(2) = 2 * factorial(1)
+        factorial(1) = 1 * factorial(0)
+            factorial(0) = 1
+        factorial(1) = 1 * 1 = 1
+    factorial(2) = 2 * 1 = 2
 factorial(3) = 3 * 2 = 6
 ```
 
