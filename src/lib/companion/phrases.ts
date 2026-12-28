@@ -41,7 +41,7 @@ export const GREETING: Record<'morning' | 'afternoon' | 'night' | 'late', Pool> 
 export const SECTION_INTRO: Record<string, string> = {
   inicio: 'Esta es tu base: tu meta del día, lo que dejaste a medias y lo que se viene en tu agenda.',
   aprender:
-    'Las lecciones van por tema. Los ejemplos se pueden editar y ejecutar ahí mismo, así que juega con ellos.',
+    'Las lecciones van por tema, y los ejemplos se editan y ejecutan ahí mismo. Si algo no te queda claro, tócame y pregúntame.',
   practicar:
     'Aquí están los ejercicios. Se corrigen solos con pruebas y, si te atascas, tócame y lo vemos juntos.',
   desafios:
