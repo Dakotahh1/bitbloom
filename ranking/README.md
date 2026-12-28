@@ -33,14 +33,17 @@ el lunes a medianoche.
 ## Qué se revisa
 
 El Worker no puede repetir una partida ni volver a correr un desafío, así que confía en el resultado que
-manda la app y solo descarta lo imposible (`src/rules.ts`):
+manda la app y solo descarta lo imposible que daría ventaja (`src/rules.ts`):
 
 - un puntaje mayor que el máximo de ese tablero, calculado desde el contenido;
-- un tiempo fuera de lo que permite el reloj del juego;
 - una partida que terminó antes de lo que alguien puede jugarla;
 - un desafío con más ejercicios de los que tiene, o resueltos después de su tiempo límite;
 - una partida desconocida o ya usada: cada resultado necesita una partida abierta por el servidor al
   empezar, y cada una sirve una sola vez.
+
+Un tiempo mayor que el del reloj no se descarta, porque solo baja de puesto: se guarda como el reloj
+completo. Es lo normal en una partida que terminó por tiempo, ya que el navegador cuenta en pasos de una
+décima de segundo.
 
 Los límites de cada tablero están en `src/rules.json`, que se genera desde `/content`. Después de cambiar
 juegos o desafíos hay que regenerarlo y publicar el Worker de nuevo (una prueba falla si se olvida):

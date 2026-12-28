@@ -195,12 +195,11 @@ async function submitScore(request: Request, env: Env) {
   let score: number;
   let timeMs: number;
   if (rules.kind === 'game') {
-    const error = checkGame(rules, body.score, body.timeMs, wall);
-    if (error) throw new HttpError(400, error);
-    score = body.score as number;
-    timeMs = body.timeMs as number;
+    const result = checkGame(rules, body.score, body.timeMs, wall);
+    if (typeof result === 'string') throw new HttpError(400, result);
+    ({ score, timeMs } = result);
   } else {
-    const result = checkChallenge(rules, body.solvedAt, body.fails, wall);
+    const result = checkChallenge(rules, body.solvedAt, body.fails);
     if (typeof result === 'string') throw new HttpError(400, result);
     score = result.solved;
     timeMs = result.timeMs;

@@ -1,13 +1,13 @@
 // What the ranking accepts for each board. The Worker cannot replay a game or rerun a
-// challenge, so it trusts the browser for the result and only keeps out what is impossible:
-// a score above the best any round of that board can give, a time outside what the clock
-// allows, or a round that ended sooner than anyone could play it. Claiming more time than a
-// round took is never checked: more time only ranks lower (and Parejas adds seconds per mistake).
+// challenge, so it trusts the browser for the result and only keeps out what is impossible and
+// would help: a score above the best any round of that board can give, or a round that ended
+// sooner than anyone could play it. Too much time is never a reason to reject a result: it only
+// ranks lower, and honest rounds report it all the time (see checkGame).
 import RULES from './rules.json';
 
 /** Each failed check on an exercise you later solved adds this much to a challenge time. */
 export const PENALTY_MS = 5 * 60_000;
-/** Network slack between the browser and the Worker. */
+/** A check that was running when the time of a challenge ran out may end this much later. */
 const SLACK_MS = 5_000;
 /** A round measured by the Worker may look this much shorter than in the browser. */
 const EARLY_MS = 1_000;
@@ -40,13 +40,27 @@ export const RUN_TTL_MS = 6 * 3_600_000;
 
 const isInt = (x: unknown): x is number => typeof x === 'number' && Number.isInteger(x);
 
-/** Returns why a game result is rejected, or null when it is plausible. */
-export function checkGame(rules: GameRules, score: unknown, timeMs: unknown, wallMs: number): string | null {
+export interface GameResult {
+  score: number;
+  timeMs: number;
+}
+
+/**
+ * Returns the result to keep, or why it is rejected. The browser counts the clock in steps of a
+ * tenth of a second, so a round that runs out of time reports a little more than the clock has:
+ * 60,003 ms in a game of 60 seconds. It counts as the whole clock.
+ */
+export function checkGame(
+  rules: GameRules,
+  score: unknown,
+  timeMs: unknown,
+  wallMs: number,
+): GameResult | string {
   if (!isInt(score) || !isInt(timeMs)) return 'datos inválidos';
   if (score < 0 || score > rules.maxScore) return 'puntaje imposible';
-  if (timeMs < rules.minMs || timeMs > rules.maxMs) return 'tiempo imposible';
+  if (timeMs < rules.minMs) return 'tiempo imposible';
   if (wallMs + EARLY_MS < rules.minMs) return 'la partida duró muy poco';
-  return null;
+  return { score, timeMs: Math.min(timeMs, rules.maxMs) };
 }
 
 export interface ChallengeResult {
@@ -62,19 +76,17 @@ export function checkChallenge(
   rules: ChallengeRules,
   solvedAt: unknown,
   fails: unknown,
-  wallMs: number,
 ): ChallengeResult | string {
   if (!Array.isArray(solvedAt) || !Array.isArray(fails) || solvedAt.length !== fails.length)
     return 'datos inválidos';
   if (solvedAt.length > rules.exercises) return 'más ejercicios que los del desafío';
-  const limit = Math.min(rules.limitMs, wallMs) + SLACK_MS;
   let timeMs = 0;
   for (let i = 0; i < solvedAt.length; i++) {
     const at = solvedAt[i];
     const failed = fails[i];
     if (!isInt(at) || !isInt(failed) || at < 0 || failed < 0 || failed > 200) return 'datos inválidos';
-    if (at > limit) return 'tiempo imposible';
-    timeMs += at + failed * PENALTY_MS;
+    if (at > rules.limitMs + SLACK_MS) return 'tiempo imposible';
+    timeMs += Math.min(at, rules.limitMs) + failed * PENALTY_MS;
   }
   return { solved: solvedAt.length, timeMs };
 }
