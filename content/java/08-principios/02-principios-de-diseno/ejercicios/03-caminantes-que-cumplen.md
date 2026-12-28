@@ -303,3 +303,24 @@ public class Main {
 
 <!-- explicacion -->
 Ninguna subclase tocó `recorrido`, así que la parte del contrato que dice «aumenta en esa misma cantidad» se cumple sola. Que el atributo sea privado ayuda a que las subclases no puedan romper la promesa por accidente. Las otras dos condiciones, mínimo 1 y máximo lo pedido, sí dependían de ti. `guiar` funciona con los cuatro tipos y con cualquiera que venga después, siempre que cumpla.
+
+<!-- pasos -->
+1. Las tres extienden a Caminante y le pasan el nombre a su constructor.
+2. Cada una decide cuántos kilómetros camina y se los pasa a la versión de la superclase, que ya lleva el recorrido.
+3. Tranquilo elige el menor entre lo que le piden y 4.
+4. Fotografa cuenta sus tramos, y en uno de cada tres camina lo mínimo.
+5. Cansada guarda su máximo, que baja 2 después de cada tramo hasta quedar en lo mínimo.
+
+<!-- ojo -->
+El contrato está en el comentario de Caminante: dice cuánto se camina como mínimo y como máximo.
+
+<!-- pregunta -->
+```quiz
+question: La meta son 22 km y parte una Fotografa. ¿Cuánto camina en cada tramo?
+options:
+  - "10 10 2"
+  - "10 10 1 1"
+  - "10 10 0 2"
+answer: 1
+explain: En el tercero se detiene a sacar fotos y camina 1. El que falta lo camina en el cuarto.
+```

@@ -131,6 +131,7 @@
     Aquí `==` sirve, porque preguntas si es **el mismo** objeto.
 - question: ¿Qué diferencia hay entre composición y agregación?
   also:
+    - qué significa el rombo negro
     - qué es una composición
     - qué es una agregación
     - qué significa el rombo

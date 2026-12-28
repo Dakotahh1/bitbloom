@@ -66,6 +66,10 @@ const bare = (s) =>
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
+    // Java shows an object without toString as its class and a code that changes every time.
+    .replace(/[\w.$;[]+@[0-9a-f]{5,8}\b/g, (m) =>
+      m.startsWith('[') ? ' mostrar arreglo ' : ' mostrar objeto ',
+    )
     // "Entre" is filler in "diferencia entre", but not in "un número entre 1 y 10".
     .replace(/\bentre (?=-?\d|dos (?:valor|numer))/g, 'rango ');
 

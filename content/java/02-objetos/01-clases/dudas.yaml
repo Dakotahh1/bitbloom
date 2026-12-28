@@ -183,6 +183,7 @@
     ```
 - question: ¿Qué significa NullPointerException?
   also:
+    - null pointer exception
     - because "p" is null
     - cannot invoke because is null
     - el programa se detiene al usar un objeto
@@ -193,6 +194,7 @@
     Suele faltar un `new`, o un método que busca no encontró nada y devolvió `null`. Mira la línea que indica el error y revisa quién debía llenar esa variable.
 - question: ¿Cómo hago un arreglo de objetos?
   also:
+    - crear un arreglo de objetos
     - arreglo de productos
     - guardar varios objetos
     - las posiciones del arreglo están en null

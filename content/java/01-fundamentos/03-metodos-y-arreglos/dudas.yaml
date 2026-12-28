@@ -1,3 +1,12 @@
+- question: ¿Cómo convierto un número en texto?
+  also:
+    - pasar de int a String
+    - para qué sirve String.valueOf
+  lesson: texto#varios-numeros-en-una-linea
+  answer: |
+    Con `String.valueOf(42)`, o pegándolo a un texto vacío: `"" + 42`.
+
+    Para mostrarlo no hace falta: `println` y el `+` con un texto lo convierten solos.
 - question: ¿Qué es un método?
   also:
     - qué es una función en java

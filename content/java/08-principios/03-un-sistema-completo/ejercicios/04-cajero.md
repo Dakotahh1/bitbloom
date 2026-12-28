@@ -289,3 +289,25 @@ Exception <|-- CajeroException
 fila: Exception
 fila: Cajero CajeroException
 ```
+
+<!-- pasos -->
+1. La clase guarda el saldo y los movimientos, y cada operación revisa sus reglas antes de cambiar algo.
+2. Al girar se revisa en orden: el múltiplo de 5000, el máximo y el saldo.
+3. El programa lee del archivo el PIN y el saldo.
+4. Después compara los intentos. Al tercer error avisa que se bloqueó y termina.
+5. Con el PIN correcto atiende las órdenes, y muestra el motivo de cada rechazo.
+6. Al terminar escribe los dos archivos.
+
+<!-- ojo -->
+Solo los movimientos que resultaron van a movimientos.txt.
+
+<!-- pregunta -->
+```quiz
+question: El saldo es $1000 y piden girar $250000. ¿Qué error se muestra?
+options:
+  - saldo insuficiente
+  - el máximo por giro es $200000
+  - solo se giran múltiplos de $5000
+answer: 1
+explain: Es múltiplo de 5000, y el máximo se revisa antes que el saldo.
+```

@@ -21,6 +21,7 @@
     Si Java dice que algo `has private access`, lo estás usando desde otra clase. Pídelo con un método, como `c.getSaldo()`.
 - question: ¿Qué es un getter y un setter?
   also:
+    - los getters y los setters
     - para qué sirven get y set
     - cómo leo un atributo privado
     - cómo cambio un atributo privado
@@ -97,6 +98,7 @@
     Si usa los datos de un objeto, no lleva `static`.
 - question: ¿Cómo hago una constante para toda la clase?
   also:
+    - hacer una constante
     - static final
     - por qué se escribe en mayúsculas
     - constante pública

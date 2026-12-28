@@ -93,6 +93,17 @@ Hasta pronto
 - **Un ciclo que se repite al menos una vez.** El menú siempre se muestra antes de preguntar, por eso calza el `do { ... } while (opcion != 0)`.
 - **Leer sin caerse.** Un usuario puede escribir cualquier cosa. `leerEntero` pregunta con `hasNextInt()` antes de leer, y saca con `next()` lo que no sirve. Revisar antes es más simple que atrapar el `InputMismatchException`, y el programa nunca se detiene por un error de tipeo.
 
+```pip
+idea: Con un método corto por opción, agregar una es escribir su método y una línea más en el switch.
+question: El programa espera un número y alguien escribe «dos». ¿Qué hace leerEntero?
+options:
+  - Lo convierte en 2
+  - Lo saca, avisa y vuelve a leer
+  - Detiene el programa
+answer: 1
+explain: hasNextInt responde que no es un entero, y next lo quita para que no siga estorbando.
+```
+
 El `Scanner` y la lista son atributos `static` de la clase, para que todos los métodos los usen sin pasarlos como parámetros. En un programa más grande, eso se ordena mejor con objetos, como se ve en la próxima lección.
 
 ## Órdenes en vez de números

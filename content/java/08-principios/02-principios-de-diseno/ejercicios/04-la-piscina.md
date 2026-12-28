@@ -321,3 +321,14 @@ class RelojDelComputador implements Reloj {
 ```
 
 `Pase` no guarda cuánto le queda, sino cuándo partió, y lo calcula cada vez. Así no hay que recorrer los pases cada minuto para actualizarlos.
+
+<!-- pasos -->
+1. El pase guarda su duración y los minutos que marcaba el reloj cuando se creó.
+2. Lo que le queda es la duración menos lo que ha pasado desde entonces.
+3. La piscina guarda quién está adentro con su pase, en orden de entrada.
+4. Entrar revisa el cupo antes de crear el pase.
+5. Salir saca a la persona y entrega lo que le quedaba.
+6. Para los vencidos, recorre a los que están y junta a los que tienen menos de cero.
+
+<!-- ojo -->
+El reloj no parte en cero, así que un solo valor no dice nada: hay que comparar dos momentos.

@@ -188,6 +188,7 @@
     La condición dice cuándo **seguir pidiendo**, así que describe los datos malos.
 - question: ¿Cómo busco el mayor de los datos que leo?
   also:
+    - el máximo de una lista
     - encontrar el máximo
     - buscar el menor
     - el mayor sale 0

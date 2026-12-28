@@ -120,6 +120,17 @@ describe('search', () => {
     expect(first('cual es la diferensia entre un igual y dos iguales').score).toBeGreaterThan(GOOD);
   });
 
+  it('reads what Java shows for an object, whose code changes every time', () => {
+    const java = buildIndex([
+      doubt('objetos/1', '¿Por qué sale un código raro al mostrar un objeto?', ['para qué sirve toString']),
+      doubt('arreglos/1', '¿Cómo muestro un arreglo completo?', ['usar Arrays.toString']),
+      doubt('salida/1', '¿Cómo muestro un texto?', ['System.out.println']),
+    ]);
+    expect(search(java, 'me sale Libro@1b6d3586')[0].doubt.id).toBe('objetos/1');
+    expect(search(java, 'me sale tienda.Libro@4554617c')[0].doubt.id).toBe('objetos/1');
+    expect(search(java, 'me sale [I@74a14482')[0].doubt.id).toBe('arreglos/1');
+  });
+
   it('tells apart the same words in another order', () => {
     const sorts = buildIndex([
       doubt('ordenar/1', '¿Cómo ordeno un arreglo?', ['ordenar de menor a mayor']),

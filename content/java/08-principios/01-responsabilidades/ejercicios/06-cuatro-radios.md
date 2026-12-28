@@ -243,3 +243,14 @@ public class Main {
 
 <!-- explicacion -->
 `Main` pide y devuelve radios sin saber cuántas existen ni si la que recibió es nueva. Si el próximo año hay plata para seis, cambia una constante. Este esquema se usa mucho con lo que es caro de crear, como las conexiones a una base de datos. Fíjate en que `r.enUso` se puede leer dentro de `pedir` aunque sea privado: `private` limita a la clase, no al objeto.
+
+<!-- pasos -->
+1. La lista de radios es de la clase, y no de cada radio.
+2. El constructor es privado y guarda el número.
+3. Al pedir, recorre la lista en orden y entrega la primera que esté libre.
+4. Si no hay ninguna libre y ya son cuatro, entrega null. Si todavía caben, crea otra con el número que sigue y guárdala.
+5. Entregar una radio es marcarla en uso y sumar uno a sus usos.
+6. Devolver solo la deja libre.
+
+<!-- ojo -->
+Una radio recién creada ya va en su primer uso cuando se entrega.

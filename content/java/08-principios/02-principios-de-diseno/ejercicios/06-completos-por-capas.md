@@ -273,3 +273,24 @@ public class Main {
 
 <!-- explicacion -->
 La pregunta `precio()` entra por la capa de afuera y baja hasta la `Base`, y la respuesta vuelve cambiando en cada paso. Con herencia habría que tener una clase para cada combinación: `CompletoConPaltaGigante`, `CompletoGiganteConPalta`… Envolviendo, cuatro clases las cubren todas, y un cobro por entrega a domicilio sería la quinta. A este esquema se le llama **decorador**.
+
+<!-- pasos -->
+1. Las cuatro clases cumplen la misma interfaz: saben su precio y su texto.
+2. La base responde con lo que guarda.
+3. Las otras tres guardan el completo que envuelven, sea cual sea.
+4. Para dar su precio, primero le preguntan el suyo a ese completo.
+5. Para su texto, parten con el de ese completo y agregan una coma y su nombre.
+
+<!-- ojo -->
+Las cuentas se hacen con enteros, así que los decimales se pierden.
+
+<!-- pregunta -->
+```quiz
+question: Una base cuesta $1000. Le agregan gigante y después palta, que vale $900. ¿Cuánto cuesta?
+options:
+  - "$2400"
+  - "$2850"
+  - "$1900"
+answer: 0
+explain: Gigante agranda solo la base, a $1500. La palta llegó después y se cobra normal.
+```

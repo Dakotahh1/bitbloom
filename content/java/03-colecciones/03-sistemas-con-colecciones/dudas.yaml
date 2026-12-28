@@ -87,6 +87,7 @@
     Con una `Bolsa` es igual: después de `sacar(i)`, no aumentes `i`.
 - question: ¿Por dónde empiezo cuando piden varias clases?
   also:
+    - separar mi programa en clases
     - no sé cómo partir una cátedra
     - en qué orden escribo las clases
     - un enunciado con tres clases

@@ -88,6 +88,7 @@
     3. Dibuja las líneas: mira qué clases tienen a otra como atributo y cuáles solo la usan.
 - question: ¿Qué diferencia hay entre asociación y dependencia?
   also:
+    - qué es una dependencia
     - línea continua o punteada
     - cuándo va una flecha punteada
     - una clase que recibe a otra como parámetro

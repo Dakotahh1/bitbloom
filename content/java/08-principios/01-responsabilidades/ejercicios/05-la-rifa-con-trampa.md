@@ -269,3 +269,12 @@ public class Main {
 
 <!-- explicacion -->
 La puerta más difícil de ver es la primera: la clase no entrega nada, pero se queda con un arreglo que no es solo suyo. Con los `String` no hace falta copiar, porque nadie puede modificarlos, ni con los `int`, porque viaja el valor. Si la lista tuviera objetos que se pueden cambiar, copiar la lista no bastaría: la copia tendría referencias a los mismos objetos.
+
+<!-- pasos -->
+1. Busca qué objetos comparte la rifa con el resto del programa: uno entra y dos salen.
+2. El que entra llega en el constructor. Guarda una copia, y no el mismo arreglo.
+3. Los que salen son los premios y los compradores. Entrega también una copia de cada uno.
+4. Para copiar un arreglo, crea otro del mismo largo y pasa los valores uno por uno.
+
+<!-- ojo -->
+No puedes quitar métodos ni cambiar lo que entregan, porque Main los sigue usando igual.

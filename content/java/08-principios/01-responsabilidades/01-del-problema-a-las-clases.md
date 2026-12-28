@@ -28,6 +28,17 @@ Para problemas chicos hay una técnica simple: subrayar el enunciado. Los **sust
 
 No todo sustantivo merece una clase. Vale la pena cuando tiene **datos propios y algo que hacer con ellos**.
 
+```pip
+idea: Subrayar entrega candidatos, no clases. Lo que solo es un número o un texto queda como atributo.
+question: En «una piscina recibe grupos y cuenta cuántas personas hay adentro», ¿qué es una clase?
+options:
+  - La piscina
+  - La cantidad de personas
+  - Contar
+answer: 0
+explain: Guarda datos y hace algo con ellos. La cantidad es uno de esos datos, y contar, un método.
+```
+
 ## Quién hace qué
 
 Con las clases elegidas, falta repartir el trabajo. En esta versión, `Gimnasio` lo hace todo y el casillero es solo un paquete de datos:
@@ -123,6 +134,17 @@ false
 ```
 
 `Gimnasio.abrir` quedó de una línea: encuentra el casillero y le pasa el encargo. Eso se llama **delegar**. El código secreto ya no sale de `Casillero`, y no hace falta ningún `get` ni `set`.
+
+```pip
+idea: Cada dato tiene un dueño, y las reglas sobre ese dato viven con él. Los demás solo le piden.
+question: Ahora un casillero se bloquea al quinto intento. ¿Qué clase cambia?
+options:
+  - Gimnasio
+  - Casillero
+  - Las dos
+answer: 1
+explain: Los intentos son suyos, y la regla que los cuenta también.
+```
 
 Es la diferencia entre un paseo en que una persona carga las mochilas de todos y uno en que cada cual lleva la suya. En el primero, agregar un paseante le complica la vida al que carga.
 

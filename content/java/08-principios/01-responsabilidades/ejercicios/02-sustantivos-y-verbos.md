@@ -189,3 +189,12 @@ public class Main {
 
 <!-- explicacion -->
 La técnica es un punto de partida, no una respuesta. En el primer caso, `codigo` quedó como un dato, y está bien. Pero si el encargo dijera que el código vence después de un mes, aparecería una frase en que él hace algo, y sería el momento de darle una clase. `verbosDe` entrega una copia de la lista, para que nadie agregue verbos sin pasar por `agregar`.
+
+<!-- pasos -->
+1. Guarda cada nombre junto a la lista de sus verbos, en un mapa que respete el orden de llegada.
+2. Con cada frase, registra los dos nombres si son nuevos: primero quien hace la acción, y después el otro.
+3. Agrégale el verbo a quien la hace, si todavía no lo tiene.
+4. Las clases son los nombres que tienen algún verbo, y los datos, los que no tienen ninguno.
+
+<!-- ojo -->
+Un nombre puede aparecer primero al final de una frase y hacer algo recién varias líneas después.

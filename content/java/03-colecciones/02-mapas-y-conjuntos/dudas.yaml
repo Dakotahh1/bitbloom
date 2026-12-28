@@ -56,6 +56,8 @@
     La primera vez parte de 0, y después suma sobre lo que llevaba.
 - question: ¿Cómo recorro un mapa?
   also:
+    - recorrer un HashMap
+    - sumar los valores de un mapa
     - qué son keySet y values
     - qué es entrySet
     - mostrar las claves y los valores

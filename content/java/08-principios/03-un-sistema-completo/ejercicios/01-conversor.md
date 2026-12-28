@@ -197,3 +197,24 @@ public class Main {
 
 <!-- explicacion -->
 El `main` no sabe qué conversión está usando: le pide a cualquier `Conversion` que convierta y diga sus unidades, y cada clase responde a su manera. Eso es polimorfismo. Agregar una cuarta opción es escribir una clase nueva y una línea `menu.put`, sin tocar el ciclo. Revisar con `hasNextInt()` antes de leer evita la excepción, y el `break` sale del `while` en cuanto llega el `0`, por eso el `1 5` del final nunca se procesa.
+
+<!-- pasos -->
+1. Escribe las otras dos conversiones como la que viene hecha: calculan y dicen sus dos unidades.
+2. Guarda cada conversión en un mapa, con el número de su opción.
+3. Mientras quede entrada, mira si lo que viene es un número. Si no lo es, sácalo y avisa.
+4. Con el 0, despídete y termina.
+5. Busca la opción en el mapa. Si no está, es inválida. Si está, lee el valor y muéstralo convertido.
+
+<!-- ojo -->
+Después de una opción inválida no viene ningún valor.
+
+<!-- pregunta -->
+```quiz
+question: Llega «2 0» y nada más. ¿Qué se muestra?
+options:
+  - Hasta luego
+  - "0.00 °C = 32.00 °F"
+  - Nada
+answer: 1
+explain: El 0 es el valor de la opción 2, y no la opción de salir.
+```

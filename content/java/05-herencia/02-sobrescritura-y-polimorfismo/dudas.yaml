@@ -27,6 +27,7 @@
     Los objetos de la subclase usan esta versión, aunque los tengas en una variable de la superclase.
 - question: ¿Qué diferencia hay entre sobrecarga y sobrescritura?
   also:
+    - overload y override
     - sobrecargar o sobrescribir
     - mismo nombre con otros parámetros o con los mismos
   lesson: polimorfismo#sobrecarga-y-sobrescritura

@@ -173,3 +173,25 @@ public class Main {
 
 <!-- explicacion -->
 El usuario numera desde 1 y la lista desde 0, por eso aparece `n - 1` en cada acceso. El número se revisa antes de usar `get`: un índice fuera de la lista es un error del programa, no un dato malo que haya que atrapar. Después del `break`, el programa sigue con el conteo final, igual que cuando se acaba la entrada.
+
+<!-- pasos -->
+1. La tarea guarda su descripción y si está hecha, y se muestra con su marca.
+2. Lee órdenes mientras queden, y detente con salir.
+3. Al agregar, la descripción es todo lo que queda de la línea, sin el espacio del principio.
+4. Para marcar una, revisa primero que el número exista y después que no estuviera hecha.
+5. Al ver, muéstralas numeradas, o avisa que no hay.
+6. Al final cuenta las que siguen pendientes.
+
+<!-- ojo -->
+Las pendientes se muestran siempre al terminar, también si nunca llega salir.
+
+<!-- pregunta -->
+```quiz
+question: Hay 2 tareas y llega «hecha 0». ¿Qué se muestra?
+options:
+  - Hecha, y la primera descripción
+  - No existe la tarea 0
+  - Nada
+answer: 1
+explain: Las tareas se numeran desde 1, así que el 0 no es ninguna.
+```

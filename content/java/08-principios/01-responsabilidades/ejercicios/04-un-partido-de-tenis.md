@@ -328,3 +328,14 @@ public class Main {
 
 <!-- explicacion -->
 Contar 0, 1, 2, 3 y traducir recién al mostrar deja las reglas en una comparación. Con 15, 30 y 40 guardados como números, sumar un punto ya necesitaría tres casos. Como `Juego` no tiene un `getPuntos`, ese detalle no salió de la clase, y se podría cambiar sin tocar `Partido`. `ganador` se calcula cada vez a partir de los puntos, así que nunca queda desactualizado.
+
+<!-- pasos -->
+1. El juego cuenta los puntos de cada persona con números simples: 0, 1, 2 y así.
+2. Alguien gana el juego si tiene al menos 4 y lleva 2 más que la otra persona.
+3. Para el texto, mientras una de las dos tenga menos de 3, traduce cada cuenta a 0, 15, 30 o 40.
+4. Desde ahí, si tienen lo mismo están iguales, y si no, la ventaja es de quien tiene más.
+5. El partido le pasa el punto al juego actual. Si con eso alguien lo gana, suma uno a sus juegos y parte otro.
+6. El partido se gana con la misma idea: 6 juegos y 2 de diferencia.
+
+<!-- ojo -->
+Cuando un punto termina el juego no se muestra el marcador, sino quién lo ganó.

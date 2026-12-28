@@ -1,3 +1,19 @@
+- question: ¿Cómo convierto un texto en número?
+  also:
+    - "incompatible types: String cannot be converted to int"
+    - pasar de String a int
+    - para qué sirve Integer.parseInt
+    - pasar un String a double
+  lesson: leer-datos#de-texto-a-numero
+  answer: |
+    Con `Integer.parseInt` si es un entero, y con `Double.parseDouble` si tiene decimales:
+
+    ```java
+    int edad = Integer.parseInt("23");
+    double nota = Double.parseDouble("5.8");
+    ```
+
+    Si el texto no es un número, el programa se detiene con `NumberFormatException`.
 - question: ¿Por qué todo va dentro de una clase?
   also:
     - qué es public class Main
@@ -220,6 +236,7 @@
     Si falta, el programa no compila. Cómo hacerse cargo de un error así llega en el módulo de excepciones.
 - question: ¿Qué significa NumberFormatException?
   also:
+    - number format exception
     - For input string
     - parseInt falla
     - error al convertir un texto en número

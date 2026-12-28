@@ -115,6 +115,7 @@
     Revisa que el ciclo llegue hasta `i < lista.size()`, y que no uses `set` en una lista vacía: para agregar está `add`.
 - question: ¿Cómo busco un objeto en una lista?
   also:
+    - qué devuelvo si no lo encuentro
     - contains con mis objetos da false
     - buscar un producto en un ArrayList
     - encontrar por nombre en la lista

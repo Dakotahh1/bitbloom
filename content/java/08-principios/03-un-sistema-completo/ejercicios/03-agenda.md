@@ -275,3 +275,25 @@ public class Main {
 
 <!-- explicacion -->
 `Agenda` reúne la lógica y la persistencia, y `main` es la interfaz: lee, llama y muestra. El único `catch` vacío del programa es a propósito, y lleva un comentario que lo explica, porque una agenda nueva todavía no tiene archivo. En `cambiar`, `sc.next()` se lee aunque el nombre no exista, para no dejar el teléfono esperando en la entrada como si fuera la orden siguiente.
+
+<!-- pasos -->
+1. La agenda guarda los contactos en un mapa ordenado por nombre.
+2. Un método privado revisa que el nombre exista y, si no, lanza tu excepción. Lo usan buscar, cambiar y borrar.
+3. Agregar hace la revisión contraria.
+4. Cargar lee un nombre y un teléfono mientras quede algo. Guardar escribe una línea por contacto.
+5. El programa intenta cargar. Si el archivo no existe, sigue con la agenda vacía.
+6. Con cada orden atrapa la excepción y muestra su mensaje. Al final, guarda.
+
+<!-- ojo -->
+Los errores se muestran tal cual, sin ninguna palabra antes.
+
+<!-- pregunta -->
+```quiz
+question: Llegan «agregar Eva 911112222» y «agregar Eva 933334444». ¿Qué teléfono queda guardado?
+options:
+  - "911112222"
+  - "933334444"
+  - Ninguno
+answer: 0
+explain: La segunda se rechaza, porque Eva ya está. Para eso existe cambiar.
+```

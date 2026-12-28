@@ -68,6 +68,17 @@ Ayuda en mapudungun
 2. Un **atributo `static`** guarda el único objeto. Es de la clase, no de un objeto, y por eso hay uno solo.
 3. Un **método `static`** lo entrega, y lo crea la primera vez que alguien lo pide.
 
+```pip
+idea: El constructor privado impide crear más. El método static es la única puerta para pedirlo.
+question: Un programa llama tres veces a obtener(). ¿Cuántas veces se ejecuta el constructor?
+options:
+  - Una
+  - Tres
+  - Ninguna
+answer: 0
+explain: La primera llamada crea el objeto. Las otras encuentran que unica ya no es null.
+```
+
 Si otra clase intenta crear uno, el programa no compila:
 
 ```java run error

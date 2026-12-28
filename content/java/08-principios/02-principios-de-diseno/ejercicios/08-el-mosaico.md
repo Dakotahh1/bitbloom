@@ -430,3 +430,14 @@ public class Main {
 
 <!-- explicacion -->
 `Editor` cumple el principio abierto-cerrado de una forma muy concreta: si inventas la acción `espejo`, se podrá deshacer sin escribir ni una línea más en él. Cada acción guarda lo mínimo para volver: `Pintar`, una letra; `Fila`, una fila; y `Girar`, nada, porque tres giros a la derecha equivalen a uno a la izquierda. `Grupo` se deshace al revés, igual que te sacas primero los zapatos y después los calcetines. A este esquema se le llama **comando**.
+
+<!-- pasos -->
+1. El mosaico sabe poner una letra, y entrega la que había antes. También sabe girar.
+2. Cada acción guarda lo que necesita para volver atrás: Pintar, una letra, y Fila, todas las de esa fila.
+3. Un giro se deshace con tres giros más en el mismo sentido.
+4. El grupo guarda sus acciones: las hace en orden y las deshace al revés.
+5. El editor tiene dos pilas. Una acción nueva se hace, va a la primera y vacía la segunda.
+6. Deshacer y rehacer pasan una acción de una pila a la otra.
+
+<!-- ojo -->
+Un grupo cuenta como una sola acción, también al deshacer.
