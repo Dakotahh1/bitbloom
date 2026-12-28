@@ -111,3 +111,23 @@ plt.show()
 
 <!-- explicacion -->
 Para graficar varias líneas desde pandas, cada línea tiene que ser una columna. La tabla dinámica deja los datos justo en esa forma: los meses en el eje x y un curso por columna, con su leyenda.
+
+<!-- pasos -->
+1. Arma la tabla de doble entrada: los meses en las filas, los cursos en las columnas y el porcentaje adentro.
+2. Muéstrala.
+3. Agrupa por curso, saca el promedio y busca cuál es el mayor.
+4. Pide a la tabla su gráfico, con puntos y con el título.
+
+<!-- ojo -->
+La mejor asistencia es la del promedio más alto, y no la del mejor mes.
+
+<!-- pregunta -->
+```quiz
+question: ¿Cuántas líneas tiene el gráfico?
+options:
+  - "4"
+  - "3"
+  - "12"
+answer: 1
+explain: Una por curso. Los 4 meses son los puntos de cada una.
+```

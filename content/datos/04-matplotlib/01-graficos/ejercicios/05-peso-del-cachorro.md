@@ -66,3 +66,23 @@ plt.show()
 
 <!-- explicacion -->
 El primer aumento es el de la semana 2 respecto de la 1, así que la posición 0 de `aumentos` corresponde a la semana 2: por eso se suma 2 y no 1. Los cortes `pesos[1:]` y `pesos[:-1]` tienen el mismo largo y quedan desfasados en uno, que es justo lo que se necesita para restar cada peso menos el anterior.
+
+<!-- pasos -->
+1. Resta a cada peso el de la semana anterior: todos menos el primero, menos todos menos el último.
+2. Redondea y muestra la lista.
+3. Busca la posición del mayor aumento y conviértela en el número de la semana.
+4. Dibuja el peso según la semana, con puntos, título, ejes y grilla.
+
+<!-- ojo -->
+Hay un aumento menos que pesos: la primera semana no tiene con qué compararse.
+
+<!-- pregunta -->
+```quiz
+question: Los pesos son 2.0, 2.5 y 3.5. ¿Cuál es la semana con el mayor aumento?
+options:
+  - La 1
+  - La 2
+  - La 3
+answer: 2
+explain: De la semana 2 a la 3 subió 1.0 kg.
+```

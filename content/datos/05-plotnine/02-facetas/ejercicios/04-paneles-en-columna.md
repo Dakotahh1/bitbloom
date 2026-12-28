@@ -110,3 +110,24 @@ p.show()
 
 <!-- explicacion -->
 Uno debajo del otro, los dos histogramas comparten el eje x en la misma posición, y se ve directo que el de tratamiento está corrido hacia la izquierda. Lado a lado, habría que comparar los números de dos ejes distintos.
+
+<!-- pasos -->
+1. Agrupa y saca el promedio de los minutos, con un decimal.
+2. Indica los datos, con los minutos en el eje x.
+3. Suma el histograma, con 5 intervalos.
+4. Separa por grupo, con los paneles en una sola columna.
+5. Agrega el título y los nombres de los ejes, y muéstralo.
+
+<!-- ojo -->
+Los paneles van uno debajo del otro, y no uno al lado del otro.
+
+<!-- pregunta -->
+```quiz
+question: ¿Por qué conviene ponerlos uno debajo del otro?
+options:
+  - Porque caben más paneles
+  - Porque los minutos quedan alineados
+  - Porque las barras se ven más anchas
+answer: 1
+explain: Así se nota de inmediato qué grupo está más a la izquierda.
+```

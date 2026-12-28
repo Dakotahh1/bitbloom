@@ -98,3 +98,23 @@ print(f"Más relacionada con la nota: {mas_fuerte} ({con_nota[mas_fuerte]:.2f})"
 
 <!-- explicacion -->
 Una correlación de -0,9 es tan fuerte como una de 0,9: solo cambia la dirección. Por eso se compara el valor absoluto, y después se muestra el valor con su signo.
+
+<!-- pasos -->
+1. Pide la matriz de correlación de la tabla y muéstrala con dos decimales.
+2. Toma la columna de la nota, y quítale la nota misma.
+3. Busca la más fuerte sin mirar el signo.
+4. Muestra su nombre y su correlación.
+
+<!-- ojo -->
+La nota tiene correlación 1 consigo misma, y esa no cuenta.
+
+<!-- pregunta -->
+```quiz
+question: Con la nota, una variable tiene 0.6 y otra, -0.8. ¿Cuál está más relacionada?
+options:
+  - La de 0.6
+  - La de -0.8
+  - Las dos por igual
+answer: 1
+explain: Importa qué tan lejos de cero está, y no el signo.
+```

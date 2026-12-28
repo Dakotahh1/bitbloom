@@ -99,3 +99,22 @@ else:
 
 <!-- explicacion -->
 Un valor muy alto sube el promedio y deja la mediana en su lugar, así que el promedio queda sobre la mediana: la cola va a la derecha. Con un valor muy bajo, como el sueldo de práctica del caso oculto, pasa lo contrario.
+
+<!-- pasos -->
+1. Toma la columna del sueldo y calcula los dos números.
+2. Muéstralos sin decimales.
+3. Compara el promedio con la mediana. Hay tres casos.
+
+<!-- ojo -->
+Si los dos son iguales, también hay que mostrar la línea de la cola.
+
+<!-- pregunta -->
+```quiz
+question: Los sueldos son 500, 600 y 1000. ¿Hacia dónde va la cola?
+options:
+  - derecha
+  - izquierda
+  - ninguna
+answer: 0
+explain: El promedio es 700, y la mediana, 600.
+```

@@ -107,3 +107,23 @@ print(tabla)
 
 <!-- explicacion -->
 Sin `aggfunc="sum"`, la tabla mostraría el promedio de unidades por venta y no las unidades vendidas. Los totales de `margins` se calculan con la misma cuenta que la tabla.
+
+<!-- pasos -->
+1. Decide qué va en las filas, qué en las columnas y qué número en cada cruce.
+2. La cuenta es una suma. Hay que pedirla, porque si no, sale el promedio.
+3. Pide un 0 para las combinaciones sin ventas.
+4. Agrega los totales, con el nombre que se pide.
+
+<!-- ojo -->
+En los cruces van unidades, y no pesos.
+
+<!-- pregunta -->
+```quiz
+question: Un local vendió 8 panes y después 5 hallullas. ¿Qué va en su cruce con panadería?
+options:
+  - "6.5"
+  - "13"
+  - "2"
+answer: 1
+explain: Se suman las unidades de todas sus ventas de esa categoría.
+```

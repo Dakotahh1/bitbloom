@@ -64,6 +64,17 @@ Si sabes de antemano cómo marcan los faltantes, puedes avisarle a `read_csv`: `
 
 Los métodos de pandas, como `mean` y `sum`, ignoran los `NaN`. Para convertir una columna que no tiene faltantes a otro tipo está `astype`, como en `encuesta["id"].astype(str)`.
 
+```pip
+idea: Un dato que falta no es un cero. pandas lo salta, y el promedio sale solo con los que están.
+question: Las notas son 4.0, 6.0 y una que falta. ¿Qué entrega mean()?
+options:
+  - "3.3"
+  - "5.0"
+  - NaN
+answer: 1
+explain: Suma 10 y divide por las 2 que sí están.
+```
+
 ## Qué hacer con los faltantes
 
 Hay dos caminos, y elegir uno es una decisión de análisis, no solo de código:
@@ -84,6 +95,17 @@ print(encuesta["ingreso"])
 ```
 
 Eliminar es lo más simple, pero si los datos no faltan al azar puedes sesgar el análisis. Por ejemplo, si las personas de mayores ingresos responden menos esa pregunta, borrar esas filas baja el promedio.
+
+```pip
+idea: Antes de borrar o de rellenar, cuenta cuántos faltan y mira de quiénes son. Esa decisión cambia el resultado.
+question: Rellenas con 0 los ingresos que faltan. ¿Qué le pasa al promedio?
+options:
+  - Queda igual
+  - Baja
+  - Sube
+answer: 1
+explain: Cada 0 cuenta como si alguien no ganara nada.
+```
 
 ## Fechas
 

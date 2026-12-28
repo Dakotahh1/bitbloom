@@ -34,6 +34,17 @@ print("Aprobados:", (notas >= 4.0).sum())
 print("Tasa de aprobación:", (notas >= 4.0).mean())
 ```
 
+```pip
+idea: Una máscara sirve para elegir, para contar y para cambiar. Escribe primero la condición sola y mira qué entrega.
+question: ¿Qué entrega (notas < 4.0).sum()?
+options:
+  - La suma de las notas bajo 4.0
+  - Cuántas notas están bajo 4.0
+  - Un arreglo de True y False
+answer: 1
+explain: Suma los True, y cada uno vale 1.
+```
+
 ## Combinar condiciones
 
 Para juntar condiciones se usan `&` (y), `|` (o) y `~` (no), y **cada condición va entre paréntesis**:
@@ -65,6 +76,10 @@ print("Promedio válido:", np.nanmean(humedad).round(1))
 ```
 
 `np.nan` ("not a number") marca un dato que falta. Cualquier cuenta con `nan` da `nan`, así que NumPy trae versiones que lo ignoran, como `np.nanmean` y `np.nansum`. En pandas vas a trabajar mucho con datos que faltan.
+
+```pip
+idea: "Un dato imposible no se borra ni se deja en cero: se marca como que falta, para que no ensucie el promedio."
+```
 
 ## Elegir entre dos valores: np.where
 

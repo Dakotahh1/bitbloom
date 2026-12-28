@@ -106,3 +106,23 @@ else:
 
 <!-- explicacion -->
 Los jueces usan la escala de forma distinta: uno puede ser más estricto que el otro. Lo que importa en un concurso es el orden, y eso es justo lo que compara Spearman. Que la correlación sea alta no asegura el mismo podio, así que el ganador se revisa aparte.
+
+<!-- pasos -->
+1. Crea dos columnas con el lugar de cada participante según cada juez, y muestra la tabla.
+2. Calcula la correlación de Spearman entre los dos puntajes.
+3. Busca quién tiene el puntaje más alto con cada juez.
+4. Compara los dos nombres y muestra el mensaje que corresponde.
+
+<!-- ojo -->
+El rango no es el puesto en el concurso: se cuenta desde el puntaje más bajo.
+
+<!-- pregunta -->
+```quiz
+question: Un juez puso 8.0, 9.5 y 6.0. ¿Qué rango tiene el 8.0?
+options:
+  - "1"
+  - "2"
+  - "3"
+answer: 1
+explain: El 6.0 es el 1 y el 9.5 es el 3.
+```

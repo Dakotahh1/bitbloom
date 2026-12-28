@@ -63,3 +63,23 @@ print("Días:", dias[sobre])
 
 <!-- explicacion -->
 La misma máscara sirve dos veces: su suma cuenta los días, y usada como índice sobre `dias` entrega cuáles son. Las dos cosas salen sin recorrer el arreglo.
+
+<!-- pasos -->
+1. Calcula el promedio de las ventas.
+2. Compara todas con el promedio: eso entrega un verdadero o falso por día.
+3. Suma esos valores para saber cuántos son.
+4. Crea un arreglo con los números de los días, desde 1, y quédate con los que cumplen.
+
+<!-- ojo -->
+Se piden los días, y no lo que se vendió en ellos.
+
+<!-- pregunta -->
+```quiz
+question: Las ventas son 10, 20 y 30. ¿Qué días están sobre el promedio?
+options:
+  - El 2 y el 3
+  - Solo el 3
+  - Ninguno
+answer: 1
+explain: El promedio es 20, y el día 2 lo iguala, pero no lo pasa.
+```

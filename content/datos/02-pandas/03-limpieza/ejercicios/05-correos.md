@@ -84,3 +84,24 @@ print(unicos["correo"].tolist())
 
 <!-- explicacion -->
 Antes de normalizar, ` Ana.Rojas@gmail.com` y `ana.rojas@gmail.com` son textos distintos y nadie los vería como el mismo correo. Las direcciones de correo no distinguen mayúsculas, así que pasarlas a minúsculas no cambia a quién le llegan.
+
+<!-- pasos -->
+1. Limpia la columna: quita los espacios de los bordes y pasa todo a minúsculas.
+2. Muestra cuántos contactos hay.
+3. Cuenta cuántos correos repiten uno que ya apareció.
+4. Quédate con la primera aparición de cada uno.
+5. Entre los que quedan, cuenta los que contienen el dominio de Gmail, y muestra la lista.
+
+<!-- ojo -->
+Los de Gmail se cuentan después de sacar los repetidos.
+
+<!-- pregunta -->
+```quiz
+question: Un mismo correo aparece 3 veces. ¿Cuántos repetidos cuenta?
+options:
+  - "1"
+  - "2"
+  - "3"
+answer: 1
+explain: La primera aparición no repite a nadie. Las otras dos, sí.
+```

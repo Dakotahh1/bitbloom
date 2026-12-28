@@ -103,3 +103,23 @@ print("Mejor carrera:", por_carrera.idxmax())
 
 <!-- explicacion -->
 `mean` y `size` son dos cuentas sobre los mismos grupos. Conviene buscar el mejor sobre los promedios sin redondear: con dos decimales, dos carreras distintas podrían quedar empatadas.
+
+<!-- pasos -->
+1. Agrupa por carrera y saca el promedio de la columna de promedios.
+2. Muéstralo con dos decimales.
+3. Cuenta cuántas filas tiene cada carrera.
+4. La mejor es la etiqueta del promedio más alto.
+
+<!-- ojo -->
+La mejor carrera se busca con los promedios completos, sin redondear.
+
+<!-- pregunta -->
+```quiz
+question: Una carrera tiene dos estudiantes, con 4.0 y 6.0. Otra tiene uno, con 5.5. ¿Cuál tiene mejor promedio?
+options:
+  - La de dos
+  - La de uno
+  - Empatan
+answer: 1
+explain: El promedio de la primera es 5.0. No importa cuántos son.
+```

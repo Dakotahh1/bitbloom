@@ -16,6 +16,17 @@ print(ventas)
 
 pandas se importa como `pd`, otra convención que vas a ver en todas partes. Al mostrar una Series, aparece el índice a la izquierda, los valores a la derecha y, abajo, el tipo de los datos.
 
+```pip
+idea: Una Series es una columna donde cada dato tiene su nombre. Esos nombres son el índice, y pandas los usa para casi todo.
+question: ventas tiene las etiquetas ene, feb y mar. ¿Cómo pides el dato de feb?
+options:
+  - ventas[1]
+  - ventas["feb"]
+  - ventas("feb")
+answer: 1
+explain: Entre corchetes va la etiqueta, tal como está escrita.
+```
+
 Si no das un índice, pandas numera desde 0. Y si partes de un diccionario, las claves pasan a ser el índice:
 
 ```python run
@@ -98,6 +109,10 @@ print(local_a.add(local_b, fill_value=0))
 ```
 
 `café` y `queso` están en una sola de las dos, así que su suma queda como `NaN`, un dato que falta. Con `add(..., fill_value=0)`, lo que falta cuenta como cero.
+
+```pip
+idea: Juntar por etiqueta es cómodo, pero exige que estén escritas igual. Si una dice pan y la otra Pan, aparecen datos que faltan.
+```
 
 ```quiz
 question: Si s = pd.Series([10, 20, 30], index=["a", "b", "c"]), ¿qué entrega s.iloc[-1]?

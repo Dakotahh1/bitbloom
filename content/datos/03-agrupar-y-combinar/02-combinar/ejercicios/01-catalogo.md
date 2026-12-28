@@ -108,3 +108,23 @@ print("Total vendido:", completa["total"].sum())
 
 <!-- explicacion -->
 El `merge` por defecto es `inner`, así que la venta de `P05` queda fuera. Las filas se renumeran: el resultado de un `merge` es una tabla nueva, con su propio índice.
+
+<!-- pasos -->
+1. Une las ventas con el catálogo, usando la columna que tienen en común.
+2. Crea la columna del total: unidades por precio.
+3. Muestra las cuatro columnas que se piden.
+4. Suma la columna del total.
+
+<!-- ojo -->
+El código no se muestra: en su lugar va el nombre.
+
+<!-- pregunta -->
+```quiz
+question: Se vende un código que no está en el catálogo. ¿Qué pasa con esa venta?
+options:
+  - Sale con precio 0
+  - No aparece
+  - Sale con el nombre vacío
+answer: 1
+explain: Se conservan solo las ventas de productos que están en el catálogo.
+```

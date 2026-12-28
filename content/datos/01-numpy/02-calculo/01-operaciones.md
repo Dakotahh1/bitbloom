@@ -17,6 +17,17 @@ print(np.round(ganancia / ventas, 2))
 
 A esto se le llama operar de forma **vectorizada**. Además de ahorrarte el ciclo, es mucho más rápido: NumPy hace el trabajo en código compilado y no instrucción por instrucción en Python.
 
+```pip
+idea: "Piensa en la operación completa, y no en cada elemento: ventas menos costos, y listo."
+question: Si a es [2 3] y b es [10 20], ¿qué entrega a * b?
+options:
+  - "80"
+  - "[20 60]"
+  - "[2 3 10 20]"
+answer: 1
+explain: El primero con el primero y el segundo con el segundo.
+```
+
 Operar con un solo número también vale: el número se aplica a cada elemento, como en `precios * 1.19` o `notas + 0.5`.
 
 ## Funciones elemento a elemento
@@ -66,6 +77,17 @@ print(np.sort(lluvia))
 
 > [!WARNING]
 > `a.std()` divide por `n`: es la desviación de una población. pandas, en cambio, divide por `n - 1`, que es la desviación muestral. Para que NumPy calcule la muestral, usa `a.std(ddof=1)`.
+
+```pip
+idea: max dice cuánto, y argmax, dónde. Con esa posición puedes buscar el nombre en otro arreglo.
+question: lluvia.argmax() entrega 4. ¿Qué significa?
+options:
+  - Que llovió 4 milímetros
+  - Que el día más lluvioso está en la posición 4
+  - Que llovió 4 días
+answer: 1
+explain: argmax entrega la posición del mayor, no su valor.
+```
 
 ## Por filas o por columnas: axis
 

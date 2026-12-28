@@ -113,3 +113,24 @@ p.show()
 
 <!-- explicacion -->
 Teatro tiene el mejor promedio, pero con solo dos evaluaciones: un tercer participante podría cambiarlo mucho. Por eso se filtra por cantidad antes de comparar. plotnine ordena las barras por nombre y no por el orden de la tabla.
+
+<!-- pasos -->
+1. Agrupa por taller y pide dos resúmenes con nombre: el promedio y cuántas evaluaciones tiene.
+2. Deja los que tienen al menos 3 evaluaciones.
+3. Redondea, ordena de mejor a peor y devuelve el taller a una columna. Muestra la tabla.
+4. Dibuja barras con la altura ya calculada, del color que se pide.
+5. Agrega el título y los nombres de los ejes, y muéstralo.
+
+<!-- ojo -->
+El gráfico lleva solo los talleres que quedaron en la tabla.
+
+<!-- pregunta -->
+```quiz
+question: Un taller tiene solo dos notas, 7.0 y 6.8. ¿Aparece en la tabla?
+options:
+  - Sí, primero
+  - "No"
+  - Sí, pero al final
+answer: 1
+explain: Le falta una evaluación. Con tan pocas, el promedio dice poco.
+```

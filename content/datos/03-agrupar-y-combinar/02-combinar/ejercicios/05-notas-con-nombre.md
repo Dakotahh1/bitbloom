@@ -101,3 +101,22 @@ print(completa.sort_values("nota", ascending=False)[["nombre", "nota"]])
 
 <!-- explicacion -->
 `merge` busca, para cada fila de `notas`, la fila de `estudiantes` con el mismo rol. Las filas no tienen que estar en el mismo orden en las dos tablas, que es justamente lo que una suma por posición no podría resolver.
+
+<!-- pasos -->
+1. Une las notas con los estudiantes por el rol.
+2. Ordena por la nota, de mayor a menor.
+3. Muestra solo el nombre y la nota.
+
+<!-- ojo -->
+Las filas conservan el número que tenían antes de ordenar.
+
+<!-- pregunta -->
+```quiz
+question: Si la nota del rol 2105 fuera un 7.0, ¿quién iría primero?
+options:
+  - Diego Paz
+  - Elisa Mora
+  - Carla Soto
+answer: 1
+explain: El 2105 es Elisa Mora, y esa sería la nota más alta.
+```

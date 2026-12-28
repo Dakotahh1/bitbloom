@@ -158,3 +158,23 @@ print(clientes.groupby("grupo")["gasto"].mean().round())
 
 <!-- explicacion -->
 Con `pd.cut` habría que elegir los bordes a mano, y los grupos podrían quedar muy desparejos. `pd.qcut` usa los cuartiles como bordes, así que cada grupo tiene la cuarta parte de los clientes, sea cual sea el rango de gastos.
+
+<!-- pasos -->
+1. Reparte los gastos en cuatro grupos con la misma cantidad de clientes, con sus nombres de menor a mayor.
+2. Guarda esa columna y muestra la tabla.
+3. Cuenta cuántos hay en cada grupo, sin cambiar el orden.
+4. Agrupa por esa columna, saca el promedio del gasto y redondéalo.
+
+<!-- ojo -->
+La tabla se muestra en el orden del archivo, y no por grupo.
+
+<!-- pregunta -->
+```quiz
+question: Hay 20 clientes. ¿Cuántos quedan en el grupo «alto»?
+options:
+  - "4"
+  - "5"
+  - Depende de cuánto gasten
+answer: 1
+explain: Son cuatro grupos con la misma cantidad.
+```

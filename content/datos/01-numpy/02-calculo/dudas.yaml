@@ -1,0 +1,188 @@
+- question: ¿Qué significa operar de forma vectorizada?
+  also:
+    - hacer cuentas sin un ciclo
+    - sumar dos arreglos
+    - multiplicar dos arreglos
+  lesson: operaciones
+  answer: |
+    Es operar con el arreglo completo en vez de recorrerlo. Entre dos arreglos, la cuenta se hace elemento a elemento:
+
+    ```python
+    ganancia = ventas - costos
+    ```
+
+    El primero con el primero, el segundo con el segundo, y así. Es más corto de escribir y mucho más rápido.
+- question: ¿Qué significa operands could not be broadcast together?
+  also:
+    - sumar arreglos de distinto largo
+    - las formas de los arreglos no calzan
+  lesson: mascaras#operar-con-formas-distintas-broadcasting
+  answer: |
+    Que las formas de los dos arreglos no son compatibles. El mensaje las muestra: `(3,)` con `(4,)` no se puede, porque a uno le falta un dato.
+
+    Muestra el `shape` de los dos y revisa de dónde viene la diferencia. Se comparan desde la derecha: cada dimensión debe ser igual, o una de las dos debe ser 1.
+- question: ¿Cómo saco el promedio de un arreglo?
+  also:
+    - sumar todos los elementos de un arreglo
+    - el mayor y el menor de un arreglo
+    - mean, sum, min y max
+  lesson: operaciones#resumir-un-arreglo
+  answer: |
+    Con un método del mismo arreglo:
+
+    ```python
+    a.mean()   # promedio
+    a.sum()    # suma
+    a.min()    # el menor
+    a.max()    # el mayor
+    ```
+
+    La mediana es la excepción: es una función, `np.median(a)`.
+- question: ¿Qué es argmax?
+  also:
+    - la posición del mayor
+    - diferencia entre max y argmax
+    - saber en qué lugar está el menor
+  lesson: operaciones#resumir-un-arreglo
+  answer: |
+    Es la **posición** del mayor, contando desde 0. `max` entrega cuánto vale:
+
+    ```python
+    lluvia.max()             # 25.1
+    lluvia.argmax()          # 4
+    dias[lluvia.argmax()]    # 'vie'
+    ```
+
+    Para el menor está `argmin`. Si hay empate, entrega el primero.
+- question: ¿Cómo ordeno un arreglo?
+  also:
+    - np.sort
+    - ordenar números de menor a mayor
+  lesson: operaciones#resumir-un-arreglo
+  answer: |
+    `np.sort(a)` entrega una copia ordenada de menor a mayor y deja `a` como estaba.
+
+    Si lo quieres de mayor a menor, da vuelta el resultado: `np.sort(a)[::-1]`.
+- question: ¿Qué es la desviación estándar?
+  also:
+    - para qué sirve std
+    - qué tan repartidos están los datos
+    - qué es ddof
+  lesson: operaciones#resumir-un-arreglo
+  answer: |
+    Dice qué tan lejos del promedio suelen estar los datos. Si es chica, son todos parecidos. Si es grande, están muy repartidos.
+
+    `a.std()` divide por `n`. pandas divide por `n - 1`, así que entrega un número un poco mayor. Con `a.std(ddof=1)` NumPy hace lo mismo que pandas.
+- question: ¿Qué es la suma acumulada?
+  also:
+    - para qué sirve cumsum
+    - ir sumando día a día
+  lesson: operaciones#resumir-un-arreglo
+  answer: |
+    Es lo que llevas sumado hasta cada posición. `cumsum` entrega un arreglo del mismo largo:
+
+    ```python
+    np.array([5, 3, 10]).cumsum()   # [ 5  8 18]
+    ```
+
+    El último valor es la suma de todo.
+- question: ¿Qué es axis?
+  also:
+    - axis=0 o axis=1
+    - promedio por fila o por columna
+    - no entiendo los ejes
+  lesson: operaciones#por-filas-o-por-columnas-axis
+  answer: |
+    Dice en qué dirección se resume una tabla:
+
+    - `axis=0` va hacia abajo: un resultado **por columna**.
+    - `axis=1` va hacia el lado: un resultado **por fila**.
+
+    El eje que pasas es el que desaparece. Con una tabla de `(3, 4)`, `axis=0` borra las 3 filas y deja 4 resultados.
+- question: ¿Qué es una máscara?
+  also:
+    - filtrar los mayores que 5
+    - comparar un arreglo con un número
+    - quedarme con los elementos que cumplen una condición
+    - filtrar un arreglo
+  lesson: mascaras
+  answer: |
+    Es un arreglo de `True` y `False` que sale de una comparación. Si lo usas como índice, quedan solo los que dicen `True`:
+
+    ```python
+    notas[notas >= 4.0]
+    ```
+- question: ¿Cómo cuento cuántos cumplen una condición?
+  also:
+    - sumar True y False
+    - qué porcentaje cumple una condición
+  lesson: mascaras#contar-y-medir-proporciones
+  answer: |
+    Suma la máscara: `True` vale 1 y `False`, 0.
+
+    ```python
+    (notas >= 4.0).sum()    # cuántos
+    (notas >= 4.0).mean()   # qué parte del total
+    ```
+
+    Por cien, el segundo es el porcentaje.
+- question: ¿Por qué no funciona and con un arreglo?
+  also:
+    - The truth value of an array with more than one element is ambiguous
+    - combinar dos condiciones en NumPy
+    - usar & en vez de and
+  lesson: mascaras#combinar-condiciones
+  answer: |
+    Porque `and` espera un solo verdadero o falso, y un arreglo tiene muchos. Usa `&` para «y», `|` para «o» y `~` para «no», con **cada condición entre paréntesis**:
+
+    ```python
+    t[(t >= 18) & (t <= 28)]
+    ```
+
+    `18 <= t <= 28` falla por la misma razón.
+- question: ¿Qué es nan?
+  also:
+    - un dato que falta
+    - mi promedio da nan
+    - para qué sirve np.nanmean
+  lesson: mascaras#cambiar-datos-con-una-mascara
+  answer: |
+    Es la marca de un dato que falta. Cualquier cuenta con un `nan` da `nan`, así que un solo dato perdido arruina el promedio.
+
+    Usa las versiones que lo ignoran: `np.nanmean(a)` y `np.nansum(a)`.
+- question: ¿Qué hace np.where?
+  also:
+    - elegir entre dos valores según una condición
+    - un if para todo el arreglo
+  lesson: mascaras#elegir-entre-dos-valores-np-where
+  answer: |
+    Elige entre dos valores, posición por posición:
+
+    ```python
+    np.where(notas >= 4.0, "aprobado", "reprobado")
+    ```
+
+    Primero va la condición, después lo que queda si se cumple y al final, si no. Para tres casos, pon otro `np.where` en el último lugar.
+- question: ¿Qué es el broadcasting?
+  also:
+    - restarle a cada columna su promedio
+    - operar una tabla con una sola fila
+  lesson: mascaras#operar-con-formas-distintas-broadcasting
+  answer: |
+    Es que NumPy repite el arreglo más chico para que calce con el grande. Por eso `notas + 0.5` suma a todos, y por eso funciona esto:
+
+    ```python
+    lecturas - lecturas.mean(axis=0)
+    ```
+
+    A cada fila se le restan los promedios de las columnas.
+- question: ¿Cómo redondeo un arreglo?
+  also:
+    - np.round
+    - salen muchos decimales en el arreglo
+    - por qué aparece 5. con un punto
+  lesson: operaciones#funciones-elemento-a-elemento
+  answer: |
+    Con `np.round(a, 1)` o `a.round(1)`: el número es cuántos decimales quieres.
+
+    Un `5.` es el 5 con decimales: NumPy no escribe los ceros que sobran. Redondea al final, solo para mostrar, porque si lo haces antes las cuentas pierden precisión.

@@ -107,3 +107,23 @@ print(curso["seccion"].value_counts().sort_index())
 
 <!-- explicacion -->
 Las facetas comparten los tramos y los ejes, así que puedes comparar las secciones panel a panel. `value_counts` ordena por cantidad; `sort_index()` lo deja por nombre de sección.
+
+<!-- pasos -->
+1. Indica los datos y la nota en el eje x.
+2. Suma el histograma, con 4 tramos.
+3. Sepáralo en un panel por sección y muéstralo.
+4. Cuenta cuántas filas tiene cada sección y ordena por su nombre.
+
+<!-- ojo -->
+El conteo se ordena por el nombre de la sección, y no por la cantidad.
+
+<!-- pregunta -->
+```quiz
+question: ¿Cuántos paneles tiene el gráfico?
+options:
+  - "1"
+  - "3"
+  - "4"
+answer: 1
+explain: Uno por sección. El 4 es la cantidad de tramos de cada uno.
+```

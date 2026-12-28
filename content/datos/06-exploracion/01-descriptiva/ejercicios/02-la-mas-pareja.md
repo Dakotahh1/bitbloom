@@ -115,3 +115,23 @@ print("Más pareja:", resumen["desviacion"].idxmin())
 
 <!-- explicacion -->
 Las tres secciones tienen el mismo promedio, y aun así son muy distintas: en la B hay notas de 2,5 y de 7,0. El promedio solo no lo muestra; la desviación sí.
+
+<!-- pasos -->
+1. Agrupa por sección y toma la nota.
+2. Pide dos resúmenes con nombre: el promedio y la desviación estándar.
+3. Redondea la tabla y muéstrala.
+4. La más pareja es la etiqueta de la menor desviación.
+
+<!-- ojo -->
+La columna se llama «desviacion», sin tilde.
+
+<!-- pregunta -->
+```quiz
+question: Una sección tiene desviación 0.3 y otra, 1.8. ¿Cuál es más pareja?
+options:
+  - La de 0.3
+  - La de 1.8
+  - Depende del promedio
+answer: 0
+explain: Sus notas están más cerca unas de otras.
+```

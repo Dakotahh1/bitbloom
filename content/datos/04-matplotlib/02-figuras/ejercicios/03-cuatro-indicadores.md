@@ -90,3 +90,24 @@ plt.show()
 
 <!-- explicacion -->
 Los cuatro indicadores tienen escalas muy distintas: en un solo gráfico, los clientes aplastarían a las ventas contra el eje. Con un eje para cada uno, cada indicador usa su propia escala y la figura completa se lee como un tablero.
+
+<!-- pasos -->
+1. Busca la fila con más ventas y muestra su mes. Haz lo mismo con los reclamos.
+2. Crea una figura de dos filas y dos columnas.
+3. Dibuja cada indicador en su lugar, con los meses en el eje x.
+4. Los tres primeros son líneas, y los reclamos, barras.
+5. Ponle a cada uno su título y muestra la figura.
+
+<!-- ojo -->
+Los títulos no son los nombres de las columnas: el de «ticket» es «Ticket promedio».
+
+<!-- pregunta -->
+```quiz
+question: ¿Dónde va el gráfico de los reclamos?
+options:
+  - Arriba a la derecha
+  - Abajo a la izquierda
+  - Abajo a la derecha
+answer: 2
+explain: Abajo van el ticket promedio y los reclamos, en ese orden.
+```

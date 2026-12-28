@@ -178,3 +178,23 @@ print(participacion.iloc[:cuantas].index.tolist())
 
 <!-- explicacion -->
 Como `value_counts` ordena de mayor a menor, la participación acumulada crece lo más rápido posible: las primeras marcas que la llevan sobre el 80 % son las menos necesarias. Las que siguen bajo el 80 % son las primeras de la lista, así que basta contarlas y sumar una.
+
+<!-- pasos -->
+1. Cuenta las marcas como proporción, pásalas a porcentaje y redondea.
+2. Ve sumando esos porcentajes, de arriba hacia abajo.
+3. Cuenta cuántas marcas siguen bajo 80 en lo acumulado. La que llega es la que viene después.
+4. Muestra cuántas son y sus nombres, desde la primera.
+
+<!-- ojo -->
+Cada fila es una venta, así que todas pesan lo mismo.
+
+<!-- pregunta -->
+```quiz
+question: Lo acumulado es 50, 78, 90 y 100. ¿Cuántas marcas bastan para el 80 %?
+options:
+  - "2"
+  - "3"
+  - "4"
+answer: 1
+explain: Con dos se llega a 78. La tercera pasa los 80.
+```

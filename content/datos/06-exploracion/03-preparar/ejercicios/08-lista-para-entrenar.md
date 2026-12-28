@@ -105,3 +105,24 @@ print("Forma:", tabla.shape)
 
 <!-- explicacion -->
 Cada tipo de columna pide su propio tratamiento: los números se escalan para que ninguno pese más solo por su unidad, el inglés tiene orden y se convierte con `map`, y la comuna no tiene orden, así que se separa en indicadoras. El faltante se rellena primero, porque los pasos siguientes necesitan una edad en cada fila.
+
+<!-- pasos -->
+1. Rellena la edad que falta con la mediana de las que sí están.
+2. Lleva la edad y el puntaje a una escala de 0 a 1, cada columna con su mínimo y su máximo.
+3. Reemplaza el nivel de inglés por su número.
+4. Reemplaza la comuna por una columna de 0 y 1 para cada una.
+5. Muestra la tabla y su forma.
+
+<!-- ojo -->
+Sigue el orden del enunciado: primero se rellena y después se escala.
+
+<!-- pregunta -->
+```quiz
+question: Las edades son 20, 30, 40 y una que falta. ¿En cuánto queda la que falta, ya escalada?
+options:
+  - "0.00"
+  - "0.50"
+  - "1.00"
+answer: 1
+explain: Se rellena con 30, que está justo en la mitad.
+```

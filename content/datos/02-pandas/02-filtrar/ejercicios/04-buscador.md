@@ -138,3 +138,24 @@ else:
 
 <!-- explicacion -->
 `isin` y `between` ya entregan máscaras, así que se combinan con `&` sin paréntesis extra. Las dos ventas de pan con 12 y 15 unidades muestran el borde: 12 entra porque `between` incluye el máximo, y 15 queda fuera.
+
+<!-- pasos -->
+1. La plantilla separa los productos por la coma, y también los dos números. Conviértelos en enteros.
+2. La primera condición es que el producto esté en la lista.
+3. La segunda, que las unidades estén entre el mínimo y el máximo.
+4. Quédate con las filas que cumplen las dos. Si no hay ninguna, muestra solo el aviso.
+5. Si hay, ordénalas de más a menos unidades y muestra las columnas, cuántas son y cuánto suman.
+
+<!-- ojo -->
+Las filas no se vuelven a numerar.
+
+<!-- pregunta -->
+```quiz
+question: Se busca «pan» entre 8 y 12. ¿Cuántas ventas aparecen?
+options:
+  - "1"
+  - "2"
+  - "3"
+answer: 1
+explain: Las de 12 y de 8 unidades, porque los extremos cuentan. La de 15 se pasa.
+```

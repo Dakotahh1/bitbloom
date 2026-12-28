@@ -20,6 +20,17 @@ plt.show()
 
 `plt.plot(x, y)` dibuja una línea que une los puntos, y `plt.show()` muestra el gráfico. Aquí aparece justo donde lo llamas, entre lo que imprime el programa. En tu computador, `plt.show()` abre una ventana; en un cuaderno de Jupyter o Colab, el gráfico aparece solo al terminar la celda.
 
+```pip
+idea: "Un gráfico se arma por partes: primero los datos, después el título y los ejes, y al final plt.show()."
+question: ¿Qué pasa si escribes plt.title después de plt.show()?
+options:
+  - Le pone título al gráfico que ya salió
+  - El título queda en otro gráfico, vacío
+  - Da un error
+answer: 1
+explain: show cierra el gráfico. Lo que viene después ya es para uno nuevo.
+```
+
 > [!TIP]
 > Ponle siempre título y nombre a los ejes, con sus unidades. Un gráfico sin unidades obliga a quien lo lee a adivinar si son pesos, miles o millones.
 
@@ -60,6 +71,17 @@ plt.ylabel("Millones de pesos")
 plt.legend()
 plt.grid(alpha=0.3)
 plt.show()
+```
+
+```pip
+idea: "Todo lo que dibujas antes de show va al mismo gráfico. La leyenda sale de los label: si a una línea le falta, no aparece ahí."
+question: Llamas dos veces a plt.plot y una vez a plt.show(). ¿Cuántos gráficos salen?
+options:
+  - Dos
+  - Uno, con dos líneas
+  - Uno, solo con la última línea
+answer: 1
+explain: Se separan solo si pones un show entre los dos.
 ```
 
 `plt.grid(alpha=0.3)` agrega una grilla suave, que ayuda a leer los valores.

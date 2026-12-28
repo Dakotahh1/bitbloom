@@ -1,0 +1,150 @@
+- question: ¿Qué es groupby?
+  also:
+    - agrupar los datos de una tabla
+    - sumar por categoría
+    - el total de cada local
+  lesson: groupby
+  answer: |
+    Sirve para responder «cuánto por cada…». Divide la tabla en grupos, hace una cuenta en cada uno y junta los resultados:
+
+    ```python
+    ventas.groupby("local")["total"].sum()
+    ```
+
+    Se lee así: por cada local, toma el total y súmalo.
+- question: ¿Qué diferencia hay entre size y count?
+  also:
+    - cuántas filas tiene cada grupo
+    - cuántas ventas tuvo cada local
+  lesson: groupby#las-cuentas-mas-usadas
+  answer: |
+    `size()` cuenta las filas de cada grupo. `count()` cuenta los datos que sí están en una columna:
+
+    ```python
+    ventas.groupby("local").size()
+    ventas.groupby("local")["precio"].count()
+    ```
+
+    Si a la columna no le falta nada, dan lo mismo.
+- question: ¿Qué hace agg?
+  also:
+    - varias cuentas a la vez por grupo
+    - la suma y el promedio de cada grupo
+    - ponerle nombre a las columnas del resumen
+  lesson: groupby#varias-cuentas-a-la-vez-agg
+  answer: |
+    Hace varias cuentas en un solo paso. Para elegir los nombres, cada una es `nombre=("columna", "cuenta")`:
+
+    ```python
+    ventas.groupby("local").agg(
+        ventas=("total", "count"),
+        monto=("total", "sum"),
+    )
+    ```
+
+    Queda una tabla con esas columnas y una fila por grupo.
+- question: ¿Cómo agrupo por dos columnas?
+  also:
+    - groupby con una lista
+    - un índice de dos niveles
+    - agrupar por local y por categoría
+  lesson: groupby#agrupar-por-dos-columnas
+  answer: |
+    Con una lista. Cada grupo es una combinación:
+
+    ```python
+    ventas.groupby(["local", "categoria"])["total"].sum().reset_index()
+    ```
+
+    `reset_index()` devuelve los grupos a columnas normales. Sin él quedan en el índice, y es más difícil filtrar.
+- question: ¿Por qué no encuentro la columna después de agrupar?
+  also:
+    - KeyError después de un groupby
+    - el grupo quedó como índice
+  lesson: groupby#agrupar-por-dos-columnas
+  answer: |
+    Porque el grupo pasa a ser el índice y deja de ser una columna. Para recuperarla, termina con `reset_index()`:
+
+    ```python
+    tabla = ventas.groupby("local")["total"].sum().reset_index()
+    print(tabla["local"])
+    ```
+- question: ¿Cómo ordeno el resultado de un groupby?
+  also:
+    - ver primero el grupo que más vendió
+    - saber cuál grupo es el mayor
+  lesson: groupby
+  answer: |
+    `groupby` deja los grupos en orden alfabético. Para ver primero el mayor, ordena lo que entrega:
+
+    ```python
+    por_local.sort_values(ascending=False)
+    ```
+
+    Si solo quieres saber cuál es, usa `por_local.idxmax()`.
+- question: ¿Cómo saco el mayor de cada grupo?
+  also:
+    - el más vendido de cada local
+    - la primera fila de cada grupo
+    - un ganador por categoría
+  lesson: groupby#agrupar-por-dos-columnas
+  answer: |
+    Ordena por el grupo y, dentro de cada uno, de mayor a menor. Así la primera fila de cada grupo es la que buscas, y las demás sobran.
+
+    `drop_duplicates`, con el grupo en `subset`, deja justo esa primera fila.
+- question: ¿Qué es una tabla dinámica?
+  also:
+    - para qué sirve pivot_table
+    - una tabla de doble entrada
+    - diferencia entre groupby y pivot_table
+  lesson: tablas-dinamicas
+  answer: |
+    Es un resumen con un grupo en las filas y otro en las columnas. En cada cruce va la cuenta:
+
+    ```python
+    pd.pivot_table(ventas, values="total", index="local",
+                   columns="categoria", aggfunc="sum", fill_value=0)
+    ```
+
+    `groupby` con dos columnas calcula lo mismo, pero pone los grupos uno debajo del otro.
+- question: ¿Por qué mi tabla dinámica no suma?
+  also:
+    - pivot_table entrega el promedio
+    - qué es aggfunc
+  lesson: tablas-dinamicas
+  answer: |
+    Porque si no dices qué cuenta quieres, `pivot_table` calcula el **promedio**. Pide la suma con `aggfunc="sum"`.
+
+    También puedes pedir `"count"`, `"min"` o `"max"`.
+- question: ¿Cómo le agrego los totales a una tabla dinámica?
+  also:
+    - para qué sirve margins
+    - una fila y una columna de totales
+    - salen NaN en la tabla dinámica
+  lesson: tablas-dinamicas
+  answer: |
+    Con `margins=True`. El nombre de esa fila y de esa columna se elige con `margins_name="Total"`.
+
+    Los `NaN` son combinaciones que no existen: con `fill_value=0` quedan en cero.
+- question: ¿Qué es una tabla de contingencia?
+  also:
+    - para qué sirve crosstab
+    - contar combinaciones de dos columnas
+  lesson: tablas-dinamicas#contar-combinaciones-crosstab
+  answer: |
+    Es una tabla que cuenta cuántas veces se da cada combinación de dos columnas:
+
+    ```python
+    pd.crosstab(ventas["local"], ventas["categoria"])
+    ```
+
+    Con `normalize="index"` cada fila suma 1, y así puedes comparar grupos de distinto tamaño.
+- question: ¿Qué hace normalize?
+  also:
+    - pasar un conteo a porcentaje
+    - normalizar por filas o por columnas
+  lesson: tablas-dinamicas#contar-combinaciones-crosstab
+  answer: |
+    Cambia las cantidades por proporciones. En `value_counts(normalize=True)` todo suma 1. En `crosstab`, `"index"` hace que cada **fila** sume 1, y `"columns"`, que lo haga cada **columna**.
+
+    Multiplica por 100 si lo quieres en porcentaje.

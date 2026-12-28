@@ -97,3 +97,22 @@ print(por_local.sort_values(ascending=False))
 
 <!-- explicacion -->
 `groupby("local")["total"].sum()` entrega una Series con un total por local, ordenada por nombre. Como es una Series, se ordena con `sort_values` sin indicar columna.
+
+<!-- pasos -->
+1. Crea la columna del total de cada venta.
+2. Agrupa por local y suma esa columna.
+3. Ordena el resultado de mayor a menor.
+
+<!-- ojo -->
+Se ordena por lo vendido, y no por el nombre del local.
+
+<!-- pregunta -->
+```quiz
+question: Un local tuvo 5 ventas y otro, 3. ¿Cuál vendió más?
+options:
+  - El de 5
+  - El de 3
+  - Con eso no se puede saber
+answer: 2
+explain: Importa cuánto suman en pesos, y no cuántas ventas hubo.
+```

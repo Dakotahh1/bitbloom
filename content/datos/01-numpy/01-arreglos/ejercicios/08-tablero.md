@@ -92,3 +92,24 @@ else:
 
 <!-- explicacion -->
 Un corte con paso funciona en cada dimensión por separado: `tablero[::2, 1::2]` son las filas 0, 2, 4... cruzadas con las columnas 1, 3, 5... Asignarle un 1 marca todas esas casillas de una vez. Las filas impares son el caso inverso, con las columnas pares.
+
+<!-- pasos -->
+1. Parte con un tablero de ceros, de n por n.
+2. En las filas 1, 3, 5 y así, las negras son la segunda casilla, la cuarta y las que siguen.
+3. En las otras filas, las negras parten en la primera casilla.
+4. Pon un 1 en cada grupo, con cortes que avancen de dos en dos en filas y en columnas.
+5. Para el color, mira qué número tiene la casilla pedida.
+
+<!-- ojo -->
+La fila y la columna de la casilla se cuentan desde 1.
+
+<!-- pregunta -->
+```quiz
+question: ¿De qué color es la casilla (2, 2)?
+options:
+  - Blanca
+  - Negra
+  - Depende del tamaño
+answer: 0
+explain: La (1, 1) es blanca, la (1, 2) es negra y la (2, 2) vuelve a ser blanca.
+```

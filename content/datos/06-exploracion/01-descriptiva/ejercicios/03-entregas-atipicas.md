@@ -131,3 +131,24 @@ if len(atipicos) > 0:
 
 <!-- explicacion -->
 El pedido de 75 minutos queda muy por encima del límite superior. Antes de sacarlo de un análisis habría que averiguar qué pasó: puede ser un error al registrarlo o una entrega que de verdad se atrasó.
+
+<!-- pasos -->
+1. Calcula el primer y el tercer cuartil de los minutos, y la distancia entre ellos.
+2. Los límites están a una vez y media esa distancia: uno bajo el primer cuartil y otro sobre el tercero.
+3. Muestra los cuartiles y los límites.
+4. Filtra los pedidos que quedan fuera y muestra cuántos son.
+5. Si hay alguno, muestra sus filas.
+
+<!-- ojo -->
+Un pedido también puede ser atípico por demorar muy poco.
+
+<!-- pregunta -->
+```quiz
+question: Los cuartiles son 10 y 20. ¿Cuál es el límite de arriba?
+options:
+  - "25"
+  - "30"
+  - "35"
+answer: 2
+explain: La distancia es 10, y una vez y media son 15.
+```

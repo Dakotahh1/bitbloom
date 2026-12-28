@@ -80,3 +80,24 @@ else:
 
 <!-- explicacion -->
 Lo acumulado nunca baja, así que los días bajo la meta son todos los primeros. Si son 5, la meta se cumplió el día 6. Si todos los días quedaron bajo la meta, no se alcanzó.
+
+<!-- pasos -->
+1. Muestra la suma de todos los kilómetros.
+2. Calcula lo acumulado día a día, y muéstralo con un decimal.
+3. Cuenta cuántos días terminaron con menos que la meta.
+4. Si son todos, no la alcanzó: le faltó la meta menos lo último acumulado.
+5. Si no, la alcanzó en el día siguiente a esos.
+
+<!-- ojo -->
+Un día puede tener 0 kilómetros, y también cuenta como día.
+
+<!-- pregunta -->
+```quiz
+question: La meta es 10 y los kilómetros son 4, 6 y 3. ¿Qué día la alcanza?
+options:
+  - El 1
+  - El 2
+  - El 3
+answer: 1
+explain: Al terminar el día 2 lleva justo 10, y con eso ya llegó.
+```

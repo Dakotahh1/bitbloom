@@ -118,3 +118,23 @@ else:
 
 <!-- explicacion -->
 El filtro conserva las etiquetas originales de las filas, por eso la tabla del local `Norte` empieza en la fila 2. Revisar `len` antes de mostrar evita imprimir una tabla vacía, que pandas muestra como `Empty DataFrame`.
+
+<!-- pasos -->
+1. Compara la columna del local con el nombre que leíste: eso dice qué filas sirven.
+2. Quédate con esas filas en una tabla aparte.
+3. Si quedó sin filas, muestra el aviso.
+4. Si no, muestra las dos columnas y cuántas filas son.
+
+<!-- ojo -->
+Las filas conservan el número que tenían en el archivo.
+
+<!-- pregunta -->
+```quiz
+question: Llega la entrada «Sur», que no aparece en el archivo. ¿Qué se muestra?
+options:
+  - "Ventas: 0"
+  - Sin ventas en Sur
+  - "Una tabla vacía y Ventas: 0"
+answer: 1
+explain: "Sin ventas no hay tabla ni conteo: solo el aviso."
+```

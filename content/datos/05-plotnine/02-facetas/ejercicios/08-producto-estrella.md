@@ -112,3 +112,24 @@ p.show()
 
 <!-- explicacion -->
 Primero se suma, porque algunos productos aparecen dos veces en la misma región, como Café en el Norte. Ordenar de mayor a menor deja primera, en cada región, la fila con más unidades, y `drop_duplicates` conserva justamente la primera aparición de cada región.
+
+<!-- pasos -->
+1. Agrupa por región y por producto, suma las unidades y devuelve los grupos a columnas.
+2. Ordena de más a menos unidades y quédate con la primera fila de cada región.
+3. Muestra esas filas, con las regiones en orden alfabético.
+4. Dibuja las barras con la tabla completa y da vuelta los ejes.
+5. Suma los paneles por región, el tema y el título.
+
+<!-- ojo -->
+El gráfico lleva todos los productos, y no solo los más vendidos.
+
+<!-- pregunta -->
+```quiz
+question: En una región se venden 30 tés, 25 cafés y después 20 cafés más. ¿Cuál es el producto más vendido?
+options:
+  - El té
+  - El café
+  - Empatan
+answer: 1
+explain: El café suma 45 entre sus dos ventas.
+```

@@ -97,3 +97,23 @@ print("Mejor estudiante:", por_estudiante.argmax() + 1)
 
 <!-- explicacion -->
 La tabla tiene una fila por estudiante y una columna por evaluación. Con `axis=0` desaparecen las filas y queda un promedio por evaluación; con `axis=1` desaparecen las columnas y queda uno por estudiante. `argmax` cuenta desde 0, por eso se le suma 1.
+
+<!-- pasos -->
+1. La tabla tiene una fila por estudiante y una columna por evaluación.
+2. Para el promedio de cada evaluación, resume hacia abajo, por columna.
+3. Para el de cada estudiante, resume hacia el lado, por fila.
+4. Busca la posición del mayor promedio por estudiante, y súmale uno.
+
+<!-- ojo -->
+El mejor se elige con los promedios completos. El redondeo es solo para mostrarlos.
+
+<!-- pregunta -->
+```quiz
+question: Hay 30 estudiantes. ¿Cuántos números muestra «Por evaluación»?
+options:
+  - "30"
+  - "4"
+  - "120"
+answer: 1
+explain: Es un promedio por cada una de las 4 evaluaciones.
+```

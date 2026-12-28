@@ -113,3 +113,23 @@ print("Talla típica:", tallas[round(promedio) - 1])
 
 <!-- explicacion -->
 Como las tallas tienen orden, convertirlas en 1, 2, 3 y 4 conserva ese orden y permite hacer cuentas. Con categorías sin orden, como colores, ese truco inventaría un orden que no existe; para ellas están las columnas indicadoras.
+
+<!-- pasos -->
+1. Anota qué número le toca a cada talla y crea la columna.
+2. Muestra la tabla.
+3. Saca el promedio y muéstralo con dos decimales.
+4. Redondéalo y busca qué talla tiene ese número.
+
+<!-- ojo -->
+Los números de las tallas parten en 1, y las posiciones de una lista, en 0.
+
+<!-- pregunta -->
+```quiz
+question: El promedio es 2.6. ¿Cuál es la talla típica?
+options:
+  - M
+  - L
+  - XL
+answer: 1
+explain: Redondeado es 3, y el 3 es la L.
+```

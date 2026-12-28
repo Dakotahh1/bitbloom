@@ -47,6 +47,17 @@ print(curso.loc[[2101, 2104], ["nombre", "carrera"]])
 print(curso.loc[2102:2104, "nombre"])
 ```
 
+```pip
+idea: loc busca nombres, e iloc cuenta lugares. Si el índice son números, como un rol, confundirlos es muy fácil.
+question: El índice son los roles, desde 2101. ¿Qué pasa con curso.loc[0]?
+options:
+  - Entrega la primera fila
+  - Falla con un KeyError
+  - Entrega una fila vacía
+answer: 1
+explain: Busca una fila que se llame 0, y no hay. La primera es curso.iloc[0].
+```
+
 > [!IMPORTANT]
 > Un corte con `loc` **incluye** el final: `curso.loc[2102:2104]` trae tres filas. Con `iloc`, como en Python, el final no se incluye.
 
@@ -59,6 +70,17 @@ import pandas as pd
 
 curso = pd.read_csv("curso.csv", index_col="rol")
 print(curso.loc[curso["asistencia"] < 0.8, ["nombre", "asistencia"]])
+```
+
+```pip
+idea: Siempre van primero las filas, y después de la coma, las columnas. En el lugar de las filas puede ir una condición.
+question: Quieres los nombres de quienes tienen más de 6.0 en nota1. ¿Qué va después de la coma?
+options:
+  - La condición
+  - '"nombre"'
+  - '"nota1"'
+answer: 1
+explain: La condición elige las filas, y va antes. Después va lo que quieres ver.
 ```
 
 ## Cambiar valores de algunas filas

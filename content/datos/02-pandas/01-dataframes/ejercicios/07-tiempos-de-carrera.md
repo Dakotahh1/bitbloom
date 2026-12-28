@@ -117,3 +117,23 @@ print("Categorías:", tiempos["categoria"].nunique())
 
 <!-- explicacion -->
 Mezclar categorías en un mismo `describe` da un promedio poco útil, porque un 5K y un 21K no se comparan; aun así, el resumen muestra de un vistazo el rango de tiempos. Con `normalize=True`, `value_counts` entrega la proporción de cada categoría en vez de la cuenta.
+
+<!-- pasos -->
+1. Pide el resumen completo de la columna de los minutos, y redondéalo.
+2. Cuenta las categorías como proporción, y no como cantidad.
+3. Pásalas a porcentaje multiplicando por 100, y redondea.
+4. Cuenta cuántas categorías distintas hay.
+
+<!-- ojo -->
+El redondeo de los porcentajes va después de multiplicar por 100.
+
+<!-- pregunta -->
+```quiz
+question: En el resumen, ¿qué dice el valor que está junto a 50%?
+options:
+  - El promedio de los tiempos
+  - Que la mitad corrió en ese tiempo o en menos
+  - Que la mitad terminó la carrera
+answer: 1
+explain: Es la mediana. El promedio está en la fila que dice mean.
+```

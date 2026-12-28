@@ -109,3 +109,23 @@ print(socios.loc[tramo[0]:tramo[1], ["nombre", "meses"]])
 
 <!-- explicacion -->
 Con el código como índice, `loc` busca directo por la etiqueta que escribe el usuario. A diferencia de los cortes por posición, un corte con `loc` incluye la etiqueta final.
+
+<!-- pasos -->
+1. La plantilla deja el código como índice, así que con él encuentras la fila.
+2. Pide tres datos de la fila del primer código: el nombre, el plan y los meses.
+3. Corta la segunda línea para tener los dos códigos.
+4. Pide las filas desde uno hasta el otro, por etiqueta, con solo dos columnas.
+
+<!-- ojo -->
+El código sigue a la vista en la tabla, porque es el índice.
+
+<!-- pregunta -->
+```quiz
+question: La primera línea es «S104». ¿Qué se muestra en la tercera línea?
+options:
+  - "Plan: mensual"
+  - "Antigüedad: 1 meses"
+  - S104
+answer: 1
+explain: Primero va el nombre, después el plan y al final la antigüedad.
+```

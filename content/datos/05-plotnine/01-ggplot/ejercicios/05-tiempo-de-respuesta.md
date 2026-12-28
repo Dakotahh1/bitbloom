@@ -119,3 +119,23 @@ p.show()
 
 <!-- explicacion -->
 En `geom_histogram`, `fill` pinta el interior de las barras y `color` su borde. El histograma muestra lo mismo que la diferencia entre promedio y mediana: la mayoría responde rápido y unos pocos tickets largos forman una cola hacia la derecha.
+
+<!-- pasos -->
+1. Toma la columna de los segundos y saca el promedio y la mediana, con un decimal.
+2. Compara con 60 y cuenta cuántos lo pasan.
+3. Para el histograma basta con una columna, en el eje x.
+4. Fija en la geometría la cantidad de intervalos, el relleno y el borde.
+5. Agrega el título y los nombres de los ejes, y muéstralo.
+
+<!-- ojo -->
+El relleno y el borde son dos propiedades distintas.
+
+<!-- pregunta -->
+```quiz
+question: Un ticket demoró 60 segundos justos. ¿Entra en la cuenta de «más de 60»?
+options:
+  - Sí
+  - "No"
+answer: 1
+explain: "«Más de 60» parte después del 60."
+```

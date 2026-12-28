@@ -106,3 +106,24 @@ print(f"Menos relacionada: {menos} ({con_precio[menos]})")
 
 <!-- explicacion -->
 Una correlación de -0.8 es más fuerte que una de 0.5, aunque sea menor como número. Por eso la comparación se hace con los valores absolutos, y después se muestra la correlación original, con su signo.
+
+<!-- pasos -->
+1. Calcula la matriz de correlación y toma la columna del precio, sin el precio mismo.
+2. Redondéala y muéstrala.
+3. Quita los signos para medir la fuerza.
+4. Busca la etiqueta de la mayor y la de la menor.
+5. Muestra cada una con su correlación.
+
+<!-- ojo -->
+En las dos últimas líneas, la correlación va con su signo.
+
+<!-- pregunta -->
+```quiz
+question: Las correlaciones con el precio son 0.9, -0.2 y -0.6. ¿Cuál es la menos relacionada?
+options:
+  - La de -0.2
+  - La de -0.6
+  - La de 0.9
+answer: 0
+explain: Es la que está más cerca de cero.
+```

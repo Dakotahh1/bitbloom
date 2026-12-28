@@ -95,3 +95,24 @@ print(f"Par más fuerte: {a} y {b} ({r:.2f})")
 
 <!-- explicacion -->
 El par más fuerte son los helados y las insolaciones, más relacionados entre sí que cada uno con la temperatura. Aun así, nadie diría que un helado produce una insolación: las dos cosas suben con el calor. Es la variable de confusión de la lección, y la razón para no leer una correlación alta como una causa.
+
+<!-- pasos -->
+1. Toma los nombres de las columnas en una lista.
+2. Recorre cada pareja una sola vez: la primera con todas las que vienen después de ella, y así.
+3. Calcula la correlación de cada pareja.
+4. Si es más fuerte que la mejor hasta ahora, sin mirar el signo, guárdala.
+5. Muestra los dos nombres y la correlación.
+
+<!-- ojo -->
+Se compara sin el signo, pero se muestra con él.
+
+<!-- pregunta -->
+```quiz
+question: Con 4 columnas, ¿cuántas parejas distintas hay?
+options:
+  - "4"
+  - "6"
+  - "12"
+answer: 1
+explain: La primera con 3, la segunda con 2 y la tercera con 1.
+```

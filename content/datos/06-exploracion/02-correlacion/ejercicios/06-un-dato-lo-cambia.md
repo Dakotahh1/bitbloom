@@ -92,3 +92,23 @@ print(f"Pearson sin la semana 8: {sin_extremo['publicidad'].corr(sin_extremo['ve
 
 <!-- explicacion -->
 La semana 8 está muy a la derecha de las demás y no sigue la misma recta, y Pearson, que mide qué tan cerca están los puntos de una recta, baja mucho por ella. Spearman solo mira el orden: la semana 8 tiene la mayor publicidad y también las mayores ventas, así que casi no le afecta.
+
+<!-- pasos -->
+1. Calcula las dos correlaciones entre publicidad y ventas, y muéstralas.
+2. Busca en qué fila está la mayor publicidad.
+3. Quita esa fila y guarda la tabla que queda.
+4. Calcula de nuevo la de Pearson, con esa tabla.
+
+<!-- ojo -->
+Se quita la semana con más publicidad, y no la de más ventas.
+
+<!-- pregunta -->
+```quiz
+question: Sin esa semana, Pearson pasa de 0.72 a 0.98. ¿Qué significa?
+options:
+  - Que esa semana estaba mal anotada
+  - Que las otras semanas casi forman una recta
+  - Que la publicidad no sirve
+answer: 1
+explain: Un solo punto lejano bajaba la correlación de todos.
+```

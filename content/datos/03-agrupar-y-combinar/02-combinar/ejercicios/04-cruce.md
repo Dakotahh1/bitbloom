@@ -95,3 +95,23 @@ print("Solo asistencia:", list(cruce.loc[cruce["_merge"] == "right_only", "rol"]
 
 <!-- explicacion -->
 `outer` es el único `how` que no pierde a nadie, e `indicator=True` dice de dónde salió cada fila. Así revisas en un paso si dos fuentes de datos están completas antes de analizarlas juntas.
+
+<!-- pasos -->
+1. Une las dos listas por rol, conservando a todos, tengan pareja o no.
+2. Pide que la unión anote de dónde vino cada fila.
+3. Cuenta las que vienen de las dos.
+4. Muestra los roles de las que vienen solo de la primera, y después los de las que vienen solo de la segunda.
+
+<!-- ojo -->
+Las dos últimas líneas muestran roles, y no notas ni asistencias.
+
+<!-- pregunta -->
+```quiz
+question: El rol 2110 está en asistencia.csv y no en notas.csv. ¿En qué línea aparece?
+options:
+  - En las dos
+  - Solo nota
+  - Solo asistencia
+answer: 2
+explain: Tiene asistencia, y le falta la nota.
+```

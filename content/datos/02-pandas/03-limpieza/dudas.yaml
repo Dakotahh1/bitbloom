@@ -1,0 +1,188 @@
+- question: ¿Cómo elimino una columna?
+  also:
+    - borrar una columna
+    - sacar una columna de la tabla
+    - drop(columns=...)
+  lesson: texto-y-duplicados#ordenar-la-tabla
+  answer: |
+    Con `drop`, y guardando el resultado:
+
+    ```python
+    inscritos = inscritos.drop(columns=["rut"])
+    ```
+
+    `drop` devuelve una tabla nueva. Si no la guardas, la original sigue con todas sus columnas.
+- question: ¿Cómo sé cuántos datos faltan?
+  also:
+    - contar los datos que faltan en cada columna
+    - para qué sirve isna
+    - celdas vacías en una tabla
+  lesson: faltantes-y-tipos#encontrar-lo-que-falta
+  answer: |
+    `isna()` dice dónde falta un dato. Al sumarlo, queda cuántos faltan en cada columna:
+
+    ```python
+    print(encuesta.isna().sum())
+    ```
+
+    `count()` hace lo contrario: cuenta los que sí están.
+- question: ¿Qué significa NaN en una tabla?
+  also:
+    - aparece NaN en mi columna
+    - una celda vacía en el CSV
+    - por qué mis enteros quedaron con decimales
+  lesson: faltantes-y-tipos#encontrar-lo-que-falta
+  answer: |
+    Es la marca de un dato que falta. Aparece donde el archivo tiene una celda vacía, y también donde no se pudo convertir algo a número.
+
+    Los métodos de pandas, como `mean` y `sum`, lo saltan. Una columna de enteros a la que le falta un dato pasa a tener decimales, porque un entero no puede ser `NaN`.
+- question: ¿Por qué mi columna de números quedó como texto?
+  also:
+    - la columna aparece como str
+    - no puedo sacar el promedio de una columna
+    - un texto escondido en una columna de números
+  lesson: faltantes-y-tipos#encontrar-lo-que-falta
+  answer: |
+    Porque basta un texto, como `sin dato`, para que pandas lea toda la columna como texto.
+
+    Conviértela con `pd.to_numeric`, o avisa al leer qué textos significan que el dato falta:
+
+    ```python
+    pd.read_csv("encuesta.csv", na_values=["sin dato"])
+    ```
+- question: ¿Qué hace to_numeric?
+  also:
+    - convertir una columna a número
+    - cambiar una columna a número
+    - convertir una columna a números
+    - para qué sirve errors="coerce"
+    - Unable to parse string
+  lesson: faltantes-y-tipos#convertir-a-numero
+  answer: |
+    Convierte una columna a números. Con `errors="coerce"`, lo que no se puede convertir queda como `NaN`:
+
+    ```python
+    ingreso = pd.to_numeric(encuesta["ingreso"], errors="coerce")
+    ```
+
+    Sin eso, el primer texto raro detiene el programa con `Unable to parse string`.
+- question: ¿Qué hago con los datos que faltan?
+  also:
+    - diferencia entre dropna y fillna
+    - borrar las filas con NaN
+    - rellenar los datos vacíos
+  lesson: faltantes-y-tipos#que-hacer-con-los-faltantes
+  answer: |
+    Hay dos caminos: `dropna` **borra** las filas que tienen algo sin dato, y `fillna` **rellena** con el valor que le des.
+
+    ```python
+    completas = encuesta.dropna(subset=["edad"])
+    edad = encuesta["edad"].fillna(encuesta["edad"].median())
+    ```
+
+    Borrar es más simple, pero pierdes datos. Si son muchos, mira primero de quiénes son.
+- question: ¿Por qué se rellena con la mediana?
+  also:
+    - rellenar con el promedio o con la mediana
+    - por qué no rellenar con cero
+  lesson: faltantes-y-tipos#que-hacer-con-los-faltantes
+  answer: |
+    Porque un valor extremo casi no la mueve. Si la mayoría gana cerca de 800 mil y una persona gana 20 millones, el promedio se dispara, y la mediana sigue cerca de los demás.
+
+    Con un cero sería peor: contaría como un ingreso real y bajaría el promedio.
+- question: ¿Qué hace astype?
+  also:
+    - cambiar el tipo de una columna
+    - pasar una columna a enteros
+    - Cannot convert non-finite values to integer
+  lesson: faltantes-y-tipos#convertir-a-numero
+  answer: |
+    Cambia el tipo de toda la columna: `df["nota"].astype(int)` o `df["id"].astype(str)`.
+
+    Para pasar a entero no puede faltar ningún dato: rellena o borra antes. Si hay textos raros, usa `pd.to_numeric`.
+- question: ¿Cómo trabajo con fechas?
+  also:
+    - convertir un texto a fecha
+    - pasar una columna a fecha
+    - pd.to_datetime
+    - sacar el mes de una fecha
+    - para qué sirve .dt
+    - cuántos días hay entre dos fechas
+  lesson: faltantes-y-tipos#fechas
+  answer: |
+    Convierte la columna, porque las fechas llegan como texto:
+
+    ```python
+    fechas = pd.to_datetime(df["fecha"])
+    print(fechas.dt.month)
+    print(fechas.max() - fechas.min())
+    ```
+
+    `.dt` entrega las partes: `year`, `month`, `day` y `dayofweek`, donde 0 es lunes. Al restar dos fechas sale un plazo en días.
+- question: ¿Qué significa .str?
+  also:
+    - usar métodos de texto en una columna
+    - pasar una columna a minúsculas
+    - Can only use .str accessor with string values
+  lesson: texto-y-duplicados#los-metodos-de-texto-str
+  answer: |
+    Aplica un método de texto a cada dato de la columna:
+
+    ```python
+    df["correo"] = df["correo"].str.strip().str.lower()
+    ```
+
+    Hay que repetir `.str` antes de cada método. Si la columna es de números, falla con `Can only use .str accessor with string values`.
+- question: ¿Cómo quito los espacios de un texto?
+  also:
+    - para qué sirve strip
+    - el mismo nombre aparece dos veces al contar
+    - un espacio al final
+  lesson: texto-y-duplicados#los-metodos-de-texto-str
+  answer: |
+    `str.strip()` quita los del principio y los del final. Los de adentro se cambian con `str.replace(" ", "")`.
+
+    Un espacio al final no se ve, pero para pandas son dos valores distintos. Por eso el mismo nombre sale separado al contar.
+- question: ¿Cómo busco una palabra dentro de una columna?
+  also:
+    - para qué sirve str.contains
+    - filtrar los que contienen un texto
+  lesson: texto-y-duplicados#los-metodos-de-texto-str
+  answer: |
+    Con `str.contains`, que sirve como condición para filtrar:
+
+    ```python
+    df[df["comuna"].str.contains("viña", case=False)]
+    ```
+
+    `case=False` no distingue mayúsculas. La barra `|` significa «o»: `"valpo|valparaíso"` busca cualquiera de las dos.
+- question: ¿Cómo elimino las filas repetidas?
+  also:
+    - para qué sirve drop_duplicates
+    - contar los duplicados
+    - qué son subset y keep
+  lesson: texto-y-duplicados#duplicados
+  answer: |
+    `duplicated()` marca las filas que repiten una anterior, y `drop_duplicates()` las quita:
+
+    ```python
+    df.duplicated(subset=["rut"]).sum()
+    df = df.drop_duplicates(subset=["rut"], keep="last")
+    ```
+
+    `subset` dice qué columnas se comparan. Sin él, solo cuentan las filas idénticas. `keep` elige cuál se queda: la primera o la última.
+- question: ¿Cómo cambio el nombre de una columna?
+  also:
+    - para qué sirve rename
+    - borrar una columna
+    - para qué sirve drop
+  lesson: texto-y-duplicados#ordenar-la-tabla
+  answer: |
+    Con `rename`, que recibe el nombre viejo y el nuevo. Para quitar una columna está `drop`:
+
+    ```python
+    df = df.rename(columns={"taller": "actividad"})
+    df = df.drop(columns=["rut"])
+    ```
+
+    Los dos entregan una tabla nueva, así que guarda el resultado.

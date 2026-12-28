@@ -115,3 +115,24 @@ p.show()
 
 <!-- explicacion -->
 En `facet_grid("turno ~ sede")`, lo que va antes de `~` define las filas y lo que va después las columnas, igual que en la tabla de `crosstab`. Así el gráfico y la tabla se leen en el mismo orden.
+
+<!-- pasos -->
+1. Cuenta las combinaciones de turno y sede, con los turnos en las filas.
+2. Agrupa por turno y saca el promedio de la satisfacción, con un decimal.
+3. Dibuja los puntos: la espera en el eje x y la satisfacción en el eje y.
+4. Arma la rejilla de paneles: primero lo que va en las filas y después lo que va en las columnas.
+5. Agrega el título y los nombres de los ejes, y muéstralo.
+
+<!-- ojo -->
+El promedio es por turno, y no por cada combinación.
+
+<!-- pregunta -->
+```quiz
+question: ¿Cuántos paneles tiene la rejilla?
+options:
+  - "2"
+  - "4"
+  - "10"
+answer: 1
+explain: Dos turnos por dos sedes.
+```
