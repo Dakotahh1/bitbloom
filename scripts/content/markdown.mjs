@@ -72,7 +72,7 @@ function slug(text) {
     .toLowerCase()
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '')
-    .replace(/<[^>]+>/g, '')
+    .replace(/<[^>]+>|&(?:[a-z]+|#\d+);/g, '')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 }

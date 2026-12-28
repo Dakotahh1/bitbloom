@@ -37,7 +37,9 @@ export function quizBlock(md, file) {
  */
 export function pickCase(statement, tests, chosen) {
   if (chosen !== undefined) return chosen - 1;
-  const shown = [...statement.matchAll(/```(?:output|text|console)?\n([\s\S]*?)```/g)].map((m) => normalize(m[1]));
+  const shown = [...statement.matchAll(/^```(\w*).*\n([\s\S]*?)^```/gm)]
+    .filter((m) => ['', 'output', 'text', 'console'].includes(m[1]))
+    .map((m) => normalize(m[2]));
   return tests.findIndex((t) => {
     const out = normalize(t.expected ?? '');
     return (

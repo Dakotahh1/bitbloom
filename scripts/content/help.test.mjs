@@ -37,6 +37,15 @@ describe('exercise help', () => {
     expect(pickCase('Nada', [{ input: '', expected: 'x\n'.repeat(20) }])).toBe(-1);
   });
 
+  it('finds the example of the statement after a block of code', () => {
+    const md = 'Escribe la función:\n\n```c\nint doble(int x);\n```\n\nCon la entrada `2`:\n\n```output\n4\n```\n';
+    const list = [
+      { input: '2', expected: '4\n' },
+      { input: '5', expected: '10\n' },
+    ];
+    expect(pickCase(md, list)).toBe(1);
+  });
+
   it('rejects code in the steps and a missing case', () => {
     const help = { steps: ['Escribe printf("%d", n);', 'Listo.'], watch: 'Algo.' };
     const problems = exerciseProblems({ help, tests }).join('\n');
