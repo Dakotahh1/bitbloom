@@ -113,6 +113,8 @@ Un ejercicio puede levantar una regla con `allow` cuando su enunciado pide justo
 - revisa que ninguna solución de referencia use algo que el curso todavía no enseña;
 - la corre contra cada caso de prueba y compara la salida con el mismo código que usa la app
   (`src/lib/runtimes/judge-core.js`);
+- exige que use a lo más la mitad del tiempo permitido. Si se pasa, la repite junto a un programa de tiempo
+  conocido, para que un equipo más lento u ocupado no dé fallas falsas;
 - revisa los archivos que el programa debe crear;
 - comprueba que los ejemplos de salida del enunciado coincidan con algún caso;
 - revisa que el código de los juegos compile sin advertencias, que cada nivel tenga rondas suficientes y que

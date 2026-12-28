@@ -127,6 +127,31 @@ async function runOne(lang, code, test) {
   return runPython(code, test.input, test.files);
 }
 
+/** A fixed program and the milliseconds it takes on the computer where the time limits were chosen. */
+const PACE_MS = 100;
+const PACE = `import time
+start = time.perf_counter()
+x, xs, seen = 12345, [], {}
+for i in range(150000):
+    x = (x * 1103515245 + 12345) & 0x7FFFFFFF
+    xs.append(x)
+    seen[x % 5003] = seen.get(x % 5003, 0) + 1
+xs.sort()
+print((time.perf_counter() - start) * 1000)`;
+
+/**
+ * The time of a program that takes more than `most`, or 0 if it does not. This computer may be
+ * slower than that one, or busy with the other processes, so what goes over is run again next to
+ * the fixed program, and its best time counts.
+ */
+async function timeOver(ms, most, run) {
+  for (let i = 0; i < 3 && ms > most; i++) {
+    const pace = Math.max(1, Number(runPython(PACE, '').stdout) / PACE_MS);
+    ms = Math.min(ms, (await run()).ms / pace);
+  }
+  return ms > most ? Math.round(ms) : 0;
+}
+
 function fillFile(file, outputs, fileOutputs) {
   const src = readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
   const { meta, body } = splitFrontmatter(src, file);
@@ -198,9 +223,10 @@ for (const lang of WORLDS) {
         failures++;
         console.error(`  FALLA  ${where} test ${test.name}: la solución muestra ${r.charts} gráficos y el test pide ${test.figures ?? 0}`);
       }
-      if (r.ms !== undefined && r.ms > ex.timeoutMs / 2) {
+      const over = await timeOver(r.ms ?? 0, ex.timeoutMs / 2, () => runOne(lang, ex.solution, test));
+      if (over) {
         failures++;
-        console.error(`  FALLA  ${where} test ${test.name}: la solución tarda ${Math.round(r.ms)} ms; el límite es ${ex.timeoutMs} ms`);
+        console.error(`  FALLA  ${where} test ${test.name}: la solución tarda ${over} ms; el límite es ${ex.timeoutMs} ms`);
       }
       // Expected files listed without content (`name: null`) are written by --fill, like `out`.
       for (const [name, want] of Object.entries(test.expectedFiles ?? {})) {
@@ -396,7 +422,10 @@ for (const lang of WORLDS) {
       if (flags.includes('error')) {
         if (!r.failed) fail(where, 'debía terminar con error y terminó bien');
       } else if (r.failed) fail(where, `el ejemplo terminó con error\n${cut(r.error)}`);
-      else if (r.ms > 4000) fail(where, `el ejemplo tarda ${Math.round(r.ms)} ms`);
+      else {
+        const over = await timeOver(r.ms ?? 0, 4000, () => runSnippet(code, files));
+        if (over) fail(where, `el ejemplo tarda ${over} ms`);
+      }
       if (shown !== undefined && !r.failed && normalize(r.stdout) !== normalize(shown))
         fail(where, `la salida mostrada no coincide\n    mostrada: ${JSON.stringify(shown)}\n    salida:   ${JSON.stringify(r.stdout)}`);
     }
