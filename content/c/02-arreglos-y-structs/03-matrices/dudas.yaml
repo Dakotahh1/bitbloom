@@ -1,3 +1,11 @@
+- question: ¿Qué es una matriz?
+  also:
+    - arreglo de dos dimensiones
+    - declarar una matriz
+    - para qué sirve una matriz
+  lesson: matrices
+  answer: |
+    Una tabla de casillas del mismo tipo, con filas y columnas. `int m[3][4];` tiene 3 filas y 4 columnas, y `m[0][2]` es la casilla de la primera fila y la tercera columna.
 - question: ¿Qué índice va primero, la fila o la columna?
   also:
     - m[i][j] qué es cada uno
@@ -47,6 +55,7 @@
     - diagonal principal y secundaria
     - i == j
     - fórmula de la diagonal secundaria
+    - sumar la diagonal
   lesson: matrices#recorridos-tipicos
   answer: |
     En una matriz de `n` por `n`, la principal son las casillas `m[i][i]` y la secundaria `m[i][n - 1 - i]`. Basta con un solo ciclo, porque en cada fila hay una de cada una.

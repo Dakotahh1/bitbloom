@@ -1,3 +1,17 @@
+- question: ¿Cómo muestro algo en la pantalla?
+  also:
+    - qué hace printf
+    - imprimir un texto
+    - mostrar un mensaje
+  lesson: tu-primer-programa
+  answer: |
+    Con `printf`, y el texto entre comillas dobles:
+
+    ```c
+    printf("Hola\n");
+    ```
+
+    El `\n` del final salta a la línea siguiente. La instrucción termina con punto y coma.
 - question: ¿Por qué todo me sale en una sola línea?
   also:
     - los printf salen pegados

@@ -96,3 +96,4 @@ explain: "\\n es un salto de línea, así que B aparece en la línea siguiente."
 ```pip
 idea: "Si aparecen varios errores, arregla primero el de más arriba y vuelve a ejecutar: muchas veces los demás eran consecuencia de ese."
 ```
+

@@ -1,3 +1,19 @@
+- question: ¿Cómo funciona un if?
+  also:
+    - para qué sirve if y else
+    - hacer algo solo si se cumple una condición
+    - elegir entre dos caminos
+  lesson: if-y-else
+  answer: |
+    Revisa una condición. Si se cumple, ejecuta lo que está entre llaves. Si no, sigue de largo o entra al `else`:
+
+    ```c
+    if (nota >= 4.0) {
+        printf("Aprobado\n");
+    } else {
+        printf("Reprobado\n");
+    }
+    ```
 - question: ¿Cuál es la diferencia entre = y ==?
   also:
     - un solo igual dentro del if

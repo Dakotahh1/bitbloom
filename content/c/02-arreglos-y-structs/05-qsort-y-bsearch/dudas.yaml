@@ -1,3 +1,31 @@
+- question: ¿Cómo se usa qsort?
+  also:
+    - cómo funciona qsort
+    - los cuatro argumentos de qsort
+    - ordenar con la biblioteca
+  lesson: qsort#los-cuatro-argumentos
+  answer: |
+    Le entregas el arreglo, cuántos elementos tiene, cuánto ocupa cada uno y la función que los compara:
+
+    ```c
+    qsort(v, n, sizeof(int), comparar);
+    ```
+
+    La función va sin paréntesis: no la llamas tú, la llama `qsort`.
+- question: ¿Cómo se usa bsearch?
+  also:
+    - cómo funciona bsearch
+    - buscar con la biblioteca
+    - qué devuelve bsearch
+  lesson: bsearch#que-recibe-y-que-devuelve
+  answer: |
+    Es igual que `qsort`, pero primero recibe la dirección de lo que buscas. El arreglo tiene que estar ordenado con la misma función de comparación:
+
+    ```c
+    int *p = bsearch(&clave, v, n, sizeof(int), comparar);
+    ```
+
+    Devuelve un puntero al elemento, o `NULL` si no está.
 - question: ¿Qué devuelve la función de comparación?
   also:
     - negativo, cero o positivo

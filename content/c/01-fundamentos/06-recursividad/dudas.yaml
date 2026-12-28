@@ -1,3 +1,11 @@
+- question: ¿Qué es una función recursiva?
+  also:
+    - qué es la recursividad
+    - función que se llama a sí misma
+    - resolver un problema con uno más chico
+  lesson: pensar-recursivo
+  answer: |
+    Una función que se llama a sí misma para resolver una versión más chica del mismo problema. Necesita un caso base, que se responde directo, y un paso que se acerque a él en cada llamada.
 - question: ¿Qué es el caso base?
   also:
     - cuándo se detiene la recursividad

@@ -1,3 +1,27 @@
+- question: ¿Qué es un arreglo?
+  also:
+    - qué es un vector
+    - declarar un arreglo
+    - guardar varios números juntos
+  lesson: arreglos
+  answer: |
+    Una fila de casillas del mismo tipo bajo un solo nombre. `int notas[5];` guarda 5 enteros, y cada uno se usa con su posición: `notas[0]` es el primero y `notas[4]`, el último.
+- question: ¿Cómo recorro un arreglo?
+  also:
+    - pasar por todos los elementos
+    - mostrar un arreglo completo
+    - for con un arreglo
+  lesson: arreglos#recorrer-un-arreglo
+  answer: |
+    Con un `for` que pase por todas las posiciones, desde 0 hasta la última:
+
+    ```c
+    for (int i = 0; i < n; i++) {
+        printf("%d ", v[i]);
+    }
+    ```
+
+    La condición lleva `<` y no `<=`, porque la última posición es `n - 1`.
 - question: ¿Por qué los índices parten en 0?
   also:
     - cuál es la posición del último elemento
@@ -32,6 +56,7 @@
   also:
     - máximo y mínimo
     - valor más grande de una lista
+    - sacar el máximo
     - comparar todos los elementos
   lesson: arreglos-y-funciones
   answer: |

@@ -1,3 +1,43 @@
+- question: ¿Cómo guardo un texto?
+  also:
+    - qué es un string en C
+    - qué significa %s
+    - arreglo de char
+    - guardar una palabra en una variable
+  lesson: cadenas
+  answer: |
+    En un arreglo de `char` con lugar para todas las letras y una casilla más, la del `'\0'` que marca el final:
+
+    ```c
+    char nombre[20] = "Ana";
+    printf("%s\n", nombre);
+    ```
+
+    Se muestra con `%s`.
+- question: ¿Cómo recorro un texto letra por letra?
+  also:
+    - recorrer una cadena
+    - for con una palabra
+    - contar cuántas veces aparece una letra
+  lesson: cadenas#recorrer-una-cadena
+  answer: |
+    Avanza desde la posición 0 hasta encontrar el `'\0'`:
+
+    ```c
+    for (int i = 0; s[i] != '\0'; i++) {
+        printf("%c\n", s[i]);
+    }
+    ```
+
+    Dentro del ciclo, `s[i]` es la letra de esa vuelta.
+- question: ¿Cómo junto dos textos?
+  also:
+    - concatenar cadenas
+    - usar strcat
+    - unir nombre y apellido
+  lesson: string-y-ctype
+  answer: |
+    Con `strcat(destino, origen)`, que agrega el segundo al final del primero. En el destino tienen que caber los dos textos y su `'\0'`, porque la función no lo revisa.
 - question: ¿Qué es el carácter nulo \0?
   also:
     - barra cero al final del texto
@@ -18,7 +58,8 @@
   also:
     - scanf corta en el primer espacio
     - usar fgets
-    - leer una frase completa
+    - leer un nombre completo
+    - scanf lee solo la primera palabra
   lesson: cadenas#leer-texto
   answer: |
     Con `fgets`, que recibe el destino, el tamaño y de dónde leer:
@@ -82,8 +123,8 @@
 - question: ¿Qué diferencia hay entre strlen y sizeof?
   also:
     - largo de un texto
-    - cantidad de letras o tamaño del arreglo
-    - contar las letras de una palabra
+    - cuántas letras tiene una palabra
+    - tamaño del arreglo
   lesson: cadenas#el-largo-con-strlen
   answer: |
     `strlen` cuenta las letras que hay antes del `'\0'`. `sizeof` dice cuánto mide el arreglo completo. Con `char nombre[50] = "Ana";`, el primero da 3 y el segundo, 50.

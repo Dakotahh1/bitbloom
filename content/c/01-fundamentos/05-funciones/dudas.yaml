@@ -1,3 +1,19 @@
+- question: ¿Qué es una función?
+  also:
+    - para qué sirven las funciones
+    - crear una función
+    - cómo llamo a una función
+  lesson: tus-propias-funciones
+  answer: |
+    Un pedazo de programa con nombre, que recibe datos y puede devolver un resultado. La escribes una vez y la usas las veces que quieras:
+
+    ```c
+    int doble(int x) {
+        return 2 * x;
+    }
+    ```
+
+    Para usarla la llamas por su nombre: `int d = doble(4);` guarda un 8.
 - question: ¿Qué diferencia hay entre mostrar y devolver un valor?
   also:
     - printf o return

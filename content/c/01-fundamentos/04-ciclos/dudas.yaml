@@ -1,3 +1,27 @@
+- question: ¿Cómo funciona un for?
+  also:
+    - las tres partes del for
+    - qué significa i++ en el for
+    - repetir algo una cantidad de veces
+  lesson: for-y-do-while#el-ciclo-for
+  answer: |
+    Tiene tres partes: dónde parte, hasta cuándo sigue y cómo avanza. Este da 5 vueltas, con `i` desde 0 hasta 4:
+
+    ```c
+    for (int i = 0; i < 5; i++) {
+        printf("%d\n", i);
+    }
+    ```
+
+    La condición se revisa antes de cada vuelta, y el `i++` ocurre al final de cada una.
+- question: ¿Cómo funciona un while?
+  also:
+    - qué es un ciclo
+    - repetir mientras se cumpla una condición
+    - repetir sin saber cuántas veces
+  lesson: while
+  answer: |
+    Repite un bloque mientras su condición sea verdadera. La revisa antes de cada vuelta, así que si parte siendo falsa no entra nunca. Algo dentro del ciclo tiene que cambiar, para que alguna vez termine.
 - question: ¿Cuándo uso for y cuándo while?
   also:
     - qué ciclo elegir
@@ -43,6 +67,7 @@
     - contar o sumar en un ciclo
     - cantidad++ o total += precio
     - dónde pongo la suma en cero
+    - sacar el promedio de varios números
   lesson: while#contadores-y-acumuladores
   answer: |
     El contador suma de a uno para saber cuántas veces pasó algo. El acumulador junta valores, como el total de una compra. Los dos parten en cero antes del ciclo; si los pones dentro, se borran en cada vuelta.
@@ -58,6 +83,7 @@
   also:
     - validar la entrada
     - volver a preguntar si está mal
+    - que el número sea positivo
     - para qué sirve do-while
   lesson: for-y-do-while#do-while-al-menos-una-vez
   answer: |
@@ -73,6 +99,7 @@
     - un for dentro de otro for
     - filas y columnas
     - dibujar un rectángulo
+    - hacer una figura con asteriscos
   lesson: for-y-do-while#ciclos-anidados
   answer: |
     Por cada vuelta del de afuera, el de adentro da todas las suyas. En un dibujo, el de afuera recorre las filas y el de adentro las columnas; el salto de línea va al terminar el de adentro.

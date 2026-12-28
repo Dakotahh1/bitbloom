@@ -52,7 +52,7 @@
 - question: ¿Por qué mi función no cambia el struct?
   also:
     - modificar un struct dentro de una función
-    - pasar un struct por referencia
+    - pasar un struct a una función
     - el saldo queda igual después de llamar a la función
   lesson: struct#punteros-a-struct
   answer: |

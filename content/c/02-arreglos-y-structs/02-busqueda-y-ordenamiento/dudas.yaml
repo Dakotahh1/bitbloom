@@ -1,3 +1,27 @@
+- question: ¿Cómo busco un valor en un arreglo?
+  also:
+    - saber si un número está en la lista
+    - buscar un elemento
+    - cómo funciona la búsqueda lineal
+  lesson: buscar#busqueda-lineal
+  answer: |
+    Recorre el arreglo comparando cada elemento con el que buscas. Si lo encuentras, devuelve su posición. Si llegas al final sin encontrarlo, devuelve -1, que no es ninguna posición.
+- question: ¿Cómo funciona la búsqueda binaria?
+  also:
+    - partir el arreglo por la mitad
+    - para qué sirven izq, der y medio
+    - descartar la mitad en cada paso
+  lesson: buscar#busqueda-binaria
+  answer: |
+    Mira el elemento del medio. Si es el que buscas, terminó. Si es mayor, sigue solo con la mitad izquierda; si es menor, con la derecha. Cada paso descarta la mitad, pero el arreglo tiene que estar ordenado.
+- question: ¿Cómo ordeno un arreglo?
+  also:
+    - ordenar de menor a mayor
+    - poner los números en orden
+    - ordenar una lista
+  lesson: ordenar
+  answer: |
+    Con un método de ordenamiento: burbuja, selección o inserción. Los tres comparan elementos y los cambian de lugar hasta que todo queda en orden. Burbuja es el más fácil de seguir: compara vecinos y los intercambia si están al revés.
 - question: ¿Cuándo uso búsqueda lineal y cuándo binaria?
   also:
     - qué búsqueda elegir

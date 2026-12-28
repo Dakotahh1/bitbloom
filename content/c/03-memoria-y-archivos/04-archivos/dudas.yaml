@@ -1,3 +1,17 @@
+- question: ¿Cómo abro un archivo?
+  also:
+    - usar fopen
+    - leer un archivo de texto
+    - abrir un txt
+  lesson: leer-y-escribir#abrir-y-cerrar
+  answer: |
+    Con `fopen`, que recibe el nombre y el modo, y devuelve con qué seguir trabajando:
+
+    ```c
+    FILE *f = fopen("datos.txt", "r");
+    ```
+
+    Revisa que no sea `NULL`, lee o escribe usando `f`, y al terminar ciérralo con `fclose(f)`.
 - question: ¿Qué significan r, w y a?
   also:
     - modos de fopen
@@ -36,14 +50,20 @@
         suma += x;
     }
     ```
-- question: ¿Qué diferencia hay entre printf y fprintf?
+- question: ¿Cómo escribo en un archivo?
   also:
-    - escribir en un archivo
-    - no aparece nada en el archivo
-    - usar fprintf
+    - guardar resultados en un archivo
+    - diferencia entre printf y fprintf
+    - crear un archivo desde mi programa
   lesson: leer-y-escribir#escribir-con-fprintf
   answer: |
-    `printf` escribe en la consola y `fprintf` en un archivo, que recibe como primer argumento: `fprintf(f, "%d\n", x);`. Lo demás es igual.
+    Ábrelo con el modo `"w"` y usa `fprintf`. Es igual que `printf`, pero su primer argumento es el archivo:
+
+    ```c
+    fprintf(f, "%d\n", x);
+    ```
+
+    `printf` siempre escribe en la consola. Cierra el archivo al terminar, para que todo quede guardado.
 - question: ¿Por qué tengo que cerrar el archivo?
   also:
     - usar fclose
