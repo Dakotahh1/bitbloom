@@ -126,6 +126,33 @@ svg {
   background-clip: padding-box;
 }
 
+/* What index.html shows when the app could not start: there are no components to use yet. */
+#failed:not([hidden]) {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  min-height: 100dvh;
+  padding: 24px;
+  text-align: center;
+}
+
+#failed p {
+  max-width: 36ch;
+  text-wrap: balance;
+}
+
+#failed button {
+  height: 42px;
+  padding: 0 1.15rem;
+  border-radius: var(--r-md);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-display);
+  font-weight: 750;
+  box-shadow: 0 var(--base-md) 0 var(--accent-deep);
+}
+
 /* Utilities */
 .sr-only {
   position: absolute;

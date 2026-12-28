@@ -39,10 +39,31 @@
     <meta property="og:image:height" content="640" />
     <meta property="og:locale" content="es_CL" />
     <meta name="twitter:card" content="summary_large_image" />
+
+    <script>
+      // Without its main script the page would stay blank. Right after a release that happens when
+      // the browser kept the page of the previous one, and reloading brings the new page. If the
+      // script still does not load, say so. The kind of visit tells both cases apart, so the page
+      // never reloads itself twice.
+      addEventListener(
+        'error',
+        ({ target }) => {
+          if (target.type !== 'module') return;
+          const [visit] = performance.getEntriesByType('navigation');
+          if (visit?.type === 'reload') document.getElementById('failed').hidden = false;
+          else location.reload();
+        },
+        true,
+      );
+    </script>
   </head>
   <body>
     <noscript>Bitbloom necesita JavaScript para funcionar. Actívalo y recarga la página.</noscript>
     <div id="app"></div>
+    <div id="failed" role="alert" hidden>
+      <p>No se pudo cargar Bitbloom. Revisa tu conexión y vuelve a intentarlo.</p>
+      <button onclick="location.reload()">Recargar</button>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

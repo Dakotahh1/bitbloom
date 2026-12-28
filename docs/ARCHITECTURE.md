@@ -306,6 +306,9 @@ archivos y una versión calculada a partir de su contenido.
   el espacio usado y permite liberarlo.
 - **Actualizaciones:** la versión nueva se instala en segundo plano y aparece un aviso
   con el botón "Actualizar ahora", que guarda los borradores pendientes y recarga.
+- **Página de otra versión:** GitHub Pages deja que el navegador guarde `index.html` diez minutos. Sin la
+  copia instalada, esa página puede pedir un archivo principal que ya no existe. Un script en `index.html`
+  lo detecta y recarga una vez; si la app sigue sin cargar, muestra un mensaje con el botón "Recargar".
 
 En desarrollo el service worker no se registra, para no interferir con la recarga en caliente.
 
