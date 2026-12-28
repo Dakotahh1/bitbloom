@@ -11,7 +11,8 @@ funcionando entera sin él, y si la app se compila sin la dirección del ranking
 - **Resultados:** el mejor de cada jugador por tablero, de la semana y de siempre.
 - **Partidas abiertas:** cuándo empezó cada una, hasta que llega su resultado (o seis horas).
 - **Altas recientes:** el hash de la dirección IP de cada jugador nuevo, durante una hora, para limitar las
-  altas a diez por hora y conexión.
+  altas a 200 por hora y conexión. Una universidad sale a internet con una sola dirección, así que tienen
+  que caber varios cursos.
 
 Salir del ranking desde Ajustes borra el jugador y todos sus resultados.
 
