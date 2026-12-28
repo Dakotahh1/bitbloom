@@ -50,7 +50,7 @@ print(f"Vocales: {vocales}")
 ```
 
 <!-- explicacion -->
-En Python, las letras con tilde son un carácter más, así que se pueden incluir en el texto de vocales sin problema. En C esto era más complicado, porque ocupan dos `char`. Pasar cada carácter a minúscula reduce las comparaciones a la mitad.
+En Python, las letras con tilde son un carácter más, así que se pueden incluir en el texto de vocales sin problema. Pasar cada carácter a minúscula reduce las comparaciones a la mitad.
 
 <!-- pasos -->
 1. Recorre el texto letra por letra.

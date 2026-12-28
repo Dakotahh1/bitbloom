@@ -56,7 +56,7 @@ tests:
       Infracción grave
 ---
 
-En una autopista, dos pórticos separados por `d` metros registran cuándo pasa cada auto. Con la distancia y los `t` segundos que tardó entre ellos se calcula su velocidad media en km/h: `d / t * 3.6`.
+En una autopista, dos pórticos separados por `d` metros registran cuándo pasa cada auto. Con la distancia y los `t` segundos que tardó entre ellos se calcula su velocidad media en km/h: `d * 3.6 / t`.
 
 Lee el límite de velocidad en km/h, la distancia en metros y el tiempo en segundos, cada uno en una línea. Muestra la velocidad con un decimal y, en la línea siguiente:
 
@@ -93,7 +93,7 @@ limite = int(input())
 distancia = int(input())
 tiempo = int(input())
 
-velocidad = distancia / tiempo * 3.6
+velocidad = distancia * 3.6 / tiempo
 print(f"{velocidad:.1f} km/h")
 if velocidad <= limite:
     print("Sin infracción")
@@ -104,4 +104,4 @@ else:
 ```
 
 <!-- explicacion -->
-La fórmula entrega metros por segundo multiplicados por 3,6, que es pasar a kilómetros por hora. Las condiciones se revisan de la más tranquila a la más grave, así que en el `elif` ya se sabe que el auto superó el límite y solo falta ver por cuánto.
+Multiplicar por 3.6 pasa los metros por segundo a kilómetros por hora. Conviene hacerlo antes de dividir: así, un auto que va justo en el límite no lo supera por un error de redondeo. Las condiciones se revisan de la más tranquila a la más grave, así que en el `elif` ya se sabe que el auto superó el límite y solo falta ver por cuánto.

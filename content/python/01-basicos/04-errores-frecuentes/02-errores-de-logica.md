@@ -47,6 +47,8 @@ Esa condición siempre es verdadera, porque se lee como `(respuesta == "si") or 
 
 ## Ciclos que no terminan
 
+Los ciclos se ven en el módulo que viene. Por ahora basta con la idea: `while` repite su bloque mientras la condición sea verdadera.
+
 ```python
 i = 1
 while i <= 5:
@@ -59,7 +61,7 @@ Nadie cambia `i`, así que la condición siempre es verdadera. Falta `i = i + 1`
 
 - **Prueba con datos que conoces.** Si sabes que el promedio de 5 y 7 es 6, prueba con eso primero.
 - **Agrega `print` temporales** para ver cuánto valen las variables en cada paso.
-- **Revisa los bordes**: el primer y el último dato, el cero, los negativos, la lista vacía.
+- **Revisa los bordes**: el primer y el último dato, el cero, los negativos, el valor que cae justo en un límite.
 
 > [!NOTE]
 > El corrector de Bitbloom usa casos de prueba ocultos justamente para atrapar estos errores. Si tu programa pasa los casos visibles pero falla en los ocultos, casi siempre es un borde que no consideraste.

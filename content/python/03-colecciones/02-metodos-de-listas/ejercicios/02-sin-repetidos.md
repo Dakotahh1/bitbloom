@@ -90,7 +90,7 @@ print(f"Distintos: {len(unicos)}")
 ```
 
 <!-- explicacion -->
-`x not in unicos` hace la búsqueda lineal que en C tenías que escribir a mano en una función. Por dentro, Python igual recorre la lista elemento por elemento.
+`x not in unicos` pregunta si el dato todavía no está en la lista. Parece un solo paso, pero por dentro Python la recorre elemento por elemento hasta encontrarlo o llegar al final.
 
 <!-- pasos -->
 1. Parte con una lista vacía para los números distintos.

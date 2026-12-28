@@ -17,15 +17,15 @@ tests:
       15/03/2026 08:30
 ---
 
-Usando **números** (no textos) para el día, el mes, el año, la hora y los minutos, muestra:
+Muestra esta fecha con su hora:
 
 ```output
 15/03/2026 08:30
 ```
 
-La fecha y la hora deben salir de **dos llamadas distintas** a `print`. Usa `sep` y `end`.
+La fecha y la hora deben salir de **dos llamadas distintas** a `print`. Usa `sep` para las barras y los dos puntos, y `end` para el espacio entre las dos.
 
-Detalle: `print(8)` muestra `8`, no `08`. Para el cero a la izquierda, pon el texto `"08"` en ese único caso.
+El día, el año y los minutos van como números. El mes y la hora llevan un cero a la izquierda, y `print(8)` muestra `8`, no `08`: por eso esos dos van como texto, `"03"` y `"08"`.
 
 <!-- plantilla -->
 ```python

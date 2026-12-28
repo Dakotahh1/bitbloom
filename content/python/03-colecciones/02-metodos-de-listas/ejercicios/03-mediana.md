@@ -89,7 +89,7 @@ print(f"Mediana: {mediana:.1f}")
 ```
 
 <!-- explicacion -->
-Con `sort()` la lista queda ordenada en una línea; en C tuviste que escribir el algoritmo de selección. Para 5 datos, `n // 2` es 2, el tercer elemento. Para 6, los centrales son los índices 2 y 3.
+Con `sort()` la lista queda ordenada en una línea. Para 5 datos, `n // 2` es 2, el tercer elemento. Para 6, los centrales son los índices 2 y 3.
 
 <!-- pasos -->
 1. Ordena la lista.

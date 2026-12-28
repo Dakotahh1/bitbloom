@@ -49,7 +49,7 @@ Fíjate en que `42` y `"42"` son cosas distintas: el primero es un número y el 
 
 ## Python decide el tipo solo
 
-A diferencia de C, en Python no escribes el tipo de la variable. Python lo deduce del valor, y una misma variable puede pasar a guardar otro tipo más adelante. Esto se llama **tipado dinámico**. Es cómodo, pero exige que tengas claro qué hay guardado en cada variable.
+En Python no escribes el tipo de la variable: Python lo deduce del valor, y una misma variable puede pasar a guardar otro tipo más adelante. Esto se llama **tipado dinámico**. Es cómodo, pero exige que tengas claro qué hay guardado en cada variable.
 
 ## Reglas para los nombres
 
