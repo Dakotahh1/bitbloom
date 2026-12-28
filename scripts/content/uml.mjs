@@ -230,10 +230,10 @@ function assignRows(model) {
  * A single row of classes that is too wide for the panel of a statement becomes a column, when the
  * lines join each class to the next one.
  */
-function stackWideRow(model, rows, byId) {
+function stackWideRow(model, rows, byId, gapAfter) {
   if (model.rows.length || rows.length !== 1 || rows[0].length < 2) return rows;
   const [ids] = rows;
-  const width = ids.reduce((t, id) => t + byId.get(id).box.w, 0) + GAP_X * (ids.length - 1);
+  const width = ids.reduce((t, id, i) => t + byId.get(id).box.w + (i ? gapAfter(byId.get(ids[i - 1]), byId.get(id)) : 0), 0);
   const chain = model.edges.every((e) => Math.abs(ids.indexOf(e.a.id) - ids.indexOf(e.b.id)) <= 1);
   return width > MAX_ROW && chain ? ids.map((id) => [id]) : rows;
 }
@@ -255,7 +255,6 @@ const samePair = (e, a, b) => (e.a.id === a && e.b.id === b) || (e.a.id === b &&
 function layout(model) {
   const byId = new Map(model.elements.map((e) => [e.id, e]));
   for (const el of model.elements) measure(el);
-  const rows = stackWideRow(model, assignRows(model), byId).map((ids) => ids.map((id) => byId.get(id)));
 
   // Room between two neighbors for the labels of the lines that join them.
   const gapAfter = (a, b) => {
@@ -269,6 +268,7 @@ function layout(model) {
     for (const e of lines) gap = Math.max(gap, lineRoom(e, lines.length > 1) + (hung ? 20 : 0));
     return gap;
   };
+  const rows = stackWideRow(model, assignRows(model), byId, gapAfter).map((ids) => ids.map((id) => byId.get(id)));
 
   let y = 0;
   model.rowTop = [];

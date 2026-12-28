@@ -71,14 +71,13 @@ Una fundación registra cuántas horas dedica cada voluntario a cada proyecto. L
 ```uml
 class Voluntario
   - nombre: String
-  + Voluntario(nombre: String)
   + getNombre(): String
-  + trabajar(p: Proyecto, horas: int)
+  + trabajar(p: Proyecto,
+      horas: int)
   + toString(): String
 
 class Proyecto
   - nombre: String
-  + Proyecto(nombre: String)
   + getNombre(): String
   + sumar(p: Participacion)
   + destacado(): Voluntario
@@ -86,7 +85,6 @@ class Proyecto
 
 class Participacion
   - horas: int
-  + Participacion(v: Voluntario, p: Proyecto)
   + getVoluntario(): Voluntario
   + getProyecto(): Proyecto
   + getHoras(): int
@@ -96,6 +94,7 @@ Voluntario "0..*" -- "0..*" Proyecto
 (Voluntario, Proyecto) .. Participacion
 ```
 
+- El constructor de `Voluntario` y el de `Proyecto` reciben el nombre. El de `Participacion` recibe al voluntario y el proyecto que une.
 - `trabajar` agrega horas de ese voluntario en ese proyecto. Por cada pareja hay un solo objeto `Participacion`, que se crea la primera vez.
 - `destacado` devuelve al voluntario con más horas en el proyecto. Si hay empate, al que llegó primero, y si no hay nadie, `null`.
 - `toString` muestra cada participación en el orden en que empezó, y el total: `Ana: Huerto 5 h, Biblioteca 2 h (total 7 h)`. Sin participaciones, `Ana: sin horas`. En `Proyecto` es igual, con los nombres de los voluntarios.
