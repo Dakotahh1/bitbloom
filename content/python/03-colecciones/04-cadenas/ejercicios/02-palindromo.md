@@ -59,7 +59,7 @@ else:
 ```
 
 <!-- explicacion -->
-Los métodos encadenados dejan el texto normalizado en una línea, y el corte `[::-1]` lo invierte. Compara con la versión en C, donde había que copiar las letras una por una y comparar los extremos con un ciclo: la idea es la misma, pero Python ya trae las piezas hechas.
+Los métodos encadenados dejan el texto normalizado en una línea, y el corte `[::-1]` lo invierte. También se puede resolver con un ciclo que compare los extremos: la primera letra con la última, la segunda con la penúltima, y así hasta el centro.
 
 <!-- pasos -->
 1. Pasa todo a minúsculas.

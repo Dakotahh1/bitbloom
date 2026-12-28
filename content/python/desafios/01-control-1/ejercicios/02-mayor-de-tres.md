@@ -28,7 +28,7 @@ tests:
     hidden: true
 ---
 
-Lee tres números enteros, uno por línea, y muestra el mayor. Resuélvelo con `if` y `elif`, sin usar `max`: en el control es justo lo que te van a pedir.
+Lee tres números enteros, uno por línea, y muestra el mayor. Resuélvelo con `if` y `elif`, sin usar `max`: la idea es practicar las decisiones.
 
 ```output
 9

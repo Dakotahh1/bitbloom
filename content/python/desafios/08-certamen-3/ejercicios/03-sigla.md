@@ -25,7 +25,7 @@ tests:
 Lee el nombre de una institución (sin tildes). Muestra:
 
 - Su **sigla**: la primera letra en mayúscula de cada palabra de más de 3 letras. Si ninguna palabra tiene más de 3 letras, la sigla es `-`.
-- La **letra más repetida** del nombre, sin distinguir mayúsculas ni contar espacios, y cuántas veces aparece. Si hay empate, la que va primero en el alfabeto.
+- La **letra más repetida** del nombre, sin distinguir mayúsculas ni contar espacios, y cuántas veces aparece. Si es una sola, escribe `(1 vez)`. Si hay empate, gana la que va primero en el alfabeto.
 
 Con la entrada `Museo Nacional de Bellas Artes`:
 

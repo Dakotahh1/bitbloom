@@ -105,7 +105,7 @@ tests:
 
 La primera línea trae `n`, `m` y un nodo de origen `s`; después vienen los `m` arcos de un grafo no dirigido. La **capa** k es el conjunto de nodos que están a exactamente k arcos de `s`, por el camino más corto.
 
-Muestra cada capa, desde la 0, con sus nodos en orden creciente. Al final, muestra los nodos a los que no se puede llegar desde `s`, o `ninguno`. Con la entrada:
+Muestra cada capa, desde la 0, con sus nodos en orden creciente. Al final, muestra los nodos a los que no se puede llegar desde `s`, o `Inalcanzables: ninguno`. Con la entrada:
 
 ```
 8 8 0

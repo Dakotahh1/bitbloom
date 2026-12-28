@@ -69,7 +69,7 @@ tests:
       Fran: $0
 ---
 
-Un banco maneja dos cuentas, numeradas 1 y 2. Define el tipo `Cuenta`, con el nombre del titular (una palabra) y el saldo, y escribe estas funciones:
+Un banco maneja dos cuentas, numeradas 1 y 2. Define el tipo `Cuenta`, con el nombre del titular (una palabra, de hasta 29 letras) y el saldo, y escribe estas funciones:
 
 - `void depositar(Cuenta *c, int monto)`
 - `int girar(Cuenta *c, int monto)`, que devuelve 1 si el saldo alcanza y 0 si no, sin cambiar nada en ese caso.
@@ -170,7 +170,7 @@ int transferir(Cuenta *origen, Cuenta *destino, int monto) {
 int main(void) {
     Cuenta cuentas[2];
     for (int i = 0; i < 2; i++) {
-        scanf("%s %d", cuentas[i].titular, &cuentas[i].saldo);
+        scanf("%29s %d", cuentas[i].titular, &cuentas[i].saldo);
     }
     char operacion;
     scanf(" %c", &operacion);

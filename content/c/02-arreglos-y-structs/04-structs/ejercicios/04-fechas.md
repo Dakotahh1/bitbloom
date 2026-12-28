@@ -58,7 +58,7 @@ La salida es:
 15/3/2024 es antes que 2/7/2024
 ```
 
-Si son iguales, muestra `Las fechas son iguales`.
+Si la primera es posterior, la frase es `1/1/2025 es después que 31/12/2024`. Si son iguales, muestra `Las fechas son iguales`.
 
 <!-- plantilla -->
 ```c

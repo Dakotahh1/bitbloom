@@ -3,7 +3,7 @@ import { doubtProblems, exerciseHelp, exerciseProblems, listItems, momentProblem
 import { splitExercise } from './lib.mjs';
 import { createRenderer } from './markdown.mjs';
 
-const { render, inline } = createRenderer('c');
+const { render, inline } = createRenderer();
 const tests = [
   { input: '7\n', expected: '14\n', hidden: false },
   { input: '4\n', expected: '8\n', hidden: false },

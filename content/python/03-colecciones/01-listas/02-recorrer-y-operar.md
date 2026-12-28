@@ -49,7 +49,7 @@ print("Mejor:", max(notas), "Peor:", min(notas))
 ```
 
 > [!NOTE]
-> En las pruebas del curso a veces se pide resolver estos cálculos **sin** usar `sum`, `max` o `min`, recorriendo la lista con un ciclo. Así practicas los patrones de acumulador y máximo que ya conoces.
+> En una prueba te pueden pedir estos cálculos **sin** usar `sum`, `max` ni `min`, recorriendo la lista con un ciclo. Así practicas los patrones de acumulador y máximo que ya conoces.
 
 ## Operadores
 
@@ -77,7 +77,7 @@ print(todos)
 
 ## Contar con una lista
 
-Igual que en C con un arreglo de contadores, puedes usar el valor de un dato como índice:
+Para saber cuántas veces aparece cada valor, puedes usar el mismo dato como índice de una lista de contadores:
 
 ```python run
 lanzamientos = [3, 6, 6, 2, 6, 1, 3, 6]

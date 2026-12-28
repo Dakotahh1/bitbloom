@@ -6,6 +6,38 @@ Todos los cambios relevantes del proyecto se registran aquí. El formato sigue
 
 ## [Sin publicar]
 
+## [1.6.2] - 2026-12-28
+
+### Corregido
+
+- El ranking guarda también las partidas que terminan porque se acabó el tiempo. En «Predice la salida»,
+  «Completa» y «Caza el bug» solo entraban las que respondían todo antes de que el reloj llegara a cero.
+- Un desafío entregado con una conexión lenta ya no se queda fuera del ranking.
+- Un curso completo puede unirse al ranking desde la misma red. Entraban diez personas por hora, y probar un
+  apodo ocupado también gastaba un cupo.
+- Si sales de la app en medio de un juego y vuelves después, el reloj sigue donde estaba. En el celular se
+  descontaba de golpe el tiempo que estuviste fuera.
+- En Safari, la primera visita ya no muestra a veces «Hay una versión nueva».
+- Lecciones de C: el tipo `bool` existe desde C99, `#define` se reemplaza antes de compilar, y para ordenar de
+  mayor a menor la comparación de selección cambia al revés que las de burbuja e inserción. Los textos se leen
+  con un límite de letras.
+- Los enunciados muestran todos los mensajes que piden las pruebas. En 30 ejercicios de los seis mundos había
+  uno que solo aparecía en las pruebas, a veces en las ocultas.
+- Los datos de entrada de los enunciados se ven como texto. Llevaban la etiqueta «C» o «Python» y colores de
+  código.
+- Las fórmulas de Herón, del interés compuesto y de la ecuación de segundo grado ya no se pueden leer de dos
+  formas.
+
+### Cambiado
+
+- El ranking explica que cuenta tu mejor resultado y que el tablero semanal empieza de cero cada lunes.
+- El curso de Python ya no se explica comparándolo con C, porque puede ser el primero. Enseña `pass` y el
+  formato `02d` antes de los ejercicios que los usan.
+- El curso de C enseña el rango de un `int`, `long long`, `const` y las matrices dinámicas antes de los
+  ejercicios que los usan.
+- «Torres de Hanoi» devuelve la cantidad de movimientos en lugar de llevarla en una variable global. Las
+  soluciones de «Matriz a la medida» y «Mezclar dos listas ordenadas» revisan cada `malloc`.
+
 ## [1.6.1] - 2026-12-28
 
 ### Corregido
@@ -282,7 +314,8 @@ Primera versión pública.
 - Aplicación instalable que funciona sin conexión, con aviso cuando hay una versión nueva.
 - La interfaz carga unos 84 kB comprimidos al inicio; el resto se descarga a medida que se usa.
 
-[Sin publicar]: https://github.com/Dakotahh1/bitbloom/compare/v1.6.1...HEAD
+[Sin publicar]: https://github.com/Dakotahh1/bitbloom/compare/v1.6.2...HEAD
+[1.6.2]: https://github.com/Dakotahh1/bitbloom/compare/v1.6.1...v1.6.2
 [1.6.1]: https://github.com/Dakotahh1/bitbloom/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/Dakotahh1/bitbloom/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/Dakotahh1/bitbloom/compare/v1.4.0...v1.5.0

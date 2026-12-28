@@ -29,7 +29,6 @@
   let index = $state(0);
   let score = $state(0);
   let combo = $state(0);
-  let timeLeft = $state(TOTAL);
   let played = $state(0);
   let finished = $state(false);
   let newBest = $state(false);
@@ -38,6 +37,7 @@
   let stop: (() => void) | undefined;
   let advance: ReturnType<typeof setTimeout> | undefined;
 
+  const timeLeft = $derived(TOTAL - played);
   const best = $derived(progress.games[recordKey(lang, 'outputRush', level)]?.best ?? 0);
   const card = $derived(deck[index]);
   const html = $derived(card ? highlightCode(card.code, lang) : '');
@@ -52,7 +52,6 @@
     combo = 0;
     picked = null;
     answers = [];
-    timeLeft = TOTAL;
     played = 0;
     finished = false;
     newBest = false;
@@ -60,9 +59,8 @@
     clearTimeout(advance);
     stop = startTicker(
       (dt) => {
-        timeLeft = Math.max(0, timeLeft - dt);
-        played += dt;
-        if (timeLeft <= 0) end();
+        played = Math.min(TOTAL, played + dt);
+        if (played >= TOTAL) end();
       },
       () => paused || picked !== null || finished,
     );

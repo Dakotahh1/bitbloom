@@ -91,7 +91,7 @@ En un taller hay `n` personas, y cada arco `u v` dice que `u` y `v` no pueden qu
 Para que la respuesta sea una sola, el turno de cada persona se decide por la paridad de su distancia en arcos al menor nodo de su componente: distancia par, turno A; impar, turno B.
 
 - Si ningún arco une a dos personas del mismo turno, muestra `Se puede` y los dos turnos con sus nodos en orden creciente.
-- Si no, muestra el primer arco de la entrada que une a dos personas del mismo turno.
+- Si no, muestra el primer arco de la entrada que une a dos personas del mismo turno, como en `No se puede: 1 y 4 quedan en el mismo turno`.
 
 Con la entrada:
 

@@ -34,7 +34,7 @@ else:
 
 ## Comparaciones encadenadas
 
-Python permite escribir rangos como en matemáticas, algo que C no permite:
+Python permite escribir rangos como en matemáticas:
 
 ```python run
 nota = 6.3

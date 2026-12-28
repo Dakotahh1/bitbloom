@@ -17,7 +17,7 @@ Se indexa, se corta y se recorre igual que una lista. La diferencia es que no ti
 
 ## ¿Para qué sirven?
 
-Las tuplas se usan para **agrupar datos que van juntos** y representan una sola cosa: las coordenadas de un punto, el día, mes y año de una fecha, o el rol, nombre y promedio de un estudiante. Son el equivalente más cercano a un `struct` de C para guardar un registro.
+Las tuplas se usan para **agrupar datos que van juntos** y representan una sola cosa: las coordenadas de un punto, el día, mes y año de una fecha, o el rol, nombre y promedio de un estudiante. A un grupo así se le llama **registro**.
 
 Que sean inmutables es una ventaja: nadie puede cambiar por accidente una parte del registro.
 

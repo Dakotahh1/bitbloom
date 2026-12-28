@@ -13,7 +13,8 @@ export interface Env {
 const MAX_BODY = 4_096;
 const TOP = 10;
 const RUNS_PER_HOUR = 120;
-const NEW_PLAYERS_PER_HOUR = 10;
+/** Per connection. A university or a school goes out through one address, so it has to fit several classes. */
+const NEW_PLAYERS_PER_HOUR = 200;
 
 class HttpError extends Error {
   constructor(
@@ -65,6 +66,20 @@ async function authenticate(env: Env, body: Record<string, unknown>) {
   return row;
 }
 
+/** New players per connection are limited; the address is kept only as a hash, for an hour. */
+async function countSignup(request: Request, env: Env, now: number) {
+  const ip = await sha256(`${request.headers.get('cf-connecting-ip') ?? ''}:bitbloom`);
+  await env.DB.prepare('DELETE FROM signups WHERE at < ?')
+    .bind(now - 3_600_000)
+    .run();
+  const recent = await env.DB.prepare('SELECT COUNT(*) AS n FROM signups WHERE ip = ?')
+    .bind(ip)
+    .first<{ n: number }>();
+  if ((recent?.n ?? 0) >= NEW_PLAYERS_PER_HOUR)
+    throw new HttpError(429, 'Se unieron muchas personas desde esta red. Prueba en una hora.');
+  await env.DB.prepare('INSERT INTO signups (ip, at) VALUES (?, ?)').bind(ip, now).run();
+}
+
 /** Saves the nickname, creating the player the first time. */
 async function savePlayer(request: Request, env: Env) {
   const body = await readBody(request);
@@ -78,25 +93,12 @@ async function savePlayer(request: Request, env: Env) {
   const existing = await env.DB.prepare('SELECT key_hash FROM players WHERE id = ?')
     .bind(player)
     .first<{ key_hash: string }>();
-  if (existing) {
-    if (existing.key_hash !== (await sha256(key))) throw new HttpError(401, 'jugador inválido');
-  } else {
-    // New players per connection are limited; the address is kept only as a hash, for an hour.
-    const ip = await sha256(`${request.headers.get('cf-connecting-ip') ?? ''}:bitbloom`);
-    await env.DB.prepare('DELETE FROM signups WHERE at < ?')
-      .bind(now - 3_600_000)
-      .run();
-    const recent = await env.DB.prepare('SELECT COUNT(*) AS n FROM signups WHERE ip = ?')
-      .bind(ip)
-      .first<{ n: number }>();
-    if ((recent?.n ?? 0) >= NEW_PLAYERS_PER_HOUR)
-      throw new HttpError(429, 'Demasiados jugadores nuevos. Prueba en una hora.');
-    await env.DB.prepare('INSERT INTO signups (ip, at) VALUES (?, ?)').bind(ip, now).run();
-  }
+  if (existing && existing.key_hash !== (await sha256(key))) throw new HttpError(401, 'jugador inválido');
   const taken = await env.DB.prepare('SELECT id FROM players WHERE nick_key = ? AND id != ?')
     .bind(nickKey(clean.nickname), player)
     .first();
   if (taken) throw new HttpError(409, 'Ese apodo ya está en uso.');
+  if (!existing) await countSignup(request, env, now);
   await env.DB.prepare(
     `INSERT INTO players (id, key_hash, nickname, nick_key, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)
      ON CONFLICT (id) DO UPDATE SET nickname = excluded.nickname, nick_key = excluded.nick_key, updated_at = excluded.updated_at`,
@@ -195,12 +197,11 @@ async function submitScore(request: Request, env: Env) {
   let score: number;
   let timeMs: number;
   if (rules.kind === 'game') {
-    const error = checkGame(rules, body.score, body.timeMs, wall);
-    if (error) throw new HttpError(400, error);
-    score = body.score as number;
-    timeMs = body.timeMs as number;
+    const result = checkGame(rules, body.score, body.timeMs, wall);
+    if (typeof result === 'string') throw new HttpError(400, result);
+    ({ score, timeMs } = result);
   } else {
-    const result = checkChallenge(rules, body.solvedAt, body.fails, wall);
+    const result = checkChallenge(rules, body.solvedAt, body.fails);
     if (typeof result === 'string') throw new HttpError(400, result);
     score = result.solved;
     timeMs = result.timeMs;

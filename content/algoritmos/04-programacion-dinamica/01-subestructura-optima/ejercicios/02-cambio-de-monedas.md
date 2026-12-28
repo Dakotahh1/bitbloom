@@ -75,7 +75,7 @@ tests:
 
 La primera línea trae los valores de las monedas disponibles, con todas las que se necesiten de cada valor. Después viene la cantidad de montos y un monto por línea.
 
-Para cada monto, muestra la menor cantidad de monedas que lo pagan exactamente y cuántas usaría la estrategia voraz, que toma siempre la moneda más grande que cabe; puede que la voraz no logre pagar. Si el monto no se puede pagar de ninguna forma, muestra `imposible`. Con la entrada:
+Para cada monto, muestra la menor cantidad de monedas que lo pagan exactamente y cuántas usaría la estrategia voraz, que toma siempre la moneda más grande que cabe; si la voraz se queda sin monedas que quepan, la línea termina en `la voraz no logra pagar`. Si el monto no se puede pagar de ninguna forma, muestra `imposible`. Con la entrada:
 
 ```
 1 5 12

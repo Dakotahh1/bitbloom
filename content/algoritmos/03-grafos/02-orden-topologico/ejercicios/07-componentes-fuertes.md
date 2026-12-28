@@ -115,7 +115,7 @@ tests:
 
 Cada nodo es una esquina y cada arco `u v` es una calle de un sentido de `u` a `v`. Un **sector** es una componente fuertemente conexa: un grupo de esquinas en que se puede ir de cualquiera a cualquiera.
 
-Muestra los sectores con sus esquinas en orden creciente, ordenados por su menor esquina, y numerados desde 1 en ese orden. Después muestra los arcos del grafo reducido: un arco `a -> b` si alguna calle va de una esquina del sector `a` a una del sector `b`, sin repetir y en orden creciente; si no hay, muestra `ninguno`. Con la entrada:
+Muestra los sectores con sus esquinas en orden creciente, ordenados por su menor esquina, y numerados desde 1 en ese orden. Después muestra los arcos del grafo reducido: un arco `a -> b` si alguna calle va de una esquina del sector `a` a una del sector `b`, sin repetir y en orden creciente; si no hay, muestra `Grafo reducido: ninguno`. Con la entrada:
 
 ```
 9 11

@@ -1,7 +1,7 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { GamePair } from '$lib/content/types';
 import { migrateGameRecords } from '$lib/state/game-records';
-import { asLevel, buildBoards, clock, ofLevel, sameOutput, shuffleOptions } from './logic';
+import { asLevel, buildBoards, clock, ofLevel, sameOutput, shuffleOptions, startTicker } from './logic';
 
 const pair = (id: string, expr: string, value: string): GamePair => ({ id, expr, value, level: 1 });
 
@@ -85,6 +85,59 @@ describe('clock', () => {
     expect(clock(0)).toBe('0:00');
     expect(clock(65.9)).toBe('1:05');
     expect(clock(-3)).toBe('0:00');
+  });
+});
+
+describe('startTicker', () => {
+  const page = { hidden: false };
+  let now = 0;
+  const run = (ms: number) => {
+    for (let t = 0; t < ms; t += 100) {
+      now += 100;
+      vi.advanceTimersByTime(100);
+    }
+  };
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
+    vi.stubGlobal('document', page);
+    vi.spyOn(performance, 'now').mockImplementation(() => now);
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it('counts the time played, not the pauses nor the time with the page hidden', () => {
+    let played = 0;
+    let paused = false;
+    const stop = startTicker(
+      (dt) => (played += dt),
+      () => paused,
+    );
+    run(2000);
+    paused = true;
+    run(5000);
+    paused = false;
+    page.hidden = true;
+    run(5000);
+    page.hidden = false;
+    run(1000);
+    stop();
+    run(1000);
+    expect(played).toBeCloseTo(3);
+  });
+  it('counts one second at most when the phone froze the page', () => {
+    let played = 0;
+    const stop = startTicker(
+      (dt) => (played += dt),
+      () => false,
+    );
+    run(2000);
+    now += 300_000;
+    run(100);
+    stop();
+    expect(played).toBeCloseTo(3);
   });
 });
 

@@ -69,15 +69,20 @@ export function clock(seconds: number): string {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 }
 
+/** The most a single tick can count, in seconds. */
+const LATE_TICK = 1;
+
 /**
  * Calls `tick` about ten times a second with the seconds that passed, except while `paused`
- * says so or the page is hidden: that time is not played. Returns a function that stops it.
+ * says so or the page is hidden: that time is not played. Phones freeze a page you leave and
+ * computers sleep, so the first tick after coming back would bring all that time at once: a tick
+ * counts one second at most. Returns a function that stops it.
  */
 export function startTicker(tick: (dt: number) => void, paused: () => boolean): () => void {
   let last = performance.now();
   const id = setInterval(() => {
     const now = performance.now();
-    const dt = (now - last) / 1000;
+    const dt = Math.min(LATE_TICK, (now - last) / 1000);
     last = now;
     if (!paused() && !document.hidden) tick(dt);
   }, 100);

@@ -77,7 +77,7 @@ function slug(text) {
     .replace(/^-|-$/g, '');
 }
 
-export function createRenderer(defaultLang) {
+export function createRenderer() {
   const marked = new Marked({ gfm: true, breaks: false });
 
   marked.use({
@@ -90,7 +90,8 @@ export function createRenderer(defaultLang) {
 
       code({ text, lang }) {
         const info = (lang || '').trim().split(/\s+/);
-        const language = info[0] || defaultLang;
+        // Without a language it is not code: the input of a case, a file or a formula.
+        const language = info[0] || 'text';
         const flags = new Set(info.slice(1));
 
         if (language === 'quiz') {

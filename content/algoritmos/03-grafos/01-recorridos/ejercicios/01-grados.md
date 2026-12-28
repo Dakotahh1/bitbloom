@@ -110,7 +110,7 @@ tests:
 
 Un grafo no dirigido llega así: una línea con `n` y `m`, y después `m` líneas con los arcos `u v`, con los nodos numerados de 0 a n − 1. No hay arcos repetidos ni arcos de un nodo a sí mismo.
 
-Para cada nodo, muestra su grado y sus vecinos en orden creciente. Después muestra la suma de los grados, comprobando que es el doble de `m`, y el grado máximo con el nodo o los nodos que lo alcanzan. Con la entrada:
+Para cada nodo, muestra su grado y sus vecinos en orden creciente. Después muestra la suma de los grados, comprobando que es el doble de `m`, y el grado máximo con el nodo que lo alcanza; si son varios, la línea termina como `en los nodos 1 4`. Con la entrada:
 
 ```
 6 7

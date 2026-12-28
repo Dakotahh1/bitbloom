@@ -73,7 +73,7 @@ Una lista de `n` números distintos estaba ordenada de menor a mayor, pero se **
 
 Primero encuentra con búsqueda binaria la posición del menor elemento. Después responde las consultas: para cada número `x`, la posición del menor elemento de la lista que es mayor o igual que `x`, o `ninguno` si `x` es mayor que todos. Las posiciones se cuentan desde 0.
 
-La primera línea trae `n` y la cantidad de consultas, la segunda la lista y la tercera las consultas; si la primera línea trae además una semilla, la plantilla genera ambas. Muestra el menor elemento y su posición y, si hay a lo más 20 consultas, la respuesta de cada una; si hay más, la suma de las posiciones encontradas y cuántas consultas no tienen respuesta. Con la entrada:
+La primera línea trae `n` y la cantidad de consultas, la segunda la lista y la tercera las consultas; si la primera línea trae además una semilla, la plantilla genera ambas. Muestra el menor elemento y su posición y, si hay a lo más 20 consultas, la respuesta de cada una; si hay más, dos líneas: la suma de las posiciones encontradas, como en `Suma de las posiciones: 5210`, y cuántas consultas no tienen respuesta, como en `Consultas sin respuesta: 3`. Con la entrada:
 
 ```
 8 6

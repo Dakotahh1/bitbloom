@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createRenderer, toText } from './markdown.mjs';
 
-const { render } = createRenderer('java');
+const { render } = createRenderer();
 
 describe('markdown', () => {
   it('keeps the types of a generic written without backticks', () => {
@@ -23,5 +23,13 @@ describe('markdown', () => {
     expect(html).toContain('<strong>Lista&lt;Object&gt;</strong>');
     expect(html).toContain('</aside>');
     expect(html).toContain('<p>Sigue.</p>');
+  });
+
+  it('shows a block without a language as text, not as code', () => {
+    const input = render('Con la entrada:\n\n```\n14 int\n```');
+    expect(input).toContain('<div class="code-block plain text"><pre><code>14 int</code></pre></div>');
+    const code = render('```c\nint a;\n```');
+    expect(code).toContain('<span class="code-lang">C</span>');
+    expect(code).toContain('tok-');
   });
 });

@@ -942,7 +942,7 @@ Si `cuenta[v][c]` es la cantidad de vecinos de `v` con color `c`, cambiar `v` de
 - **Descenso:** mejor mejora. En cada paso, el movimiento que más baja los conflictos; si empatan, el del nodo menor y, después, el del color menor. Se detiene cuando ningún movimiento los baja.
 - **Tabú:** en cada iteración, el mejor movimiento permitido, aunque suba los conflictos, con los mismos empates. Después de cambiar `v` del color `a` a otro, devolver `v` al color `a` queda prohibido durante las `T` iteraciones siguientes, salvo que deje menos conflictos que el mejor coloreo visto hasta ese momento. Se detiene al llegar a cero conflictos o después de `L` iteraciones.
 
-La primera línea trae `n`, `m` y `k`; después vienen los arcos, y la última línea trae `L` y `T`. Muestra los conflictos iniciales, el resultado de cada búsqueda y, si la búsqueda tabú llegó a cero conflictos y `n` es a lo más 30, el color de cada nodo. Con la entrada:
+La primera línea trae `n`, `m` y `k`; después vienen los arcos, y la última línea trae `L` y `T`. Muestra los conflictos iniciales, el resultado de cada búsqueda y, si la búsqueda tabú llegó a cero conflictos y `n` es a lo más 30, el color de cada nodo. Si no llegó, su línea es como `Tabú: después de 500 iteraciones, el mejor coloreo tiene 2 conflictos`. Con la entrada:
 
 ```
 12 22 3

@@ -32,7 +32,7 @@ int main(void) {
 - Después puedes declarar variables de ese tipo como con cualquier otro: `Estudiante e;`.
 - Para acceder a un campo se usa el punto: `e.rol`, `e.promedio`.
 
-El campo `nombre` es una cadena de caracteres. Las cadenas tienen su propio tema más adelante. Por ahora basta saber que se muestran con `%s` y que se leen con `scanf("%s", e.nombre)` cuando son una sola palabra, sin `&`.
+El campo `nombre` es una cadena de caracteres. Las cadenas tienen su propio tema más adelante. Por ahora basta saber que se muestran con `%s` y que una sola palabra se lee con `scanf("%39s", e.nombre)`, sin `&`. El 39 es la cantidad máxima de letras que se leen: una menos que el tamaño del arreglo.
 
 ## Leer un struct
 
@@ -40,7 +40,7 @@ Cada campo se lee como una variable normal:
 
 ```c
 Estudiante e;
-scanf("%d %s %f", &e.rol, e.nombre, &e.promedio);
+scanf("%d %39s %f", &e.rol, e.nombre, &e.promedio);
 ```
 
 ## Copiar y pasar structs

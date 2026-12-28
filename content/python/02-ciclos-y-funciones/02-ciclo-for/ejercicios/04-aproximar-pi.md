@@ -77,7 +77,7 @@ print(f"Error: {abs(aproximacion - math.pi):.6f}")
 ```
 
 <!-- explicacion -->
-El denominador del término `k` es `2 * k + 1`: 1, 3, 5, 7... El signo depende de si `k` es par o impar. Con 100 mil términos el error todavía es de unas diez millonésimas: esta serie es famosa por ser hermosa, no por ser rápida.
+El denominador del término `k` es `2 * k + 1`: 1, 3, 5, 7... El signo depende de si `k` es par o impar. Con 100 mil términos el error todavía es de unos 0.00001, así que solo los primeros cuatro decimales son correctos: esta serie es famosa por ser hermosa, no por ser rápida.
 
 <!-- pasos -->
 1. Repite una vez por término, llevando una suma.

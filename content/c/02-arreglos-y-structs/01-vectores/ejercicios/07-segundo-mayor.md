@@ -46,7 +46,7 @@ tests:
       Segundo mayor: 3
 ---
 
-Lee `n` (entre 2 y 100) y una lista de `n` enteros. Muestra el mayor y el segundo mayor, que es el valor más grande de los que son **distintos** del mayor. Si todos los números son iguales, no hay segundo mayor.
+Lee `n` (entre 2 y 100) y una lista de `n` enteros. Muestra el mayor y el segundo mayor, que es el valor más grande de los que son **distintos** del mayor. Si todos los números son iguales, la segunda línea es `No hay segundo mayor`.
 
 Con la entrada:
 

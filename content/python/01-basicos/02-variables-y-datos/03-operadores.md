@@ -15,7 +15,7 @@ minutes: 12
 | `%` | resto | `7 % 2` | `1` |
 | `**` | potencia | `7 ** 2` | `49` |
 
-Ojo con la división: en Python, `/` siempre da un `float`, incluso `8 / 2` da `4.0`. Si quieres la parte entera, usa `//`. Esto es al revés que en C, donde dividir dos enteros da un entero.
+Ojo con la división: en Python, `/` siempre da un `float`, incluso `8 / 2` da `4.0`. Si quieres la parte entera, usa `//`.
 
 `//` y `%` trabajan juntos: `//` dice cuántas veces cabe un número en otro y `%` cuánto sobra.
 
@@ -48,13 +48,13 @@ malo = n1 + n2 / 2           # divide solo n2
 
 ## Funciones útiles
 
-- `round(x, n)` redondea `x` a `n` decimales.
+- `round(x, n)` redondea `x` a `n` decimales, y `round(x)` al entero más cercano. Si `x` está justo en la mitad, elige el par: `round(2.5)` da `2` y `round(3.5)` da `4`.
 - `abs(x)` entrega el valor absoluto.
 - `max(a, b, ...)` y `min(a, b, ...)` entregan el mayor y el menor.
 
 ## Atajos de asignación
 
-`x += 5` es lo mismo que `x = x + 5`. También existen `-=`, `*=`, `/=` y `//=`. Python no tiene `x++` como C.
+`x += 5` es lo mismo que `x = x + 5`. También existen `-=`, `*=`, `/=` y `//=`. El `x++` de otros lenguajes no existe en Python.
 
 ## Mostrar resultados con f-strings
 
@@ -70,7 +70,15 @@ print(f"Con un decimal: {promedio:.1f}")
 print(f"Con dos decimales: {promedio:.2f}")
 ```
 
-Lo que va después de los dos puntos es el **formato**: `.1f` muestra un decimal y `.2f` dos. Es el equivalente al `%.2f` de C. Entre las llaves puedes poner cualquier expresión, como `{precio * 2}`.
+Lo que va después de los dos puntos es el **formato**: `.1f` muestra un decimal y `.2f` dos. Entre las llaves puedes poner cualquier expresión, como `{precio * 2}`.
+
+Con los enteros, el formato `02d` completa con un cero a la izquierda hasta tener dos cifras. Es lo que se usa para las horas:
+
+```python run
+hora = 8
+minutos = 5
+print(f"{hora:02d}:{minutos:02d}")
+```
 
 ```pip
 idea: El formato cambia cómo se muestra el número, no cuánto vale la variable.

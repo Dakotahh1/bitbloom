@@ -97,7 +97,7 @@ Una facultad debe repartir `E` exámenes, numerados desde 0, en `B` bloques de h
 
 La plantilla es la solución de la parte 1. Agrégale un calendario **voraz**: ordena los exámenes de mayor a menor **grado con pesos**, la suma de los pesos de sus conflictos, y si empatan, de menor a mayor número; después, ubica cada examen en el bloque donde suma menos choques con los exámenes ya ubicados, y si empatan, en el de menor número.
 
-Muestra los choques y los estudiantes afectados del calendario propuesto y del voraz. Si hay a lo más 20 exámenes, muestra también los exámenes de cada bloque; si hay más, cuántos exámenes tiene cada bloque. La primera línea trae `E`, la cantidad de estudiantes y `B`; después viene una línea por estudiante con sus exámenes, y al final un calendario propuesto: el bloque de cada examen, de 0 a B − 1. Si la primera línea trae además una semilla, la plantilla genera estudiantes que dan de 2 a 5 exámenes cercanos en el plan de estudios, y un calendario al azar. Con la entrada:
+Muestra los choques y los estudiantes afectados del calendario propuesto y del voraz. Si hay a lo más 20 exámenes, muestra también los exámenes de cada bloque, o `sin exámenes` si quedó vacío; si hay más, cuántos tiene cada bloque, como en `Exámenes por bloque: 9 7 8`. La primera línea trae `E`, la cantidad de estudiantes y `B`; después viene una línea por estudiante con sus exámenes, y al final un calendario propuesto: el bloque de cada examen, de 0 a B − 1. Si la primera línea trae además una semilla, la plantilla genera estudiantes que dan de 2 a 5 exámenes cercanos en el plan de estudios, y un calendario al azar. Con la entrada:
 
 ```
 9 11 3

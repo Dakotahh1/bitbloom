@@ -111,7 +111,7 @@ Para cada tamaño desde el segundo, muestra la razón entre su tiempo y el del t
 | desde 3 y menor que 6 | `cuadrático` |
 | desde 6 | `cúbico o peor` |
 
-Por último, di si coincide con lo esperado: `n` y `n log n` esperan `lineal o n log n`, `n^2` espera `cuadrático` y `n^3` espera `cúbico o peor`. Con la entrada:
+Por último, muestra `Coincide con lo esperado` o `No coincide con lo esperado`: `n` y `n log n` esperan `lineal o n log n`, `n^2` espera `cuadrático` y `n^3` espera `cúbico o peor`. Con la entrada:
 
 ```
 n log n

@@ -63,7 +63,7 @@ print(f"{n}! = {factorial(n)}")
 ```
 
 <!-- explicacion -->
-El cálculo queda encapsulado en la función, y el programa principal solo se ocupa de leer y mostrar. A diferencia de C, en Python los enteros no tienen límite de tamaño, así que 20! se calcula sin problemas. `pass` en la plantilla es una instrucción que no hace nada: sirve para dejar un bloque vacío mientras no lo escribes.
+El cálculo queda encapsulado en la función, y el programa principal solo se ocupa de leer y mostrar. En Python los enteros no tienen límite de tamaño, así que 20! se calcula sin problemas.
 
 <!-- pasos -->
 1. Dentro de la función, parte con un resultado igual a 1.

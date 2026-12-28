@@ -42,6 +42,15 @@ answer: 1
 explain: La llamada se reemplaza por 9, y después se suma 1.
 ```
 
+Python no acepta una función sin cuerpo. Mientras no lo escribes, se deja un `pass`, que no hace nada:
+
+```python
+def area(base, altura):
+    pass
+```
+
+Las plantillas de los ejercicios traen las funciones así. Reemplaza el `pass` por tu código.
+
 ## Parámetros y argumentos
 
 Los parámetros son los nombres en la definición; los argumentos son los valores concretos de cada llamada:
