@@ -6,6 +6,8 @@ Todos los cambios relevantes del proyecto se registran aquí. El formato sigue
 
 ## [Sin publicar]
 
+## [1.6.1] - 2026-12-28
+
 ### Corregido
 
 - Las pestañas que estaban abiertas y los enlaces a los ejercicios de Java que cambiaron de tema en la 1.6.0
@@ -280,7 +282,8 @@ Primera versión pública.
 - Aplicación instalable que funciona sin conexión, con aviso cuando hay una versión nueva.
 - La interfaz carga unos 84 kB comprimidos al inicio; el resto se descarga a medida que se usa.
 
-[Sin publicar]: https://github.com/Dakotahh1/bitbloom/compare/v1.6.0...HEAD
+[Sin publicar]: https://github.com/Dakotahh1/bitbloom/compare/v1.6.1...HEAD
+[1.6.1]: https://github.com/Dakotahh1/bitbloom/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/Dakotahh1/bitbloom/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/Dakotahh1/bitbloom/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/Dakotahh1/bitbloom/compare/v1.3.1...v1.4.0
