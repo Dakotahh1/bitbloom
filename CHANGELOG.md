@@ -34,6 +34,7 @@ Todos los cambios relevantes del proyecto se registran aquí. El formato sigue
 - Los certámenes de Java pasan a llamarse cátedras y examen. La primera cátedra tiene dos problemas nuevos con
   el formato del ramo, un sistema de tres niveles sobre colecciones dadas; la segunda y el examen empiezan
   con uno. Sus tableros del ranking parten de cero.
+- El módulo de plotnine del mundo de datos se llama ahora «ggplot con plotnine», para que se reconozca.
 - Los ejercicios y lecciones que cambiaron de tema o de nombre conservan su progreso, sus notas y su código.
 
 ### Corregido
@@ -41,6 +42,8 @@ Todos los cambios relevantes del proyecto se registran aquí. El formato sigue
 - Las pistas de Java vuelven a mostrar los tipos entre `<` y `>`, como en `ArrayList<String>`. Antes
   desaparecían y solo se leía `ArrayList`.
 - Las palabras largas y el código dentro de un texto ya no se salen de la pantalla en ventanas angostas.
+- La lección de geometrías decía que `geom_smooth()` falla sin `method`. En realidad dibuja una curva
+  suavizada.
 - Las pestañas del espacio de trabajo ya no muestran barras de desplazamiento.
 
 ## [1.5.0] - 2026-12-16
