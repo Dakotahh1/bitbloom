@@ -85,7 +85,7 @@ tests:
 
 La primera línea trae la cantidad de variables y de cláusulas `m` de una fórmula 3-SAT. Después viene una cláusula por línea, con tres literales: `2` es x₂ y `-2` es ¬x₂; en una cláusula no se repiten variables. La última línea trae una asignación: el valor, 0 o 1, de cada variable.
 
-Construye el grafo de la reducción de la lección y muestra cuántos nodos y arcos tiene, y sus **conflictos**: los arcos entre literales contradictorios, como pares `u-v` con u < v, en orden creciente, o `ninguno`. Después traduce la asignación: si cumple la fórmula, muestra el conjunto independiente que toma, en cada cláusula, el primer literal verdadero; si no, muestra la primera cláusula que no cumple, numeradas desde 1. Con la entrada:
+Construye el grafo de la reducción de la lección y muestra cuántos nodos y arcos tiene, y sus **conflictos**: los arcos entre literales contradictorios, como pares `u-v` con u < v, en orden creciente, o `ninguno`. Después traduce la asignación: si cumple la fórmula, muestra el conjunto independiente que toma, en cada cláusula, el primer literal verdadero; si no, muestra la primera que no cumple, contando desde 1, como en `La asignación no cumple la cláusula 3`. Con la entrada:
 
 ```
 3 3

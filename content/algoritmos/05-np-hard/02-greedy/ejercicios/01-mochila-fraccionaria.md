@@ -459,7 +459,7 @@ Producto 3: 4 de 5 kg
 Valor total: 66.80
 ```
 
-Si los productos no alcanzan a llenar la bolsa, se llevan todos y se muestra el espacio libre, como en la segunda prueba.
+Si los productos no alcanzan a llenar la bolsa, se llevan todos y, antes del valor total, se muestra el espacio que sobra, como en `Espacio libre: 3 kg`.
 
 <!-- plantilla -->
 ```python

@@ -49,7 +49,7 @@ Hay dos bidones sin marcas, de `A` y `B` litros, y una llave de agua. En cada pa
 
 Cada estado (a, b), con los litros de cada bidón, es un nodo de un **grafo implícito**, y cada operación es un arco: no hace falta construir el grafo, basta generar los vecinos de cada estado cuando se visita. Recorre los estados en anchura desde (0, 0), probando las operaciones en este orden: llenar A, llenar B, vaciar A, vaciar B, pasar de A a B y pasar de B a A, y detente en el primer estado con `c` litros en algún bidón.
 
-La entrada trae `A`, `B` y `c`. Muestra la cantidad de pasos y, si son a lo más 20, los estados de la secuencia que encontró el recorrido; si son más, solo el último. Si no se puede, muestra cuántos estados se alcanzan. Con la entrada:
+La entrada trae `A`, `B` y `c`. Muestra la cantidad de pasos y, si son a lo más 20, los estados de la secuencia que encontró el recorrido; si son más, solo el último, como en `Último estado: (5, 12)`. Si no se puede, muestra cuántos estados se alcanzan. Con la entrada:
 
 ```
 7 11 6

@@ -82,7 +82,7 @@ En los bolos, cada turno tiene hasta dos lanzamientos para botar 10 palos. Una p
 
 En el último turno, si se botan los 10, se hacen los lanzamientos extra que falten para completar sus puntos.
 
-La entrada son los palos botados en cada lanzamiento, en una línea. Muestra cada turno con sus lanzamientos y los puntos **acumulados** hasta ahí. Si los de un turno todavía no se pueden saber, muestra `pendiente`. Cuando se conocen los 10, agrega el total. Con esta entrada:
+La entrada son los palos botados en cada lanzamiento, en una línea. Muestra cada turno con sus lanzamientos y los puntos **acumulados** hasta ahí. Si los de un turno todavía no se pueden saber, muestra `pendiente`. Cuando se conocen los 10, agrega una línea con el total, como `Total: 128`. Con esta entrada:
 
 ```text
 3 4 10 5 5 6 2

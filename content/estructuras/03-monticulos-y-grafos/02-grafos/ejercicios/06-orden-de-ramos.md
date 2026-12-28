@@ -74,7 +74,7 @@ tests:
 
 Una carrera tiene `n` ramos, numerados de 0 a `n - 1`, y `m` requisitos. Cada requisito `a b` dice que el ramo `a` se debe aprobar antes de tomar el `b`. Una alumna toma los ramos de a uno, y cada vez elige, entre los que tienen todos sus requisitos aprobados, el de menor número.
 
-Muestra el orden en que los toma. Si hay requisitos circulares, algunos ramos nunca quedan disponibles: en ese caso, muestra además cuántos quedan bloqueados.
+Muestra el orden en que los toma. Si hay requisitos circulares, algunos ramos nunca quedan disponibles: en ese caso, muestra además cuántos quedan bloqueados, como en `Bloqueados: 3`.
 
 Con la entrada:
 

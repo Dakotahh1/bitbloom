@@ -71,7 +71,6 @@ Tamano: 6
 ```c
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 
 typedef struct Nodo {
     int dato;
@@ -157,7 +156,6 @@ int main(void) {
 ```c
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 
 typedef struct Nodo {
     int dato;

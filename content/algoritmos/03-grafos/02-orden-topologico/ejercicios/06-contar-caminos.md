@@ -291,7 +291,7 @@ tests:
       El más largo: 0 arcos
 ---
 
-Después de los arcos de un DAG viene una línea con dos nodos, `s` y `t`. Muestra cuántos caminos distintos van de `s` a `t` y, si hay al menos uno, cuántos arcos tienen el más corto y el más largo. Con la entrada:
+Después de los arcos de un DAG viene una línea con dos nodos, `s` y `t`. Muestra cuántos caminos distintos van de `s` a `t` y, si hay al menos uno, cuántos arcos tienen el más corto y el más largo (si es uno solo, `1 arco`). Con la entrada:
 
 ```
 7 9

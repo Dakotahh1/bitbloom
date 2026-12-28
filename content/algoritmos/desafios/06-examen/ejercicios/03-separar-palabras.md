@@ -54,7 +54,7 @@ tests:
 
 Un texto perdió sus espacios y hay que separarlo en palabras de un diccionario, usando la **menor cantidad de palabras** posible. Si hay varias separaciones con esa cantidad, se elige la que tiene la primera palabra más larga; si siguen empatadas, la que tiene la segunda más larga, y así sucesivamente. Si el texto no se puede separar, muestra el largo del prefijo más largo que sí se puede separar.
 
-La primera línea trae la cantidad de palabras del diccionario, la segunda el diccionario y la tercera el texto; si la primera línea trae cuatro números, la plantilla genera un diccionario de palabras inventadas y un texto. Muestra la cantidad de palabras y, si son a lo más 20, la separación; si son más, la primera palabra, la última y la más larga, la primera si hay varias. Con la entrada:
+La primera línea trae la cantidad de palabras del diccionario, la segunda el diccionario y la tercera el texto; si la primera línea trae cuatro números, la plantilla genera un diccionario de palabras inventadas y un texto. Muestra la cantidad de palabras y, si son a lo más 20, la separación; si son más, la primera palabra, la última y la más larga (la primera si hay varias), en una línea como `Primera: sol, última: mar, más larga: laguna`. Con la entrada:
 
 ```
 18

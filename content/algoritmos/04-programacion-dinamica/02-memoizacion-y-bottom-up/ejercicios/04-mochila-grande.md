@@ -56,7 +56,7 @@ tests:
 
 La entrada trae la cantidad de objetos `n`, la capacidad `W` y una semilla. La plantilla genera los objetos, con pesos entre 1 y 100 y valores entre 1 y 1000, y si `n` es 10 o menos los muestra.
 
-Muestra el valor máximo, el peso que ocupa y los objetos que se llevan, en orden creciente. Para que la elección sea una sola, reconstrúyela como en la lección: recorre los objetos desde el 0 y lleva el objeto `i` solo si sin él ya no se alcanza el valor máximo con la capacidad que queda. Si no se lleva ninguno, muestra `ninguno`. Con la entrada `6 50 4`:
+Muestra el valor máximo, el peso que ocupa y los objetos que se llevan, en orden creciente. Para que la elección sea una sola, reconstrúyela como en la lección: recorre los objetos desde el 0 y lleva el objeto `i` solo si sin él ya no se alcanza el valor máximo con la capacidad que queda. Si no se lleva ninguno, muestra `Objetos: ninguno`. Con la entrada `6 50 4`:
 
 ```output
 Objeto 0: peso 27, valor 693

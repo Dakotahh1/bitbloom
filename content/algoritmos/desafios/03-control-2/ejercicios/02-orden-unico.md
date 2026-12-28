@@ -61,8 +61,8 @@ tests:
 
 Hay `n` tareas, numeradas desde 0, y una lista de precedencias: cada par `u v` dice que la tarea `u` debe hacerse antes que la `v`. Decide si existe un orden que respete todas las precedencias y si es el único:
 
-- si no existe, muestra cuántas tareas no se pueden ordenar;
-- si es único y `n` es a lo más 30, muéstralo; si `n` es mayor, muestra solo su primera y su última tarea;
+- si no existe, muestra cuántas tareas no se pueden ordenar, como en `Hay un ciclo: 4 tareas no se pueden ordenar`;
+- si es único y `n` es a lo más 30, muéstralo; si `n` es mayor, muestra solo su primera y su última tarea, como en `Orden único: empieza en 12 y termina en 45`;
 - si hay varios, muestra el primer paso del orden, contando desde 1, en que hay más de una tarea disponible, y cuáles son, en orden creciente.
 
 La primera línea trae `n` y la cantidad de precedencias, y después viene una precedencia por línea; si la primera línea trae además tres números más, la plantilla genera las precedencias. Con la entrada:

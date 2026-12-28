@@ -95,7 +95,7 @@ Una facultad debe repartir `E` exámenes, numerados desde 0, en `B` bloques de h
 
 Se busca el calendario con menos choques, y es un problema **NP-difícil**: si cada estudiante da exactamente dos exámenes, los exámenes son los nodos de un grafo, los estudiantes son sus arcos y un calendario sin choques con B bloques es un coloreo del grafo con B colores. Así, un algoritmo eficiente para los calendarios también decidiría si un grafo se puede colorear con tres colores, que es NP-completo.
 
-En esta parte, construye los conflictos y evalúa un calendario. Muestra cuántos pares de exámenes están en conflicto, el conflicto de mayor peso (si empatan, el de menor primer examen y, después, el de menor segundo examen), los choques del calendario y cuántos estudiantes tienen algún choque.
+En esta parte, construye los conflictos y evalúa un calendario. Muestra cuántos pares de exámenes están en conflicto, el conflicto de mayor peso (si empatan, el de menor primer examen y, después, el de menor segundo examen; si no hay conflictos, `Mayor conflicto: ninguno`), los choques del calendario y cuántos estudiantes tienen algún choque.
 
 La primera línea trae `E`, la cantidad de estudiantes y `B`; después viene una línea por estudiante con sus exámenes, y al final un calendario propuesto: el bloque de cada examen, de 0 a B − 1. Si la primera línea trae además una semilla, la plantilla genera estudiantes que dan de 2 a 5 exámenes cercanos en el plan de estudios, y un calendario al azar. Con la entrada:
 
