@@ -33,6 +33,17 @@ int main(void) {
 > [!WARNING]
 > `dias[5]` no existe en un arreglo de 5 elementos. C no revisa los límites por su cuenta y leería memoria que no le corresponde. En Bitbloom el compilador agrega esa revisión: si te sales del arreglo, el programa se detiene y te muestra el error.
 
+```pip
+idea: Un arreglo de `n` elementos va de la posición 0 a la `n - 1`. La posición `n` ya está afuera.
+question: ¿Qué recorrido pasa por todos los elementos de int v[8]?
+options:
+  - i desde 1 hasta 8
+  - i desde 0 hasta 7
+  - i desde 0 hasta 8
+answer: 1
+explain: El primero es v[0] y el último v[7]. Por eso el ciclo se escribe con i < 8.
+```
+
 ## Recorrer un arreglo
 
 La combinación natural para un arreglo es un `for` cuyo contador sirve de índice:
@@ -88,6 +99,17 @@ scanf("%d", &n);
 for (int i = 0; i < n; i++) {
     scanf("%d", &datos[i]);
 }
+```
+
+```pip
+idea: La capacidad es cuánto cabe y la cantidad usada es cuánto hay. Los ciclos llegan hasta la cantidad usada.
+question: El arreglo tiene capacidad 100 y leíste 3 datos. Si sumas las 100 casillas, ¿qué obtienes?
+options:
+  - La suma de los 3 datos
+  - Cualquier número
+  - Un error de compilación
+answer: 1
+explain: Nadie les dio un valor a las otras 97 casillas, así que contienen lo que haya quedado en la memoria.
 ```
 
 ```quiz

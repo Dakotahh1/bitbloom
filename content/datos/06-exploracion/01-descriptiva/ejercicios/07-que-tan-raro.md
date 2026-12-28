@@ -142,3 +142,23 @@ else:
 
 <!-- explicacion -->
 El puntaje z traduce el puntaje a "cuántas desviaciones sobre o bajo el promedio". Un 815 es el mejor del grupo y aun así queda bajo 2 desviaciones: con datos más o menos simétricos, pasar de 2 es raro, y nada en este grupo llega a tanto.
+
+<!-- pasos -->
+1. Calcula el promedio y la desviación de los puntajes, y muéstralos.
+2. El puntaje z es a cuántas desviaciones del promedio está el puntaje que leíste.
+3. Cuenta cuántos de la tabla son mayores que ese.
+4. Mira si el puntaje z se aleja más de 2, hacia cualquiera de los dos lados.
+
+<!-- ojo -->
+Un puntaje muy bajo también está fuera de lo común.
+
+<!-- pregunta -->
+```quiz
+question: El promedio es 700 y la desviación, 50. ¿Cuál es el puntaje z de 600?
+options:
+  - "2.00"
+  - "-2.00"
+  - "-100.00"
+answer: 1
+explain: Está 100 puntos más abajo, que son 2 desviaciones.
+```

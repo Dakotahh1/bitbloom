@@ -47,3 +47,21 @@ int main(void) {
 
 <!-- explicacion -->
 Cada `printf` muestra una línea y el `\n` del final hace el salto. También podrías hacerlo con un solo `printf("Hola, Bitbloom\nEstoy aprendiendo C\n");`, las dos formas son correctas.
+
+<!-- pasos -->
+1. Escribe la estructura mínima: la biblioteca de entrada y salida y la función principal con sus llaves.
+2. Muestra la primera línea y termina el texto con un salto de línea.
+3. Muestra la segunda igual que la primera, también con su salto.
+
+<!-- ojo -->
+Las dos líneas deben salir tal como están escritas: mayúsculas, comas y espacios también cuentan.
+
+<!-- pregunta -->
+```quiz
+question: Tu programa muestra las dos frases, pero en una misma línea. ¿Está bien?
+options:
+  - Sí, porque el texto es el mismo
+  - No, el enunciado pide dos líneas separadas
+answer: 1
+explain: Cada frase va en su propia línea, así que después de la primera tiene que haber un salto.
+```

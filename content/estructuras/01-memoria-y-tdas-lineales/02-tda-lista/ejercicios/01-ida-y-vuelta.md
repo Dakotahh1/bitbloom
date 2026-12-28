@@ -119,3 +119,24 @@ int main(void) {
 `nuevoEntero` le da a cada número su propia casilla en el heap. Si guardaras `&x`, todas las posiciones de la lista apuntarían a la misma variable.
 
 El espacio se escribe antes de cada número (`" %d"`), así no sobra uno al final. La vuelta funciona porque la lista de Bitbloom es doblemente enlazada: cada nodo sabe cuál es su anterior, y `list_prev` no tiene que recorrer desde el principio.
+
+<!-- pasos -->
+1. Lee cuántos datos vienen.
+2. Por cada uno, pide memoria para el número y agrégalo al final de la lista.
+3. Muestra la cantidad.
+4. Recorre desde el primero hacia adelante, y después, desde el último hacia atrás.
+5. Libera los datos y, al final, la lista.
+
+<!-- ojo -->
+La lista guarda direcciones: si agregas siempre la misma variable, todos los datos serán iguales.
+
+<!-- pregunta -->
+```quiz
+question: La entrada es «2 7 9». ¿Cuál es el primer dato de la lista?
+options:
+  - "2"
+  - "7"
+  - "9"
+answer: 1
+explain: El 2 dice cuántos datos vienen.
+```

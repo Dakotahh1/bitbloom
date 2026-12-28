@@ -101,3 +101,22 @@ print(pd.crosstab(encuesta["comuna"], encuesta["satisfaccion"], normalize="index
 
 <!-- explicacion -->
 Los conteos solos engañan cuando las comunas tienen distinta cantidad de respuestas. Las proporciones por fila permiten comparar: qué parte de cada comuna está satisfecha, sin importar cuántas personas respondieron.
+
+<!-- pasos -->
+1. Cuenta cuántas veces se da cada combinación de comuna y nivel.
+2. Repite la tabla como proporción, de manera que cada comuna sume 1.
+3. Redondea la segunda a dos decimales.
+
+<!-- ojo -->
+Las proporciones son sobre las respuestas de cada comuna, y no sobre las de todas.
+
+<!-- pregunta -->
+```quiz
+question: En una comuna respondieron 4 personas, y 3 dijeron «alta». ¿Qué proporción se muestra?
+options:
+  - "3.00"
+  - "0.75"
+  - "0.25"
+answer: 1
+explain: Son 3 de 4.
+```

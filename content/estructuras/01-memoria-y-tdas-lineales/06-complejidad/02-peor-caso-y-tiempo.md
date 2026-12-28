@@ -22,6 +22,16 @@ Una regla práctica: un programa en C hace del orden de 100 millones (10⁸) de 
 
 Con 200 000 datos, un algoritmo O(n log n) hace unos pocos millones de pasos y termina al instante. Uno O(n²) hace 40 000 millones: varios minutos. Con 1 000 datos los dos parecen rápidos, y por eso un programa cuadrático puede pasar todas tus pruebas pequeñas y fallar con datos reales.
 
+```pip
+idea: Antes de programar, mira cuántos datos pueden venir. Ese número ya te dice qué soluciones sirven.
+question: Vienen a lo más 1000 datos. ¿Alcanza con una solución O(n²)?
+options:
+  - Sí, es un millón de pasos
+  - No, con dos ciclos anidados nunca alcanza
+answer: 0
+explain: A 100 millones de pasos por segundo es casi instantáneo.
+```
+
 ## Lo que cuesta cada estructura
 
 Este es el resumen del módulo, en notación O:
@@ -67,6 +77,10 @@ int main(void) {
 Cada número sale de una cuenta con el anterior, así que con la misma semilla la secuencia es siempre la misma. Por eso las pruebas saben qué resultado esperar, aunque nadie haya escrito los datos. `siguiente` devuelve números entre 0 y 16 777 215; con `% 100` quedan entre 0 y 99.
 
 En estos ejercicios, una solución O(n²) da la respuesta correcta en los ejemplos y se pasa del tiempo en las pruebas grandes. El desafío es encontrar una mejor.
+
+```pip
+idea: "Escribir primero la solución lenta no es perder tiempo: te sirve para comparar resultados con datos chicos."
+```
 
 ```quiz
 question: "Buscar un valor en un arreglo desordenado de n datos, ¿qué complejidad tiene en el peor caso?"

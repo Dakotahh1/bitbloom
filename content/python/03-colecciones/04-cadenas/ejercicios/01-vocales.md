@@ -51,3 +51,22 @@ print(f"Vocales: {vocales}")
 
 <!-- explicacion -->
 En Python, las letras con tilde son un carácter más, así que se pueden incluir en el texto de vocales sin problema. En C esto era más complicado, porque ocupan dos `char`. Pasar cada carácter a minúscula reduce las comparaciones a la mitad.
+
+<!-- pasos -->
+1. Recorre el texto letra por letra.
+2. Pasa cada una a minúscula y mira si está entre las vocales.
+3. Si está, cuéntala.
+
+<!-- ojo -->
+Las vocales con tilde también cuentan.
+
+<!-- pregunta -->
+```quiz
+question: ¿Cuántas vocales tiene «ÁRBOL alto»?
+options:
+  - "2"
+  - "3"
+  - "4"
+answer: 2
+explain: "Son Á, O, a y o: cuentan las mayúsculas y las que llevan tilde."
+```

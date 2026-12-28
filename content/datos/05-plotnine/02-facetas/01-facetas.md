@@ -39,6 +39,17 @@ p.show()
 
 Todos los paneles comparten los ejes, así que se pueden comparar de un vistazo. Si los grupos tienen rangos muy distintos, `facet_wrap("seccion", scales="free_y")` deja que cada panel ajuste su eje y, a costa de que la comparación ya no sea directa.
 
+```pip
+idea: Comparar es fácil cuando todo está en la misma escala. Si la cambias entre paneles, avísalo en el gráfico.
+question: Con scales="free_y", la barra de un panel se ve más alta que la de otro. ¿Vale más?
+options:
+  - Sí, siempre
+  - No se sabe sin mirar los números de cada eje
+  - Solo si tienen el mismo color
+answer: 1
+explain: Cada panel tiene su propia escala, y las alturas ya no se comparan a simple vista.
+```
+
 `ncol` y `nrow` fijan cuántas columnas o filas de paneles hay: con `facet_wrap("seccion", ncol=1)` quedan uno debajo del otro.
 
 ## Dos variables: facet_grid
@@ -59,6 +70,10 @@ curso["asiste"] = curso["asistencia"].ge(0.8).map({True: "asiste", False: "falta
 ## Facetas o colores
 
 Las facetas y el color resuelven el mismo problema de dos formas. Con pocos grupos y pocos puntos, el color en un solo gráfico basta. Con muchos puntos que se tapan entre sí, o con más de cuatro o cinco grupos, las facetas se leen mejor.
+
+```pip
+idea: Si dudas, prueba las dos formas y quédate con la que responde tu pregunta de una sola mirada.
+```
 
 ```quiz
 question: ¿Qué arma facet_wrap("comuna") en un gráfico de una encuesta con 6 comunas?

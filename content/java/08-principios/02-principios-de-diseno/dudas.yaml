@@ -1,0 +1,148 @@
+- question: ¿Para qué sirven los principios de diseño?
+  also:
+    - qué es un principio de diseño
+    - qué es SOLID
+  lesson: reconocer-un-mal-diseno
+  answer: |
+    Para que un programa se pueda cambiar sin tocarlo entero. Aquí ves tres:
+
+    - **abierto-cerrado**: agregar sin modificar lo que funciona;
+    - **sustitución**: cualquier subclase sirve donde se esperaba la superclase;
+    - **inversión de dependencias**: lo importante depende de interfaces, y no de detalles.
+
+    Son consejos, no leyes. SOLID es la sigla que los junta con otros dos.
+- question: ¿Qué es el principio abierto-cerrado?
+  also:
+    - OCP
+    - abierto para extender y cerrado para modificar
+    - agregar algo nuevo sin cambiar lo que funciona
+  lesson: abierto-y-cerrado#el-principio
+  answer: |
+    Que puedas agregar algo nuevo **escribiendo código nuevo**, sin abrir el que ya funciona.
+
+    Se logra con una interfaz: `Caja` suma el precio de cualquier `Helado`, y una malteada es una clase más que la implementa. En `Caja` no cambia nada.
+- question: ¿Qué hago con un if que crece con cada tipo nuevo?
+  also:
+    - un switch por tipo
+    - muchos else if para cada tipo
+    - reemplazar un switch por clases
+  lesson: abierto-y-cerrado#como-se-ve-cuando-falta
+  answer: |
+    Cámbialo por polimorfismo: una interfaz con lo que cambia, y una clase por cada caso.
+
+    ```java
+    interface Helado {
+        int precio();
+    }
+    ```
+
+    Así, `total += h.precio();` reemplaza a toda la cadena. Un `if` que pregunta por el tipo suele estar repetido en otros lugares, y con esto se arreglan todos.
+- question: ¿Qué es el principio de sustitución de Liskov?
+  also:
+    - LSP
+    - usar una subclase donde se esperaba la superclase
+    - una subclase que rompe la promesa
+  lesson: cumplir-lo-prometido#el-principio-de-sustitucion
+  answer: |
+    Que el código que usa una clase funcione bien con **cualquiera de sus subclases, sin saber cuál es**.
+
+    Una subclase puede hacer las cosas de otra manera, o hacer más. No puede aceptar menos datos, entregar menos de lo prometido ni negarse a hacerlo.
+- question: ¿Qué hago si un método heredado no tiene sentido en mi subclase?
+  also:
+    - lanzar una excepción en un método heredado
+    - la subclase no puede hacer algo de la superclase
+    - es un, pero no se comporta igual
+  lesson: cumplir-lo-prometido#un-es-un-que-no-lo-es
+  answer: |
+    Es señal de que esa herencia no corresponde, aunque en castellano suene bien. No salgas del paso con una excepción: quien reciba el objeto no la espera.
+
+    Separa lo que se promete: una interfaz `Legible` para lo que solo se lee, y `Editable` para lo que además se escribe. Cada clase promete lo que puede cumplir.
+- question: ¿Qué es la inversión de dependencias?
+  also:
+    - DIP
+    - depender de abstracciones
+    - depender de una interfaz y no de un detalle
+  lesson: depender-de-lo-que-hace#el-principio
+  answer: |
+    Que la clase importante no dependa de los detalles, como un archivo o una impresora. Declara en una interfaz **lo que necesita**, y los detalles la implementan.
+
+    Se llama inversión porque una flecha del diagrama se da vuelta: antes el informe apuntaba al archivo, y ahora el archivo apunta a la interfaz del informe.
+- question: ¿Qué es la inyección de dependencias?
+  also:
+    - recibir los objetos en el constructor
+    - hacer new adentro o recibirlo
+    - pasar un objeto por el constructor
+  lesson: depender-de-lo-que-hace#recibir-en-vez-de-crear
+  answer: |
+    Es recibir ya creados los objetos que usas, en vez de hacer `new` adentro:
+
+    ```java
+    public InformeDeLluvia(Fuente fuente, Salida salida) {
+        this.fuente = fuente;
+        this.salida = salida;
+    }
+    ```
+
+    Así se ve de qué depende la clase, y para cambiar de fuente se toca solo el lugar que la crea.
+- question: ¿Cómo pruebo una clase que usa la fecha, el azar o un archivo?
+  also:
+    - probar con datos inventados
+    - una clase que no se puede probar
+    - Random dentro de un método
+  lesson: depender-de-lo-que-hace#recibir-en-vez-de-crear
+  answer: |
+    Saca ese detalle a una interfaz y recíbelo en el constructor. El programa real usa el de verdad, y la prueba, uno que entrega lo que tú quieras:
+
+    ```java
+    class DadoDePrueba implements Dado {
+        @Override
+        public int lanzar() {
+            return 6;
+        }
+    }
+    ```
+- question: ¿Dónde se hace el new si la clase recibe todo?
+  also:
+    - quién crea los objetos
+    - dónde se elige la clase concreta
+  lesson: abierto-y-cerrado#no-se-puede-cerrar-todo
+  answer: |
+    En un solo lugar, casi siempre `main` o un método que crea los objetos. Ahí se elige la clase concreta y se arma el programa:
+
+    ```java
+    new InformeDeLluvia(new SemanaDePrueba(), new Pantalla()).generar();
+    ```
+- question: ¿Cómo sé si mi diseño está mal?
+  also:
+    - señales de un mal diseño
+    - un cambio me obliga a tocar muchas clases
+    - mi código es difícil de cambiar
+  lesson: reconocer-un-mal-diseno
+  answer: |
+    Por lo que molesta al cambiarlo:
+
+    - para agregar un caso hay que abrir varias clases;
+    - hay que preguntar de qué subclase es un objeto antes de usarlo;
+    - una clase no se puede probar sin un archivo o la pantalla;
+    - un método usa casi solo datos de otra clase.
+
+    La tabla de la lección dice qué probar en cada caso.
+- question: ¿Siempre tengo que hacer una interfaz?
+  also:
+    - cuándo sobra una interfaz
+    - demasiadas clases para un programa chico
+    - exagerar con el diseño
+  lesson: reconocer-un-mal-diseno#sin-exagerar
+  answer: |
+    No. Una interfaz con una sola clase, y sin que nadie espere otra, es más código que leer.
+
+    Vale la pena cuando hay más de una versión, cuando la esperas o cuando la necesitas para probar. Si dudas, espera al segundo caso: ahí se ve qué cambia de verdad.
+- question: ¿Qué es un agente?
+  also:
+    - diferencia entre un objeto y un agente
+    - programación con agentes
+  lesson: reconocer-un-mal-diseno#que-viene-despues-de-los-objetos
+  answer: |
+    Una pieza de programa que tiene objetivos y actúa por su cuenta: observa, decide y se comunica con otras. Un objeto, en cambio, espera a que alguien llame a uno de sus métodos.
+
+    Por dentro suelen estar hechos con objetos.

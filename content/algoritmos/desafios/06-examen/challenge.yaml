@@ -1,0 +1,6 @@
+title: "Examen"
+description: "Cuatro problemas de todo el curso: una búsqueda binaria con su invariante, un recorrido en anchura por un grafo implícito, programación dinámica con reconstrucción y un problema NP-difícil con una aproximación y una búsqueda exacta."
+module: np-hard
+kind: certamen
+timeLimit: 120
+difficulty: dificil

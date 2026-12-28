@@ -3,6 +3,8 @@
 import type { LangId } from '$lib/content/types';
 import { perWorld } from '$lib/languages/registry';
 import { migrateGameRecords } from './game-records';
+import { migrateRenames } from './renames';
+import { emptyHelp, type HelpState } from '$lib/companion/help/leaves';
 import { dayKey } from '$lib/gamification/dates';
 import type { StreakState } from '$lib/gamification/streak';
 import { idbGet, idbSave, plain } from './persist';
@@ -75,6 +77,8 @@ export interface Progress {
   notes: Record<string, string>;
   counters: Record<string, number>;
   seenTips: string[];
+  /** Pip's leaves and the help already open in each exercise. */
+  help: HelpState;
 }
 
 const emptyLang = (): LangProgress => ({
@@ -99,6 +103,7 @@ export const emptyProgress = (): Progress => ({
   notes: {},
   counters: {},
   seenTips: [],
+  help: emptyHelp(),
 });
 
 export const progress = $state<Progress>(emptyProgress());
@@ -106,16 +111,20 @@ export const progressStatus = $state({ ready: false });
 
 const KEY = 'progress';
 
+/** Takes progress from any version: what did not exist back then, like a new world, starts empty. */
+function restore(saved: Partial<Progress>) {
+  const base = emptyProgress();
+  Object.assign(progress, base, saved, {
+    games: migrateGameRecords(saved.games),
+    streak: { ...base.streak, ...saved.streak },
+    langs: perWorld((l) => ({ ...emptyLang(), ...saved.langs?.[l] })),
+  });
+  migrateRenames(progress.langs, progress.notes);
+}
+
 export async function loadProgress() {
   const saved = await idbGet<Partial<Progress> | null>(KEY, null);
-  if (saved) {
-    const base = emptyProgress();
-    Object.assign(progress, base, saved, {
-      games: migrateGameRecords(saved.games),
-      streak: { ...base.streak, ...saved.streak },
-      langs: perWorld((l) => ({ ...emptyLang(), ...saved.langs?.[l] })),
-    });
-  }
+  if (saved) restore(saved);
   progressStatus.ready = true;
 }
 
@@ -183,8 +192,7 @@ export function importProgress(json: string): boolean {
   try {
     const data = JSON.parse(json);
     if (data?.app !== 'bitbloom' || !data.progress) return false;
-    const base = emptyProgress();
-    Object.assign(progress, base, data.progress, { games: migrateGameRecords(data.progress.games) });
+    restore(data.progress);
     return true;
   } catch {
     return false;

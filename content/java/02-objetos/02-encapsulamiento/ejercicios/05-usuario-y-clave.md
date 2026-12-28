@@ -199,3 +199,13 @@ public class Main {
 
 <!-- explicacion -->
 La clave entra a la clase y nunca sale: no hay `getClave()`. Cualquier revisión se hace por dentro. `esSegura` es `private` porque es un detalle de cómo trabaja la clase, no algo que ofrezca a los demás, y `static` porque no usa los datos de ningún usuario. Fíjate en el segundo ejemplo: el tercer fallo bloquea y el cuarto intento ya muestra `Usuario bloqueado`, aunque la clave sea correcta.
+
+<!-- pasos -->
+1. Guarda el nombre, la clave y cuántos fallos seguidos lleva. Con tres queda bloqueado.
+2. Al ingresar, revisa primero si está bloqueado. Si acierta, los fallos vuelven a cero. Si no, suma uno.
+3. Para cambiar la clave, revisa en el orden del enunciado y entrega el mensaje del primer problema.
+4. Un método aparte revisa si una clave es segura, letra por letra.
+5. En el principal, elige el mensaje según lo que respondió el usuario.
+
+<!-- ojo -->
+Los fallos tienen que ser seguidos: un ingreso correcto borra los anteriores.

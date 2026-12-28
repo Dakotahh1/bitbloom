@@ -7,7 +7,7 @@ tags:
   - startsWith
 summary: Separa una publicación en palabras y muestra las que son hashtags.
 hints:
-  - Lee la línea completa con nextLine y córtala con split("\\s+"), que separa por uno o más espacios.
+  - Lee la línea completa con readLine y córtala con split("\\s+"), que separa por uno o más espacios.
   - text: Una palabra es un hashtag si startsWith("#") y tiene más de un carácter.
     after: 2
   - text: Si la línea empieza con espacios, split deja un primer pedazo vacío. trim() antes de cortar lo evita.
@@ -50,12 +50,12 @@ Hashtags: 3
 
 <!-- solucion -->
 ```java
-import java.util.Scanner;
+import java.io.*;
 
 public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        String publicacion = sc.nextLine();
+    public static void main(String[] args) throws IOException {
+        BufferedReader lector = new BufferedReader(new InputStreamReader(System.in));
+        String publicacion = lector.readLine();
         String[] palabras = publicacion.trim().split("\\s+");
         int cantidad = 0;
         for (String palabra : palabras) {
@@ -71,3 +71,23 @@ public class Main {
 
 <!-- explicacion -->
 `split` entrega un arreglo de `String`, y el `for` mejorado lo recorre sin índices. Con `split(" ")`, los dos espacios entre `en` y `#Bitbloom` dejarían una palabra vacía en medio; el patrón `\\s+` los trata como un solo separador. El `#` solo se descarta con `length() > 1`: empieza con `#`, pero no tiene nada después.
+
+<!-- pasos -->
+1. Corta la línea en palabras, aunque haya varios espacios seguidos.
+2. Recorre las palabras y quédate con las que empiezan con el signo y tienen algo más.
+3. Muestra cada una en minúsculas y cuéntala.
+4. Al final, muestra cuántas fueron.
+
+<!-- ojo -->
+Un signo # suelto no es un hashtag.
+
+<!-- pregunta -->
+```quiz
+question: "¿Cuántos hashtags hay en: Hoy usé # en #Java y en C#?"
+options:
+  - "1"
+  - "2"
+  - "3"
+answer: 0
+explain: "Solo #Java. El signo suelto no tiene nada después, y C# no empieza con él."
+```

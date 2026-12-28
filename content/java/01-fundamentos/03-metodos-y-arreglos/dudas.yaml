@@ -1,0 +1,356 @@
+- question: ¿Cómo convierto un número en texto?
+  also:
+    - pasar de int a String
+    - para qué sirve String.valueOf
+  lesson: texto#varios-numeros-en-una-linea
+  answer: |
+    Con `String.valueOf(42)`, o pegándolo a un texto vacío: `"" + 42`.
+
+    Para mostrarlo no hace falta: `println` y el `+` con un texto lo convierten solos.
+- question: ¿Qué es un método?
+  also:
+    - qué es una función en java
+    - para qué sirven los métodos
+    - cómo creo un método
+  lesson: metodos
+  answer: |
+    Es un bloque con nombre que recibe datos, hace un trabajo y puede devolver un resultado. En C se llamaba función.
+
+    ```java
+    static int cuadrado(int x) {
+        return x * x;
+    }
+    ```
+
+    Va dentro de la clase, al lado de `main`, y se usa por su nombre: `cuadrado(7)`.
+- question: ¿Por qué mis métodos llevan static?
+  also:
+    - para qué sirve static en un método
+    - non-static method cannot be referenced from a static context
+    - no puedes usar un método desde static sin un objeto
+  lesson: metodos
+  answer: |
+    Un método `static` pertenece a la clase y se llama sin crear objetos. `main` es `static`, así que solo puede llamar directamente a métodos que también lo sean.
+
+    Si te falta, el programa no compila. Cuando veas clases y objetos vas a escribir métodos sin `static`.
+- question: ¿Qué hace return?
+  also:
+    - devolver un valor
+    - diferencia entre return y mostrar
+    - qué significa void
+  lesson: metodos#return
+  answer: |
+    Entrega el resultado a quien llamó al método y lo termina ahí mismo. Un método `void` no devuelve nada.
+
+    Devolver no es mostrar: el resultado hay que guardarlo o usarlo.
+
+    ```java
+    int r = cuadrado(7);
+    ```
+- question: ¿Qué significa "Falta un return"?
+  also:
+    - missing return statement
+    - el método debe devolver algo en todos los caminos
+    - mi método no compila y tiene return
+  lesson: metodos#return
+  answer: |
+    Tu método promete devolver algo, pero hay un camino en que no lo hace. Suele pasar cuando todos los `return` están dentro de un `if`.
+
+    Agrega uno al final para el caso que falta. Java revisa los caminos sin fijarse en si pueden ocurrir de verdad.
+- question: ¿Por qué mi variable no cambia después de llamar al método?
+  also:
+    - el método no modifica mi variable
+    - los parámetros son copias
+    - paso por valor
+  lesson: metodos#los-parametros-son-copias
+  answer: |
+    Porque el método recibe una **copia** del número. Lo que haga con ella no toca la original.
+
+    Haz que lo devuelva y guárdalo:
+
+    ```java
+    puntos = duplicar(puntos);
+    ```
+- question: ¿Qué es la sobrecarga de métodos?
+  also:
+    - dos métodos con el mismo nombre
+    - overload
+    - mismo nombre con distintos parámetros
+  lesson: metodos#sobrecarga
+  answer: |
+    Tener varios métodos con el mismo nombre que reciben parámetros distintos. Java elige cuál usar según lo que le pases.
+
+    Tienen que diferenciarse en la cantidad o en el tipo de los parámetros. Que solo cambie lo que devuelven no alcanza.
+- question: ¿Qué es la recursión?
+  also:
+    - un método que se llama a sí mismo
+    - qué es el caso base
+    - StackOverflowError
+  lesson: metodos#un-metodo-que-se-llama-a-si-mismo
+  answer: |
+    Es un método que se llama a sí mismo con un problema más chico. Necesita un **caso base**, que responde sin volver a llamar.
+
+    Si falta el caso base, o nunca se llega a él, el programa se detiene con un `StackOverflowError`.
+- question: ¿Cómo creo un arreglo en Java?
+  also:
+    - qué es int[]
+    - declarar un arreglo
+    - qué hace new int
+    - un vector de textos
+  lesson: arreglos
+  answer: |
+    Con `new` y su tamaño, que ya no cambia. Si sabes los valores, escríbelos entre llaves:
+
+    ```java
+    int[] notas = new int[4];
+    String[] dias = {"lunes", "martes"};
+    ```
+
+    Uno nuevo parte con ceros; si es de textos, con `null`.
+- question: ¿Cómo recorro un arreglo en Java?
+  also:
+    - for each
+    - qué significa for con dos puntos
+    - pasar por todos los elementos
+  lesson: arreglos#recorrer-un-arreglo
+  answer: |
+    Si necesitas la posición, con un `for` de `0` a `length - 1`. Si solo necesitas los valores, con un for-each:
+
+    ```java
+    for (int n : numeros) {
+        suma += n;
+    }
+    ```
+
+    En el for-each, cambiar `n` no cambia el arreglo.
+- question: ¿Qué significa ArrayIndexOutOfBoundsException?
+  also:
+    - index out of bounds for length
+    - posición que no existe en el arreglo
+    - índice fuera de rango
+  lesson: arreglos
+  answer: |
+    Pediste una posición que el arreglo no tiene. El mensaje dice cuál y el largo: `Index 5 out of bounds for length 5`.
+
+    En un arreglo de largo 5, la última es la 4. Lo más común es un ciclo con `<=` donde iba `<`.
+- question: ¿Cuándo es length y cuándo length()?
+  also:
+    - largo de un arreglo
+    - length con o sin paréntesis
+    - cuántos elementos tiene un arreglo
+  lesson: arreglos
+  answer: |
+    En un arreglo es `notas.length`, sin paréntesis. En un `String` es `nombre.length()`, con paréntesis, porque ahí es un método.
+- question: ¿Por qué al mostrar un arreglo sale [I@ y letras raras?
+  also:
+    - imprimir un arreglo completo
+    - qué hace Arrays.toString
+    - mostrar todos los valores del arreglo
+  lesson: arreglos#la-clase-arrays
+  answer: |
+    `println` con un arreglo muestra su tipo y una dirección, no lo que guarda. Para ver los valores:
+
+    ```java
+    System.out.println(Arrays.toString(v));
+    ```
+
+    Hay que importar `java.util.Arrays`.
+- question: ¿Por qué al cambiar un arreglo cambia también el otro?
+  also:
+    - copiar un arreglo
+    - el método modificó mi arreglo
+    - qué es una referencia
+  lesson: arreglos#arreglos-y-metodos
+  answer: |
+    Porque las dos variables apuntan al **mismo** arreglo. `b = a` no lo copia, y pasarlo a un método tampoco.
+
+    Si quieres una copia, crea uno nuevo del mismo largo y pasa los valores uno por uno.
+- question: ¿Cómo ordeno un arreglo de menor a mayor?
+  also:
+    - Arrays.sort
+    - ordenar números
+    - ordenar un arreglo de textos
+  lesson: arreglos#la-clase-arrays
+  answer: |
+    Con `Arrays.sort(v)`, que ordena el mismo arreglo, de menor a mayor. No devuelve nada: después de llamarlo, `v` ya está ordenado.
+
+    Con textos ordena alfabéticamente, con las mayúsculas antes que las minúsculas.
+- question: ¿Cómo hago una matriz en Java?
+  also:
+    - arreglo de dos dimensiones
+    - qué es int[][]
+    - recorrer filas y columnas
+  lesson: arreglos#matrices
+  answer: |
+    Es un arreglo de arreglos. Se crea con filas y columnas, y se recorre con dos ciclos:
+
+    ```java
+    int[][] m = new int[2][3];
+    for (int f = 0; f < m.length; f++) {
+        for (int c = 0; c < m[f].length; c++) {
+            m[f][c] = 0;
+        }
+    }
+    ```
+
+    `m.length` son las filas y `m[f].length`, las columnas de esa fila.
+- question: ¿Cómo separo una línea en palabras?
+  also:
+    - qué hace split
+    - cortar un texto por comas
+    - qué significa \\s+
+    - separar un texto en pedazos
+  lesson: texto#separar-con-split
+  answer: |
+    Con `split`, que recibe el separador y entrega un arreglo con los pedazos:
+
+    ```java
+    String[] partes = linea.split(",");
+    ```
+
+    Si puede haber más de un espacio, usa `linea.trim().split("\\s+")`.
+- question: ¿Cómo leo varios números de una misma línea con BufferedReader?
+  also:
+    - convertir los pedazos de split en enteros
+    - leer una línea de números
+    - pasar una línea a un arreglo de enteros
+  lesson: texto#varios-numeros-en-una-linea
+  answer: |
+    Corta la línea con `split` y convierte cada pedazo con `Integer.parseInt`:
+
+    ```java
+    String[] partes = lector.readLine().trim().split("\\s+");
+    int[] v = new int[partes.length];
+    for (int i = 0; i < partes.length; i++) {
+        v[i] = Integer.parseInt(partes[i]);
+    }
+    ```
+- question: ¿Cómo recorro un texto letra por letra en Java?
+  also:
+    - charAt dentro de un ciclo
+    - contar vocales
+    - revisar cada letra de una palabra
+  lesson: texto
+  answer: |
+    Con un `for` desde 0 hasta antes de `length()`, y `charAt(i)` para cada letra:
+
+    ```java
+    for (int i = 0; i < palabra.length(); i++) {
+        char c = palabra.charAt(i);
+    }
+    ```
+
+    Un `char` se compara con `==` y comillas simples: `c == 'a'`.
+- question: ¿Cómo sé si un carácter es letra, dígito o mayúscula?
+  also:
+    - Character.isDigit
+    - isLetter
+    - isUpperCase
+    - saber si una letra es mayúscula
+  lesson: texto#un-char-es-un-numero
+  answer: |
+    La clase `Character` trae las preguntas listas: `Character.isDigit(c)`, `Character.isLetter(c)`, `Character.isUpperCase(c)`. Responden `true` o `false`.
+
+    Para cambiar una letra están `Character.toUpperCase(c)` y `Character.toLowerCase(c)`.
+- question: ¿Cómo paso un carácter a número?
+  also:
+    - convertir un char en int
+    - restar '0'
+    - por qué me sale 55 en vez de 7
+    - posición de una letra en el abecedario
+  lesson: texto#un-char-es-un-numero
+  answer: |
+    Un `char` guarda un código, no el dígito: el de `'7'` es 55. Resta el de `'0'`, y como van seguidos queda el valor:
+
+    ```java
+    int d = c - '0';
+    ```
+
+    Con letras es igual: `c - 'a'` da 0 para la `a`, 1 para la `b` y así.
+- question: ¿Cómo busco algo dentro de un texto?
+  also:
+    - qué hace indexOf
+    - contains
+    - saber si empieza con una letra
+    - reemplazar una parte del texto
+  lesson: texto#buscar-y-cambiar-dentro-de-un-texto
+  answer: |
+    - `s.contains("ab")` dice si aparece.
+    - `s.indexOf("ab")` dice en qué posición, o `-1` si no está.
+    - `s.startsWith("ab")` y `s.endsWith("ab")` miran los extremos.
+    - `s.replace("a", "o")` entrega el texto cambiado.
+
+    Ninguno modifica el texto original.
+- question: ¿Cómo sé qué texto va antes en orden alfabético?
+  also:
+    - compareTo
+    - comparar dos textos con menor que
+    - ordenar dos palabras
+  lesson: texto#buscar-y-cambiar-dentro-de-un-texto
+  answer: |
+    Con `a.compareTo(b)`: da un número negativo si `a` va antes, 0 si son iguales y positivo si va después.
+
+    ```java
+    if (a.compareTo(b) < 0)
+    ```
+
+    `<` y `>` no sirven con textos.
+- question: ¿Para qué sirve StringBuilder?
+  also:
+    - armar un texto dentro de un ciclo
+    - qué hace append
+    - dar vuelta una palabra
+    - invertir un texto
+  lesson: texto#stringbuilder
+  answer: |
+    Es un texto que sí se puede modificar. Sirve para armarlo de a poco: `append` agrega al final, `insert` en una posición y `reverse` lo da vuelta.
+
+    ```java
+    StringBuilder sb = new StringBuilder();
+    sb.append("hola");
+    String listo = sb.toString();
+    ```
+- question: ¿Por qué 0.1 + 0.2 no da 0.3?
+  also:
+    - comparar dos double
+    - error de precisión
+    - el resultado sale 0.30000000000000004
+  lesson: conversiones#los-decimales-no-son-exactos
+  answer: |
+    Porque los decimales se guardan en binario, y algunos no caben completos. El error es mínimo, pero `==` lo nota.
+
+    Compara con una tolerancia:
+
+    ```java
+    if (Math.abs(a - b) < 0.000001)
+    ```
+- question: ¿Por qué no puedo sumar dos byte y guardarlos en un byte?
+  also:
+    - byte c = a + b no compila
+    - float f = 2.5 no compila
+    - para qué sirven byte y short
+  lesson: conversiones#dos-errores-de-compilacion-tipicos
+  answer: |
+    Las cuentas con `byte` y `short` se hacen como `int`, y un `int` no se guarda solo en algo más chico. Pide la conversión: `byte c = (byte) (a + b);`.
+
+    Con `float f = 2.5;` pasa parecido: `2.5` es un `double`. Se escribe `2.5f`.
+- question: ¿Qué es un paquete?
+  also:
+    - package
+    - qué trae java.lang
+    - import con asterisco
+  lesson: paquetes-y-args#paquetes
+  answer: |
+    Un grupo de clases sobre un mismo tema. `java.util` trae `Scanner` y `Arrays`; `java.io`, lo que lee y escribe archivos.
+
+    `import java.util.*;` trae todas las de ese paquete. `java.lang`, con `String` y `Math`, viene siempre.
+- question: ¿Cómo uso los argumentos de main?
+  also:
+    - args.length
+    - pasar datos por la terminal
+    - java Main con parámetros
+  lesson: paquetes-y-args#que-es-args
+  answer: |
+    `args` es un arreglo de textos con lo que se escribió después del nombre de la clase. En `java Main hola 25`, `args[0]` es `"hola"` y `args[1]` es `"25"`.
+
+    Si es un número, hay que convertirlo con `Integer.parseInt`. Si no se escribe nada, `args.length` es 0.

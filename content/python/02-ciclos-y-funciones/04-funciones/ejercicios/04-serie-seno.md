@@ -118,3 +118,13 @@ print(f"{mi_seno(x, n):.6f}")
 
 <!-- explicacion -->
 Cada función resuelve una parte y `mi_seno` las combina. El exponente de cada término es `2 * k + 1`, que genera 1, 3, 5, 7..., y el signo depende de si `k` es par. Este formato, con una serie y funciones obligatorias que no pueden usar los operadores ya hechos, aparece seguido en los certámenes del curso.
+
+<!-- pasos -->
+1. Escribe la potencia multiplicando la base tantas veces como diga el exponente.
+2. Escribe el factorial de la misma forma.
+3. En la tercera función, repite una vez por término. El exponente es impar: 1, 3, 5.
+4. Cada término es la potencia dividida por el factorial del mismo exponente.
+5. Súmalo o réstalo según la vuelta, y devuelve la suma.
+
+<!-- ojo -->
+Lo que se lee es la cantidad de términos, no el último exponente.

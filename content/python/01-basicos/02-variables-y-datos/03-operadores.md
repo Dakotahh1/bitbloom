@@ -19,6 +19,17 @@ Ojo con la división: en Python, `/` siempre da un `float`, incluso `8 / 2` da `
 
 `//` y `%` trabajan juntos: `//` dice cuántas veces cabe un número en otro y `%` cuánto sobra.
 
+```pip
+idea: "`//` dice cuántas veces cabe un número en otro y `%`, cuánto sobra. Juntos sirven para repartir y para cambiar de unidad."
+question: Tienes 23 huevos y cajas de 6. ¿Qué operación dice cuántos huevos sobran?
+options:
+  - "23 / 6"
+  - "23 // 6"
+  - "23 % 6"
+answer: 2
+explain: "23 // 6 da las 3 cajas que se llenan, y 23 % 6, los 5 huevos que sobran."
+```
+
 ```python run
 minutos = 135
 horas = minutos // 60
@@ -60,6 +71,17 @@ print(f"Con dos decimales: {promedio:.2f}")
 ```
 
 Lo que va después de los dos puntos es el **formato**: `.1f` muestra un decimal y `.2f` dos. Es el equivalente al `%.2f` de C. Entre las llaves puedes poner cualquier expresión, como `{precio * 2}`.
+
+```pip
+idea: El formato cambia cómo se muestra el número, no cuánto vale la variable.
+question: x vale 2.718 y haces print(f"{x:.1f}"). ¿Cuánto vale x después?
+options:
+  - "2.7"
+  - "2.718"
+  - El texto 2.7
+answer: 1
+explain: La f-string arma un texto con el número redondeado. La variable sigue igual.
+```
 
 > [!NOTE]
 > Entre la `f` y la comilla no puede haber espacios: `f "texto"` es un error.

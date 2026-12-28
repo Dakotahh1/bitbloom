@@ -86,3 +86,11 @@ public class Main {
 
 <!-- explicacion -->
 Los métodos no reciben parámetros porque trabajan con el ancho y el alto del objeto que los llama: `r.area()` usa los de `r`. Si los métodos llevaran `static`, no compilaría, porque un método `static` no pertenece a ningún objeto y no tiene un ancho que usar.
+
+<!-- pasos -->
+1. Declara en la clase los dos atributos enteros.
+2. Para el área, multiplica los dos atributos y entrega el resultado.
+3. Para el perímetro, suma los cuatro lados.
+
+<!-- ojo -->
+Los métodos no reciben nada: usan el ancho y el alto del propio objeto.

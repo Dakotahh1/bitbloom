@@ -82,3 +82,13 @@ print(cifrado)
 
 <!-- explicacion -->
 `ord` convierte la letra en un número para poder sumarle `k`, el módulo 26 hace que la cuenta dé la vuelta y `chr` la vuelve a convertir en letra. Como los textos son inmutables, el resultado se arma en una cadena nueva. La condición `"a" <= c <= "z"` revisa que sea una letra minúscula del alfabeto inglés.
+
+<!-- pasos -->
+1. Recorre el mensaje y decide qué hacer con cada carácter.
+2. Si es una letra, averigua su lugar en el alfabeto, contando desde 0.
+3. Súmale k y quédate con el resto al dividir por 26, para dar la vuelta después de la z.
+4. Convierte ese lugar otra vez en una letra, cuidando si era mayúscula.
+5. Lo que no es letra pasa igual.
+
+<!-- ojo -->
+Los espacios y los signos no se cifran.

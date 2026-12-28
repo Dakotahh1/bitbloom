@@ -106,3 +106,23 @@ plt.show()
 
 <!-- explicacion -->
 El índice de la Series son los locales y sus valores, los totales: justo lo que `plt.bar` necesita en cada eje. Como la Series ya está ordenada, las barras quedan de mayor a menor, que es lo más fácil de leer. También sirve `por_local.plot(kind="bar")`.
+
+<!-- pasos -->
+1. Crea la columna del total y súmala por local.
+2. Ordena de mayor a menor y muestra el resultado.
+3. Dibuja barras con los nombres de los locales y sus totales.
+4. Agrega un título y muestra el gráfico.
+
+<!-- ojo -->
+Las barras van en el mismo orden que la lista: primero el local que más vendió.
+
+<!-- pregunta -->
+```quiz
+question: ¿Qué va en el eje x de este gráfico?
+options:
+  - Los pesos
+  - Los locales
+  - Las fechas
+answer: 1
+explain: Hay una barra por local, y su alto son los pesos.
+```

@@ -1,0 +1,191 @@
+- question: ¿Qué es un grafo?
+  also:
+    - para qué sirve un grafo
+    - nodos y aristas
+    - qué es una arista
+  lesson: representar-un-grafo
+  answer: |
+    Es un conjunto de **nodos** unidos por **aristas**. Sirve para todo lo que está hecho de relaciones: ciudades y caminos, personas y amistades, ramos y requisitos.
+
+    A diferencia de un árbol, puede tener ciclos, y partes que no están unidas entre sí.
+- question: ¿Qué diferencia hay entre un grafo dirigido y uno no dirigido?
+  also:
+    - aristas en un solo sentido
+    - cuándo agrego la arista en los dos sentidos
+  lesson: representar-un-grafo#vocabulario
+  answer: |
+    En uno **dirigido**, la arista va de un nodo a otro, como seguir a alguien. En uno **no dirigido** vale en los dos sentidos, como una amistad, y se guarda dos veces:
+
+    ```c
+    agregarArista(ady, u, v, peso);
+    agregarArista(ady, v, u, peso);
+    ```
+- question: ¿Qué es el grado de un nodo?
+  also:
+    - cuántos vecinos tiene un nodo
+    - qué son los vecinos de un nodo
+  lesson: representar-un-grafo#vocabulario
+  answer: |
+    Es la cantidad de aristas que tiene. Sus **vecinos** son los nodos que están al otro lado de ellas.
+
+    En una matriz se obtiene sumando su fila. Con listas es el tamaño de la suya: `list_size(ady[u])`.
+- question: ¿Qué es una matriz de adyacencia?
+  also:
+    - matriz[u][v] = 1
+    - guardar un grafo en una matriz
+  lesson: representar-un-grafo#matriz-de-adyacencia
+  answer: |
+    Es una tabla donde `matriz[u][v]` vale 1 si hay una arista de `u` a `v`. Si el grafo no es dirigido, se marcan las dos casillas: `[u][v]` y `[v][u]`.
+
+    Dice al instante si dos nodos están unidos, pero ocupa n² casillas. Conviene con pocos nodos.
+- question: ¿Qué es una lista de adyacencia?
+  also:
+    - List **ady
+    - guardar un grafo en listas
+    - cómo recorro los vecinos de un nodo
+  lesson: representar-un-grafo#listas-de-adyacencia
+  answer: |
+    Es guardar, para cada nodo, una lista con las aristas que salen de él. Para mirar a los vecinos de `u` se recorre la suya:
+
+    ```c
+    for (Arista *a = list_first(ady[u]); a != NULL; a = list_next(ady[u])) {
+        printf("%d ", a->destino);
+    }
+    ```
+
+    Solo ocupa espacio para las aristas que existen, y por eso es la forma más usada.
+- question: ¿Uso una matriz o listas de adyacencia?
+  also:
+    - cómo represento un grafo
+    - guardar un grafo en C
+    - diferencia entre matriz y lista de adyacencia
+    - cuándo conviene una matriz de adyacencia
+  lesson: representar-un-grafo#listas-de-adyacencia
+  answer: |
+    Casi siempre **listas**: ocupan O(n + m) y recorren rápido a los vecinos, que es lo que más se hace.
+
+    La **matriz** conviene con pocos nodos, o si lo que más preguntas es si dos de ellos están unidos. Con 100 000 nodos no cabe en memoria.
+- question: ¿Qué es el recorrido en anchura?
+  also:
+    - qué es BFS
+    - recorrer un grafo por capas
+    - BFS con una cola
+  lesson: anchura-y-profundidad#recorrido-en-anchura
+  answer: |
+    Es visitar primero a los vecinos del nodo de partida, después a los vecinos de ellos, y así por capas. Usa una **cola**: lo que se descubre primero se explora primero.
+
+    Da la distancia de cada nodo, contada en aristas, y con ella el camino que tiene menos.
+- question: ¿Qué es el recorrido en profundidad?
+  also:
+    - qué es DFS
+    - DFS con recursión
+    - recorrer un grafo hasta el fondo
+  lesson: anchura-y-profundidad#recorrido-en-profundidad
+  answer: |
+    Es avanzar por un camino lo más lejos que se pueda, y retroceder cuando no quedan nodos nuevos. Se escribe con **recursión**, o con una pila.
+
+    No da distancias, pero sirve para saber a qué nodos se llega y para contar componentes.
+- question: ¿Uso anchura o profundidad?
+  also:
+    - diferencia entre BFS y DFS
+    - cuándo conviene BFS
+  lesson: anchura-y-profundidad
+  answer: |
+    **Anchura** (BFS) si te importa la distancia o el camino con menos aristas. **Profundidad** (DFS) si solo quieres saber qué nodos se alcanzan: es más corta de escribir.
+
+    Las dos cuestan O(n + m).
+- question: ¿Por qué hay que marcar los nodos visitados?
+  also:
+    - mi BFS no termina
+    - el recorrido del grafo no termina
+    - visitar dos veces el mismo nodo
+    - dist[v] == -1
+  lesson: anchura-y-profundidad
+  answer: |
+    Porque un grafo puede tener ciclos. Sin marcas, el recorrido volvería a los mismos nodos una y otra vez.
+
+    Se marca **al descubrirlo**, antes de mirar a sus vecinos. En BFS sirve la misma distancia: mientras vale -1, el nodo no se ha visto.
+- question: ¿Para qué sirve el arreglo ids?
+  also:
+    - queue_insert(cola, &ids[v])
+    - guardar números en una cola sin malloc
+  lesson: anchura-y-profundidad#recorrido-en-anchura
+  answer: |
+    La cola guarda punteros, y cada uno necesita una casilla que siga existiendo. `ids[v]` contiene el número `v` durante todo el programa, así que su dirección sirve siempre.
+
+    Con la dirección de la variable del ciclo no funciona, porque su valor cambia en cada vuelta.
+- question: ¿Cómo muestro el camino más corto?
+  also:
+    - para qué sirve el arreglo padre
+    - el camino sale al revés
+    - reconstruir el camino
+  lesson: anchura-y-profundidad#recorrido-en-anchura
+  answer: |
+    Cuando descubras un nodo, anota desde cuál llegaste: `padre[v] = u`. Para armar el camino, parte en el destino y sigue los padres hasta el comienzo.
+
+    Sale al revés, así que guárdalo en un arreglo y muéstralo desde el final.
+- question: ¿Qué es una componente conexa?
+  also:
+    - contar los grupos de un grafo
+    - qué es un grafo conexo
+  lesson: anchura-y-profundidad#recorrido-en-profundidad
+  answer: |
+    Es un grupo de nodos unidos entre sí, sin caminos hacia los demás. Un grafo es **conexo** si tiene una sola.
+
+    Cada nodo que encuentras sin visitar empieza una nueva, y un recorrido desde él marca al resto de su grupo. Un nodo sin aristas es una componente él solo.
+- question: ¿Qué es el algoritmo de Dijkstra?
+  also:
+    - camino más corto con pesos
+    - para qué sirve Dijkstra
+    - el camino más barato
+  lesson: dijkstra#el-algoritmo-de-dijkstra
+  answer: |
+    Calcula la distancia más corta desde un nodo a todos los demás cuando las aristas tienen pesos.
+
+    Toma siempre el nodo sin terminar que está más cerca, y revisa si pasando por él se llega más barato a sus vecinos. Para encontrarlo rápido usa una cola con prioridad.
+- question: ¿Qué significa relajar una arista?
+  also:
+    - actualizar la distancia de un vecino
+    - if (nueva < dist[v])
+  lesson: dijkstra#el-algoritmo-de-dijkstra
+  answer: |
+    Es revisar si conviene llegar a un vecino pasando por el nodo actual. Si por ahí la distancia es menor que la que se conocía, se actualiza:
+
+    ```c
+    int nueva = dist[u] + a->peso;
+    if (nueva < dist[v]) {
+        dist[v] = nueva;
+    }
+    ```
+- question: ¿Por qué un nodo entra varias veces a la cola de Dijkstra?
+  also:
+    - para qué sirve el arreglo listo
+    - copias viejas en la cola con prioridad
+  lesson: dijkstra#el-algoritmo-de-dijkstra
+  answer: |
+    Porque se agrega de nuevo cada vez que mejora su distancia, y la copia anterior sigue adentro. La mejor sale primero, y el nodo queda listo. Las otras salen después y se saltan.
+- question: ¿Por qué se usa -dist como prioridad?
+  also:
+    - heap_push(cola, e, -dist)
+    - sacar el nodo más cercano
+  lesson: dijkstra#el-algoritmo-de-dijkstra
+  answer: |
+    Porque `heap.h` entrega primero la prioridad **mayor**, y Dijkstra necesita la distancia **menor**. Con el signo cambiado, el nodo más cercano queda con la prioridad más alta.
+- question: ¿Qué número uso como infinito?
+  also:
+    - "#define INFINITO 1000000000"
+    - con qué valor parten las distancias
+  lesson: dijkstra#el-algoritmo-de-dijkstra
+  answer: |
+    Uno más grande que cualquier distancia posible, pero al que todavía se le pueda sumar un peso sin pasarse del máximo de un `int`. Mil millones cumple las dos cosas en estos ejercicios.
+
+    Al final, un nodo que sigue en infinito es uno al que no se llega.
+- question: ¿Por qué Dijkstra no sirve con pesos negativos?
+  also:
+    - aristas con peso negativo
+    - cuándo es definitiva la distancia de un nodo
+  lesson: dijkstra#pesos-negativos
+  answer: |
+    Porque da por definitiva la distancia del nodo más cercano, suponiendo que un camino más largo no puede costar menos. Con una arista negativa sí puede, y el algoritmo ya no vuelve a revisarlo.
+
+    Para esos grafos hay otros algoritmos, más lentos.

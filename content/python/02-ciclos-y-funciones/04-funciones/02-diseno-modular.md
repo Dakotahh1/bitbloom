@@ -45,6 +45,17 @@ print("Afuera:", valor)
 
 `valor` sigue valiendo 5. Dentro de la función, `x = x * 2` crea un resultado nuevo y lo asigna al nombre local `x`, sin tocar `valor`.
 
+```pip
+idea: Lo que nace dentro de una función desaparece cuando termina. Para sacar un resultado, devuélvelo.
+question: Una función calcula total y no lo devuelve. ¿Puedes usar total en el programa principal?
+options:
+  - Sí, si ya llamaste a la función
+  - No, fuera de la función no existe
+  - Sí, pero vale 0
+answer: 1
+explain: Afuera ese nombre no existe, y Python da un NameError.
+```
+
 ## Números, textos y listas
 
 Con números y textos, que no se pueden modificar (son **inmutables**), una función nunca cambia la variable original. Con listas, que sí se pueden modificar, la cosa cambia: si una función modifica la lista que recibió, el cambio se ve afuera. Lo vas a ver en detalle en el tema de listas.

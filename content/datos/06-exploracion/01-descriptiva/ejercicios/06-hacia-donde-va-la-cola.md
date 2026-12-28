@@ -105,3 +105,23 @@ else:
 
 <!-- explicacion -->
 Dos pedidos que demoraron 45 y 60 minutos tiran el promedio hacia arriba, mientras la mediana se queda con el pedido típico. `skew()` resume esa diferencia en un número: mientras más lejos de 0, más asimétrica es la distribución.
+
+<!-- pasos -->
+1. Calcula el promedio y la mediana, y muéstralos con un decimal.
+2. Pide la asimetría de la columna y guárdala.
+3. Muéstrala con dos decimales.
+4. Según su signo, muestra una de las dos frases.
+
+<!-- ojo -->
+La frase depende de la asimetría, y no de comparar el promedio con la mediana.
+
+<!-- pregunta -->
+```quiz
+question: Casi todos los pedidos demoran 50 minutos, y dos salieron en 5. ¿Hacia dónde va la cola?
+options:
+  - Hacia la derecha
+  - Hacia la izquierda
+  - No hay cola
+answer: 1
+explain: Los valores que quedan lejos son los chicos.
+```

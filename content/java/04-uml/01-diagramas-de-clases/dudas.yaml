@@ -1,0 +1,100 @@
+- question: ¿Qué es UML?
+  also:
+    - qué es un diagrama de clases
+    - para qué sirve un diagrama
+    - dibujar las clases antes de programar
+  lesson: una-clase-en-uml
+  answer: |
+    Es un lenguaje de dibujos para describir un sistema. Todos usan los mismos símbolos, así que cualquiera entiende tu diagrama.
+
+    El **diagrama de clases** muestra qué clases hay, qué tiene y qué hace cada una, y cómo se conectan. Sirve para pensar el programa antes de escribirlo.
+- question: ¿Cómo se dibuja una clase?
+  also:
+    - la caja de una clase
+    - qué va en cada parte de la caja
+    - dónde van los atributos y las operaciones
+  lesson: una-clase-en-uml#la-caja
+  answer: |
+    Es un rectángulo con tres partes: arriba el nombre, al medio los atributos y abajo las operaciones, que son los métodos.
+
+    Cada línea lleva un símbolo, el nombre, dos puntos y el tipo: `- agua: int`. Si los detalles no importan, basta con el nombre.
+- question: ¿Qué significan el más y el menos en un diagrama?
+  also:
+    - símbolos de los atributos en UML
+    - visibilidad en UML
+    - qué significa el gato o numeral en UML
+  lesson: una-clase-en-uml#visibilidad
+  answer: |
+    Dicen quién puede usar ese miembro:
+
+    - `+` es `public`.
+    - `-` es `private`.
+    - `#` es `protected`: la clase y las que la extienden.
+
+    Lo normal es que los atributos lleven `-` y las operaciones `+`.
+- question: ¿Cómo se escribe un método en UML?
+  also:
+    - los parámetros en un diagrama
+    - cómo se pone void en UML
+    - el constructor en un diagrama
+  lesson: una-clase-en-uml#la-caja
+  answer: |
+    Primero el nombre, después los parámetros como `nombre: tipo`, y al final lo que devuelve:
+
+    `public boolean servir(int ml)` queda `+ servir(ml: int): boolean`.
+
+    Si es `void` o es un constructor, termina en el paréntesis.
+- question: ¿Qué significa una línea subrayada en el diagrama?
+  also:
+    - static en UML
+    - un atributo subrayado
+  lesson: una-clase-en-uml#lo-que-es-de-la-clase
+  answer: |
+    Que es `static`: pertenece a la clase y no a cada objeto. Hay uno solo para todos.
+
+    En un texto, donde no se puede subrayar, se escribe `{static}` al final.
+- question: ¿Qué se deja fuera de un diagrama de clases?
+  also:
+    - van los getters en el diagrama
+    - van las variables locales en el diagrama
+    - qué se omite en UML
+  lesson: una-clase-en-uml#que-se-deja-afuera
+  answer: |
+    Las variables locales no van nunca. Los getters y setters que no tienen nada especial se suelen omitir.
+
+    Tampoco se ve qué hace cada método por dentro: eso lo dice el enunciado.
+- question: ¿Cómo paso un diagrama a código?
+  also:
+    - escribir una clase a partir de su diagrama
+    - cómo leo un diagrama de clases
+    - implementar un diagrama
+  lesson: del-diagrama-al-codigo
+  answer: |
+    Línea por línea:
+
+    1. El nombre es la línea `class`.
+    2. Cada atributo es un campo. Si está subrayado lleva `static`, y si además va en mayúsculas con su valor, también `final`.
+    3. Cada operación es la primera línea de un método.
+
+    Después escribes qué hace cada uno, según el enunciado.
+- question: ¿Cómo hago el diagrama de un código que ya existe?
+  also:
+    - pasar de código a UML
+    - dibujar el diagrama a partir de las clases
+  lesson: del-diagrama-al-codigo#del-codigo-al-diagrama
+  answer: |
+    1. Una caja por clase, solo con el nombre.
+    2. Copia los atributos y los métodos con su símbolo, y subraya los `static`.
+    3. Dibuja las líneas: mira qué clases tienen a otra como atributo y cuáles solo la usan.
+- question: ¿Qué diferencia hay entre asociación y dependencia?
+  also:
+    - qué es una dependencia
+    - línea continua o punteada
+    - cuándo va una flecha punteada
+    - una clase que recibe a otra como parámetro
+  lesson: del-diagrama-al-codigo#cuando-una-clase-conoce-a-otra
+  answer: |
+    - **Asociación**, línea continua: una clase guarda a la otra en un atributo.
+    - **Dependencia**, línea punteada con flecha: solo la usa un momento, porque la recibe como parámetro o la crea dentro de un método.
+
+    La flecha va desde la que usa hacia la usada.

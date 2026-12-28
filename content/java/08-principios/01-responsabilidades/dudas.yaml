@@ -1,0 +1,174 @@
+- question: ¿Cómo paso de un enunciado a las clases?
+  also:
+    - sustantivos y verbos
+    - subrayar el enunciado
+    - qué clases necesita mi programa
+  lesson: del-problema-a-las-clases#sustantivos-y-verbos
+  answer: |
+    Subraya el enunciado. Los **sustantivos** son candidatos a clases o atributos, y los **verbos**, a métodos.
+
+    Después filtra: un sustantivo merece una clase si tiene datos propios y algo que hacer con ellos. Lo que solo es un número o un texto queda como atributo.
+- question: ¿Cuándo algo es una clase y cuándo un atributo?
+  also:
+    - clase o atributo
+    - cuántas clases debo hacer
+    - hacer una clase para todo
+  lesson: del-problema-a-las-clases#sustantivos-y-verbos
+  answer: |
+    Es una clase si tiene **datos propios y cosas que hacer con ellos**. Un casillero guarda un código y cuenta intentos: es una clase. Su número es solo un dato, así que queda como atributo.
+
+    Si más adelante ese dato necesita hacer algo, lo conviertes en una clase. No tienes que adivinarlo ahora.
+- question: ¿Qué es la responsabilidad de una clase?
+  also:
+    - de qué se encarga cada clase
+    - una clase que hace demasiadas cosas
+    - separar una clase en dos
+  lesson: tres-miradas#para-que-sirve-separarlas
+  answer: |
+    Es aquello de lo que se encarga. Haz la prueba con una frase: «esta clase se encarga de…». Si te sale un «y además», quizás son dos clases.
+
+    Una guía simple: cada dato tiene una clase que lo cuida, y lo que se hace con él se escribe ahí.
+- question: ¿Qué es delegar?
+  also:
+    - un método que solo llama a otro
+    - pasarle el trabajo a otro objeto
+  lesson: del-problema-a-las-clases#quien-hace-que
+  answer: |
+    Es pasarle el encargo al objeto que tiene los datos. El gimnasio no revisa el código: busca el casillero y le pide que se abra.
+
+    ```java
+    public boolean abrir(int numero, String codigo) {
+        return casilleros.get(numero - 1).abrir(codigo);
+    }
+    ```
+
+    Que un método tenga una sola línea está bien: cada clase hace lo suyo.
+- question: ¿Por qué no conviene decidir con los datos de otro objeto?
+  also:
+    - pide, no preguntes
+    - usar muchos get de otra clase
+    - hacer get y después set desde afuera
+  lesson: del-problema-a-las-clases#pide-no-preguntes
+  answer: |
+    Porque la regla queda fuera de la clase que tiene los datos, y hay que copiarla en cada lugar donde se use.
+
+    ```java
+    if (c.getFallos() < 3 && c.getCodigo().equals(codigo)) { ... }  // decide afuera
+    if (c.abrir(codigo)) { ... }                                    // se lo pide
+    ```
+
+    Mueve la decisión a la clase dueña de los datos, y pídele el resultado.
+- question: ¿Qué diferencia hay entre análisis, diseño e implementación?
+  also:
+    - las etapas para hacer un programa
+    - qué hago antes de escribir código
+  lesson: del-problema-a-las-clases
+  answer: |
+    - **Análisis**: entender qué tiene que hacer el programa.
+    - **Diseño**: decidir qué clases hay, qué hace cada una y cómo se relacionan.
+    - **Implementación**: escribir el código.
+
+    La tentación es partir por la última. Pero lo que te piden casi nunca llega completo, así que conviene entenderlo antes.
+- question: ¿Qué son las perspectivas conceptual, de especificación y de implementación?
+  also:
+    - las tres miradas a una clase
+    - perspectiva conceptual
+    - diferencia entre especificación e implementación
+  lesson: tres-miradas
+  answer: |
+    Son tres formas de mirar la misma clase:
+
+    - **Conceptual**: para qué existe. Un promedio recibe notas y sabe cuánto vale.
+    - **Especificación**: qué se le puede pedir. Tiene `agregar(nota)` y `valor()`.
+    - **Implementación**: cómo lo hace. Con una lista, o con una suma y una cuenta.
+
+    Quien usa la clase debería necesitar solo la segunda.
+- question: ¿Qué se puede esconder además de los atributos?
+  also:
+    - encapsular el algoritmo
+    - encapsular es más que poner private
+    - esconder lo que puede cambiar
+  lesson: todo-lo-que-se-puede-esconder
+  answer: |
+    Todo lo que pueda cambiar:
+
+    - **los datos**: cómo se guardan;
+    - **el algoritmo**: cómo se busca o se ordena;
+    - **el tipo**: de qué clase es el objeto, detrás de una interfaz;
+    - **la creación**: qué objeto se crea y cuándo.
+
+    Lo que está escondido se puede cambiar sin que se entere el resto del programa.
+- question: ¿Cómo pueden cambiar mi lista si es privada?
+  also:
+    - la lista privada se modifica desde otra clase
+    - un getter que entrega la lista de adentro
+    - cambian mis datos sin usar mis métodos
+  lesson: todo-lo-que-se-puede-esconder#por-donde-se-escapa
+  answer: |
+    Porque un getter entregó la lista de verdad. `private` protege el atributo, pero quien recibe la referencia puede agregar o borrar.
+
+    ```java
+    return new ArrayList<>(inscritos);   // una copia
+    ```
+
+    Mejor todavía es no entregarla, y ofrecer lo que se necesita, como `cuantos()`. Cuida también la entrada: si te pasan un arreglo o una lista, guarda una copia.
+- question: ¿Para qué sirve un método que crea objetos?
+  also:
+    - esconder el new
+    - un método static que entrega un objeto
+    - método fábrica
+  lesson: todo-lo-que-se-puede-esconder#esconder-la-creacion
+  answer: |
+    Para que la decisión de qué objeto crear quede en un solo lugar:
+
+    ```java
+    Saludo s = Saludos.aLas(hora);
+    ```
+
+    Conviene cuando la elección tiene reglas. Quien lo pide recibe el objeto listo, y no sabe cuántas clases hay detrás.
+- question: ¿Cómo sé qué puede cambiar en mi programa?
+  also:
+    - preparar el programa para los cambios
+    - encontrar lo que varía
+  lesson: todo-lo-que-se-puede-esconder#encontrar-lo-que-varia
+  answer: |
+    Pregúntate qué podría ser distinto en un año: cómo se calcula un precio, dónde se guardan los datos, con qué marcas se trabaja. A eso ponle una pared: una clase, un método o una interfaz.
+
+    Lo que nadie espera que cambie puede quedar simple.
+- question: ¿Qué es un Singleton?
+  also:
+    - una clase con un solo objeto
+    - que exista una sola instancia
+    - para qué sirve getInstance
+  lesson: una-sola-instancia
+  answer: |
+    Es una clase de la que existe **un solo objeto**. Tiene tres piezas: el constructor privado, un atributo `static` que lo guarda y un método `static` que lo entrega.
+
+    ```java
+    public static Preferencias obtener() {
+        if (unica == null) {
+            unica = new Preferencias();
+        }
+        return unica;
+    }
+    ```
+
+    Todos llaman a `Preferencias.obtener()` y reciben el mismo. En otros programas ese método se llama `getInstance`.
+- question: ¿Por qué un constructor puede ser privado?
+  also:
+    - constructor private
+    - no me deja hacer new de esta clase
+  lesson: una-sola-instancia
+  answer: |
+    Para que nadie más pueda crear objetos con `new`. Solo la propia clase puede hacerlo, desde uno de sus métodos, y así decide cuándo y cuántos.
+
+    Si intentas crear uno desde afuera, no compila. Busca un método `static` que lo entregue, como `obtener()`.
+- question: ¿Cuándo conviene usar un Singleton?
+  also:
+    - desventajas de un Singleton
+    - Singleton o pasar el objeto como parámetro
+  lesson: una-sola-instancia#que-se-pierde
+  answer: |
+    Solo cuando tener dos sería un error, como con las preferencias de una aplicación.
+
+    Tiene un costo: cualquiera lo puede cambiar, no se ve quién depende de él y cuesta probar cada clase por separado. Si solo quieres evitar un parámetro, pasa el objeto en el constructor.

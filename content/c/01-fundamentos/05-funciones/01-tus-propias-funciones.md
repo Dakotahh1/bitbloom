@@ -37,6 +37,16 @@ int cuadrado(int x) {
 
 Cuando escribes `cuadrado(4)`, el 4 se copia en `x`, se ejecuta el cuerpo y la llamada completa se reemplaza por el valor devuelto, 16.
 
+```pip
+idea: La llamada se reemplaza por el valor que la función devuelve. Mostrar algo en pantalla y devolverlo no es lo mismo.
+question: Una función calcula un promedio y lo muestra con printf, sin devolverlo. ¿Puedes guardarlo en una variable de main?
+options:
+  - Sí, lo que se muestra queda guardado
+  - No, para eso tiene que devolverlo con return
+answer: 1
+explain: printf solo escribe en la pantalla. Para seguir usando el valor, la función lo tiene que devolver.
+```
+
 ## Varios parámetros y funciones void
 
 Una función puede recibir varios datos, separados por coma. Y si no necesita devolver nada, porque solo muestra algo en pantalla, su tipo de retorno es `void`:
@@ -66,6 +76,10 @@ int main(void) {
 ## Prototipos
 
 C lee el archivo de arriba hacia abajo. Si `main` llama a una función que está escrita más abajo, el compilador todavía no la conoce. La solución es declarar antes un **prototipo**: la primera línea de la función, terminada en punto y coma.
+
+```pip
+idea: "El compilador tiene que conocer una función antes de que la uses: escríbela más arriba o deja ahí su prototipo."
+```
 
 ```c run
 #include <stdio.h>

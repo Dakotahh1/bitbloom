@@ -232,3 +232,24 @@ int main(void) {
 `lugar` resume el sondeo lineal en una función: avanza hasta encontrar `x` o una casilla vacía, y en los dos casos esa casilla es la respuesta. Agregar es revisar qué hay en ella, y crecer es ubicar cada valor viejo en el lugar que le toca en la tabla nueva.
 
 Cada valor cuesta tiempo constante en promedio, gracias a que la tabla nunca pasa del 70 %, así que el total es O(n). La capacidad final depende solo de cuántos valores distintos hubo: con 181187 distintos, la tabla crece desde 17 hasta 350899.
+
+<!-- pasos -->
+1. Parte con 17 casillas vacías y ningún valor.
+2. Con cada dato, avanza desde su casilla hasta encontrarlo o llegar a una vacía.
+3. Si lo encontraste, sigue con el próximo. Si no, guárdalo ahí y cuenta uno más.
+4. Si con ese valor se pasa del 70 %, crea una tabla más grande y vuelve a ubicar todos los valores.
+5. Al final, la cuenta de valores guardados es la respuesta.
+
+<!-- ojo -->
+Al crecer, la casilla de cada valor cambia, porque depende de la capacidad.
+
+<!-- pregunta -->
+```quiz
+question: Una tabla de 17 casillas tiene que crecer. ¿Cuál es la capacidad nueva?
+options:
+  - "34"
+  - "35"
+  - "37"
+answer: 2
+explain: "34 y 36 son pares, y 35 es 5 por 7. El primer primo desde ahí es 37."
+```

@@ -16,3 +16,6 @@ export type AccessoryId = 'ninguno' | 'lentes' | 'audifonos' | 'gorro' | 'birret
 export type Mood = 'idle' | 'happy' | 'thinking' | 'sad' | 'surprised' | 'sleep' | 'celebrate' | 'wave';
 
 export const INK = '#0b1015';
+
+/** How wide Pip is while it helps, almost twice its usual size. */
+export const BIG = 136;

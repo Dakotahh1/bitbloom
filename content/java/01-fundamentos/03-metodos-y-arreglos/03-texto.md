@@ -50,6 +50,17 @@ true
 
 `c + 1` es un `int`; para volver a tener un carácter hay que convertirlo con `(char)`. Y `d - '0'` entrega el valor del dígito: `'7'` menos `'0'` es 7.
 
+```pip
+idea: "Un `char` guarda un código, así que se puede restar: `d - '0'` convierte el carácter `'7'` en el número 7."
+question: ¿Cuánto da 'c' - 'a'?
+options:
+  - "1"
+  - "2"
+  - Un error
+answer: 1
+explain: Las letras tienen códigos seguidos, y la c está dos lugares después de la a.
+```
+
 La clase `Character` trae preguntas listas:
 
 | Método | Pregunta |
@@ -120,27 +131,35 @@ uva
 
 Si las palabras pueden venir separadas por más de un espacio, usa `split("\\s+")`. El argumento de `split` es un patrón, y `\\s+` significa "uno o más espacios".
 
-## De texto a número y al revés
+## Varios números en una línea
 
-`Integer.parseInt("42")` convierte un texto en `int`, y `Double.parseDouble("3.5")` en `double`. Si el texto no es un número, el programa se detiene con un `NumberFormatException`. Para el camino inverso está `String.valueOf(42)`, o simplemente `"" + 42`.
+Con `split` y `Integer.parseInt` puedes sacar todos los números de una línea, sin un `Scanner`. No hace falta saber cuántos vienen: el largo del arreglo sale de la cantidad de pedazos.
 
 ```java run
 public class Main {
+    static int[] aEnteros(String linea) {
+        String[] partes = linea.trim().split("\\s+");
+        int[] numeros = new int[partes.length];
+        for (int i = 0; i < partes.length; i++) {
+            numeros[i] = Integer.parseInt(partes[i]);
+        }
+        return numeros;
+    }
+
     public static void main(String[] args) {
-        String fecha = "15/09/2026";
-        String[] partes = fecha.split("/");
-        int dia = Integer.parseInt(partes[0]);
-        int anio = Integer.parseInt(partes[2]);
-        System.out.println(dia + 1);
-        System.out.println(anio - 2000);
+        int[] v = aEnteros("12 7  30 1");
+        System.out.println("Cantidad: " + v.length);
+        System.out.println("Último: " + v[v.length - 1]);
     }
 }
 ```
 
 ```output
-16
-26
+Cantidad: 4
+Último: 1
 ```
+
+En un programa de verdad, la línea sería `lector.readLine()`. El `trim()` importa porque `Integer.parseInt` no perdona los espacios: `Integer.parseInt(" 12")` se detiene con un `NumberFormatException`. Para el camino inverso está `String.valueOf(42)`, o simplemente `"" + 42`.
 
 ## StringBuilder
 
@@ -170,6 +189,10 @@ public class Main {
 ```
 
 `append` agrega al final, `reverse` lo da vuelta, `insert(0, "x")` agrega en una posición y `toString` entrega el `String` terminado. Está en `java.lang`, como `String`, así que no se importa.
+
+```pip
+idea: Para armar un texto dentro de un ciclo usa `StringBuilder`. Con `+=`, Java copia el texto completo en cada vuelta.
+```
 
 ```quiz
 question: ¿Qué muestra System.out.println("a,b,,c".split(",").length);?

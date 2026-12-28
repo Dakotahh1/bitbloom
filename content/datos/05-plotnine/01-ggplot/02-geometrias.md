@@ -69,6 +69,17 @@ curso = pd.read_csv("curso.csv")
 (ggplot(curso, aes(x="seccion", y="nota")) + geom_boxplot() + labs(title="Notas por sección")).show()
 ```
 
+```pip
+idea: "Prueba a cambiar solo la geometría: con geom_point en vez de geom_boxplot ves cada dato, y no el resumen."
+question: ¿Cuántas cajas tiene este gráfico?
+options:
+  - "1"
+  - "3"
+  - "12"
+answer: 1
+explain: Una por sección.
+```
+
 ## Tendencias: geom_smooth
 
 `geom_smooth(method="lm")` agrega la recta que mejor se ajusta a los puntos, con una banda que muestra la incertidumbre de esa recta:
@@ -88,9 +99,20 @@ p.show()
 ```
 
 > [!WARNING]
-> Pide siempre `method="lm"`. Sin él, plotnine elige una curva suavizada (`loess`) que necesita la librería `scikit-misc`, que no viene incluida, y el gráfico falla con un error que lo pide.
+> Si quieres una recta, pide siempre `method="lm"`. Sin él, plotnine dibuja una curva suavizada (`lowess`) que se dobla para seguir a los puntos, no tiene banda y deja un aviso en la consola.
 
 `lm` viene de *linear model*: es la misma recta de la regresión lineal. La banda gris se puede quitar con `se=False`.
+
+```pip
+idea: Una recta siempre se puede dibujar. Antes de creerle, mira si los puntos de verdad la siguen.
+question: Los puntos forman una U. ¿Qué tan bien los describe la recta?
+options:
+  - Muy bien, porque hay una relación
+  - Mal, porque una recta no se dobla
+  - Depende de cuántos puntos haya
+answer: 1
+explain: Hay una relación, pero no es una línea recta.
+```
 
 | Geometría | Para |
 | --- | --- |

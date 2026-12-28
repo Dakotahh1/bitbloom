@@ -25,7 +25,7 @@ Resultado medido:
 
 | Medida                                     | App de referencia (Electron) | Bitbloom                     |
 | ------------------------------------------ | ---------------------------- | ---------------------------- |
-| Instalación o descarga inicial             | 777 MB                       | 6 MB (98 kB para empezar)    |
+| Instalación o descarga inicial             | 777 MB                       | 2,8 MB (98 kB para empezar)  |
 | Con los compiladores de C y Python         | incluido                     | 121 MB en el caché, opcional |
 | Datos del estudiante                       | archivo local                | menos de 0,1 MB en IndexedDB |
 
@@ -122,18 +122,27 @@ el material de estudio de esos ramos:
   archivos.
 - **Fundamentos de Algoritmos (Python):** entrada y salida, operadores, decisiones, errores frecuentes,
   ciclos, descomposición numérica, funciones, listas, tuplas y cadenas.
-- **Programación Avanzada (Java):** la clase `Main`, tipos, decisiones, ciclos, métodos y arreglos; clases,
-  objetos y encapsulamiento; colecciones; herencia, clases abstractas, interfaces y `enum`; excepciones y
-  archivos, y un sistema completo que junta todo.
+- **Programación Avanzada (Java):** la clase `Main`, la lectura con `BufferedReader`, tipos, decisiones,
+  ciclos, métodos y arreglos; clases, encapsulamiento, sobrecarga y arreglos de objetos; colecciones y
+  sistemas de varios niveles que se apoyan en ellas; diagramas de clases y asociaciones en UML; herencia y
+  polimorfismo; clases abstractas, interfaces y `enum`; excepciones y archivos; reparto de responsabilidades
+  y principios de diseño, y un sistema completo que junta todo.
 - **Análisis Inteligente de Datos (Python):** arreglos de NumPy, Series y DataFrames de pandas, limpiar,
   agrupar y combinar tablas, gráficos con matplotlib y con plotnine, y análisis exploratorio: estadística
   descriptiva, correlación y preparación de datos.
+- **Estructura de Datos (C):** memoria y TDAs lineales (listas, pilas y colas), mapas con tabla hash y
+  ordenados, árboles balanceados, montículos y grafos. Cada estructura se usa primero como TDA y después se
+  programa por dentro.
+- **Análisis y Diseño de Algoritmos (Python):** algoritmos iterativos y sus invariantes, notación asintótica,
+  divide y vencerás, recurrencias y experimentos, grafos, programación dinámica, algoritmos voraces y
+  problemas NP-difíciles.
 
 Cada curso avanza por módulos y cada ejercicio usa solo lo que se vio hasta él; los controles y certámenes,
 lo de su módulo y los anteriores, y el examen final, todo.
 
-Los controles y certámenes imitan el formato de las evaluaciones del ramo (por ejemplo, aproximar funciones
-con series usando funciones propias, sin `math`), con problemas originales.
+Los controles y certámenes imitan el formato de las evaluaciones del ramo, con problemas originales. En
+Python, por ejemplo, piden aproximar funciones con series usando funciones propias, sin `math`; en Java, las
+cátedras entregan colecciones ya escritas, de las que solo se conocen los métodos.
 
 ## 6. Legibilidad y accesibilidad
 
@@ -198,6 +207,33 @@ hasta el día siguiente (Cloudflare). Un resultado escribe unas pocas filas y un
 jugador, así que alcanza para miles de partidas diarias. Si falla, la app avisa que ese resultado no se
 envió y todo lo demás sigue igual.
 
+## 10. ¿Cómo ayudar sin dar la respuesta?
+
+Con la materia y las pistas, un estudiante todavía puede quedarse detenido: no entiende el enunciado, no sabe
+por dónde partir o no ve por qué su salida está mal. Lo más directo sería un chat con inteligencia
+artificial, pero la evidencia pide cuidado:
+
+- En un experimento con cerca de mil estudiantes de enseñanza media, en clases de matemáticas, quienes
+  practicaron con un chat sin límites sacaron notas un 48 % mejores en esa práctica, pero después, sin él,
+  rindieron un 17 % peor que quienes nunca lo tuvieron. Con un tutor que daba pistas preparadas por profesores
+  en vez de la respuesta, la práctica mejoró un 127 % y el daño casi desapareció (Bastani y otros, 2025).
+- En un curso introductorio de programación, una sección tuvo que resolver a mano un caso de prueba antes de
+  escribir código. El 76 % de ese grupo terminó el ejercicio, frente al 53 % del otro, y con menos envíos (4,5
+  frente a 7,6 en promedio). Es un estudio pequeño, de unas cuarenta personas, y sus autores no lo dan por
+  concluyente (Prather y otros, 2019).
+- En otro curso, con 265 estudiantes y durante un semestre, enseñar los procedimientos divididos en pasos con
+  nombre mejoró los controles semanales. Las pruebas grandes no mejoraron en promedio, pero menos estudiantes
+  abandonaron o reprobaron (Margulieux, Morrison y Decker, 2020).
+
+Por eso Pip pide un caso a mano, dice los pasos en palabras y hace preguntas sobre la salida, pero no escribe
+código ni usa inteligencia artificial. Todo lo que responde está escrito y revisado junto con el curso, o sale
+de comparar dos salidas. A cambio, solo sabe lo que alguien escribió: cuando no encuentra una duda, lo dice y
+ofrece la lección más cercana.
+
+Las cinco hojas diarias son una decisión de diseño, no un número que salga de un estudio. Buscan que primero se
+intente, y por eso resolver sin ayuda devuelve una. Entender el enunciado y preguntar por la materia no tienen
+límite, porque ahí más ayuda no reemplaza el trabajo de programar.
+
 ## Fuentes
 
 - Sailer, M. y Homner, L. (2020). The Gamification of Learning: a Meta-analysis. *Educational Psychology
@@ -229,6 +265,15 @@ envió y todo lo demás sigue igual.
 - Atkinson Hyperlegible. Braille Institute. https://www.brailleinstitute.org/freefont/
 - Recursive. Arrow Type. https://github.com/arrowtype/recursive
 - WCAG 2.2, criterio 1.4.3 (contraste mínimo). https://www.w3.org/TR/WCAG22/#contrast-minimum
+- Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakcı, Ö. y Mariman, R. (2025). Generative AI without
+  guardrails can harm learning: Evidence from high school mathematics. *PNAS*, 122(26), e2422633122.
+  https://ideas.repec.org/a/nas/journl/v122y2025pe2422633122.html
+- Prather, J., Pettit, R., Becker, B. A., Denny, P., Loksa, D., Peters, A., Albrecht, Z. y Masci, K. (2019).
+  First Things First: Providing Metacognitive Scaffolding for Interpreting Problem Prompts. *SIGCSE '19*.
+  https://doi.org/10.1145/3287324.3287374
+- Margulieux, L. E., Morrison, B. B. y Decker, A. (2020). Reducing withdrawal and failure rates in
+  introductory programming with subgoal labeled worked examples. *International Journal of STEM Education*,
+  7, 19. https://doi.org/10.1186/s40594-020-00222-7
 - Bai, S. y Hew, K. F. (2025). How different gamified leaderboards affect individual students' learning
   engagement, strategies, performance, and perceptions in online classes. Educational Technology & Society,
   28(4), 42-61. https://hub.hku.hk/handle/10722/368255

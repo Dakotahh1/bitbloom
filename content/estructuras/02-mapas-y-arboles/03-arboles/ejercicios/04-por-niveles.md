@@ -211,3 +211,13 @@ int main(void) {
 En el recorrido por niveles, los nodos de un nivel salen de la cola antes que cualquiera del siguiente. El truco para separarlos en líneas es contar: al empezar un nivel, la cola tiene justo sus nodos, así que se guarda `queue_size(Q)` antes de sacar nada. Los hijos que se encolan durante esas vueltas quedan detrás y forman el nivel siguiente.
 
 Guardar la cantidad en una variable es necesario, porque `queue_size(Q)` cambia en cada vuelta del `for`. La cola guarda punteros a los nodos del árbol, así que no se libera nada a través de ella.
+
+<!-- pasos -->
+1. Si el árbol está vacío, muestra el mensaje y termina.
+2. Pon la raíz en una cola.
+3. Cada vuelta es un nivel. Antes de empezarla, anota cuántos nodos hay en la cola.
+4. Saca justo esa cantidad. Muestra cada uno y pon a sus hijos en la cola.
+5. Termina la línea y pasa al nivel siguiente.
+
+<!-- ojo -->
+Mientras sacas los nodos de un nivel, la cola ya está recibiendo los del próximo.

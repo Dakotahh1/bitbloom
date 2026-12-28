@@ -55,3 +55,12 @@ print(f"{apellidos.title()}, {nombres.title()}")
 
 <!-- explicacion -->
 `split()` sin argumentos corta por cualquier cantidad de espacios, así que los espacios repetidos desaparecen solos. Con cortes negativos, `palabras[-2:]` son las dos últimas palabras y `palabras[:-2]` todas las demás, sin importar cuántos nombres tenga la persona. `title()` arregla las mayúsculas, también en letras con tilde.
+
+<!-- pasos -->
+1. Separa el nombre en palabras: así desaparecen los espacios de más.
+2. Las dos últimas son los apellidos y las demás, los nombres.
+3. Une cada grupo con un solo espacio.
+4. Deja cada palabra con la primera letra en mayúscula.
+
+<!-- ojo -->
+Primero van los apellidos, y puede haber un nombre o varios.

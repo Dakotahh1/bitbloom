@@ -1,7 +1,7 @@
 // Shapes of the course content generated from /content by scripts/content/build.mjs.
 
 /** A world: a course with its own content, progress and colors. */
-export type LangId = 'c' | 'python' | 'java' | 'datos' | 'estructuras';
+export type LangId = 'c' | 'python' | 'java' | 'datos' | 'estructuras' | 'algoritmos';
 /** The engine that runs a world's code. Several worlds may share one. */
 export type RuntimeId = 'c' | 'python' | 'java';
 export type Difficulty = 'facil' | 'media' | 'dificil';
@@ -23,6 +23,48 @@ export interface Hint {
   /** Number of failed checks after which the hint becomes available. */
   after: number;
   html: string;
+}
+
+/** A quick question with its options. */
+export interface QuizData {
+  question: string;
+  options: string[];
+  /** Position of the right option, counting from 0. */
+  answer: number;
+  explain?: string;
+}
+
+/** An idea Pip stops at while you read a lesson, perhaps with a question about it. */
+export interface MomentData extends Partial<QuizData> {
+  /** Ready to be shown, in HTML. */
+  idea: string;
+}
+
+/** What Pip uses to help with an exercise. */
+export interface ExerciseHelp {
+  /** The plan in words, without code (HTML). */
+  steps: string[];
+  /** The detail of the statement that is easiest to miss (HTML). */
+  watch: string;
+  /** Position of the visible test to solve by hand. */
+  case?: number;
+  /** A question about the statement, for the exercises no test can be solved by hand. */
+  quiz?: QuizData;
+}
+
+/** A question students ask about a topic, with its answer. */
+export interface Doubt {
+  id: string;
+  topicId: string;
+  question: string;
+  /** Other ways of asking it; only the search uses them. */
+  also: string[];
+  /** The answer (HTML). */
+  html: string;
+  /** Where the lesson explains it. */
+  lessonId: string;
+  /** Id of the heading inside the lesson. */
+  section?: string;
 }
 
 export interface LessonMeta {
@@ -62,6 +104,10 @@ export interface Exercise extends ExerciseMeta {
   check: 'exact' | 'tokens' | 'numbers';
   /** Rules of restrictions.js this exercise may break, because its statement asks for it. */
   allow?: string[];
+  /** Rules of restrictions.js this exercise enforces even where the course allows them. */
+  forbid?: string[];
+  /** Challenges have none. */
+  help?: ExerciseHelp;
 }
 
 export interface TopicMeta {

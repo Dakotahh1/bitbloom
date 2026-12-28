@@ -38,6 +38,17 @@ print(ventas[(ventas["local"] == "Norte") & (ventas["unidades"] >= 5)])
 print(ventas[~(ventas["producto"] == "pan")])
 ```
 
+```pip
+idea: Si la condición queda larga, guarda cada parte en una variable con un nombre claro, y después júntalas.
+question: ¿Qué filas deja (local es Norte) | (unidades más de 10)?
+options:
+  - Las de Norte con más de 10 unidades
+  - Todas las de Norte, y también las de otros locales con más de 10
+  - Solo las que no son de Norte
+answer: 1
+explain: "La barra es «o»: basta con cumplir una de las dos."
+```
+
 Dos atajos ahorran comparaciones largas:
 
 - `isin(lista)` revisa si el valor está en una lista.
@@ -90,6 +101,10 @@ print(top.reset_index(drop=True))
 ```
 
 Sin `drop=True`, el índice viejo se guarda como una columna nueva llamada `index`.
+
+```pip
+idea: Después de filtrar, la primera fila se pide con iloc[0]. Con loc[0] buscas la que se llamaba 0, que quizás ya no está.
+```
 
 ```quiz
 question: ¿Qué filas entrega ventas[ventas["unidades"].between(5, 8)]?

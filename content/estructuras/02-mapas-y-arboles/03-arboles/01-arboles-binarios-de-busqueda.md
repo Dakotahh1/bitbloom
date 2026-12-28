@@ -33,6 +33,17 @@ En un árbol binario de búsqueda, para cada nodo:
 
 Por eso, para buscar una clave basta comparar y bajar por un solo lado: a la izquierda si es menor, a la derecha si es mayor. Para buscar 40 en el árbol de arriba: 40 es menor que 50, se baja a la izquierda; es mayor que 30, se baja a la derecha; y ahí está.
 
+```pip
+idea: En cada nodo descartas de una vez todo el otro lado. Por eso una búsqueda nunca tiene que volver hacia arriba.
+question: En el árbol del dibujo, ¿qué nodos miras para encontrar el 60?
+options:
+  - "50, 30, 40 y 60"
+  - "50, 70 y 60"
+  - Los siete
+answer: 1
+explain: "60 es mayor que 50, así que bajas a la derecha. Y es menor que 70, así que bajas a la izquierda."
+```
+
 ## En C
 
 Cada nodo es un struct con su clave y dos punteros. Un árbol vacío es un puntero `NULL`:
@@ -162,6 +173,10 @@ Buscar e insertar bajan un nivel por paso, así que cuestan O(h), donde h es la 
 ```
 
 En el próximo tema verás árboles que se reacomodan solos para no degenerar así.
+
+```pip
+idea: "Las mismas claves pueden dar árboles muy distintos: la forma depende del orden en que llegan."
+```
 
 ```quiz
 question: Insertas las claves 1, 2, 3 y así hasta 1000, en ese orden, en un ABB vacío. ¿Qué altura tiene el árbol?

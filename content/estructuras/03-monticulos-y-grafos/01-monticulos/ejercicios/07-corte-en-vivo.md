@@ -177,3 +177,23 @@ int main(void) {
 Un montículo de mínimos con los `k` mejores tiene arriba justo el corte. Cada puntaje nuevo entra y, si sobran, sale el menor de todos, que ya no está entre los mejores. Cada llegada cuesta O(log k), y ver el corte, O(1).
 
 Ordenar todos los puntajes después de cada llegada costaría O(n log n) por puntaje. Con 200 000 puntajes, eso es imposible de esperar.
+
+<!-- pasos -->
+1. Guarda solo los k mejores puntajes, en una cola con prioridad donde el menor quede arriba.
+2. Cada puntaje nuevo entra. Si con él hay más de k, sale el menor.
+3. Si ya hay k, el corte es el que está arriba. Si todavía no, no hay corte.
+4. Si el corte es distinto del anterior, cuenta un cambio.
+
+<!-- ojo -->
+La primera vez que aparece un corte también cuenta como un cambio.
+
+<!-- pregunta -->
+```quiz
+question: k es 2 y llegan 50, 80 y 60. ¿Cuál es el corte al final?
+options:
+  - "50"
+  - "60"
+  - "80"
+answer: 1
+explain: Los dos mejores son 80 y 60, y el corte es el menor de ellos.
+```

@@ -120,3 +120,13 @@ int main(void) {
 
 <!-- explicacion -->
 Como la lista viene ordenada, cada consulta se resuelve en unas pocas comparaciones, aunque haya mil datos. Separar la búsqueda en una función permite llamarla tantas veces como consultas haya sin repetir código.
+
+<!-- pasos -->
+1. Marca la zona donde puede estar el valor: al principio, el arreglo completo.
+2. Compara el elemento del medio con lo que buscas.
+3. Si no es, descarta la mitad donde no puede estar, moviendo uno de los extremos.
+4. Repite hasta encontrarlo o hasta que la zona quede vacía.
+5. Haz lo mismo para cada consulta y muestra su línea.
+
+<!-- ojo -->
+El índice se cuenta desde 0, y cada respuesta empieza con el valor consultado.

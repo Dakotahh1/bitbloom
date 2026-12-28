@@ -102,3 +102,24 @@ print("Repetidos:", validos.duplicated(subset=["telefono"]).sum())
 
 <!-- explicacion -->
 El orden de los reemplazos no importa aquí, pero sí que `+56` se quite antes de contar: con él, ningún número tendría 9 dígitos. `dtype=str` al leer evita que pandas convierta a número la columna cuando todos los teléfonos vienen sin símbolos.
+
+<!-- pasos -->
+1. La plantilla lee los números como texto. Cambia por nada el +56, los espacios y los guiones.
+2. Guarda la columna limpia y muestra la tabla.
+3. Separa las filas según si el largo es 9 o no.
+4. Muestra cuántas son válidas y los nombres de las inválidas.
+5. Cuenta los repetidos, mirando solo las válidas.
+
+<!-- ojo -->
+Dos números escritos de distinta manera pueden ser el mismo cuando están limpios.
+
+<!-- pregunta -->
+```quiz
+question: Alguien escribió «+56 9 123 4567». ¿Es válido?
+options:
+  - Sí, quedan 9 dígitos
+  - No, quedan 8 dígitos
+  - No, porque tiene espacios
+answer: 1
+explain: Sin el +56 queda 91234567.
+```

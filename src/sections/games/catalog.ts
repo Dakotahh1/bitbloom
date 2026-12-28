@@ -160,4 +160,9 @@ export const LEVEL_TOPICS: Record<LangId, Record<GameLevel, string>> = {
     2: 'Complejidad, mapas y árboles',
     3: 'Montículos y grafos',
   },
+  algoritmos: {
+    1: 'Algoritmos iterativos e invariantes',
+    2: 'Divide y vencerás, recurrencias y grafos',
+    3: 'Programación dinámica, reducciones y heurísticas',
+  },
 };

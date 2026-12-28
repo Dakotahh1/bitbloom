@@ -118,3 +118,13 @@ int main(void) {
 El ciclo recorre los bits de `e`. En cada vuelta, `a` pasa a ser el cuadrado de lo que era: `a`, `a^2`, `a^4`, `a^8`... y el resultado multiplica las potencias que corresponden a los bits en 1. Por ejemplo, `13 = 8 + 4 + 1`, así que `a^13 = a^8 · a^4 · a`.
 
 Un exponente de `10^18` tiene 60 bits, así que son unas 60 vueltas en vez de un trillón de multiplicaciones. El resultado parte en `1 % m` y no en 1 para que, con `m = 1`, la respuesta sea 0.
+
+<!-- pasos -->
+1. Parte con el resultado en uno.
+2. Si el exponente es impar, multiplica el resultado por la base.
+3. Eleva la base al cuadrado y divide el exponente por dos.
+4. Repite hasta que el exponente llegue a cero.
+5. Después de cada multiplicación, quédate solo con el resto.
+
+<!-- ojo -->
+Si sacas el resto recién al final, el número ya se salió de lo que cabe en la variable.

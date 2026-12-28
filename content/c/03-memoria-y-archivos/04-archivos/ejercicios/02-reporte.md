@@ -120,3 +120,24 @@ int main(void) {
 
 <!-- explicacion -->
 El programa trabaja con dos archivos a la vez: uno abierto para leer y otro para escribir. `fprintf` usa los mismos formatos que `printf`. Cerrar `salida` asegura que todo lo escrito quede guardado en el archivo.
+
+<!-- pasos -->
+1. Lee el nombre y las tres notas, mientras consigas los cuatro datos.
+2. Calcula el promedio y decide la situación.
+3. Escribe la línea en el archivo de salida.
+4. Cuenta a cada estudiante.
+5. Cierra los dos archivos y muestra la cuenta en la consola.
+
+<!-- ojo -->
+El reporte va en el archivo. En la consola sale una sola línea.
+
+<!-- pregunta -->
+```quiz
+question: ¿Qué escribes en el archivo por la línea Pia 3.0 4.0 5.0?
+options:
+  - Pia 4.0 Reprobado
+  - Pia 4.0 Aprobado
+  - Pia 4 Aprobado
+answer: 1
+explain: El promedio es justo 4.0, que alcanza para aprobar, y se escribe con un decimal.
+```

@@ -126,3 +126,23 @@ print(f"10: {vuelto // 10}")
 
 <!-- explicacion -->
 Para cada valor, `//` dice cuántas unidades caben y `%` deja lo que falta por entregar. El mismo par de líneas se repite de mayor a menor. Cuando conozcas los ciclos y las listas, vas a poder recorrer los valores con un `for` y escribirlo en cuatro líneas.
+
+<!-- pasos -->
+1. Calcula el vuelto restando.
+2. Averigua cuántos billetes de 10000 caben en él y muéstralo.
+3. Quédate con lo que sobra y repite con el valor siguiente.
+4. Sigue así hasta llegar a las monedas de 10.
+
+<!-- ojo -->
+Los valores que no se usan también se muestran, con un 0.
+
+<!-- pregunta -->
+```quiz
+question: El vuelto es 8200 y ya entregaste un billete de 5000. ¿Con cuánto sigues?
+options:
+  - "8200"
+  - "3200"
+  - "5000"
+answer: 1
+explain: "Cada paso trabaja con lo que sobró del anterior: 8200 - 5000."
+```

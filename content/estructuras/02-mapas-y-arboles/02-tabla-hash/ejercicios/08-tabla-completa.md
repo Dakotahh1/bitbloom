@@ -450,3 +450,23 @@ int main(void) {
 Todo se apoya en `buscar`, que trata las marcas como casillas ocupadas. `PONER` busca primero para no duplicar una clave que esté más allá de una marca, y solo si no la encuentra recorre el camino de nuevo para usar el primer lugar libre, sea vacío o marcado.
 
 Las cuentas de `tamano` y `marcas` cambian en tres lugares: una clave nueva suma un par y, si cayó sobre una marca, resta una marca; quitar cambia un par por una marca; y crecer borra todas las marcas. Que las marcas cuenten para crecer evita que una tabla con muchos borrados se llene de caminos largos sin que nadie lo note.
+
+<!-- pasos -->
+1. Buscar es la base: avanza desde su casilla, salta las marcas y se detiene en una vacía.
+2. Para poner, si la clave está, cambia su valor. Si no, recorre de nuevo y usa la primera casilla vacía o marcada.
+3. Si usaste una marcada, ahora hay una marca menos. Después revisa si toca crecer.
+4. Para quitar, libera el par, deja la marca y corrige las dos cuentas.
+5. Para crecer, ubica los pares en un arreglo nuevo. Las marcas no pasan.
+
+<!-- ojo -->
+La marca apunta a un par que no guarda nada: no leas su clave, y tampoco la liberes.
+
+<!-- pregunta -->
+```quiz
+question: Una tabla de 7 casillas tiene 3 pares y 1 marca. Una clave nueva reutiliza esa marca. ¿Crece?
+options:
+  - Sí
+  - "No"
+answer: 1
+explain: Quedan 4 pares y ninguna marca. Son 4 de 7 casillas, menos del 70 %.
+```

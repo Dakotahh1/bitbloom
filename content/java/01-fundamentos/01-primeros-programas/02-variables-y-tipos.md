@@ -76,6 +76,17 @@ public class Main {
 
 `(double) a` convierte `a` antes de dividir, así que la división ya es con decimales. `(int) 3.99` corta los decimales sin redondear. También existen `++`, `--`, `+=` y compañía, como en C.
 
+```pip
+idea: Si los dos números son enteros, la división bota los decimales. Basta que uno sea `double` para conservarlos.
+question: ¿Qué queda en x con double x = 5 / 2;?
+options:
+  - "2.5"
+  - "2.0"
+  - No compila
+answer: 1
+explain: Primero se calcula 5 / 2, entre enteros, y da 2. Recién después se guarda como double.
+```
+
 Java no te deja guardar un `double` en un `int` sin avisar, porque perderías los decimales: `int x = 3.5;` no compila. Si de verdad quieres cortar los decimales, escribe la conversión: `int x = (int) 3.5;`.
 
 ## La clase Math
@@ -127,6 +138,17 @@ Suma: 8
 ```
 
 En la primera línea, `"Suma: " + a` ya es un texto, y después se le pega `b`. Los paréntesis hacen la suma primero.
+
+```pip
+idea: Después de un texto, `+` une en vez de sumar. Si lo que quieres es la suma, ponla entre paréntesis.
+question: '¿Qué muestra System.out.println("Total: " + 2 + 3);?'
+options:
+  - "Total: 5"
+  - "Total: 23"
+  - "5"
+answer: 1
+explain: El texto se une con el 2 y después con el 3. Para sumarlos habría que escribir (2 + 3).
+```
 
 ## Algunos métodos de String
 

@@ -1,0 +1,89 @@
+- question: ¿Cómo sé si un número es primo?
+  also:
+    - buscar los divisores de un número
+    - un número divisible por otro
+    - solo se divide por 1 y por sí mismo
+  lesson: for-y-range#break-y-continue
+  answer: |
+    Busca un divisor: algún `d`, desde el 2, con `n % d == 0`. Si aparece uno, no es primo y puedes dejar de buscar con `break`. Si revisaste todos y no apareció ninguno, es primo. El 1 no lo es.
+- question: ¿Cómo funciona un for?
+  also:
+    - qué hace for i in range
+    - repetir una cantidad de veces
+    - hacer un ciclo con for
+    - qué hace range
+    - repetir algo 5 veces
+  lesson: for-y-range
+  answer: |
+    Toma uno a uno los valores de una secuencia y ejecuta el bloque con cada uno:
+
+    ```python
+    for i in range(5):
+        print(i)
+    ```
+
+    Muestra 0, 1, 2, 3 y 4. El `for` avanza solo: no hay que sumarle uno a `i`.
+- question: ¿Por qué range no llega al último número?
+  also:
+    - range no incluye el final
+    - llegar hasta n
+    - cuándo se pone n + 1
+  lesson: for-y-range#las-formas-de-range
+  answer: |
+    Porque el segundo número dice dónde parar, y no se incluye: `range(1, 6)` va del 1 al 5. Para contar del 1 al `n` se escribe `range(1, n + 1)`.
+- question: ¿Cómo cuento hacia atrás o de dos en dos?
+  also:
+    - range con paso
+    - hacer una cuenta regresiva
+    - avanzar de a 2
+    - contar al revés
+  lesson: for-y-range#las-formas-de-range
+  answer: |
+    Con el tercer número de `range`, que es el paso: `range(0, 10, 2)` da 0, 2, 4, 6 y 8. Para ir hacia atrás el paso es negativo: `range(5, 0, -1)` da 5, 4, 3, 2 y 1.
+- question: ¿Cuándo uso for y cuándo while?
+  also:
+    - qué ciclo elegir
+    - diferencia entre for y while
+    - sé cuántas veces se repite
+  lesson: for-y-range#ciclos-anidados
+  answer: |
+    Usa `for` si sabes cuántas vueltas son: del 1 al `n`, o una por cada letra. Usa `while` si depende de algo que pasa en el camino, como leer datos hasta que llegue un 0.
+- question: ¿Cómo recorro un texto letra por letra?
+  also:
+    - for con una palabra
+    - contar las vocales
+    - revisar cada carácter
+  lesson: for-y-range#recorrer-un-texto
+  answer: |
+    Con un `for` directo sobre el texto. En cada vuelta, la variable es la letra siguiente:
+
+    ```python
+    for letra in palabra:
+        if letra == "a":
+            veces += 1
+    ```
+- question: ¿Qué diferencia hay entre break y continue?
+  also:
+    - saltarse una vuelta
+    - pasar a la vuelta siguiente
+    - terminar el for antes
+  lesson: for-y-range#break-y-continue
+  answer: |
+    `break` termina el ciclo completo. `continue` deja a medias la vuelta actual y pasa a la siguiente.
+- question: ¿Cómo funcionan los ciclos anidados?
+  also:
+    - un for dentro de otro for
+    - filas y columnas
+    - dibujar una figura con asteriscos
+    - dibujar una pirámide
+  lesson: for-y-range#ciclos-anidados
+  answer: |
+    Por cada vuelta del de afuera, el de adentro da todas las suyas. Para dibujar, el de afuera recorre las filas y el de adentro, las columnas. Al terminar cada fila va un `print()` vacío, para saltar de línea.
+- question: ¿Cómo repito un texto varias veces?
+  also:
+    - multiplicar un texto
+    - mostrar n asteriscos en una línea
+    - varios espacios seguidos
+  lesson: variables-y-datos/input-y-conversiones
+  answer: |
+    Multiplícalo por un número: `"*" * 5` es `*****`. Sirve para dibujar sin un segundo ciclo: `print(" " * 3 + "*" * 5)`.

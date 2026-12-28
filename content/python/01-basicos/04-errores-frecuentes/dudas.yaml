@@ -1,0 +1,80 @@
+- question: ¿Qué significa ZeroDivisionError?
+  also:
+    - division by zero
+    - dividir por cero
+    - sacar el promedio de cero datos
+  lesson: leer-un-error#errores-durante-la-ejecucion
+  answer: |
+    El programa intentó dividir por 0. Pasa mucho al sacar un promedio cuando no llegó ningún dato. Pregunta antes si el divisor es 0 y decide qué hacer en ese caso.
+- question: ¿Cómo leo un mensaje de error?
+  also:
+    - qué es Traceback
+    - no entiendo el error
+    - en qué línea está el error
+  lesson: leer-un-error#anatomia-de-un-error
+  answer: |
+    Desde abajo. La última línea dice el tipo de error y qué pasó. Más arriba están el número de línea y el código que falló. Cada tipo de error tiene una causa típica, y en la lección hay una tabla con todos.
+- question: ¿Qué significa SyntaxError?
+  also:
+    - invalid syntax
+    - faltan los dos puntos
+    - error antes de ejecutar
+  lesson: leer-un-error#errores-antes-de-ejecutar
+  answer: |
+    El código no respeta las reglas del lenguaje, y el programa no alcanza a empezar. Revisa que no falten los dos puntos del `if`, un paréntesis o una comilla. A veces el problema está en la línea anterior a la que se marca.
+- question: ¿Qué significa NameError?
+  also:
+    - name is not defined
+    - la variable no existe
+    - un nombre que Python no conoce
+  lesson: leer-un-error#errores-durante-la-ejecucion
+  answer: |
+    Usaste un nombre que Python no conoce. Revisa las letras y las mayúsculas: `Edad` y `edad` son distintas. También pasa si usas la variable antes de darle un valor, o si olvidaste las comillas de un texto.
+- question: ¿Qué significa TypeError?
+  also:
+    - unsupported operand type
+    - sumar un texto con un número
+    - tipos que no se pueden mezclar
+  lesson: leer-un-error#errores-durante-la-ejecucion
+  answer: |
+    Una operación recibió un tipo que no le sirve, como sumar un texto y un número. Casi siempre falta convertir lo que leíste: usa `int` o `float` junto al `input`.
+- question: ¿Qué significa ValueError?
+  also:
+    - could not convert string to float
+    - invalid literal for int
+    - el texto no se puede convertir
+  lesson: leer-un-error#errores-durante-la-ejecucion
+  answer: |
+    El tipo es correcto, pero el valor no sirve: `int("hola")` o `int("5.5")`. Si el dato puede tener decimales, conviértelo con `float`.
+- question: ¿Por qué mi programa termina pero da un resultado malo?
+  also:
+    - error de lógica
+    - el resultado está mal y no sale ningún error
+    - la cuenta no da lo que espero
+  lesson: errores-de-logica
+  answer: |
+    Python hizo lo que escribiste, que no es lo que querías: es un error de lógica. Pruébalo con datos de los que sepas la respuesta y agrega algunos `print` para ver cuánto vale cada variable en el camino.
+- question: ¿Por qué mi condición siempre se cumple?
+  also:
+    - if x == "si" or "SI"
+    - el if entra siempre
+    - or con textos
+  lesson: errores-de-logica#condiciones-imposibles-o-siempre-verdaderas
+  answer: |
+    Revisa los dos lados del `or`. En `r == "si" or "SI"`, el segundo lado es solo un texto, y un texto no vacío cuenta como verdadero. Escribe `r == "si" or r == "SI"` o, más corto, `r in ("si", "SI")`.
+- question: ¿Por qué paso los casos visibles y fallo en los ocultos?
+  also:
+    - falla un caso oculto
+    - qué son los casos borde
+    - funciona con el ejemplo pero está malo
+  lesson: errores-de-logica#como-encontrarlos
+  answer: |
+    Casi siempre falta considerar un borde: el cero, un negativo, un solo dato o un valor justo en el límite. Relee el enunciado buscando palabras como «al menos», «hasta» o «entre», y prueba tu programa con esos valores.
+- question: ¿Cómo encuentro dónde está el problema?
+  also:
+    - usar print para ver las variables
+    - depurar un programa
+    - revisar el programa paso a paso
+  lesson: errores-de-logica#como-encontrarlos
+  answer: |
+    Muestra tus variables en varios puntos con `print` y compáralas con lo que esperabas. El error está entre el último valor bueno y el primero malo. Cuando termines, borra esos `print`.

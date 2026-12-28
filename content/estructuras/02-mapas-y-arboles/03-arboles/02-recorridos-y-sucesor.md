@@ -154,6 +154,17 @@ Altura: 3, hojas: 4
 
 Con el mismo molde se cuentan los nodos, se suman las claves o se busca la mayor. Cada uno visita cada nodo una vez: O(n).
 
+```pip
+idea: "Para escribir una función sobre un árbol, responde dos preguntas: qué devuelve si está vacío y cómo se junta lo que dicen los dos lados."
+question: Quieres sumar todas las claves. ¿Qué devuelve la función si el árbol está vacío?
+options:
+  - "-1"
+  - "0"
+  - "1"
+answer: 1
+explain: Un árbol sin claves no aporta nada a la suma.
+```
+
 ```quiz
 question: ¿Qué recorrido sirve para liberar un árbol sin leer memoria ya liberada?
 options:
@@ -253,6 +264,10 @@ Despues de 80 no viene nada
 ```
 
 Para 45: 50 es mayor, se anota y se baja a la izquierda; 30 y 40 son menores, se baja a la derecha hasta llegar a `NULL`. El último anotado es 50. `x` no necesita estar en el árbol, y el costo es O(h), igual que una búsqueda. El **antecesor**, la mayor clave menor que `x`, es el mismo algoritmo con los lados cambiados.
+
+```pip
+idea: Anotar un candidato y seguir buscando uno mejor sirve en muchos problemas. La respuesta es el último que anotaste.
+```
 
 ```quiz
 question: Al buscar el sucesor de x, el nodo actual tiene una clave mayor que x. ¿Qué se hace?

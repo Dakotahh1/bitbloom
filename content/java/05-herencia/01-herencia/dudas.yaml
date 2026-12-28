@@ -1,0 +1,144 @@
+- question: ¿Qué es la herencia?
+  also:
+    - para qué sirve la herencia
+    - qué es extends
+    - una clase que extiende a otra
+  lesson: extends
+  answer: |
+    Es definir una clase a partir de otra. `Gerente extends Empleado` dice que un gerente **es un** empleado: tiene todo lo de un empleado, y solo escribes lo que agrega o cambia.
+
+    Así no repites código, y una corrección en `Empleado` les llega a todas.
+- question: ¿Qué es una superclase?
+  also:
+    - qué es una subclase
+    - clase padre y clase hija
+    - diferencia entre superclase y subclase
+  lesson: extends
+  answer: |
+    Es la clase de la que otra hereda. En `Gerente extends Empleado`, `Empleado` es la **superclase**, o clase padre, y `Gerente` es la **subclase**, o clase hija.
+
+    El nombre engaña un poco: la subclase no tiene menos, tiene lo mismo y algo más.
+- question: ¿Cómo se usa super?
+  also:
+    - para qué sirve super
+    - llamar al método de la superclase
+    - diferencia entre this y super
+  lesson: extends
+  answer: |
+    De dos formas:
+
+    ```java
+    super(nombre, sueldoBase);      // su constructor
+    return super.sueldo() + bono;   // su versión del método
+    ```
+
+    La primera va en la primera línea del constructor. La segunda aprovecha lo que ya hace la superclase, para no escribirlo de nuevo.
+- question: ¿Cuándo uso herencia y cuándo un atributo?
+  also:
+    - herencia o composición
+    - herencia o asociación
+    - cuándo conviene extends
+  lesson: extends#herencia-o-un-atributo
+  answer: |
+    Di la frase. Si «un X **es un** Y» vale siempre, es herencia: un piano es un instrumento. Si lo que dices es «un X **tiene un** Y», es un atributo: un auto tiene un motor.
+
+    Que dos clases tengan atributos parecidos no basta.
+- question: ¿Cómo se dibuja la herencia?
+  also:
+    - el triángulo en un diagrama
+    - la flecha con un triángulo en la punta
+    - herencia en UML
+    - qué es una jerarquía de clases
+  lesson: extends#jerarquias
+  answer: |
+    Con una línea y un triángulo hueco en la punta, que va desde la subclase hacia la superclase.
+
+    En la caja de cada subclase escribes solo lo que agrega o cambia. Lo heredado no se repite.
+- question: ¿Por qué la subclase no compila si no llamo a super?
+  also:
+    - falta super en el constructor
+    - constructor in class cannot be applied, en una subclase
+    - la superclase no tiene un constructor vacío
+  lesson: constructores-y-visibilidad#los-constructores-no-se-heredan
+  answer: |
+    Porque un objeto se arma empezando por su superclase. Si no escribes `super(...)`, Java pone `super()` sin argumentos, y eso falla si la superclase pide algo.
+
+    ```java
+    public Gerente(String nombre, int sueldoBase, int bono) {
+        super(nombre, sueldoBase);
+        this.bono = bono;
+    }
+    ```
+- question: ¿Se heredan los constructores?
+  also:
+    - por qué tengo que escribir otro constructor en la subclase
+    - crear la subclase con los parámetros del padre
+  lesson: constructores-y-visibilidad#los-constructores-no-se-heredan
+  answer: |
+    No. Cada clase escribe los suyos.
+
+    Aunque `Empleado` tenga un constructor de dos parámetros, `new Gerente("Ana", 1500000)` no compila si `Gerente` no escribe uno así. El de la subclase empieza llamando al de su superclase con `super(...)`.
+- question: ¿Por qué no puedo usar un atributo heredado?
+  also:
+    - el atributo es privado en la superclase
+    - usar el atributo del padre
+    - has private access en la clase de la que heredo
+  lesson: constructores-y-visibilidad#lo-privado-esta-pero-no-se-ve
+  answer: |
+    Porque es `private`: está dentro del objeto, pero solo lo puede nombrar la clase que lo declaró. Tampoco sirve `super.total`.
+
+    Usa los métodos que ofrece la superclase, como `getTotal()` o `super.sumar(...)`. Si no hay ninguno que sirva, agrégalo ahí.
+- question: ¿Qué es protected?
+  also:
+    - diferencia entre private y protected
+    - qué puede ver una subclase
+    - cuándo uso protected
+  lesson: constructores-y-visibilidad#protected
+  answer: |
+    Es un punto medio entre `private` y `public`: lo ven la clase, sus subclases y las clases de su mismo paquete. En los diagramas se marca con `#`.
+
+    Sirve para métodos que solo necesita la familia. En los atributos, lo más seguro sigue siendo `private`.
+- question: ¿En qué orden se ejecutan los constructores?
+  also:
+    - qué constructor va primero
+    - se ejecuta también el constructor del padre
+    - al crear uno se muestran mensajes de otra clase
+  lesson: constructores-y-visibilidad#de-arriba-hacia-abajo
+  answer: |
+    De arriba hacia abajo: primero el de la clase más general, y al final el de la clase que creaste con `new`.
+
+    Cada constructor llama al de su superclase antes de hacer lo suyo, lo escribas o no.
+- question: ¿Una clase puede tener dos superclases?
+  also:
+    - heredar de dos clases
+    - herencia múltiple
+    - extends con dos clases
+    - cannot inherit from final
+  lesson: extends#jerarquias
+  answer: |
+    No. En Java cada clase tiene **una sola** superclase. Esa puede tener la suya, y así se arma una jerarquía de varios pisos.
+
+    Hay clases que nadie puede extender: las que se declaran `final`, como `String`.
+- question: ¿Por qué todos los objetos tienen toString?
+  also:
+    - de dónde salen equals y toString
+    - una clase que no dice extends
+    - todo hereda de Object
+  lesson: constructores-y-visibilidad#todo-objeto-es-un-object
+  answer: |
+    Porque toda clase hereda de `Object`, aunque no lo escribas. De ahí vienen `toString`, `equals` y `hashCode`.
+
+    Si no escribes los tuyos, se usan los de `Object`. Su `toString` muestra algo como `Planta@1b6d3586`.
+- question: ¿Qué hago si dos clases tienen el mismo código?
+  also:
+    - evitar repetir código
+    - crear una superclase para dos clases
+    - código repetido entre clases
+    - juntar lo que tienen en común
+  lesson: extends
+  answer: |
+    1. Marca lo que es idéntico en las dos.
+    2. Llévalo a una superclase, con su constructor.
+    3. Haz que cada una la extienda, llame a `super(...)` y borre lo repetido.
+
+    Lo que hacen distinto se queda en cada una. Y solo tiene sentido si las dos **son un tipo** de esa superclase.

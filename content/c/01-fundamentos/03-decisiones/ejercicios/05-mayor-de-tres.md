@@ -72,3 +72,12 @@ int main(void) {
 
 <!-- explicacion -->
 En vez de comparar todas las combinaciones, se parte suponiendo que el primero es el mayor y cada `if` corrige esa suposición si encuentra uno más grande. Los dos `if` van separados, no con `else`, porque hay que revisar los dos números siempre. La idea escala bien: con diez números serían nueve `if` iguales, o un ciclo.
+
+<!-- pasos -->
+1. Lee los tres números.
+2. Supón que el primero es el mayor y guárdalo aparte.
+3. Compara el segundo con ese: si lo supera, pasa a ser el mayor.
+4. Haz lo mismo con el tercero y muestra el que quedó.
+
+<!-- ojo -->
+Los números pueden ser negativos, y el mayor puede repetirse.

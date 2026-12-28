@@ -123,3 +123,22 @@ int main(void) {
 Las dos estructuras reciben las mismas letras en el mismo orden, pero las entregan distinto: la cola desde la primera y la pila desde la última. Comparar lo que sale de las dos es comparar la frase con su reverso, letra por letra.
 
 `isalpha` y `tolower` esperan un valor que quepa en un `unsigned char`, y por eso se convierte cada letra antes de pasarla. Con los caracteres de este ejercicio no cambia nada, pero es la forma segura de usarlas.
+
+<!-- pasos -->
+1. Recorre la frase y quédate solo con las letras.
+2. Pon cada una en la pila y también en la cola.
+3. Saca una de cada lado al mismo tiempo y compáralas, sin importar si son mayúsculas.
+4. Si alguna vez son distintas, la frase no es palíndroma.
+
+<!-- ojo -->
+Los espacios no se guardan en ninguna de las dos.
+
+<!-- pregunta -->
+```quiz
+question: La frase es «La ruta natural». ¿Qué responde?
+options:
+  - SI
+  - "NO"
+answer: 0
+explain: Sin espacios ni mayúsculas, se lee igual en los dos sentidos.
+```

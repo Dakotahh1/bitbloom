@@ -14,6 +14,17 @@ print(nombre, "tiene", edad, "años y mide", estatura)
 
 El `=` no significa "igual" como en matemáticas: significa "guarda el valor de la derecha en el nombre de la izquierda". Por eso tiene sentido escribir `edad = edad + 1`: calcula `edad + 1` y guarda el resultado otra vez en `edad`.
 
+```pip
+idea: "El `=` guarda: primero se calcula lo de la derecha y después queda en el nombre de la izquierda."
+question: Después de x = 5 y x = x + 2, ¿cuánto vale x?
+options:
+  - "5"
+  - "7"
+  - Da un error, porque x no es igual a x + 2
+answer: 1
+explain: Primero calcula x + 2, que es 7, y después guarda ese valor en x.
+```
+
 ## Los tipos básicos
 
 Cada valor tiene un **tipo**, que define qué puedes hacer con él:

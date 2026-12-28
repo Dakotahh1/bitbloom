@@ -102,3 +102,24 @@ public class Main {
 
 <!-- explicacion -->
 `hasNextInt` y `hasNext` responden sin sacar nada de la entrada, así que después del ciclo la `x` sigue ahí y `sc.next()` la puede leer. El `16` que viene después nunca se lee: el ciclo ya terminó. Otra forma de partir el mayor y el menor es con `Integer.MIN_VALUE` y `Integer.MAX_VALUE`, el menor y el mayor `int` que existen, pero entonces no podrías distinguir una entrada vacía sin el contador.
+
+<!-- pasos -->
+1. Repite mientras lo que viene sea un entero: léelo y cuéntalo.
+2. El primero que leas es, de partida, el mayor y el menor.
+3. Con los demás, cambia el mayor o el menor cuando corresponda.
+4. Al terminar, si no leíste ninguno, avisa. Si no, muestra los resultados.
+5. Si todavía queda algo por leer, es lo que te detuvo: muéstralo.
+
+<!-- ojo -->
+Si todos son negativos, partir con el mayor en cero da un resultado malo.
+
+<!-- pregunta -->
+```quiz
+question: Con la entrada -5 -2 -9, ¿cuál es el mayor?
+options:
+  - "0"
+  - "-2"
+  - "-9"
+answer: 1
+explain: Tiene que ser uno de los leídos. Por eso se parte con el primero y no con cero.
+```

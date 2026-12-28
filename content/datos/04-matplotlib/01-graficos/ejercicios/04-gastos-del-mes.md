@@ -74,3 +74,24 @@ plt.show()
 
 <!-- explicacion -->
 Con nombres de categoría, las barras horizontales se leen mejor que las verticales: los textos quedan derechos aunque sean largos. La posición que entrega `argmax` sirve en las dos listas, porque las categorías y los montos van en el mismo orden.
+
+<!-- pasos -->
+1. Suma los montos y muestra el total.
+2. Busca la posición del monto más alto: sirve para la categoría y para el monto.
+3. Divide ese monto por el total y multiplica por 100.
+4. Dibuja barras horizontales con las categorías y los montos.
+5. Ponle el título y el nombre del eje x, y muéstralo.
+
+<!-- ojo -->
+Con barras horizontales, los pesos quedan en el eje x.
+
+<!-- pregunta -->
+```quiz
+question: Los gastos son 100, 300 y 100. ¿Qué porcentaje es el mayor?
+options:
+  - "30.0 %"
+  - "33.3 %"
+  - "60.0 %"
+answer: 2
+explain: Son 300 de un total de 500.
+```

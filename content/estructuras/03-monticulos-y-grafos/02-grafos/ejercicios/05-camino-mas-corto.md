@@ -324,3 +324,24 @@ int main(void) {
 Un BFS desde `s` deja un árbol de padres: cada nodo descubierto apunta al nodo desde donde se descubrió, que está una capa más cerca de `s`. Seguir los padres desde `t` recorre un camino más corto al revés, y un arreglo auxiliar lo da vuelta.
 
 Cada consulta hace su propio BFS, en O(n + m). Si hubiera muchas consultas desde el mismo `s`, convendría hacer un solo BFS y reutilizar los padres.
+
+<!-- pasos -->
+1. En cada consulta, haz un recorrido en anchura desde el nodo de partida.
+2. Cada vez que descubres un nodo, anota desde cuál llegaste.
+3. Si el destino nunca se descubrió, no hay camino.
+4. Si se descubrió, parte en él y sigue lo anotado hasta el comienzo, guardando cada nodo.
+5. Muestra lo guardado en el orden correcto. Los pasos son uno menos que los nodos.
+
+<!-- ojo -->
+Si la partida y el destino son el mismo nodo, el camino tiene un solo nodo y 0 pasos.
+
+<!-- pregunta -->
+```quiz
+question: Desde el 0, anotaste que al 4 se llegó desde el 2, al 2 desde el 1 y al 1 desde el 0. ¿Cuál es el camino?
+options:
+  - "4 -> 2 -> 1 -> 0"
+  - "0 -> 1 -> 2 -> 4"
+  - "0 -> 4"
+answer: 1
+explain: Lo anotado se sigue desde el destino, así que sale al revés y hay que darlo vuelta.
+```

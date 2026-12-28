@@ -23,6 +23,16 @@ for i in range(len(precios)):
     print(f"Producto {i + 1}: ${precios[i]}")
 ```
 
+```pip
+idea: Para mirar los valores basta con recorrer la lista. Para cambiarlos, recorre las posiciones.
+question: Quieres subirle 100 a cada precio de la lista. ¿Qué escribes dentro del ciclo?
+options:
+  - p += 100, recorriendo los precios
+  - precios[i] += 100, recorriendo las posiciones
+answer: 1
+explain: Sumarle a p cambia solo esa variable. La lista cambia cuando escribes en una de sus posiciones.
+```
+
 ## Funciones integradas
 
 | Función | Devuelve |
@@ -76,6 +86,17 @@ for cara in lanzamientos:
     veces[cara] += 1
 for cara in range(1, 7):
     print(cara, "salió", veces[cara], "veces")
+```
+
+```pip
+idea: "Una lista de ceros cuenta varias cosas a la vez: el dato te dice en qué posición sumar."
+question: Con veces = [0] * 7, sale un 4 en el dado. ¿Qué cambia?
+options:
+  - veces[3]
+  - veces[4]
+  - veces[7]
+answer: 1
+explain: El valor se usa como posición. La posición 0 queda sin uso, y por eso la lista tiene 7 lugares.
 ```
 
 ```quiz

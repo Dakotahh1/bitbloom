@@ -114,3 +114,24 @@ public class Main {
 
 <!-- explicacion -->
 `mayor` no es una copia del producto: es otra flecha hacia uno de los objetos del arreglo. Por eso basta con cambiar a qué apunta cuando aparece uno de más valor. Usar `>` y no `>=` deja ganar al primero en un empate.
+
+<!-- pasos -->
+1. Guarda los tres datos en la clase y calcula el valor multiplicando precio y stock.
+2. Crea un arreglo de productos y llénalo con lo que lees.
+3. Parte suponiendo que el primero es el mayor.
+4. Recorre todos: suma cada valor al total y, si uno supera al mayor, quédate con él.
+5. Muestra el nombre y el valor del mayor, y después el total.
+
+<!-- ojo -->
+Si dos empatan, se queda el que llegó primero.
+
+<!-- pregunta -->
+```quiz
+question: Hay 30 cuadernos de $2000 y 2 mochilas de $25000. ¿Cuál tiene mayor valor?
+options:
+  - El cuaderno
+  - La mochila
+  - Empatan
+answer: 0
+explain: "El valor es precio por stock: $60000 contra $50000."
+```

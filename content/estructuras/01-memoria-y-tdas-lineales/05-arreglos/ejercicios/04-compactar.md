@@ -139,3 +139,13 @@ int main(void) {
 `escribir` nunca adelanta a `leer`, así que al copiar `a[leer]` en `a[escribir]` no se pisa ningún dato que falte por revisar. Los que se quedan avanzan hacia el comienzo y los `x` quedan cubiertos o fuera del nuevo tamaño.
 
 Con un arreglo de un millón de datos con la mitad de ceros, eliminar uno por uno correría cientos de miles de datos por cada cero, cientos de miles de millones de copias en total. La pasada con dos índices hace un millón de pasos. En el siguiente tema vas a medir esa diferencia con nombre propio.
+
+<!-- pasos -->
+1. Lleva dos posiciones, una para leer y otra para escribir. Las dos parten en 0.
+2. Lee todos los datos, de a uno.
+3. Si el dato se queda, cópialo donde toca escribir y avanza esa posición.
+4. Si es el que hay que sacar, no escribas nada.
+5. Al final, la posición de escritura dice cuántos quedaron.
+
+<!-- ojo -->
+La posición de escritura nunca adelanta a la de lectura, así que no pisas nada que falte leer.

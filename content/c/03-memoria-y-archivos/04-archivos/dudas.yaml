@@ -1,0 +1,98 @@
+- question: ¿Cómo abro un archivo?
+  also:
+    - usar fopen
+    - leer un archivo de texto
+    - abrir un txt
+  lesson: leer-y-escribir#abrir-y-cerrar
+  answer: |
+    Con `fopen`, que recibe el nombre y el modo, y devuelve con qué seguir trabajando:
+
+    ```c
+    FILE *f = fopen("datos.txt", "r");
+    ```
+
+    Revisa que no sea `NULL`, lee o escribe usando `f`, y al terminar ciérralo con `fclose(f)`.
+- question: ¿Qué significan r, w y a?
+  also:
+    - modos de fopen
+    - abrir para escribir o para leer
+    - agregar al final de un archivo
+  lesson: leer-y-escribir#abrir-y-cerrar
+  answer: |
+    Son los modos de abrir: `"r"` lee, `"w"` escribe desde cero y `"a"` agrega al final. Cuidado con `"w"`: borra lo que el archivo ya tenía.
+- question: ¿Por qué fopen devuelve NULL?
+  also:
+    - no se pudo abrir el archivo
+    - el archivo no existe
+    - el programa se cae al leer un archivo
+  lesson: leer-y-escribir#abrir-y-cerrar
+  answer: |
+    Porque no pudo abrirlo. Casi siempre el nombre está mal escrito o el archivo no existe. Revísalo antes de usarlo:
+
+    ```c
+    FILE *f = fopen("datos.txt", "r");
+    if (f == NULL) {
+        printf("No se pudo abrir\n");
+        return 1;
+    }
+    ```
+- question: ¿Cómo leo hasta el final del archivo?
+  also:
+    - no sé cuántos datos tiene el archivo
+    - while con fscanf
+    - qué es EOF
+  lesson: leer-y-escribir#leer-con-fscanf
+  answer: |
+    Repite mientras la lectura resulte. `fscanf` devuelve cuántos datos leyó, y al acabarse el archivo ya no son los que esperabas:
+
+    ```c
+    while (fscanf(f, "%d", &x) == 1) {
+        suma += x;
+    }
+    ```
+- question: ¿Cómo escribo en un archivo?
+  also:
+    - guardar resultados en un archivo
+    - diferencia entre printf y fprintf
+    - crear un archivo desde mi programa
+  lesson: leer-y-escribir#escribir-con-fprintf
+  answer: |
+    Ábrelo con el modo `"w"` y usa `fprintf`. Es igual que `printf`, pero su primer argumento es el archivo:
+
+    ```c
+    fprintf(f, "%d\n", x);
+    ```
+
+    `printf` siempre escribe en la consola. Cierra el archivo al terminar, para que todo quede guardado.
+- question: ¿Por qué tengo que cerrar el archivo?
+  also:
+    - usar fclose
+    - el archivo queda vacío
+    - para qué sirve cerrar un archivo
+  lesson: leer-y-escribir#abrir-y-cerrar
+  answer: |
+    Porque lo que escribes puede quedar esperando en memoria y llegar al archivo recién cuando lo cierras. Usa `fclose(f)` con cada archivo que abriste, cuando ya no lo necesites.
+- question: ¿Cuándo uso fgets y cuándo fscanf?
+  also:
+    - leer línea por línea
+    - leer datos separados por espacios
+    - fgets o fscanf para un archivo
+  lesson: leer-y-escribir#leer-linea-por-linea-con-fgets
+  answer: |
+    `fscanf` sirve cuando sabes qué trae cada línea, por ejemplo un nombre y dos números. `fgets` sirve para texto libre, porque entrega la línea completa con sus espacios.
+- question: ¿Dónde quedan los archivos que crea mi programa?
+  also:
+    - ver el archivo creado
+    - no encuentro el archivo que escribí
+    - carpeta del programa
+  lesson: leer-y-escribir#escribir-con-fprintf
+  answer: |
+    En Bitbloom, cada programa corre en su propia carpeta, y los archivos que crea o cambia aparecen debajo de la salida, con su contenido. En tu computador quedan en la carpeta donde ejecutas el programa.
+- question: ¿Qué es FILE *?
+  also:
+    - puntero a archivo
+    - FILE *f
+    - variable para un archivo
+  lesson: leer-y-escribir
+  answer: |
+    Es el tipo con que C maneja un archivo abierto. `fopen` te lo entrega, y tú se lo pasas a `fscanf`, `fprintf`, `fgets` y `fclose` para decirles con cuál archivo trabajar.

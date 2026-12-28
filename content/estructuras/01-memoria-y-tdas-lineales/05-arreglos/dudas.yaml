@@ -1,0 +1,161 @@
+- question: ¿Cómo hago una pila con un arreglo?
+  also:
+    - pila en un arreglo
+    - para qué sirve tope
+    - push y pop en un arreglo
+  lesson: pila-y-cola-en-arreglo#una-pila-en-un-arreglo
+  answer: |
+    Con el arreglo y un número, `tope`, que cuenta los datos. Agregar escribe en `datos[tope]` y suma uno. Sacar resta uno y lee `datos[tope]`:
+
+    ```c
+    P->datos[P->tope] = x;      /* push */
+    P->tope++;
+
+    P->tope--;                  /* pop */
+    *x = P->datos[P->tope];
+    ```
+
+    Antes de agregar revisa si está llena, y antes de sacar, si está vacía.
+- question: ¿Por qué pop devuelve 1 o 0?
+  also:
+    - devolver el dato en un puntero
+    - una función que avisa si funcionó
+  lesson: pila-y-cola-en-arreglo#una-pila-en-un-arreglo
+  answer: |
+    Porque con enteros no hay un valor como `NULL` para decir «no hay nada»: cualquier número podría ser un dato. La función devuelve si funcionó, y deja el dato en la dirección que le pasaste:
+
+    ```c
+    int x;
+    if (pop(P, &x)) {
+        printf("Sale %d\n", x);
+    }
+    ```
+- question: ¿Qué es un arreglo circular?
+  also:
+    - cola en un arreglo
+    - cola circular
+    - para qué sirve el % en una cola
+  lesson: pila-y-cola-en-arreglo#una-cola-en-un-arreglo
+  answer: |
+    Es un arreglo donde, después de la última casilla, se vuelve a la 0. Así una cola reutiliza las casillas de los que ya salieron, sin mover los datos.
+
+    El salto lo hace el resto de la división:
+
+    ```c
+    int casilla = (frente + cantidad) % CAP;   /* el próximo dato */
+    frente = (frente + 1) % CAP;               /* al sacar */
+    ```
+- question: ¿Cómo sé si una cola circular está llena?
+  also:
+    - cola llena o vacía
+    - el frente y el final en la misma casilla
+  lesson: pila-y-cola-en-arreglo#una-cola-en-un-arreglo
+  answer: |
+    Con la cantidad de datos: está vacía si es 0, y llena si es igual a la capacidad.
+
+    Comparar solo las posiciones no alcanza. En los dos casos, la casilla que sigue al último es la del frente.
+- question: ¿Qué es un arreglo dinámico?
+  also:
+    - un arreglo que crece solo
+    - diferencia entre tamaño y capacidad
+  lesson: arreglos-que-crecen
+  answer: |
+    Es un arreglo en el heap que pide más espacio cuando se llena. Guarda dos números: el **tamaño**, que son las casillas usadas, y la **capacidad**, que son las reservadas.
+
+    Cuando el tamaño llega a la capacidad, hay que agrandarlo con `realloc` antes de agregar.
+- question: ¿Por qué se duplica la capacidad?
+  also:
+    - multiplicar por dos la capacidad
+    - por qué no crecer de a uno
+    - cuántas copias se hacen al crecer
+  lesson: arreglos-que-crecen#por-que-duplicar
+  answer: |
+    Porque al crecer puede tocar copiar todos los datos. De a una casilla se copiaría casi siempre: para llegar a un millón de datos serían unas 500 000 millones de copias.
+
+    Duplicando, cada vez falta el doble para volver a crecer, y el total no llega a dos millones.
+- question: ¿Qué es el costo amortizado?
+  also:
+    - O(1) amortizado
+    - una operación cara de vez en cuando
+  lesson: arreglos-que-crecen#por-que-duplicar
+  answer: |
+    Es el costo **promedio** de una operación cuando se repite muchas veces. Agregar al final casi siempre es inmediato, y de vez en cuando hay que copiar todo.
+
+    Como esas veces son cada vez más escasas, al repartir el total cada una cuesta unos pocos pasos.
+- question: ¿Cómo inserto un dato en medio de un arreglo?
+  also:
+    - correr los datos de un arreglo
+    - hacer espacio en un arreglo
+    - al insertar se repite el mismo dato
+  lesson: arreglos-que-crecen#insertar-y-eliminar-en-medio
+  answer: |
+    Corre un lugar a la derecha los que vienen después, **partiendo por el último**:
+
+    ```c
+    for (int i = tamano; i > pos; i--) {
+        datos[i] = datos[i - 1];
+    }
+    datos[pos] = x;
+    ```
+
+    Si partes por el primero, cada uno pisa al siguiente, y el mismo dato se repite hasta el final.
+- question: ¿Cómo elimino un dato de un arreglo?
+  also:
+    - sacar un elemento del medio de un arreglo
+    - correr los datos a la izquierda
+  lesson: arreglos-que-crecen#insertar-y-eliminar-en-medio
+  answer: |
+    Corre un lugar a la izquierda los que vienen después, y resta uno al tamaño:
+
+    ```c
+    for (int i = pos; i < tamano - 1; i++) {
+        datos[i] = datos[i + 1];
+    }
+    tamano--;
+    ```
+
+    La última casilla queda con un valor viejo, pero ya no cuenta.
+- question: ¿Qué es la búsqueda binaria?
+  also:
+    - buscar en un arreglo ordenado
+    - buscar partiendo por la mitad
+  lesson: arreglos-ordenados#busqueda-binaria
+  answer: |
+    Es buscar en un arreglo **ordenado** mirando siempre el del medio. Si el que buscas es mayor, sigues en la mitad derecha, y si es menor, en la izquierda.
+
+    Cada comparación descarta la mitad: con un millón de datos bastan unas 20.
+- question: ¿Por qué mi búsqueda binaria no termina?
+  also:
+    - búsqueda binaria infinita
+    - izq <= der o izq < der
+    - medio + 1 y medio - 1
+  lesson: arreglos-ordenados#busqueda-binaria
+  answer: |
+    Porque en alguna vuelta el tramo no se achica. Si el del medio no es el que buscas, déjalo afuera: `izq = medio + 1` o `der = medio - 1`.
+
+    Revisa también la condición. Si `der` parte en `n - 1`, se usa `izq <= der`: con `<` te saltas el caso en que queda una sola casilla.
+- question: ¿Por qué el medio se calcula con una resta?
+  also:
+    - izq + (der - izq) / 2
+    - calcular la mitad de un tramo
+  lesson: arreglos-ordenados#busqueda-binaria
+  answer: |
+    Da lo mismo que `(izq + der) / 2`, pero la suma de dos posiciones muy grandes puede pasarse del máximo de un `int`. Con la resta eso no ocurre.
+- question: ¿Cómo sé dónde insertar para mantener el orden?
+  also:
+    - la primera posición con un valor mayor o igual
+    - insertar en un arreglo ordenado
+  lesson: arreglos-ordenados#donde-iria-un-dato
+  answer: |
+    Con una búsqueda binaria que no busca el dato, sino la primera posición con un valor mayor o igual. Si el dato no está, ahí es donde va.
+
+    También sirve para contar: esa posición es la cantidad de datos menores que él.
+- question: ¿Conviene mantener un arreglo ordenado?
+  also:
+    - ventajas de tener los datos ordenados
+    - arreglo ordenado o desordenado
+  lesson: arreglos-ordenados#ordenado-o-desordenado
+  answer: |
+    Conviene si buscas mucho más de lo que agregas. Buscar cuesta unas pocas comparaciones, pero cada dato nuevo obliga a encontrar su lugar y correr los mayores.
+
+    Si casi no buscas, déjalo desordenado y agrega al final.

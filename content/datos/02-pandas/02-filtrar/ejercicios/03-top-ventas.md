@@ -87,3 +87,23 @@ print(top[["fecha", "local", "total"]])
 
 <!-- explicacion -->
 `nlargest` ordena y corta en un paso; `sort_values("total", ascending=False).head(3)` da lo mismo. Sin `reset_index(drop=True)`, las filas mostrarían sus etiquetas originales.
+
+<!-- pasos -->
+1. Crea la columna del total.
+2. Quédate con las tres filas de mayor total.
+3. Vuelve a numerar las filas desde 0, sin guardar la numeración vieja.
+4. Muestra solo las tres columnas que se piden.
+
+<!-- ojo -->
+En la tabla no se muestra el producto.
+
+<!-- pregunta -->
+```quiz
+question: ¿Cuál de estas ventas es la mayor?
+options:
+  - "15 jugos de $500"
+  - "9 panes de $1000"
+  - "3 quesos de $4000"
+answer: 2
+explain: Son $7500, $9000 y $12000. Manda el total, y no las unidades.
+```

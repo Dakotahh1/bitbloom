@@ -1,0 +1,6 @@
+title: Examen
+description: El ramo completo en cuatro problemas de desarrollo. El primero tiene el formato de una cátedra, con colecciones ya escritas, y los otros juntan mapas, herencia, excepciones y archivos.
+module: principios
+kind: certamen
+timeLimit: 120
+difficulty: dificil

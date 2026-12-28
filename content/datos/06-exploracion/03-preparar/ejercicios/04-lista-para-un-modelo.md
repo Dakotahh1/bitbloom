@@ -90,3 +90,22 @@ print("Columnas:", len(tabla.columns))
 
 <!-- explicacion -->
 La satisfacción tiene un orden natural, así que un número por nivel lo conserva. Las comunas no lo tienen: con indicadoras, cada comuna es una columna aparte y ninguna vale "más" que otra. Las columnas nuevas quedan al final y en orden alfabético.
+
+<!-- pasos -->
+1. Anota qué número le toca a cada satisfacción y reemplaza la columna.
+2. Reemplaza la comuna por una columna de 0 y 1 para cada una.
+3. Muestra la tabla y cuántas columnas tiene.
+
+<!-- ojo -->
+La satisfacción se cambia en su misma columna, sin agregar otra.
+
+<!-- pregunta -->
+```quiz
+question: Si hubiera 4 comunas distintas, ¿cuántas columnas tendría la tabla?
+options:
+  - "4"
+  - "5"
+  - "6"
+answer: 2
+explain: El id, la satisfacción y una por cada comuna.
+```

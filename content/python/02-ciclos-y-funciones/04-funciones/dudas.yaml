@@ -1,0 +1,94 @@
+- question: ¿Qué es una función?
+  also:
+    - para qué sirven las funciones
+    - crear una función con def
+    - cómo llamo a una función
+  lesson: def-y-return
+  answer: |
+    Un pedazo de programa con nombre, que recibe datos y puede devolver un resultado. La escribes una vez y la usas cuantas veces quieras:
+
+    ```python
+    def doble(x):
+        return 2 * x
+
+    print(doble(4))
+    ```
+- question: ¿Qué diferencia hay entre print y return?
+  also:
+    - mostrar o devolver
+    - mi función muestra None
+    - guardar lo que entrega una función
+  lesson: def-y-return#funciones-que-no-devuelven-nada
+  answer: |
+    `print` muestra un valor en la pantalla. `return` se lo entrega a quien llamó, que puede guardarlo o seguir calculando. Si tu función solo muestra, al guardar su resultado obtienes `None`.
+- question: ¿Qué es un parámetro?
+  also:
+    - los datos que van entre paréntesis
+    - diferencia entre parámetro y argumento
+    - pasar datos a una función
+  lesson: def-y-return#parametros-y-argumentos
+  answer: |
+    El nombre con que la función recibe un dato. En `def doble(x)`, `x` es el parámetro. El valor que pones al llamarla, como el 4 de `doble(4)`, es el argumento.
+- question: ¿Por qué mi función no hace nada?
+  also:
+    - definí la función y no pasa nada
+    - la función no se ejecuta
+    - no se muestra el resultado de la función
+  lesson: def-y-return#las-partes-de-una-funcion
+  answer: |
+    Definirla no la ejecuta: tienes que llamarla por su nombre, con paréntesis. Y si devuelve un valor, muéstralo o guárdalo: `print(doble(4))`.
+- question: ¿Qué es None?
+  also:
+    - función sin return
+    - error con NoneType
+    - valor que significa nada
+  lesson: def-y-return#funciones-que-no-devuelven-nada
+  answer: |
+    El valor que representa «nada». Es lo que devuelve una función sin `return`. Si aparece donde esperabas un número, casi siempre falta un `return`.
+- question: ¿Puedo tener varios return en una función?
+  also:
+    - return dentro de un if
+    - terminar la función antes
+    - qué pasa después de un return
+  lesson: def-y-return#return-termina-la-funcion
+  answer: |
+    Sí. El primero que se ejecuta termina la función, y lo que viene después ya no corre. Por eso, luego de un `if` que devuelve algo, muchas veces no hace falta un `else`.
+- question: ¿Cómo devuelvo más de un valor?
+  also:
+    - return con dos resultados
+    - función con varias respuestas
+    - recibir dos valores de una función
+  lesson: diseno-modular#funciones-que-devuelven-varios-valores
+  answer: |
+    Sepáralos con comas en el `return` y recíbelos en varias variables:
+
+    ```python
+    def dividir(a, b):
+        return a // b, a % b
+
+    cociente, resto = dividir(17, 5)
+    ```
+- question: ¿Por qué no puedo usar afuera una variable de la función?
+  also:
+    - qué es una variable local
+    - la función no cambia mi variable
+    - la variable no existe fuera de la función
+  lesson: diseno-modular#variables-locales
+  answer: |
+    Porque las variables de una función son locales: existen solo mientras se ejecuta. Devuelve el valor con `return` y guárdalo donde lo necesites. Por lo mismo, cambiar un número adentro no cambia la variable de afuera.
+- question: ¿Cómo divido un problema en funciones?
+  also:
+    - cuántas funciones hago
+    - mi programa es muy largo
+    - diseño modular
+  lesson: diseno-modular
+  answer: |
+    Haz una lista de las tareas: calcular, decidir, mostrar. Cada una que puedas nombrar con un verbo es una buena función. Escribe primero la más simple, pruébala sola y úsala en las demás.
+- question: ¿Dónde escribo las funciones?
+  also:
+    - la función no está definida
+    - orden de un programa con funciones
+    - qué es el programa principal
+  lesson: def-y-return#el-programa-principal
+  answer: |
+    Arriba, antes de usarlas. Python lee de arriba hacia abajo, y al llegar a una llamada la función ya tiene que existir. El programa principal va al final.

@@ -3,11 +3,11 @@ title: Saludo
 difficulty: facil
 minutes: 4
 tags:
-  - Scanner
-  - nextLine
+  - BufferedReader
+  - readLine
 summary: Lee un nombre completo y saluda.
 hints:
-  - El nombre puede tener espacios, así que léelo con nextLine.
+  - readLine entrega la línea completa, con sus espacios, así que un solo readLine alcanza para todo el nombre.
   - text: 'Une las partes con +: "¡Hola, " + nombre + "!"'
     after: 2
 tests:
@@ -33,16 +33,23 @@ Con la entrada `Ana María`, la salida es:
 
 <!-- solucion -->
 ```java
-import java.util.Scanner;
+import java.io.*;
 
 public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        String nombre = sc.nextLine();
+    public static void main(String[] args) throws IOException {
+        BufferedReader lector = new BufferedReader(new InputStreamReader(System.in));
+        String nombre = lector.readLine();
         System.out.println("¡Hola, " + nombre + "!");
     }
 }
 ```
 
 <!-- explicacion -->
-`next()` solo leería `Ana`, porque se detiene en el primer espacio. `nextLine()` lee la línea entera. Es como `input()` en Python; en C habrías usado `fgets`.
+`readLine()` entrega la línea entera, con sus espacios y sin el salto de línea del final. Es como `input()` en Python; en C habrías usado `fgets`, que sí deja el salto al final. Con un `Scanner`, `next()` solo leería `Ana`, porque se detiene en el primer espacio; habría que usar `nextLine()`.
+
+<!-- pasos -->
+1. Lee la línea completa y guárdala como texto.
+2. Muestra el saludo uniendo tres partes: lo que va antes del nombre, el nombre y el signo final.
+
+<!-- ojo -->
+Hay signo de exclamación al abrir y al cerrar, y una coma antes del nombre.

@@ -17,6 +17,17 @@ for (int i = n / 2 - 1; i >= 0; i--) {
 
 Cuando le toca a un nodo, sus dos subárboles ya son montículos, así que bajarlo deja un montículo en todo su subárbol. La mitad de los nodos son hojas y no bajan, un cuarto baja a lo más un nivel, un octavo a lo más dos, y así. La suma total es menor que n, así que armar el montículo cuesta **O(n)**.
 
+```pip
+idea: "Si ya tienes todos los datos, no los insertes de a uno: arma el montículo completo de una vez."
+question: Un arreglo tiene 10 datos. ¿Desde qué posición se empieza a bajar?
+options:
+  - La 9
+  - La 5
+  - La 4
+answer: 2
+explain: "Es la última que tiene hijos: 10 / 2 - 1."
+```
+
 ## Heapsort
 
 Con el arreglo ya convertido en montículo, el mayor está en la posición 0. Se intercambia con el último, el montículo se achica en uno y se baja la nueva raíz. Repitiendo, los mayores van quedando al final, en orden:
@@ -138,6 +149,10 @@ Los 5 mayores, de menor a mayor: 999945 999965 999971 999992 999995
 ```
 
 El montículo nunca pasa de k + 1 datos, así que cada dato cuesta O(log k) y el total es O(n log k). Con k = 5 es casi lo mismo que recorrer los datos una vez, y mucho menos que ordenarlos.
+
+```pip
+idea: No guardes lo que ya sabes que no va a servir. Por eso alcanza con k datos, aunque pasen millones.
+```
 
 ```quiz
 question: Para quedarte con los k mayores, ¿por qué el montículo debe ser de mínimos y no de máximos?

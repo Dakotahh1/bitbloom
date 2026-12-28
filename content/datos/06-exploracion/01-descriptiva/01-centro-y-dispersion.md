@@ -31,6 +31,17 @@ print("Mediana:", s.median())
 
 El sueldo de la gerenta arrastra el promedio hacia arriba: casi nadie en la empresa gana lo que dice el promedio. La mediana no se mueve aunque ese sueldo fuera diez veces mayor. Por eso los sueldos, los precios de las casas y otros datos con valores muy altos se suelen resumir con la mediana.
 
+```pip
+idea: Muestra siempre los dos números. Si el promedio y la mediana están lejos, hay algo en los datos que vale la pena mirar.
+question: Los datos son 10, 2 y 3. ¿Cuál es la mediana?
+options:
+  - "2"
+  - "3"
+  - "5"
+answer: 1
+explain: "Primero se ordenan: 2, 3 y 10. El promedio es 5."
+```
+
 Cuando el promedio es bastante mayor que la mediana, la distribución tiene una **cola hacia la derecha**: unos pocos valores muy altos. `s.skew()` mide esa asimetría: es positiva con cola a la derecha y negativa con cola a la izquierda.
 
 ## La moda
@@ -67,6 +78,17 @@ La **desviación estándar** mide cuánto se alejan los datos de su promedio, en
 | coeficiente de variación | `s.std() / s.mean()` | la desviación en proporción del promedio, para comparar variables de distinta escala |
 
 pandas calcula la varianza y la desviación **muestrales**: divide por `n - 1` y no por `n`, porque los datos suelen ser una muestra de algo más grande.
+
+```pip
+idea: El promedio solo cuenta la mitad de la historia. Con la desviación al lado sabes si casi todos están cerca o si hay de todo.
+question: Dos cursos tienen promedio 5.0, con desviación 0.2 y 2.0. ¿En cuál es más fácil adivinar una nota?
+options:
+  - En el de 0.2
+  - En el de 2.0
+  - Da lo mismo
+answer: 0
+explain: Ahí casi todas están muy cerca del 5.
+```
 
 ## Cuartiles
 

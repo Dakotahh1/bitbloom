@@ -102,3 +102,22 @@ print(resumen.sort_values("monto", ascending=False))
 
 <!-- explicacion -->
 Cada argumento de `agg` dice qué columna resumir, con qué cuenta y cómo se llama el resultado. Sin la agregación con nombre tendrías que hacer tres `groupby` y juntarlos.
+
+<!-- pasos -->
+1. Agrupa por categoría.
+2. Pide tres resúmenes con nombre: cuántas ventas hubo, la suma de unidades y la suma del total.
+3. Ordena la tabla que resulta por el monto, de mayor a menor.
+
+<!-- ojo -->
+Las columnas llevan los nombres y el orden que dice el enunciado.
+
+<!-- pregunta -->
+```quiz
+question: "En una categoría hubo dos ventas: 4 cafés y 6 jugos. ¿Qué va en «ventas» y en «unidades»?"
+options:
+  - "2 y 10"
+  - "10 y 2"
+  - "2 y 2"
+answer: 0
+explain: Son dos filas, que suman 10 unidades.
+```

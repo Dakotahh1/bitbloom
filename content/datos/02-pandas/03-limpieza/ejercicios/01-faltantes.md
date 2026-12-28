@@ -91,3 +91,22 @@ print("Filas completas:", len(encuesta.dropna()))
 
 <!-- explicacion -->
 `"sin dato"` no cuenta como faltante: para pandas es un texto como cualquier otro. Por eso la fila 5 aparece completa, aunque no tiene un ingreso que sirva. En el ejercicio siguiente lo vas a corregir.
+
+<!-- pasos -->
+1. Pregunta en toda la tabla dónde falta un dato.
+2. Suma eso por columna, para saber cuántos faltan en cada una.
+3. Elimina las filas que tienen algún dato sin llenar, y cuenta las que quedan.
+
+<!-- ojo -->
+«sin dato» es un texto: para pandas, en esa celda no falta nada.
+
+<!-- pregunta -->
+```quiz
+question: A una sola fila le faltan la edad y el ingreso. ¿Cuántas filas completas se pierden por eso?
+options:
+  - "2"
+  - "1"
+  - Ninguna
+answer: 1
+explain: Es una fila, aunque le falten dos datos.
+```

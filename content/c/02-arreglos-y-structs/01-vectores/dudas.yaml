@@ -1,0 +1,148 @@
+- question: ¿Cómo cambio un elemento de un arreglo?
+  also:
+    - guardar un valor en una posición
+    - modificar un arreglo
+    - reemplazar un dato del arreglo
+  lesson: arreglos#los-indices-parten-en-0
+  answer: |
+    Asignando en su posición: `v[2] = 10;` cambia el tercero, porque se cuenta desde 0. Los demás quedan igual.
+- question: ¿Cómo sé el largo de un arreglo?
+  also:
+    - cuántos elementos tiene un arreglo
+    - tamaño de un arreglo
+    - hasta dónde recorro el arreglo
+  lesson: arreglos#capacidad-y-cantidad-usada
+  answer: |
+    C no lo guarda por ti: lleva en una variable, como `n`, cuántos elementos usaste, y pásala a las funciones junto con el arreglo. El número de la declaración es la capacidad, es decir, cuántos caben.
+- question: ¿Cómo copio un arreglo?
+  also:
+    - copiar un arreglo en otro
+    - b = a no compila
+    - duplicar un arreglo
+  lesson: arreglos#recorrer-un-arreglo
+  answer: |
+    Elemento por elemento, con un ciclo que haga `b[i] = a[i];`. Asignar el arreglo completo, `b = a`, no compila.
+- question: ¿Cómo doy vuelta un arreglo?
+  also:
+    - invertir un arreglo
+    - arreglo al revés
+    - mostrar del último al primero
+  lesson: arreglos#recorrer-un-arreglo
+  answer: |
+    Si solo quieres mostrarlo al revés, recórrelo desde `n - 1` hasta 0. Para invertirlo de verdad, intercambia el primero con el último, el segundo con el penúltimo y así. Detente en la mitad: si sigues, lo dejas como estaba.
+- question: ¿Qué es un arreglo?
+  also:
+    - qué es un vector
+    - declarar un arreglo
+    - guardar varios números juntos
+  lesson: arreglos
+  answer: |
+    Una fila de casillas del mismo tipo bajo un solo nombre. `int notas[5];` guarda 5 enteros, y cada uno se usa con su posición: `notas[0]` es el primero y `notas[4]`, el último.
+- question: ¿Cómo recorro un arreglo?
+  also:
+    - pasar por todos los elementos
+    - mostrar un arreglo completo
+    - for con un arreglo
+    - sumar los elementos de un arreglo
+  lesson: arreglos#recorrer-un-arreglo
+  answer: |
+    Con un `for` que pase por todas las posiciones, desde 0 hasta la última:
+
+    ```c
+    for (int i = 0; i < n; i++) {
+        printf("%d ", v[i]);
+    }
+    ```
+
+    La condición lleva `<` y no `<=`, porque la última posición es `n - 1`.
+- question: ¿Por qué los índices parten en 0?
+  also:
+    - cuál es la posición del último elemento
+    - el primer elemento es v[0]
+    - posiciones de un arreglo
+  lesson: arreglos#los-indices-parten-en-0
+  answer: |
+    El índice dice a cuántos lugares del comienzo está el elemento: el primero está a cero. Por eso un arreglo de 5 va de `v[0]` a `v[4]`, y el último siempre es el tamaño menos uno.
+- question: ¿Qué pasa si me salgo del arreglo?
+  also:
+    - índice fuera de rango
+    - index out of bounds
+    - el programa se detiene al recorrer el arreglo
+  lesson: arreglos#los-indices-parten-en-0
+  answer: |
+    C no lo revisa: lee o escribe en memoria que no es tuya, y puede fallar en cualquier momento. En Bitbloom el programa se detiene y te muestra el error. La causa típica es un ciclo con `i <= n` en vez de `i < n`.
+- question: ¿Cómo leo datos en un arreglo?
+  also:
+    - scanf dentro de un for
+    - llenar un arreglo con lo que escribe el usuario
+    - guardar n números
+  lesson: arreglos#leer-datos-en-un-arreglo
+  answer: |
+    Con un ciclo que pase por cada posición. Cada casilla se lee como una variable normal, con su `&`:
+
+    ```c
+    for (int i = 0; i < n; i++) {
+        scanf("%d", &v[i]);
+    }
+    ```
+- question: ¿Cómo busco el mayor de un arreglo?
+  also:
+    - máximo y mínimo
+    - valor más grande de una lista
+    - sacar el máximo
+    - comparar todos los elementos
+  lesson: arreglos-y-funciones
+  answer: |
+    Supón que es el primero y compáralo con el resto. Cada vez que uno lo supere, pasa a ser el mayor:
+
+    ```c
+    int max = v[0];
+    for (int i = 1; i < n; i++) {
+        if (v[i] > max) max = v[i];
+    }
+    ```
+- question: ¿Cómo paso un arreglo a una función?
+  also:
+    - parámetro con corchetes
+    - por qué tengo que pasar el tamaño
+    - función que recibe un vector
+  lesson: arreglos-y-funciones
+  answer: |
+    Con corchetes vacíos en el parámetro y el tamaño aparte, porque la función no puede averiguarlo sola. Al llamarla va solo el nombre:
+
+    ```c
+    int mayor(int v[], int n);
+    mayor(puntajes, 6);
+    ```
+- question: ¿Por qué mi arreglo cambia después de llamar a una función?
+  also:
+    - los arreglos no se copian
+    - la función modificó el original
+    - arreglos por referencia
+  lesson: arreglos-y-funciones#los-arreglos-no-se-copian
+  answer: |
+    Porque la función no recibe una copia, sino la dirección del primer elemento: trabaja sobre el original. Si necesitas conservarlo, copia los valores a otro arreglo antes de llamarla.
+- question: "¿Qué hace #define?"
+  also:
+    - constante para el tamaño del arreglo
+    - para qué sirve la constante N
+    - cambiar el tamaño en un solo lugar
+  lesson: arreglos#recorrer-un-arreglo
+  answer: |
+    Crea una constante: antes de compilar, cada aparición del nombre se reemplaza por su valor. `#define N 5` va arriba del programa, sin punto y coma, y te deja cambiar el tamaño en un solo lugar.
+- question: ¿Cómo dejo todo un arreglo en cero?
+  also:
+    - inicializar un vector
+    - mis contadores parten con basura
+    - arreglo de contadores
+  lesson: arreglos#los-indices-parten-en-0
+  answer: |
+    Al declararlo, con `int veces[7] = {0};`. Las casillas que no nombras también quedan en cero. Si no le das ningún valor, el arreglo parte con basura.
+- question: ¿Qué tamaño le pongo al arreglo si no sé cuántos datos vienen?
+  also:
+    - capacidad y cantidad usada
+    - cuántas casillas reservo
+    - tamaño máximo de un arreglo
+  lesson: arreglos#capacidad-y-cantidad-usada
+  answer: |
+    El máximo que permite el enunciado. Aparte, lleva en una variable cuántas casillas usaste de verdad, y haz que los ciclos lleguen hasta ese número.

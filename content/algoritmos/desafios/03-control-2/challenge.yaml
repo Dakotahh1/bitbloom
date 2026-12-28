@@ -1,0 +1,6 @@
+title: "Control 2"
+description: "Recorridos en anchura y en profundidad, orden topológico y grafos implícitos en una grilla. Tres ejercicios con el formato de un control del módulo de grafos."
+module: grafos
+kind: control
+timeLimit: 60
+difficulty: media

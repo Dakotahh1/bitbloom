@@ -22,7 +22,11 @@ tests:
   - in: 'No'
     out: |
       No recibirás avisos
-  - in: bueno ya talvez nO
+  - in: |-
+      bueno
+      ya
+      talvez
+      nO
     hidden: true
     out: |
       Responde si o no
@@ -35,7 +39,7 @@ tests:
       Recibirás avisos
 ---
 
-Un formulario pregunta si quieres recibir avisos y solo acepta `si` o `no`, escritos con mayúsculas o minúsculas. Lee respuestas, una palabra cada vez, hasta que llegue una válida. Por cada respuesta que no sirva, muestra `Responde si o no`. Al final, muestra `Recibirás avisos` o `No recibirás avisos`.
+Un formulario pregunta si quieres recibir avisos y solo acepta `si` o `no`, escritos con mayúsculas o minúsculas. Lee respuestas, una por línea, hasta que llegue una válida. Por cada respuesta que no sirva, muestra `Responde si o no`. Al final, muestra `Recibirás avisos` o `No recibirás avisos`.
 
 Con esta entrada:
 
@@ -53,15 +57,15 @@ Recibirás avisos
 
 <!-- solucion -->
 ```java
-import java.util.Scanner;
+import java.io.*;
 
 public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+    public static void main(String[] args) throws IOException {
+        BufferedReader lector = new BufferedReader(new InputStreamReader(System.in));
         String respuesta;
         boolean valida;
         do {
-            respuesta = sc.next();
+            respuesta = lector.readLine();
             valida = respuesta.equalsIgnoreCase("si") || respuesta.equalsIgnoreCase("no");
             if (!valida) {
                 System.out.println("Responde si o no");
@@ -78,3 +82,12 @@ public class Main {
 
 <!-- explicacion -->
 El `boolean valida` guarda el resultado de la comparación para no repetirla en el `if` y en el `while`. En Java una condición siempre es un `boolean`: no hay números que hagan de verdadero o falso, como en C. `respuesta` se declara antes del `do` porque una variable declarada dentro de las llaves deja de existir al cerrarlas, y la condición del `while` y el `if` final la necesitan.
+
+<!-- pasos -->
+1. Lee una respuesta dentro de un ciclo que dé al menos una vuelta.
+2. Revisa si es una de las dos aceptadas, sin importar las mayúsculas.
+3. Si no lo es, muestra el aviso y vuelve a leer.
+4. Al salir del ciclo, muestra el mensaje que corresponde a la respuesta.
+
+<!-- ojo -->
+La respuesta se usa también después del ciclo, así que se declara antes.

@@ -117,3 +117,12 @@ int main(void) {
 
 <!-- explicacion -->
 Cada `Producto` mantiene juntos los tres datos de un mismo artículo, así que `inventario[i]` siempre trae el nombre con su stock y su mínimo. El contador `por_reponer` sirve solo para saber, al final, si hay que mostrar el mensaje de inventario en orden. Un producto con stock igual al mínimo no se repone: la condición es estrictamente menor.
+
+<!-- pasos -->
+1. Lee los productos en el arreglo.
+2. Recórrelo y revisa cuáles tienen el stock por debajo del mínimo.
+3. Para esos, calcula cuánto falta para llegar al doble del mínimo y muéstralo.
+4. Cuenta los que mostraste, para saber si hay que avisar que todo está en orden.
+
+<!-- ojo -->
+Tener justo el mínimo no es estar por debajo de él.

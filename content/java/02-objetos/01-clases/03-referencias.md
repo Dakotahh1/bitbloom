@@ -48,6 +48,17 @@ boolean igualA(Punto otro) {
 }
 ```
 
+```pip
+idea: Una variable de objeto guarda una flecha, no el objeto. Con `b = a` las dos flechas llegan al mismo lugar.
+question: Después de Punto c = a; c.x = 0; ¿qué pasa con a.x?
+options:
+  - También vale 0
+  - Sigue igual
+  - Queda en null
+answer: 0
+explain: "c y a apuntan al mismo punto: solo hay uno."
+```
+
 ## Objetos como parámetros
 
 Un método que recibe un objeto recibe una copia de la flecha. Con ella puede cambiar el objeto, y el cambio se ve afuera. Lo que no puede es hacer que la variable de afuera apunte a otro objeto:
@@ -140,6 +151,17 @@ static Punto buscarEnX(Punto[] puntos, int x) {
 ```
 
 El orden de la condición importa: `&&` deja de evaluar apenas la primera parte es falsa, así que `p.x` nunca se lee cuando `p` es `null`.
+
+```pip
+idea: Pedirle algo a `null` detiene el programa. Pregunta primero si es `null` y recién después usa el objeto.
+question: Si p es null, ¿qué pasa con if (p.x == 3 && p != null)?
+options:
+  - Da false y sigue
+  - El programa se detiene
+  - Da true
+answer: 1
+explain: Lo primero que se evalúa es p.x, y no hay ningún punto al que pedírselo.
+```
 
 ## Nadie libera la memoria
 

@@ -131,3 +131,12 @@ int main(void) {
 
 <!-- explicacion -->
 Con 5 datos, `n / 2` es 2, y `v[2]` es el tercero: justo el del medio. Con 6 datos, los centrales son los de índice 2 y 3, es decir, `n / 2 - 1` y `n / 2`. Al dividir por `2.0` el resultado conserva los decimales.
+
+<!-- pasos -->
+1. Ordena el arreglo: en cada posición, busca el menor de los que faltan y ponlo ahí.
+2. Muestra los datos ordenados.
+3. Si la cantidad es impar, la mediana es el elemento del centro.
+4. Si es par, es el promedio de los dos del centro, sin perder los decimales.
+
+<!-- ojo -->
+Con una cantidad par de datos hay dos valores al centro.

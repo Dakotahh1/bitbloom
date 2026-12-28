@@ -95,3 +95,12 @@ else:
 
 <!-- explicacion -->
 Había dos errores. Al `if` le faltaban los dos puntos (`SyntaxError`), y el `print` del `else` no tenía sangría (`IndentationError`). Python te avisa del primero que encuentra; después de corregirlo, al ejecutar de nuevo aparece el siguiente.
+
+<!-- pasos -->
+1. Ejecuta el programa y mira qué línea marca el error.
+2. Revisa si a alguna línea que abre un bloque le falta algo al final.
+3. Revisa que cada línea de un bloque esté corrida hacia la derecha.
+4. Vuelve a ejecutar después de cada arreglo.
+
+<!-- ojo -->
+Son errores de escritura: la cuenta del promedio está bien.

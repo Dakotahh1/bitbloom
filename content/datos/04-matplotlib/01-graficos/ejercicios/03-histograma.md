@@ -96,3 +96,24 @@ print(f"Aprobación: {(notas['nota'] >= 4.0).mean() * 100:.0f} %")
 
 <!-- explicacion -->
 El promedio resume las notas en un número, pero el histograma muestra lo que el número esconde: si el curso está parejo o si hay un grupo que se quedó atrás.
+
+<!-- pasos -->
+1. Dibuja el histograma de la columna de las notas, con 5 tramos.
+2. Ponle título y nombres a los ejes, y muéstralo.
+3. Calcula el promedio.
+4. Compara las notas con 4.0. El promedio de esos verdaderos y falsos es la proporción que aprobó.
+5. Pásala a porcentaje, sin decimales.
+
+<!-- ojo -->
+Una nota de justo 4.0 también aprueba.
+
+<!-- pregunta -->
+```quiz
+question: ¿Qué muestra el alto de cada barra?
+options:
+  - Una nota
+  - Cuántas notas cayeron en ese tramo
+  - El promedio de ese tramo
+answer: 1
+explain: Por eso el eje y son estudiantes.
+```

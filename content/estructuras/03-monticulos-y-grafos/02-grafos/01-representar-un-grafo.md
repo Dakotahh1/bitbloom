@@ -24,6 +24,17 @@ En este curso, los `n` nodos de un grafo se numeran de 0 a `n - 1`, y `m` es la 
 
 Este grafo tiene 5 nodos y 5 aristas. El nodo 1 tiene grado 3, y 0, 1, 2 forman un ciclo.
 
+```pip
+idea: Antes de programar, decide qué es un nodo y qué es una arista. Con eso, medio problema está resuelto.
+question: En el mapa de un metro, ¿qué son las aristas?
+options:
+  - Las estaciones
+  - Los tramos entre dos estaciones
+  - Los trenes
+answer: 1
+explain: Las estaciones son los nodos, y cada tramo une a dos de ellas.
+```
+
 ## Matriz de adyacencia
 
 La forma más directa es una matriz de `n` por `n`, donde `matriz[u][v]` vale 1 si hay una arista de `u` a `v`. En un grafo no dirigido es simétrica, y en uno con pesos guarda el peso en vez del 1.
@@ -123,6 +134,10 @@ Cada arista no dirigida aparece en dos listas, una por cada extremo. Las listas 
 | ¿Hay arista entre u y v?   | O(1)   | O(grado)  |
 | Recorrer los vecinos de u  | O(n)   | O(grado)  |
 | Recorrer todas las aristas | O(n²)  | O(n + m)  |
+
+```pip
+idea: En un grafo no dirigido, agrega cada arista en los dos sentidos. Olvidar el segundo es el error más común.
+```
 
 ```quiz
 question: Una red social tiene un millón de usuarios y cada uno sigue, en promedio, a 200 personas. ¿Qué representación conviene?

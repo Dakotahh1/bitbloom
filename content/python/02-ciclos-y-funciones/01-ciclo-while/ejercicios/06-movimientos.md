@@ -97,3 +97,13 @@ print(f"Movimientos aplicados: {aplicados}")
 
 <!-- explicacion -->
 El 0 es el centinela: se lee un movimiento antes del ciclo y otro al final de cada vuelta, así el 0 nunca se procesa. Un depósito y un giro aceptado se aplican igual, sumando el movimiento al saldo, porque el giro ya viene con signo negativo. Solo hay que revisar aparte el giro que no alcanza, y ese no toca ni el saldo ni el contador.
+
+<!-- pasos -->
+1. Lee el saldo y el primer movimiento.
+2. Repite mientras el movimiento no sea 0.
+3. Si es un giro mayor que el saldo, avisa y no cambies nada.
+4. Si no, aplícalo al saldo y cuéntalo.
+5. Al final de la vuelta, lee el siguiente.
+
+<!-- ojo -->
+El monto del giro rechazado va sin el signo menos, y ese movimiento no se cuenta.

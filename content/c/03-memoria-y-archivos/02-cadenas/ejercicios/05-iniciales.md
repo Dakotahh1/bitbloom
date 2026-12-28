@@ -80,3 +80,12 @@ int main(void) {
 
 <!-- explicacion -->
 La cadena se modifica en su lugar, carácter por carácter, hasta llegar al `'\0'` que marca el final. Mirar `linea[i - 1]` es seguro porque la condición `i == 0` va primero en el `||`: en la posición 0 el programa ya sabe que es inicio de palabra y no lee fuera de la cadena. `toupper` y `tolower` dejan igual lo que no es letra, así que los espacios no cambian.
+
+<!-- pasos -->
+1. Recorre la frase carácter por carácter.
+2. Averigua si cada uno empieza una palabra: es el primero de todos o viene después de un espacio.
+3. Si empieza una palabra, pásalo a mayúscula. Si no, a minúscula.
+4. Muestra la frase.
+
+<!-- ojo -->
+El resto de cada palabra va en minúscula, aunque haya llegado en mayúscula.

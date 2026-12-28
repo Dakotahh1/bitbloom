@@ -79,3 +79,12 @@ int main(void) {
 
 <!-- explicacion -->
 El orden de las cuatro líneas importa. Los minutos se completan con los segundos sobrantes antes de repartirlos hacia las horas; si se hiciera al revés, los minutos que vienen de los segundos podrían pasar de 59 y quedarían sin corregir. `*m += *s / 60` modifica la variable de `main` directamente, igual que si se escribiera ahí.
+
+<!-- pasos -->
+1. Parte por los segundos: los minutos completos que contienen se suman a los minutos.
+2. Deja en los segundos solo lo que sobra.
+3. Haz lo mismo con los minutos, que ahora pueden haber crecido, y pasa lo que corresponda a las horas.
+4. Muestra las tres variables después de llamar a la función.
+
+<!-- ojo -->
+Lo que pasa de segundos a minutos también puede completar horas.

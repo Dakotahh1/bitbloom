@@ -1,0 +1,130 @@
+- question: ¿Cómo guardo un texto?
+  also:
+    - qué es un string en C
+    - qué significa %s
+    - arreglo de char
+    - guardar una palabra en una variable
+  lesson: cadenas
+  answer: |
+    En un arreglo de `char` con lugar para todas las letras y una casilla más, la del `'\0'` que marca el final:
+
+    ```c
+    char nombre[20] = "Ana";
+    printf("%s\n", nombre);
+    ```
+
+    Se muestra con `%s`.
+- question: ¿Cómo recorro un texto letra por letra?
+  also:
+    - recorrer una cadena
+    - for con una palabra
+    - contar cuántas veces aparece una letra
+  lesson: cadenas#recorrer-una-cadena
+  answer: |
+    Avanza desde la posición 0 hasta encontrar el `'\0'`:
+
+    ```c
+    for (int i = 0; s[i] != '\0'; i++) {
+        printf("%c\n", s[i]);
+    }
+    ```
+
+    Dentro del ciclo, `s[i]` es la letra de esa vuelta.
+- question: ¿Cómo junto dos textos?
+  also:
+    - concatenar cadenas
+    - usar strcat
+    - unir nombre y apellido
+  lesson: string-y-ctype
+  answer: |
+    Con `strcat(destino, origen)`, que agrega el segundo al final del primero. En el destino tienen que caber los dos textos y su `'\0'`, porque la función no lo revisa.
+- question: ¿Qué es el carácter nulo \0?
+  also:
+    - barra cero al final del texto
+    - por qué la cadena necesita una casilla más
+    - dónde termina una cadena
+  lesson: cadenas
+  answer: |
+    Marca dónde termina el texto. C lo agrega cuando escribes un texto entre comillas dobles, y ocupa una casilla: para una palabra de 8 letras el arreglo necesita al menos 9. Si armas el texto letra por letra, tienes que ponerlo tú.
+- question: ¿Qué diferencia hay entre comillas simples y dobles?
+  also:
+    - carácter o cadena
+    - cuándo uso comillas simples
+    - '''a'' no es lo mismo que "a"'
+  lesson: cadenas
+  answer: |
+    Con simples escribes un solo carácter: `'a'`. Con dobles, una cadena: `"a"` son la letra y el `'\0'`. Un carácter se compara con `==`, y una cadena con `strcmp`.
+- question: ¿Cómo leo una línea con espacios?
+  also:
+    - scanf corta en el primer espacio
+    - usar fgets
+    - leer un nombre completo
+    - scanf lee solo la primera palabra
+  lesson: cadenas#leer-texto
+  answer: |
+    Con `fgets`, que recibe el destino, el tamaño y de dónde leer:
+
+    ```c
+    fgets(frase, sizeof(frase), stdin);
+    frase[strcspn(frase, "\n")] = '\0';
+    ```
+
+    La segunda línea quita el Enter, que también queda guardado.
+- question: ¿Por qué fgets lee una línea vacía después de scanf?
+  also:
+    - el enter queda pendiente
+    - mezclar scanf y fgets
+    - se salta la lectura del texto
+  lesson: cadenas#leer-texto
+  answer: |
+    Porque `scanf` deja pendiente el Enter de su línea, y `fgets` lo toma como una línea vacía. Descarta lo que quedó antes de leer:
+
+    ```c
+    while (getchar() != '\n');
+    ```
+- question: ¿Por qué no puedo comparar textos con ==?
+  also:
+    - comparar dos cadenas
+    - strcmp devuelve cero
+    - dos palabras iguales y el if no entra
+  lesson: string-y-ctype#comparar-con-strcmp
+  answer: |
+    Porque `==` compara las direcciones de los arreglos, no las letras. Usa `strcmp(a, b) == 0`: la función devuelve 0 cuando los textos son iguales.
+- question: ¿Cómo copio un texto en otra variable?
+  also:
+    - asignar una cadena con igual
+    - usar strcpy
+    - guardar una palabra en otro arreglo
+  lesson: string-y-ctype
+  answer: |
+    Con `strcpy(destino, origen)`. El `=` sirve solo al declarar el arreglo. En el destino tiene que caber todo el texto y su `'\0'`, porque `strcpy` no lo revisa.
+- question: ¿Cómo convierto un carácter en número?
+  also:
+    - por qué se resta '0'
+    - pasar un dígito a entero
+    - "'7' no vale 7"
+  lesson: string-y-ctype#de-caracter-a-numero
+  answer: |
+    Réstale `'0'`: `'7' - '0'` vale 7, porque los dígitos tienen códigos seguidos. Al revés, `7 + '0'` es el carácter `'7'`.
+- question: ¿Cómo paso un texto a mayúsculas?
+  also:
+    - usar toupper
+    - convertir a minúsculas
+    - cambiar todas las letras de una palabra
+  lesson: string-y-ctype#analizar-caracteres-con-ctype-h
+  answer: |
+    Letra por letra, porque `toupper` recibe un solo carácter y devuelve su versión en mayúscula:
+
+    ```c
+    for (int i = 0; s[i] != '\0'; i++) {
+        s[i] = toupper(s[i]);
+    }
+    ```
+- question: ¿Qué diferencia hay entre strlen y sizeof?
+  also:
+    - largo de un texto
+    - cuántas letras tiene una palabra
+    - tamaño del arreglo
+  lesson: cadenas#el-largo-con-strlen
+  answer: |
+    `strlen` cuenta las letras que hay antes del `'\0'`. `sizeof` dice cuánto mide el arreglo completo. Con `char nombre[50] = "Ana";`, el primero da 3 y el segundo, 50.

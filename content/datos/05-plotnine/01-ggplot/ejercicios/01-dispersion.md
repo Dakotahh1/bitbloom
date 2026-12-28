@@ -99,3 +99,23 @@ print(f"Nota promedio: {curso['nota'].mean():.2f}")
 
 <!-- explicacion -->
 `color="seccion"` va dentro de `aes` porque el color depende de los datos. plotnine arma la leyenda solo. Un gráfico de plotnine no se dibuja hasta que llamas a `show()`: si lo dejas sin mostrar, la comprobación no lo encuentra.
+
+<!-- pasos -->
+1. Di qué datos usas y qué columna va en cada propiedad: los dos ejes y el color.
+2. Súmale la capa de puntos.
+3. Súmale el título y muéstralo.
+4. Cuenta las filas y saca el promedio de las notas, con dos decimales.
+
+<!-- ojo -->
+El color depende de una columna, la sección. No es un color fijo.
+
+<!-- pregunta -->
+```quiz
+question: ¿Cuántos colores distintos tiene el gráfico?
+options:
+  - "1"
+  - "3"
+  - "12"
+answer: 1
+explain: Uno por sección.
+```

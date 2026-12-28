@@ -233,3 +233,23 @@ NULL <- 1    2 -> 3 -> NULL
 ```
 
 `sig` existe porque, en cuanto `p->sig` cambia, ya no hay forma de llegar al resto de la lista. Cuando `p` llega a `NULL`, `ant` es el que era el último nodo, la nueva cabeza. Con la lista vacía el ciclo no corre y cabeza y cola siguen en `NULL`.
+
+<!-- pasos -->
+1. La cabeza de ahora va a ser la cola: anótala.
+2. Recorre con tres punteros: el anterior, el que miras y el que sigue.
+3. En cada vuelta, anota el que sigue, haz que el que miras apunte hacia atrás y avanza.
+4. Cuando no quede ninguno, el anterior es la nueva cabeza.
+
+<!-- ojo -->
+Si das vuelta un enlace sin haber anotado el que sigue, pierdes el resto de la lista.
+
+<!-- pregunta -->
+```quiz
+question: La lista es 1 -> 2 -> 3 y ya diste vuelta los dos primeros enlaces. ¿A dónde apunta el nodo 1?
+options:
+  - Al 2
+  - A NULL
+  - Al 3
+answer: 1
+explain: Va a ser el último, y después de él no hay nada.
+```

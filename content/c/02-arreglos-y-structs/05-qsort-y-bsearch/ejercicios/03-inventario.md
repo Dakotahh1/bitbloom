@@ -141,3 +141,12 @@ int main(void) {
 
 <!-- explicacion -->
 Ordenar una vez y después buscar muchas veces es la combinación clásica: el orden cuesta algo al principio, pero cada consulta se responde en pocas comparaciones. La clave de búsqueda es un `Item` con solo el código lleno, porque `porCodigo` no mira el stock.
+
+<!-- pasos -->
+1. Lee los productos y ordénalos por código.
+2. Para cada consulta, arma un producto que solo tenga el código buscado.
+3. Búscalo con la misma función de comparación con que ordenaste.
+4. Revisa primero si no se encontró, después si el stock es cero y, si no, muestra el stock.
+
+<!-- ojo -->
+Un producto agotado sí existe: son dos mensajes distintos.

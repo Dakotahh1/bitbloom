@@ -41,8 +41,9 @@ export const GREETING: Record<'morning' | 'afternoon' | 'night' | 'late', Pool> 
 export const SECTION_INTRO: Record<string, string> = {
   inicio: 'Esta es tu base: tu meta del día, lo que dejaste a medias y lo que se viene en tu agenda.',
   aprender:
-    'Las lecciones van por tema. Los ejemplos se pueden editar y ejecutar ahí mismo, así que juega con ellos.',
-  practicar: 'Aquí están los ejercicios. Se corrigen solos con pruebas y, si algo falla, te muestro dónde.',
+    'Las lecciones van por tema, y los ejemplos se editan y ejecutan ahí mismo. Si algo no te queda claro, tócame y pregúntame.',
+  practicar:
+    'Aquí están los ejercicios. Se corrigen solos con pruebas y, si te atascas, tócame y lo vemos juntos.',
   desafios:
     'Los desafíos son como controles: varios ejercicios con tiempo. Buenos para entrenar antes de un certamen.',
   juegos: 'Minijuegos para entrenar el ojo: predecir salidas, cazar bugs, ordenar código y escribir rápido.',
@@ -72,7 +73,7 @@ export const RUNTIME_ERROR: Pool = {
 
 export const WRONG: Pool = {
   entusiasta: [
-    'Compila y corre, pero la salida no calza. En Pruebas tienes la comparación línea por línea.',
+    'Tu programa corre, pero la salida no calza. En Pruebas tienes la comparación línea por línea.',
     'Vas bien encaminado, falta ajustar la salida. Compara lo esperado con lo tuyo.',
   ],
   tranquilo: ['La salida no coincide. Revisa la comparación en Pruebas.'],
@@ -102,16 +103,14 @@ export const TIMEOUT: Pool = {
 };
 
 export const MANY_FAILS: Pool = {
-  entusiasta: ['Llevas varios intentos. En la pestaña Pistas ya hay ayuda disponible, úsala sin culpa.'],
-  tranquilo: ['Hay una pista disponible, por si quieres.'],
-  bromista: ['Las pistas no muerden. Están en su pestaña, aburridas.'],
+  entusiasta: ['Llevas varios intentos. Lo miramos juntos o abres la pestaña Pistas: ya hay ayuda ahí.'],
+  tranquilo: ['Si quieres, lo miramos juntos. También hay una pista en su pestaña.'],
+  bromista: ['Las pistas no muerden y yo tampoco. ¿Lo miramos?'],
 };
 
 export const VERY_MANY_FAILS: Pool = {
-  entusiasta: [
-    'A veces ayuda alejarse un minuto o releer el material. Tienes el botón Material arriba del editor.',
-  ],
-  tranquilo: ['Quizás convenga revisar el material del tema un momento.'],
+  entusiasta: ['A veces ayuda alejarse un minuto. Después hacemos un caso a mano y vemos dónde se separa.'],
+  tranquilo: ['Quizás convenga hacer un caso a mano, con calma. Te acompaño.'],
 };
 
 export const SOLVED: Pool = {
@@ -146,8 +145,15 @@ export const BREAK: Pool = {
 };
 
 export const STUCK: Pool = {
-  entusiasta: ['Llevas un rato en este. ¿Miramos una pista o el material?'],
-  tranquilo: ['Si estás atascado, las pistas y el material están a mano.'],
+  entusiasta: ['Llevas un rato en este. ¿Lo miramos juntos?'],
+  tranquilo: ['Si no avanza, lo miramos juntos. Las pistas y el material también están a mano.'],
+};
+
+/** Solving one without help gave Pip one of its daily leaves back. */
+export const LEAF_GROWN: Pool = {
+  entusiasta: ['Lo resolviste sin ayuda y me creció otra hoja.'],
+  tranquilo: ['Sin ayuda. Me creció una hoja.'],
+  bromista: ['Tú sin ayuda y yo con una hoja nueva. Buen trato.'],
 };
 
 export const WAKE: Pool = {

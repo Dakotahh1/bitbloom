@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { splitExercise, splitFrontmatter, parseTests } from './lib.mjs';
+import { defaultTemplate, splitExercise, splitFrontmatter, parseTests } from './lib.mjs';
 
 describe('content parsing', () => {
   it('splits frontmatter and body', () => {
@@ -19,6 +19,14 @@ describe('content parsing', () => {
 
   it('requires a solution', () => {
     expect(() => splitExercise('Solo enunciado', 'x.md')).toThrow(/solucion/);
+  });
+
+  it('starts a Java exercise with the reader its solution uses', () => {
+    const reads = [{ input: '3\n' }];
+    const buffered = 'BufferedReader lector = new BufferedReader(new InputStreamReader(System.in));';
+    expect(defaultTemplate('java', reads, buffered)).toContain('throws IOException');
+    expect(defaultTemplate('java', reads, 'Scanner sc = new Scanner(System.in);')).toContain('new Scanner(System.in)');
+    expect(defaultTemplate('java', [{ input: '' }], buffered)).not.toContain('System.in');
   });
 
   it('normalizes tests', () => {

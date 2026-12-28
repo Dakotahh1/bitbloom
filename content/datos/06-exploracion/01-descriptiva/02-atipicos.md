@@ -41,6 +41,17 @@ print(sueldos[(s < bajo) | (s > alto)])
 
 Como usa cuartiles, la regla funciona aunque los datos no sean simétricos y no se deja engañar por el propio valor atípico.
 
+```pip
+idea: "La regla solo señala dónde mirar. No dice que el dato esté malo: eso lo decides tú, sabiendo de dónde viene."
+question: La regla marca la boleta más grande del mes. ¿Qué haces primero?
+options:
+  - Borrarla
+  - Revisar si es real
+  - Cambiarla por el promedio
+answer: 1
+explain: Puede ser la mejor venta del mes.
+```
+
 ## La regla del puntaje z
 
 Otra regla mide cuántas desviaciones estándar se aleja cada dato del promedio, su **puntaje z**, y marca los que pasan de 3:

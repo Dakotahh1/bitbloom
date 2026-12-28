@@ -94,3 +94,12 @@ int main(void) {
 
 <!-- explicacion -->
 Agrupar `x` e `y` en un `Punto` hace que la función reciba dos parámetros en vez de cuatro, y que se lea como lo que es: la distancia entre dos puntos. Los campos se leen con `&p.x`, porque `scanf` necesita la dirección de cada campo.
+
+<!-- pasos -->
+1. Define el tipo con sus dos campos decimales.
+2. Lee los dos puntos, cada uno en su propia variable.
+3. En la función, calcula cuánto cambia cada coordenada entre un punto y otro.
+4. Eleva las dos diferencias al cuadrado, súmalas y devuelve la raíz.
+
+<!-- ojo -->
+Las coordenadas pueden ser negativas, y la distancia lleva dos decimales.

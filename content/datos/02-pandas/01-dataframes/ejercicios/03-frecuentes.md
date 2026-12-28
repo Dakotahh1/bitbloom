@@ -94,3 +94,23 @@ print(f"Más frecuente: {conteo.index[0]} ({porcentaje:.1f} %)")
 
 <!-- explicacion -->
 `value_counts` entrega una Series cuyo índice son los productos. Por eso el nombre del primero se saca del índice y su conteo con `iloc`. También podrías usar `value_counts(normalize=True)` y multiplicar por 100.
+
+<!-- pasos -->
+1. Cuenta cuántas veces aparece cada producto. Ese conteo ya sale del más frecuente al menos frecuente.
+2. Muestra el conteo completo.
+3. El primero del conteo es el más frecuente: su etiqueta es el nombre, y su valor, la cantidad.
+4. Divide esa cantidad por el número de filas y multiplícala por 100.
+
+<!-- ojo -->
+Se cuentan las filas de cada producto, y no sus unidades.
+
+<!-- pregunta -->
+```quiz
+question: Hay 10 ventas y 4 son de pan. ¿Qué porcentaje se muestra?
+options:
+  - "4.0 %"
+  - "40.0 %"
+  - "25.0 %"
+answer: 1
+explain: "4 de 10 son el 40 %."
+```

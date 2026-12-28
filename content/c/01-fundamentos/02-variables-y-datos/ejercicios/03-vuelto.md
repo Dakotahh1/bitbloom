@@ -120,3 +120,23 @@ int main(void) {
 
 <!-- explicacion -->
 Para cada valor, la división entera dice cuántas unidades caben y el módulo deja lo que falta por entregar. Repetir ese par de líneas de mayor a menor resuelve el problema completo. Cuando veas ciclos y arreglos, vas a poder escribirlo en pocas líneas, pero la idea es la misma.
+
+<!-- pasos -->
+1. Calcula el vuelto: lo que pagó el cliente menos el total de la compra.
+2. Empieza por el billete más grande: cuántas veces cabe completo en el vuelto.
+3. Quédate con lo que sobra después de entregar esos billetes.
+4. Repite lo mismo con cada valor, de mayor a menor, siempre sobre lo que va sobrando.
+
+<!-- ojo -->
+Se muestran los ocho valores, también los que no se usan.
+
+<!-- pregunta -->
+```quiz
+question: Hay que devolver 1300. ¿Qué se entrega?
+options:
+  - Dos monedas de 500 y tres de 100
+  - Un billete de 1000 y tres monedas de 100
+  - Trece monedas de 100
+answer: 1
+explain: "Se usa siempre la mayor cantidad posible del valor más alto: primero el de 1000 y, con lo que sobra, las de 100."
+```

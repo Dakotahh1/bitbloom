@@ -73,6 +73,17 @@ int main(void) {
 
 Una función también puede **devolver** un struct, como `puntoMedio`. Es una forma limpia de entregar varios valores juntos.
 
+```pip
+idea: Una función recibe una copia completa del struct. Si tiene que cambiar el original, entrégale su dirección.
+question: La función void subir(Estudiante e) hace e.promedio = 7.0;. ¿Qué pasa con el estudiante de main?
+options:
+  - Queda con 7.0
+  - Sigue igual
+  - Pierde sus otros campos
+answer: 1
+explain: La función cambió su copia. Para cambiar el original tiene que recibir un puntero y usar la flecha.
+```
+
 ## Punteros a struct
 
 Si una función tiene que modificar un struct, recibe un puntero. Para acceder a un campo a través de un puntero se usa la flecha `->`:

@@ -1,0 +1,118 @@
+- question: ¿Qué es escalar una variable?
+  also:
+    - para qué sirve escalar
+    - normalizar los datos
+    - llevar las columnas a una escala común
+  lesson: escalar
+  answer: |
+    Es llevar las columnas a una escala parecida, para que ninguna pese más solo por sus unidades. El ingreso va en cientos de miles, y la edad, en decenas: sin escalar, el ingreso domina cualquier comparación.
+
+    Hay dos formas comunes: mín-máx, que deja todo entre 0 y 1, y estandarizar, que usa el promedio y la desviación.
+- question: ¿Qué es el escalamiento mín-máx?
+  also:
+    - pasar los datos a una escala de 0 a 1
+    - restar el mínimo y dividir por el rango
+  lesson: escalar#min-max-de-0-a-1
+  answer: |
+    Resta el mínimo y divide por la distancia entre el máximo y el mínimo. El menor queda en 0 y el mayor, en 1:
+
+    ```python
+    (clientes - clientes.min()) / (clientes.max() - clientes.min())
+    ```
+
+    En una tabla, cada columna usa su propio mínimo y su propio máximo.
+- question: ¿Qué es estandarizar?
+  also:
+    - restar el promedio y dividir por la desviación
+    - promedio 0 y desviación 1
+    - diferencia entre estandarizar y mín-máx
+  lesson: escalar#estandarizar-el-puntaje-z
+  answer: |
+    Resta el promedio y divide por la desviación estándar. Cada valor dice a cuántas desviaciones está del promedio:
+
+    ```python
+    (clientes - clientes.mean()) / clientes.std()
+    ```
+
+    Es la opción más común, porque un valor extremo la afecta menos que a mín-máx, donde aplasta a todos los demás contra un borde.
+- question: ¿Qué hace pd.cut?
+  also:
+    - dividir las edades en tramos
+    - convertir números en categorías
+    - qué son bins y labels
+  lesson: categorias#de-numeros-a-tramos-pd-cut
+  answer: |
+    Reparte los números en tramos. `bins` son los bordes y `labels`, los nombres:
+
+    ```python
+    pd.cut(df["nota"], bins=[0, 3.9, 5.9, 7], labels=["bajo", "medio", "alto"])
+    ```
+
+    Cada tramo incluye el borde de la derecha: el 3.9 queda en «bajo». Para tres tramos hacen falta cuatro bordes.
+- question: ¿Por qué un dato quedó en el tramo equivocado?
+  also:
+    - los bordes de pd.cut
+    - pd.cut deja NaN
+    - Bin labels must be one fewer than the number of bin edges
+  lesson: categorias#de-numeros-a-tramos-pd-cut
+  answer: |
+    Revisa los bordes: `pd.cut` incluye el de la derecha y no el de la izquierda. Con `bins=[0, 10, 20]`, el 10 va en el primero y el 11, en el segundo.
+
+    Lo que queda fuera de todos los bordes sale como `NaN`. Y los nombres tienen que ser uno menos que los bordes.
+- question: ¿Qué diferencia hay entre cut y qcut?
+  also:
+    - grupos con la misma cantidad de datos
+    - dividir los datos en cuartiles
+  lesson: categorias#de-numeros-a-tramos-pd-cut
+  answer: |
+    En `cut` eliges **los bordes**, y cada tramo tiene los datos que le toquen. En `qcut` eliges **cuántos grupos**, y pandas busca los bordes para que todos tengan la misma cantidad.
+- question: ¿Cómo cambio textos por números?
+  also:
+    - para qué sirve map
+    - pasar baja, media y alta a números
+    - map deja NaN
+  lesson: categorias#categorias-con-orden-map
+  answer: |
+    Con `map` y un diccionario que diga qué número le toca a cada texto:
+
+    ```python
+    niveles = {"baja": 1, "media": 2, "alta": 3}
+    df["nivel"] = df["satisfaccion"].map(niveles)
+    ```
+
+    Lo que no está en el diccionario queda como `NaN`. Úsalo solo si las categorías tienen un orden.
+- question: ¿Qué es una variable indicadora?
+  also:
+    - qué es one-hot encoding
+    - para qué sirve get_dummies
+    - una columna de 0 y 1 por categoría
+  lesson: categorias#categorias-sin-orden-variables-indicadoras
+  answer: |
+    Es una columna que vale 1 si la fila es de cierta categoría y 0 si no. Se crea una por cada categoría:
+
+    ```python
+    pd.get_dummies(autos, columns=["color"], dtype=int)
+    ```
+
+    Así un modelo que solo acepta números puede usarlas, sin creer que una es mayor que otra.
+- question: ¿Por qué get_dummies muestra True y False?
+  also:
+    - dtype=int en get_dummies
+    - indicadoras con 1 y 0 en vez de True y False
+  lesson: categorias#categorias-sin-orden-variables-indicadoras
+  answer: |
+    Porque eso entrega si no le pides otra cosa. Con `dtype=int` salen como 1 y 0.
+
+    Las columnas nuevas llevan adelante el nombre de la original, como `comuna_Quilpué`.
+- question: ¿En qué orden preparo los datos?
+  also:
+    - qué hago antes de usar un modelo
+    - primero rellenar o primero escalar
+  lesson: escalar
+  answer: |
+    1. Limpia los tipos, los textos y los duplicados.
+    2. Decide qué hacer con lo que falta.
+    3. Cambia las categorías por números.
+    4. Escala las columnas que lo necesiten.
+
+    Se rellena antes de escalar, porque así el mínimo y el máximo salen de la columna ya completa.

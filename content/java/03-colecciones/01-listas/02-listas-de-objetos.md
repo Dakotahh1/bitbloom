@@ -114,20 +114,35 @@ PRG200 [Martina]
 - `remove(x)` devuelve `true` si encontró y quitó algo, así que `retirar` puede avisar si el alumno no estaba.
 - `getAlumnos` no entrega la lista de adentro, sino una copia: `new ArrayList<>(alumnos)` crea una lista nueva con los mismos elementos. Si devolviera la original, cualquiera podría agregar o quitar alumnos sin pasar por `inscribir`, y el encapsulamiento se perdería. Por eso el "Intruso" no entró al curso.
 
+```pip
+idea: Si entregas tu lista, quien la recibe puede cambiarla sin preguntarte. Por eso se devuelve una copia.
+question: ¿Qué copia new ArrayList<>(alumnos)?
+options:
+  - La lista, con los mismos objetos adentro
+  - La lista y también cada objeto
+  - "Nada: es la misma lista"
+answer: 0
+explain: Se puede agregar o quitar en la copia sin tocar la original, pero los objetos son los mismos.
+```
+
 ## En un diagrama
 
-Cuando una clase guarda en una lista objetos que son parte de ella, el diagrama de clases marca la relación con un rombo `<>` del lado de la clase que los contiene. Esa relación se llama **composición**. El `1` y el `*` dicen que un pedido tiene muchos ítems:
+Cuando una clase guarda en una lista objetos que son parte de ella, el diagrama de clases marca la relación con un rombo relleno del lado de la clase que los contiene. Esa relación se llama **composición**. El `1` y el `*` dicen que un pedido tiene muchos ítems:
 
-```text
-+--------------------------+          +--------------------+
-| Pedido                   |          | Item               |
-+--------------------------+          +--------------------+
-| - numero: int            | 1      * | - producto: String |
-| - items: ArrayList<Item> |<>--------| - cantidad: int    |
-+--------------------------+          | - precio: int      |
-| + agregar(item: Item)    |          +--------------------+
-| + total(): int           |          | + subtotal(): int  |
-+--------------------------+          +--------------------+
+```uml
+class Pedido
+  - numero: int
+  - items: ArrayList<Item>
+  + agregar(item: Item)
+  + total(): int
+
+class Item
+  - producto: String
+  - cantidad: int
+  - precio: int
+  + subtotal(): int
+
+Pedido "1" *-- "*" Item
 ```
 
 Un ítem no tiene sentido sin su pedido: si el pedido se borra, sus ítems también. Cuando las partes pueden existir solas, como los alumnos de un curso, el diagrama usa una línea simple, como la del diagrama de `Curso` y `Alumno` del módulo de objetos.
@@ -161,6 +176,17 @@ public class Main {
 ```
 
 Si recorres desde el principio y quitas la posición `i`, el elemento siguiente se corre a la posición `i` y el ciclo se lo salta. En el tema de ordenar vas a ver `removeIf`, que hace todo esto en una línea.
+
+```pip
+idea: "Para quitar mientras recorres, ve desde el final: los que se corren ya los revisaste."
+question: Recorres [1, 1, 5] desde el principio quitando los 1 por su posición. ¿Qué queda?
+options:
+  - "[5]"
+  - "[1, 5]"
+  - El programa se detiene
+answer: 1
+explain: Al quitar el primero, el otro 1 pasa a la posición 0, y el ciclo ya va en la 1.
+```
 
 > [!NOTE]
 > `remove(x)` y `contains(x)` usan `equals` para comparar. En los `String` y los `Integer`, `equals` compara contenidos. En tus propias clases, por ahora, `equals` compara referencias, así que `lista.contains(new Producto("Lápiz", 350))` da `false` aunque haya un producto igual. En el módulo de herencia vas a ver cómo cambiar eso.

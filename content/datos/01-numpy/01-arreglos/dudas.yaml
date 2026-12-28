@@ -1,0 +1,211 @@
+- question: ¿Qué es NumPy?
+  also:
+    - para qué sirve NumPy
+    - import numpy as np
+  lesson: crear-arreglos
+  answer: |
+    Es una librería de Python para calcular con muchos números a la vez. Su tipo principal es el **arreglo**, que hace cada operación con todos sus elementos, sin un ciclo:
+
+    ```python
+    import numpy as np
+
+    precios = np.array([1200, 990, 4590])
+    print(precios * 1.19)
+    ```
+
+    `np` es un nombre corto que usa todo el mundo.
+- question: ¿Qué es un arreglo de NumPy?
+  also:
+    - np.array
+    - diferencia entre una lista y un arreglo
+    - qué es un ndarray
+  lesson: crear-arreglos#lista-contra-arreglo
+  answer: |
+    Es un conjunto de datos del mismo tipo, con un tamaño fijo. Se parece a una lista, pero las operaciones se hacen con todos sus elementos a la vez.
+
+    Se crea a partir de una lista: `np.array([5.5, 6.2, 4.8])`. A cambio de esas dos reglas, calcula mucho más rápido y trae cientos de funciones.
+- question: ¿Por qué al multiplicar una lista se repite?
+  also:
+    - lista * 2
+    - multiplicar todos los elementos de una lista
+  lesson: crear-arreglos#lista-contra-arreglo
+  answer: |
+    Porque en las listas `*` significa repetir: `[1, 2] * 2` es `[1, 2, 1, 2]`.
+
+    Para multiplicar cada elemento, conviértela en un arreglo:
+
+    ```python
+    np.array([1, 2]) * 2   # [2 4]
+    ```
+- question: ¿Qué es shape?
+  also:
+    - la forma de un arreglo
+    - saber cuántas filas y columnas tiene
+    - qué significa (4,)
+  lesson: crear-arreglos#forma-tamano-y-tipo
+  answer: |
+    Es la forma del arreglo: cuántos datos tiene en cada dimensión. `(3, 4)` son 3 filas y 4 columnas, y `(4,)`, una sola fila de 4 datos.
+
+    Si solo quieres saber cuántos elementos hay en total, usa `size`.
+- question: ¿Qué es dtype?
+  also:
+    - el tipo de los elementos de un arreglo
+    - por qué todo quedó con decimales
+    - pasar un arreglo a float
+  lesson: crear-arreglos#forma-tamano-y-tipo
+  answer: |
+    Es el tipo de los elementos, que es uno solo para todo el arreglo. Si mezclas enteros y decimales, todo queda con decimales.
+
+    Puedes pedir el que quieras al crearlo:
+
+    ```python
+    np.array(["12.5", "14"], dtype=float)
+    ```
+- question: ¿Qué diferencia hay entre arange y linspace?
+  also:
+    - números repartidos en partes iguales
+    - un arreglo con los números del 1 al 10
+    - cómo se usa np.arange
+  lesson: crear-arreglos#arreglos-que-se-crean-solos
+  answer: |
+    En `arange` dices **cada cuánto**, y el final no se incluye. En `linspace` dices **cuántos valores** quieres, y las dos puntas se incluyen:
+
+    ```python
+    np.arange(1, 11)        # del 1 al 10
+    np.arange(0, 20, 5)     # [ 0  5 10 15]
+    np.linspace(0, 1, 5)    # [0.   0.25 0.5  0.75 1.  ]
+    ```
+- question: ¿Cómo creo un arreglo lleno de ceros?
+  also:
+    - np.zeros
+    - np.full
+    - un arreglo con el mismo valor repetido
+  lesson: crear-arreglos#arreglos-que-se-crean-solos
+  answer: |
+    `np.zeros(5)` crea cinco ceros, `np.ones(5)`, cinco unos, y `np.full(5, 7)`, cinco veces el 7.
+
+    Los ceros y los unos salen con decimales. Si los quieres enteros, usa `np.full(5, 0)`.
+- question: ¿Qué hace reshape?
+  also:
+    - acomodar los datos en filas y columnas
+    - cannot reshape array of size
+    - qué significa el -1 en reshape
+  lesson: crear-arreglos#tablas-arreglos-de-dos-dimensiones
+  answer: |
+    Acomoda los mismos datos en otra forma. Con 14 números, `dias.reshape(2, 7)` arma 2 filas de 7.
+
+    El total tiene que calzar: 14 datos no caben en una tabla de 3 por 5, y ahí falla con `cannot reshape`. Con un `-1`, NumPy calcula esa dimensión por ti.
+- question: ¿Cómo hago una tabla en NumPy?
+  also:
+    - un arreglo de dos dimensiones
+    - una matriz con np.array
+    - inhomogeneous shape
+  lesson: crear-arreglos#tablas-arreglos-de-dos-dimensiones
+  answer: |
+    Con una lista de listas, donde cada una es una fila:
+
+    ```python
+    notas = np.array([
+        [5.5, 6.0, 4.8],
+        [3.9, 4.2, 5.1],
+    ])
+    ```
+
+    Todas las filas deben tener el mismo largo. Si a una le falta un dato, falla y habla de una `inhomogeneous shape`.
+- question: ¿Cómo leo varios números de una línea?
+  also:
+    - split con np.array
+    - pasar input a un arreglo
+    - could not convert string to float
+  lesson: crear-arreglos#leer-numeros-con-input
+  answer: |
+    Corta la línea con `split()` y convierte los textos con `dtype`:
+
+    ```python
+    datos = np.array(input().split(), dtype=float)
+    ```
+
+    Usa `dtype=int` si son enteros. Si aparece `could not convert string to float`, alguno de los textos no es un número.
+- question: ¿Cómo paso un arreglo a una lista?
+  also:
+    - para qué sirve tolist
+    - mostrar un arreglo con comas
+  lesson: crear-arreglos#volver-a-una-lista
+  answer: |
+    Con `tolist()`. Sirve para mostrarlo con corchetes y comas, como cualquier lista:
+
+    ```python
+    print(a)            # [12.5 14.   9.8]
+    print(a.tolist())   # [12.5, 14.0, 9.8]
+    ```
+- question: ¿Cómo saco un elemento de un arreglo?
+  also:
+    - el último elemento de un arreglo
+    - índices negativos
+  lesson: indices-y-cortes
+  answer: |
+    Con su posición entre corchetes, contando desde 0: `pasos[0]` es el primero, y `pasos[-1]`, el último.
+
+    En una tabla van la fila y la columna, separadas por una coma: `m[1, 2]` es la segunda fila, tercera columna.
+- question: ¿Cómo saco una columna completa?
+  also:
+    - qué significan los dos puntos en m[:, 2]
+    - sacar una fila de una matriz
+  lesson: indices-y-cortes#tablas-fila-y-columna
+  answer: |
+    Con `:` en el lugar de las filas, que quiere decir «todas»:
+
+    ```python
+    pasos[:, 6]    # columna 6, todas las filas
+    pasos[0]       # fila 0 completa
+    pasos[:, :5]   # las cinco primeras columnas
+    ```
+- question: ¿Qué es un corte?
+  also:
+    - sacar una parte de un arreglo
+    - el corte no incluye el último
+    - dar vuelta un arreglo
+  lesson: indices-y-cortes
+  answer: |
+    Es pedir un tramo, con `inicio:fin:paso`. El `fin` no se incluye:
+
+    ```python
+    pasos[1:4]    # posiciones 1, 2 y 3
+    pasos[::2]    # de dos en dos
+    pasos[::-1]   # todo al revés
+    ```
+
+    Si dejas algo vacío, se usa desde el principio, hasta el final o de uno en uno.
+- question: ¿Cómo elijo varias posiciones sueltas?
+  also:
+    - usar una lista como índice
+    - por qué hay dos corchetes en precios[[0, 2]]
+  lesson: indices-y-cortes#elegir-varias-posiciones
+  answer: |
+    Con una lista de posiciones adentro de los corchetes: `precios[[0, 2, 4]]`. Los de afuera eligen, y los de adentro son la lista.
+
+    Salen en el orden que pidas, y el resultado es una copia.
+- question: ¿Por qué cambió mi arreglo original?
+  also:
+    - qué es una vista
+    - para qué sirve copy
+    - al cambiar el corte cambia el arreglo
+  lesson: indices-y-cortes#cortes-que-no-son-copias
+  answer: |
+    Porque un corte de NumPy no es una copia, sino una **vista**: mira los mismos datos. Si la cambias, cambia el original.
+
+    ```python
+    oferta = precios[:2].copy()
+    oferta[0] = 0      # precios queda igual
+    ```
+
+    Con las listas de Python no pasa, porque ahí un corte sí es una lista nueva.
+- question: ¿Qué significa IndexError en un arreglo?
+  also:
+    - index is out of bounds for axis 0 with size
+    - me salí del arreglo
+  lesson: indices-y-cortes
+  answer: |
+    Que pediste una posición que no existe. Con 5 elementos, las posiciones van de 0 a 4: `a[5]` ya está afuera.
+
+    El mensaje dice qué posición pediste y cuántas hay. `axis 0` son las filas, y `axis 1`, las columnas.

@@ -27,6 +27,7 @@
   import { settings } from '$lib/state/settings.svelte';
   import { emit } from '$lib/events';
   import { DIFFICULTY } from '$lib/content/labels';
+  import { clearBench, closeHelp, help, openHelp, setBench } from '$lib/companion/help/help.svelte';
 
   interface Props {
     lang: LangId;
@@ -63,6 +64,11 @@
   let runDiagnostics = $state<Diagnostic[]>([]);
   let liveDiagnostics = $state<Diagnostic[]>([]);
   let drawer = $state(false);
+  /** The lesson the drawer opens on; null for the first one of the topic. */
+  let drawerTarget = $state<{ lessonId: string; section?: string } | null>(null);
+  /** The program of the last check, to know whether it changed since. */
+  let checkedCode = $state('');
+  const changed = $derived(code !== checkedCode);
   let confirmReset = $state(false);
   let attempts = $state<Attempt[]>([]);
   let cursor = $state({ line: 1, col: 1 });
@@ -131,6 +137,31 @@
   $effect(() => {
     if (active) preload(lang);
   });
+
+  // Pip helps with the exercise on screen, except in a timed challenge.
+  $effect(() => {
+    if (!active || exam || !exercise) return;
+    setBench({
+      lang,
+      exercise,
+      solved,
+      checking,
+      report,
+      changed,
+      check,
+      write,
+      goToLine: gotoLine,
+      openLesson: (lessonId, section) => openMaterial({ lessonId, section }),
+    });
+  });
+  $effect(() => {
+    if (active && !exam) return () => clearBench(lang, id);
+  });
+
+  function openMaterial(target: typeof drawerTarget = null) {
+    drawerTarget = target;
+    drawer = true;
+  }
 
   // Live check while typing (syntax and compiler warnings), only when the runtime is ready.
   let liveTimer: ReturnType<typeof setTimeout> | undefined;
@@ -210,6 +241,7 @@
     bottomTab = 'pruebas';
     if (narrow) mobileView = 'salida';
     checkProgress = { done: 0, total: exercise.tests.length };
+    checkedCode = code;
     const tested = await checkExercise(
       lang,
       code,
@@ -298,9 +330,16 @@
     leftTab = 'enunciado';
   }
 
-  function gotoLine(line: number) {
+  async function gotoLine(line: number) {
     if (narrow) mobileView = 'codigo';
+    await tick();
     editor?.goToLine(line);
+  }
+
+  /** Back to the program. On a phone only the view changes: the keyboard would cover it. */
+  function write() {
+    if (narrow) mobileView = 'codigo';
+    else editor?.focus();
   }
 
   function noteChange(v: string) {
@@ -354,7 +393,13 @@
     {/if}
   </div>
 
-  <MaterialDrawer open={drawer} {lang} topicId={exercise.topicId} onclose={() => (drawer = false)} />
+  <MaterialDrawer
+    open={drawer}
+    {lang}
+    topicId={exercise.topicId}
+    target={drawerTarget}
+    onclose={() => (drawer = false)}
+  />
 
   <Modal bind:open={confirmReset} title="¿Volver a la plantilla?" width="420px">
     <p>
@@ -457,7 +502,7 @@
               </li>
             {/each}
           </ol>
-          <Button variant="ghost" size="sm" icon="books" onclick={() => (drawer = true)}>
+          <Button variant="ghost" size="sm" icon="books" onclick={() => openMaterial()}>
             Abrir el material del tema
           </Button>
         {:else if leftTab === 'intentos'}
@@ -546,13 +591,24 @@
       {#if rt.phase === 'loading'}
         <span class="rt loading" title={rt.message}>
           <span class="spinner small"></span>
-          {rt.progress > 0 ? `${Math.round(rt.progress * 100)}%` : 'Preparando'}
+          <span class="step">{rt.progress > 0 ? `${Math.round(rt.progress * 100)}%` : 'Preparando'}</span>
         </span>
       {:else if rt.phase === 'error'}
-        <span class="rt error" title={rt.message}><Icon name="wifi-slash" size={14} /> Sin conexión</span>
+        <span class="rt error" title={rt.message}>
+          <Icon name="wifi-slash" size={14} /> <span class="step">Sin conexión</span>
+        </span>
       {/if}
       {#if !exam}
-        <button class="tool" onclick={() => (drawer = true)} title="Material del tema">
+        <button
+          class="tool"
+          onclick={() => (help.view ? closeHelp() : openHelp())}
+          title="Pedir ayuda a {settings.companion.name}"
+          aria-label="Ayuda"
+          aria-expanded={!!help.view}
+        >
+          <Icon name="plant" size={17} /><span>Ayuda</span>
+        </button>
+        <button class="tool" onclick={() => openMaterial()} title="Material del tema" aria-label="Material">
           <Icon name="books" size={17} /><span>Material</span>
         </button>
       {/if}
@@ -679,7 +735,9 @@
     padding: 6px 6px 0;
     border-bottom: 2px solid var(--line);
     background: var(--surface-2);
-    overflow-x: auto;
+    /* The buttons hang 2px over the border: without hidden, that alone shows a vertical scrollbar. */
+    overflow: auto hidden;
+    scrollbar-width: none;
     flex-shrink: 0;
   }
   .tabs button {
@@ -858,6 +916,17 @@
   .tool:hover {
     background: var(--surface-3);
     color: var(--ink);
+  }
+  /* On a phone the tools keep only their icon and the two main buttons only their name. */
+  @media (max-width: 560px) {
+    .toolbar {
+      gap: 4px;
+    }
+    .toolbar .tool > :global(span:not(.icon)),
+    .toolbar .step,
+    .toolbar :global(.btn .icon) {
+      display: none;
+    }
   }
   .rt {
     display: inline-flex;

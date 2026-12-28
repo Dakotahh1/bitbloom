@@ -230,3 +230,13 @@ public class Main {
 
 <!-- explicacion -->
 La lista es privada: el `main` no puede agregar objetos sin pasar por `guardar`, así que nadie se salta la capacidad. Con un arreglo habrías necesitado un contador aparte y correr los elementos al sacar uno; el `ArrayList` lleva su propio `size()` y cierra el hueco solo. `remove` con un `String` busca con `equals` y devuelve un `boolean`, así que `sacar` cabe en una línea. Al unir la lista con un texto, se usa su `toString`, que ya trae los corchetes y las comas.
+
+<!-- pasos -->
+1. Para saber si tiene un objeto, pregúntaselo a la lista.
+2. Al guardar, compara cuántos hay con la capacidad. Si está llena, responde que no.
+3. Si queda espacio, agrégalo al final y responde que sí.
+4. Al sacar, la propia lista lo quita y te dice si estaba.
+5. El texto junta la cantidad, la capacidad y la lista.
+
+<!-- ojo -->
+La capacidad va en el texto después de la cantidad que hay, no al revés.

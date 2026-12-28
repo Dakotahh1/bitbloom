@@ -101,3 +101,12 @@ print(f"MCM: {mcm(a, b)}")
 
 <!-- explicacion -->
 `a, b = b, a % b` calcula primero los dos valores de la derecha y después los asigna, así que no hace falta una variable auxiliar. `mcm` reutiliza `mcd` en vez de repetir la lógica, que es la gracia de separar en funciones.
+
+<!-- pasos -->
+1. En la primera función, repite mientras el segundo número no sea 0.
+2. En cada vuelta, el segundo pasa a ser el primero, y el resto de dividirlos pasa a ser el segundo.
+3. Cuando el segundo llega a 0, el primero es el MCD.
+4. El MCM es el producto de los dos, dividido por su MCD.
+
+<!-- ojo -->
+Los dos valores cambian a la vez. Si cambias uno antes, el resto sale mal.

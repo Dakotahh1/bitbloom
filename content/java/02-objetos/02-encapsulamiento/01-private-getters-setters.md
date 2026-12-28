@@ -59,6 +59,17 @@ Si desde `main` escribes `c.saldo = 100;`, el programa no compila y javac dice q
 
 La costumbre en Java es: atributos `private`, y `public` los métodos que forman parte de lo que la clase ofrece. Hay un cuarto modificador, `protected`, que vas a ver con la herencia.
 
+```pip
+idea: Los atributos van `private` y lo que la clase ofrece va `public`. Así nadie puede dejar el objeto en un estado imposible.
+question: Si saldo es private, ¿quién puede escribir saldo = 0;?
+options:
+  - Solo el código de la clase Cuenta
+  - También main
+  - Nadie
+answer: 0
+explain: private lo cierra hacia afuera. Dentro de la clase se usa como siempre.
+```
+
 ## Getters y setters
 
 Un **getter** entrega el valor de un atributo y un **setter** lo cambia. Se nombran con `get` o `set` y el nombre del atributo; para un `boolean`, el getter suele empezar con `is`, como `isActivo()`.
@@ -98,6 +109,17 @@ class Persona {
 ```
 
 Un atributo `final` se asigna una sola vez, en su declaración o en el constructor. Si después intentas cambiarlo, el programa no compila.
+
+```pip
+idea: Un setter no es obligatorio. Escríbelo solo si tiene sentido cambiar ese dato desde afuera.
+question: Un reloj cuenta los pasos del día. ¿Qué debería ofrecer hacia afuera?
+options:
+  - Un getter
+  - Un setter
+  - Los dos
+answer: 0
+explain: Los pasos se consultan, pero solo el reloj los aumenta.
+```
 
 ```quiz
 question: Una clase Termometro tiene private double celsius;. Desde main, ¿cómo se lee la temperatura de t?

@@ -171,3 +171,22 @@ int main(void) {
 El menor de todos tiene que ser el primero de `a` o el primero de `b`, porque cada lista ya está ordenada. Después de moverlo, la misma pregunta vale para lo que queda. Así cada dato se mira una vez y la mezcla hace tantos pasos como datos hay en total.
 
 Los punteros se mueven de una lista a otra con `list_popFront` y `list_pushBack`, sin crear ni liberar enteros. Es el paso central de un algoritmo de ordenamiento rápido, mergesort.
+
+<!-- pasos -->
+1. Mientras las dos listas tengan datos, compara sus primeros.
+2. Saca el menor de los dos y agrégalo al final de la lista nueva.
+3. Cuando una se vacía, pasa todo lo que le queda a la otra, en el mismo orden.
+
+<!-- ojo -->
+Se miran los dos primeros, pero se saca solo uno.
+
+<!-- pregunta -->
+```quiz
+question: Las listas son «4 7» y «5 6», y ya pasaste el 4. ¿Cuál sigue?
+options:
+  - "5"
+  - "6"
+  - "7"
+answer: 0
+explain: Ahora los primeros son el 7 y el 5, y va el menor.
+```

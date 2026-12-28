@@ -51,6 +51,17 @@ print(x[-2])    # el penúltimo
 
 Los índices negativos cuentan desde el final: `x[-1]` siempre es el último elemento, sin importar el largo de la lista.
 
+```pip
+idea: Las posiciones se cuentan desde 0. Por eso la última es el largo de la lista menos uno.
+question: Una lista tiene 6 elementos. ¿En qué posición está el último?
+options:
+  - "6"
+  - "5"
+  - "7"
+answer: 1
+explain: "Son las posiciones 0, 1, 2, 3, 4 y 5: seis en total."
+```
+
 > [!WARNING]
 > Pedir una posición que no existe, como `x[4]` en una lista de cuatro elementos, produce un `IndexError`. El último índice válido es siempre `len(x) - 1`.
 
@@ -90,6 +101,17 @@ print(x)
 ```
 
 Para tener una copia independiente usa `y = x.copy()` o `y = x[:]`.
+
+```pip
+idea: "Escribir y = x no copia la lista: le pone otro nombre a la misma."
+question: Después de y = x agregas un elemento con y.append(8). ¿Qué pasa con x?
+options:
+  - Sigue igual
+  - También tiene el 8
+  - Da un error
+answer: 1
+explain: Las dos variables apuntan a la misma lista, así que hay un solo cambio que se ve con los dos nombres.
+```
 
 ```quiz
 question: Si x = [4, 8, 15, 16, 23, 42], ¿qué es x[-2]?

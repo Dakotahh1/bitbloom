@@ -151,3 +151,12 @@ int main(void) {
 
 <!-- explicacion -->
 El resultado tiene tantas filas como la primera matriz y tantas columnas como la segunda. Los dos ciclos de afuera recorren sus posiciones, y el de adentro hace el producto de una fila por una columna: `k` avanza a la vez por las columnas de `a` y por las filas de `b`, que por eso tienen que ser la misma cantidad. La suma parte en 0 para cada elemento, dentro del ciclo de `j`.
+
+<!-- pasos -->
+1. Lee las dos matrices con sus tamaños.
+2. Revisa si se pueden multiplicar: las columnas de la primera tienen que ser tantas como las filas de la segunda.
+3. Para cada casilla del resultado, recorre a la vez una fila de la primera y una columna de la segunda.
+4. Suma los productos de cada pareja y muestra el total.
+
+<!-- ojo -->
+Fíjate en los tamaños antes de calcular.

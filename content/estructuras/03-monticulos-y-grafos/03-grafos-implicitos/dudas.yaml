@@ -1,0 +1,189 @@
+- question: ¿Qué es un grafo implícito?
+  also:
+    - recorrer una matriz como si fuera un grafo
+    - un grafo que no se guarda
+    - problemas que son grafos
+    - calcular los vecinos cuando hacen falta
+  lesson: estados-y-acciones
+  answer: |
+    Es uno que no se guarda en listas ni en una matriz. Los nodos son las situaciones posibles de un problema, y los vecinos de cada una se calculan cuando hacen falta.
+
+    En un laberinto, cada casilla libre es un nodo, y sus vecinas son las de arriba, abajo y los lados. Los recorridos funcionan igual que siempre.
+- question: ¿Qué es un estado?
+  also:
+    - cómo elijo los estados de un problema
+    - estados y acciones
+    - qué guardo en un estado
+  lesson: estados-y-acciones
+  answer: |
+    Es una situación posible del problema, descrita con los datos que la distinguen de las demás: una casilla del mapa, los litros de cada jarra o el tablero completo de un juego.
+
+    Tiene que incluir todo lo que influye en lo que puedes hacer después. Las **acciones** son las aristas: llevan de un estado a otro.
+- question: ¿Cómo numero las casillas de un mapa?
+  also:
+    - f * C + c
+    - pasar de fila y columna a un número
+    - volver del número a la fila y la columna
+  lesson: estados-y-acciones#un-laberinto
+  answer: |
+    Con `f * C + c`, donde `C` es la cantidad de columnas. Para volver, la fila es `numero / C` y la columna es `numero % C`.
+
+    Así los arreglos de distancias y de padres tienen una sola dimensión, como en cualquier grafo.
+- question: ¿Para qué sirven df y dc?
+  also:
+    - int df[4] = {-1, 1, 0, 0}
+    - recorrer los cuatro vecinos de una casilla
+    - moverse arriba, abajo, a la izquierda y a la derecha
+  lesson: estados-y-acciones#un-laberinto
+  answer: |
+    Dicen cuánto cambian la fila y la columna con cada movimiento. Con ellos, un solo ciclo revisa los cuatro vecinos:
+
+    ```c
+    for (int k = 0; k < 4; k++) {
+        int nf = f + df[k];
+        int nc = c + dc[k];
+    }
+    ```
+
+    Antes de leer el mapa, revisa que `nf` y `nc` no se salgan.
+- question: ¿Cómo evito salirme del mapa?
+  also:
+    - if (nf < 0 || nf >= F)
+    - segmentation fault al revisar los vecinos de una casilla
+  lesson: estados-y-acciones#un-laberinto
+  answer: |
+    Revisa los límites **antes** de leer la casilla: la fila va de 0 a `F - 1`, y la columna de 0 a `C - 1`.
+
+    Con `||`, C deja de evaluar en cuanto una condición se cumple. Por eso los límites van primero y la pared al final: si la casilla no existe, el mapa ni se lee.
+- question: ¿Cómo encuentro la salida de un laberinto?
+  also:
+    - el camino más corto en un laberinto
+    - recorrer un mapa con BFS
+  lesson: estados-y-acciones#un-laberinto
+  answer: |
+    Con un recorrido en anchura desde la partida, igual que en un grafo. Los vecinos de una casilla son las cuatro que la rodean, sin las paredes ni las que se salen del mapa.
+
+    La distancia de cada casilla es la menor cantidad de pasos. Una que quedó sin distancia no se puede alcanzar.
+- question: ¿Cómo encuentro la menor cantidad de movidas?
+  also:
+    - resolver un juego en los menos pasos posibles
+    - mínimo de acciones para llegar a la meta
+  lesson: estados-y-acciones
+  answer: |
+    Con un recorrido en anchura sobre los estados. Avanza por capas: primero lo que está a una acción, después lo que está a dos, y así. Cuando llega a la meta, no quedó ningún camino más corto.
+
+    Vale si cada acción cuesta lo mismo. Si cuestan distinto, hace falta Dijkstra.
+- question: ¿Qué hago si un estado no se puede numerar?
+  also:
+    - guardar un tablero como string
+    - guardar los estados visitados en un mapa
+    - map_search(visitados, estado)
+  lesson: estados-y-acciones#estados-que-no-caben-en-un-arreglo
+  answer: |
+    Escríbelo como un string y guarda los que ya viste en un mapa de `map.h`. Un tablero de 3 por 3 puede ser `"123456780"`, leído por filas.
+
+    Antes de poner un estado en la cola, búscalo en el mapa. Si ya está, se salta.
+- question: ¿Qué es la vuelta atrás?
+  also:
+    - qué es backtracking
+    - cómo funciona el backtracking
+    - deshacer la última decisión
+  lesson: vuelta-atras
+  answer: |
+    Es armar una solución de a una decisión. En cada paso se prueban las opciones que no rompen ninguna regla. Si ninguna sirve, se deshace la última decisión y se prueba la siguiente.
+
+    Se escribe con recursión: decidir, seguir con el resto y, al volver, dejar todo como estaba.
+- question: ¿Uso un recorrido en anchura o vuelta atrás?
+  also:
+    - diferencia entre BFS y backtracking
+    - cuándo conviene la vuelta atrás
+  lesson: vuelta-atras
+  answer: |
+    **Anchura**, si buscas la menor cantidad de acciones para ir de una situación a otra, como en un laberinto o un rompecabezas.
+
+    **Vuelta atrás**, si tienes que armar algo que cumpla reglas, o contar todas las formas de hacerlo, como ubicar reinas o elegir números que sumen un total.
+- question: ¿Por qué hay que desmarcar al volver?
+  also:
+    - usadaCol[c] = 0 después de la llamada
+    - deshacer las marcas en el backtracking
+  lesson: vuelta-atras#n-reinas
+  answer: |
+    Porque las marcas describen lo que llevas armado. Si una decisión se deshace y sus marcas quedan, las opciones siguientes se descartan por algo que ya no está.
+
+    Lo que marcas antes de la llamada se desmarca justo después, en la misma vuelta del ciclo.
+- question: ¿Cómo sé si dos reinas se atacan en diagonal?
+  also:
+    - f - c y f + c
+    - usadaSuma y usadaResta
+    - por qué se suma n a la resta
+  lesson: vuelta-atras#n-reinas
+  answer: |
+    En una diagonal que baja hacia la derecha, `f - c` vale lo mismo en todas sus casillas. En una que baja hacia la izquierda, lo que no cambia es `f + c`.
+
+    Por eso bastan dos arreglos de marcas. A la resta se le suma `n` para que el índice nunca sea negativo.
+- question: ¿Qué significa podar?
+  also:
+    - descartar una rama completa
+    - mi vuelta atrás es muy lenta
+    - el backtracking se demora demasiado
+  lesson: vuelta-atras#podar-temprano
+  answer: |
+    Es abandonar una rama en cuanto se sabe que no lleva a una solución, sin seguir armándola.
+
+    Si tu programa se demora demasiado, mira cuándo revisas las reglas. Hacerlo al tomar cada decisión, y no con todo armado, descarta de una vez lo que venía después.
+- question: ¿Cómo se resuelve un sudoku?
+  also:
+    - vuelta atrás en un sudoku
+    - qué pasa si una casilla no admite ningún dígito
+  lesson: vuelta-atras#sudoku
+  answer: |
+    Se busca la primera casilla vacía y se prueban los dígitos que no se repiten en su fila, su columna ni su caja. Con cada uno se intenta resolver el resto.
+
+    Si ninguno sirve, alguna decisión anterior estaba mal: la casilla queda vacía y se vuelve a la anterior. Cuando no quedan casillas vacías, está listo.
+- question: ¿Cómo me detengo en la primera solución?
+  also:
+    - que la función recursiva avise que terminó
+    - parar la vuelta atrás al encontrar una solución
+  lesson: vuelta-atras#sudoku
+  answer: |
+    Haz que la función retorne 1 si logró completar la solución y 0 si no pudo. Quien la llamó mira ese valor: con un 1 también retorna 1, sin probar nada más, y con un 0 sigue con la próxima opción.
+
+    Para contar todas las soluciones se hace al revés: se suma una y se sigue buscando.
+- question: ¿Qué es el problema de la mochila?
+  also:
+    - elegir objetos sin pasarse del peso
+    - cuántas formas hay de elegir entre n objetos
+    - "2^n formas de elegir"
+  lesson: la-mochila
+  answer: |
+    Tienes objetos con peso y valor, y una mochila que aguanta cierto peso. Hay que elegir cuáles llevar para que el valor sea el mayor posible.
+
+    Cada objeto se lleva o no, así que hay 2^n formas de elegir. Con 40 objetos son más de un billón, y por eso hay que descartar muchas sin mirarlas.
+- question: ¿Por qué no basta con llevar primero lo más valioso?
+  also:
+    - elegir siempre el objeto de más valor
+    - llenar la mochila con el más valioso primero
+  lesson: la-mochila
+  answer: |
+    Porque puede ocupar el espacio de varios que juntos valen más. Con capacidad 10, un objeto de peso 7 y valor 20 no deja entrar a uno de peso 5, pero dos de peso 5 y valor 12 suman 24.
+
+    Por eso se prueban las dos opciones con cada objeto: llevarlo y no llevarlo.
+- question: ¿Qué es una cota?
+  also:
+    - para qué sirve el arreglo restante
+    - cuándo abandono una rama de la mochila
+    - valorActual + restante[i] <= mejor
+  lesson: la-mochila#dos-podas
+  answer: |
+    Es lo mejor que se podría lograr siguiendo por una rama, calculado sin recorrerla. En la mochila es el valor que llevas más el de **todos** los objetos que faltan.
+
+    Si ni así superas a la mejor solución que ya tienes, la rama se abandona.
+- question: ¿Qué es la programación dinámica?
+  also:
+    - otra técnica para resolver la mochila
+    - resolver la mochila sin probar todo
+  lesson: la-mochila#dos-podas
+  answer: |
+    Es guardar las respuestas de los problemas chicos para armar con ellas las de los grandes. En la mochila calcula el mejor valor para cada capacidad posible, objeto por objeto.
+
+    En este curso no la necesitas: la vuelta atrás con una cota alcanza para los ejercicios.

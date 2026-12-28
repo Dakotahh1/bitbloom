@@ -177,6 +177,9 @@ import i_tree_view from '@phosphor-icons/core/assets/bold/tree-view-bold.svg?raw
 import i_scales from '@phosphor-icons/core/assets/bold/scales-bold.svg?raw';
 import i_mountains from '@phosphor-icons/core/assets/bold/mountains-bold.svg?raw';
 import i_graph from '@phosphor-icons/core/assets/bold/graph-bold.svg?raw';
+import i_flow_arrow from '@phosphor-icons/core/assets/bold/flow-arrow-bold.svg?raw';
+import i_arrows_split from '@phosphor-icons/core/assets/bold/arrows-split-bold.svg?raw';
+import i_arrows_merge from '@phosphor-icons/core/assets/bold/arrows-merge-bold.svg?raw';
 
 export const icons = {
   house: i_house,
@@ -355,6 +358,9 @@ export const icons = {
   scales: i_scales,
   mountains: i_mountains,
   graph: i_graph,
+  'flow-arrow': i_flow_arrow,
+  'arrows-split': i_arrows_split,
+  'arrows-merge': i_arrows_merge,
 } as const;
 
 export type IconName = keyof typeof icons;

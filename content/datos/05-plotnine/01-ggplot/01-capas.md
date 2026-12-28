@@ -44,6 +44,17 @@ p.show()
 
 Las piezas se suman con `+`, y cada suma agrega una capa. Los paréntesis alrededor permiten escribir una capa por línea. `p.show()` dibuja el gráfico; en un cuaderno de Jupyter o Colab también aparece si el gráfico es lo último de la celda.
 
+```pip
+idea: "Léelo como una frase: con estos datos, pon las horas en x y la nota en y, y dibújalos como puntos."
+question: ¿Qué sale si escribes solo ggplot(curso, aes(x="horas", y="nota")), sin nada más?
+options:
+  - Los puntos
+  - Los ejes, sin ningún dato
+  - Una línea
+answer: 1
+explain: "Falta decir con qué forma se dibujan: eso lo pone la geometría."
+```
+
 > [!NOTE]
 > Muchos tutoriales empiezan con `from plotnine import *`, que trae todo de una vez. Funciona, pero importar solo lo que usas deja claro de dónde sale cada nombre.
 
@@ -88,6 +99,10 @@ p.show()
 ```
 
 Como `aes` va en `ggplot(...)`, todas las capas lo comparten. Una capa también puede tener su propio `aes`, por ejemplo `geom_point(aes(color="seccion"))`.
+
+```pip
+idea: Dentro de aes van nombres de columnas. Afuera van valores fijos, como un tamaño o un color igual para todos.
+```
 
 ```quiz
 question: ¿Qué hace geom_point(aes(color="seccion"))?

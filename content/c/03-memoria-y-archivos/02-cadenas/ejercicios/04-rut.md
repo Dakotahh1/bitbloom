@@ -119,3 +119,23 @@ int main(void) {
 
 <!-- explicacion -->
 `strchr` busca el guion y devuelve un puntero a él; restándole el inicio de la cadena se obtiene cuántos dígitos tiene el número. Cada dígito se convierte a número restando `'0'`, y el factor da la vuelta de 7 a 2. Al final, `toupper` permite aceptar tanto `k` como `K`. Además se revisa que haya algo antes y después del guion y que el verificador sea un solo carácter.
+
+<!-- pasos -->
+1. Separa el número del verificador: están a los dos lados del guion.
+2. Recorre el número desde el último dígito, multiplicando por 2, 3, 4 y así hasta 7, para volver a 2.
+3. Suma los productos y calcula el verificador, con sus dos casos especiales.
+4. Compáralo con el que venía escrito, sin importar si la k es mayúscula.
+
+<!-- ojo -->
+La serie va de derecha a izquierda. Y cada dígito que lees es un carácter, no un número.
+
+<!-- pregunta -->
+```quiz
+question: La suma de los productos es 44. ¿Cuál es el dígito verificador?
+options:
+  - "0"
+  - K
+  - "11"
+answer: 0
+explain: "44 % 11 es 0, y 11 - 0 es 11: ese caso corresponde al 0."
+```

@@ -1,6 +1,0 @@
-title: Control 3
-description: Clases que guardan listas, mapas, conjuntos y colas, y ordenamiento con Comparator. Tres ejercicios con lo visto hasta el módulo de colecciones, sin herencia ni excepciones.
-module: colecciones
-kind: control
-timeLimit: 45
-difficulty: media

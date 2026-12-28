@@ -8,7 +8,7 @@ import type { LangId, RuntimeId } from '$lib/content/types';
 import type { IconName } from '$lib/icons';
 
 /** The petals of the palette a world can take as its color (docs/DESIGN.md). */
-export type Petal = 'sky' | 'sun' | 'tangerine' | 'grape' | 'mint';
+export type Petal = 'sky' | 'sun' | 'tangerine' | 'grape' | 'mint' | 'orchid';
 
 export interface LanguageDef {
   id: LangId;
@@ -83,7 +83,7 @@ export const languages: Record<LangId, LanguageDef> = {
     course: 'Programación Avanzada',
     tagline: 'Modela el problema con clases y objetos.',
     description:
-      'Clases y objetos, encapsulamiento, colecciones, herencia, interfaces, excepciones y archivos. Compilado con javac dentro de tu navegador.',
+      'Clases y objetos, colecciones, diagramas UML, herencia, interfaces, excepciones, archivos y principios de diseño. Compilado con javac dentro de tu navegador.',
     fileName: 'Main.java',
     icon: 'coffee',
     runtimeLabel: 'javac de OpenJDK 25 y TeaVM (WebAssembly)',
@@ -134,9 +134,28 @@ export const languages: Record<LangId, LanguageDef> = {
       '#include <stdio.h>\n#include "list.h"\n\nint main(void) {\n    List *notas = list_create();\n    int a = 55, b = 62, c = 70;\n    list_pushBack(notas, &a);\n    list_pushBack(notas, &b);\n    list_pushBack(notas, &c);\n    for (int *n = list_first(notas); n != NULL; n = list_next(notas)) {\n        printf("%d\\n", *n);\n    }\n    list_destroy(notas);\n    return 0;\n}\n',
     editorLanguage: async () => (await import('@codemirror/lang-cpp')).cpp(),
   },
+  algoritmos: {
+    id: 'algoritmos',
+    runtime: 'python',
+    petal: 'orchid',
+    name: 'Algoritmos en Python',
+    badge: 'ADA',
+    course: 'Análisis y Diseño de Algoritmos',
+    tagline: 'Demuestra que funciona y mide cuánto tarda.',
+    description:
+      'Algoritmos iterativos, divide y vencerás, recurrencias, grafos, programación dinámica y problemas NP-Hard con greedy y búsqueda local. Python 3.14 real en tu navegador.',
+    fileName: 'main.py',
+    icon: 'flow-arrow',
+    runtimeLabel: 'Python 3.14 (Pyodide)',
+    engineNote: 'Python 3.14',
+    runtimeSize: '≈ 6 MB, se descarga una sola vez',
+    defaultCode:
+      'def mcd(a, b):\n    while b != 0:\n        a, b = b, a % b\n    return a\n\n\nprint(mcd(1071, 462))\n',
+    editorLanguage: async () => (await import('@codemirror/lang-python')).python(),
+  },
 };
 
-export const languageOrder: LangId[] = ['c', 'python', 'java', 'datos', 'estructuras'];
+export const languageOrder: LangId[] = ['c', 'python', 'java', 'datos', 'estructuras', 'algoritmos'];
 
 export const isLang = (v: unknown): v is LangId => languageOrder.includes(v as LangId);
 

@@ -116,3 +116,23 @@ int main(void) {
 
 <!-- explicacion -->
 `fgets` devuelve `NULL` cuando ya no quedan líneas, así que sirve directamente como condición del ciclo. Cada línea leída conserva su `\n` del final, por eso el formato de `fprintf` termina en `%s` y no agrega otro salto: si lo hiciera, el archivo quedaría con una línea vacía entre cada par.
+
+<!-- pasos -->
+1. Lee una línea de la entrada y repite mientras queden.
+2. Suma uno al contador.
+3. Escribe en la salida el número, los dos puntos, un espacio y la línea.
+4. Cierra los archivos y muestra cuántas fueron.
+
+<!-- ojo -->
+La línea que lees ya trae su propio salto de línea.
+
+<!-- pregunta -->
+```quiz
+question: Lees cada línea con fgets y, al escribirla, agregas otro salto de línea. ¿Cómo queda el archivo?
+options:
+  - Igual que en el ejemplo
+  - Con una línea vacía después de cada una
+  - Con todo en una sola línea
+answer: 1
+explain: La línea leída ya termina con un salto. El que agregas es el segundo.
+```

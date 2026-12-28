@@ -124,3 +124,23 @@ int main(void) {
 
 <!-- explicacion -->
 `fscanf` devuelve cuántos datos logró leer. Mientras sean los 3 de una línea completa, el ciclo sigue; al final del archivo devuelve menos y el ciclo termina solo. El `%30s` limita el nombre a 30 caracteres para que siempre quepa en `nombre[31]`, que necesita un espacio más para el `'\0'`.
+
+<!-- pasos -->
+1. Lee de cada línea el código, el nombre y el stock, mientras consigas los tres.
+2. Cuenta cada producto que revisas.
+3. Si no le queda stock, escribe su código y su nombre en el pedido, y cuéntalo aparte.
+4. Cierra los archivos y muestra las dos cuentas.
+
+<!-- ojo -->
+Relee qué datos lleva cada línea del pedido.
+
+<!-- pregunta -->
+```quiz
+question: ¿Qué escribes en pedido.txt por la línea 110 borrador 0?
+options:
+  - "110 borrador 0"
+  - "110 borrador"
+  - borrador
+answer: 1
+explain: El pedido lleva el código y el nombre. El stock solo sirve para decidir.
+```

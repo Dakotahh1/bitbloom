@@ -213,3 +213,24 @@ int main(void) {
 La función hace dos trabajos en el mismo recorrido en postorden: devuelve la altura, que el padre necesita, y cuenta los desbalanceados en una variable compartida. Como cada nodo calcula su altura con las de sus hijos, que ya vienen calculadas, cada nodo se visita una sola vez y el total es O(n).
 
 Calcular la altura por separado en cada nodo, como en el ejercicio anterior, daría el mismo resultado en O(n²) en el peor caso. Un árbol vacío y uno de un solo nodo cumplen la regla.
+
+<!-- pasos -->
+1. Escribe una función que devuelva la altura de un subárbol y, de paso, cuente sus nodos desbalanceados.
+2. Si está vacío, su altura es -1 y no hay nada que contar.
+3. Pide la altura de los dos lados. Si difieren en más de uno, cuenta este nodo.
+4. Devuelve uno más que la altura del lado más alto.
+5. Si al final la cuenta es cero, el árbol es un AVL.
+
+<!-- ojo -->
+La cuenta tiene que partir en cero para cada árbol.
+
+<!-- pregunta -->
+```quiz
+question: Se insertan 50, 30, 70, 20 y 10, en ese orden. ¿Cuántos nodos rompen la regla?
+options:
+  - "1"
+  - "2"
+  - "3"
+answer: 1
+explain: El 30 y el 50 tienen balance 2. El 20 tiene balance 1, y eso sí se permite.
+```

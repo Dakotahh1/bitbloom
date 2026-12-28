@@ -314,3 +314,24 @@ int main(void) {
 La función baja como una búsqueda y, a la vuelta de cada llamada, reconecta el subárbol que pudo cambiar: `raiz->izq = eliminar(raiz->izq, clave)`. Así, cuando un nodo desaparece, su padre queda apuntando a lo que tomó su lugar sin necesidad de guardar punteros al padre.
 
 El caso de un hijo cubre también el de la hoja, porque entonces el hijo es `NULL`. En el de dos hijos, el nodo no se libera: recibe la clave de su sucesor, y es el nodo del sucesor el que se elimina más abajo, donde tiene a lo más un hijo.
+
+<!-- pasos -->
+1. Baja hasta la clave. Al volver, cada nodo conecta de nuevo el lado por donde bajaste.
+2. Si al nodo le falta algún hijo, el otro ocupa su lugar. Si no tiene ninguno, ese lugar queda vacío.
+3. Si tiene los dos, busca la menor clave de su lado derecho y cópiala en el nodo.
+4. Después elimina esa clave del lado derecho.
+5. Devuelve siempre la raíz que quedó.
+
+<!-- ojo -->
+Guarda la dirección del hijo antes de liberar el nodo.
+
+<!-- pregunta -->
+```quiz
+question: Se insertan 40, 20, 80, 60 y 90, en ese orden, y se elimina el 40. ¿Qué queda en la raíz?
+options:
+  - "20"
+  - "60"
+  - "80"
+answer: 1
+explain: Tiene dos hijos, y la menor clave de su lado derecho es 60.
+```

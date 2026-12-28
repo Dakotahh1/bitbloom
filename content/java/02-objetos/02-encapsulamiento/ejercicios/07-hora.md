@@ -133,3 +133,24 @@ public class Main {
 
 <!-- explicacion -->
 Quien usa `Hora` ve horas y minutos, pero por dentro hay un solo número. Eso es encapsular: la representación podría cambiar mañana y el `main` no lo notaría. Guardar minutos hace fáciles las sumas y las comparaciones. Como la clase no tiene setters y su atributo es `final`, una hora nunca cambia: `sumarMinutos` entrega otra. `String` funciona igual. `esAntesDe` puede leer `otra.minutos` aunque sea privado, porque `private` protege a la clase, no a cada objeto. Si la hora final quedó antes que la de inicio, es que pasó de la medianoche.
+
+<!-- pasos -->
+1. Guarda solo los minutos desde la medianoche: las horas por 60, más los minutos.
+2. La hora y el minuto salen de ahí con la división entera y el resto.
+3. Al sumar, calcula el total, da la vuelta si pasa de un día y entrega una hora nueva.
+4. Para leerla de un texto, córtalo en los dos puntos y convierte cada parte.
+5. Está a tiempo si no pasó de la medianoche y no quedó después del límite.
+
+<!-- ojo -->
+Terminar justo en la hora límite es terminar a tiempo.
+
+<!-- pregunta -->
+```quiz
+question: ¿Qué hora es 90 minutos después de las 23:00?
+options:
+  - "24:30"
+  - "00:30"
+  - "23:90"
+answer: 1
+explain: Son 1380 + 90 = 1470 minutos. Un día tiene 1440, así que quedan 30.
+```

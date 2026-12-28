@@ -155,3 +155,13 @@ int main(void) {
 Una función que debe cambiar un puntero de `main` recibe su dirección: un `Nodo **`. Dentro, `*cabeza` es el puntero de `main` y asignarle algo lo cambia allá.
 
 Sin `cola`, cada inserción tendría que caminar hasta el último nodo, y con miles de datos eso se nota. Con `cola` cada inserción hace el mismo trabajo, tenga la cadena 2 nodos o 100 000. `mayor` empieza con el primer dato en vez de con 0 para funcionar también cuando todos son negativos.
+
+<!-- pasos -->
+1. Crea el nodo, guarda el dato y deja claro que después de él no hay nada.
+2. Si la cadena está vacía, el nuevo es la cabeza.
+3. Si no, el que era último ahora apunta al nuevo.
+4. En los dos casos, el nuevo pasa a ser el último.
+5. Para el mayor, parte con el dato del primer nodo y compáralo con los demás.
+
+<!-- ojo -->
+La función recibe las direcciones de la cabeza y de la cola, y no sus valores.

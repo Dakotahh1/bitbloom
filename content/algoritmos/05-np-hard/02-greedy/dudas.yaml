@@ -1,0 +1,195 @@
+- question: ¿Qué es un algoritmo voraz?
+  also:
+    - qué es greedy
+    - algoritmo greedy
+    - elegir lo que parece mejor en cada paso
+  lesson: construir-sin-volver-atras#la-idea-voraz
+  answer: |
+    Es uno que construye la solución paso a paso. En cada paso toma lo que parece mejor en ese momento, y nunca deshace una decisión. En inglés se llama *greedy*.
+
+    Es rápido y corto de escribir. En algunos problemas encuentra siempre lo mejor, y en otros solo una buena solución.
+- question: ¿Qué es una heurística?
+  also:
+    - criterio para elegir el paso siguiente
+    - diferencia entre una heurística y un algoritmo exacto
+    - algoritmo inexacto
+  lesson: construir-sin-volver-atras#la-idea-voraz
+  answer: |
+    Es una regla práctica para decidir rápido, como «ir siempre a la ciudad más cercana». Suele dar buenas soluciones, pero no asegura que sean las mejores.
+
+    Un algoritmo **exacto** sí lo asegura, y en los problemas difíciles puede tardar demasiado.
+- question: ¿Cómo diseño un algoritmo voraz?
+  also:
+    - cómo programo un greedy
+    - estado, acciones factibles y heurística
+  lesson: construir-sin-volver-atras#la-idea-voraz
+  answer: |
+    Responde cuatro preguntas:
+
+    1. ¿Qué es una solución a medio hacer, y con cuál partes?
+    2. ¿Qué puedes agregar sin romper las restricciones?
+    3. ¿Con qué criterio eliges?
+    4. ¿Cuándo terminas?
+
+    En el código, casi siempre es ordenar los datos según ese criterio y recorrerlos una vez.
+- question: ¿Cuándo un algoritmo voraz es óptimo?
+  also:
+    - cuándo sirve greedy
+    - demostrar que un greedy funciona
+    - en qué problemas sirve greedy
+  lesson: construir-sin-volver-atras#cuando-lo-voraz-es-optimo
+  answer: |
+    Cuando se puede demostrar que la primera elección siempre es parte de alguna solución óptima. Pasa en la mochila fraccionaria y al elegir la mayor cantidad de actividades.
+
+    Si no encuentras una demostración, busca un ejemplo chico donde falle. Las monedas de 1, 5 y 12 fallan al pagar 15.
+- question: ¿Qué es la mochila fraccionaria?
+  also:
+    - llevar solo una parte de un objeto
+    - ordenar por valor por kilo
+    - diferencia entre la mochila fraccionaria y la normal
+  lesson: construir-sin-volver-atras#cuando-lo-voraz-es-optimo
+  answer: |
+    Es la mochila en que se puede llevar una parte de cada objeto, como si fueran granos. Ahí lo óptimo es llenar con lo que más vale por kilo, y cortar lo último que no cabe entero.
+
+    Si los objetos no se pueden partir, ese criterio falla, y se usa programación dinámica.
+- question: ¿Qué es un argumento de intercambio?
+  also:
+    - demostración por intercambio
+    - cambiar una elección sin empeorar la solución
+  lesson: construir-sin-volver-atras#una-demostracion-por-intercambio
+  answer: |
+    Es una forma de demostrar que un voraz es óptimo. Tomas una solución óptima cualquiera y cambias una de sus elecciones por la que haría el voraz. Si el resultado sigue siendo válido y no empeora, repites con la siguiente.
+
+    Al final, la óptima se transformó en la del voraz sin perder nada.
+- question: ¿Por qué se elige la actividad que termina primero?
+  also:
+    - elegir la mayor cantidad de actividades sin que se traslapen
+    - por qué no sirve elegir la actividad más corta
+  lesson: construir-sin-volver-atras#una-demostracion-por-intercambio
+  answer: |
+    Porque es la que deja más tiempo libre para las demás. Cualquier solución óptima puede cambiar su primera actividad por esa sin chocar con el resto.
+
+    La más corta no sirve: puede quedar justo entre dos que eran compatibles. La que empieza primero tampoco, porque puede durar todo el día.
+- question: ¿Uso un algoritmo voraz o programación dinámica?
+  also:
+    - greedy o dp
+    - diferencia entre greedy y programación dinámica
+    - cuándo no conviene greedy
+  lesson: construir-sin-volver-atras#cuando-no-lo-es
+  answer: |
+    El voraz elige una alternativa y sigue. La programación dinámica prueba todas y se queda con la mejor, sin repetir subproblemas.
+
+    Usa el voraz si puedes demostrar que es óptimo, o si los datos son tantos que basta con una buena solución. Si necesitas la mejor y la tabla cabe en memoria, usa programación dinámica.
+- question: ¿Qué es el makespan?
+  also:
+    - cuándo termina la última máquina
+    - repartir trabajos entre máquinas iguales
+  lesson: asignar-trabajos
+  answer: |
+    Es el instante en que termina la última máquina, o sea, la mayor de las cargas. Con cargas de 11, 10 y 15, el makespan es 15.
+
+    Minimizarlo es repartir los trabajos lo más parejo posible, y es NP-hard incluso con dos máquinas.
+- question: ¿Cómo funciona el algoritmo de Graham?
+  also:
+    - asignar cada trabajo a la máquina menos cargada
+    - montículo con la carga de las máquinas
+  lesson: asignar-trabajos#el-algoritmo-de-graham
+  answer: |
+    Toma los trabajos en el orden en que llegan, y le da cada uno a la máquina que tiene menos carga en ese momento. Un montículo entrega esa máquina en O(log m).
+
+    No siempre es óptimo, pero nunca se pasa del doble.
+- question: ¿Para qué sirve una cota inferior del óptimo?
+  also:
+    - cómo sé qué tan lejos estoy del óptimo
+    - el trabajo más largo y el promedio por máquina
+  lesson: asignar-trabajos#el-algoritmo-de-graham
+  answer: |
+    Es un valor del que ninguna solución puede bajar. Sirve para juzgar una solución cuando no conoces la mejor: si tu makespan es 14 y la cota es 13, a lo más te sobra 1.
+
+    En las máquinas es el mayor entre el trabajo más largo y el promedio por máquina.
+- question: ¿Qué es una garantía de aproximación?
+  also:
+    - algoritmo de aproximación
+    - qué tan mal puede salir una heurística
+  lesson: asignar-trabajos#que-tan-mal-puede-salir
+  answer: |
+    Es una demostración de que la heurística nunca se aleja del óptimo más que cierto factor. Graham nunca pasa de 2 - 1/m veces el óptimo: con dos máquinas, a lo más un 50 % sobre él.
+
+    No dice que siempre llegue a ese extremo. Es el peor caso posible.
+- question: ¿Qué es LPT?
+  also:
+    - longest processing time
+    - asignar primero los trabajos más largos
+  lesson: asignar-trabajos#lpt-los-largos-primero
+  answer: |
+    Es Graham con los trabajos ordenados de mayor a menor duración. Así los cortos quedan para el final, cuando todavía sirven para emparejar las cargas.
+
+    Nunca pasa de 4/3 del óptimo, y ordenar cuesta O(n log n).
+- question: ¿Cómo funciona el vecino más cercano?
+  also:
+    - ir siempre a la ciudad más cercana
+    - heurística para el vendedor viajero
+  lesson: heuristicas-para-el-viajero#vecino-mas-cercano
+  answer: |
+    Parte en una ciudad y va siempre a la más cercana que falta por visitar. Cuando no quedan, vuelve al inicio. Cuesta O(n²).
+
+    El resultado depende de dónde parte, así que se puede probar con cada ciudad como inicio y quedarse con el mejor.
+- question: ¿Qué es la distancia de Manhattan?
+  also:
+    - "|x₁ - x₂| + |y₁ - y₂|"
+    - distancia en una ciudad con calles en cuadrícula
+  lesson: heuristicas-para-el-viajero
+  answer: |
+    Es la distancia de moverse solo en horizontal y en vertical, como por las cuadras de una ciudad. Se suman las dos diferencias, sin signo: entre (1, 4) y (3, 1) es 2 + 3 = 5.
+
+    En Python: `abs(xa - xb) + abs(ya - yb)`.
+- question: ¿Cómo funcionan las heurísticas de inserción?
+  also:
+    - insertar una ciudad en el recorrido
+    - diferencia entre más cercana, más lejana y más barata
+  lesson: heuristicas-para-el-viajero#heuristicas-de-insercion
+  answer: |
+    Parten de un recorrido de dos o tres ciudades y agregan las demás una por una, siempre en el lugar donde el largo aumenta menos.
+
+    Lo que cambia es **cuál** se agrega: la más cercana al recorrido, la más lejana, o la que menos lo alarga.
+- question: ¿Cuánto aumenta el recorrido al insertar una ciudad?
+  also:
+    - d(a, c) + d(c, b) - d(a, b)
+    - fórmula del aumento al insertar
+  lesson: heuristicas-para-el-viajero#heuristicas-de-insercion
+  answer: |
+    Antes ibas directo de a hasta b. Al poner c entre las dos, vas de a hasta c y de c hasta b. Se agregan esos dos tramos y se quita el directo.
+
+    Por eso se resta d(a, b). El resto del recorrido no cambia, así que no hace falta sumarlo de nuevo.
+- question: ¿Cómo paso de la última ciudad a la primera?
+  also:
+    - (k + 1) % len(recorrido)
+    - cerrar el recorrido al sumar las distancias
+  lesson: heuristicas-para-el-viajero#vecino-mas-cercano
+  answer: |
+    Con el resto de la división: `(k + 1) % n` es k + 1, salvo en la última posición, donde vuelve a 0.
+
+    ```python
+    for k in range(n):
+        total += d(r[k], r[(k + 1) % n])
+    ```
+
+    Así el tramo de vuelta se suma igual que los demás.
+- question: ¿Cuál heurística es mejor?
+  also:
+    - comparar heurísticas
+    - qué heurística conviene para el vendedor viajero
+  lesson: heuristicas-para-el-viajero#comparar-heuristicas
+  answer: |
+    Ninguna gana siempre. Se prueban con los mismos datos, de varios tamaños y formas, y se comparan con el óptimo o con una cota.
+
+    Mira también el tiempo. El vecino más cercano cuesta O(n²), y la inserción más barata, O(n³) en su versión directa.
+- question: ¿Cómo funciona la heurística del arco más corto?
+  also:
+    - agregar los pares de ciudades más cercanas
+    - evitar que el recorrido se cierre antes de tiempo
+  lesson: heuristicas-para-el-viajero#el-arco-mas-corto
+  answer: |
+    Ordena todos los pares de ciudades por distancia y los revisa del más corto al más largo. Agrega un arco si ninguna de sus dos ciudades ya tiene dos, y si no cierra un ciclo antes de tiempo.
+
+    Un arco cierra un ciclo cuando sus dos ciudades son las puntas del mismo trozo de recorrido.

@@ -80,6 +80,10 @@ Cada vez que el arreglo crece, `realloc` puede tener que copiar todos los datos 
 
 Duplicando, las copias son 1, 2, 4, 8... y su suma siempre es menor que el doble de la cantidad final de datos: menos de dos millones de copias para un millón de datos. Repartido entre todos los `agregar`, cada uno cuesta en promedio unos pocos pasos. A esto se le llama **costo amortizado**: hay operaciones caras, pero son tan escasas que el promedio se mantiene bajo.
 
+```pip
+idea: Una operación cara no es un problema si ocurre pocas veces. Lo que importa es cuánto cuestan todas juntas.
+```
+
 ## Insertar y eliminar en medio
 
 Llegar a una casilla es directo, pero insertar en medio no: hay que correr un lugar hacia la derecha todos los datos que vienen después, empezando por el último para no pisar ninguno.
@@ -93,6 +97,17 @@ escribir:  [5] [7] [9] [4]
 ```
 
 Eliminar es lo inverso: los datos que vienen después se corren un lugar hacia la izquierda.
+
+```pip
+idea: Al insertar se parte por el último, y al eliminar, por el que sigue al que sale. Al revés, un dato pisa a otro antes de que lo copies.
+question: Un arreglo tiene 10 datos y eliminas el primero. ¿Cuántos se corren?
+options:
+  - "1"
+  - "9"
+  - "10"
+answer: 1
+explain: Todos los que venían después.
+```
 
 ## Arreglo dinámico o lista enlazada
 

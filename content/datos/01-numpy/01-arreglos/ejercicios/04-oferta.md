@@ -74,3 +74,12 @@ print("Original:", precios)
 
 <!-- explicacion -->
 Sin `.copy()`, `oferta = precios` solo le pone otro nombre al mismo arreglo, y el descuento aparecería también en los originales. Lo mismo pasaría si restaras sobre un corte de `precios`, porque un corte es una vista.
+
+<!-- pasos -->
+1. Haz una copia independiente de los precios.
+2. Elige en la copia el tramo entre las dos posiciones.
+3. Réstale 500 a ese tramo.
+4. Muestra la copia y después el original.
+
+<!-- ojo -->
+Las dos posiciones reciben el descuento, y un corte no incluye el final.

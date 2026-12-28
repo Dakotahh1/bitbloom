@@ -1,0 +1,298 @@
+- question: ¿Cómo convierto un texto en número?
+  also:
+    - "incompatible types: String cannot be converted to int"
+    - pasar de String a int
+    - para qué sirve Integer.parseInt
+    - pasar un String a double
+  lesson: leer-datos#de-texto-a-numero
+  answer: |
+    Con `Integer.parseInt` si es un entero, y con `Double.parseDouble` si tiene decimales:
+
+    ```java
+    int edad = Integer.parseInt("23");
+    double nota = Double.parseDouble("5.8");
+    ```
+
+    Si el texto no es un número, el programa se detiene con `NumberFormatException`.
+- question: ¿Por qué todo va dentro de una clase?
+  also:
+    - qué es public class Main
+    - para qué sirve la clase Main
+    - puedo escribir código fuera de la clase
+  lesson: hola-java#las-piezas-del-programa
+  answer: |
+    En Java todo el código vive dentro de una clase. Al comienzo basta una sola, `Main`, y el archivo se llama igual: `Main.java`.
+
+    Si una instrucción queda fuera, el programa no compila. Suele pasar cuando sobra una llave `}` antes de tiempo.
+- question: ¿Qué significa public static void main?
+  also:
+    - qué es String[] args
+    - qué es el método main
+    - por qué se escribe public static void
+    - dónde parte el programa
+  lesson: hola-java#las-piezas-del-programa
+  answer: |
+    Es el método donde parte tu programa. Java busca exactamente ese nombre y esas palabras, así que por ahora se escribe siempre igual:
+
+    ```java
+    public static void main(String[] args) {
+    ```
+
+    Cada palabra tiene su razón y la vas a ver más adelante, con los métodos y las clases.
+- question: ¿Qué diferencia hay entre print y println?
+  also:
+    - cómo salto de línea en java
+    - qué hace System.out.println
+    - mostrar todo en la misma línea
+  lesson: hola-java#print-y-println
+  answer: |
+    `println` muestra y después salta de línea. `print` muestra y se queda ahí, así que lo siguiente sale al lado.
+
+    Un `System.out.println()` sin nada adentro solo salta de línea.
+- question: ¿Qué es la máquina virtual de Java?
+  also:
+    - qué es la JVM
+    - qué es el bytecode
+    - qué hace javac
+    - diferencia entre compilar y ejecutar
+  lesson: hola-java#como-se-ejecuta-un-programa-en-java
+  answer: |
+    Es el programa que ejecuta lo que escribiste. En Java hay dos pasos:
+
+    1. `javac` revisa tu código y lo convierte en **bytecode**, un archivo `.class`.
+    2. La máquina virtual (JVM) ejecuta ese archivo.
+
+    Un error al compilar aparece en el primer paso, antes de que corra algo. Un error al ejecutar aparece en el segundo, con el programa andando.
+- question: ¿Qué significa "Java no encuentra" un nombre?
+  also:
+    - cannot find symbol
+    - java no conoce la clase
+    - no reconoce mi variable
+    - por qué me dice que no encuentra la clase
+  lesson: hola-java#comentarios
+  answer: |
+    En inglés es `cannot find symbol`: usaste un nombre que Java no conoce. Revisa, en este orden:
+
+    1. Las mayúsculas: es `System` y `String`, no `system` ni `string`.
+    2. Que la variable esté declarada antes de usarla y escrita igual.
+    3. Que esté el `import`, si es una clase como `Scanner` o `BufferedReader`.
+- question: ¿Qué significa que falta un punto y coma?
+  also:
+    - "; expected"
+    - error en la línea pero la línea está bien
+    - expected en java
+  lesson: hola-java#las-piezas-del-programa
+  answer: |
+    Cada instrucción termina en `;`. Si falta, Java avisa donde lo esperaba, que suele ser el final de esa línea o de la anterior.
+
+    Si el error apunta a una línea que se ve bien, mira la de arriba.
+- question: ¿Qué tipos de datos hay en Java?
+  also:
+    - tipos primitivos
+    - cuándo uso double
+    - qué es un boolean
+    - diferencia entre char y String
+  lesson: variables-y-tipos#los-tipos-que-mas-vas-a-usar
+  answer: |
+    Los de todos los días:
+
+    - `int`, para enteros; `long`, para los muy grandes.
+    - `double`, para números con decimales.
+    - `boolean`, para `true` o `false`.
+    - `char`, para un solo carácter: `'a'`.
+    - `String`, para un texto: `"hola"`.
+
+    `String` va con mayúscula porque es una clase. Los otros son tipos primitivos.
+- question: ¿Cuándo necesito un long?
+  also:
+    - diferencia entre int y long
+    - el número me sale negativo
+    - la multiplicación da un resultado raro
+    - overflow
+  lesson: variables-y-tipos#los-tipos-que-mas-vas-a-usar
+  answer: |
+    Un `int` llega hasta unos 2.100 millones. Si la cuenta se pasa, no hay error: el resultado sale mal, muchas veces negativo.
+
+    Tiene que ser `long` desde que empieza la cuenta, no solo al guardarla:
+
+    ```java
+    long total = (long) dias * 24 * 60 * 60;
+    ```
+- question: ¿Por qué la división me da sin decimales?
+  also:
+    - "7 / 2 da 3"
+    - división entera
+    - el promedio sale mal
+    - cómo divido con decimales
+  lesson: variables-y-tipos#operadores
+  answer: |
+    Porque los dos números son enteros, y entre enteros `/` bota los decimales. Haz que uno sea `double`:
+
+    ```java
+    double promedio = (double) suma / cantidad;
+    ```
+
+    Guardar el resultado en un `double` no basta: para entonces la división ya se hizo.
+- question: ¿Qué hace (int) o (double) delante de un valor?
+  also:
+    - qué es un cast
+    - casteo
+    - convertir un double en int
+    - cómo quito los decimales
+  lesson: variables-y-tipos#operadores
+  answer: |
+    Convierte ese valor a otro tipo. `(double) 7` da `7.0`, e `(int) 3.99` da `3`: corta los decimales, no redondea.
+
+    Para redondear está `Math.round`.
+- question: ¿Qué significa "se perdería información"?
+  also:
+    - possible lossy conversion from double to int
+    - no me deja guardar un double en un int
+    - incompatible types possible lossy conversion
+  lesson: variables-y-tipos#operadores
+  answer: |
+    Quieres guardar un `double` en un `int`, y ahí no caben los decimales. Java no lo hace sin que se lo pidas.
+
+    Si necesitas los decimales, declara la variable como `double`. Si de verdad quieres cortarlos, escribe la conversión: `int x = (int) 3.5;`.
+- question: ¿Por qué al sumar con + los números se pegan?
+  also:
+    - me sale 53 en vez de 8
+    - unir texto con números
+    - concatenar
+    - la suma sale pegada al texto
+  lesson: variables-y-tipos#textos-que-se-unen-con
+  answer: |
+    Después de un texto, `+` une en vez de sumar. Java va de izquierda a derecha: `"Suma: " + 5 + 3` pega primero el 5 y después el 3.
+
+    Con paréntesis se suma primero: `"Suma: " + (5 + 3)`.
+- question: ¿Cómo saco un pedazo de un texto?
+  also:
+    - qué hace substring
+    - primera letra de una palabra
+    - las últimas letras
+    - qué hace charAt
+    - cortar un string
+  lesson: variables-y-tipos#algunos-metodos-de-string
+  answer: |
+    Con `substring(desde, hasta)`. Las posiciones parten en 0 y la de `hasta` no se incluye:
+
+    ```java
+    "Programa".substring(0, 3) // Pro
+    ```
+
+    Con un solo número llega hasta el final. Para una sola letra, `charAt(0)` entrega un `char`.
+- question: ¿Cómo paso un texto a mayúsculas?
+  also:
+    - toUpperCase
+    - pasar a minúsculas
+    - mi texto no cambia aunque uso toUpperCase
+  lesson: variables-y-tipos#algunos-metodos-de-string
+  answer: |
+    Con `toUpperCase()`, y con `toLowerCase()` a minúsculas. No cambian el texto original: entregan uno nuevo, que hay que guardar.
+
+    ```java
+    nombre = nombre.toUpperCase();
+    ```
+- question: ¿Cómo leo datos del teclado en Java?
+  also:
+    - leer un número
+    - leer un texto
+    - qué es BufferedReader
+    - pedir un dato al usuario
+  lesson: leer-datos
+  answer: |
+    Con un lector, que se crea una sola vez al comienzo de `main`:
+
+    ```java
+    BufferedReader lector = new BufferedReader(new InputStreamReader(System.in));
+    String nombre = lector.readLine();
+    int edad = Integer.parseInt(lector.readLine());
+    ```
+
+    Hace falta `import java.io.*;` arriba y `throws IOException` en `main`.
+- question: ¿Uso BufferedReader o Scanner?
+  also:
+    - diferencia entre BufferedReader y Scanner
+    - para qué sirve Scanner
+    - leer varios números en la misma línea
+  lesson: leer-datos#la-otra-forma-scanner
+  answer: |
+    Los dos sirven. `BufferedReader` lee **líneas completas** y las entrega como texto: calza bien cuando viene un dato por línea.
+
+    `Scanner` lee **dato por dato** y ya convertido, con `nextInt` o `nextDouble`: es más cómodo si vienen varios en la misma línea. La plantilla de cada ejercicio ya trae el que conviene.
+- question: ¿Para qué sirve throws IOException?
+  also:
+    - unreported exception IOException must be caught or declared
+    - la excepción tiene que atraparse o declararse
+    - por qué el main lleva throws
+  lesson: leer-datos
+  answer: |
+    Leer podría fallar, y Java obliga a avisarlo en el método que lee. Se escribe después de los parámetros:
+
+    ```java
+    public static void main(String[] args) throws IOException {
+    ```
+
+    Si falta, el programa no compila. Cómo hacerse cargo de un error así llega en el módulo de excepciones.
+- question: ¿Qué significa NumberFormatException?
+  also:
+    - number format exception
+    - For input string
+    - parseInt falla
+    - error al convertir un texto en número
+  lesson: leer-datos#de-texto-a-numero
+  answer: |
+    Le pediste a `parseInt` o a `parseDouble` que convirtiera algo que no es un número. El mensaje te muestra qué texto recibió.
+
+    Los motivos más comunes: una línea vacía, un espacio antes o después del número, o un número con decimales para `parseInt`.
+- question: ¿Por qué nextLine me lee un texto vacío?
+  also:
+    - se salta la lectura del nombre
+    - nextInt y después nextLine
+    - no me deja escribir el texto
+  lesson: leer-datos#la-trampa-de-nextline
+  answer: |
+    `nextInt` lee el número, pero deja el Enter que venía después. El `nextLine` siguiente lee ese resto, que está vacío.
+
+    Agrega un `sc.nextLine();` entre los dos para gastar ese Enter. Con `BufferedReader` esto no pasa.
+- question: ¿Cómo muestro un número con dos decimales?
+  also:
+    - cómo funciona printf en java
+    - qué hace String.format
+    - rellenar con ceros a la izquierda
+    - redondear al mostrar
+  lesson: leer-datos#mostrar-con-formato-printf
+  answer: |
+    Con `printf`, que usa los formatos de C. El salto de línea se escribe `%n`:
+
+    ```java
+    System.out.printf("Total: %.2f%n", total);
+    ```
+
+    `%02d` completa con ceros a la izquierda. `String.format` usa los mismos formatos, pero entrega el texto en vez de mostrarlo.
+- question: ¿Para qué sirve import?
+  also:
+    - qué es java.io
+    - qué es java.util
+    - cuándo tengo que importar
+  lesson: leer-datos
+  answer: |
+    Le dice a Java dónde está una clase que no viene a mano. `BufferedReader` está en `java.io` y `Scanner` en `java.util`:
+
+    ```java
+    import java.io.*;
+    import java.util.Scanner;
+    ```
+
+    Van al comienzo del archivo, antes de la clase. `String`, `System` y `Math` no lo necesitan.
+- question: ¿Cómo saco una raíz o una potencia?
+  also:
+    - Math.sqrt
+    - Math.pow
+    - redondear un número
+    - valor absoluto
+  lesson: variables-y-tipos#la-clase-math
+  answer: |
+    Con la clase `Math`, que no hay que importar: `Math.sqrt(16)` da `4.0` y `Math.pow(2, 10)` da `1024.0`. Las dos entregan un `double`.
+
+    También están `Math.abs`, `Math.max`, `Math.min` y `Math.round`, que redondea al entero más cercano.

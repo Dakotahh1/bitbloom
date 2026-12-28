@@ -137,3 +137,12 @@ int main(void) {
 
 <!-- explicacion -->
 La función `vaAntes` concentra el criterio de orden: primero los puntos y, solo si empatan, la diferencia de goles. Así el algoritmo de burbuja queda igual que siempre, cambiando únicamente la comparación. El formato `%+d` muestra el signo también en los números positivos, como en las tablas deportivas.
+
+<!-- pasos -->
+1. Al leer cada equipo, calcula sus puntos y su diferencia, y guarda solo eso y el nombre.
+2. Escribe una función que diga si un equipo va antes que otro: primero por puntos y, si empatan, por diferencia.
+3. Ordena el arreglo con esa función, intercambiando los equipos completos.
+4. Muestra la tabla con el número de cada lugar y la diferencia con su signo.
+
+<!-- ojo -->
+La diferencia se muestra siempre con su signo, también cuando no es negativa.

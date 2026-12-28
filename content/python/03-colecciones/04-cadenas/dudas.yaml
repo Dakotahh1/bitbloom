@@ -1,0 +1,110 @@
+- question: ¿Qué es una cadena?
+  also:
+    - qué es un string
+    - texto como secuencia de caracteres
+    - sacar una letra de una palabra
+  lesson: cadenas
+  answer: |
+    Un texto: una secuencia de caracteres. Funciona como una lista de letras que no se puede modificar, así que sirven los índices, los cortes, `len`, `in` y el `for`:
+
+    ```python
+    ciudad = "Arica"
+    print(ciudad[0], len(ciudad))
+    ```
+- question: ¿Por qué no puedo cambiar una letra de un texto?
+  also:
+    - "'str' object does not support item assignment"
+    - modificar una cadena
+    - reemplazar una letra por su posición
+  lesson: cadenas#las-cadenas-son-inmutables
+  answer: |
+    Porque los textos no se pueden modificar. Arma uno nuevo con los pedazos que sirven: `palabra = "P" + palabra[1:]`. Para cambiar todas las apariciones de una letra, usa `replace`.
+- question: ¿Por qué upper no cambia mi texto?
+  also:
+    - usé replace y quedó igual
+    - el método no hace nada
+    - guardar el resultado de un método
+  lesson: cadenas#las-cadenas-son-inmutables
+  answer: |
+    Los métodos de un texto entregan uno nuevo y dejan el original igual. Guarda el resultado: `nombre = nombre.upper()`.
+- question: ¿Cómo doy vuelta un texto?
+  also:
+    - palabra al revés
+    - invertir una cadena
+    - saber si es palíndromo
+  lesson: cadenas
+  answer: |
+    Con un corte de paso -1: `palabra[::-1]`. Para saber si se lee igual en los dos sentidos, compáralo con el original.
+- question: ¿Cómo armo un texto de a poco?
+  also:
+    - construir un texto en un ciclo
+    - juntar letras
+    - partir con un texto vacío
+  lesson: cadenas#armar-un-texto-de-a-poco
+  answer: |
+    Parte con un texto vacío y pégale lo que quieras conservar:
+
+    ```python
+    limpio = ""
+    for c in texto:
+        if c != " ":
+            limpio += c
+    ```
+- question: ¿Qué son ord y chr?
+  also:
+    - código de un carácter
+    - avanzar una letra en el alfabeto
+    - pasar de letra a número
+  lesson: cadenas#codigos-de-caracteres
+  answer: |
+    `ord` da el número que identifica a un carácter, y `chr` hace lo contrario. Las letras tienen códigos seguidos, así que `chr(ord("a") + 2)` es la `c`.
+- question: ¿Cómo separo un texto en palabras?
+  also:
+    - qué hace split
+    - cortar un texto por comas
+    - separar una fecha por las barras
+    - separar las palabras de una frase
+  lesson: metodos-de-cadenas#separar-y-unir
+  answer: |
+    Con `split`, que entrega una lista. Sin nada entre los paréntesis corta por los espacios, aunque haya varios seguidos. Con un separador corta justo ahí: `"15/03/2026".split("/")`.
+- question: ¿Cómo uno una lista de palabras en un texto?
+  also:
+    - qué hace join
+    - juntar una lista en una línea
+    - mostrar una lista separada por comas
+  lesson: metodos-de-cadenas#separar-y-unir
+  answer: |
+    Con `join`, que se llama desde el separador: `", ".join(palabras)`. Todos los elementos tienen que ser textos. Si son números, conviértelos antes con `str`.
+- question: ¿Cómo quito los espacios de un texto?
+  also:
+    - qué hace strip
+    - hay espacios de más
+    - qué hace replace
+  lesson: metodos-de-cadenas#limpiar-y-reemplazar
+  answer: |
+    `strip()` quita los del comienzo y los del final. Para quitarlos todos, `replace(" ", "")` cambia cada espacio por nada.
+- question: ¿Cómo comparo sin que importen las mayúsculas?
+  also:
+    - pasar a minúsculas
+    - qué hacen upper y lower
+    - Hola y hola son distintos
+    - saber si una letra es mayúscula
+  lesson: metodos-de-cadenas#mayusculas-y-minusculas
+  answer: |
+    Pasa los dos textos a minúsculas antes de comparar: `if respuesta.lower() == "si":`. Para preguntar si una letra es mayúscula, `letra.isupper()`.
+- question: ¿Cómo busco una palabra dentro de un texto?
+  also:
+    - qué hace find
+    - posición de una letra
+    - saber si un texto contiene otro
+  lesson: metodos-de-cadenas#buscar-y-contar
+  answer: |
+    Para saber si está, `"sol" in frase`. Para saber dónde, `frase.find("sol")`, que da la posición de la primera aparición, o -1 si no está.
+- question: ¿Cómo sé si un texto es un número?
+  also:
+    - qué hace isdigit
+    - evitar el error de int
+    - revisar que solo tenga dígitos
+  lesson: metodos-de-cadenas#preguntar-por-el-contenido
+  answer: |
+    Con `texto.isdigit()`, que es `True` si todos sus caracteres son dígitos. Un signo menos o un punto decimal no lo son, así que `"-5"` y `"3.5"` dan `False`.

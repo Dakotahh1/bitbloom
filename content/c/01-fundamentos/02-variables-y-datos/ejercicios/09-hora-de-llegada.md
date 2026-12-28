@@ -96,3 +96,12 @@ int main(void) {
 
 <!-- explicacion -->
 Trabajar todo en minutos evita tener que sumar horas y minutos por separado. `total / 1440` cuenta los días completos que pasaron, y `total % 1440` deja los minutos dentro del día de llegada, que vuelven a separarse en horas y minutos con `/ 60` y `% 60`. Así el cambio de día sale solo, sin ningún `if`.
+
+<!-- pasos -->
+1. Convierte la hora de salida a minutos contados desde la medianoche y súmale la duración del viaje.
+2. Un día tiene 1440 minutos: los días completos que caben en ese total dicen cuántos días después llega.
+3. Con los minutos que sobran, vuelve a separar horas y minutos.
+4. Muestra la hora y los minutos siempre con dos cifras.
+
+<!-- ojo -->
+Si llega el mismo día, los días después también se muestran.

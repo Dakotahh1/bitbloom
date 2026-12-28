@@ -3,12 +3,15 @@
 //   node scripts/content/validate.mjs            check everything
 //   node scripts/content/validate.mjs --fill     write missing expected outputs (tests without `out`)
 //   node scripts/content/validate.mjs --only=c   one language (or --only=python, --only=<topic>)
+//   node scripts/content/validate.mjs --only=ayudas   what Pip helps with, without running code
+//   node scripts/content/validate.mjs --jobs=4   the same checks, split among 4 processes
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as yaml from 'js-yaml';
+import { doubtProblems, exerciseProblems, momentProblems } from './help.mjs';
 import { codeLang, loadCourse, LANGS, runnerOf, splitFrontmatter } from './lib.mjs';
 import { compareOutput, normalize, sameOutput } from '../../src/lib/runtimes/judge-core.js';
 import { breaches, describeBreaches, RULES, topicOrder } from '../../src/lib/content/restrictions.js';
@@ -19,18 +22,84 @@ import { runPyodide } from './run-pyodide.mjs';
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const argv = process.argv.slice(2);
 const FILL = argv.includes('--fill');
-const only = argv.find((a) => a.startsWith('--only='))?.slice(7);
+const option = (name) => argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
+const only = option('only');
+
+const jobs = Math.max(1, Math.trunc(Number(option('jobs') ?? 1)) || 1);
+if (jobs > 1) process.exit(await runShards(jobs));
+
+// With --shard=k/n this process takes one of every n exercises, snippets and game items.
+const [shard, shards] = (option('shard') ?? '1/1').split('/').map(Number);
+let unit = 0;
+const mine = () => unit++ % shards === shard - 1;
+/** Checks of a whole list, which only one process has to do. */
+const first = shard === 1;
+
+/** Parts of the content that --only can name instead of a world or a topic. */
+const SECTIONS = ['lecciones', 'juegos', 'tour', 'ayudas'];
+
+/** With --only=<topic> or --only=desafio-<id>, just the worlds that have it. */
+const WORLDS = LANGS.filter((lang) => {
+  if (!only || LANGS.includes(only) || SECTIONS.includes(only)) return true;
+  const base = join(root, 'content', lang);
+  const names = (dir) => readdirSync(join(base, dir), { withFileTypes: true }).filter((d) => d.isDirectory());
+  return names('.').some((mod) =>
+    names(mod.name).some((d) => (mod.name === 'desafios' ? 'desafio-' : '') + d.name.replace(/^\d+-/, '') === only),
+  );
+});
+const courses = new Map();
+/** Rendering a course takes a while, and every section below needs it. */
+const course = (lang) => {
+  if (!courses.has(lang)) courses.set(lang, loadCourse(root, lang));
+  return courses.get(lang);
+};
+
+/** Runs the same command in n processes, each with its share, and adds up what they found. */
+async function runShards(n) {
+  const start = Date.now();
+  const args = argv.filter((a) => !a.startsWith('--jobs='));
+  const total = [0, 0, 0, 0];
+  const SUMMARY = /^\[content\] (\d+) tests revisados en [\d.]+s, (\d+) fallas, (\d+) avisos(?:, (\d+) salidas escritas)?$/;
+  const codes = await Promise.all(
+    Array.from({ length: n }, (_, k) => {
+      const child = spawn(process.execPath, [fileURLToPath(import.meta.url), ...args, `--shard=${k + 1}/${n}`], {
+        stdio: ['ignore', 'pipe', 'inherit'],
+      });
+      let out = '';
+      child.stdout.setEncoding('utf8').on('data', (s) => (out += s));
+      return new Promise((resolve) => {
+        child.on('close', (code) => {
+          for (const line of out.split('\n').filter(Boolean)) {
+            const m = line.match(SUMMARY);
+            if (m) m.slice(1).forEach((v, i) => (total[i] += Number(v ?? 0)));
+            else console.log(line);
+          }
+          resolve(code ?? 1);
+        });
+      });
+    }),
+  );
+  const secs = ((Date.now() - start) / 1000).toFixed(1);
+  const [checkedAll, failuresAll, warningsAll, filledAll] = total;
+  console.log(
+    `[content] ${checkedAll} tests revisados en ${secs}s con ${n} procesos, ${failuresAll} fallas, ${warningsAll} avisos${FILL ? `, ${filledAll} salidas escritas` : ''}`,
+  );
+  return codes.some(Boolean) ? 1 : 0;
+}
 
 function runPython(code, input, files) {
   const dir = mkdtempSync(join(tmpdir(), 'bitbloom-py-'));
   try {
     for (const [name, text] of Object.entries(files ?? {})) writeFileSync(join(dir, name), text);
+    const start = performance.now();
     const r = spawnSync('python', ['-I', '-X', 'utf8', '-c', code], {
       input,
       cwd: dir,
       encoding: 'utf8',
       timeout: 10000,
     });
+    // CPython here runs about three times faster than Pyodide in a browser.
+    const ms = (performance.now() - start) * 3;
     const outFiles = {};
     for (const name of readdirSync(dir)) outFiles[name] = readFileSync(join(dir, name), 'utf8');
     return {
@@ -39,6 +108,7 @@ function runPython(code, input, files) {
       failed: r.status !== 0 || !!r.error,
       error: r.error?.code === 'ETIMEDOUT' ? 'timeout' : r.stderr,
       files: outFiles,
+      ms,
     };
   } finally {
     rmSync(dir, { recursive: true, force: true });
@@ -55,6 +125,31 @@ async function runOne(lang, code, test) {
   }
   if (runnerOf(lang) === 'pyodide') return runPyodide(code, test.input, test.files);
   return runPython(code, test.input, test.files);
+}
+
+/** A fixed program and the milliseconds it takes on the computer where the time limits were chosen. */
+const PACE_MS = 100;
+const PACE = `import time
+start = time.perf_counter()
+x, xs, seen = 12345, [], {}
+for i in range(150000):
+    x = (x * 1103515245 + 12345) & 0x7FFFFFFF
+    xs.append(x)
+    seen[x % 5003] = seen.get(x % 5003, 0) + 1
+xs.sort()
+print((time.perf_counter() - start) * 1000)`;
+
+/**
+ * The time of a program that takes more than `most`, or 0 if it does not. This computer may be
+ * slower than that one, or busy with the other processes, so what goes over is run again next to
+ * the fixed program, and its best time counts.
+ */
+async function timeOver(ms, most, run) {
+  for (let i = 0; i < 3 && ms > most; i++) {
+    const pace = Math.max(1, Number(runPython(PACE, '').stdout) / PACE_MS);
+    ms = Math.min(ms, (await run()).ms / pace);
+  }
+  return ms > most ? Math.round(ms) : 0;
 }
 
 function fillFile(file, outputs, fileOutputs) {
@@ -86,19 +181,21 @@ if (checksJava && !jdk) {
     console.error('  FALLA  java: no hay un JDK para comparar (instala uno o define JAVA_HOME)');
     process.exit(1);
   }
-  console.warn('  aviso  java: no hay un JDK, así que Java se revisa solo con el motor del navegador');
+  if (first) console.warn('  aviso  java: no hay un JDK, así que Java se revisa solo con el motor del navegador');
 }
 
-for (const lang of LANGS) {
+for (const lang of WORLDS) {
   if (only && LANGS.includes(only) && only !== lang) continue;
-  const { allExercises, index } = loadCourse(root, lang);
+  const { allExercises, index } = course(lang);
   const order = topicOrder(index.modules);
   const ruleIds = new Set((RULES[lang] ?? []).map((r) => r.id));
   for (const ex of allExercises) {
     if (only && !LANGS.includes(only) && ex.topicId !== only) continue;
+    if (!mine()) continue;
     const where = `${lang}/${ex.id}`;
     // The reference solution only uses what the course has taught by then (see restrictions.js).
     for (const id of ex.allow ?? []) if (!ruleIds.has(id)) fail(where, `allow nombra una regla que no existe: ${id}`);
+    for (const id of ex.forbid ?? []) if (!ruleIds.has(id)) fail(where, `forbid nombra una regla que no existe: ${id}`);
     const broken = breaches(lang, ex.solution, ex, order);
     if (broken.length) fail(where, `la solución usa materia que todavía no se ve. ${describeBreaches(broken)}`);
 
@@ -126,9 +223,10 @@ for (const lang of LANGS) {
         failures++;
         console.error(`  FALLA  ${where} test ${test.name}: la solución muestra ${r.charts} gráficos y el test pide ${test.figures ?? 0}`);
       }
-      if (r.ms !== undefined && r.ms > ex.timeoutMs / 2) {
+      const over = await timeOver(r.ms ?? 0, ex.timeoutMs / 2, () => runOne(lang, ex.solution, test));
+      if (over) {
         failures++;
-        console.error(`  FALLA  ${where} test ${test.name}: la solución tarda ${Math.round(r.ms)} ms; el límite es ${ex.timeoutMs} ms`);
+        console.error(`  FALLA  ${where} test ${test.name}: la solución tarda ${over} ms; el límite es ${ex.timeoutMs} ms`);
       }
       // Expected files listed without content (`name: null`) are written by --fill, like `out`.
       for (const [name, want] of Object.entries(test.expectedFiles ?? {})) {
@@ -271,24 +369,26 @@ async function checkPairs(lang, pairs, where, ctx) {
   }
 }
 
-// Lessons of the C, Pyodide and Java worlds: every runnable snippet runs without errors (unless
-// marked `error`), and an `output` block right after one shows exactly what it prints.
+// Lessons: every runnable snippet runs without errors (unless marked `error`), and an `output`
+// block right after one shows exactly what it prints.
 const lessonRunners = {
   c: (code, files) => runOne('c', code, { input: '', files }),
   pyodide: (code, files) => runPyodide(code, '', files),
+  python: (code, files) => runPython(code, '', files),
   java: (code, files) => runJavaChecked(code, '', files),
 };
 // A snippet that reads from the keyboard waits for the student in the app.
 const READS_INPUT = {
   c: /\b(?:scanf|getchar|fgets|getline)\s*\(/,
   java: /System\s*\.\s*in\b/,
+  python: /\binput\s*\(|\bsys\.stdin\b/,
 };
 // --only=<tema> checks that topic's lessons too.
-const onlyTopic = only && !LANGS.includes(only) && !['lecciones', 'juegos', 'tour'].includes(only) ? only : null;
-for (const lang of LANGS) {
+const onlyTopic = only && !LANGS.includes(only) && !SECTIONS.includes(only) ? only : null;
+for (const lang of WORLDS) {
   const runSnippet = lessonRunners[runnerOf(lang)];
   if (!runSnippet || (only && only !== lang && only !== 'lecciones' && !onlyTopic)) continue;
-  for (const { id, file } of loadCourse(root, lang).lessonFiles) {
+  for (const { id, file } of course(lang).lessonFiles) {
     if (onlyTopic && !id.startsWith(`${onlyTopic}/`)) continue;
     const { body } = splitFrontmatter(readFileSync(file, 'utf8').replace(/\r\n/g, '\n'), file);
     const blocks = [...body.matchAll(/```(\S+)([^\n]*)\n([\s\S]*?)```(?:\n\s*```output\n([\s\S]*?)```)?/g)];
@@ -300,7 +400,7 @@ for (const lang of LANGS) {
     }
     for (const [n, [, language, rest, code, shown]] of blocks.entries()) {
       const flags = rest.trim().split(/\s+/);
-      if (!flags.includes('run')) continue;
+      if (!flags.includes('run') || !mine()) continue;
       const where = `${lang}/${id} (bloque ${n + 1}, ${language})`;
       checked++;
       // An example that reads from the keyboard only has to compile, unless an output block
@@ -309,6 +409,9 @@ for (const lang of LANGS) {
         if (runnerOf(lang) === 'java') {
           const c = await compileJavaChecked(code);
           if (!c.ok) fail(where, `el ejemplo no compila\n${cut(c.error)}`);
+        } else if (runnerOf(lang) === 'python') {
+          const c = runPython(`compile(${JSON.stringify(code)}, 'main.py', 'exec')`, '', {});
+          if (c.failed) fail(where, `el ejemplo no compila\n${cut(c.error)}`);
         } else {
           const c = await compileC(code);
           if (!c.ok) fail(where, `el ejemplo no compila\n${cut(c.diagnostics)}`);
@@ -319,21 +422,64 @@ for (const lang of LANGS) {
       if (flags.includes('error')) {
         if (!r.failed) fail(where, 'debía terminar con error y terminó bien');
       } else if (r.failed) fail(where, `el ejemplo terminó con error\n${cut(r.error)}`);
-      else if (r.ms > 4000) fail(where, `el ejemplo tarda ${Math.round(r.ms)} ms`);
+      else {
+        const over = await timeOver(r.ms ?? 0, 4000, () => runSnippet(code, files));
+        if (over) fail(where, `el ejemplo tarda ${over} ms`);
+      }
       if (shown !== undefined && !r.failed && normalize(r.stdout) !== normalize(shown))
         fail(where, `la salida mostrada no coincide\n    mostrada: ${JSON.stringify(shown)}\n    salida:   ${JSON.stringify(r.stdout)}`);
     }
   }
 }
 
+// Pip's help: every exercise has its plan and a case or a question, every topic its doubts, and
+// every lesson the idea Pip stops at. It only reads text, so one process does it all.
+for (const lang of first ? WORLDS : []) {
+  if (only && only !== lang && only !== 'ayudas' && !onlyTopic) continue;
+  const { allExercises, bundles, doubts, index } = course(lang);
+  const here = (topicId) => !onlyTopic || topicId === onlyTopic;
+
+  for (const ex of allExercises) {
+    if (!here(ex.topicId)) continue;
+    const where = `${lang}/${ex.id}`;
+    if (ex.topicId.startsWith('desafio-')) {
+      if (ex.help) fail(where, 'un desafío no lleva ayudas');
+    } else {
+      checked++;
+      for (const p of exerciseProblems(ex)) fail(where, p);
+    }
+  }
+
+  const lessons = Object.values(bundles).flatMap((b) => b.lessons);
+  for (const l of lessons) {
+    if (!here(l.topicId)) continue;
+    const moments = [...l.html.matchAll(/data-moment="([^"]*)"/g)].map((m) => JSON.parse(unescapeHtml(m[1])));
+    checked++;
+    for (const p of momentProblems(moments, l.html)) fail(`${lang}/${l.id}`, p);
+  }
+
+  const lessonHtml = new Map(lessons.map((l) => [l.id, l.html]));
+  checked += doubts.length;
+  for (const p of doubtProblems(doubts, { lessonHtml })) fail(`${lang}/dudas`, p);
+  for (const t of index.modules.flatMap((m) => m.topics)) {
+    const n = doubts.filter((d) => d.topicId === t.id).length;
+    if (n < 6) fail(`${lang}/${t.id}`, `tiene ${n} dudas; se esperan al menos 6`);
+  }
+}
+
+function unescapeHtml(s) {
+  return s.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+}
+
 /** Fewest items a level needs so a full round never runs short. */
 const GAME_MIN = { outputRush: 10, bugHunt: 8, parsons: 5, typing: 3, trace: 8, fill: 10, pairs: 18 };
 
-for (const lang of LANGS) {
+for (const lang of WORLDS) {
   if (only && only !== lang && only !== 'juegos') continue;
-  const { games } = loadCourse(root, lang);
+  const { games } = course(lang);
 
   for (const g of games.outputRush) {
+    if (!mine()) continue;
     const where = `${lang}/juegos/${g.id}`;
     checked++;
     if (!Array.isArray(g.options) || g.options.length < 2 || !(g.answer >= 0 && g.answer < g.options.length)) {
@@ -348,6 +494,7 @@ for (const lang of LANGS) {
   }
 
   for (const g of games.bugHunt) {
+    if (!mine()) continue;
     const where = `${lang}/juegos/${g.id}`;
     checked++;
     const lines = g.code.split('\n');
@@ -372,6 +519,7 @@ for (const lang of LANGS) {
   }
 
   for (const g of games.parsons) {
+    if (!mine()) continue;
     const where = `${lang}/juegos/${g.id}`;
     checked++;
     const n = g.code.split('\n').length;
@@ -381,6 +529,7 @@ for (const lang of LANGS) {
   }
 
   for (const g of games.typing) {
+    if (!mine()) continue;
     const where = `${lang}/juegos/${g.id}`;
     checked++;
     if (/\t/.test(g.code)) fail(where, 'usa tabulaciones; usa espacios');
@@ -400,6 +549,7 @@ for (const lang of LANGS) {
 
   // Traza: the answer is the real output, on one line so it fits the answer field.
   for (const g of games.trace) {
+    if (!mine()) continue;
     const where = `${lang}/juegos/${g.id}`;
     checked++;
     if (typeof g.output !== 'string' || !g.output.trim()) {
@@ -417,6 +567,7 @@ for (const lang of LANGS) {
   // Completa: only the right piece makes the program print the output; every other piece
   // prints something else or fails.
   for (const g of games.fill) {
+    if (!mine()) continue;
     const where = `${lang}/juegos/${g.id}`;
     checked++;
     if (g.code.split('{{?}}').length !== 2) {
@@ -446,6 +597,7 @@ for (const lang of LANGS) {
 
   // Parejas: no value or expression repeats within a level, so every board has one answer.
   for (const level of [1, 2, 3]) {
+    if (!mine()) continue;
     const pairs = games.pairs.filter((p) => (p.level ?? 1) === level);
     checked += pairs.length;
     const seen = { expr: new Set(), value: new Set() };
@@ -462,7 +614,7 @@ for (const lang of LANGS) {
     if (pairs.length) await checkPairs(lang, pairs, (p) => `${lang}/juegos/${p.id} (${p.expr})`, ctx);
   }
 
-  for (const [k, min] of Object.entries(GAME_MIN)) {
+  for (const [k, min] of first ? Object.entries(GAME_MIN) : []) {
     for (const g of games[k]) if (g.level !== undefined && ![1, 2, 3].includes(g.level)) fail(`${lang}/juegos/${g.id}`, 'level debe ser 1, 2 o 3');
     for (const level of [1, 2, 3]) {
       const n = games[k].filter((g) => (g.level ?? 1) === level).length;
@@ -489,6 +641,7 @@ if (!only || only === 'tour') {
 
   // The tour has examples for some worlds; the others reuse those of their language.
   for (const lang of Object.keys(tour.intro)) {
+    if (!mine()) continue;
     const intro = tour.intro[lang];
     checked++;
     const r0 = await runOne(lang, intro.code, { input: '' });
@@ -528,7 +681,7 @@ if (!only || only === 'tour') {
   }
 }
 
-cleanJdk();
+await cleanJdk();
 const secs = ((Date.now() - t0) / 1000).toFixed(1);
 console.log(
   `[content] ${checked} tests revisados en ${secs}s, ${failures} fallas, ${warnings} avisos${FILL ? `, ${filled} salidas escritas` : ''}`,

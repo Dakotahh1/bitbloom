@@ -41,6 +41,10 @@ Nodo *rotarIzquierda(Nodo *x) {
 
 Cada rotación devuelve la nueva raíz del subárbol, para que quien la llama la conecte en su lugar. Cuesta O(1).
 
+```pip
+idea: Para saber si rotaste bien, mira el recorrido en orden. Si cambió, hay un puntero mal conectado.
+```
+
 ```quiz
 question: Al rotar a la derecha en y, ¿qué subárbol cambia de padre?
 options:
@@ -217,6 +221,17 @@ Preorden: 30(2) 20(1) 10(0) 25(0) 40(1) 50(0)
 ```
 
 El preorden muestra cada clave con su altura entre paréntesis. Al insertar 25, la raíz 20 queda con balance -2 y su hijo derecho, 40, inclinado a la izquierda por el 30 y el 25: es un caso RL, y la rotación doble sube a 30 como raíz.
+
+```pip
+idea: "Mira dos signos: el del nodo y el de su hijo del lado alto. Si apuntan al mismo lado, basta una rotación. Si son contrarios, hacen falta dos."
+question: Un nodo tiene balance 2 y su hijo izquierdo tiene balance 1. ¿Qué caso es?
+options:
+  - LL
+  - LR
+  - RR
+answer: 0
+explain: Los dos se inclinan a la izquierda.
+```
 
 Después de una inserción basta una rotación, simple o doble, para que todo el árbol vuelva a cumplir la regla, porque el subárbol arreglado recupera la altura que tenía antes de insertar. Insertar cuesta O(log n): se baja por el camino y se vuelve por él haciendo trabajo constante en cada nodo.
 

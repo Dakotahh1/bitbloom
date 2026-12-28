@@ -29,6 +29,17 @@ print(minmax.round(2))
 
 `clientes.min()` entrega una Series con el mínimo de cada columna, y pandas la alinea con las columnas por nombre: es el broadcasting que viste en NumPy, pero con etiquetas.
 
+```pip
+idea: "Escalar no cambia el orden de los casos: solo cambia la regla con la que los mides."
+question: C6 tiene el ingreso más alto. Después de escalar, ¿quién lo tiene?
+options:
+  - C6
+  - Puede ser otro
+  - Todos quedan iguales
+answer: 0
+explain: A todos se les hace la misma cuenta, así que el orden se mantiene.
+```
+
 ## Estandarizar: el puntaje z
 
 Estandarizar resta el promedio y divide por la desviación estándar. Cada columna queda con promedio 0 y desviación 1, y cada valor dice a cuántas desviaciones está del promedio de su variable:
@@ -49,6 +60,10 @@ C6 tiene un ingreso de 1,45 desviaciones sobre el promedio; C5 hace 1,42 desviac
 
 - **Mín-máx** deja todo entre 0 y 1, pero un solo valor atípico aplasta al resto contra un extremo.
 - **Estandarizar** no tiene límites fijos y se deja afectar menos por los extremos. Es la opción más común.
+
+```pip
+idea: Si vas a comparar cosas medidas en unidades distintas, escala primero. Si todas usan la misma, quizás no haga falta.
+```
 
 > [!NOTE]
 > Más adelante vas a usar scikit-learn, cuyo `StandardScaler` estandariza dividiendo por la desviación con `n` y no con `n - 1`, como pandas. Por eso sus resultados difieren un poco de los de esta lección.

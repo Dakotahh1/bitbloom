@@ -102,3 +102,13 @@ int main(void) {
 
 <!-- explicacion -->
 La función se usa dos veces por candidato: una para saber quién podría ser su amigo y otra para comprobar que la amistad es mutua. Escribirla aparte evita repetir el ciclo de los divisores en `main`. La condición `b > a` cumple dos papeles: cada pareja aparece una sola vez, desde su número menor, y los perfectos como 6 o 28, que serían amigos de sí mismos, quedan fuera.
+
+<!-- pasos -->
+1. Escribe la función que suma los divisores propios de un número.
+2. Recorre los números hasta el límite y calcula la suma de cada uno: ese es su posible amigo.
+3. Comprueba que la suma de los divisores del amigo te devuelva al primero.
+4. Muestra la pareja solo cuando el primero es el más chico y los dos están dentro del límite.
+5. Cuenta las parejas para avisar si no hubo ninguna.
+
+<!-- ojo -->
+Cada pareja se muestra una sola vez, y los dos números tienen que estar dentro del límite.

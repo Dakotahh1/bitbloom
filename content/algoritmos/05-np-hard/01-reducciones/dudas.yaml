@@ -1,0 +1,186 @@
+- question: ¿Qué es un problema de decisión?
+  also:
+    - problemas que se responden con sí o no
+    - diferencia entre decisión y optimización
+  lesson: p-y-np#problemas-de-decision
+  answer: |
+    Es un problema cuya respuesta es sí o no. Los de optimización tienen una versión así: en vez de «¿cuál es el mayor valor que cabe?», se pregunta «¿se puede lograr al menos k?».
+
+    Se usa esa versión porque permite comparar qué tan difíciles son problemas muy distintos.
+- question: ¿Qué significan P y NP?
+  also:
+    - clase NP
+    - qué es NP
+    - problemas que se resuelven rápido y problemas que se verifican rápido
+  lesson: p-y-np#las-clases-p-y-np
+  answer: |
+    - **P**: problemas de decisión que se pueden **resolver** en tiempo polinomial, como ordenar o encontrar un camino más corto.
+    - **NP**: problemas en que un «sí» se puede **comprobar** en tiempo polinomial, si alguien entrega la prueba.
+
+    Todo lo que está en P también está en NP. NP no quiere decir «no polinomial».
+- question: ¿Qué es un certificado?
+  also:
+    - verificar una solución sin buscarla
+    - comprobar es fácil y encontrar es difícil
+  lesson: p-y-np#las-clases-p-y-np
+  answer: |
+    Es la prueba de que la respuesta es sí, y tiene que poder revisarse rápido. Para un sudoku es el tablero lleno. Para «¿algunos números suman 50?», son esos números.
+
+    El certificado no dice cómo encontrar la solución: solo permite comprobarla.
+- question: ¿Qué es el tiempo polinomial?
+  also:
+    - diferencia entre polinomial y exponencial
+    - cuándo un algoritmo es eficiente
+  lesson: p-y-np#las-clases-p-y-np
+  answer: |
+    Es un tiempo que crece como una potencia fija de n: n, n², n³. En uno **exponencial**, como 2ⁿ, n está en el exponente.
+
+    La diferencia es enorme: con n = 60, n³ es 216 000 y 2ⁿ es cerca de un trillón. Por eso se considera eficiente a lo polinomial.
+- question: ¿Es cierto que P = NP?
+  also:
+    - la gran pregunta abierta de la computación
+    - P es igual a NP
+  lesson: p-y-np#las-clases-p-y-np
+  answer: |
+    Nadie lo sabe. La pregunta es si todo lo que se puede comprobar rápido también se puede resolver rápido. Casi todos creen que no, pero falta una demostración.
+
+    Si alguien encontrara un algoritmo polinomial para un solo problema NP-completo, todos los de NP se podrían resolver rápido.
+- question: ¿Qué diferencia hay entre NP-hard y NP-completo?
+  also:
+    - qué es NP-hard
+    - qué es NP-completo
+    - los problemas más difíciles de NP
+  lesson: p-y-np#np-completo-y-np-hard
+  answer: |
+    **NP-hard** es al menos tan difícil como todos los de NP: si se resolviera rápido, todos se resolverían rápido. **NP-completo** es lo mismo, y además está en NP.
+
+    La versión de decisión del vendedor viajero es NP-completa. La de optimización, encontrar el recorrido más corto, es NP-hard.
+- question: ¿Qué hago si mi problema es NP-hard?
+  also:
+    - cómo resuelvo un problema difícil
+    - algoritmo exacto o heurística
+    - hasta qué tamaño puedo probar todas las combinaciones
+  lesson: p-y-np#que-significa-en-la-practica
+  answer: |
+    Mira el tamaño de los datos. Si es chico, un algoritmo exacto alcanza, aunque sea exponencial: 2²⁰ es apenas un millón.
+
+    Si es grande, usa una **heurística**: un algoritmo rápido que entrega una buena solución, sin asegurar que sea la mejor.
+- question: ¿Qué es una reducción?
+  also:
+    - reducir un problema a otro
+    - preproceso, subrutina y postproceso
+    - resolver un problema con el algoritmo de otro
+  lesson: reducciones
+  answer: |
+    Es resolver un problema A usando un algoritmo que ya resuelve otro, B:
+
+    1. Transformas la entrada de A en una de B.
+    2. Resuelves B.
+    3. Traduces su respuesta a la de A.
+
+    Encontrar la mediana se reduce a ordenar: ordenas y tomas el del medio.
+- question: ¿Qué significa que A no sea más difícil que B?
+  also:
+    - símbolo ≤ entre dos problemas
+    - A se reduce a B
+  lesson: reducciones
+  answer: |
+    Que cualquier algoritmo rápido para B da uno rápido para A, porque A se puede transformar en B. Se escribe A ≤ B.
+
+    No dice nada al revés. La mediana se reduce a ordenar, pero eso no significa que ordenar sea fácil si la mediana lo es.
+- question: ¿En qué dirección va la reducción?
+  also:
+    - demostrar que un problema es NP-hard
+    - mostrar que mi problema es difícil
+  lesson: reducciones#reducir-para-demostrar-dificultad
+  answer: |
+    Depende de lo que quieras:
+
+    - Para **resolver** tu problema, redúcelo a uno que ya sabes resolver.
+    - Para mostrar que es **difícil**, parte de uno difícil conocido y redúcelo al tuyo.
+
+    Lo segundo funciona porque, si el tuyo fuera fácil, el difícil también lo sería.
+- question: ¿Cómo encuentro la solución si solo sé que existe?
+  also:
+    - reducción de búsqueda
+    - llamar varias veces a la subrutina
+  lesson: reducciones#reducciones-de-busqueda
+  answer: |
+    Con varias preguntas de sí o no. Quita un dato y vuelve a preguntar si todavía hay solución. Si la hay, ese dato no hacía falta. Si no, era necesario y se queda.
+
+    Al terminar quedan solo los datos de una solución. Son n + 1 preguntas, así que si preguntar es rápido, encontrar también.
+- question: ¿Qué es la suma de subconjuntos?
+  also:
+    - algunos números que suman exactamente un valor
+    - subset sum
+  lesson: reducciones#reducir-para-resolver
+  answer: |
+    Es la pregunta de si algunos de los números dados suman exactamente T. Comprobar una propuesta es fácil, pero hay 2ⁿ grupos posibles.
+
+    Se puede reducir a la mochila: cada número es a la vez un peso y un valor, y la capacidad es T. Si el mejor valor es T, la respuesta es sí.
+- question: ¿Qué es SAT?
+  also:
+    - satisfacibilidad
+    - "3-SAT"
+    - hacer verdadera una fórmula lógica
+  lesson: entre-problemas-dificiles#satisfacibilidad
+  answer: |
+    Es el problema de decidir si existe una forma de darle verdadero o falso a cada variable para que se cumpla una fórmula. En **3-SAT**, cada cláusula tiene exactamente tres literales.
+
+    Fue el primer problema que se demostró NP-completo. Con n variables hay 2ⁿ asignaciones posibles.
+- question: ¿Qué es una cláusula?
+  also:
+    - qué es un literal
+    - forma normal conjuntiva
+  lesson: entre-problemas-dificiles#satisfacibilidad
+  answer: |
+    Un **literal** es una variable o su negación. Una **cláusula** es un grupo de literales unidos por «o»: se cumple si al menos uno es verdadero. La fórmula une las cláusulas con «y»: se tienen que cumplir todas.
+
+    En los programas, `3` es la variable x₃ y `-3` es su negación.
+- question: ¿Qué es un conjunto independiente?
+  also:
+    - nodos sin arcos entre ellos
+    - conjunto independiente máximo
+  lesson: entre-problemas-dificiles#de-3-sat-a-conjunto-independiente
+  answer: |
+    Es un grupo de nodos de un grafo en que no hay ningún arco entre dos de ellos. En un grafo donde los arcos son peleas, es un grupo que puede sentarse junto.
+
+    Encontrar uno cualquiera es fácil: un solo nodo ya sirve. Encontrar el más grande es NP-hard.
+- question: ¿Qué es una clique?
+  also:
+    - grupo en que todos se conocen
+    - nodos unidos todos con todos
+  lesson: entre-problemas-dificiles#clique-y-complemento
+  answer: |
+    Es un grupo de nodos en que cada par está unido por un arco. En un grafo de personas que se conocen, es un grupo donde todos se conocen entre sí.
+
+    Es lo contrario de un conjunto independiente, donde no hay ningún arco.
+- question: ¿Qué es el complemento de un grafo?
+  also:
+    - los arcos que faltan en un grafo
+    - pasar de clique a conjunto independiente
+  lesson: entre-problemas-dificiles#clique-y-complemento
+  answer: |
+    Es un grafo con los mismos nodos y los arcos al revés: dos nodos están unidos en el complemento justo cuando no lo están en el original.
+
+    Con él, una clique del original pasa a ser un conjunto independiente, y se puede usar el mismo algoritmo para los dos problemas.
+- question: ¿Qué es un ciclo hamiltoniano?
+  also:
+    - pasar por todos los nodos una sola vez y volver
+    - visitar cada nodo exactamente una vez
+  lesson: entre-problemas-dificiles#del-ciclo-hamiltoniano-al-vendedor-viajero
+  answer: |
+    Es un recorrido que pasa por todos los nodos de un grafo exactamente una vez y vuelve al inicio, usando solo arcos que existen.
+
+    Comprobar una propuesta es fácil, pero decidir si hay uno es NP-completo.
+- question: ¿Qué es el problema del vendedor viajero?
+  also:
+    - problema del viajante
+    - viajante de comercio
+    - TSP
+    - el recorrido más corto que visita todas las ciudades
+  lesson: entre-problemas-dificiles#del-ciclo-hamiltoniano-al-vendedor-viajero
+  answer: |
+    Hay que visitar todas las ciudades una vez y volver a la primera, recorriendo la menor distancia posible. Entre cada par de ciudades se conoce la distancia.
+
+    Es NP-hard: si se resolviera rápido, también se podría decidir rápido si un grafo tiene un ciclo hamiltoniano.

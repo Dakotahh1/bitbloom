@@ -1,12 +1,13 @@
 <script lang="ts">
   // Reads the lessons of one topic. The sidebar lists lessons and the topic's exercises;
   // reaching the end of a lesson (or the button) marks it as read.
-  import { tick } from 'svelte';
+  import { tick, untrack } from 'svelte';
   import Icon from '$lib/components/Icon.svelte';
   import Button from '$lib/components/Button.svelte';
   import LessonContent from '$lib/content/LessonContent.svelte';
   import type { CourseIndex, LangId, Lesson, TopicBundle, TopicMeta } from '$lib/content/types';
   import { loadTopic, cachedTopic } from '$lib/content/loader.svelte';
+  import { scrollToSection } from '$lib/content/section';
   import { DIFFICULTY, moduleColor } from '$lib/content/labels';
   import { nav, openExercise, openLesson } from '$lib/state/nav.svelte';
   import { exerciseState, progress } from '$lib/state/progress.svelte';
@@ -65,7 +66,17 @@
     const id = lesson.id;
     progress.langs[lang].lastLesson = { topicId: topic.id, lessonId: id };
     openedAt = Date.now();
-    tick().then(() => scroller?.scrollTo({ top: 0 }));
+    if (!untrack(() => learn.section)) tick().then(() => scroller?.scrollTo({ top: 0 }));
+  });
+
+  // Someone asked for one section of the lesson, like Pip when that is where a doubt is explained.
+  $effect(() => {
+    const section = learn.section;
+    if (!section || !lesson || lesson.id !== learn.lessonId) return;
+    tick().then(() => {
+      if (scroller) scrollToSection(scroller, section);
+      learn.section = null;
+    });
   });
 
   function markRead() {
@@ -204,7 +215,7 @@
             </p>
             <h1>{lesson.title}</h1>
           </header>
-          <LessonContent html={lesson.html} {lang} />
+          <LessonContent html={lesson.html} {lang} walk />
 
           <div class="end" bind:this={sentinel}>
             {#if isRead}

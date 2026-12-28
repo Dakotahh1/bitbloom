@@ -94,3 +94,23 @@ for local in sorted(ventas["local"].unique()):
 
 <!-- explicacion -->
 Cada `plt.show()` muestra la figura abierta y la cierra, así que en la vuelta siguiente `plt.subplots()` empieza una figura nueva. Si el `plt.show()` quedara fuera del ciclo, todas las figuras se mostrarían juntas al final, después de los textos.
+
+<!-- pasos -->
+1. Saca los nombres de los locales, sin repetir y en orden alfabético.
+2. Por cada uno, quédate con sus filas.
+3. Muestra su nombre y la suma de sus totales.
+4. Crea una figura nueva, dibuja su línea con puntos, ponle el nombre como título y muéstrala.
+
+<!-- ojo -->
+No escribas los nombres de los locales en el código, porque cambian de un archivo a otro.
+
+<!-- pregunta -->
+```quiz
+question: Un archivo trae 5 locales, con 3 días cada uno. ¿Cuántas figuras salen?
+options:
+  - "1"
+  - "3"
+  - "5"
+answer: 2
+explain: Una por local, con tres puntos cada una.
+```

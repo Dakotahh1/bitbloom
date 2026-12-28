@@ -282,3 +282,13 @@ int main(void) {
 Hay dos casos. Si la lista tiene un solo nodo, la cabeza también se va y la lista queda vacía. Si tiene más, el ciclo busca el nodo cuyo `sig` es la cola: ese es el penúltimo, que pasa a ser la cola y deja de apuntar al nodo que se libera.
 
 El segundo ejemplo revisa justo ese borde: después de sacar el único nodo, `cabeza` y `cola` tienen que quedar en `NULL`, o el siguiente `AGREGAR` encadenaría el nodo nuevo a memoria liberada. El ciclo para encontrar el penúltimo hace que `popBack` cueste tanto como el largo de la lista.
+
+<!-- pasos -->
+1. Anota el último nodo y su dato.
+2. Si es el único, la lista queda vacía: ni la cabeza ni la cola apuntan a nadie.
+3. Si no, parte en la cabeza y avanza hasta el que apunta al último.
+4. Ese pasa a ser la cola, y después de él ya no hay nada.
+5. Libera el nodo, descuenta uno del tamaño y devuelve el dato.
+
+<!-- ojo -->
+El dato se anota antes de liberar el nodo.

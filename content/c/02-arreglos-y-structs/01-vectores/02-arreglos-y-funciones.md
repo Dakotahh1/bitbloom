@@ -27,6 +27,17 @@ int main(void) {
 
 Fíjate en que `max` parte con el primer elemento y no con 0. Si todos los valores fueran negativos, partir en 0 daría un resultado equivocado.
 
+```pip
+idea: Para buscar el mayor o el menor, parte con el primer elemento, no con cero.
+question: Buscas el mayor de -5, -2 y -8 partiendo en 0. ¿Qué responde el programa?
+options:
+  - "-2"
+  - "0"
+  - "-8"
+answer: 1
+explain: Ninguno supera al 0 con que partiste, así que responde un número que ni siquiera está en el arreglo.
+```
+
 ## Los arreglos no se copian
 
 Con variables normales, la función recibe una copia. Con arreglos no: la función recibe la dirección del primer elemento, así que trabaja sobre el arreglo original. Si lo modifica, el cambio se nota afuera.
@@ -56,6 +67,10 @@ int main(void) {
 ```
 
 Esto es lo que conecta arreglos y punteros: el nombre de un arreglo, usado en una expresión, es la dirección de su primer elemento.
+
+```pip
+idea: "Un arreglo no se copia al pasarlo a una función: lo que ella le cambie, cambia también afuera."
+```
 
 ## Patrones que vas a usar siempre
 

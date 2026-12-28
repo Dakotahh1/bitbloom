@@ -141,13 +141,15 @@ const JAVA_ORDER = topicOrder([
     ],
   },
   { id: 'objetos', topics: [{ id: 'clases', title: 'Clases y objetos' }] },
+  { id: 'colecciones', topics: [{ id: 'listas', title: 'Listas' }] },
   {
-    id: 'colecciones',
+    id: 'abstraccion',
     topics: [
-      { id: 'listas', title: 'Listas' },
+      { id: 'abstractas-e-interfaces', title: 'Abstractas, interfaces y enum' },
       { id: 'ordenar-y-buscar', title: 'Ordenar y buscar' },
     ],
   },
+  { id: 'excepciones-y-archivos', topics: [{ id: 'excepciones', title: 'Excepciones' }, { id: 'archivos', title: 'Archivos' }] },
 ]);
 
 describe('restrictions in Java', () => {
@@ -177,6 +179,27 @@ describe('restrictions in Java', () => {
       'lambdas',
     ]);
     expect(ids(breaches('java', src, { topicId: 'listas', moduleId: 'colecciones' }, JAVA_ORDER))).toEqual(['lambdas']);
+    expect(breaches('java', src, { topicId: 'abstractas-e-interfaces', moduleId: 'abstraccion' }, JAVA_ORDER)).toEqual([]);
+  });
+
+  it('lets the first programs read with BufferedReader and declare throws IOException', () => {
+    const read =
+      'import java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n' +
+      '        BufferedReader lector = new BufferedReader(new InputStreamReader(System.in));\n' +
+      '        int n = Integer.parseInt(lector.readLine());\n        System.out.println(n * 2);\n    }\n}\n';
+    expect(breaches('java', read, { topicId: 'primeros-programas', moduleId: 'fundamentos' }, JAVA_ORDER)).toEqual([]);
+    const other = read.replace('throws IOException', 'throws Exception');
+    expect(ids(breaches('java', other, { topicId: 'primeros-programas', moduleId: 'fundamentos' }, JAVA_ORDER))).toEqual(['excepciones']);
+    const file = read.replace('new InputStreamReader(System.in)', 'new FileReader("datos.txt")');
+    expect(ids(breaches('java', file, { topicId: 'listas', moduleId: 'colecciones' }, JAVA_ORDER))).toEqual(['archivos']);
+  });
+
+  it('teaches Vector and Stack with the lists, and Comparator after interfaces', () => {
+    const src = main('        Stack<Integer> p = new Stack<>();\n        p.push(1);\n        System.out.println(p.peek());', 'import java.util.Stack;\n\n');
+    expect(breaches('java', src, { topicId: 'listas', moduleId: 'colecciones' }, JAVA_ORDER)).toEqual([]);
+    const sorted = main('        ArrayList<String> l = new ArrayList<>();\n        l.sort(Comparator.naturalOrder());', 'import java.util.*;\n\n');
+    expect(ids(breaches('java', sorted, { topicId: 'abstractas-e-interfaces', moduleId: 'abstraccion' }, JAVA_ORDER))).toEqual(['ordenar']);
+    expect(breaches('java', sorted, { topicId: 'ordenar-y-buscar', moduleId: 'abstraccion' }, JAVA_ORDER)).toEqual([]);
   });
 
   it('lets the class with main have any name', () => {
@@ -229,5 +252,43 @@ describe('restrictions in the data structures world', () => {
   it('keeps the library out of the C world', () => {
     const src = '#include "queue.h"\nint main(void) {\n    Queue *Q = queue_create();\n    return queue_size(Q);\n}\n';
     expect(ids(breaches('c', src, { topicId: 'structs', moduleId: 'arreglos-y-structs' }, C_ORDER))).toContain('tdas');
+  });
+});
+
+describe('restrictions in the algorithms world', () => {
+  const ADA_ORDER = topicOrder([
+    {
+      id: 'iterativos',
+      topics: [
+        { id: 'problemas-y-algoritmos', title: 'Problemas y algoritmos' },
+        { id: 'notacion-asintotica', title: 'Notación asintótica' },
+      ],
+    },
+    { id: 'programacion-dinamica', topics: [{ id: 'memoizacion-y-bottom-up', title: 'Memoización y bottom-up' }] },
+  ]);
+  const at = (topicId: string, moduleId = 'iterativos') => ({ topicId, moduleId });
+
+  it('leaves the whole language open by default', () => {
+    const src = 'from functools import lru_cache\nimport heapq\n\nnums = sorted(map(int, input().split()))\nprint(max(nums), 2 ** len(nums))\n';
+    expect(breaches('algoritmos', src, at('problemas-y-algoritmos'), ADA_ORDER)).toEqual([]);
+  });
+
+  it('enforces what an exercise forbids, even in a challenge', () => {
+    const src = 'nums = list(map(int, input().split()))\nnums.sort()\nprint(nums[0])\n';
+    const place = { ...at('problemas-y-algoritmos'), forbid: ['ordenar', 'min-max'] };
+    const found = breaches('algoritmos', src, place, ADA_ORDER);
+    expect(ids(found)).toEqual(['ordenar']);
+    expect(found[0].forbidden).toBe(true);
+    expect(describeBreaches(found)).toBe('Este ejercicio pide resolverlo sin sorted y sort.');
+    const challenge = { topicId: 'desafio-informe-1', moduleId: 'iterativos', forbid: ['ordenar'] };
+    expect(ids(breaches('algoritmos', src, challenge, ADA_ORDER))).toEqual(['ordenar']);
+  });
+
+  it('tells a bottom-up table apart from recursion and a cache variable from lru_cache', () => {
+    const table = 'n = int(input())\ncache = [0] * (n + 1)\nfor i in range(1, n + 1):\n    cache[i] = cache[i - 1] + i\nprint(cache[n])\n';
+    const place = { ...at('memoizacion-y-bottom-up', 'programacion-dinamica'), forbid: ['recursion', 'cache'] };
+    expect(breaches('algoritmos', table, place, ADA_ORDER)).toEqual([]);
+    const memo = 'from functools import lru_cache\n\n@lru_cache(maxsize=None)\ndef f(n):\n    return 1 if n < 2 else f(n - 1) + f(n - 2)\n\nprint(f(30))\n';
+    expect(ids(breaches('algoritmos', memo, place, ADA_ORDER))).toEqual(['cache', 'recursion']);
   });
 });

@@ -149,3 +149,23 @@ public class Main {
 
 <!-- explicacion -->
 `girar` devuelve un `boolean` para que quien la llama sepa si funcionó, sin que la cuenta tenga que mostrar mensajes. Así la clase solo se ocupa del saldo y el `main` decide qué decirle al usuario: una separación que vas a usar en todo el ramo. La línea `this.saldo = 0;` no es obligatoria, porque un atributo `int` ya parte en 0, pero deja clara la intención.
+
+<!-- pasos -->
+1. En el constructor, guarda el titular y deja el saldo en cero.
+2. Depositar solo suma el monto al saldo.
+3. Girar revisa primero si alcanza. Si no alcanza, responde que no y termina ahí.
+4. Si alcanza, descuenta el monto y responde que sí.
+
+<!-- ojo -->
+Girar justo todo el saldo está permitido.
+
+<!-- pregunta -->
+```quiz
+question: Hay $3000 en la cuenta e intentas girar $9000. ¿Cuánto queda?
+options:
+  - "$0"
+  - "-$6000"
+  - "$3000"
+answer: 2
+explain: El giro se rechaza y el saldo no cambia.
+```

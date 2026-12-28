@@ -101,3 +101,12 @@ print(f"Área: {(xmax - xmin) * (ymax - ymin)}")
 
 <!-- explicacion -->
 Los límites parten en el primer punto y se amplían con cada uno de los demás. El menor x y el menor y no tienen por qué ser del mismo punto: la esquina inferior izquierda puede no ser ninguno de los puntos leídos. Dentro de la f-string, `{(xmin, ymin)}` arma una tupla y la muestra con sus paréntesis y su coma.
+
+<!-- pasos -->
+1. Lee los puntos como tuplas de dos enteros.
+2. Busca la menor y la mayor x, y la menor y la mayor y.
+3. Una esquina lleva las dos menores y la otra, las dos mayores.
+4. El área es el ancho por el alto.
+
+<!-- ojo -->
+Las coordenadas pueden ser negativas: no partas de 0 al buscar la menor ni la mayor.

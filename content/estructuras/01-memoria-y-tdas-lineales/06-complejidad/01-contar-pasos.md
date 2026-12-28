@@ -42,6 +42,17 @@ n = 1000: un ciclo 1000, dos ciclos 1000000, mitades 9
 
 Cada vez que `n` se multiplica por 10, el ciclo simple hace 10 veces más pasos, los ciclos anidados 100 veces más y el ciclo que divide por 2 solo 3 pasos más.
 
+```pip
+idea: "Hazte siempre la misma pregunta: si los datos se duplican, ¿qué pasa con el trabajo?"
+question: Dos ciclos anidados hacen n × n pasos. Con el doble de datos, ¿cuánto trabajan?
+options:
+  - El doble
+  - Cuatro veces más
+  - Lo mismo
+answer: 1
+explain: Es el doble por el doble.
+```
+
 ## La notación O
 
 Para describir ese crecimiento se usa la notación O, "o grande". Se queda solo con el término que manda cuando `n` es grande, sin constantes:
@@ -55,6 +66,10 @@ Tres reglas bastan para casi todo:
 1. **Lo que va seguido se suma, y gana el mayor.** Un ciclo O(n) seguido de uno O(n²) es O(n²).
 2. **Lo anidado se multiplica.** Un ciclo de `n` vueltas con otro de `n` adentro es O(n²); con uno que divide por 2 adentro, es O(n log n).
 3. **Las constantes no cuentan.** `2n` y `100n` son O(n). En la práctica sí importan, pero mucho menos que la forma del crecimiento.
+
+```pip
+idea: La notación O compara cómo crecen dos soluciones. No dice cuál es más rápida con pocos datos.
+```
 
 | Complejidad | Nombre       | Ejemplo                               |
 | ----------- | ------------ | ------------------------------------- |

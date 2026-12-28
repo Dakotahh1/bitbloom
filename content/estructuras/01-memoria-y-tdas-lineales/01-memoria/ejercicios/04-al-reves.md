@@ -141,3 +141,23 @@ int main(void) {
 Insertar al comienzo no necesita recorrer la cadena: el nodo nuevo apunta a la cabeza que había y se convierte en la cabeza. Con la cadena vacía, `cabeza` vale `NULL` y el primer nodo queda apuntando a `NULL`, que es justo lo que marca el final.
 
 `contar` tiene que recorrer todos los nodos, porque una cadena no sabe su largo. Más adelante, las listas guardan ese número en un campo para no recorrerla cada vez.
+
+<!-- pasos -->
+1. Para insertar, crea el nodo, guarda el dato y haz que apunte a la cabeza que había. Él es la nueva cabeza.
+2. Para mostrar, avanza de nodo en nodo hasta que no quede ninguno, y ahí escribe el final.
+3. Contar es el mismo recorrido, sumando uno por nodo.
+4. Para liberar, anota cuál es el siguiente antes de devolver cada nodo.
+
+<!-- ojo -->
+La función que inserta tiene que devolver la nueva cabeza, y no la que recibió.
+
+<!-- pregunta -->
+```quiz
+question: Llegan 4, 6, 1 y después un 0. ¿Qué se muestra en la primera línea?
+options:
+  - "4 -> 6 -> 1 -> NULL"
+  - "1 -> 6 -> 4 -> NULL"
+  - "0 -> 1 -> 6 -> 4 -> NULL"
+answer: 1
+explain: El último que llega queda primero, y el 0 no se guarda.
+```

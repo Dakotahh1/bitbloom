@@ -97,3 +97,12 @@ print(f"Parejas: {parejas}")
 
 <!-- explicacion -->
 Con `es_primo` separada, el programa principal se lee casi como el enunciado: "si p es primo y p + 2 es primo, son gemelos". El `return False` dentro del ciclo termina la función apenas aparece un divisor; si el ciclo termina sin encontrar ninguno, el número es primo.
+
+<!-- pasos -->
+1. Escribe la función: busca un divisor desde el 2 y, si aparece alguno, responde que no es primo.
+2. Recorre los números desde el 2, mirando cada uno y el que está dos más adelante.
+3. Si los dos son primos, muestra la pareja y cuéntala.
+4. Al final muestra la cantidad.
+
+<!-- ojo -->
+Los dos números de la pareja tienen que ser menores o iguales que el leído.

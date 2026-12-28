@@ -213,3 +213,13 @@ int main(void) {
 Las dos sucesiones crecen de forma exponencial: la capacidad se duplica en cada nivel, y N(h) crece cerca de 1,6 veces. Por eso los ciclos dan pocas vueltas: con un billón de nodos, la altura de un AVL queda entre 39 y 56. Un ABB común con esos mismos nodos podría tener altura 999 999 999 999.
 
 Para la altura máxima basta guardar dos valores seguidos de la sucesión: mientras N(h + 1) no pase de `n`, se puede armar un AVL de altura h + 1 con esos nodos, y los que sobran se agregan sin aumentar la altura.
+
+<!-- pasos -->
+1. Para la altura más baja, llena niveles: con cada uno, los nodos que caben son el doble más uno.
+2. Sube de altura hasta que quepan todos.
+3. La cantidad mínima de nodos de cada altura es la suma de las dos anteriores, más uno.
+4. Para la altura más alta, sube mientras la cantidad mínima de la próxima no se pase de n.
+5. Las funciones de nodos hacen esas mismas cuentas, tantas veces como dice la altura.
+
+<!-- ojo -->
+Un árbol de un solo nodo tiene altura 0, y no 1.

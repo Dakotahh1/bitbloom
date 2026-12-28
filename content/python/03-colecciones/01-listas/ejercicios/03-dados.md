@@ -107,3 +107,23 @@ print(f"Más frecuente: {mas_frecuente}")
 
 <!-- explicacion -->
 No hace falta guardar los lanzamientos, solo cuántas veces apareció cada cara. Usar el resultado como índice (`veces[cara] += 1`) evita escribir seis condiciones. La posición 0 de la lista simplemente no se usa.
+
+<!-- pasos -->
+1. Parte con una lista de ceros que tenga un lugar para cada cara.
+2. Por cada lanzamiento, súmale uno al lugar de esa cara.
+3. Recorre las caras en orden y muestra cuántas veces salió cada una.
+4. Guarda la que lleva más, y cámbiala solo si otra la supera.
+
+<!-- ojo -->
+Las caras que nunca salieron también se muestran.
+
+<!-- pregunta -->
+```quiz
+question: En cuatro lanzamientos salen 5, 2, 2 y 5. ¿Cuál se muestra como la más frecuente?
+options:
+  - "2"
+  - "5"
+  - Las dos
+answer: 0
+explain: Las dos salieron dos veces, y en un empate se muestra la menor.
+```

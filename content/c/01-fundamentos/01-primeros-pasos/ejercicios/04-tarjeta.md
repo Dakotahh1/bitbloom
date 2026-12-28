@@ -56,3 +56,23 @@ int main(void) {
 
 <!-- explicacion -->
 Cada línea de la tarjeta es un `printf` con su `\n` al final. El texto entre comillas se muestra tal cual, con sus espacios, así que la única dificultad está en contar: las líneas del medio llevan la barra de la izquierda, dos espacios, el texto y los espacios que faltan para llegar a 26 caracteres.
+
+<!-- pasos -->
+1. Muestra el borde de arriba: un signo más, 24 guiones y otro signo más.
+2. Escribe las tres líneas del medio: la barra, dos espacios y el texto.
+3. Completa cada una con espacios hasta que su barra derecha quede debajo del signo más del borde.
+4. Repite el borde para cerrar la tarjeta.
+
+<!-- ojo -->
+Todas las líneas miden lo mismo, así que las de texto más corto necesitan más espacios antes de la barra derecha.
+
+<!-- pregunta -->
+```quiz
+question: Contando los dos extremos, ¿cuántos caracteres mide cada línea de la tarjeta?
+options:
+  - "24"
+  - "25"
+  - "26"
+answer: 2
+explain: Son 24 en el medio más uno a cada lado, y las líneas con texto tienen que medir lo mismo que el borde.
+```

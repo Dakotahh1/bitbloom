@@ -32,6 +32,10 @@ Para el nodo de la posición `i`:
 
 El 40, en la posición 4, tiene a su padre en (4 - 1) / 2 = 1, que es el 50. Un árbol completo de `n` nodos tiene altura ⌊log₂ n⌋, así que cualquier camino de la raíz a una hoja es corto.
 
+```pip
+idea: "El arreglo es el árbol leído nivel por nivel. Si te pierdes, dibújalo: las cuentas de las posiciones se ven solas."
+```
+
 ```quiz
 question: En un montículo guardado en un arreglo, ¿dónde están los hijos del nodo de la posición 3?
 options:
@@ -161,6 +165,17 @@ Saco 60 -> 50 40 20 30
 ```
 
 Al insertar 80, sube dos veces: primero pasa sobre el 30 y después sobre el 50. Al sacar el 80, el 20 llega a la raíz y baja por el lado del 60, que es el mayor de sus hijos.
+
+```pip
+idea: Insertar sube y sacar baja. En los dos casos el árbol sigue completo, y solo se arregla un camino.
+question: El montículo es 90 70 80 y se inserta un 75. ¿En qué posición queda?
+options:
+  - En la 3
+  - En la 1
+  - En la 0
+answer: 1
+explain: Entra en la 3 y sube sobre el 70, que es su padre. Ahí se detiene, porque el 90 es mayor.
+```
 
 Subir y bajar recorren a lo más un camino del árbol, así que insertar y sacar cuestan O(log n), y ver el máximo, O(1).
 

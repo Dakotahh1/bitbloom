@@ -314,3 +314,24 @@ int main(void) {
 Cada DFS que parte en un nodo sin grupo recorre exactamente su componente, así que numerar todos los grupos cuesta O(n + m). Después, cada consulta es una comparación en O(1). Hacer un recorrido por consulta también funcionaría, pero costaría O(n + m) cada vez.
 
 Un nodo sin aristas forma un grupo de tamaño 1, y un nodo siempre está en el mismo grupo que sí mismo.
+
+<!-- pasos -->
+1. Guarda cada arista en los dos sentidos.
+2. Parte con todos los nodos sin grupo.
+3. Recorre los nodos. Cada uno que siga sin grupo empieza uno nuevo, y un recorrido en profundidad marca a todos los que alcanza.
+4. Cuenta cuántos nodos tiene cada grupo y ordena esos tamaños de mayor a menor.
+5. Dos nodos están juntos si tienen el mismo número de grupo.
+
+<!-- ojo -->
+Un nodo sin aristas también es un grupo, de tamaño 1.
+
+<!-- pregunta -->
+```quiz
+question: Hay 6 nodos y las aristas 0-1, 2-3, 4-5 y 1-2. ¿Cuántos grupos hay?
+options:
+  - "1"
+  - "2"
+  - "3"
+answer: 1
+explain: La arista 1-2 junta a los cuatro primeros. El 4 y el 5 quedan aparte.
+```

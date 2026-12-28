@@ -69,3 +69,22 @@ print("Total:", subtotales.sum())
 
 <!-- explicacion -->
 `cantidades * precios` multiplica elemento a elemento, así que cada subtotal sale sin ciclo. El total es la suma de ese arreglo.
+
+<!-- pasos -->
+1. Multiplica los dos arreglos: cada cantidad se junta con el precio que está en su misma posición.
+2. Muestra el arreglo de subtotales.
+3. El total es la suma de ese arreglo.
+
+<!-- ojo -->
+En la primera línea vienen las cantidades, y en la segunda, los precios.
+
+<!-- pregunta -->
+```quiz
+question: Se compran 2 cuadernos de $1000 y 3 lápices de $500. ¿Cuál es el total?
+options:
+  - "1500"
+  - "3500"
+  - "7500"
+answer: 1
+explain: Son 2000 por los cuadernos y 1500 por los lápices.
+```

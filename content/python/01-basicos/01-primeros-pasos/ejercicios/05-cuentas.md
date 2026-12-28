@@ -40,3 +40,22 @@ print(1000, "-", 456, "=", 1000 - 456)
 
 <!-- explicacion -->
 Dentro de `print` se mezclan textos y números separados por comas, y cada coma se convierte en un espacio. El signo `"+"` va entre comillas porque se quiere mostrar tal cual; en cambio `125 + 38`, sin comillas, es una operación que Python calcula antes de mostrar. Si cambias uno de los números, el resultado se corrige solo.
+
+<!-- pasos -->
+1. En cada línea, separa con comas lo que es número y lo que es texto.
+2. El signo de la operación y el igual van como textos, entre comillas.
+3. Al final pon la operación sin comillas, para que Python la calcule.
+
+<!-- ojo -->
+Los resultados no se escriben a mano.
+
+<!-- pregunta -->
+```quiz
+question: ¿Qué muestra print("2 + 3 =", 2 + 3)?
+options:
+  - "2 + 3 = 2 + 3"
+  - "2 + 3 = 5"
+  - "5 = 5"
+answer: 1
+explain: Lo que va entre comillas sale tal cual. Lo que va sin comillas se calcula.
+```

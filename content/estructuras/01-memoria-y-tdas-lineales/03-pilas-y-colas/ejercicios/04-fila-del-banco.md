@@ -188,3 +188,13 @@ int main(void) {
 `queue_remove` devuelve `NULL` con la fila vacía, así que `ATIENDE` no necesita preguntar antes por el tamaño.
 
 `mostrarFila` usa la vuelta completa de la lección: guarda el tamaño al comienzo, porque durante el ciclo cada dato sale y vuelve a entrar, y después de `n` vueltas la fila queda en el mismo orden.
+
+<!-- pasos -->
+1. Lee un comando a la vez. Solo «LLEGA» trae además un nombre.
+2. Cuando llega alguien, guarda una copia de su nombre y agrégala al final.
+3. Al atender, saca al primero. Si no había nadie, muestra el mensaje y no lo cuentes.
+4. Para mostrar la fila, saca a cada persona y vuelve a ponerla al final, tantas veces como personas hay.
+5. Al terminar, muestra los dos totales.
+
+<!-- ojo -->
+Todos los nombres se leen en el mismo arreglo, así que la fila necesita una copia de cada uno.

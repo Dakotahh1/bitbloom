@@ -1,0 +1,158 @@
+- question: ¿Cómo ordeno una lista?
+  also:
+    - para qué sirve Collections.sort
+    - ordenar un ArrayList
+    - ordenar alfabéticamente
+  lesson: comparable-y-comparator
+  answer: |
+    Con `Collections.sort`, que cambia la misma lista:
+
+    ```java
+    Collections.sort(nombres);
+    Collections.reverse(nombres);   // si la quieres al revés
+    ```
+
+    Los números quedan de menor a mayor y los textos en orden alfabético, con las mayúsculas antes que las minúsculas. Si no quieres perder el orden de antes, ordena una copia.
+- question: ¿Qué es Comparable?
+  also:
+    - ordenar una lista de mis propios objetos
+    - Collections.sort no compila con mi clase
+    - no suitable method found for sort
+  lesson: comparable-y-comparator#ordenar-tus-propios-objetos-comparable
+  answer: |
+    Es la interfaz con que una clase dice cómo se ordenan sus objetos. Java no puede adivinar si un producto va antes por su precio o por su nombre.
+
+    ```java
+    class Producto implements Comparable<Producto> {
+        @Override
+        public int compareTo(Producto otro) {
+            return Integer.compare(precio, otro.precio);
+        }
+    }
+    ```
+
+    Con eso funcionan `Collections.sort`, `max`, `min` y `TreeSet`.
+- question: ¿Qué devuelve compareTo?
+  also:
+    - cómo se escribe compareTo
+    - por qué compareTo entrega un negativo
+    - para qué sirve Integer.compare
+  lesson: comparable-y-comparator#ordenar-tus-propios-objetos-comparable
+  answer: |
+    Un número, del que solo importa el signo. Con `a.compareTo(b)`:
+
+    - negativo: `a` va antes;
+    - cero: da lo mismo;
+    - positivo: `a` va después.
+
+    `Integer.compare(x, y)` entrega justo eso para dos enteros, y los textos ya tienen su propio `compareTo`.
+- question: ¿Qué es un Comparator?
+  also:
+    - diferencia entre Comparable y Comparator
+    - ordenar de otra forma sin cambiar la clase
+    - ordenar por otro atributo
+  lesson: comparable-y-comparator#otros-ordenes-comparator
+  answer: |
+    Es un orden que entregas en el momento de ordenar, sin tocar la clase:
+
+    ```java
+    lista.sort(Comparator.comparing(Producto::getNombre));
+    ```
+
+    `Comparable` es el orden natural: va dentro de la clase y es uno solo. Con `Comparator` puedes tener todos los que quieras.
+- question: ¿Cómo ordeno de mayor a menor?
+  also:
+    - orden descendente en Java
+    - para qué sirve reversed
+    - ordenar una lista al revés
+  lesson: comparable-y-comparator#otros-ordenes-comparator
+  answer: |
+    Con un `Comparator`, agrega `.reversed()`:
+
+    ```java
+    curso.sort(Comparator.comparing(Alumno::getNota).reversed());
+    ```
+
+    En `compareTo`, invierte los argumentos: `Integer.compare(otro.precio, precio)`.
+- question: ¿Cómo desempato al ordenar?
+  also:
+    - ordenar por dos criterios
+    - para qué sirve thenComparing
+    - si dos empatan, ordenar por nombre
+  lesson: comparable-y-comparator#otros-ordenes-comparator
+  answer: |
+    Agrega el segundo criterio con `thenComparing`:
+
+    ```java
+    curso.sort(Comparator.comparing(Alumno::getNota)
+            .thenComparing(Alumno::getNombre));
+    ```
+
+    En `compareTo`, compara primero lo principal con un `if`, y solo si es igual, lo segundo.
+- question: "¿Qué significa :: en Java?"
+  also:
+    - los cuatro puntos juntos
+    - qué es una referencia a un método
+    - Alumno::getNombre
+  lesson: comparable-y-comparator#otros-ordenes-comparator
+  answer: |
+    Es una referencia a un método: una forma corta de escribir una lambda que solo lo llama. `Alumno::getNombre` es lo mismo que `a -> a.getNombre()`.
+
+    Fíjate en que no lleva paréntesis: no lo estás llamando, solo dices cuál usar.
+- question: ¿Qué hace removeIf?
+  also:
+    - quitar de una lista los que cumplen una condición
+    - quitar elementos con una lambda
+  lesson: comparable-y-comparator#quitar-con-una-condicion-removeif
+  answer: |
+    Recorre la lista y quita cada elemento para el que la lambda responde `true`:
+
+    ```java
+    curso.removeIf(a -> a.getNota() < 4.0);
+    ```
+
+    Es más seguro que quitar dentro de un ciclo, porque no se salta a nadie.
+- question: ¿Qué es la búsqueda binaria?
+  also:
+    - cómo funciona la búsqueda binaria
+    - buscar partiendo por la mitad
+    - para qué sirven ini, fin y medio
+  lesson: buscar#busqueda-binaria
+  answer: |
+    Es buscar como en un diccionario: miras el del medio y descartas la mitad donde no puede estar. Repites con lo que queda hasta encontrarlo o quedarte sin candidatos.
+
+    Con un millón de datos bastan unas 20 preguntas. La condición es que estén **ordenados**.
+- question: ¿Por qué binarySearch entrega un número negativo?
+  also:
+    - la búsqueda binaria no encuentra un número que sí está
+    - hay que ordenar antes de usar binarySearch
+  lesson: buscar#ya-viene-hecha
+  answer: |
+    Porque así avisa que no lo encontró. Si sabes que está, revisa que el arreglo esté ordenado: si no lo está, la búsqueda descarta mitades equivocadas.
+
+    ```java
+    Arrays.sort(v);
+    int posicion = Arrays.binarySearch(v, 19);
+    ```
+- question: ¿Qué colección conviene para buscar rápido?
+  also:
+    - cuándo uso un HashSet y cuándo un TreeSet
+    - qué colección elijo
+    - contains es lento en una lista
+  lesson: buscar#elegir-donde-guardar
+  answer: |
+    - `ArrayList`: revisa uno por uno.
+    - `HashSet` o `HashMap`: directo, el más rápido, pero sin orden.
+    - `TreeSet` o `TreeMap`: casi directo, y siempre ordenado.
+
+    Si vas a buscar pocas veces, la lista basta.
+- question: ¿Para qué sirven floor y ceiling?
+  also:
+    - el valor más cercano en un TreeSet
+    - el siguiente mayor o igual
+    - first y last de un TreeSet
+  lesson: buscar#elegir-donde-guardar
+  answer: |
+    Buscan en un `TreeSet` el valor más cercano a otro: `floor(x)`, el mayor que no pasa de `x`, y `ceiling(x)`, el menor que llega a `x`.
+
+    Si los buses salen a las 9, 13 y 17, `ceiling(10)` entrega 13. `first()` y `last()` son el menor y el mayor de todos.

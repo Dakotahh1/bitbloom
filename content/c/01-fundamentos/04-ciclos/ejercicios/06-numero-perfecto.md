@@ -99,3 +99,12 @@ int main(void) {
 
 <!-- explicacion -->
 El ciclo prueba cada candidato menor que `n` y usa `%` para saber si divide exacto. Mostrar `" %d"`, con el espacio antes, deja la línea bien separada sin un espacio sobrante al final. La suma se va armando en el mismo recorrido, y la clasificación se decide recién cuando el ciclo terminó.
+
+<!-- pasos -->
+1. Prueba todos los números desde el 1 hasta el anterior al que leíste.
+2. Si uno lo divide exacto, muéstralo y agrégalo a la suma.
+3. Al terminar la línea de divisores, salta de línea.
+4. Compara la suma con el número y muestra cuál de las tres palabras corresponde.
+
+<!-- ojo -->
+El mismo número no cuenta como divisor propio.

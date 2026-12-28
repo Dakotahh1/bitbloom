@@ -399,3 +399,24 @@ Cada función tiene un caso común y dos bordes. En `insertarDespues` el borde e
 Escribir las dos condiciones por separado cubre los cuatro casos: un nodo del medio, la cabeza, la cola y el único nodo, que es cabeza y cola a la vez. `MOSTRAR` recorre de vuelta para que un `ant` olvidado se note en la salida.
 
 Esto es, casi línea por línea, lo que hacen `list_pushCurrent` y `list_popCurrent` dentro de `list.h`.
+
+<!-- pasos -->
+1. Para insertar sin actual, agrega al final y termina.
+2. Si hay actual, el nuevo va entre él y el que lo sigue. Conecta los enlaces en los dos sentidos.
+3. Si nadie seguía al actual, el nuevo es la cola.
+4. Para eliminar, conecta entre sí a los vecinos del actual. Si falta uno, cambia la cabeza o la cola.
+5. Mueve el actual al que seguía, libera el nodo y corrige el tamaño.
+
+<!-- ojo -->
+Anota cuál es el siguiente antes de liberar: ahí tiene que quedar el actual.
+
+<!-- pregunta -->
+```quiz
+question: La lista es 4 [7] 2 y se inserta un 5. ¿Cuántos enlaces hay que escribir?
+options:
+  - "1"
+  - "2"
+  - "4"
+answer: 2
+explain: Los dos del nodo nuevo y uno de cada vecino.
+```

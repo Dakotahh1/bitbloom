@@ -147,3 +147,25 @@ print("Cumplieron:", tabla[tabla["cumplimiento"] >= 100]["categoria"].tolist())
 
 <!-- explicacion -->
 Hay dos uniones y cada una va en su momento. La primera es de muchas filas con una, porque cada venta busca su producto. La segunda es de una fila con una, porque el resumen ya tiene una sola fila por categoría. Si las metas se unieran antes de agrupar, la meta se repetiría en cada venta y sumarla daría un número sin sentido.
+
+<!-- pasos -->
+1. Une las ventas con los productos por el código, y calcula el total de cada venta.
+2. Agrupa por categoría, suma los totales y devuelve la categoría a una columna.
+3. Une ese resumen con las metas, por la categoría.
+4. Calcula el cumplimiento en porcentaje, con un decimal.
+5. Ordena de mayor a menor y muestra la tabla.
+6. Quédate con las que llegaron a la meta y muestra sus nombres.
+
+<!-- ojo -->
+Las ventas traen unidades, y las metas están en pesos.
+
+<!-- pregunta -->
+```quiz
+question: Una categoría vendió $45000, y su meta era $50000. ¿Cuál es su cumplimiento?
+options:
+  - "90.0"
+  - "111.1"
+  - "10.0"
+answer: 0
+explain: Lo vendido se divide por la meta.
+```

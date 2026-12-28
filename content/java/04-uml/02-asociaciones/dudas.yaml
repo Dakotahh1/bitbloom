@@ -1,0 +1,177 @@
+- question: ¿Qué es una asociación?
+  also:
+    - relación entre dos clases
+    - la línea que une dos clases
+    - cómo se relacionan las clases
+  lesson: asociaciones-y-multiplicidad
+  answer: |
+    Es una relación entre los objetos de dos clases: un barco **está matriculado** en un puerto.
+
+    En el diagrama es una línea entre las dos cajas. En Java es un atributo: el barco guarda su puerto, o el puerto guarda una lista de barcos.
+- question: ¿Qué es la multiplicidad?
+  also:
+    - qué significan los números de la línea
+    - qué significa 0..*
+    - qué significa el asterisco en un diagrama
+    - uno a muchos
+  lesson: asociaciones-y-multiplicidad#leer-la-multiplicidad
+  answer: |
+    Dice cuántos objetos participan en la relación:
+
+    - `1`: exactamente uno.
+    - `0..1`: uno o ninguno.
+    - `0..*` o `*`: los que sean.
+    - `1..*`: al menos uno.
+    - `2..5`: entre dos y cinco.
+- question: ¿De qué lado va la multiplicidad?
+  also:
+    - puse la multiplicidad al revés
+    - en qué extremo se escribe el número
+    - cómo leo la multiplicidad
+  lesson: asociaciones-y-multiplicidad#leer-la-multiplicidad
+  answer: |
+    Junto a lo que se cuenta. Párate en **un** puerto y pregunta cuántos barcos tiene: ese número va al lado de `Barco`.
+
+    Después hazlo al revés: un barco tiene 1 puerto, así que el `1` va al lado de `Puerto`.
+- question: ¿Cómo programo una asociación?
+  also:
+    - la multiplicidad en Java
+    - cuándo uso una lista y cuándo un atributo
+    - pasar una asociación a código
+  lesson: asociaciones-y-multiplicidad#leer-la-multiplicidad
+  answer: |
+    Según el número que está en el **otro** extremo:
+
+    - `1`: un atributo que llega en el constructor.
+    - `0..1`: un atributo que puede ser `null`.
+    - `0..*`: una colección.
+    - `1..*` o `2..5`: una colección que revisa sus límites.
+- question: ¿Qué es el rol en una asociación?
+  also:
+    - la palabra al lado de la clase en la línea
+    - dos líneas entre las mismas clases
+    - origen y destino con la misma clase
+  lesson: asociaciones-y-multiplicidad#mas-de-una-linea
+  answer: |
+    Es el papel que juega cada clase, y se escribe junto a ella: para un barco, el puerto es su **base**. En Java suele ser el nombre del atributo.
+
+    Cuando hay dos líneas entre las mismas clases, como el origen y el destino de un viaje, el rol es lo único que las distingue.
+- question: ¿Cómo hago que dos clases se conozcan?
+  also:
+    - asociación en las dos direcciones
+    - mantener las dos puntas de acuerdo
+    - asociación bidireccional
+    - entregar this a otro objeto
+  lesson: asociaciones-y-multiplicidad#las-dos-puntas-en-el-codigo
+  answer: |
+    Cada una guarda a la otra, y **un solo método** cambia las dos puntas:
+
+    ```java
+    public void cambiarBase(Puerto nueva) {
+        base.despedir(this);
+        base = nueva;
+        base.recibir(this);
+    }
+    ```
+
+    `this` es el propio barco, que se entrega para que el puerto lo anote.
+- question: ¿Qué significa la flecha en una asociación?
+  also:
+    - qué es la navegabilidad
+    - línea con flecha o sin flecha
+    - solo una clase conoce a la otra
+  lesson: asociaciones-y-multiplicidad#navegabilidad
+  answer: |
+    Dice en qué dirección se puede ir. Si va de `Barco` a `Puerto`, el barco conoce a su puerto, y el puerto no conoce a sus barcos: en Java, solo `Barco` tiene el atributo.
+
+    Sin flechas puede ser en las dos direcciones, o no estar decidido.
+- question: ¿Puede una clase asociarse consigo misma?
+  also:
+    - un atributo de la misma clase
+    - una clase que se apunta a sí misma
+    - asociación reflexiva
+  lesson: asociaciones-y-multiplicidad#mas-de-una-linea
+  answer: |
+    Sí, cuando la relación es entre objetos del mismo tipo: un barco remolca a otro, una estación tiene una siguiente.
+
+    ```java
+    class Estacion {
+        private Estacion siguiente;
+    }
+    ```
+
+    No es infinito: cada una guarda la referencia a otra, o `null`.
+- question: ¿Qué es una clase de asociación?
+  also:
+    - un dato que no sé en qué clase poner
+    - muchos a muchos con datos propios
+    - la línea punteada que sale de otra línea
+  lesson: clases-de-asociacion
+  answer: |
+    Es una clase para los datos que son **de la relación** y no de uno de sus lados. El personaje que hace un actor cambia en cada obra, así que no es del actor ni de la obra: es de la pareja.
+
+    En Java es una clase común, con una referencia a cada lado y sus propios datos.
+- question: ¿Cómo evito repetir la misma pareja?
+  also:
+    - un solo objeto por cada pareja
+    - buscar antes de crear la relación
+    - se crea dos veces la misma participación
+  lesson: clases-de-asociacion#en-el-codigo
+  answer: |
+    Antes de crear el objeto, busca si ya hay uno que una a esos dos:
+
+    ```java
+    for (Papel p : elenco) {
+        if (p.getActor() == actor) {
+            return null;
+        }
+    }
+    ```
+
+    Aquí `==` sirve, porque preguntas si es **el mismo** objeto.
+- question: ¿Qué diferencia hay entre composición y agregación?
+  also:
+    - qué significa el rombo negro
+    - qué es una composición
+    - qué es una agregación
+    - qué significa el rombo
+    - rombo relleno o vacío
+  lesson: composicion-y-agregacion
+  answer: |
+    Las dos dicen que una cosa **tiene** a otra:
+
+    - **Composición**, rombo relleno: la parte es de un solo todo y se va con él. Una bicicleta y su cuadro.
+    - **Agregación**, rombo vacío: la parte existe por su cuenta y puede estar en varios. Un equipo y sus ciclistas.
+- question: ¿Cómo se nota la composición en el código?
+  also:
+    - quién crea la parte con new
+    - composición en Java
+    - la parte se crea adentro o llega de afuera
+  lesson: composicion-y-agregacion#se-nota-en-el-codigo
+  answer: |
+    Mira quién crea la parte y quién más la conoce:
+
+    - Composición: el todo la crea con `new` y nunca la entrega.
+    - Agregación: la recibe ya creada, y otros también la conocen.
+
+    Java no las distingue: eres tú quien lo cuida.
+- question: ¿Qué es un diagrama de objetos?
+  also:
+    - diferencia entre diagrama de clases y de objetos
+    - la fotografía de los objetos
+    - cómo se dibuja un objeto
+  lesson: diagramas-de-objetos
+  answer: |
+    Es una fotografía de la memoria en un instante: qué objetos hay, qué valores tienen y cómo están enlazados.
+
+    En cada caja va `nombre:Clase` subrayado, y los atributos con su **valor**, como `edad = 19`. No lleva métodos ni multiplicidades.
+- question: ¿Cuántas cajas van en un diagrama de objetos?
+  also:
+    - una caja por cada new
+    - qué es un objeto anónimo
+    - dos variables para la misma caja
+  lesson: diagramas-de-objetos#del-codigo-a-la-fotografia
+  answer: |
+    Una por cada `new` que se ejecutó, mientras alguien pueda llegar a ese objeto. Si dos variables apuntan al mismo, es una sola caja.
+
+    Los que ninguna variable nombra, como los que se crean directo en una lista, son anónimos: `:Ciclista`.

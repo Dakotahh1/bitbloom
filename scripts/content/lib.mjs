@@ -6,11 +6,13 @@
 //   <NN-module>/<NN-topic>/topic.yaml { title, summary, icon }
 //   <NN-module>/<NN-topic>/<NN-lesson>.md         lesson (frontmatter: title, minutes)
 //   <NN-module>/<NN-topic>/ejercicios/<NN-x>.md   exercise (see docs/CONTENT_GUIDE.md)
+//   <NN-module>/<NN-topic>/dudas.yaml             questions students ask about the topic
 //   desafios/<NN-challenge>/challenge.yaml + ejercicios/*.md
 //   juegos/{output-rush,bug-hunt,parsons,typing,traza,completa,parejas}.yaml
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, basename } from 'node:path';
 import * as yaml from 'js-yaml';
+import { exerciseHelp, topicDoubts } from './help.mjs';
 import { createRenderer, toText } from './markdown.mjs';
 
 /** Every world and the language its code is written in (worlds may share one). */
@@ -22,6 +24,7 @@ export const WORLDS = {
   java: { code: 'java', timeout: 3000, runner: 'java' },
   datos: { code: 'python', timeout: 10000, runner: 'pyodide' },
   estructuras: { code: 'c', timeout: 3000, runner: 'c' },
+  algoritmos: { code: 'python', timeout: 5000, runner: 'python' },
 };
 export const LANGS = Object.keys(WORLDS);
 export const codeLang = (lang) => WORLDS[lang]?.code ?? lang;
@@ -31,13 +34,19 @@ const TEMPLATES = {
   c: '#include <stdio.h>\n\nint main(void) {\n    \n    return 0;\n}\n',
   java: 'public class Main {\n    public static void main(String[] args) {\n        \n    }\n}\n',
 };
-/** In Java, an exercise that reads data starts with the Scanner already made. */
-const JAVA_INPUT_TEMPLATE =
-  'import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}\n';
+/** In Java, an exercise that reads data starts with its reader already made: the one its solution uses. */
+const JAVA_READER_TEMPLATES = {
+  BufferedReader:
+    'import java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        BufferedReader lector = new BufferedReader(new InputStreamReader(System.in));\n        \n    }\n}\n',
+  Scanner:
+    'import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}\n',
+};
 
-function defaultTemplate(lang, tests) {
+export function defaultTemplate(lang, tests, solution = '') {
   const code = codeLang(lang);
-  if (code === 'java' && tests.some((t) => t.input)) return JAVA_INPUT_TEMPLATE;
+  if (code === 'java' && tests.some((t) => t.input)) {
+    return JAVA_READER_TEMPLATES[/\bnew BufferedReader\(new InputStreamReader\(System\.in\)\)/.test(solution) ? 'BufferedReader' : 'Scanner'];
+  }
   return TEMPLATES[code] ?? '';
 }
 const XP = { facil: 10, media: 20, dificil: 35 };
@@ -77,10 +86,10 @@ export function splitFrontmatter(src, file) {
   return { meta, body: m[2] };
 }
 
-/** Splits an exercise body into statement, template, solution and explanation. */
+/** Splits an exercise body into statement, template, solution, explanation and Pip's help. */
 export function splitExercise(body, file) {
-  const parts = { statement: '', plantilla: '', solucion: '', explicacion: '' };
-  const chunks = body.split(/^<!--\s*(plantilla|solucion|explicacion)\s*-->\s*$/m);
+  const parts = { statement: '', plantilla: '', solucion: '', explicacion: '', pasos: '', ojo: '', pregunta: '' };
+  const chunks = body.split(/^<!--\s*(plantilla|solucion|explicacion|pasos|ojo|pregunta)\s*-->\s*$/m);
   parts.statement = chunks[0].trim();
   for (let i = 1; i < chunks.length; i += 2) parts[chunks[i]] = chunks[i + 1].trim();
   const code = (s) => {
@@ -93,6 +102,9 @@ export function splitExercise(body, file) {
     template: code(parts.plantilla),
     solution: code(parts.solucion),
     explanation: parts.explicacion,
+    pasos: parts.pasos,
+    ojo: parts.ojo,
+    pregunta: parts.pregunta,
   };
 }
 
@@ -112,7 +124,7 @@ export function parseTests(meta, file) {
   }));
 }
 
-export function loadExerciseFile(path, { lang, id, topicId, moduleId, render }) {
+export function loadExerciseFile(path, { lang, id, topicId, moduleId, render, inline }) {
   const src = readFileSync(path, 'utf8');
   const { meta, body } = splitFrontmatter(src, path);
   const parts = splitExercise(body, path);
@@ -120,6 +132,7 @@ export function loadExerciseFile(path, { lang, id, topicId, moduleId, render }) 
   if (!DIFFS.has(difficulty)) throw new Error(`${path}: dificultad inválida "${difficulty}"`);
   const statementHtml = render(parts.statement);
   const tests = parseTests(meta, path);
+  const help = exerciseHelp(parts, meta, tests, { inline, file: path });
   return {
     id,
     title: String(meta.title ?? stripNum(basename(path))),
@@ -131,7 +144,7 @@ export function loadExerciseFile(path, { lang, id, topicId, moduleId, render }) 
     tags: Array.isArray(meta.tags) ? meta.tags.map(String) : [],
     summary: String(meta.summary ?? toText(statementHtml).slice(0, 140)),
     statementHtml,
-    template: parts.template || defaultTemplate(lang, tests),
+    template: parts.template || defaultTemplate(lang, tests, parts.solution),
     solution: parts.solution,
     explanationHtml: parts.explanation ? render(parts.explanation) : '',
     hints: (meta.hints ?? []).map((h) =>
@@ -143,6 +156,10 @@ export function loadExerciseFile(path, { lang, id, topicId, moduleId, render }) 
     // Constructs this exercise may use before the course teaches them (see restrictions.js),
     // because the statement asks for them.
     ...(Array.isArray(meta.allow) && meta.allow.length ? { allow: meta.allow.map(String) } : {}),
+    // Constructs this exercise rules out even though the course allows them, because the statement
+    // asks to write that part by hand (see restrictions.js).
+    ...(Array.isArray(meta.forbid) && meta.forbid.length ? { forbid: meta.forbid.map(String) } : {}),
+    ...(help ? { help } : {}),
     _file: path,
   };
 }
@@ -165,7 +182,7 @@ function topicIcon(name, file) {
 
 export function loadCourse(root, lang) {
   const base = join(root, 'content', lang);
-  const render = createRenderer(codeLang(lang)).render;
+  const { render, inline } = createRenderer(codeLang(lang));
   const course = readYaml(join(base, 'course.yaml'));
   const modules = [];
   const bundles = {};
@@ -173,6 +190,7 @@ export function loadCourse(root, lang) {
   const exerciseTopic = {};
   const allExercises = [];
   const lessonFiles = [];
+  const doubts = [];
   let lessonCount = 0;
 
   for (const modDir of dirs(base).filter((d) => /^\d/.test(d))) {
@@ -206,7 +224,7 @@ export function loadCourse(root, lang) {
       const exDir = join(topicPath, 'ejercicios');
       const exList = files(exDir, '.md').map((f) => {
         const id = `${topicId}/${stripNum(f)}`;
-        return loadExerciseFile(join(exDir, f), { lang, id, topicId, moduleId, render });
+        return loadExerciseFile(join(exDir, f), { lang, id, topicId, moduleId, render, inline });
       });
 
       for (const ex of exList) {
@@ -214,6 +232,9 @@ export function loadCourse(root, lang) {
         exerciseTopic[ex.id] = topicId;
         allExercises.push(ex);
       }
+
+      const doubtsFile = join(topicPath, 'dudas.yaml');
+      if (existsSync(doubtsFile)) doubts.push(...topicDoubts(readYaml(doubtsFile, []), { topicId, file: doubtsFile, render }));
 
       bundles[topicId] = { topicId, lessons, exercises: exList.map(stripPrivate) };
       topics.push({
@@ -245,6 +266,7 @@ export function loadCourse(root, lang) {
         topicId,
         moduleId: String(meta.module ?? ''),
         render,
+        inline,
       }),
     );
     for (const ex of exList) {
@@ -315,7 +337,7 @@ export function loadCourse(root, lang) {
     counts: { lessons: lessonCount, exercises: Object.keys(exercises).length, challenges: challenges.length },
   };
 
-  return { index, bundles, games, allExercises, lessonFiles };
+  return { index, bundles, games, doubts, allExercises, lessonFiles };
 }
 
 function metaOf(ex) {

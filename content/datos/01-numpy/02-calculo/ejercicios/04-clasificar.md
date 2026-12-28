@@ -72,3 +72,23 @@ print("calor:", (clase == "calor").sum())
 
 <!-- explicacion -->
 El `np.where` de afuera separa lo frío; el de adentro decide entre templado y calor para el resto. Comparar el arreglo de textos con `"frío"` entrega otra máscara, y su suma cuenta cuántos hay.
+
+<!-- pasos -->
+1. Elige la etiqueta con una condición: bajo 10 es frío.
+2. Para el resto hay otra pregunta: bajo 25 es templado y, si no, calor. Esa elección va dentro de la primera.
+3. Muestra el arreglo de etiquetas.
+4. Para contar, compara el arreglo con cada etiqueta y suma los que calzan.
+
+<!-- ojo -->
+Los tres conteos se muestran siempre, aunque alguno sea cero.
+
+<!-- pregunta -->
+```quiz
+question: ¿Cómo se clasifica una temperatura de exactamente 25 grados?
+options:
+  - templado
+  - calor
+  - Las dos
+answer: 1
+explain: Templado llega hasta antes de 25, y desde 25 es calor.
+```

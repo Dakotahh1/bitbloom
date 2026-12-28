@@ -32,6 +32,17 @@ true
 
 `add` devuelve `false` cuando el elemento ya estaba, lo que sirve para detectar repetidos. Como con los mapas, hay tres variantes que se usan igual: `HashSet` no garantiza ningún orden, `TreeSet` mantiene los elementos ordenados y `LinkedHashSet` los mantiene en el orden en que llegaron.
 
+```pip
+idea: Un conjunto no guarda repetidos, y `add` te dice si el elemento era nuevo.
+question: Agregas 3, 1, 3 y 2 a un TreeSet. ¿Qué muestra println?
+options:
+  - "[3, 1, 2]"
+  - "[1, 2, 3]"
+  - "[1, 2, 3, 3]"
+answer: 1
+explain: Sin repetidos, y de menor a mayor porque es un TreeSet.
+```
+
 Con `addAll`, `retainAll` y `removeAll` se hacen las operaciones de conjuntos. Como cambian el conjunto que las llama, se aplican sobre una copia:
 
 ```java run
@@ -99,6 +110,17 @@ public class Main {
 
 La primera vez que aparece un ramo, se le crea su lista vacía; después, `ramos.get(ramo)` entrega esa lista y se le agrega el alumno. Como el mapa guarda una referencia, agregar a la lista que entrega `get` cambia la lista que está en el mapa.
 
+```pip
+idea: Si el valor es una lista, créala la primera vez que aparece la clave. Desde ahí solo agregas.
+question: Después de agregar a la lista que entregó get, ¿hay que guardarla de nuevo con put?
+options:
+  - Sí, siempre
+  - No, es la misma lista
+  - Solo la primera vez
+answer: 1
+explain: get entrega la lista que está en el mapa, no una copia.
+```
+
 ## Pilas y colas
 
 Una **pila** saca primero lo último que entró, como una pila de platos. Una **cola** saca primero lo que entró primero, como una fila. `ArrayDeque` sirve para las dos:
@@ -136,7 +158,7 @@ Ana Luis
 | `pop()` | `poll()` | saca y entrega el siguiente |
 | `peek()` | `peek()` | entrega el siguiente sin sacarlo |
 
-Con la cola vacía, `poll()` y `peek()` entregan `null`; con la pila vacía, `pop()` detiene el programa. Pregunta antes con `isEmpty()`. También vas a ver `Stack`, una clase antigua para pilas, y `Queue<String> cola = new LinkedList<>();` para colas: funcionan, pero `ArrayDeque` es la opción recomendada hoy.
+Con la cola vacía, `poll()` y `peek()` entregan `null`; con la pila vacía, `pop()` detiene el programa. Pregunta antes con `isEmpty()`. Las `Stack` que viste con las listas también sirven, y para colas vas a encontrar `Queue<String> cola = new LinkedList<>();`, pero `ArrayDeque` es la opción recomendada hoy.
 
 ```quiz
 question: Con una pila vacía haces push(1), push(2), pop(), push(3). ¿Qué entrega peek()?

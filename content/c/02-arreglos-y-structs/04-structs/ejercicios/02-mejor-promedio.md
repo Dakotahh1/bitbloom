@@ -114,3 +114,12 @@ int main(void) {
 
 <!-- explicacion -->
 Al guardar la posición del mejor, y no solo su promedio, se pueden mostrar después todos sus datos. El nombre se lee sin `&` porque es un arreglo de caracteres, y `%30s` evita leer más letras de las que caben en el campo.
+
+<!-- pasos -->
+1. Lee los estudiantes y guárdalos en un arreglo de ese tipo.
+2. Recorre el arreglo recordando la posición del que lleva el mejor promedio.
+3. En el mismo recorrido, cuenta los que aprobaron.
+4. Usa la posición guardada para mostrar todos sus datos.
+
+<!-- ojo -->
+Un 4.0 justo aprueba, y si hay empate gana el primero que aparece.

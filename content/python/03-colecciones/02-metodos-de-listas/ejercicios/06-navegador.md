@@ -124,3 +124,12 @@ while linea != "salir":
 
 <!-- explicacion -->
 El historial funciona como una **pila**: la última página que entra es la primera que sale. `append` guarda la página que se deja y `pop()` sin argumentos recupera la más reciente. Al visitar `clima.cl` desde `inicio.cl`, la página `inicio.cl` queda guardada y el botón de atrás volvería a ella.
+
+<!-- pasos -->
+1. Guarda la página actual en una variable y las anteriores en una lista.
+2. Al visitar, la actual pasa al final de la lista, si había una, y la nueva ocupa su lugar.
+3. Al volver atrás, saca la última de la lista: esa es la actual.
+4. Si la lista está vacía, muestra el aviso y quédate donde estabas.
+
+<!-- ojo -->
+La primera página que se visita no deja ninguna anterior.

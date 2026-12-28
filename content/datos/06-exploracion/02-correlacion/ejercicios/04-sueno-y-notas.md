@@ -91,3 +91,23 @@ print(f"Relación {fuerza} y {sentido}")
 
 <!-- explicacion -->
 La correlación tiene dos datos en uno: el signo dice el sentido de la relación y el valor absoluto su fuerza. Aquí dormir más va con mejores notas, pero la relación es moderada: hay estudiantes que durmieron poco y les fue bien, y al revés.
+
+<!-- pasos -->
+1. Calcula la correlación entre las horas y la nota, y muéstrala.
+2. Decide la fuerza, sin mirar el signo.
+3. Decide si es positiva o negativa, según el signo.
+4. Muestra las dos palabras en la misma frase.
+
+<!-- ojo -->
+Justo 0.3 y justo 0.7 cuentan como «moderada».
+
+<!-- pregunta -->
+```quiz
+question: La correlación es -0.85. ¿Qué frase se muestra?
+options:
+  - Relación fuerte y positiva
+  - Relación fuerte y negativa
+  - Relación débil y negativa
+answer: 1
+explain: "0.85 pasa de 0.7, y el signo es negativo."
+```

@@ -105,6 +105,10 @@ informe termina en el minuto 70
 
 Hacer primero las tareas cortas minimiza el tiempo que esperan en total: si el informe fuera primero, las otras tres esperarían 45 minutos antes de empezar.
 
+```pip
+idea: "El signo menos da vuelta el orden: lo más chico pasa a tener la prioridad más alta. El dato no cambia, solo su prioridad."
+```
+
 ```quiz
 question: Con heap.h quieres sacar primero el producto más barato. ¿Qué prioridad le das a un producto de precio p?
 options:
@@ -125,3 +129,15 @@ Una cola con prioridad se podría hacer con una lista que se mantiene ordenada, 
 | Lista desordenada | O(1)     | O(n)           | O(n)         |
 | Lista ordenada    | O(n)     | O(1)           | O(1)         |
 | Montículo         | O(log n) | O(log n)       | O(1)         |
+
+```pip
+idea: Cada lista hace una operación muy rápida y otra muy lenta. El montículo hace las dos bastante rápido, y eso conviene cuando se mezclan.
+question: Insertas 1000 datos en una lista desordenada y después los sacas todos, del mayor al menor. ¿Qué es lo caro?
+options:
+  - Insertar
+  - Sacar
+  - Las dos cosas por igual
+answer: 1
+explain: Cada vez hay que recorrer todo lo que queda para encontrar el mayor.
+```
+

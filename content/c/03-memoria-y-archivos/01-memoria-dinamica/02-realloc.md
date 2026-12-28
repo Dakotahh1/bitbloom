@@ -45,6 +45,17 @@ int main(void) {
 
 Agrandar de a una casilla obliga a copiar todo el arreglo en cada dato nuevo. Duplicar la capacidad cada vez que se llena hace que las copias sean pocas: para llegar a mil datos, unas diez ampliaciones. Así funcionan por dentro las listas de lenguajes como Python.
 
+```pip
+idea: La cantidad dice cuántos datos hay y la capacidad cuántos caben. Se agranda solo cuando son iguales y llega otro dato.
+question: Partes con capacidad 4 y la duplicas cada vez que se llena. ¿Con qué capacidad terminas al guardar 9 números?
+options:
+  - "9"
+  - "12"
+  - "16"
+answer: 2
+explain: "Pasa de 4 a 8 y de 8 a 16: cuando llega el noveno, las 8 casillas ya están ocupadas."
+```
+
 > [!IMPORTANT]
 > No escribas `v = realloc(v, ...)` directamente. Si `realloc` falla, devuelve `NULL` y perderías la única dirección del bloque original, sin poder liberarlo. Guarda el resultado en otra variable y revisa antes de reemplazar.
 

@@ -41,6 +41,17 @@ print("Saqué", ultimo, "y quedó", colores)
 > [!WARNING]
 > `remove(x)` produce un `ValueError` si `x` no está en la lista. Si no estás seguro, revisa antes con `if x in lista:`.
 
+```pip
+idea: "`remove` busca por valor y `pop`, por posición. `pop` además te entrega lo que sacó."
+question: x es [5, 8, 5]. ¿Cómo queda después de x.remove(5)?
+options:
+  - "[8]"
+  - "[8, 5]"
+  - "[5, 8]"
+answer: 1
+explain: Quita solo la primera aparición.
+```
+
 ## Buscar y contar
 
 | Método | Devuelve |
@@ -97,6 +108,17 @@ print(lista)
 ```
 
 Esto pasa porque las listas son mutables. Con números y textos no ocurre: una función no puede cambiar el valor de un `int` que recibió.
+
+```pip
+idea: "Si una función cambia la lista que recibió, cambia la tuya: es la misma lista, no una copia."
+question: Una función recibe una lista y le agrega un 0 con append, sin return. ¿Se ve el cambio afuera?
+options:
+  - No, falta el return
+  - Sí
+  - Solo si la lista se llama igual
+answer: 1
+explain: append modifica la lista que le pasaste, así que no hace falta devolverla.
+```
 
 ```quiz
 question: ¿Qué contiene x después de x = [3, 1, 2].sort()?

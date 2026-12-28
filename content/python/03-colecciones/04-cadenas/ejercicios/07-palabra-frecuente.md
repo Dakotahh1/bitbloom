@@ -69,3 +69,23 @@ print(f"Veces: {veces_mejor}")
 
 <!-- explicacion -->
 Los métodos se encadenan: `lower()` devuelve la frase en minúsculas y sobre ese resultado `split()` arma la lista. Una palabra repetida se cuenta varias veces, una por cada aparición, pero eso no cambia el resultado, solo repite la misma comparación. Los textos se comparan en orden alfabético con `<`, lo que resuelve el desempate.
+
+<!-- pasos -->
+1. Pasa la frase a minúsculas y sepárala en palabras.
+2. Cuenta cuántas veces aparece cada una.
+3. Guarda la que lleva más, y cámbiala si otra la supera.
+4. Si empatan, quédate con la que va antes en el alfabeto.
+
+<!-- ojo -->
+Una palabra con mayúscula y la misma sin mayúscula son una sola.
+
+<!-- pregunta -->
+```quiz
+question: ¿Qué palabra se muestra para «sol y luna y sol»?
+options:
+  - sol
+  - "y"
+  - luna
+answer: 0
+explain: sol y la palabra y aparecen dos veces cada una. En el alfabeto, sol va antes.
+```

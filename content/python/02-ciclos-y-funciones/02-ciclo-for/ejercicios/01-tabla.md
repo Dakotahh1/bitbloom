@@ -93,3 +93,22 @@ for i in range(1, 11):
 
 <!-- explicacion -->
 `range(1, 11)` genera del 1 al 10 porque el límite superior no se incluye. La variable `i` cuenta las vueltas y a la vez es el segundo factor de cada multiplicación.
+
+<!-- pasos -->
+1. Lee el número.
+2. Repite del 1 al 10, incluido el 10.
+3. En cada vuelta muestra la multiplicación completa en una línea.
+
+<!-- ojo -->
+Hay un espacio a cada lado de la x y del signo igual.
+
+<!-- pregunta -->
+```quiz
+question: La entrada es 4. ¿Cuál es la tercera línea?
+options:
+  - "3 x 4 = 12"
+  - "4 x 3 = 12"
+  - "4 x 2 = 8"
+answer: 1
+explain: Primero va el número leído y después el de la vuelta, que parte en 1.
+```

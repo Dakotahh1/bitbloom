@@ -128,3 +128,24 @@ int main(void) {
 
 <!-- explicacion -->
 La memoria que pide `invertida` sigue existiendo cuando la función termina, porque no es una variable local: por eso puede devolver su dirección. A cambio, desde ese momento `main` queda a cargo de liberarla. Cada `malloc` exitoso del programa tiene su `free`, también en el camino de error, donde se libera el original antes de salir.
+
+<!-- pasos -->
+1. Lee la cantidad, pide el arreglo justo y guarda los números.
+2. En la función, pide otro arreglo del mismo tamaño.
+3. Copia cada elemento en la posición contraria: el último va primero.
+4. Devuelve el arreglo nuevo.
+5. Muestra los dos y libera la memoria de ambos.
+
+<!-- ojo -->
+Relee qué dice el enunciado sobre el arreglo que recibe la función.
+
+<!-- pregunta -->
+```quiz
+question: Después de llamar a la función, ¿cómo queda el arreglo original?
+options:
+  - Al revés
+  - Igual que antes
+  - Vacío, porque sus datos se movieron
+answer: 1
+explain: La función crea un arreglo nuevo y del original solo lee.
+```

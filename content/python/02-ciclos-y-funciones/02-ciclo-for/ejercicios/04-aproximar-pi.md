@@ -78,3 +78,13 @@ print(f"Error: {abs(aproximacion - math.pi):.6f}")
 
 <!-- explicacion -->
 El denominador del término `k` es `2 * k + 1`: 1, 3, 5, 7... El signo depende de si `k` es par o impar. Con 100 mil términos el error todavía es de unas diez millonésimas: esta serie es famosa por ser hermosa, no por ser rápida.
+
+<!-- pasos -->
+1. Repite una vez por término, llevando una suma.
+2. Cada término usa un número impar: 1, 3, 5, según la vuelta.
+3. Súmalo o réstalo según si la vuelta es par o impar.
+4. Multiplica la suma por 4.
+5. Calcula la diferencia con pi, sin signo, y muestra las dos con 6 decimales.
+
+<!-- ojo -->
+El primer término se suma y el segundo se resta. El error nunca es negativo.

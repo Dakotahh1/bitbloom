@@ -215,3 +215,24 @@ public class Main {
 
 <!-- explicacion -->
 El conjunto hace dos trabajos a la vez: no guarda una lámina dos veces, y su `add` avisa si ya estaba. Por eso `faltan` es solo una resta: el tamaño del conjunto es la cantidad de láminas distintas pegadas. El mapa de repetidas es un `TreeMap` para que `describirRepetidas` las entregue de menor a mayor sin ordenar nada.
+
+<!-- pasos -->
+1. Una lámina existe si su número está entre 1 y el total.
+2. Al pegar, agrégala al conjunto, que te responde si era nueva.
+3. Si no era nueva, suma uno a sus repetidas en el mapa.
+4. Faltan el total menos las que están pegadas.
+5. Para describir las repetidas, recorre el mapa y junta cada número con cuántas sobran.
+
+<!-- ojo -->
+Se cuentan las que sobran: si la 3 salió tres veces, sobran dos.
+
+<!-- pregunta -->
+```quiz
+question: El álbum tiene 10 láminas y salen la 3, la 7, la 3 y la 11. ¿Cuántas faltan?
+options:
+  - "6"
+  - "7"
+  - "8"
+answer: 2
+explain: Solo pegaste la 3 y la 7. La otra 3 es repetida y la 11 no existe.
+```

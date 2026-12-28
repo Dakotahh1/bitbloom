@@ -1,0 +1,163 @@
+- question: ¿Qué es un orden topológico?
+  also:
+    - ordenar tareas que dependen de otras
+    - para qué sirve el orden topológico
+    - ordenar los nodos de un grafo dirigido
+  lesson: orden-topologico
+  answer: |
+    Es una lista de todos los nodos de un grafo dirigido en que cada arco apunta hacia adelante: si u va antes que v, u aparece primero.
+
+    Sirve cuando unas cosas dependen de otras: ramos con prerrequisitos, tareas de un proyecto, archivos que se compilan en cierto orden.
+- question: ¿Qué es un DAG?
+  also:
+    - grafo dirigido sin ciclos
+    - grafo dirigido acíclico
+  lesson: orden-topologico
+  answer: |
+    Es un grafo dirigido sin ciclos: partiendo de un nodo y siguiendo los arcos, nunca se vuelve a él. La sigla viene de *directed acyclic graph*.
+
+    Son justo los grafos que tienen un orden topológico.
+- question: ¿Cómo funciona el algoritmo de Kahn?
+  also:
+    - qué es Kahn
+    - sacar primero los nodos que no dependen de nadie
+    - orden topológico con una cola
+  lesson: orden-topologico#el-algoritmo-de-kahn
+  answer: |
+    Cuenta cuántos arcos llegan a cada nodo. Los que tienen cero no dependen de nadie, así que pueden ir primero.
+
+    Saca uno, ponlo en el orden y descuenta uno a cada sucesor. Los que llegan a cero quedan listos, y se repite hasta que no quede ninguno. Cuesta O(n + m).
+- question: ¿Para qué sirve el grado de entrada?
+  also:
+    - entrada[v] -= 1
+    - contar los arcos que llegan a un nodo
+  lesson: orden-topologico#el-algoritmo-de-kahn
+  answer: |
+    Dice cuántos predecesores de un nodo faltan por ponerse en el orden. Cada vez que sale uno, se descuenta. Cuando llega a cero, el nodo ya puede salir.
+
+    Se calcula al leer los arcos: por cada arco de u a v, `entrada[v] += 1`.
+- question: ¿Cómo sé si un grafo dirigido tiene un ciclo?
+  also:
+    - detectar un ciclo con Kahn
+    - a va antes que b y b va antes que a
+    - quedaron nodos fuera del orden topológico
+  lesson: orden-topologico#por-que-funciona
+  answer: |
+    Hay dos formas:
+
+    - Con **Kahn**: si el orden termina con menos de n nodos, hay un ciclo. Los que faltan nunca llegaron a cero.
+    - Con **DFS**: si un arco llega a un nodo que sigue abierto, cierra un ciclo.
+
+    El DFS permite además mostrar cuál es.
+- question: ¿Por qué mi orden es distinto al de la solución?
+  also:
+    - puede haber más de un orden topológico
+    - el orden topológico no es único
+  lesson: orden-topologico
+  answer: |
+    Porque casi siempre hay varios correctos. Si dos nodos no dependen uno del otro, pueden ir en cualquier orden entre ellos.
+
+    Por eso los ejercicios agregan una regla, como tomar siempre el de menor número. Si tu orden respeta los arcos pero no coincide, revisa esa regla.
+- question: ¿Cuándo uso un montículo en Kahn?
+  also:
+    - heapq en el orden topológico
+    - elegir siempre el disponible de menor número
+  lesson: orden-topologico#cuanto-cuesta
+  answer: |
+    Cuando hay una regla para elegir entre los nodos disponibles, como tomar el de menor número o el primero en orden alfabético. `heapq.heappop` siempre entrega el menor.
+
+    Con una cola salen en el orden en que quedaron disponibles, que puede ser otro. El montículo cuesta un poco más: O(n log n + m).
+- question: ¿Qué significan los colores blanco, gris y negro?
+  also:
+    - DFS con tres colores
+    - nodo gris o abierto
+  lesson: dfs-y-postorden#tres-colores
+  answer: |
+    Son el estado de cada nodo durante un DFS:
+
+    - **blanco**: todavía no se visita;
+    - **gris**: ya empezó, pero falta explorar parte de lo que se alcanza desde él;
+    - **negro**: ya terminó.
+
+    Los grises forman el camino desde donde partió el recorrido hasta donde está ahora.
+- question: ¿Qué es un arco de retroceso?
+  also:
+    - arco que cierra un ciclo
+    - arcos de árbol, de avance y cruzados
+  lesson: dfs-y-postorden#por-que-hacen-falta-dos-colores-para-lo-visitado
+  answer: |
+    Es un arco que llega a un nodo gris, uno que sigue abierto. Como desde ese nodo se llegó hasta aquí, el arco cierra un ciclo.
+
+    Si llega a uno blanco, es de árbol: el DFS sigue por ahí. Si llega a uno negro, es de avance o cruzado, y no forma ningún ciclo.
+- question: ¿Por qué no basta con marcar los visitados para buscar ciclos?
+  also:
+    - diferencia entre visitado y terminado
+    - llegar a un nodo ya visitado no siempre es un ciclo
+  lesson: dfs-y-postorden#por-que-hacen-falta-dos-colores-para-lo-visitado
+  answer: |
+    Porque a un nodo se puede llegar por dos caminos distintos sin que haya un ciclo. Con 0 → 1, 0 → 2 y 2 → 1, el 1 se encuentra dos veces, pero desde él no se vuelve.
+
+    Hay ciclo solo si el nodo visitado sigue **abierto**. Por eso se separa lo abierto de lo terminado.
+- question: ¿Por qué se da vuelta el postorden?
+  also:
+    - post[::-1]
+    - orden topológico con DFS
+  lesson: dfs-y-postorden#el-postorden-al-reves
+  answer: |
+    Porque en el postorden cada nodo aparece después de todo lo que se alcanza desde él, o sea, después de sus sucesores. En un orden topológico tiene que ir antes.
+
+    Al dar vuelta la lista, todos los arcos quedan apuntando hacia adelante. Sirve solo si el grafo no tiene ciclos.
+- question: ¿Uso Kahn o DFS?
+  also:
+    - diferencia entre Kahn y DFS
+    - cuál conviene para el orden topológico
+  lesson: dfs-y-postorden#kahn-o-dfs
+  answer: |
+    Los dos cuestan O(n + m). **Kahn** no usa recursión, y es natural si hay que elegir entre los disponibles o agrupar por etapas. **DFS** conviene si hay que mostrar el ciclo, y su postorden sirve para buscar componentes fuertemente conexas.
+- question: ¿Qué es una componente fuertemente conexa?
+  also:
+    - componentes fuertes
+    - poder ir y volver entre dos nodos
+  lesson: componentes-fuertes
+  answer: |
+    Es un grupo de nodos de un grafo dirigido en que se puede ir de cualquiera a cualquier otro. No basta con poder ir: también hay que poder volver.
+
+    Un nodo sin camino de vuelta desde ningún otro forma una componente él solo.
+- question: ¿Qué diferencia hay entre conexa y fuertemente conexa?
+  also:
+    - componentes de un grafo dirigido y de uno no dirigido
+    - diferencia entre componente conexa y componente fuerte
+  lesson: componentes-fuertes
+  answer: |
+    **Conexa** se usa en grafos no dirigidos, donde todo arco se recorre en los dos sentidos: si puedes ir, puedes volver.
+
+    **Fuertemente conexa** se usa en grafos dirigidos, donde ir no garantiza volver. Por eso exige un camino en cada sentido.
+- question: ¿Qué es el grafo reducido?
+  also:
+    - juntar cada componente en un solo nodo
+    - por qué el grafo reducido es un DAG
+  lesson: componentes-fuertes
+  answer: |
+    Es el grafo que queda al reemplazar cada componente fuertemente conexa por un solo nodo, y dejar solo los arcos que unen componentes distintas.
+
+    Nunca tiene ciclos, así que se puede ordenar y recorrer como cualquier DAG.
+- question: ¿Cómo funciona el algoritmo de Kosaraju?
+  also:
+    - encontrar las componentes fuertemente conexas
+    - los dos DFS de Kosaraju
+  lesson: componentes-fuertes#el-algoritmo-de-kosaraju
+  answer: |
+    1. Un DFS por todo el grafo, anotando el postorden.
+    2. Se invierten todos los arcos.
+    3. Se recorren los nodos desde el último en terminar. Desde cada uno que siga sin componente, un DFS en el grafo invertido encuentra una componente completa.
+
+    Son dos recorridos, así que cuesta O(n + m).
+- question: ¿Por qué Kosaraju invierte los arcos?
+  also:
+    - para qué sirve el grafo invertido
+    - recorrer los predecesores en el segundo DFS
+  lesson: componentes-fuertes#por-que-funciona
+  answer: |
+    Para que el segundo DFS no se escape de la componente. El último en terminar está en una a la que no llega ningún arco desde otra. Con los arcos invertidos, de ella no sale ninguno, y el recorrido la visita justo a ella.
+
+    Las componentes son las mismas en los dos grafos, porque ida y vuelta solo se intercambian.

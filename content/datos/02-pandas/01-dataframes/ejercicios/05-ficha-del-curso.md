@@ -86,3 +86,24 @@ print(f"Menor asistencia: {curso['nombre'][menor]} ({curso['asistencia'][menor]}
 
 <!-- explicacion -->
 Cada columna de un DataFrame es una Series que comparte el índice de la tabla. Por eso la etiqueta que entrega `idxmax` en la columna `nota` sirve para buscar el nombre de la misma fila en la columna `nombre`.
+
+<!-- pasos -->
+1. Cuántos estudiantes hay son las filas de la tabla.
+2. Los nombres de las columnas se pueden pasar a una lista.
+3. El promedio sale de la columna de las notas.
+4. Pide en qué fila está la mejor nota. Con esa fila busca el nombre y la nota.
+5. Haz lo mismo con la menor asistencia.
+
+<!-- ojo -->
+El promedio lleva dos decimales. Los otros valores se muestran como vienen en el archivo.
+
+<!-- pregunta -->
+```quiz
+question: Si Cata tuviera un 5.0, ¿quién tendría la mejor nota?
+options:
+  - Elena
+  - Ana
+  - Cata
+answer: 1
+explain: La nota más alta pasaría a ser 5.8, la de Ana.
+```

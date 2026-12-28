@@ -91,3 +91,23 @@ print("Asiento:", plano[pedido[0] - 1, pedido[1] - 1])
 
 <!-- explicacion -->
 `arange` crea los números y `reshape` los reparte en filas. Como el plano cuenta desde 0, a la fila y al asiento del enunciado se les resta 1. También podrías calcular el número con `(fila - 1) * columnas + asiento`, pero con el arreglo no hace falta pensar la fórmula.
+
+<!-- pasos -->
+1. Calcula cuántos asientos hay en total: las filas por los asientos de cada una.
+2. Crea los números del 1 hasta ese total, incluido, y acomódalos en una tabla con esa forma.
+3. Muestra la tabla.
+4. Pide el asiento por su fila y su columna.
+
+<!-- ojo -->
+Las filas y los asientos del pedido se cuentan desde 1, y los índices, desde 0.
+
+<!-- pregunta -->
+```quiz
+question: En una sala de 3 filas con 5 asientos cada una, ¿qué número tiene el primer asiento de la fila 2?
+options:
+  - "2"
+  - "5"
+  - "6"
+answer: 2
+explain: La primera fila termina en el 5, así que la segunda parte en el 6.
+```

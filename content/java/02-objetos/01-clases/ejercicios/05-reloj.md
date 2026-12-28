@@ -100,3 +100,13 @@ public class Main {
 
 <!-- explicacion -->
 Cada unidad solo se revisa cuando la anterior da la vuelta, por eso los `if` van uno dentro del otro. Para las horas, `% 24` hace la vuelta en una línea. Un reloj de pared funciona igual: el minutero solo se mueve cuando el segundero completa la vuelta.
+
+<!-- pasos -->
+1. Guarda las tres partes de la hora en el constructor.
+2. En cada avance suma un segundo. Si llega a 60, vuelve a cero y pasa uno a los minutos.
+3. Los minutos hacen lo mismo con las horas, y las horas vuelven a cero al llegar a 24.
+4. El texto muestra cada parte con dos cifras.
+5. En el principal, repite el avance las veces que te piden y muestra la hora.
+
+<!-- ojo -->
+Cada parte va siempre con dos cifras: 08, no 8.

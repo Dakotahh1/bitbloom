@@ -1,0 +1,263 @@
+- question: ¿Cómo saco el total o el promedio de una columna?
+  also:
+    - sumar una columna
+    - promedio de una columna
+    - el valor más alto de una columna
+  lesson: series#calcular
+  answer: |
+    Elige la columna y pídele la cuenta:
+
+    ```python
+    print(ventas["total"].sum())
+    print(ventas["total"].mean())
+    ```
+
+    `max()` y `min()` entregan el mayor y el menor, igual que en un arreglo. Si quieres saber en qué fila está el mayor, usa `idxmax()`.
+- question: ¿Qué hace head?
+  also:
+    - ver las primeras filas de una tabla
+    - para qué sirve tail
+    - mostrar las últimas filas
+  lesson: dataframes#leer-un-archivo-csv
+  answer: |
+    Muestra las primeras 5 filas. Con un número, esa cantidad: `ventas.head(3)`. `tail()` hace lo mismo con las últimas.
+
+    Sirve para mirar una tabla larga sin mostrarla entera, justo después de leerla.
+- question: ¿Cómo recorro las filas de una tabla?
+  also:
+    - hacer un for con un DataFrame
+    - calcular algo fila por fila
+  lesson: dataframes#crear-columnas
+  answer: |
+    Casi nunca hace falta. La cuenta se escribe con las columnas completas, y pandas la hace en cada fila:
+
+    ```python
+    ventas["total"] = ventas["unidades"] * ventas["precio"]
+    ```
+
+    Para quedarte con algunas filas se usa una condición, y para resumir, métodos como `sum` o `mean`. Es más corto y mucho más rápido que un ciclo.
+- question: ¿Qué es pandas?
+  also:
+    - para qué sirve pandas
+    - import pandas as pd
+    - diferencia entre NumPy y pandas
+  lesson: series
+  answer: |
+    Es la librería más usada para analizar datos en Python. Está construida sobre NumPy y agrega nombres: las columnas se piden por su nombre, y las filas, por su etiqueta.
+
+    ```python
+    import pandas as pd
+
+    ventas = pd.read_csv("ventas.csv")
+    ```
+- question: ¿Qué es una Series?
+  also:
+    - una columna de pandas
+    - pd.Series
+    - crear una Series
+  lesson: series
+  answer: |
+    Es una columna de datos con una etiqueta para cada uno. Esas etiquetas son el **índice**:
+
+    ```python
+    ventas = pd.Series([120, 95], index=["ene", "feb"])
+    print(ventas["feb"])   # 95
+    ```
+
+    Cada columna de un DataFrame es una Series.
+- question: ¿Qué es el índice de una tabla?
+  also:
+    - los números de la izquierda
+    - qué es el index
+    - las etiquetas de las filas
+  lesson: series
+  answer: |
+    Son las etiquetas de las filas: lo que aparece a la izquierda al mostrar la tabla. Si no das otras, pandas numera desde 0.
+
+    No es una columna, así que no aparece en `df.columns`. Puede ser cualquier dato que identifique a cada fila, como un mes o un código.
+- question: ¿Qué significa KeyError en pandas?
+  also:
+    - la columna no existe
+    - "KeyError: 0"
+    - no encuentra la columna
+  lesson: series#por-etiqueta-o-por-posicion
+  answer: |
+    Que pediste una columna o una etiqueta que no existe. El mensaje dice cuál.
+
+    Si es una columna, revisa las mayúsculas, las tildes y los espacios: `print(df.columns)` muestra los nombres exactos. Si escribiste `ventas[0]` para ver el primer dato, usa `ventas.iloc[0]`.
+- question: ¿Cómo saco el primer dato de una Series?
+  also:
+    - el último valor de una columna
+    - pedir un dato por su posición
+  lesson: series#por-etiqueta-o-por-posicion
+  answer: |
+    Con `iloc`, que cuenta posiciones desde 0:
+
+    ```python
+    ventas.iloc[0]     # el primero
+    ventas.iloc[-1]    # el último
+    ventas["mar"]      # el que tiene esa etiqueta
+    ```
+- question: ¿Qué hace describe?
+  also:
+    - resumen de una columna
+    - qué significan 25%, 50% y 75%
+    - qué son los cuartiles
+  lesson: series#calcular
+  answer: |
+    Resume los números de una columna: cuántos hay, el promedio, la desviación estándar, el menor, los cuartiles y el mayor.
+
+    Los cuartiles parten los datos ordenados en cuatro grupos iguales. Bajo el `25%` queda un cuarto de los datos, y el `50%` es la mediana.
+- question: ¿Qué es idxmax?
+  also:
+    - en qué fila está el mayor
+    - saber qué mes vendió más
+    - diferencia entre max e idxmax
+  lesson: series#calcular
+  answer: |
+    Entrega la **etiqueta** del mayor, y no cuánto vale:
+
+    ```python
+    ventas.max()      # 160
+    ventas.idxmax()   # 'abr'
+    ```
+
+    En una tabla, esa etiqueta es la fila: con ella buscas el resto de los datos. Para el menor está `idxmin`.
+- question: ¿Por qué me sale NaN al sumar dos Series?
+  also:
+    - sumar los datos de dos tablas
+    - para qué sirve fill_value
+  lesson: series#dos-series-se-alinean-por-etiqueta
+  answer: |
+    Porque pandas suma los que tienen la misma etiqueta. Si una está solo en una de las dos, no tiene con qué sumarse y queda como dato que falta.
+
+    Para que lo que falta cuente como cero:
+
+    ```python
+    local_a.add(local_b, fill_value=0)
+    ```
+- question: ¿Qué es un DataFrame?
+  also:
+    - una tabla de pandas
+    - crear una tabla con un diccionario
+    - pd.DataFrame
+  lesson: dataframes
+  answer: |
+    Es una tabla, con nombres en las columnas y etiquetas en las filas. Se puede crear con un diccionario, con una lista por columna:
+
+    ```python
+    curso = pd.DataFrame({
+        "nombre": ["Ana", "Benja"],
+        "nota": [5.5, 4.1],
+    })
+    ```
+
+    Casi siempre viene de un archivo, con `pd.read_csv`.
+- question: ¿Cómo leo un archivo CSV?
+  also:
+    - pd.read_csv
+    - qué es un CSV
+    - abrir una tabla desde un archivo
+    - FileNotFoundError
+  lesson: dataframes#leer-un-archivo-csv
+  answer: |
+    Con su nombre entre comillas:
+
+    ```python
+    ventas = pd.read_csv("ventas.csv")
+    ```
+
+    Un CSV es texto: una fila por línea, con las columnas separadas por comas. La primera línea trae los nombres. Si aparece `FileNotFoundError`, el nombre está mal escrito o el archivo no está en esa carpeta.
+- question: ¿Cómo sé cuántas filas tiene una tabla?
+  also:
+    - contar las filas de un DataFrame
+    - len de un DataFrame
+    - cuántas columnas tiene
+  lesson: dataframes#conocer-la-tabla
+  answer: |
+    Con `len(df)`, o con `df.shape`, que entrega las filas y las columnas:
+
+    ```python
+    len(ventas)        # 8
+    ventas.shape       # (8, 5)
+    ventas.shape[0]    # 8
+    ```
+- question: ¿Qué hace info?
+  also:
+    - ver los tipos de las columnas
+    - para qué sirve dtypes
+    - por qué info muestra None
+  lesson: dataframes#conocer-la-tabla
+  answer: |
+    Muestra las columnas, el tipo de cada una y cuántos datos tiene. Se llama sin `print`, porque ya muestra su informe: con `print` aparece un `None` al final.
+
+    Sirve para descubrir problemas. Si una columna de números aparece como `str`, hay algún texto escondido.
+- question: ¿Cómo elijo una columna?
+  also:
+    - mostrar solo algunas columnas
+    - por qué van dos corchetes para varias columnas
+    - diferencia entre un corchete y dos
+  lesson: dataframes#elegir-columnas
+  answer: |
+    Con su nombre entre corchetes. Para varias, con una lista de nombres:
+
+    ```python
+    ventas["producto"]                  # una Series
+    ventas[["producto", "unidades"]]    # un DataFrame
+    ```
+
+    Los corchetes de afuera eligen, y los de adentro son la lista.
+- question: ¿Cómo agrego una columna?
+  also:
+    - crear una columna nueva
+    - multiplicar dos columnas
+    - calcular el total de cada fila
+  lesson: dataframes#crear-columnas
+  answer: |
+    Asignándole algo a un nombre que todavía no existe:
+
+    ```python
+    ventas["total"] = ventas["unidades"] * ventas["precio"]
+    ```
+
+    La cuenta se hace en todas las filas a la vez, sin un ciclo. Si el nombre ya existe, esa columna se reemplaza.
+- question: ¿Cómo cuento cuántas veces aparece cada valor?
+  also:
+    - para qué sirve value_counts
+    - contar categorías
+    - el valor más repetido de una columna
+  lesson: dataframes#contar-categorias
+  answer: |
+    Con `value_counts`, que ordena del más frecuente al menos frecuente:
+
+    ```python
+    conteo = ventas["producto"].value_counts()
+    print(conteo.index[0], conteo.iloc[0])   # pan 3
+    ```
+
+    Con `normalize=True` entrega proporciones en vez de cantidades.
+- question: ¿Qué diferencia hay entre unique y nunique?
+  also:
+    - cuántos valores distintos hay
+    - los valores sin repetir de una columna
+  lesson: dataframes#contar-categorias
+  answer: |
+    `unique()` entrega los valores distintos, y `nunique()`, cuántos son:
+
+    ```python
+    ventas["local"].unique()     # Centro y Norte
+    ventas["local"].nunique()    # 2
+    ```
+- question: ¿Cómo paso una columna a una lista?
+  also:
+    - tolist de una columna
+    - los nombres de las columnas como lista
+  lesson: series#solo-los-valores-o-solo-las-etiquetas
+  answer: |
+    Con `tolist()`. Sirve para los valores, para las etiquetas y para los nombres de las columnas:
+
+    ```python
+    ventas["producto"].tolist()
+    ventas.index.tolist()
+    ventas.columns.tolist()
+    ```

@@ -105,3 +105,22 @@ int main(void) {
 
 <!-- explicacion -->
 Como sabemos que son exactamente diez líneas, `for` es la opción natural. La variable `i` cumple dos roles: cuenta las vueltas y es el segundo factor de cada multiplicación.
+
+<!-- pasos -->
+1. Lee el número.
+2. Repite diez veces, con un contador que vaya del 1 al 10.
+3. En cada vuelta muestra una línea: el número, el contador y el producto de los dos.
+
+<!-- ojo -->
+El número leído va siempre primero, y la tabla parte en 1, no en 0.
+
+<!-- pregunta -->
+```quiz
+question: Si la entrada es 3, ¿cuál es la cuarta línea?
+options:
+  - "4 x 3 = 12"
+  - "3 x 4 = 12"
+  - "3 x 3 = 9"
+answer: 1
+explain: Primero va el número que leíste y después el que cambia. La cuarta línea lo multiplica por 4.
+```

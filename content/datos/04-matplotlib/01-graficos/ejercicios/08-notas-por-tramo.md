@@ -78,3 +78,23 @@ plt.show()
 
 <!-- explicacion -->
 Cada tramo incluye su límite inferior y excluye el superior, así que un 4.0 cae en el segundo tramo y no en el primero. El último límite es 7.1 para que el 7.0 quede incluido. Un histograma haría parecido, pero con tramos propios y nombres claros el gráfico de barras se entiende mejor.
+
+<!-- pasos -->
+1. Anota dónde parte cada tramo. Cada uno llega hasta justo antes del siguiente.
+2. Por cada tramo, cuenta las notas que cumplen las dos condiciones.
+3. Muestra el nombre, la cuenta y el porcentaje sobre todas las notas.
+4. Dibuja una barra por tramo, con el título y el nombre del eje y.
+
+<!-- ojo -->
+El último tramo incluye el 7.0.
+
+<!-- pregunta -->
+```quiz
+question: ¿En qué tramo cae un 4.0?
+options:
+  - De 1.0 a 3.9
+  - De 4.0 a 4.9
+  - En los dos
+answer: 1
+explain: Cada nota cae en un solo tramo, y el 4.0 abre el segundo.
+```

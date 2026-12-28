@@ -242,3 +242,13 @@ int main(void) {
 BFS saca las casillas de la cola en orden de distancia, así que la primera salida que sale es la más cercana, y no hace falta comparar las distancias de todas. El recorrido sigue hasta vaciar la cola, y cada casilla que sale se cuenta como alcanzable.
 
 Cada casilla entra a la cola una vez y revisa 4 vecinos, así que el recorrido cuesta O(F · C). Los arreglos son globales porque con 2500 casillas ocuparían mucho espacio en la pila.
+
+<!-- pasos -->
+1. Numera las casillas y parte con todas sin distancia, salvo la tuya.
+2. Haz un recorrido en anchura. Un vecino sirve si está dentro del mapa, no es una pared y no tiene distancia.
+3. Cada casilla que sale de la cola cuenta como alcanzable.
+4. La primera salida que sale de la cola es la más cercana. Guarda su distancia.
+5. Si no apareció ninguna, dilo. Después muestra cuántas casillas contaste.
+
+<!-- ojo -->
+Aunque ya hayas encontrado una salida, todavía faltan casillas por contar.

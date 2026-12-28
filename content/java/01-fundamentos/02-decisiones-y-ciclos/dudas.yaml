@@ -1,0 +1,199 @@
+- question: ¿Por qué no se comparan textos con ==?
+  also:
+    - comparar strings
+    - diferencia entre == y equals
+    - mi if con un texto no entra
+    - qué hace equals
+  lesson: decisiones#comparar-textos-equals-no
+  answer: |
+    Un `String` es un objeto, y `==` pregunta si las dos variables apuntan al **mismo objeto**. Dos textos iguales pueden ser objetos distintos, como pasa con todo lo que lees del teclado.
+
+    Para saber si dicen lo mismo:
+
+    ```java
+    if (respuesta.equals("si"))
+    ```
+- question: ¿Cómo comparo textos sin importar las mayúsculas?
+  also:
+    - equalsIgnoreCase
+    - que acepte SI y si
+    - mayúsculas y minúsculas iguales
+  lesson: decisiones#comparar-textos-equals-no
+  answer: |
+    Con `equalsIgnoreCase`: `respuesta.equalsIgnoreCase("si")` acepta `si`, `SI` y `Si`.
+
+    Si vas a comparar varias veces o a usar un `switch`, pasa el texto a minúsculas una sola vez, con `toLowerCase()`.
+- question: ¿Cómo se escribe un if en Java?
+  also:
+    - if else
+    - else if
+    - hacer algo solo si se cumple una condición
+  lesson: decisiones
+  answer: |
+    Igual que en C: la condición entre paréntesis y el bloque entre llaves.
+
+    ```java
+    if (nota >= 4.0) {
+        System.out.println("Aprobado");
+    } else {
+        System.out.println("Reprobado");
+    }
+    ```
+
+    Con más casos se agregan `else if`. Se ejecuta solo el primero que se cumple.
+- question: ¿Por qué if (n) no compila?
+  also:
+    - int cannot be converted to boolean
+    - usar un número como condición
+    - un int no se puede usar donde se espera un boolean
+  lesson: decisiones
+  answer: |
+    En Java una condición tiene que ser `true` o `false`, y un número no es ninguno de los dos. Escribe la comparación completa: `if (n != 0)`.
+
+    También aparece si pusiste un solo `=`: `if (n = 0)` asigna en vez de comparar.
+- question: ¿Qué significan && y ||?
+  also:
+    - combinar condiciones
+    - dos condiciones en un if
+    - qué significa ! en una condición
+    - y lógico, o lógico
+  lesson: decisiones
+  answer: |
+    `&&` es **y**: se tienen que cumplir las dos. `||` es **o**: basta con una. `!` da vuelta la condición.
+
+    Entre 0 y 120 es `edad >= 0 && edad <= 120`. Fuera de ese rango es `edad < 0 || edad > 120`.
+- question: ¿Cómo funciona el switch?
+  also:
+    - qué es case
+    - para qué sirve default
+    - comparar una variable con varios valores
+  lesson: decisiones#switch
+  answer: |
+    Compara una variable con varios valores fijos y salta al `case` que coincide. Si ninguno coincide, va a `default`. Sirve con `int`, `char` y `String`.
+
+    Para rangos, como una nota mayor que 4, no sirve: ahí va un `if`.
+- question: ¿Por qué se ejecutan varios case?
+  also:
+    - olvidé el break en el switch
+    - el switch sigue de largo
+    - se ejecuta también el default
+  lesson: decisiones#switch
+  answer: |
+    Falta un `break`. Al terminar un `case` sin `break`, la ejecución sigue en el de abajo, aunque su valor no coincida.
+
+    A veces se hace a propósito, para que dos valores compartan el mismo bloque.
+- question: ¿Qué es el operador ternario?
+  also:
+    - signo de pregunta y dos puntos
+    - if en una sola línea
+    - "qué hace ? :"
+  lesson: decisiones#el-operador-ternario
+  answer: |
+    Elige entre dos valores en una línea: si la condición se cumple entrega el primero; si no, el segundo.
+
+    ```java
+    String tipo = edad >= 18 ? "adulto" : "menor";
+    ```
+
+    Es para elegir un valor. Si quieres hacer cosas distintas, usa `if`.
+- question: ¿Uso for, while o do-while?
+  also:
+    - diferencia entre while y do-while
+    - cuándo uso cada ciclo
+    - cuál ciclo conviene
+  lesson: ciclos
+  answer: |
+    - `for`: sabes cuántas vueltas das.
+    - `while`: no lo sabes, y puede que no haya ninguna.
+    - `do-while`: el bloque tiene que correr al menos una vez, como al pedir un dato hasta que sea válido.
+- question: ¿Cómo leo hasta que no queden datos?
+  also:
+    - leer sin saber cuántos son
+    - qué hace hasNextInt
+    - readLine devuelve null
+    - qué es el fin de datos
+  lesson: ciclos#leer-hasta-que-se-acaben-los-datos
+  answer: |
+    `readLine()` entrega `null` cuando ya no hay líneas. Lee una antes del ciclo y otra al final de cada vuelta:
+
+    ```java
+    String linea = lector.readLine();
+    while (linea != null) {
+        // usar linea
+        linea = lector.readLine();
+    }
+    ```
+
+    Con `Scanner` se pregunta antes de leer: `while (sc.hasNextInt())`. En la consola, **Fin de datos** avisa que no viene nada más.
+- question: ¿Por qué mi ciclo no termina nunca?
+  also:
+    - ciclo infinito
+    - el programa se queda pegado
+    - no se detiene
+  lesson: ciclos#while
+  answer: |
+    Porque la condición nunca pasa a ser falsa. Revisa que dentro del ciclo cambie la variable de la condición: que `i` avance, que se lea el dato siguiente o que `n` se divida.
+
+    Un `;` justo después de `while (...)` también lo deja pegado: el ciclo queda vacío.
+- question: ¿Cómo hago un menú?
+  also:
+    - repetir hasta que elija salir
+    - menú con opciones
+    - do while con switch
+  lesson: ciclos#un-menu
+  answer: |
+    Con un `do-while` que muestra las opciones y lee una, y un `switch` adentro que la atiende. El ciclo termina cuando eligen salir:
+
+    ```java
+    do {
+        // mostrar, leer opcion y atenderla
+    } while (opcion != 0);
+    ```
+
+    El `break` de cada `case` sale del `switch`, no del menú.
+- question: ¿Qué hacen break y continue?
+  also:
+    - salir de un ciclo antes de tiempo
+    - saltarse una vuelta
+    - cortar el for
+  lesson: ciclos#break-y-continue
+  answer: |
+    `break` termina el ciclo en ese momento. `continue` deja la vuelta a medias y pasa a la siguiente.
+
+    Dentro de un `switch`, el `break` solo sale del `switch`.
+- question: ¿Por qué la variable no existe después del ciclo?
+  also:
+    - variable declarada dentro del for
+    - cannot find symbol después del while
+    - alcance de una variable
+    - la variable del do while no se reconoce en la condición
+  lesson: ciclos#do-while
+  answer: |
+    Una variable existe solo entre las llaves donde la declaraste. Si la necesitas después del ciclo, o en la condición de un `do-while`, declárala antes y dale su valor adentro.
+- question: ¿Cómo pido un dato hasta que sea válido?
+  also:
+    - validar un dato
+    - volver a preguntar si está mal
+    - número fuera de rango
+  lesson: ciclos#do-while
+  answer: |
+    Con un `do-while`: lee, revisa y repite mientras el dato esté mal.
+
+    ```java
+    do {
+        nota = Integer.parseInt(lector.readLine());
+    } while (nota < 1 || nota > 7);
+    ```
+
+    La condición dice cuándo **seguir pidiendo**, así que describe los datos malos.
+- question: ¿Cómo busco el mayor de los datos que leo?
+  also:
+    - el máximo de una lista
+    - encontrar el máximo
+    - buscar el menor
+    - el mayor sale 0
+  lesson: ciclos
+  answer: |
+    Guarda el primero como el mayor hasta ahora y compáralo con cada uno que llega. Si aparece uno más grande, pasa a ser el mayor.
+
+    No partas con 0: si todos son negativos, el resultado sería un número que nadie escribió.

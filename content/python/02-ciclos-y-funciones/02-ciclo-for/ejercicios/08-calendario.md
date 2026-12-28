@@ -81,3 +81,23 @@ if columna != 1:
 
 <!-- explicacion -->
 Si el mes empieza el miércoles, columna 3, hay que dejar dos celdas vacías antes: `range(1, inicio)` da justo esa cantidad de vueltas. Después, cada día ocupa una celda y la variable `columna` recuerda dónde va. Al escribir en la columna 7 termina la semana, así que se salta de línea y se vuelve a la columna 1. Si el último día no cae en domingo, la línea quedó abierta y el `print()` final la cierra.
+
+<!-- pasos -->
+1. Muestra tantas celdas vacías como días hay antes del primero.
+2. Recorre los días mostrando cada uno seguido de una tabulación.
+3. Lleva la cuenta de la columna: después del domingo, salta de línea y vuelve al lunes.
+4. Si el mes no terminó en domingo, cierra la última línea.
+
+<!-- ojo -->
+Si el mes empieza en lunes, no hay celdas vacías.
+
+<!-- pregunta -->
+```quiz
+question: El mes empieza en jueves, el día 4. ¿Cuántas celdas vacías van antes del 1?
+options:
+  - "4"
+  - "3"
+  - "1"
+answer: 1
+explain: Quedan vacías las del lunes, el martes y el miércoles.
+```

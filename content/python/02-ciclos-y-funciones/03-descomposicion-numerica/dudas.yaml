@@ -1,0 +1,71 @@
+- question: ¿Cómo separo los dígitos de un número?
+  also:
+    - último dígito de un número
+    - qué hace n % 10
+    - quitar el último dígito
+  lesson: digitos#las-dos-operaciones-clave
+  answer: |
+    Con dos operaciones: `n % 10` te da el último dígito y `n // 10` lo quita. Repite mientras quede número:
+
+    ```python
+    while n > 0:
+        digito = n % 10
+        n = n // 10
+    ```
+
+    Los dígitos salen de derecha a izquierda.
+- question: ¿Cómo sumo los dígitos de un número?
+  also:
+    - contar los dígitos
+    - cuántos dígitos tiene
+    - sumar las cifras
+  lesson: digitos#contar-y-sumar-digitos
+  answer: |
+    Sácalos uno por uno y, en cada vuelta, súmalos y cuéntalos:
+
+    ```python
+    while n > 0:
+        suma += n % 10
+        cantidad += 1
+        n //= 10
+    ```
+- question: ¿Cómo doy vuelta un número?
+  also:
+    - invertir un número
+    - escribir un número al revés
+    - saber si es capicúa
+  lesson: digitos#invertir-un-numero
+  answer: |
+    Arma el resultado agregando cada dígito a la derecha: `invertido = invertido * 10 + n % 10`. Multiplicar por 10 abre un lugar, y el dígito lo ocupa.
+- question: ¿Por qué mi número queda en 0 al final?
+  also:
+    - perdí el número original
+    - guardar una copia antes del ciclo
+    - la variable cambió de valor
+  lesson: digitos#contar-y-sumar-digitos
+  answer: |
+    Porque el ciclo le va quitando dígitos hasta que no queda nada. Si lo necesitas después, guarda una copia antes: `original = n`.
+- question: ¿Qué pasa si el número es 0?
+  also:
+    - el ciclo no entra con 0
+    - cantidad de dígitos del cero
+    - el caso del cero
+  lesson: digitos#el-caso-del-cero
+  answer: |
+    Con `while n > 0` el ciclo no da ninguna vuelta, y la cuenta queda en 0 aunque el 0 tiene un dígito. Trátalo aparte, con un `if` antes del ciclo.
+- question: ¿Cómo saco los dígitos de un número negativo?
+  also:
+    - el número tiene signo menos
+    - resto con negativos
+    - para qué sirve abs
+  lesson: digitos#el-caso-del-cero
+  answer: |
+    Quítale el signo antes, con `abs(n)`. En Python `//` redondea hacia abajo, y con un negativo los dígitos salen mal.
+- question: ¿Por qué no puedo usar str para separar los dígitos?
+  also:
+    - convertir el número a texto
+    - resolverlo sin textos
+    - hacerlo solo con operaciones
+  lesson: digitos
+  answer: |
+    En tus programas puedes, pero estos ejercicios piden hacerlo con operaciones. Así practicas `%` y `//`, que también sirven para cambiar de base, separar horas y minutos o buscar divisores.

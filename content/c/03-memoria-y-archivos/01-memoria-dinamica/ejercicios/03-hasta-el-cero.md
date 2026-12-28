@@ -97,3 +97,24 @@ int main(void) {
 
 <!-- explicacion -->
 El arreglo crece solo cuando hace falta: con 11 números pasa de 4 a 8 y de 8 a 16. Antes de guardar cada dato se revisa si queda espacio. El puntero auxiliar `nuevo` protege el bloque original si `realloc` llegara a fallar.
+
+<!-- pasos -->
+1. Pide un arreglo con la capacidad inicial y parte con cero datos.
+2. Lee un número y repite mientras no sea el cero.
+3. Antes de guardarlo, revisa si el arreglo está lleno. Si lo está, duplica su capacidad.
+4. Guarda el número en la primera casilla libre, cuéntalo y lee el siguiente.
+5. Muestra la cantidad, la capacidad y los números desde el último hasta el primero.
+
+<!-- ojo -->
+La capacidad se duplica solo cuando llega un número y ya no queda lugar.
+
+<!-- pregunta -->
+```quiz
+question: Llegan cinco números y después el 0. ¿Cuál es la capacidad final?
+options:
+  - "4"
+  - "5"
+  - "8"
+answer: 2
+explain: Al llegar el quinto, las 4 casillas están ocupadas y la capacidad se duplica.
+```

@@ -14,6 +14,17 @@ Cada gráfico responde mejor a un tipo de pregunta:
 
 Ya viste líneas y barras. Esta lección muestra los otros dos tipos.
 
+```pip
+idea: Escribe primero la pregunta que quieres responder. El gráfico sale de ahí, y no al revés.
+question: Quieres ver si las personas más altas calzan un número mayor. ¿Qué gráfico usas?
+options:
+  - Un histograma
+  - Barras
+  - Dispersión
+answer: 2
+explain: "Son dos variables por persona: la altura y el número de calzado."
+```
+
 ## Histogramas: cómo se reparten los datos
 
 Un histograma divide el rango de los datos en tramos, llamados **bins**, y dibuja una barra por tramo con cuántos datos caen en él. Muestra dónde se concentran los valores, si son simétricos y si hay valores sueltos lejos del resto.
@@ -50,6 +61,10 @@ plt.show()
 ```
 
 El 1.5 de la sección B queda como un punto aparte: está tan lejos del resto que el gráfico lo marca.
+
+```pip
+idea: "Un punto lejos del resto no siempre es un error. Búscalo en los datos antes de borrarlo: puede ser lo más interesante."
+```
 
 ## Dispersión: la relación entre dos variables
 

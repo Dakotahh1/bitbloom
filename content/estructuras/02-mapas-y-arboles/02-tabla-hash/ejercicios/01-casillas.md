@@ -157,3 +157,24 @@ int main(void) {
 La función recorre la cadena hasta el `'\0'` y acumula el resultado en un `unsigned int`, que da la vuelta sin problemas cuando se pasa de su rango. Convertir cada carácter a `unsigned char` evita valores negativos si aparece una letra con tilde.
 
 Con la misma lista de palabras, una capacidad de 7 produce otras colisiones que una de 13: la casilla depende de los dos, del hash y de la capacidad.
+
+<!-- pasos -->
+1. El hash parte en el número fijo. Por cada letra, multiplica lo que llevas por 33 y suma la letra.
+2. El resto de dividir ese número por la capacidad es la casilla.
+3. Mira si esa casilla ya le había tocado a otra palabra. Si es así, avisa y cuenta una colisión.
+4. Si no, déjala marcada como usada.
+5. Al terminar, muestra cuántas colisiones hubo.
+
+<!-- ojo -->
+El hash va en un entero sin signo. Con signo podría salir negativo, y esa casilla no existe.
+
+<!-- pregunta -->
+```quiz
+question: Tres palabras caen en la misma casilla. ¿Cuántas colisiones se cuentan?
+options:
+  - "1"
+  - "2"
+  - "3"
+answer: 1
+explain: La primera la encontró libre. Las otras dos, no.
+```

@@ -100,3 +100,12 @@ for i in range(n):
 
 <!-- explicacion -->
 El orden de los elementos dentro de la tupla define el criterio de orden: como las tuplas se comparan de izquierda a derecha, `(puntos, diferencia, nombre)` ordena por puntos y desempata por diferencia. En C necesitaste una función de comparación; aquí basta con armar bien la tupla. Los partidos perdidos (`partes[3]`) no se usan para nada, así que ni siquiera hace falta convertirlos.
+
+<!-- pasos -->
+1. Por cada equipo, calcula sus puntos y su diferencia de goles.
+2. Guárdalos en una tupla que empiece por lo que decide el orden.
+3. Ordena la lista de mayor a menor.
+4. Muestra cada equipo con su lugar, y la diferencia siempre con su signo.
+
+<!-- ojo -->
+Los partidos perdidos vienen en la línea, pero no suman puntos.

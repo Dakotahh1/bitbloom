@@ -118,3 +118,13 @@ int main(void) {
 
 <!-- explicacion -->
 La función combina las dos formas de entregar resultados: con `return` dice cuántas soluciones hay, y por los punteros entrega cuáles son. Así `main` sabe cuántos valores mostrar sin revisar el discriminante otra vez. La comparación final importa cuando `a` es negativo: dividir por un número negativo invierte el orden, y `r1` termina siendo la mayor.
+
+<!-- pasos -->
+1. Calcula el discriminante.
+2. Si es negativo no hay soluciones, y si es cero hay una sola.
+3. Si es positivo, calcula las dos y deja la menor en el primer puntero.
+4. Devuelve cuántas soluciones encontraste.
+5. En la función principal, usa esa cantidad para decidir qué mostrar.
+
+<!-- ojo -->
+Cuando a es negativo, la solución que lleva la resta ya no es la menor.

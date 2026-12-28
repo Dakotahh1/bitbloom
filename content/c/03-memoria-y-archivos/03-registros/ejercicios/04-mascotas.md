@@ -139,3 +139,23 @@ int main(void) {
 
 <!-- explicacion -->
 Como la cantidad de mascotas se conoce recién al ejecutar, el arreglo se pide con `malloc` del tamaño justo y se usa igual que uno normal, con `m[i].campo`. El espacio al comienzo de `" %29[^\n]"` salta el salto de línea que quedó pendiente de la lectura anterior. Guardar la posición de la mayor, y no solo su edad, permite mostrar después todos sus datos.
+
+<!-- pasos -->
+1. Pide memoria para la cantidad de mascotas.
+2. Lee el nombre completo, con sus espacios, y después la especie y la edad.
+3. Recorre el arreglo sumando las edades y recordando la posición de la mayor.
+4. Muestra los datos de esa mascota y el promedio con un decimal.
+
+<!-- ojo -->
+El nombre puede tener espacios, y el promedio lleva un decimal.
+
+<!-- pregunta -->
+```quiz
+question: Luna y Max tienen 12 años, la mayor edad, y Luna se leyó primero. ¿Quién se muestra?
+options:
+  - Luna
+  - Max
+  - Los dos
+answer: 0
+explain: Si varias tienen la mayor edad, se muestra la primera.
+```

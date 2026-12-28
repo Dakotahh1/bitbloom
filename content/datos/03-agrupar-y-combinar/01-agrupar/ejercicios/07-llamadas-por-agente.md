@@ -117,3 +117,22 @@ print("Más llamadas:", cuantas.idxmax())
 
 <!-- explicacion -->
 `size()` cuenta filas, sin mirar ninguna columna en particular. El resultado es una Series con un valor por agente, y su `idxmax` es la etiqueta del mayor, es decir, el nombre del agente.
+
+<!-- pasos -->
+1. Agrupa por agente y cuenta las filas de cada grupo.
+2. Agrupa de nuevo y suma los minutos.
+3. El que atendió más es la etiqueta del conteo más alto.
+
+<!-- ojo -->
+Quien atendió más llamadas no siempre es quien sumó más minutos.
+
+<!-- pregunta -->
+```quiz
+question: Un agente atendió 2 llamadas, de 10 y de 5.5 minutos. ¿Qué sale junto a su nombre en la segunda lista?
+options:
+  - "2"
+  - "7.8"
+  - "15.5"
+answer: 2
+explain: Ahí van los minutos que sumó.
+```

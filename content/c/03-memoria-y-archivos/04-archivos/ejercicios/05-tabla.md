@@ -95,3 +95,23 @@ int main(void) {
 
 <!-- explicacion -->
 Es el mismo ciclo de una tabla de multiplicar, con `fprintf` en vez de `printf`. El modo `"w"` crea el archivo, y si ya existía lo vacía antes de escribir. `fclose` asegura que todo lo escrito quede guardado de verdad: hasta ese momento, parte del texto puede seguir esperando en memoria.
+
+<!-- pasos -->
+1. Lee el número.
+2. Abre el archivo para escribir y revisa que haya resultado.
+3. Repite del 1 al 10, escribiendo en cada vuelta una línea de la tabla.
+4. Cierra el archivo y muestra el aviso en la consola.
+
+<!-- ojo -->
+La tabla va en el archivo. En la consola sale solo el aviso.
+
+<!-- pregunta -->
+```quiz
+question: La entrada es 3. ¿Cuál es la última línea de tabla.txt?
+options:
+  - "10 x 3 = 30"
+  - "3 x 10 = 30"
+  - Tabla del 3 guardada en tabla.txt
+answer: 1
+explain: Primero va el número leído y después el del 1 al 10. El aviso va a la consola.
+```

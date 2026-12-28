@@ -88,3 +88,22 @@ print("Unidades:", ventas["unidades"].sum())
 
 <!-- explicacion -->
 Cada pregunta es una línea: `len` cuenta las filas, `nunique` los valores distintos y `sum` suma la columna. El caso oculto es un archivo con encabezado y sin ventas: los tres conteos dan 0 sin que tengas que revisar nada aparte.
+
+<!-- pasos -->
+1. Cada fila es una venta: cuenta las filas de la tabla.
+2. Cuenta cuántos valores distintos tiene la columna del producto.
+3. Suma la columna de las unidades.
+
+<!-- ojo -->
+En «Unidades» va una suma, y no cuántas ventas hubo.
+
+<!-- pregunta -->
+```quiz
+question: Hay 3 ventas de pan y 2 de leche. ¿Cuántos productos distintos son?
+options:
+  - "5"
+  - "2"
+  - "3"
+answer: 1
+explain: Pan y leche. Que se repitan no cambia la cuenta.
+```

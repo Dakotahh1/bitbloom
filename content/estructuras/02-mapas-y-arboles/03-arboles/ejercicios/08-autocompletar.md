@@ -151,3 +151,12 @@ int main(void) {
 En orden alfabético, todas las palabras que empiezan con un prefijo quedan juntas, y ninguna es menor que el prefijo mismo. Por eso `map_upper_bound` lleva directo a la primera, en O(log n), y el recorrido sigue con `map_next` hasta la primera palabra que ya no empieza igual.
 
 Cada consulta cuesta O(log n + k), con k las palabras sugeridas. Con una tabla hash no se podría: el prefijo no es una clave, y las palabras no guardan ningún orden.
+
+<!-- pasos -->
+1. Guarda una copia de cada palabra como clave de un mapa ordenado.
+2. Para cada prefijo, pide la primera clave que no sea menor que él.
+3. Desde ahí avanza en orden mientras la palabra empiece con el prefijo.
+4. Cuenta las que muestras. Si no hubo ninguna, dilo.
+
+<!-- ojo -->
+Compara solo tantas letras como tiene el prefijo, y no la palabra entera.

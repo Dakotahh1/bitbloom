@@ -1,0 +1,391 @@
+# Caza el bug (Algoritmos). `bugLine` es la línea (desde 1) con el error y `fix` la línea corregida.
+# level: 1 algoritmos iterativos e invariantes; 2 divide y vencerás, recurrencias y grafos;
+# 3 programación dinámica, reducciones y heurísticas.
+
+- level: 1
+  code: |
+    temperaturas = [-5, -2, -9, -1]
+    mayor = 0
+    for t in temperaturas:
+        if t > mayor:
+            mayor = t
+    print(mayor)
+  bugLine: 2
+  fix: "mayor = temperaturas[0]"
+  explain: "Partir en 0 rompe la invariante cuando todos son negativos: mayor siempre debe ser uno de los elementos ya revisados."
+
+- level: 1
+  code: |
+    v = [2, 4, 6, 8, 10]
+    x = 10
+    lo, hi = 0, len(v) - 1
+    encontrado = False
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if v[mid] == x:
+            encontrado = True
+            break
+        elif v[mid] < x:
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    print(encontrado)
+  bugLine: 5
+  fix: "while lo <= hi:"
+  explain: "Con lo < hi, el ciclo termina sin revisar el tramo de un solo elemento, que aquí es justo el 10."
+
+- level: 1
+  code: |
+    a, b = 84, 36
+    while b != 0:
+        a, b = b, a // b
+    print(a)
+  bugLine: 3
+  fix: "    a, b = b, a % b"
+  explain: "Euclides usa el resto, no el cociente: mcd(a, b) = mcd(b, a % b)."
+
+- level: 1
+  code: |
+    v = [3, 1, 2]
+    inversiones = 0
+    for i in range(len(v)):
+        for j in range(i):
+            if v[i] > v[j]:
+                inversiones += 1
+    print(inversiones)
+  bugLine: 5
+  fix: "        if v[j] > v[i]:"
+  explain: "Una inversión es un par en que el de la izquierda es mayor; como j < i, hay que preguntar si v[j] > v[i]."
+
+- level: 1
+  code: |
+    n = 20
+    primo = [True] * (n + 1)
+    primo[0] = primo[1] = False
+    for i in range(2, n + 1):
+        if primo[i]:
+            for j in range(i, n + 1, i):
+                primo[j] = False
+    print([i for i in range(n + 1) if primo[i]])
+  bugLine: 6
+  fix: "        for j in range(i * i, n + 1, i):"
+  explain: "Los múltiplos se tachan desde i · i: partir en i tacha al propio primo."
+
+- level: 1
+  code: |
+    # Ordena de menor a mayor
+    v = [4, 2, 5, 1]
+    for i in range(1, len(v)):
+        x = v[i]
+        j = i - 1
+        while j >= 0 and v[j] < x:
+            v[j + 1] = v[j]
+            j -= 1
+        v[j + 1] = x
+    print(v)
+  bugLine: 6
+  fix: "    while j >= 0 and v[j] > x:"
+  explain: "Para ordenar de menor a mayor se corren a la derecha los elementos mayores que x."
+
+- level: 1
+  code: |
+    # ¿Hay dos números que sumen 14?
+    v = [1, 4, 6, 8, 10, 12]
+    i, j = 0, len(v) - 1
+    while i < j and v[i] + v[j] != 14:
+        if v[i] + v[j] < 14:
+            j -= 1
+        else:
+            j -= 1
+    print(i < j)
+  bugLine: 6
+  fix: "        i += 1"
+  explain: "Si la suma es menor que 14 hay que agrandarla, y eso se logra avanzando i hacia los números más grandes."
+
+- level: 1
+  code: |
+    # Cuántas veces hay que duplicar 1 para llegar al menos a 1000
+    n = 1
+    pasos = 0
+    while n < 1000:
+        n = n + 2
+        pasos += 1
+    print(pasos)
+  bugLine: 5
+  fix: "    n = n * 2"
+  explain: "Duplicar es multiplicar por 2: así el ciclo da unas log₂ 1000 ≈ 10 vueltas en vez de 500."
+
+- level: 1
+  code: |
+    def potencia(b, e):
+        r = 1
+        while e > 0:
+            if e % 2 == 1:
+                r *= b
+            b *= 2
+            e //= 2
+        return r
+    print(potencia(2, 10))
+  bugLine: 6
+  fix: "        b *= b"
+  explain: "En cada vuelta la base se eleva al cuadrado, b, b², b⁴, b⁸…, para aprovechar los bits del exponente."
+
+- level: 2
+  code: |
+    def mezclar(a, b):
+        r = []
+        i = j = 0
+        while i < len(a) and j < len(b):
+            if a[i] <= b[j]:
+                r.append(a[i])
+                i += 1
+            else:
+                r.append(b[j])
+                j += 1
+        return r + a[i:]
+    print(mezclar([1, 5, 9], [2, 3, 10, 12]))
+  bugLine: 11
+  fix: "    return r + a[i:] + b[j:]"
+  explain: "Cuando una lista se acaba, lo que queda de la otra también debe ir al final, y aquí quedaban el 10 y el 12."
+
+- level: 2
+  code: |
+    def suma(v, lo, hi):
+        if lo == hi:
+            return 0
+        if hi - lo == 1:
+            return v[lo]
+        mid = (lo + hi) // 2
+        return suma(v, lo, mid) + suma(v, mid + 1, hi)
+    print(suma([4, 8, 15, 16, 23, 42], 0, 6))
+  bugLine: 7
+  fix: "    return suma(v, lo, mid) + suma(v, mid, hi)"
+  explain: "Con tramos de lo a hi sin incluir hi, las mitades son [lo, mid) y [mid, hi): con mid + 1 se pierde v[mid]."
+
+- level: 2
+  code: |
+    def buscar(v, x, lo, hi):
+        if lo > hi:
+            return -1
+        mid = (lo + hi) // 2
+        if v[mid] == x:
+            return mid
+        if v[mid] > x:
+            return buscar(v, x, mid + 1, hi)
+        return buscar(v, x, lo, mid - 1)
+    print(buscar([3, 6, 9, 12, 15, 18], 15, 0, 5))
+  bugLine: 7
+  fix: "    if v[mid] < x:"
+  explain: "Si v[mid] es menor que x, x solo puede estar a la derecha de mid."
+
+- level: 2
+  code: |
+    def potencia(b, e):
+        if e == 0:
+            return 1
+        m = potencia(b, e // 2)
+        if e % 2 == 0:
+            return m * m
+        return m * m * e
+    print(potencia(3, 5))
+  bugLine: 7
+  fix: "    return m * m * b"
+  explain: "Si el exponente es impar, b^e = (b^(e // 2))² · b: falta multiplicar por la base, no por el exponente."
+
+- level: 2
+  code: |
+    from collections import deque
+    g = {0: [1, 2], 1: [3], 2: [3], 3: [4], 4: []}
+    dist = {0: 0}
+    cola = deque([0])
+    while cola:
+        u = cola.popleft()
+        for v in g[u]:
+            if v not in dist:
+                dist[v] = dist[u]
+                cola.append(v)
+    print(dist[4])
+  bugLine: 9
+  fix: "            dist[v] = dist[u] + 1"
+  explain: "Cada arco suma un paso: v está a una distancia más que u."
+
+- level: 2
+  code: |
+    g = {0: [1], 1: [0], 2: [3], 3: [2], 4: []}
+    visto = set()
+    def dfs(u):
+        visto.add(u)
+        for v in g[u]:
+            if v not in visto:
+                dfs(v)
+    componentes = 0
+    for u in g:
+        if u in visto:
+            dfs(u)
+            componentes += 1
+    print(componentes)
+  bugLine: 10
+  fix: "    if u not in visto:"
+  explain: "Cada componente nueva empieza en un nodo que todavía no se visitó."
+
+- level: 2
+  code: |
+    from collections import deque
+    suc = {0: [1, 2], 1: [3], 2: [3], 3: []}
+    grado = {0: 0, 1: 1, 2: 1, 3: 2}
+    cola = deque([0])
+    orden = []
+    while cola:
+        u = cola.popleft()
+        orden.append(u)
+        for v in suc[u]:
+            grado[v] -= 1
+            if grado[v] == 1:
+                cola.append(v)
+    print(orden)
+  bugLine: 11
+  fix: "        if grado[v] == 0:"
+  explain: "Un nodo queda disponible cuando ya no le queda ninguna precedencia pendiente, es decir, cuando su grado llega a 0."
+
+- level: 2
+  code: |
+    # T(n) = 2T(n/2) + n, con T(1) = 1
+    def t(n):
+        if n == 1:
+            return 1
+        return t(n // 2) + n
+    print(t(16))
+  bugLine: 5
+  fix: "    return 2 * t(n // 2) + n"
+  explain: "La recurrencia tiene dos subproblemas de la mitad del tamaño: falta el factor 2."
+
+- level: 2
+  code: |
+    g = {"a": ["b", "c"], "b": ["d"], "c": ["d"], "d": []}
+    def caminos(u):
+        if u == "d":
+            return 1
+        total = 1
+        for v in g[u]:
+            total += caminos(v)
+        return total
+    print(caminos("a"))
+  bugLine: 5
+  fix: "    total = 0"
+  explain: "Los caminos desde u son la suma de los caminos desde cada sucesor; partir en 1 cuenta caminos que no llegan a d."
+
+- level: 3
+  code: |
+    memo = {}
+    def fib(n):
+        if n < 2:
+            return n
+        if n in memo:
+            return memo[n]
+        r = fib(n - 1) + fib(n - 2)
+        return r
+    print(fib(25), len(memo))
+  bugLine: 7
+  fix: "    r = memo[n] = fib(n - 1) + fib(n - 2)"
+  explain: "Si el resultado no se guarda en memo, la memoización no sirve: cada llamada vuelve a calcular todo."
+
+- level: 3
+  code: |
+    pesos, valores, C = [3, 4], [5, 6], 6
+    dp = [0] * (C + 1)
+    for p, v in zip(pesos, valores):
+        for c in range(p, C + 1):
+            dp[c] = max(dp[c], dp[c - p] + v)
+    print(dp[C])
+  bugLine: 4
+  fix: "    for c in range(C, p - 1, -1):"
+  explain: "De menor a mayor, dp[c - p] ya puede incluir el mismo objeto y se usaría dos veces; de mayor a menor, cada objeto se usa una vez."
+
+- level: 3
+  code: |
+    monedas = [3, 5]
+    m = 7
+    INF = float("inf")
+    dp = [0] * (m + 1)
+    for x in range(1, m + 1):
+        for c in monedas:
+            if c <= x and dp[x - c] + 1 < dp[x]:
+                dp[x] = dp[x - c] + 1
+    print(dp[m] if dp[m] < INF else "imposible")
+  bugLine: 4
+  fix: "dp = [0] + [INF] * m"
+  explain: "Para un mínimo, las casillas sin calcular deben partir en infinito; en 0 parecen alcanzables sin ninguna moneda."
+
+- level: 3
+  code: |
+    a, b = "CASA", "ASAR"
+    dp = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
+    for i in range(1, len(a) + 1):
+        for j in range(1, len(b) + 1):
+            if a[i - 1] == b[j - 1]:
+                dp[i][j] = dp[i - 1][j - 1] + 1
+            else:
+                dp[i][j] = dp[i - 1][j] + dp[i][j - 1]
+    print(dp[-1][-1])
+  bugLine: 8
+  fix: "            dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])"
+  explain: "Si las letras son distintas se descarta una de las dos y se queda con la mejor opción: es un máximo, no una suma."
+
+- level: 3
+  code: |
+    actividades = [(0, 10), (1, 3), (4, 6), (7, 9)]
+    fin = 0
+    cuenta = 0
+    for a, b in sorted(actividades):
+        if a >= fin:
+            cuenta += 1
+            fin = b
+    print(cuenta)
+  bugLine: 4
+  fix: "for a, b in sorted(actividades, key=lambda x: x[1]):"
+  explain: "El voraz correcto elige primero la actividad que termina antes; ordenar por inicio toma (0, 10) y bloquea todas las demás."
+
+- level: 3
+  code: |
+    v = [7, 3, 9, 4]
+    certificado = [1, 3]
+    objetivo = 7
+    print(sum(certificado) == objetivo)
+  bugLine: 4
+  fix: "print(sum(v[i] for i in certificado) == objetivo)"
+  explain: "El certificado trae posiciones: hay que sumar los valores que están en ellas, 3 + 4 = 7."
+
+- level: 3
+  code: |
+    ruta = [0, 3, 2, 1, 4]
+    i, k = 1, 3
+    ruta = ruta[:i] + ruta[i:k][::-1] + ruta[k + 1:]
+    print(ruta)
+  bugLine: 3
+  fix: "ruta = ruta[:i] + ruta[i:k + 1][::-1] + ruta[k + 1:]"
+  explain: "El tramo que invierte 2-opt va de i a k, incluido k: en Python es ruta[i:k + 1]. Si no, se pierde una ciudad."
+
+- level: 3
+  code: |
+    d = [[0, 2, 9, 4], [2, 0, 6, 3], [9, 6, 0, 5], [4, 3, 5, 0]]
+    ruta = [0]
+    pendientes = [1, 2, 3]
+    while pendientes:
+        u = ruta[-1]
+        v = min(pendientes, key=lambda x: d[u][x])
+        ruta.append(v)
+        pendientes.remove(u)
+    print(ruta)
+  bugLine: 8
+  fix: "    pendientes.remove(v)"
+  explain: "La ciudad que se acaba de visitar es v, y es la que deja de estar pendiente."
+
+- level: 3
+  code: |
+    n = 4
+    aristas = {(0, 1), (1, 2), (2, 3)}
+    complemento = [(a, b) for a in range(n) for b in range(a + 1, n) if (a, b) in aristas]
+    print(complemento)
+  bugLine: 3
+  fix: "complemento = [(a, b) for a in range(n) for b in range(a + 1, n) if (a, b) not in aristas]"
+  explain: "El complemento tiene justo los arcos que faltan: así, una clique de un grafo es un conjunto independiente del otro."

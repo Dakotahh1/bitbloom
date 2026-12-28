@@ -51,6 +51,17 @@ qsort(arreglo, cantidad, tamañoDeCadaElemento, funcionComparar);
 
 Los parámetros son de tipo `const void *`, un puntero "genérico" que puede apuntar a cualquier cosa. Lo primero que haces dentro es convertirlo al tipo real: `*(const int *)a` significa "trata `a` como un puntero a `int` y lee el valor".
 
+```pip
+idea: "La función de comparación dice quién va antes: negativo si es el primero, positivo si es el segundo, cero si da lo mismo."
+question: Quieres ordenar de mayor a menor. ¿Qué devuelve tu función si el primero es 9 y el segundo es 4?
+options:
+  - Un número negativo
+  - Un número positivo
+  - Cero
+answer: 0
+explain: Quieres el 9 antes que el 4, y negativo significa que el primero va antes.
+```
+
 > [!WARNING]
 > Es tentador escribir `return x - y;`. Funciona con números chicos, pero si la resta se sale del rango de un `int` el signo queda mal y el orden falla. Las comparaciones explícitas son más seguras.
 
@@ -98,6 +109,10 @@ int main(void) {
     }
     return 0;
 }
+```
+
+```pip
+idea: Para ordenar con dos criterios, compara por el primero y pasa al segundo solo si empatan.
 ```
 
 La expresión `condición ? valor1 : valor2` es el **operador ternario**: vale `valor1` si la condición es verdadera y `valor2` si no. Es un `if` compacto que devuelve un valor.

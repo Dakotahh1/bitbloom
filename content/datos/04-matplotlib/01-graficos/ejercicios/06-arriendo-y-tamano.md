@@ -93,3 +93,24 @@ plt.show()
 
 <!-- explicacion -->
 El gráfico muestra que el arriendo sube con el tamaño, pero menos que en proporción: el metro cuadrado sale más barato en los departamentos grandes. El cálculo por metro cuadrado lo confirma con un número.
+
+<!-- pasos -->
+1. Crea una columna con el arriendo dividido por los metros cuadrados.
+2. Muestra su promedio con un decimal.
+3. Busca en qué fila está el menor, y muestra los metros de esa fila.
+4. Dibuja un punto por departamento, con los metros en el eje x y el arriendo en el eje y.
+5. Haz los puntos semitransparentes, y agrega el título y los ejes.
+
+<!-- ojo -->
+Se pide el tamaño del más conveniente, y no su arriendo.
+
+<!-- pregunta -->
+```quiz
+question: Uno de 40 m² cuesta 400, y uno de 100 m² cuesta 800. ¿Cuál es más conveniente por metro?
+options:
+  - El de 40
+  - El de 100
+  - Da lo mismo
+answer: 1
+explain: El primero sale a 10 por metro, y el segundo, a 8.
+```

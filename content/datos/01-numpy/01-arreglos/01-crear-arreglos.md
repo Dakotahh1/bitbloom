@@ -29,6 +29,17 @@ print(arreglo * 2)
 
 Hay otras dos diferencias: todos los elementos de un arreglo son del mismo tipo y su tamaño queda fijo al crearlo. A cambio, los arreglos son mucho más rápidos y traen cientos de funciones para calcular.
 
+```pip
+idea: Con un arreglo, la operación se escribe una vez y se aplica a todos los elementos. No hace falta un ciclo.
+question: ¿Qué muestra print(np.array([1, 2]) + 10)?
+options:
+  - "[1 2 10]"
+  - "[11 12]"
+  - Un error
+answer: 1
+explain: El 10 se suma a cada elemento.
+```
+
 ## Forma, tamaño y tipo
 
 | Atributo | Qué dice |
@@ -90,6 +101,17 @@ print("Forma:", notas.shape)
 ```
 
 La forma `(3, 4)` se lee "3 filas y 4 columnas". Todas las filas deben tener el mismo largo.
+
+```pip
+idea: En NumPy van siempre primero las filas y después las columnas, también al pedir un dato.
+question: Una tabla tiene las notas de 30 personas en 4 pruebas, con una persona por fila. ¿Cuál es su forma?
+options:
+  - (4, 30)
+  - (30, 4)
+  - (120,)
+answer: 1
+explain: Son 30 filas y 4 columnas.
+```
 
 `reshape` acomoda los mismos datos en otra forma, siempre que el total calce. Si en una dimensión pones `-1`, NumPy la calcula:
 

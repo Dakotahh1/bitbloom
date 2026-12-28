@@ -1,0 +1,6 @@
+title: Cátedra 2
+description: Herencia, clases abstractas, interfaces y polimorfismo en tres problemas de desarrollo. El primero tiene el formato de una cátedra, con colecciones ya escritas. Sin excepciones ni archivos.
+module: abstraccion
+kind: certamen
+timeLimit: 100
+difficulty: dificil

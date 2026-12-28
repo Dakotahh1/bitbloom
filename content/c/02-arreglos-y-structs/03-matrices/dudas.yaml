@@ -1,0 +1,77 @@
+- question: ¿Qué es una matriz?
+  also:
+    - arreglo de dos dimensiones
+    - declarar una matriz
+    - para qué sirve una matriz
+  lesson: matrices
+  answer: |
+    Una tabla de casillas del mismo tipo, con filas y columnas. `int m[3][4];` tiene 3 filas y 4 columnas, y `m[0][2]` es la casilla de la primera fila y la tercera columna.
+- question: ¿Qué índice va primero, la fila o la columna?
+  also:
+    - m[i][j] qué es cada uno
+    - orden de los índices en una matriz
+    - confundo filas y columnas
+  lesson: matrices
+  answer: |
+    Primero la fila y después la columna: `m[2][0]` es la tercera fila, primera columna. En la declaración es igual: `int m[3][4]` tiene 3 filas y 4 columnas.
+- question: ¿Cómo recorro una matriz?
+  also:
+    - dos for para una matriz
+    - leer una matriz
+    - pasar por todas las casillas
+  lesson: matrices#recorrer-una-matriz
+  answer: |
+    Con dos ciclos anidados: el de afuera para las filas y el de adentro para las columnas. El salto de línea va al terminar cada fila.
+
+    ```c
+    for (int i = 0; i < f; i++) {
+        for (int j = 0; j < c; j++) {
+            scanf("%d", &m[i][j]);
+        }
+    }
+    ```
+- question: ¿Cómo sumo una fila o una columna?
+  also:
+    - total por columna
+    - recorrer por columnas
+    - sumar los elementos de cada fila
+  lesson: matrices#recorridos-tipicos
+  answer: |
+    Para una fila dejas fijo `i` y mueves `j`. Para una columna dejas fijo `j` y mueves `i`. Pon la suma en cero dentro del ciclo de afuera, para que cada total parta de nuevo.
+- question: ¿Cómo paso una matriz a una función?
+  also:
+    - parámetro de dos dimensiones
+    - por qué son obligatorias las columnas
+    - función que recibe una matriz
+  lesson: matrices#matrices-en-funciones
+  answer: |
+    Las filas pueden quedar vacías, pero las columnas no: el compilador las necesita para saber dónde empieza cada fila.
+
+    ```c
+    void mostrar(int m[][COLS], int filas);
+    ```
+- question: ¿Cómo encuentro las diagonales de una matriz?
+  also:
+    - diagonal principal y secundaria
+    - i == j
+    - fórmula de la diagonal secundaria
+    - sumar la diagonal
+  lesson: matrices#recorridos-tipicos
+  answer: |
+    En una matriz de `n` por `n`, la principal son las casillas `m[i][i]` y la secundaria `m[i][n - 1 - i]`. Basta con un solo ciclo, porque en cada fila hay una de cada una.
+- question: ¿Cómo alineo las columnas al mostrar una matriz?
+  also:
+    - números de distinto largo se desordenan
+    - qué hace %4d
+    - mostrar una tabla derecha
+  lesson: matrices#recorrer-una-matriz
+  answer: |
+    Con un ancho fijo en `printf`: `%4d` usa siempre 4 espacios y deja el número a la derecha. Si el ejercicio pide separar con un solo espacio, usa `%d` normal.
+- question: ¿Qué tamaño le pongo a la matriz si viene en la entrada?
+  also:
+    - máximo de filas y columnas
+    - matriz de tamaño variable
+    - declarar la matriz antes de leer
+  lesson: matrices#matrices-en-funciones
+  answer: |
+    Declárala con el máximo que permite el enunciado, por ejemplo `int m[20][20]`, y recorre solo las filas y columnas que leíste.

@@ -37,6 +37,17 @@ int main(void) {
 
 `grupo[i]` es un `Persona` y `grupo[i].nombre` su cadena. Que la memoria venga de `malloc` no cambia nada en la forma de usarla.
 
+```pip
+idea: Un arreglo de structs pedido con `malloc` se usa igual que uno normal. Solo cambia que tú pides la memoria y tú la liberas.
+question: Quieres lugar para 20 personas. ¿Cuánto le pides a malloc?
+options:
+  - "20"
+  - sizeof(Persona)
+  - "20 * sizeof(Persona)"
+answer: 2
+explain: "malloc cuenta bytes: la cantidad de registros por lo que ocupa cada uno, con todos sus campos."
+```
+
 ## Leer nombres con espacios
 
 `scanf("%s", ...)` corta en el primer espacio, así que no sirve para "María José". Una alternativa es el formato `%[^\n]`, que lee todo hasta el fin de línea:
@@ -80,6 +91,17 @@ int main(void) {
 ```
 
 El formato `%-12s` reserva 12 espacios para el texto y lo alinea a la izquierda, útil para mostrar columnas.
+
+```pip
+idea: Solo puedes ordenar por algo que esté guardado en el registro. Si importa el orden de llegada, anótalo en un campo al leer.
+question: Ordenas por prioridad y, si empatan, quieres que vaya primero quien llegó antes. ¿Qué necesita el struct?
+options:
+  - Solo la prioridad, qsort conserva el orden de llegada
+  - La prioridad y el número de llegada
+  - La prioridad y el nombre
+answer: 1
+explain: qsort no promete dejar a los que empatan en el orden en que estaban.
+```
 
 ## Buscar por nombre
 

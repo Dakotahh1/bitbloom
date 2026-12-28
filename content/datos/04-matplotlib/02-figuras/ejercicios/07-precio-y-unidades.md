@@ -94,3 +94,22 @@ plt.show()
 
 <!-- explicacion -->
 Con `kind="scatter"`, pandas toma las columnas por su nombre y pone los nombres en los ejes. El gráfico muestra la tendencia general: los productos baratos se venden más.
+
+<!-- pasos -->
+1. Quédate con las tres filas que tienen más unidades, ya ordenadas, y muéstralas.
+2. Pide a la tabla completa un gráfico de dispersión, y di qué columna va en cada eje.
+3. Ponle el título y muéstralo.
+
+<!-- ojo -->
+El gráfico lleva todos los productos, y no solo los tres de la lista.
+
+<!-- pregunta -->
+```quiz
+question: Se pide un gráfico «de las unidades según el precio». ¿Qué va en el eje y?
+options:
+  - El precio
+  - Las unidades
+  - El nombre del producto
+answer: 1
+explain: Lo que viene después de «según» va en el eje x.
+```

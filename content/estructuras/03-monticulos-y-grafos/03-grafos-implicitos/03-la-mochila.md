@@ -7,6 +7,17 @@ Tienes una mochila que aguanta cierto peso y `n` objetos, cada uno con su peso y
 
 Cada objeto se lleva o no se lleva, así que hay 2^n formas de elegir: con 20 objetos, más de un millón, y con 40, más de un billón. Revisarlas todas no es práctico, pero la vuelta atrás puede descartar muchas sin mirarlas.
 
+```pip
+idea: Lo que crece así no se arregla con un computador más rápido. Hay que descartar grupos completos de elecciones sin mirarlos.
+question: Con 20 objetos hay más de un millón de formas de elegir. ¿Y con 21?
+options:
+  - Unas pocas más
+  - El doble
+  - "21 veces más"
+answer: 1
+explain: "Cada forma anterior se divide en dos: con el objeto nuevo y sin él."
+```
+
 ## Dos podas
 
 La función `probar(i, ...)` decide qué hacer con el objeto `i`: primero prueba llevarlo, si cabe, y después prueba no llevarlo. Esto ya poda todas las elecciones que se pasan del peso. La segunda poda usa una **cota**: si el valor que se lleva, más el de **todos** los objetos que faltan, no supera la mejor solución encontrada, esa rama no puede mejorar nada y se abandona.
@@ -75,6 +86,10 @@ Con cota: valor 377, 8054 llamadas
 ```
 
 Las dos versiones encuentran el mismo valor, pero con la cota hacen unas 150 veces menos llamadas. La cota es generosa, porque supone que todo lo que falta cabría, y aun así descarta casi todo el árbol. Una cota más ajustada poda todavía más.
+
+```pip
+idea: Una cota puede prometer de más, pero nunca de menos. Si prometiera menos de lo posible, podrías descartar la mejor solución.
+```
 
 > [!NOTE]
 > Cuando la capacidad es un número pequeño, hay otra técnica, la **programación dinámica**, que calcula el mejor valor para cada capacidad posible de 0 a W, objeto por objeto, en O(n · W). No la necesitas para este curso, pero vale la pena conocer su nombre.

@@ -1,0 +1,103 @@
+- question: ¿Cómo quito los repetidos de una lista?
+  also:
+    - sacar los repetidos
+    - que cada valor aparezca una sola vez
+    - eliminar los duplicados
+  lesson: metodos#agregar-elementos
+  answer: |
+    Arma otra lista y agrega cada elemento solo si todavía no está en ella. Para preguntarlo sirve `in`. Quitarlos de la misma lista mientras la recorres es más enredado, porque los demás se corren de lugar.
+- question: ¿Qué es un método?
+  also:
+    - función que se llama con un punto
+    - diferencia entre un método y una función
+    - qué significa el punto en lista.append
+  lesson: metodos
+  answer: |
+    Una función que pertenece a un tipo de dato y se llama con un punto: `lista.append(5)`. Lo que va antes del punto es la lista sobre la que trabaja. En cambio, `len(lista)` es una función común, y la lista va entre los paréntesis.
+- question: ¿Qué diferencia hay entre append e insert?
+  also:
+    - agregar al principio de la lista
+    - insertar en una posición
+    - poner un elemento al comienzo
+  lesson: metodos#agregar-elementos
+  answer: |
+    `append(x)` agrega al final. `insert(i, x)` pone el elemento en la posición `i` y corre los demás hacia la derecha: `fila.insert(0, "Ana")` lo deja primero.
+- question: ¿Qué diferencia hay entre remove y pop?
+  also:
+    - borrar por valor o por posición
+    - sacar el último elemento
+    - eliminar un valor de la lista
+    - eliminar un elemento de la lista
+  lesson: metodos#eliminar-elementos
+  answer: |
+    `remove(x)` busca un **valor** y quita el primero que encuentra. `pop(i)` quita el de una **posición** y te lo entrega. Sin nada entre los paréntesis, `pop()` saca el último.
+- question: ¿Cómo ordeno una lista?
+  also:
+    - qué hace sort
+    - ordenar de menor a mayor
+    - diferencia entre sort y sorted
+  lesson: metodos#ordenar-e-invertir
+  answer: |
+    Con `lista.sort()`, que la deja de menor a mayor. Si no quieres tocar la original, `sorted(lista)` entrega una lista nueva ya ordenada.
+- question: ¿Cómo ordeno de mayor a menor?
+  also:
+    - orden descendente
+    - qué hace reverse=True
+    - del más alto al más bajo
+  lesson: metodos#ordenar-e-invertir
+  answer: |
+    Con `lista.sort(reverse=True)`. Ojo: `lista.reverse()` solo da vuelta el orden que ya tenía, sin ordenar.
+- question: ¿Por qué mi lista queda en None?
+  also:
+    - x = lista.sort() da None
+    - perdí la lista al ordenarla
+    - append me devuelve None
+  lesson: metodos#ordenar-e-invertir
+  answer: |
+    Porque `sort`, `append` y `reverse` cambian la lista ahí mismo y devuelven `None`. Escribe `lista.sort()` solo, sin guardar lo que entrega.
+- question: ¿Cómo cuento los repetidos de una lista?
+  also:
+    - qué hace count
+    - cuántas veces se repite un número
+    - contar un valor en la lista
+  lesson: metodos#buscar-y-contar
+  answer: |
+    Con `lista.count(x)`, que dice cuántas veces aparece ese valor. Da 0 si no está.
+- question: ¿En qué posición está un valor?
+  also:
+    - qué hace index
+    - buscar la posición de un elemento
+    - is not in list
+  lesson: metodos#buscar-y-contar
+  answer: |
+    `lista.index(x)` da la posición de la primera aparición. Si el valor no está, produce un `ValueError`, así que pregunta antes con `if x in lista:`.
+- question: ¿Cómo leo varios datos en una línea?
+  also:
+    - qué hace split
+    - convertir una línea en una lista
+    - números separados por espacios
+  lesson: metodos#de-una-linea-de-texto-a-una-lista
+  answer: |
+    Con `split`, que corta la línea por los espacios y entrega una lista de textos. Si son números, conviértelos uno por uno:
+
+    ```python
+    numeros = []
+    for t in input().split():
+        numeros.append(int(t))
+    ```
+- question: ¿Por qué se saltan elementos al borrar?
+  also:
+    - borrar mientras recorro la lista
+    - remove dentro de un for
+    - quedan elementos sin eliminar
+  lesson: metodos#eliminar-elementos
+  answer: |
+    Al borrar uno, los que siguen se corren un lugar y el ciclo pasa de largo por el que ocupó ese sitio. Arma una lista nueva con los que quieres conservar, o recorre una copia: `for x in lista.copy():`.
+- question: ¿Por qué la función cambió mi lista?
+  also:
+    - pasar una lista a una función
+    - la lista cambia afuera de la función
+    - que la función no modifique la lista
+  lesson: metodos#listas-y-funciones
+  answer: |
+    Porque recibe la misma lista, no una copia. Si la modifica, el cambio se ve afuera. Para evitarlo, trabaja sobre `lista.copy()`.

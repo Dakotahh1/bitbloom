@@ -1,0 +1,220 @@
+- question: ¿Qué es un mapa?
+  also:
+    - para qué sirve un mapa
+    - pares de clave y valor
+    - un diccionario en C
+  lesson: el-tda-mapa
+  answer: |
+    Es una colección de pares **(clave, valor)** donde se llega al valor a partir de la clave, sin recorrer todo: el precio de un producto por su nombre, o cuántas veces apareció una palabra.
+
+    Las claves no se repiten. Los valores sí pueden repetirse.
+- question: ¿Cómo creo un mapa?
+  also:
+    - '#include "map.h"'
+    - map_create y map_insert
+    - agregar un par a un mapa
+  lesson: el-tda-mapa#sus-operaciones
+  answer: |
+    ```c
+    #include "map.h"
+
+    Map *M = map_create(hash_string, equal_string);
+    map_insert(M, clave, valor);
+    MapPair *par = map_search(M, clave);
+    map_destroy(M);
+    ```
+
+    La clave y el valor son punteros. Si las claves son enteros, se crea con `hash_int` y `equal_int`.
+- question: ¿Qué son hash_string y equal_string?
+  also:
+    - hash_int y equal_int
+    - las dos funciones que recibe map_create
+  lesson: el-tda-mapa#claves-de-texto-y-claves-numericas
+  answer: |
+    Son dos funciones que le dicen al mapa cómo tratar tus claves: una convierte la clave en un número y la otra dice si dos claves son iguales.
+
+    Con textos se usan `hash_string` y `equal_string`, y con enteros, `hash_int` y `equal_int`. Si no corresponden a tus claves, las búsquedas fallan.
+- question: ¿Cómo leo el valor de un par?
+  also:
+    - par->value y par->key
+    - qué es un MapPair
+    - "*(int *) par->value"
+  lesson: el-tda-mapa#una-lista-de-precios
+  answer: |
+    `map_search` devuelve un `MapPair *` con dos campos, `key` y `value`. Los dos son `void *`, así que hay que convertirlos al tipo que guardaste:
+
+    ```c
+    int *precio = par->value;
+    printf("%d\n", *precio);
+
+    char *nombre = par->key;
+    ```
+
+    Antes revisa que el par no sea `NULL`.
+- question: ¿Cómo sé si una clave está en el mapa?
+  also:
+    - ver si algo ya está en el mapa
+    - map_search devuelve NULL
+    - buscar una clave que no existe
+    - se cae al buscar en un mapa
+  lesson: el-tda-mapa#sus-operaciones
+  answer: |
+    Con `map_search`: devuelve el par, o `NULL` si la clave no está.
+
+    ```c
+    MapPair *par = map_search(M, clave);
+    if (par == NULL) {
+        printf("No está\n");
+    }
+    ```
+
+    Usar `par->value` sin revisar esto hace que el programa se caiga cuando la clave falta.
+- question: ¿Cómo cambio el valor de una clave?
+  also:
+    - map_insert no cambia el valor
+    - actualizar un valor en un mapa
+    - insertar una clave que ya existe
+  lesson: el-tda-mapa#cambiar-un-valor
+  answer: |
+    Busca el par y cambia lo que guarda. `map_insert` no hace nada si la clave ya está:
+
+    ```c
+    MapPair *par = map_search(precios, "pan");
+    if (par != NULL) {
+        *(int *) par->value = 2100;
+    }
+    ```
+- question: ¿Por qué hay que copiar las claves?
+  also:
+    - todas las claves quedan iguales
+    - el mapa solo guarda la última palabra leída
+    - para qué sirve la función copiar
+  lesson: el-tda-mapa#claves-que-duran
+  answer: |
+    Porque el mapa guarda la **dirección** de la clave, y no su texto. Si siempre lees en el mismo arreglo, todas las claves apuntan ahí y terminan diciendo lo último que leíste.
+
+    Copia cada clave nueva antes de insertarla. Para buscar no hace falta, porque `map_search` solo compara.
+- question: ¿Cómo recorro un mapa?
+  also:
+    - map_first y map_next
+    - mostrar todos los pares de un mapa
+  lesson: el-tda-mapa#recorrer-y-liberar
+  answer: |
+    ```c
+    for (MapPair *par = map_first(M); par != NULL; par = map_next(M)) {
+        printf("%s\n", (char *) par->key);
+    }
+    ```
+
+    Pasa por todos los pares, pero en un orden que no se puede aprovechar. No insertes ni elimines mientras recorres.
+- question: ¿Por qué el mapa sale desordenado?
+  also:
+    - el mapa no respeta el orden en que inserté
+    - mostrar un mapa en orden alfabético
+    - ordenar las claves de un mapa
+  lesson: conjuntos-y-orden#mostrar-en-orden
+  answer: |
+    Porque ubica cada clave donde la pueda encontrar rápido, y no en el orden en que llegó.
+
+    - Para el **orden de llegada**, guarda las claves también en una lista.
+    - Para el **orden alfabético**, copia las claves a un arreglo y ordénalo con `qsort`.
+- question: ¿Cómo libero la memoria de un mapa?
+  also:
+    - map_destroy no libera los valores
+    - qué hago con lo que devuelve map_remove
+    - liberar las claves y los valores
+  lesson: el-tda-mapa#recorrer-y-liberar
+  answer: |
+    Recórrelo, libera lo que pediste tú y después destrúyelo:
+
+    ```c
+    for (MapPair *par = map_first(M); par != NULL; par = map_next(M)) {
+        free(par->key);
+        free(par->value);
+    }
+    map_destroy(M);
+    ```
+
+    Si sacas un par con `map_remove`, te toca liberar su clave, su valor y también el par.
+- question: ¿Cómo cuento palabras con un mapa?
+  also:
+    - contar repetidos con un mapa
+    - sumar uno al valor de una clave
+    - (*veces)++
+  lesson: contar-y-agrupar#contar
+  answer: |
+    Busca cada palabra. Si no está, entra con cuenta 1. Si está, se le suma 1:
+
+    ```c
+    int *veces = par->value;
+    (*veces)++;
+    ```
+
+    Los paréntesis importan: `*veces++` mueve el puntero y no cambia la cuenta.
+- question: ¿Cómo agrupo datos con un mapa?
+  also:
+    - un mapa con listas como valor
+    - agrupar los que comparten algo
+  lesson: contar-y-agrupar#agrupar
+  answer: |
+    Haz que el valor de cada clave sea una lista. Si la clave no está, crea la lista e insértala. Si está, usa la que ya tiene. El dato se agrega en los dos casos:
+
+    ```c
+    if (par == NULL) {
+        grupo = list_create();
+        map_insert(M, clave, grupo);
+    } else {
+        grupo = par->value;
+    }
+    list_pushBack(grupo, dato);
+    ```
+- question: ¿Qué es un conjunto?
+  also:
+    - guardar datos sin repetir
+    - saber si ya vi un dato
+    - sacar los repetidos
+  lesson: conjuntos-y-orden#un-conjunto-es-un-mapa-sin-valores
+  answer: |
+    Es una colección sin repetidos que responde una sola pregunta: ¿está este dato? Se arma con un mapa donde solo importan las claves, y el valor queda en `NULL`:
+
+    ```c
+    map_insert(S, &datos[i], NULL);
+    if (map_search(S, &x) != NULL) {
+        printf("Está\n");
+    }
+    ```
+- question: ¿Cómo encuentro los que están en dos listas?
+  also:
+    - comparar dos listas sin ciclos anidados
+    - los que están en una lista y no en la otra
+    - intersección de dos conjuntos
+  lesson: conjuntos-y-orden#cruzar-datos
+  answer: |
+    Pon los datos de una en un conjunto, y recorre la otra preguntando si cada uno está. Los que no aparecen están solo en la segunda.
+
+    Son `n + m` pasos, en vez de comparar todos con todos.
+- question: ¿Cuándo conviene un mapa y no una lista?
+  also:
+    - diferencia entre un mapa y una lista
+    - cuánto cuesta buscar en un mapa
+  lesson: contar-y-agrupar#contar
+  answer: |
+    Cuando tienes que encontrar datos por su clave muchas veces. En una lista cada búsqueda la recorre, y en un mapa toma un tiempo constante en promedio. Contar `n` palabras baja de O(n²) a O(n).
+
+    La lista conviene si importa el orden, o si siempre vas a recorrerla entera.
+- question: ¿Cómo ordeno un arreglo de textos con qsort?
+  also:
+    - "*(char **) a"
+    - por qué la comparación usa dos asteriscos
+    - ordenar palabras con strcmp
+  lesson: conjuntos-y-orden#mostrar-en-orden
+  answer: |
+    `qsort` le pasa a tu función la dirección de cada **casilla**. Si cada casilla es un `char *`, su dirección es un `char **`:
+
+    ```c
+    int compararTextos(const void *a, const void *b) {
+        char *x = *(char **) a;
+        char *y = *(char **) b;
+        return strcmp(x, y);
+    }
+    ```

@@ -42,12 +42,12 @@ Corta: 15/12/26
 
 <!-- solucion -->
 ```java
-import java.util.Scanner;
+import java.io.*;
 
 public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        String fecha = sc.next();
+    public static void main(String[] args) throws IOException {
+        BufferedReader lector = new BufferedReader(new InputStreamReader(System.in));
+        String fecha = lector.readLine();
         String anio = fecha.substring(0, 4);
         String mes = fecha.substring(5, 7);
         String dia = fecha.substring(8, 10);
@@ -59,3 +59,12 @@ public class Main {
 
 <!-- explicacion -->
 Como la fecha llega siempre con el mismo largo, cada parte está en posiciones fijas y `substring` las corta sin convertir nada a número. Por eso se conservan los ceros de `05` y de `01`: si las hubieras leído como `int`, habrías tenido que volver a agregarlos con `%02d`. Recuerda que `substring` no cambia `fecha`; entrega un texto nuevo cada vez.
+
+<!-- pasos -->
+1. Lee la fecha como un texto.
+2. Saca los tres pedazos por su posición: el año, el mes y el día.
+3. Muéstralos en el otro orden, con una barra entre ellos.
+4. Para la forma corta, saca del año sus dos últimas cifras.
+
+<!-- ojo -->
+Las posiciones se cuentan desde 0, y los guiones también ocupan una.

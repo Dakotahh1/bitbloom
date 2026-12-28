@@ -111,3 +111,23 @@ p.show()
 
 <!-- explicacion -->
 En Ventas, un sueldo de 1200 queda como un punto suelto sobre la caja: es atípico para esa área. La mediana casi no se mueve por él, y por eso es la medida que conviene mostrar con números.
+
+<!-- pasos -->
+1. Agrupa por área y saca la mediana del sueldo.
+2. Ordena de la más alta a la más baja, y muéstrala.
+3. Para las cajas usa la tabla original, con el área en el eje x y el sueldo en el eje y.
+4. Agrega el título y los nombres de los ejes, y muéstralo.
+
+<!-- ojo -->
+Se pide la mediana, y no el promedio.
+
+<!-- pregunta -->
+```quiz
+question: Los sueldos de un área son 500, 600 y 1900. ¿Cuál es la mediana?
+options:
+  - "1000.0"
+  - "600.0"
+  - "1900.0"
+answer: 1
+explain: Es el del medio. El promedio, 1000, lo sube una sola persona.
+```

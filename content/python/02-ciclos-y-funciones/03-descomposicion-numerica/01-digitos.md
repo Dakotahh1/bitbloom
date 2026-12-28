@@ -31,6 +31,17 @@ while n > 0:
 
 Este es el esqueleto de todos los problemas de este tema. Lo que cambia es qué haces con cada dígito.
 
+```pip
+idea: Con `% 10` miras el último dígito y con `// 10` lo quitas. Repetir las dos cosas recorre el número de derecha a izquierda.
+question: El número es 836. ¿Cuál es el segundo dígito que obtienes?
+options:
+  - "8"
+  - "3"
+  - "6"
+answer: 1
+explain: Primero sale el 6 y queda 83. Después sale el 3 y queda 8.
+```
+
 ## Contar y sumar dígitos
 
 ```python run
@@ -61,6 +72,17 @@ print(invertido)
 ```
 
 El resultado pasa por 4, 43, 432 y 4321.
+
+```pip
+idea: Multiplicar por 10 abre un lugar a la derecha, y el dígito nuevo lo ocupa.
+question: Llevas 57 y el dígito que sigue es 1. ¿Cuánto queda?
+options:
+  - "58"
+  - "157"
+  - "571"
+answer: 2
+explain: "57 × 10 es 570, más 1."
+```
 
 ## El caso del cero
 

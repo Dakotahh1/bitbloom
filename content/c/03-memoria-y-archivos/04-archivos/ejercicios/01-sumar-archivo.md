@@ -105,3 +105,23 @@ int main(void) {
 
 <!-- explicacion -->
 A `fscanf` no le importa si los números están separados por espacios o por saltos de línea: ambos cuentan como separadores. El ciclo termina cuando ya no puede leer un número, sin necesidad de saber de antemano cuántos hay.
+
+<!-- pasos -->
+1. Lee un número del archivo y repite mientras la lectura resulte.
+2. En cada vuelta, cuéntalo y súmalo.
+3. Cierra el archivo y muestra la cantidad.
+4. Si hubo al menos uno, muestra la suma y el promedio.
+
+<!-- ojo -->
+El archivo puede estar vacío, y el promedio lleva decimales.
+
+<!-- pregunta -->
+```quiz
+question: ¿Qué se muestra si numeros.txt está vacío?
+options:
+  - Nada
+  - "Solo Cantidad: 0"
+  - "Cantidad: 0, Suma: 0 y Promedio: 0.00"
+answer: 1
+explain: Sin números no hay promedio que calcular, así que las otras dos líneas no salen.
+```

@@ -110,3 +110,23 @@ print("Más kilómetros:", km.idxmax())
 
 <!-- explicacion -->
 Unir primero y agrupar después deja el resultado con nombres en vez de códigos. Se podría agrupar por código y unir después, pero entonces habría que unir una tabla resumen, que es un paso más.
+
+<!-- pasos -->
+1. Une los viajes con los conductores. El código tiene otro nombre en cada tabla, así que indica los dos.
+2. Agrupa por nombre y suma los kilómetros.
+3. Redondea y ordena de más a menos.
+4. El primero es quien recorrió más.
+
+<!-- ojo -->
+Se muestran los nombres, y no los códigos.
+
+<!-- pregunta -->
+```quiz
+question: Un conductor hizo dos viajes, de 8.0 y de 4.5 km. ¿Con cuánto aparece?
+options:
+  - "8.0"
+  - "6.2"
+  - "12.5"
+answer: 2
+explain: Se suman todos sus viajes.
+```

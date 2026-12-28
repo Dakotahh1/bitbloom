@@ -56,6 +56,17 @@ Ocupada al 99 %:  31.4 pasos por insercion
 
 Hasta el 70 % el costo casi no cambia; después se dispara. Por eso una tabla con sondeo lineal **crece** antes de llenarse: cuando el factor de carga pasa de 0,7, por ejemplo.
 
+```pip
+idea: "Una tabla hash cambia memoria por velocidad: las casillas vacías no sobran, son las que la hacen rápida."
+question: Una tabla tiene 100 casillas y 30 pares. ¿Cuál es su factor de carga?
+options:
+  - "0,3"
+  - "0,7"
+  - "3,3"
+answer: 0
+explain: "Son los pares divididos por las casillas: 30 / 100."
+```
+
 ## Crecer
 
 Crecer es reservar un arreglo más grande, con una capacidad prima de más o menos el doble, y volver a insertar cada par en él. No se puede copiar cada casilla a la misma posición, porque la casilla de una clave es `hash % capacidad`, y la capacidad cambió.
@@ -102,6 +113,17 @@ casilla 12: raton
 ```
 
 Con encadenamiento, borrar es sacar un nodo de una lista, sin marcas, y el factor de carga puede pasar de 1. A cambio, cada par necesita un nodo aparte y las listas no aprovechan tan bien la memoria cercana como el sondeo lineal.
+
+```pip
+idea: Las dos formas resuelven el mismo problema. El sondeo busca otra casilla, y el encadenamiento deja que varias claves compartan la misma.
+question: En una tabla con encadenamiento, 5 claves caen en la casilla 2. ¿Cuántas casillas ocupan?
+options:
+  - "1"
+  - "5"
+  - "6"
+answer: 0
+explain: Las cinco están en la lista de esa casilla.
+```
 
 ## Resumen
 

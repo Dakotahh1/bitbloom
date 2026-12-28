@@ -66,3 +66,23 @@ print(f"Día más caluroso: {mayor + 1} ({temperaturas[mayor]} °C)")
 
 <!-- explicacion -->
 La comprobación revisa el texto y que el programa muestre un gráfico. `argmax` entrega la primera posición del máximo, así que el empate del caso oculto se resuelve solo.
+
+<!-- pasos -->
+1. Dibuja una línea con los días en el eje x y las temperaturas en el eje y, con una marca en cada punto.
+2. Ponle el título y los nombres de los ejes, y recién ahí muéstralo.
+3. Busca la posición de la temperatura más alta y súmale uno.
+4. Muestra ese día y su temperatura.
+
+<!-- ojo -->
+El título y los ejes llevan justo los textos que pide el enunciado.
+
+<!-- pregunta -->
+```quiz
+question: La temperatura más alta está en la posición 2 del arreglo. ¿Qué día se muestra?
+options:
+  - El 2
+  - El 3
+  - El 1
+answer: 1
+explain: Las posiciones parten en 0, y los días, en 1.
+```

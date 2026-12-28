@@ -91,3 +91,13 @@ print(f"Llegada: {llegada // 60 % 24} h {llegada % 60} min")
 
 <!-- explicacion -->
 Pasar todo a minutos evita tener que sumar horas y minutos por separado y preocuparse de cuándo los minutos pasan de 60. `distancia * 60 // velocidad` multiplica antes de dividir para no perder precisión: 350 km a 90 km/h son 233 minutos completos. Al final, `// 60` saca las horas, `% 60` los minutos que sobran y `% 24` hace que las 32 horas se lean como las 8 del día siguiente.
+
+<!-- pasos -->
+1. Calcula la duración en minutos: la distancia por 60, dividida por la velocidad, sin decimales.
+2. Separa esos minutos en horas y minutos.
+3. Pasa la hora de salida a minutos y súmale la duración.
+4. Separa ese total otra vez en horas y minutos.
+5. Para que la hora vuelva a contar desde 0, quédate con el resto al dividir por 24.
+
+<!-- ojo -->
+La llegada puede caer al día siguiente, y los minutos incompletos no cuentan.

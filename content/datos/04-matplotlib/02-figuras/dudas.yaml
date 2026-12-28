@@ -1,0 +1,143 @@
+- question: ¿Qué diferencia hay entre figura y eje?
+  also:
+    - qué es fig, ax
+    - qué es Figure y qué es Axes
+    - para qué sirve plt.subplots
+  lesson: figuras-y-ejes
+  answer: |
+    La **figura** es la imagen completa, y cada **eje** es un gráfico dentro de ella. `plt.subplots()` crea las dos cosas:
+
+    ```python
+    fig, ax = plt.subplots()
+    ax.plot(meses, ventas)
+    ax.set_title("Ventas")
+    plt.show()
+    ```
+- question: ¿Cómo pongo dos gráficos uno al lado del otro?
+  also:
+    - dos gráficos juntos
+    - varios gráficos en una figura
+    - una figura con una fila y dos columnas
+  lesson: figuras-y-ejes#varios-graficos-en-una-figura
+  answer: |
+    Pide una figura con una fila y dos columnas, y dibuja en cada eje:
+
+    ```python
+    fig, (izq, der) = plt.subplots(1, 2, figsize=(9, 3.5))
+    izq.plot(meses, ventas)
+    der.bar(locales, monto)
+    fig.tight_layout()
+    plt.show()
+    ```
+- question: ¿Por qué no funciona ax.title?
+  also:
+    - diferencia entre plt.title y ax.set_title
+    - "'Text' object is not callable"
+    - ponerle título a cada gráfico
+  lesson: figuras-y-ejes
+  answer: |
+    En un eje, lo que cambia algo parte con `set_`: `ax.set_title("Ventas")`, `ax.set_xlabel("Mes")` y `ax.set_ylabel("Pesos")`.
+
+    Las funciones como `plt.title` trabajan sobre el último gráfico que usaste. Con varios en la misma figura, es fácil equivocarse.
+- question: ¿Cómo elijo un gráfico dentro de una figura con varios?
+  also:
+    - una figura de dos por dos
+    - axs[0, 1]
+    - para qué sirve axs.flat
+  lesson: figuras-y-ejes#varios-graficos-en-una-figura
+  answer: |
+    Con su fila y su columna, desde 0:
+
+    ```python
+    fig, axs = plt.subplots(2, 2)
+    axs[0, 1].bar(["a", "b"], [4, 7])    # arriba a la derecha
+    ```
+
+    Para hacer lo mismo en todos, recórrelos con `for ax in axs.flat:`.
+- question: ¿Por qué se pisan los títulos de mis gráficos?
+  also:
+    - los gráficos se ven encimados
+    - para qué sirve tight_layout
+    - cambiar el tamaño de una figura
+  lesson: figuras-y-ejes#varios-graficos-en-una-figura
+  answer: |
+    Porque falta espacio. `figsize` agranda la figura, en pulgadas, y `tight_layout` acomoda los márgenes:
+
+    ```python
+    fig, (izq, der) = plt.subplots(1, 2, figsize=(9, 3.5))
+    fig.tight_layout()    # justo antes de plt.show()
+    ```
+- question: ¿Cómo grafico una tabla de pandas?
+  also:
+    - para qué sirve plot en un DataFrame
+    - graficar el resultado de un groupby
+    - qué es kind
+  lesson: graficos-desde-pandas
+  answer: |
+    Con su método `plot`. El índice va en el eje x, y `kind` elige el gráfico:
+
+    ```python
+    por_local.plot(kind="barh", title="Ventas por local")
+    plt.show()
+    ```
+
+    Sin `kind` dibuja líneas. También están `"bar"`, `"hist"`, `"box"` y `"scatter"`.
+- question: ¿Cómo hago barras agrupadas?
+  also:
+    - varias barras por cada local
+    - barras apiladas
+    - para qué sirve stacked
+  lesson: graficos-desde-pandas#un-dataframe-con-varias-columnas
+  answer: |
+    Arma una tabla dinámica y grafícala. Cada fila es un grupo de barras, y cada columna, un color:
+
+    ```python
+    tabla.plot(kind="bar", rot=0)
+    ```
+
+    Con `stacked=True`, las barras de cada grupo quedan una sobre otra.
+- question: ¿Cómo hago una dispersión desde pandas?
+  also:
+    - scatter con un DataFrame
+    - scatter requires an x and y column
+  lesson: graficos-desde-pandas#un-dataframe-con-varias-columnas
+  answer: |
+    Dile qué columna va en cada eje:
+
+    ```python
+    curso.plot(kind="scatter", x="horas", y="nota")
+    ```
+
+    Si falta una de las dos, avisa que `scatter requires an x and y column`.
+- question: ¿Cómo pongo un gráfico de pandas dentro de una figura?
+  also:
+    - para qué sirve ax= en plot
+    - usar pandas y subplots juntos
+  lesson: graficos-desde-pandas#dibujar-en-un-eje-que-ya-existe
+  answer: |
+    Dile en qué eje dibujar, con `ax`:
+
+    ```python
+    fig, (izq, der) = plt.subplots(1, 2)
+    por_mes.plot(ax=izq, title="Por mes")
+    por_local.plot(kind="bar", ax=der, title="Por local")
+    plt.show()
+    ```
+- question: ¿Cómo giro los nombres del eje x?
+  also:
+    - los nombres del eje x no se alcanzan a leer
+    - para qué sirve rot
+  lesson: graficos-desde-pandas#un-dataframe-con-varias-columnas
+  answer: |
+    En el `plot` de pandas, con `rot`, que son los grados: `rot=0` los deja horizontales y `rot=30`, un poco inclinados.
+
+    Si son muy largos, se leen mejor con barras horizontales, con `kind="barh"`.
+- question: ¿Cómo hago un gráfico por cada grupo?
+  also:
+    - una figura por cada local
+    - graficar dentro de un ciclo
+  lesson: figuras-y-ejes
+  answer: |
+    Recorre los grupos con un ciclo. En cada vuelta filtra las filas de ese grupo, crea una figura nueva con `plt.subplots()`, dibuja y muéstrala.
+
+    Si creas la figura antes del ciclo, todas las líneas quedan en el mismo gráfico.

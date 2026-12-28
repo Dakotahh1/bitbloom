@@ -335,3 +335,23 @@ int main(void) {
 Con claves crecientes, cada inserción en un ABB común baja por todo el árbol: insertar `n` claves cuesta O(n²), y la recursión llega a `n` niveles, más de los que aguanta la pila. El AVL, en cambio, rota a la izquierda cada vez que el lado derecho crece demasiado (casos RR) y mantiene el árbol casi lleno. Con 200 000 lecturas la altura es 17, así que cada inserción y cada consulta cuestan O(log n).
 
 `buscar` ya era iterativa y no cambió. Lo único que cambió es la forma del árbol, y con eso el costo de todas las operaciones.
+
+<!-- pasos -->
+1. El problema es la forma del árbol: como las marcas llegan ordenadas, todas quedan a la derecha.
+2. Agrega las dos rotaciones y la función que decide cuándo usarlas.
+3. Al insertar, balancea cada nodo del camino a la vuelta.
+4. Las consultas no cambian: se busca igual que antes.
+
+<!-- ojo -->
+Aquí no se muestran los casos. La salida trae solo la altura y cuántas consultas tuvieron éxito.
+
+<!-- pregunta -->
+```quiz
+question: Llegan las claves 1 a 7, en orden, a un AVL vacío. ¿Qué altura tiene al final?
+options:
+  - "2"
+  - "3"
+  - "6"
+answer: 0
+explain: "Las rotaciones lo dejan lleno: tres niveles para siete claves. En un árbol común sería 6."
+```

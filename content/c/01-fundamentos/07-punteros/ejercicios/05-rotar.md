@@ -84,3 +84,12 @@ int main(void) {
 
 <!-- explicacion -->
 Si la función empezara con `*a = *b`, el valor original de `a` se perdería antes de llegar a `c`. Guardarlo primero en `primero` resuelve el problema, igual que en un intercambio de dos variables. Como la función trabaja sobre las variables de `main` a través de sus direcciones, cada rotación parte desde el resultado de la anterior.
+
+<!-- pasos -->
+1. Guarda aparte el primer valor antes de que otro lo reemplace.
+2. Mueve el segundo al lugar del primero y el tercero al del segundo.
+3. Deja el valor guardado en el tercer lugar.
+4. Repite la rotación las veces que te piden y muestra los tres valores después de cada una.
+
+<!-- ojo -->
+Cada rotación parte de como quedaron los valores en la anterior.

@@ -1,0 +1,3 @@
+title: Sobrescritura y polimorfismo
+summary: El mismo llamado con distintas respuestas, instanceof y casting, y equals y hashCode propios.
+icon: arrows-split

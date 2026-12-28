@@ -46,6 +46,17 @@ print(inscritos["comuna"].value_counts())
 
 Los métodos se encadenan: cada uno entrega una Series nueva y el siguiente trabaja sobre ella.
 
+```pip
+idea: Limpia el texto antes de contar o de agrupar. Si no, la misma comuna aparece varias veces, y ninguna cuenta es la correcta.
+question: ¿Cuál de estas diferencias arregla strip()?
+options:
+  - "«Valparaiso» sin tilde"
+  - "«Valparaíso » con un espacio al final"
+  - "«Valpo» en vez de Valparaíso"
+answer: 1
+explain: Solo quita los espacios de los bordes. Las otras se cambian con replace.
+```
+
 `str.contains` sirve para filtrar por una parte del texto. Con `case=False` no distingue mayúsculas:
 
 ```python run
@@ -71,6 +82,17 @@ print(sin_repetir)
 ```
 
 Sin `subset`, solo cuentan como repetidas las filas idénticas en todas las columnas, y estas dos no lo son: una dice `ana rojas` y la otra `Ana Rojas`. Por eso conviene comparar por una columna que identifique a cada persona, como el RUT. `keep="first"`, que es lo normal, conserva la primera aparición, y `keep="last"`, la última.
+
+```pip
+idea: Elige bien qué columna identifica a cada persona. Dos pueden llamarse igual, pero no comparten RUT.
+question: Dos filas tienen el mismo RUT y otro taller. ¿Cuántas deja drop_duplicates(subset=["rut"])?
+options:
+  - Las dos
+  - Una
+  - Ninguna
+answer: 1
+explain: Compara solo el RUT y deja la primera. El otro taller se pierde.
+```
 
 ## Ordenar la tabla
 

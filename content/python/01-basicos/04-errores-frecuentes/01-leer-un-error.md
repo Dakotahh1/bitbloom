@@ -14,7 +14,7 @@ Python puede detectar problemas en dos momentos distintos:
 
 Ejecuta este programa:
 
-```python run
+```python run error
 precio = 1500
 cantidad = "3"
 total = precio * cantidad + 100
@@ -34,6 +34,17 @@ Se lee de abajo hacia arriba:
 
 - **La última línea** dice el tipo de error (`TypeError`) y una descripción.
 - **Más arriba** está el número de línea y el código que falló.
+
+```pip
+idea: "Un error se lee desde abajo: la última línea dice qué pasó y más arriba está dónde."
+question: "La última línea dice NameError: name 'Total' is not defined. ¿Qué revisas primero?"
+options:
+  - Si falta un paréntesis
+  - Cómo se escribió ese nombre al crear la variable
+  - Si el número tiene decimales
+answer: 1
+explain: NameError es un nombre que Python no conoce. Casi siempre es una mayúscula o una letra cambiada.
+```
 
 Aquí, `precio * cantidad` multiplica un número por el texto `"3"`, lo que en Python repite el texto 1500 veces. Después intenta sumarle 100 a ese texto, y eso no se puede. En Bitbloom, además del mensaje original, vas a ver una explicación en español y la línea marcada en el editor.
 

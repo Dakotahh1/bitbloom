@@ -35,6 +35,17 @@ print(pasos[:, :5])     # solo los días hábiles
 
 Puedes leer `pasos[:, 6]` como "todas las filas, columna 6".
 
+```pip
+idea: Antes de la coma van las filas, y después, las columnas. Los dos puntos solos dicen «todas».
+question: ¿Qué entrega pasos[0, :3]?
+options:
+  - Los lunes de las tres primeras semanas
+  - El lunes, martes y miércoles de la primera semana
+  - Las tres primeras semanas completas
+answer: 1
+explain: Es la fila 0 y, de las columnas, las tres primeras.
+```
+
 > [!TIP]
 > `m[1][2]` también funciona, pero `m[1, 2]` es la forma de NumPy y es la única que permite cortar las dos dimensiones a la vez, como en `m[:, :5]`.
 
@@ -86,6 +97,10 @@ oferta = precios[:2].copy()
 oferta[0] = 0
 print(precios)
 print(oferta)
+```
+
+```pip
+idea: Si solo vas a leer un corte, úsalo tal cual. Si lo vas a cambiar, pide una copia.
 ```
 
 Elegir con una lista de índices, como `precios[[0, 2]]`, sí entrega una copia.

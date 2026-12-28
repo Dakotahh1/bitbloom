@@ -100,3 +100,24 @@ print("En riesgo:", len(riesgo), "de", len(curso))
 
 <!-- explicacion -->
 Felipe tiene un buen promedio, pero aparece por su asistencia: con `|` basta que se cumpla una condición. Matías, en uno de los casos ocultos, tiene exactamente 4.0 y 0.75, y no está en riesgo porque las dos comparaciones son estrictas.
+
+<!-- pasos -->
+1. Crea la columna del promedio, redondeada a un decimal.
+2. Escribe las dos condiciones. Basta con que se cumpla una.
+3. Filtra la tabla y ordénala por el promedio.
+4. Muestra el nombre y el promedio.
+5. Muestra cuántas filas quedaron y cuántas había al principio.
+
+<!-- ojo -->
+Si nadie está en riesgo, igual se muestra la tabla, aunque salga vacía.
+
+<!-- pregunta -->
+```quiz
+question: Eva tiene promedio 6.2 y asistencia 0.70. ¿Está en riesgo?
+options:
+  - Sí
+  - No, porque su promedio es bueno
+  - Solo si baja sus notas
+answer: 0
+explain: Su asistencia es menor que 0.75, y con una de las dos condiciones alcanza.
+```

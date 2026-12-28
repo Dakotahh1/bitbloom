@@ -14,6 +14,10 @@ Las cuatro funciones del heap están en `stdlib.h`:
 
 Las tres primeras devuelven `NULL` si no hay memoria.
 
+```pip
+idea: Cada bloque que pides necesita alguien que lo devuelva. Decide quién va a ser cuando lo pides, y no al final.
+```
+
 ## calloc para contadores
 
 Cuando necesitas un arreglo que parta en cero, como una tabla de contadores, `calloc` te ahorra el ciclo de inicialización:
@@ -100,6 +104,17 @@ Creció a 16
 
 > [!IMPORTANT]
 > Guarda el resultado de `realloc` en un puntero auxiliar. Si escribes `v = realloc(v, ...)` y falla, `v` queda en `NULL` y pierdes el bloque original.
+
+```pip
+idea: Duplicar la capacidad hace que crecer sea raro. Aunque llegue un millón de datos, el arreglo se agranda solo unas 20 veces.
+question: El arreglo tiene capacidad 8, está lleno y hay que agrandarlo. ¿Cuántos datos puede tocar copiar?
+options:
+  - "1"
+  - "8"
+  - "16"
+answer: 1
+explain: Los que ya estaban guardados. Las casillas nuevas todavía no tienen nada.
+```
 
 ## Los cuatro errores clásicos
 

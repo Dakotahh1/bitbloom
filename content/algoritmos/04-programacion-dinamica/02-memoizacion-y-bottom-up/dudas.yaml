@@ -1,0 +1,182 @@
+- question: ¿Qué es la programación dinámica?
+  also:
+    - dynamic programming
+    - cuándo se usa la programación dinámica
+    - PD
+  lesson: memoizacion
+  answer: |
+    Es una forma de resolver problemas recursivos sin repetir trabajo: cada subproblema se resuelve una sola vez y su respuesta se guarda.
+
+    Sirve cuando hay una recurrencia correcta y la recursión pide muchas veces lo mismo. Se puede hacer con **memoización**, que mantiene la recursión, o con una tabla que se llena en orden, **bottom-up**.
+- question: ¿Qué son los subproblemas superpuestos?
+  also:
+    - subproblemas que se repiten
+    - diferencia entre programación dinámica y dividir y vencer
+  lesson: memoizacion
+  answer: |
+    Son los que la recursión pide más de una vez. En `fib(5)`, `fib(3)` se calcula dos veces y `fib(2)`, tres.
+
+    Si no se repiten, guardar no ayuda. En MergeSort cada mitad es distinta y se ordena una sola vez: por eso es dividir y vencer, y no programación dinámica.
+- question: ¿Qué es la memoización?
+  also:
+    - hacer más rápido el Fibonacci recursivo
+    - qué es top-down
+    - memoizar una función
+    - guardar los resultados ya calculados
+    - memo = {}
+  lesson: memoizacion#guardar-lo-que-ya-se-calculo
+  answer: |
+    Es guardar cada resultado la primera vez que se calcula. Cuando la función recibe otra vez los mismos argumentos, lo devuelve sin calcularlo de nuevo.
+
+    ```python
+    if n in memo:
+        return memo[n]
+    ```
+
+    La recurrencia no cambia, y `fib(90)` pasa de nueve trillones de llamadas a 179.
+- question: ¿Cómo se usa @cache?
+  also:
+    - from functools import cache
+    - functools.cache
+    - memoizar sin escribir el diccionario
+  lesson: memoizacion#guardar-lo-que-ya-se-calculo
+  answer: |
+    Se escribe en la línea de arriba de la función, y Python guarda cada resultado según los argumentos:
+
+    ```python
+    from functools import cache
+
+    @cache
+    def fib(n):
+        return n if n < 2 else fib(n - 1) + fib(n - 2)
+    ```
+
+    Si cambian los datos que la función usa desde afuera, hay que vaciar lo guardado con `fib.cache_clear()`.
+- question: "¿Qué significa TypeError: unhashable type: 'list'?"
+  also:
+    - unhashable type
+    - pasar una lista a una función con @cache
+  lesson: memoizacion#guardar-lo-que-ya-se-calculo
+  answer: |
+    Que usaste una lista como clave de un diccionario. `@cache` guarda los resultados según los argumentos, así que tienen que ser números, textos o tuplas.
+
+    Si la lista no cambia, déjala fuera de los argumentos y pasa solo la posición. Si la necesitas, conviértela en tupla con `tuple(lista)`.
+- question: ¿Qué hago si sale RecursionError?
+  also:
+    - "RecursionError: maximum recursion depth exceeded"
+    - sys.setrecursionlimit
+    - el límite de recursión de Python
+  lesson: memoizacion#el-limite-de-recursion-otra-vez
+  answer: |
+    Python permite cerca de mil llamadas una dentro de otra. Primero revisa que la función llegue siempre a un caso base.
+
+    Si está bien y el problema es grande, pásala a una tabla con ciclos. También puedes subir el límite con `sys.setrecursionlimit`, pero si es muy alto el programa se puede caer sin aviso.
+- question: ¿Qué es bottom-up?
+  also:
+    - de abajo hacia arriba
+    - programación dinámica sin recursión
+    - resolver primero los subproblemas chicos
+  lesson: bottom-up
+  answer: |
+    Es resolver los subproblemas del más chico al más grande, guardando cada respuesta en una tabla. Cuando llega el turno de uno, los que necesita ya están listos.
+
+    No usa recursión: son ciclos que llenan la tabla. La respuesta queda en la celda del problema completo.
+- question: ¿En qué orden lleno la tabla?
+  also:
+    - recorrer la tabla desde la última fila
+    - for i in range(n - 1, -1, -1)
+  lesson: bottom-up#por-que-la-tabla-es-correcta
+  answer: |
+    En uno donde cada celda se calcule después de todas las que usa. Mira la recurrencia:
+
+    - Si depende de índices menores, recorre de menor a mayor.
+    - Si depende de índices mayores, como V[i + 1], recorre al revés.
+
+    Los casos base van antes de todo.
+- question: ¿Uso memoización o bottom-up?
+  also:
+    - top-down o bottom-up
+    - diferencia entre memoización y bottom-up
+    - recursión con memoria o una tabla
+  lesson: bottom-up#memoizacion-o-bottom-up
+  answer: |
+    Las dos resuelven cada subproblema una sola vez, y casi siempre cuestan lo mismo.
+
+    La **memoización**, o *top-down*, es más fácil de escribir a partir de la recurrencia, y resuelve solo lo que hace falta. **Bottom-up** no tiene límite de recursión y permite ahorrar memoria, pero tienes que elegir bien el orden.
+- question: ¿Qué significa cada celda de la tabla?
+  also:
+    - cómo leo la tabla de la mochila
+    - llenar la tabla a mano
+  lesson: bottom-up#la-mochila-a-mano
+  answer: |
+    Es la respuesta de un subproblema. En la mochila, V[i][c] es el mejor valor usando solo los objetos desde el i, con capacidad c.
+
+    Cada celda elige entre dos: la de abajo, si no se lleva el objeto, o la de abajo desplazada en su peso, más su valor, si se lleva.
+- question: ¿Cómo ahorro memoria en una tabla?
+  also:
+    - reducir la memoria de la tabla
+    - usar una sola fila en la mochila
+    - recorrer las capacidades de mayor a menor
+  lesson: bottom-up#ahorrar-memoria
+  answer: |
+    Si cada fila usa solo la siguiente, basta guardar una e ir escribiendo encima.
+
+    En la mochila hay que recorrer las capacidades de **mayor a menor**, para que la celda que miras todavía sea la de antes de este objeto. Al revés, un mismo objeto se podría usar varias veces.
+- question: ¿Cómo calculo el costo de una programación dinámica?
+  also:
+    - complejidad de la programación dinámica
+    - cantidad de subproblemas por el trabajo de cada uno
+  lesson: analizar-y-reconstruir#contar-el-costo
+  answer: |
+    Multiplica la cantidad de subproblemas por el trabajo de cada uno, sin contar lo que cuestan los otros que usa, porque ya están guardados.
+
+    En la varilla hay n + 1 largos, y cada uno prueba hasta n trozos: O(n²). La memoria es la cantidad de resultados que guardas.
+- question: ¿Qué significa pseudo-polinomial?
+  also:
+    - O(nW)
+    - por qué el tiempo de la mochila depende de la capacidad
+  lesson: analizar-y-reconstruir#pseudo-polinomial
+  answer: |
+    Que el tiempo crece con el **valor** de un número de la entrada, y no con lo que ocupa escribirlo. En la mochila la tabla tiene una columna por cada capacidad, desde 0 hasta W.
+
+    Agregarle un dígito a W casi no alarga la entrada, pero hace la tabla diez veces más grande.
+- question: ¿Cómo sé qué elegir y no solo el valor óptimo?
+  also:
+    - reconstruir la solución
+    - saber qué objetos se llevaron
+    - desandar la tabla
+  lesson: analizar-y-reconstruir#reconstruir-la-solucion
+  answer: |
+    Hay dos formas:
+
+    - **Desandar la tabla**: parte en la celda de la respuesta, mira qué alternativa produce ese valor y sigue por ella.
+    - **Guardar la decisión**: mientras llenas la tabla, anota en otra qué elegiste en cada celda.
+
+    En las dos, el camino termina en un caso base.
+- question: ¿Por qué mi solución es otra si el valor es el mismo?
+  also:
+    - empate entre varias soluciones óptimas
+    - diferencia entre usar > y >= al guardar la decisión
+  lesson: analizar-y-reconstruir#reconstruir-la-solucion
+  answer: |
+    Porque hay varias soluciones óptimas, y cada programa se queda con una. Al comparar con `>` queda la primera que logró el máximo, y con `>=`, la última.
+
+    El enunciado dice cómo elegir cuando hay empate. Revisa el sentido en que pruebas las alternativas y esa comparación.
+- question: ¿Cómo elijo intervalos que no se traslapan?
+  also:
+    - aceptar pedidos con distinto valor
+    - el primer pedido que empieza cuando termina otro
+  lesson: analizar-y-reconstruir#elegir-entre-intervalos
+  answer: |
+    Ordena los pedidos por inicio y decide uno por uno. Si te saltas uno, sigues con el próximo. Si lo aceptas, ganas su valor y sigues con el primero que empieza cuando ya terminó.
+
+    Una tabla guarda lo mejor desde cada pedido. Con los inicios ordenados, la búsqueda binaria encuentra a cuál saltar.
+- question: ¿Qué hace bisect_left?
+  also:
+    - from bisect import bisect_left
+    - búsqueda binaria con bisect
+  lesson: analizar-y-reconstruir#elegir-entre-intervalos
+  answer: |
+    `bisect_left(lista, x)` recibe una lista ordenada y devuelve la primera posición cuyo valor es mayor o igual que x. Si todos son menores, devuelve el largo de la lista.
+
+    Usa búsqueda binaria, así que cuesta O(log n). Si la lista no está ordenada, el resultado no sirve.

@@ -131,3 +131,24 @@ int main(void) {
 Hay dos niveles de memoria dinámica: el arreglo de punteros, que crece con `realloc`, y cada palabra, que se pide una vez con su tamaño justo. Al agrandar el arreglo, `realloc` copia las direcciones de las palabras, no las palabras: el texto no se mueve.
 
 Por eso al final se libera en dos pasos, primero cada palabra y después el arreglo. Al revés, después de liberar el arreglo ya no tendrías dónde leer las direcciones de las palabras.
+
+<!-- pasos -->
+1. Lee palabras hasta que llegue la de término.
+2. Antes de guardar, revisa si el arreglo está lleno. Si lo está, duplica su capacidad.
+3. Pide memoria para la palabra, del tamaño justo, cópiala y deja la casilla apuntando a esa copia.
+4. Muestra los dos números y recorre el arreglo desde el final.
+5. Libera cada palabra y después el arreglo.
+
+<!-- ojo -->
+El arreglo guarda punteros, así que su tamaño se calcula con el de un puntero, y no con el de una letra.
+
+<!-- pregunta -->
+```quiz
+question: Llegan 5 palabras antes de FIN. ¿Qué capacidad se muestra?
+options:
+  - "5"
+  - "6"
+  - "8"
+answer: 2
+explain: "Parte en 2 y se duplica: 4, y después 8."
+```

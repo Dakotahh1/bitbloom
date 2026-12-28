@@ -107,3 +107,23 @@ p.show()
 
 <!-- explicacion -->
 Con el eje automático, plotnine ajusta la escala a los datos, de 3.8 a 6.8, y las diferencias entre secciones se ven más grandes de lo que son. Con la escala completa de 1 a 7, el gráfico las muestra en su proporción real.
+
+<!-- pasos -->
+1. Agrupa por sección y pide dos resúmenes con nombre: el menor y el mayor.
+2. Indica los datos, con la sección en el eje x y la nota en el eje y, y suma las cajas.
+3. Fija el eje y de 1 a 7, con una marca en cada entero.
+4. Agrega el tema y el título, y muéstralo.
+
+<!-- ojo -->
+Las columnas se llaman «minima» y «maxima», sin tilde.
+
+<!-- pregunta -->
+```quiz
+question: Si no fijaras el eje, ¿de dónde a dónde iría, más o menos?
+options:
+  - De 0 a 10
+  - De 3.8 a 6.8
+  - De 1 a 7
+answer: 1
+explain: Se ajustaría a los datos, y las diferencias se verían exageradas.
+```

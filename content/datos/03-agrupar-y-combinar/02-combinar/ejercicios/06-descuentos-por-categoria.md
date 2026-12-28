@@ -107,3 +107,24 @@ print("Total:", lista["final"].sum())
 
 <!-- explicacion -->
 Varias filas de productos comparten categoría, y `merge` copia el mismo descuento en cada una. Con el `merge` de siempre, el interno, los abarrotes desaparecerían de la lista porque su categoría no está en `descuentos.csv`.
+
+<!-- pasos -->
+1. Une los productos con los descuentos por la categoría, sin perder ningún producto.
+2. Donde no hay descuento queda un dato vacío. Cámbialo por un cero.
+3. El precio final es lo que queda después de quitar el descuento.
+4. Redondea y pasa a entero.
+5. Muestra las cuatro columnas y la suma de los precios finales.
+
+<!-- ojo -->
+El descuento también se muestra como entero.
+
+<!-- pregunta -->
+```quiz
+question: Un producto de $2000 tiene un 15 % de descuento. ¿Cuál es su precio final?
+options:
+  - "300"
+  - "1985"
+  - "1700"
+answer: 2
+explain: Se paga el 85 % de 2000.
+```

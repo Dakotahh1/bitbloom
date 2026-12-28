@@ -1,0 +1,85 @@
+- question: ¿Qué es la correlación?
+  also:
+    - el coeficiente de correlación
+    - medir si dos variables se relacionan
+    - para qué sirve corr
+  lesson: correlacion#correlacion-de-pearson
+  answer: |
+    Es un número entre -1 y 1 que dice qué tan juntas se mueven dos variables:
+
+    - cerca de **1**: cuando una sube, la otra también;
+    - cerca de **-1**: cuando una sube, la otra baja;
+    - cerca de **0**: no hay una relación en línea recta.
+
+    ```python
+    curso["horas"].corr(curso["nota"])
+    ```
+- question: ¿Cómo leo una matriz de correlación?
+  also:
+    - la diagonal con puros 1
+    - qué significa cada número de la matriz
+  lesson: correlacion#correlacion-de-pearson
+  answer: |
+    Cada número es la correlación entre la variable de su fila y la de su columna. La diagonal es siempre 1, porque es cada una consigo misma, y la mitad de arriba repite la de abajo.
+
+    Si te interesa una sola variable, toma su columna.
+- question: ¿Qué significa una correlación negativa?
+  also:
+    - una correlación de -0.8
+    - cuándo una correlación es fuerte
+    - es mejor 0.5 o -0.8
+  lesson: correlacion#correlacion-de-pearson
+  answer: |
+    Que cuando una sube, la otra baja. No es más débil por ser negativa: la fuerza la da la distancia a cero, así que -0.8 es más fuerte que 0.5.
+
+    Como guía, sin mirar el signo, menos de 0,3 es débil y más de 0,7 es fuerte.
+- question: ¿Qué diferencia hay entre Pearson y Spearman?
+  also:
+    - cuándo uso Spearman
+    - correlación de rangos
+    - para qué sirve rank
+  lesson: correlacion#correlacion-de-spearman
+  answer: |
+    **Pearson** mide qué tan cerca de una recta están los puntos. **Spearman** compara solo el orden: si cada vez que una sube la otra también sube, da 1, aunque sea una curva.
+
+    ```python
+    x.corr(y, method="spearman")
+    ```
+
+    Conviene con escalas ordenadas, como una satisfacción de 1 a 5, y cuando hay valores atípicos.
+- question: ¿Por qué la correlación da cero si hay relación?
+  also:
+    - una relación curva
+    - puntos en forma de U
+  lesson: correlacion#solo-mide-relaciones-lineales
+  answer: |
+    Porque Pearson solo ve rectas. Si los puntos forman una U, lo que baja en un lado se compensa con lo que sube en el otro, y sale cerca de 0.
+
+    Por eso conviene mirar siempre el gráfico de dispersión junto con el número.
+- question: ¿La correlación demuestra que una cosa causa la otra?
+  also:
+    - correlación no es causalidad
+    - qué es una variable de confusión
+  lesson: correlacion#correlacion-no-es-causalidad
+  answer: |
+    No. Las dos pueden depender de una tercera: en verano suben los helados y las insolaciones, y es por el calor. A esa tercera se le llama **variable de confusión**.
+
+    Para hablar de causas hace falta un experimento, o un análisis diseñado para eso.
+- question: ¿Por qué la correlación cambia tanto con un solo dato?
+  also:
+    - un valor atípico en la correlación
+    - volver a calcular sin una fila
+  lesson: correlacion#correlacion-de-spearman
+  answer: |
+    Porque Pearson usa los valores, y un punto muy lejano pesa mucho. Spearman usa solo el orden, así que cambia menos.
+
+    Calcula las dos. Si son muy distintas, busca en el gráfico qué punto está lejos.
+- question: ¿Por qué la correlación cambia al separar por grupos?
+  also:
+    - la paradoja de Simpson
+    - la correlación de cada grupo
+  lesson: correlacion#correlacion-no-es-causalidad
+  answer: |
+    Porque los grupos pueden ser muy distintos entre sí. Dentro de cada uno la relación puede ir hacia abajo y, al juntarlos, parecer que va hacia arriba.
+
+    Si tus datos tienen grupos, calcula también la de cada uno, y dibújalos con colores distintos.

@@ -1,0 +1,144 @@
+- question: ¿Qué es un problema computacional?
+  also:
+    - entrada, restricciones y salida
+    - cómo se describe un problema
+    - diferencia entre un problema y un algoritmo
+  lesson: problemas-computacionales#que-es-un-problema-computacional
+  answer: |
+    Es una pregunta tan precisa que no deja dudas sobre qué cuenta como respuesta. Se describe con la **entrada**, las **restricciones** y la **salida**.
+
+    El problema dice qué se quiere. El algoritmo dice cómo conseguirlo, y para un mismo problema puede haber muchos.
+- question: ¿Qué es una instancia?
+  also:
+    - diferencia entre un problema y una instancia
+    - ejemplo de una instancia
+  lesson: problemas-computacionales#que-es-un-problema-computacional
+  answer: |
+    Es una entrada concreta del problema. Ordenar es el problema, y `[5, 2, 4]` es una de sus instancias.
+
+    Que un algoritmo funcione con algunas instancias no basta: tiene que servir para todas las que son válidas.
+- question: ¿Qué es un algoritmo?
+  also:
+    - cuándo un procedimiento es un algoritmo
+    - un algoritmo tiene que terminar
+  lesson: problemas-computacionales#que-es-un-algoritmo
+  answer: |
+    Es una secuencia finita de pasos bien definidos que convierte cualquier entrada válida en la salida correcta.
+
+    Tiene que terminar siempre. Si con alguna entrada se queda dando vueltas, no es un algoritmo para ese problema.
+- question: ¿Qué diferencia hay entre decisión, búsqueda y optimización?
+  also:
+    - problema de decisión
+    - problema de optimización
+    - tipos de problemas según su salida
+  lesson: problemas-computacionales#tres-tipos-de-problemas-segun-su-salida
+  answer: |
+    Cambia lo que se entrega:
+
+    - **Decisión:** sí o no. ¿Hay un camino de menos de 100 km?
+    - **Búsqueda:** un objeto que cumpla. Encuentra un camino de menos de 100 km.
+    - **Optimización:** el mejor de todos. Encuentra el camino más corto.
+- question: ¿Cómo funciona InsertionSort?
+  also:
+    - ordenamiento por inserción
+    - insertion sort paso a paso
+    - ordenar como las cartas de una mano
+  lesson: problemas-computacionales#que-es-un-algoritmo
+  answer: |
+    Recorre la lista de izquierda a derecha. Toma un elemento, la **clave**, y lo pone en su lugar entre los de su izquierda, que ya están ordenados: corre una posición a los que son mayores y lo deja en el hueco.
+
+    Después de cada vuelta hay un elemento más en la parte ordenada.
+- question: ¿Qué es la operación básica?
+  also:
+    - qué operación tengo que contar
+    - por qué no se mide el tiempo en segundos
+    - contar operaciones en vez de segundos
+  lesson: contar-operaciones#la-operacion-basica
+  answer: |
+    Es la que más se repite y de la que depende el trabajo total. En un ordenamiento, comparar dos elementos. En la suma de una lista, cada suma.
+
+    Se cuenta en vez de medir segundos porque el tiempo depende del computador y del lenguaje. La cantidad de operaciones depende solo del algoritmo y de la entrada.
+- question: ¿Qué es el peor caso?
+  also:
+    - mejor caso y peor caso
+    - diferencia entre el mejor y el peor caso
+  lesson: contar-operaciones#la-operacion-basica
+  answer: |
+    Es la entrada que da más trabajo entre todas las de un mismo tamaño. El **mejor caso** es la que da menos.
+
+    InsertionSort, con 8 elementos, hace 7 comparaciones si ya vienen ordenados y 28 si vienen al revés. Mejor caso no significa n chico: el tamaño es el mismo.
+- question: ¿Cómo saco la O de un programa?
+  also:
+    - complejidad de mi código
+    - calcular la complejidad de un programa
+    - complejidad de dos ciclos anidados
+    - O de un ciclo dentro de otro
+    - cuánto cuestan dos ciclos seguidos
+  lesson: contar-operaciones#formas-que-se-repiten
+  answer: |
+    Cuenta las vueltas de sus ciclos:
+
+    - Un ciclo de 0 a n: O(n).
+    - Uno dentro de otro: se multiplican, O(n²).
+    - Uno después de otro: se suman, y queda el mayor.
+    - Uno que divide n por 2 en cada vuelta: O(log n).
+- question: ¿Qué es log n?
+  also:
+    - por qué un ciclo es O(log n)
+    - cuántas veces se puede dividir n por 2
+    - logaritmo en base 2
+  lesson: contar-operaciones#formas-que-se-repiten
+  answer: |
+    Es la cantidad de veces que puedes dividir n por 2 hasta llegar a 1. Con 1024 son 10, y con un millón, cerca de 20.
+
+    Aparece cuando cada vuelta divide lo que queda, o multiplica un contador hasta alcanzar a n. La base no importa en la notación O, porque solo cambia una constante.
+- question: ¿Cuánto suma 1 + 2 + ... + n?
+  also:
+    - n(n - 1) / 2
+    - suma de los primeros números
+    - el ciclo de adentro llega hasta i
+  lesson: contar-operaciones#la-operacion-basica
+  answer: |
+    Suma `n * (n + 1) / 2`. Si llega solo hasta n - 1, son `n * (n - 1) / 2`.
+
+    Aparece cuando el ciclo de adentro da 0 vueltas, después 1, después 2, y así. El término que manda es n²/2, así que es O(n²): son la mitad de las vueltas, pero crecen igual.
+- question: ¿Cómo funciona la potencia rápida?
+  also:
+    - elevar a un exponente muy grande
+    - cuántas multiplicaciones hace la potencia rápida
+    - elevar al cuadrado para calcular una potencia
+  lesson: simple-y-eficiente#potencia-de-n-multiplicaciones-a-unas-pocas
+  answer: |
+    Usa un atajo: si n es par, aⁿ es el cuadrado de a elevado a n/2. Una sola multiplicación reduce el exponente a la mitad. Si n es impar, se aparta una a, y lo que queda es par.
+
+    Por eso hace cerca de 2·log₂ n multiplicaciones: con un exponente de un millón, 27 en vez de 999 999.
+- question: ¿Para qué sirve el % m en la potencia?
+  also:
+    - resultado módulo m
+    - por qué se toma el módulo en cada multiplicación
+    - los números se hacen gigantes
+  lesson: simple-y-eficiente#potencia-de-n-multiplicaciones-a-unas-pocas
+  answer: |
+    Para que los números no crezcan. Python acepta enteros enormes, pero multiplicarlos cuesta más mientras más dígitos tienen.
+
+    Si solo te piden el resto de dividir por `m`, puedes tomarlo después de cada multiplicación: el resultado final es el mismo.
+- question: ¿Cómo funciona el algoritmo de Euclides?
+  also:
+    - máximo común divisor
+    - mcd(a, b) = mcd(b, a mod b)
+    - calcular el MCD rápido
+  lesson: simple-y-eficiente#maximo-comun-divisor-probar-o-razonar
+  answer: |
+    Usa una propiedad: el MCD de `a` y `b` es el mismo que el de `b` y el resto de dividir `a` por `b`. Se repite hasta que el resto es 0, y el número que queda es la respuesta.
+
+    Con 48 y 18 se pasa a 18 y 12, después a 12 y 6, y después a 6 y 0. El MCD es 6.
+- question: ¿Por qué mi programa se demora tanto?
+  also:
+    - el programa no termina con números grandes
+    - se pasa del tiempo límite
+    - la solución es muy lenta
+  lesson: simple-y-eficiente#la-leccion
+  answer: |
+    Casi siempre porque hace un paso por cada valor hasta n, o por cada par de elementos. Un ciclo de Python da unos diez millones de vueltas por segundo, así que con n de mil millones no alcanza.
+
+    Busca una propiedad que te ahorre pasos: una fórmula, o dividir lo que queda por la mitad en cada vuelta.

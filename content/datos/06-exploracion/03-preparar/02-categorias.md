@@ -35,6 +35,17 @@ print(personas["tramo"].value_counts(sort=False))
 
 Cada tramo incluye su borde derecho y no el izquierdo: `(17, 29]` va de 18 a 29. Con `value_counts(sort=False)` los tramos salen en su orden y no por cantidad.
 
+```pip
+idea: Revisa siempre los bordes con un caso justo. Ahí se esconden casi todos los errores de los tramos.
+question: Con bins=[0, 10, 20], ¿en qué tramo queda un 10?
+options:
+  - En el primero
+  - En el segundo
+  - En ninguno
+answer: 0
+explain: El borde de la derecha es parte del tramo.
+```
+
 `pd.qcut(columna, 4)` hace lo contrario: elige los bordes para que cada tramo tenga la misma cantidad de datos. Son los cuartiles.
 
 ## Categorías con orden: map
@@ -72,6 +83,17 @@ import pandas as pd
 personas = pd.read_csv("personas.csv")
 tabla = pd.get_dummies(personas[["id", "comuna"]], columns=["comuna"], dtype=int)
 print(tabla)
+```
+
+```pip
+idea: ¿La categoría tiene un orden de verdad? Números, con map. ¿No lo tiene? Una columna de 0 y 1 por cada una.
+question: ¿Cuál de estas se puede cambiar por 1, 2 y 3?
+options:
+  - El color de un auto
+  - "La talla: S, M y L"
+  - La región donde vive alguien
+answer: 1
+explain: Es la única que va de menos a más.
 ```
 
 ```quiz

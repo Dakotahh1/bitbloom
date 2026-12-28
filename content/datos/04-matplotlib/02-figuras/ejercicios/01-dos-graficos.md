@@ -132,3 +132,23 @@ plt.show()
 
 <!-- explicacion -->
 Cada eje es un gráfico independiente dentro de la misma figura, y se dibuja con sus propios métodos. `tick_params` gira las fechas para que no se monten entre ellas.
+
+<!-- pasos -->
+1. Suma el total por categoría y, aparte, por día. Muestra las dos listas.
+2. Crea una figura con una fila y dos columnas: te entrega los dos gráficos.
+3. En el de la izquierda dibuja las barras por categoría, y en el de la derecha, la línea por día.
+4. Ponle título a cada uno y muestra la figura.
+
+<!-- ojo -->
+Es una sola figura, así que se muestra una sola vez.
+
+<!-- pregunta -->
+```quiz
+question: ¿Qué va en el eje x del gráfico de la derecha?
+options:
+  - Las categorías
+  - Las fechas
+  - Los totales
+answer: 1
+explain: Es una línea en el tiempo, con un punto por día.
+```

@@ -37,6 +37,17 @@ int main(void) {
 
 El ciclo interno llega hasta `n - 1 - pasada` porque los últimos elementos ya están en su lugar después de cada pasada.
 
+```pip
+idea: "Para intercambiar dos valores hace falta una variable auxiliar: si copias uno sobre el otro, el primero se pierde."
+question: a vale 3 y b vale 7. Haces a = b; y después b = a;. ¿Cuánto valen?
+options:
+  - a vale 7 y b vale 3
+  - Las dos valen 7
+  - Las dos valen 3
+answer: 1
+explain: La primera línea borra el 3 antes de que alguien lo guarde.
+```
+
 ## Selección
 
 Busca el menor de todo el arreglo y lo pone en la posición 0. Después busca el menor del resto y lo pone en la posición 1, y así sucesivamente.
@@ -78,6 +89,16 @@ void insercion(int v[], int n) {
 ```
 
 Es muy rápido cuando los datos ya vienen casi ordenados.
+
+```pip
+idea: Selección busca el menor de lo que falta y lo pone en su lugar. Inserción toma el que sigue y lo corre entre los que ya ordenó.
+question: A medio camino, el arreglo quedó {2, 5, 9, 4, 1}. ¿Qué método lo está ordenando de menor a mayor?
+options:
+  - Selección
+  - Inserción
+answer: 1
+explain: Selección ya habría puesto el 1 al principio. Inserción ordena entre sí los que ha tomado, sin mirar los que faltan.
+```
 
 > [!TIP]
 > Para cambiar a orden descendente, en cualquiera de los tres algoritmos basta con invertir la comparación entre elementos: `>` por `<`.

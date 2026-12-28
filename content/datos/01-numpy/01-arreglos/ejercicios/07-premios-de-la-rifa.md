@@ -77,3 +77,23 @@ print("Primer premio:", ganadores[0])
 
 <!-- explicacion -->
 Un arreglo de posiciones elige varios elementos de una vez y respeta el orden en que vienen. Como el sorteo cuenta desde 1, `posiciones - 1` convierte todas las posiciones al conteo desde 0 en una sola operación.
+
+<!-- pasos -->
+1. Las posiciones vienen contadas desde 1. Réstales uno a todas.
+2. Úsalas para elegir varios boletos a la vez: salen en el orden del sorteo.
+3. Cuántos se vendieron es el tamaño del primer arreglo.
+4. El primer premio es el primero de los elegidos.
+
+<!-- ojo -->
+Lo sorteado son posiciones, y no números de boleto.
+
+<!-- pregunta -->
+```quiz
+question: Los boletos vendidos son 500, 310 y 742, y salen las posiciones 3 y 1. ¿Cuál gana el primer premio?
+options:
+  - El 500
+  - El 742
+  - El 3
+answer: 1
+explain: El primer premio es para la posición 3, y ahí está el 742.
+```

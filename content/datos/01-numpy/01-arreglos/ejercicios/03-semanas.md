@@ -64,3 +64,23 @@ print("Fin de semana 1:", semanas[0, 5:])
 
 <!-- explicacion -->
 Después del `reshape`, cada pregunta es un corte: una fila entera (`semanas[1]`), una columna de todas las filas (`semanas[:, 2]`) y un pedazo de una fila (`semanas[0, 5:]`). NumPy alinea los números al ancho del más largo, por eso aparecen espacios extra.
+
+<!-- pasos -->
+1. Acomoda los 14 números en una tabla de 2 filas y 7 columnas.
+2. La segunda semana es una fila completa.
+3. Los miércoles son una columna completa.
+4. El fin de semana son las dos últimas columnas de la primera fila.
+
+<!-- ojo -->
+La semana parte el lunes, y los índices, en 0.
+
+<!-- pregunta -->
+```quiz
+question: Los 14 números son del 1 al 14, en orden. ¿Cuál es el miércoles de la segunda semana?
+options:
+  - "3"
+  - "9"
+  - "10"
+answer: 2
+explain: El 8 es el lunes de esa semana, el 9 es el martes y el 10, el miércoles.
+```

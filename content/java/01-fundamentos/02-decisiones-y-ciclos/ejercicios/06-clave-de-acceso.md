@@ -8,7 +8,7 @@ tags:
   - break
 summary: Da tres intentos para escribir una clave.
 hints:
-  - Lee cada intento con nextLine y compáralo con equals, nunca con ==.
+  - Lee cada intento con readLine y compáralo con equals, nunca con ==.
   - text: Un for de 1 a 3 con break cuando la clave es correcta. Para saber después si se acertó, guarda el resultado en un boolean.
     after: 2
 tests:
@@ -53,14 +53,14 @@ Acceso permitido en el intento 2
 
 <!-- solucion -->
 ```java
-import java.util.Scanner;
+import java.io.*;
 
 public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+    public static void main(String[] args) throws IOException {
+        BufferedReader lector = new BufferedReader(new InputStreamReader(System.in));
         boolean acerto = false;
         for (int intento = 1; intento <= 3; intento++) {
-            String clave = sc.nextLine();
+            String clave = lector.readLine();
             if (clave.equals("pip2026")) {
                 System.out.println("Acceso permitido en el intento " + intento);
                 acerto = true;
@@ -76,3 +76,11 @@ public class Main {
 
 <!-- explicacion -->
 `equals` distingue mayúsculas, así que `PIP2026` no sirve, y tampoco `pip 2026`, que tiene un espacio. El `break` detiene el ciclo apenas se acierta: si la entrada tuviera más líneas, no se leerían. El `boolean` recuerda qué pasó dentro del ciclo para decidir después.
+
+<!-- pasos -->
+1. Repite hasta tres veces: lee un intento y compáralo con la clave.
+2. Si coincide, muestra el número del intento, anota que acertó y sal del ciclo.
+3. Al terminar, si nunca acertó, muestra que la cuenta quedó bloqueada.
+
+<!-- ojo -->
+Cuando aciertan no se lee ningún intento más.

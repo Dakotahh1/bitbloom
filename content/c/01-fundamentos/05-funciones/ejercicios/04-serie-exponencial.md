@@ -116,3 +116,12 @@ int main(void) {
 
 <!-- explicacion -->
 Cada función resuelve una sola parte, y `aproximar` las combina. Hay dos detalles: el factorial de 0 es 1, y por eso `factorial` parte con `resultado = 1` aunque el ciclo no dé vueltas; y se usa `double` porque los factoriales superan rápidamente el límite de un `int`. Este tipo de ejercicio, con una serie y funciones obligatorias, es muy común en los certámenes.
+
+<!-- pasos -->
+1. Escribe la potencia y el factorial, cada uno con su ciclo.
+2. En la función que aproxima, parte con la suma en cero.
+3. Recorre los términos contando desde cero: cada uno es la potencia dividida por el factorial del mismo número.
+4. Suma exactamente la cantidad de términos que te piden.
+
+<!-- ojo -->
+El primer término de la serie es el 1, y también se cuenta.

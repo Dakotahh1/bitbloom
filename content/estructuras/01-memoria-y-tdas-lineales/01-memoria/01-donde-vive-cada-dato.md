@@ -45,6 +45,17 @@ veces=1 total=3 llamadas=3
 
 `veces` vuelve a valer 0 en cada llamada porque vive en el stack: se crea al entrar a `saludar` y desaparece al salir.
 
+```pip
+idea: "El stack se ordena solo: lo que usa una función aparece al llamarla y desaparece al terminar. El heap, en cambio, lo administras tú."
+question: Si llamas a saludar una cuarta vez, ¿qué muestra?
+options:
+  - veces=4 total=4 llamadas=4
+  - veces=1 total=4 llamadas=4
+  - veces=1 total=1 llamadas=4
+answer: 1
+explain: Solo veces vive en el stack. Las otras dos conservan su valor.
+```
+
 ## El stack es una pila
 
 Cada vez que llamas a una función, se apila un **marco** con sus variables locales. Cuando la función termina, su marco se saca. Siempre sale el último que entró:
@@ -111,6 +122,10 @@ int *bien(void) {
 ```
 
 Todas las estructuras de este ramo funcionan así: cada nodo, cada par de un mapa y cada vértice de un grafo se pide al heap, porque tienen que seguir existiendo después de que termina la función que los creó.
+
+```pip
+idea: "Una pregunta ordena todo: ¿este dato tiene que seguir vivo cuando la función termine? Si la respuesta es sí, va al heap."
+```
 
 ```quiz
 question: ¿Dónde vive una variable declarada dentro de una función, sin static?

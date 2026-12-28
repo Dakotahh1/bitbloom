@@ -116,3 +116,12 @@ int main(void) {
 
 <!-- explicacion -->
 `scanf("%d/%d", ...)` lee el número, espera una barra y lee el segundo número: el texto fijo dentro del formato tiene que aparecer tal cual en la entrada. La función trabaja directamente sobre las variables de `main` a través de los punteros. El MCD se calcula con valores absolutos para que el signo no complique el algoritmo, y el signo se arregla al final.
+
+<!-- pasos -->
+1. Si el numerador es cero, deja el resultado como dice el enunciado y termina.
+2. Calcula el máximo común divisor de los dos números sin sus signos.
+3. Divide los dos por ese valor.
+4. Si el denominador quedó negativo, cambia el signo de los dos.
+
+<!-- ojo -->
+El denominador nunca queda negativo. Piensa qué pasa cuando los dos lo son.

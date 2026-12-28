@@ -40,6 +40,17 @@ print(curso[["horas", "nota", "asistencia"]].corr().round(2))
 
 La diagonal siempre vale 1, porque cada variable está perfectamente relacionada consigo misma, y la matriz es simétrica: la correlación de horas con nota es la misma que la de nota con horas. Para una sola pareja, `curso["horas"].corr(curso["nota"])`.
 
+```pip
+idea: El signo dice hacia dónde va la relación, y el tamaño, qué tan fuerte es. Un -0.9 es más fuerte que un 0.5.
+question: ¿Cuál de estas es la relación más débil?
+options:
+  - "-0.8"
+  - "0.1"
+  - "0.5"
+answer: 1
+explain: Es la que está más cerca de cero.
+```
+
 Una guía común para leer la fuerza: menos de 0,3 en valor absoluto es una relación débil, entre 0,3 y 0,7 es moderada, y más de 0,7 es fuerte. Es solo una convención: en algunas áreas, 0,3 ya es una relación importante.
 
 ## Solo mide relaciones lineales
@@ -77,6 +88,17 @@ Las dos Series ordenan igual a las personas: quien gana más, gasta más. Spearm
 Que dos variables estén correlacionadas no quiere decir que una cause la otra. En verano suben a la vez la venta de helados y las consultas por insolación, y no es que los helados produzcan insolación: las dos dependen del calor. A eso se le llama **variable de confusión**.
 
 En los datos del curso, las horas de estudio y la nota están muy correlacionadas, y es razonable pensar que estudiar ayuda. Pero también podría ser que a quien le va bien le guste estudiar más. Para hablar de causas se necesita un experimento o un análisis diseñado para eso, no solo una correlación.
+
+```pip
+idea: Con una correlación puedes decir «se mueven juntas». Para decir «esto causa aquello» hace falta mucho más.
+question: Las ciudades con más bomberos tienen más incendios. ¿Qué es lo más probable?
+options:
+  - Que los bomberos causen incendios
+  - Que las ciudades grandes tengan más de las dos cosas
+  - Que los datos estén malos
+answer: 1
+explain: El tamaño de la ciudad mueve a las dos.
+```
 
 ```quiz
 question: Entre dos variables, Pearson da 0,05. ¿Qué puedes concluir?

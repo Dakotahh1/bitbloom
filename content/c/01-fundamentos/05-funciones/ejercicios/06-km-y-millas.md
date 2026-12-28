@@ -94,3 +94,12 @@ int main(void) {
 
 <!-- explicacion -->
 Cada función guarda una sola fórmula, así que el factor 1.609344 no queda repetido por el programa y un error en él se corrige en un único lugar. Las llamadas pueden ir directo dentro de `printf`: el valor que devuelve la función se usa como cualquier otro número.
+
+<!-- pasos -->
+1. Escribe las dos funciones: una divide por lo que mide una milla y la otra multiplica.
+2. Lee la letra de la unidad y la distancia.
+3. Según la letra, llama a la función que corresponde y muestra las dos medidas con dos decimales.
+4. Si la letra no es ninguna de las dos, avisa.
+
+<!-- ojo -->
+La letra dice en qué unidad viene el dato, no a cuál quieres llegar.

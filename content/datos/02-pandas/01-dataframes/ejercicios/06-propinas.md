@@ -101,3 +101,24 @@ print("Mesas sobre el 10 %:", (cuentas["porcentaje"] > 10).sum())
 
 <!-- explicacion -->
 Las operaciones entre columnas van fila por fila, como entre arreglos de NumPy. La comparación `> 10` también, y entrega una máscara que se cuenta sumándola.
+
+<!-- pasos -->
+1. Divide la propina por el total y multiplica por 100, con las columnas completas.
+2. Redondea y guarda el resultado como una columna nueva. Muestra la tabla.
+3. Saca el promedio de esa columna.
+4. Busca la fila del porcentaje más alto, y muestra su mesa y su porcentaje.
+5. Cuenta cuántas mesas pasan del 10.
+
+<!-- ojo -->
+«Más del 10 %» deja afuera a las que dejaron justo 10.
+
+<!-- pregunta -->
+```quiz
+question: Una mesa pagó $20000 y dejó $3000 de propina. ¿Qué porcentaje es?
+options:
+  - "3.0"
+  - "6.7"
+  - "15.0"
+answer: 2
+explain: "3000 dividido por 20000 es 0.15."
+```

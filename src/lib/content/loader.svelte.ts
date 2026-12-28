@@ -1,10 +1,11 @@
 // Lazy access to the generated course content. Every topic is its own chunk,
 // so opening one exercise never downloads the whole course.
-import type { CourseIndex, Exercise, GamesData, LangId, Lesson, TopicBundle } from './types';
+import type { CourseIndex, Doubt, Exercise, GamesData, LangId, Lesson, TopicBundle } from './types';
 
 const indexLoaders = import.meta.glob<CourseIndex>('../../generated/*/index.json', { import: 'default' });
 const topicLoaders = import.meta.glob<TopicBundle>('../../generated/*/topics/*.json', { import: 'default' });
 const gameLoaders = import.meta.glob<GamesData>('../../generated/*/games.json', { import: 'default' });
+const doubtLoaders = import.meta.glob<Doubt[]>('../../generated/*/doubts.json', { import: 'default' });
 
 export const courses = $state<Partial<Record<LangId, CourseIndex>>>({});
 
@@ -76,6 +77,11 @@ export function loadGames(lang: LangId): Promise<GamesData> {
     };
     return { ...empty, ...(loader ? await loader() : {}) };
   });
+}
+
+/** The written doubts of a course. */
+export function loadDoubts(lang: LangId): Promise<Doubt[]> {
+  return once(`doubts:${lang}`, async () => (await doubtLoaders[`../../generated/${lang}/doubts.json`]?.()) ?? []);
 }
 
 /** Every lesson of a course, loading all its topics (used by the material search). */

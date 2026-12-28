@@ -110,3 +110,24 @@ print(f"Nota estimada con 5 horas: {pendiente * 5 + intercepto:.1f}")
 
 <!-- explicacion -->
 La pendiente dice cuánto sube la nota, en promedio, por cada hora extra de estudio. Ojo con leerla como causa: la recta describe la relación en estos datos, pero no prueba que estudiar una hora más suba la nota en esa cantidad.
+
+<!-- pasos -->
+1. Dibuja los puntos, con las horas en el eje x y la nota en el eje y, y súmales la recta de tendencia.
+2. Muestra el gráfico.
+3. Pide la misma recta a NumPy: entrega la pendiente y el intercepto, en ese orden.
+4. Muéstralos con dos decimales.
+5. La nota estimada es la pendiente por las horas, más el intercepto.
+
+<!-- ojo -->
+La nota estimada lleva un decimal, y los otros dos números, dos.
+
+<!-- pregunta -->
+```quiz
+question: La pendiente es 0.5 y el intercepto, 3. ¿Qué nota se estima con 4 horas?
+options:
+  - "3.5"
+  - "5.0"
+  - "7.0"
+answer: 1
+explain: "0.5 por 4 son 2, y con los 3 son 5."
+```

@@ -112,3 +112,12 @@ public class Main {
 
 <!-- explicacion -->
 `println(p)` llama a `p.toString()` por ti. Como cada producto sabe mostrarse, el `main` no necesita getters ni conocer los atributos: solo pide que se muestre. Si mañana el formato cambia, se cambia en un solo lugar.
+
+<!-- pasos -->
+1. Guarda los tres datos en atributos privados, que llegan por el constructor.
+2. En el método del texto, decide primero qué va en el paréntesis según el stock.
+3. Arma la línea con el nombre, el precio y esa parte, y entrégala.
+4. En el principal, lee cada producto y muéstralo directamente.
+
+<!-- ojo -->
+El stock tiene tres casos: ninguno, uno solo y varios.

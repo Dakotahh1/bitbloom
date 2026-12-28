@@ -7,6 +7,10 @@ Algunos problemas piden construir algo que cumpla reglas: ubicar piezas en un ta
 
 Es un DFS sobre un grafo implícito: cada estado es una solución a medio armar, y cada decisión lleva a un estado con una pieza más. Como cada estado se alcanza de una sola forma, el grafo es un árbol y no hace falta marcar visitados.
 
+```pip
+idea: "Toda vuelta atrás tiene la misma forma: toma una decisión, sigue con el resto y, al volver, deshazla."
+```
+
 ## N reinas
 
 El problema clásico es ubicar `n` reinas en un tablero de `n` por `n` sin que ninguna ataque a otra. Una reina ataca a lo largo de su fila, su columna y sus dos diagonales, así que hay exactamente una reina por fila, y se pueden ubicar fila por fila.
@@ -98,6 +102,17 @@ explain: Las marcas describen el tablero a medio armar. Al deshacer la decisión
 ## Podar temprano
 
 Probar todas las formas de poner una reina por fila serían 8^8, casi 17 millones de tableros para `n = 8`. El programa revisa los ataques al ubicar cada reina, y así descarta una rama completa del árbol en cuanto deja de ser posible. A eso se le llama **podar**, y es lo que hace que la vuelta atrás sea práctica: mientras antes se descubre que una rama no lleva a nada, menos estados se visitan.
+
+```pip
+idea: Revisa las reglas al tomar cada decisión, y no cuando la solución ya está armada.
+question: Armas claves de 4 dígitos sin repetir ninguno, y las dos primeras cifras son 1 y 1. ¿Cuántas claves descartas de una vez?
+options:
+  - "1"
+  - "10"
+  - "100"
+answer: 2
+explain: Faltaban dos cifras por elegir, con 10 opciones cada una. Ninguna de esas claves se llega a armar.
+```
 
 ## Sudoku
 

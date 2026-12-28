@@ -114,3 +114,12 @@ int main(void) {
 
 <!-- explicacion -->
 El segundo recorrido solo mira los valores menores que el mayor, así que las repeticiones del 9 no cuentan. La variable `encontrado` resuelve un problema: no se puede partir `segundo` con un número cualquiera, porque la lista puede tener negativos. Mientras no se ha encontrado ninguno, el primer candidato se acepta sin compararlo; si al final sigue en 0, todos los números eran iguales.
+
+<!-- pasos -->
+1. Busca primero el mayor de todos.
+2. Recorre la lista otra vez y fíjate solo en los que son distintos del mayor.
+3. De esos, guarda el más grande y anota que encontraste alguno.
+4. Si no encontraste ninguno, avisa.
+
+<!-- ojo -->
+El segundo mayor tiene que ser distinto del mayor, aunque el mayor se repita.

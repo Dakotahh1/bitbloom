@@ -98,3 +98,24 @@ print(estrellas)
 
 <!-- explicacion -->
 El pan del local Centro aparece en dos ventas: por eso primero se suma por local y producto, y recién después se busca el mayor. Ordenar y quedarse con la primera fila de cada grupo es una técnica que sirve para cualquier "el mejor de cada grupo".
+
+<!-- pasos -->
+1. Agrupa por local y por producto, y suma las unidades de cada pareja.
+2. Devuelve los grupos a columnas.
+3. Ordena por local y, dentro de cada uno, de más a menos unidades.
+4. Quédate con la primera fila de cada local.
+5. Vuelve a numerar desde 0.
+
+<!-- ojo -->
+Si dos productos empatan, gana el que va primero en el alfabeto, y no el que se vendió antes.
+
+<!-- pregunta -->
+```quiz
+question: Un local vendió 4 panes, 6 quesos y después 5 panes más. ¿Cuál es su producto estrella?
+options:
+  - El queso
+  - El pan
+  - Empatan
+answer: 1
+explain: El pan suma 9 unidades entre sus dos ventas.
+```

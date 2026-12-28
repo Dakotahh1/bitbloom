@@ -21,6 +21,16 @@ Las tuplas se usan para **agrupar datos que van juntos** y representan una sola 
 
 Que sean inmutables es una ventaja: nadie puede cambiar por accidente una parte del registro.
 
+```pip
+idea: Una tupla junta los datos de una misma cosa y no cambia. Si algo va a crecer o a cambiar, usa una lista.
+question: ¿Qué usarías para guardar los puntajes que van llegando durante un juego?
+options:
+  - Una tupla
+  - Una lista
+answer: 1
+explain: Llegan de a uno, y a una tupla no se le puede agregar nada.
+```
+
 ## Crear tuplas
 
 ```python
@@ -71,6 +81,17 @@ print((2, "Ana") < (2, "Luis"))
 ```
 
 Por eso ordenar una lista de tuplas ordena por el primer elemento y desempata con los siguientes.
+
+```pip
+idea: Las tuplas se ordenan por su primer dato, y el segundo solo desempata. Pon primero lo que decide el orden.
+question: Quieres ordenar por precio y, si empatan, por nombre. ¿Cómo armas cada tupla?
+options:
+  - (nombre, precio)
+  - (precio, nombre)
+  - Da lo mismo
+answer: 1
+explain: Se compara primero el precio, y el nombre se mira solo cuando los precios son iguales.
+```
 
 ## Listas de tuplas
 

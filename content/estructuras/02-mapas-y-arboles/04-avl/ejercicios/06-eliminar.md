@@ -476,3 +476,24 @@ int main(void) {
 La eliminación es la misma del ABB, con un solo cambio al final: cada nodo que sigue en el árbol pasa por `balancear` a la vuelta de la recursión. Como cada llamada devuelve la raíz que quedó en su subárbol y el padre la conecta en `raiz->izq` o `raiz->der`, las rotaciones de abajo quedan enganchadas antes de revisar al nodo de arriba.
 
 En la inserción, una rotación devuelve el subárbol a la altura que tenía antes, y el resto del camino queda bien. En la eliminación, el subárbol rotado puede quedar un nivel más bajo, y el desbalance sube. Por eso hay que balancear el camino completo, hasta la raíz. Aun así son O(log n) nodos con trabajo constante en cada uno, así que eliminar cuesta O(log n).
+
+<!-- pasos -->
+1. Baja hasta la clave, como en un árbol común.
+2. Si al nodo le falta algún hijo, libéralo y devuelve el otro.
+3. Si tiene los dos, copia la menor clave de su lado derecho y después elimínala de ese lado.
+4. A la vuelta, cada nodo del camino se balancea.
+5. Devuelve lo que entrega balancear, porque la raíz pudo cambiar.
+
+<!-- ojo -->
+La clave copiada se elimina desde el lado derecho del nodo, y no desde la raíz del árbol.
+
+<!-- pregunta -->
+```quiz
+question: El preorden de un AVL es 20, 10, 5, 30. Se elimina el 30. ¿Qué clave queda en la raíz?
+options:
+  - "20"
+  - "10"
+  - "5"
+answer: 1
+explain: El 20 queda con balance 2, y al rotar a la derecha sube el 10.
+```

@@ -61,3 +61,23 @@ print("Mediciones:", celsius.size)
 
 <!-- explicacion -->
 La fórmula se escribe igual que para un solo número, pero se aplica a todo el arreglo. En Python puro habrías necesitado un ciclo que recorriera la lista y fuera llenando otra.
+
+<!-- pasos -->
+1. La plantilla ya convierte la línea en un arreglo de decimales.
+2. Aplica la fórmula al arreglo completo, sin un ciclo.
+3. Muestra el resultado redondeado a un decimal.
+4. La cantidad de mediciones es cuántos elementos tiene el arreglo.
+
+<!-- ojo -->
+El redondeo es para mostrar: va al final, después de toda la cuenta.
+
+<!-- pregunta -->
+```quiz
+question: ¿Cuánto son 10 grados Celsius en Fahrenheit?
+options:
+  - "18"
+  - "42"
+  - "50"
+answer: 2
+explain: "10 × 9 / 5 son 18, y 18 + 32 son 50."
+```

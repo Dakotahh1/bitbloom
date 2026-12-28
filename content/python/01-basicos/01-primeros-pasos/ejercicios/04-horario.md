@@ -40,3 +40,22 @@ print("Viernes", "14:30", "Física", sep=" | ")
 
 <!-- explicacion -->
 Sin `sep`, `print` separa los valores con un espacio. Con `sep=" | "`, pone ese texto completo entre cada par de valores, pero no antes del primero ni después del último. Así los datos quedan escritos una sola vez y el formato se cambia en un solo lugar.
+
+<!-- pasos -->
+1. Escribe una instrucción por día, con sus tres valores separados por comas.
+2. Pon en el separador la barra, con un espacio a cada lado.
+3. Haz lo mismo en las tres líneas.
+
+<!-- ojo -->
+La barra tiene un espacio antes y otro después.
+
+<!-- pregunta -->
+```quiz
+question: Con tres valores en un print, ¿cuántas veces sale el separador?
+options:
+  - "1"
+  - "2"
+  - "3"
+answer: 1
+explain: "Va solo entre los valores: no sale ni al comienzo ni al final."
+```

@@ -92,3 +92,23 @@ print("Mejor índice:", z["indice"].idxmax())
 
 <!-- explicacion -->
 Un 5,5 y un 14 no se pueden sumar tal cual: el quiz tiene una escala casi tres veces más grande y dominaría el resultado. Estandarizados, los dos dicen lo mismo en la misma unidad: cuántas desviaciones está cada estudiante sobre o bajo el promedio del curso.
+
+<!-- pasos -->
+1. Réstale a la tabla el promedio de cada columna y divide por su desviación.
+2. Crea la columna del índice con el promedio de cada fila, hacia el lado.
+3. Ordena por el índice, de mayor a menor.
+4. Muestra la tabla con dos decimales y el nombre del primero.
+
+<!-- ojo -->
+Se redondea solo al mostrar: el índice se calcula con los números completos.
+
+<!-- pregunta -->
+```quiz
+question: Ya estandarizados, alguien tiene 1.0 en el certamen y -0.4 en el quiz. ¿Cuál es su índice?
+options:
+  - "0.60"
+  - "0.30"
+  - "1.40"
+answer: 1
+explain: "Es el promedio de los dos: 0.6 entre 2."
+```

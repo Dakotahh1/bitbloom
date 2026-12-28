@@ -145,3 +145,24 @@ int main(void) {
 Cuando `a[i] + a[j] <= k`, como el arreglo está ordenado, `a[i]` sumado con cualquier dato entre las posiciones `i + 1` y `j` tampoco se pasa: son `j - i` pares que se cuentan de una vez, y `a[i]` ya no participa en ningún par nuevo. Cuando la suma se pasa, `a[j]` se pasa con cualquier dato que quede, porque `a[i]` es el menor, y se descarta.
 
 Cada paso descarta un extremo, así que el ciclo da a lo más `n` vueltas. Ordenar cuesta O(n log n) y es la parte más cara del programa; contar todos los pares uno por uno sería O(n²).
+
+<!-- pasos -->
+1. Pon un índice en cada extremo del arreglo ordenado.
+2. Si el menor y el mayor no se pasan, el menor tampoco se pasa con ninguno de los que hay entre los dos.
+3. Cuenta todos esos pares de una vez y avanza el índice de la izquierda.
+4. Si se pasan, el mayor ya no sirve con ninguno: retrocede el de la derecha.
+5. Termina cuando los índices se juntan.
+
+<!-- ojo -->
+Los pares se cuentan de a muchos, y no de a uno.
+
+<!-- pregunta -->
+```quiz
+question: Los datos son 1, 4, 6 y 9, y k es 10. ¿Cuántos pares no se pasan?
+options:
+  - "2"
+  - "4"
+  - "6"
+answer: 1
+explain: Son 1 con 4, 1 con 6, 1 con 9 y 4 con 6. Sumar justo 10 también vale.
+```

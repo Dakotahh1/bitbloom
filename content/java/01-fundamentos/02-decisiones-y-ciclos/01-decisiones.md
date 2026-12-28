@@ -51,7 +51,18 @@ false
 true
 ```
 
-Pasa lo mismo con lo que lee un `Scanner`: el texto llega en un objeto nuevo. Para preguntar si dos textos tienen las mismas letras, usa siempre `equals`. Si no importan las mayúsculas, `equalsIgnoreCase`.
+Pasa lo mismo con lo que se lee del teclado: cada texto llega en un objeto nuevo. Para preguntar si dos textos tienen las mismas letras, usa siempre `equals`. Si no importan las mayúsculas, `equalsIgnoreCase`.
+
+```pip
+idea: Para saber si dos textos dicen lo mismo, usa `equals`. El `==` pregunta si son el mismo objeto.
+question: ¿Cómo preguntas si un char es la letra a?
+options:
+  - letra.equals('a')
+  - letra == 'a'
+  - letra = 'a'
+answer: 1
+explain: "Un char es un tipo primitivo: se compara con == y no tiene métodos."
+```
 
 ## switch
 
@@ -82,6 +93,17 @@ Fin de semana
 
 Como en C, cada `case` necesita su `break`; sin él, la ejecución sigue en el `case` de abajo. Aquí eso se usa a propósito: `"sabado"` cae en el bloque de `"domingo"`.
 
+```pip
+idea: Sin `break`, la ejecución sigue en el `case` de abajo, aunque su valor no coincida.
+question: Un switch recibe 1. El case 1 muestra A, sin break, y el case 2 muestra B, con break. ¿Qué sale?
+options:
+  - A
+  - A y B
+  - B
+answer: 1
+explain: Entra en el 1, muestra A y sigue de largo hasta el break del 2.
+```
+
 Desde Java 14 existe una forma más corta, con flechas y sin `break`: `case "sabado", "domingo" -> System.out.println("Fin de semana");`. Si en tu computador usas una versión anterior, como Java 8 u 11, no la vas a tener; la forma clásica funciona en todas.
 
 ## El operador ternario
@@ -103,7 +125,7 @@ menor
 ```
 
 ```quiz
-question: Tienes String r = sc.next(); y el usuario escribe "si". ¿Qué condición es verdadera?
+question: Tienes String r = lector.readLine(); y el usuario escribe "si". ¿Qué condición es verdadera?
 options:
   - r == "si"
   - r.equals("si")

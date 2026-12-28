@@ -112,3 +112,24 @@ print("Mejor atleta:", total.idxmax())
 
 <!-- explicacion -->
 Un metro en salto y un segundo en carrera no se pueden sumar. Después de estandarizar, cada prueba se mide en desviaciones sobre el promedio y se pueden juntar. El cambio de signo en la carrera hace que, como en las otras dos pruebas, un puntaje mayor sea mejor.
+
+<!-- pasos -->
+1. Estandariza las tres columnas de una vez.
+2. En la carrera, menos segundos es mejor: dale vuelta el signo a esa columna.
+3. Muestra la tabla con dos decimales.
+4. Suma hacia el lado para tener el total de cada atleta.
+5. Muestra los totales y el nombre del mayor.
+
+<!-- ojo -->
+Si dejas la carrera como está, premias a quien llega al final.
+
+<!-- pregunta -->
+```quiz
+question: Alguien corrió más rápido que el promedio. En la tabla, ¿cómo es su puntaje en la carrera?
+options:
+  - Positivo
+  - Negativo
+  - Cero
+answer: 0
+explain: En todas las pruebas, un número mayor tiene que ser mejor.
+```

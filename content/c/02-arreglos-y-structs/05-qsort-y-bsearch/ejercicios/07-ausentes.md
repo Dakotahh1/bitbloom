@@ -132,3 +132,13 @@ int main(void) {
 
 <!-- explicacion -->
 `bsearch` solo funciona sobre una lista ordenada, por eso los asistentes se ordenan primero. Ordenar también los inscritos tiene otro propósito: al recorrerlos en orden, los ausentes se muestran de menor a mayor sin trabajo extra. Como `bsearch` devuelve `NULL` cuando no encuentra la clave, esa comparación es todo lo que hace falta para detectar una ausencia.
+
+<!-- pasos -->
+1. Lee las dos listas y ordénalas.
+2. Recorre los inscritos, que ya quedaron de menor a mayor.
+3. Busca cada uno entre los asistentes.
+4. Si no está, muéstralo y cuéntalo.
+5. Si no mostraste a ninguno, avisa que no faltó nadie.
+
+<!-- ojo -->
+Las listas vienen desordenadas, y puede que a la charla no haya llegado nadie.

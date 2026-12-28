@@ -80,3 +80,23 @@ print(inscritos["comuna"].value_counts())
 
 <!-- explicacion -->
 Sin limpiar, `Valparaíso` y `valparaíso ` son dos categorías distintas. El orden de los métodos no importa en este caso, pero acostúmbrate a quitar los espacios primero: así no te sorprende un texto que empieza con un espacio.
+
+<!-- pasos -->
+1. Toma la columna de la comuna como texto.
+2. Quita los espacios de los bordes, y después pon en mayúscula la primera letra de cada palabra.
+3. Guarda el resultado en la misma columna.
+4. Cuenta cuántas veces aparece cada comuna.
+
+<!-- ojo -->
+Con ese formato, también la «del» de Viña del Mar queda con mayúscula.
+
+<!-- pregunta -->
+```quiz
+question: Tres personas escribieron «Quilpué», « quilpué» y «QUILPUÉ». Al terminar, ¿cuántas comunas distintas son?
+options:
+  - "3"
+  - "2"
+  - "1"
+answer: 2
+explain: Sin espacios y con el mismo formato, las tres quedan iguales.
+```

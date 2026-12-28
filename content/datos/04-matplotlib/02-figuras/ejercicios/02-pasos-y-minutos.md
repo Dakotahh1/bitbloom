@@ -83,3 +83,23 @@ print(f"Promedio de pasos: {datos['pasos'].mean():.0f}")
 
 <!-- explicacion -->
 `idxmax` entrega la etiqueta de la fila con más minutos, y `loc` la usa para sacar el día. La dispersión deja ver de un vistazo que los pasos y los minutos suben juntos.
+
+<!-- pasos -->
+1. Pide a la tabla un gráfico de dispersión: di qué columna va en cada eje y ponle un título.
+2. Muéstralo.
+3. Busca la fila con más minutos y toma de ella el día.
+4. Saca el promedio de los pasos y muéstralo sin decimales.
+
+<!-- ojo -->
+El día más activo es el que tiene más minutos, y no el que tiene más pasos.
+
+<!-- pregunta -->
+```quiz
+question: ¿Cuántos puntos tiene el gráfico?
+options:
+  - "2"
+  - "7"
+  - "14"
+answer: 1
+explain: Uno por día, con sus pasos y sus minutos.
+```

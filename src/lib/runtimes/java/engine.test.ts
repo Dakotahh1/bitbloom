@@ -53,6 +53,16 @@ describe('prepareJava', () => {
     expect(prep.sources).toHaveProperty('BitbloomScanner.java');
   });
 
+  it('adds the given collections a program uses, unless it writes them', () => {
+    const files = (code: string) => Object.keys(prepareJava(code).library!);
+    expect(files(main('        Riel r = new Riel();'))).toEqual(['Riel.java']);
+    expect(files(main('        Fichero f = new Fichero();')).sort()).toEqual(['Bolsa.java', 'Fichero.java']);
+    expect(files(main('        // Riel\n        String s = "Bolsa";'))).toEqual([]);
+    expect(files(main('        Bolsa b = new Bolsa();', 'class Bolsa {\n}\n\n'))).toEqual([]);
+    const prep = prepareJava(main('        Bolsa b = new Bolsa();', 'package tienda;\n\n'));
+    expect(prep.sources!['Bolsa.java']).toMatch(/^package tienda;/);
+  });
+
   it('leaves Scanner alone without its import, so javac asks for it', () => {
     const prep = prepareJava(main('        Scanner sc = new Scanner(System.in);'));
     expect(prep.sources!['Main.java']).toContain('Scanner sc = new Scanner(BitbloomEntrada.IN);');

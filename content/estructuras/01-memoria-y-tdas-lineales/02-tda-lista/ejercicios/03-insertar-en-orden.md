@@ -139,3 +139,23 @@ int main(void) {
 Hay tres lugares posibles: al comienzo, si el número es menor que el primero; al final, si ninguno es mayor; o en medio, justo después del último que es menor o igual. Para el caso del medio, el ciclo se detiene en el primer dato mayor y `list_prev` vuelve un paso, así `list_pushCurrent` lo deja delante de ese dato.
 
 Con `<=` los repetidos quedan en el orden en que llegaron, después de los iguales que ya estaban.
+
+<!-- pasos -->
+1. Si la lista está vacía, o el número es menor que el primero, va al comienzo.
+2. Si no, avanza mientras el que viene no sea mayor que él.
+3. Si llegaste al final, agrégalo ahí.
+4. Si no, vuelve un paso e insértalo después de ese.
+
+<!-- ojo -->
+La lista inserta después del actual, y no antes.
+
+<!-- pregunta -->
+```quiz
+question: ¿Por qué un número menor que todos es un caso aparte?
+options:
+  - Porque no se puede guardar
+  - Porque antes del primero no hay ninguno después del cual insertar
+  - Porque hay que ordenar la lista de nuevo
+answer: 1
+explain: Para ese caso está la operación que inserta al comienzo.
+```

@@ -192,3 +192,24 @@ int main(void) {
 Armar el montículo cuesta O(n), y después cada uno de los n - 1 pasos lleva el máximo al final y baja la raíz en O(log n). En total, heapsort cuesta O(n log n) en cualquier caso, sin memoria extra.
 
 La línea `Monticulo:` depende del algoritmo exacto: armarlo desde abajo y bajar por el hijo mayor da ese arreglo y no otro, aunque haya varios montículos posibles con los mismos datos.
+
+<!-- pasos -->
+1. Bajar es el de la lección: cambia el dato con el mayor de sus hijos mientras haga falta.
+2. Para armar el montículo, baja cada nodo que tiene hijos, desde el último hasta la raíz.
+3. Para ordenar, cambia la raíz con el último dato: ese ya está en su lugar.
+4. Achica el montículo en uno y baja la nueva raíz.
+5. Repite hasta que quede un solo dato.
+
+<!-- ojo -->
+Los datos que ya están en su lugar quedan fuera del montículo. No los cuentes al bajar.
+
+<!-- pregunta -->
+```quiz
+question: El montículo es 90 45 61 33. Se cambia el mayor con el último. ¿Qué dato hay que bajar ahora?
+options:
+  - El 45
+  - El 33
+  - El 90
+answer: 1
+explain: Quedó en la raíz al cambiarse con el 90, que ya está en su lugar final.
+```

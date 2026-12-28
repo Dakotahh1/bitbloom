@@ -1,0 +1,142 @@
+- question: ¿Qué es programar contra una interfaz?
+  also:
+    - depender de la interfaz y no de la clase
+    - un programa que sirve para cualquier marca
+    - por qué usar la interfaz como tipo
+  lesson: programar-contra-una-interfaz
+  answer: |
+    Es que tu clase dependa de lo que un objeto **hace**, y no de qué clase es. `Fiesta` guarda un `Parlante`, que es una interfaz, y funciona con cualquiera que la implemente.
+
+    Cuando llega una marca nueva se escribe su clase y se cambia el `new`. `Fiesta` no se toca.
+- question: ¿Qué es un adaptador?
+  also:
+    - usar una clase que no puedo modificar
+    - los métodos de la otra clase se llaman distinto
+    - cómo se hace un adaptador
+  lesson: programar-contra-una-interfaz#primero-lo-que-el-programa-necesita
+  answer: |
+    Es una clase tuya que cumple la interfaz y por dentro usa a la clase ajena:
+
+    ```java
+    class AdaptadorSur implements Parlante {
+        private AltavozSur altavoz = new AltavozSur();
+
+        @Override
+        public void tocar(String cancion) {
+            altavoz.play(cancion, 80);
+        }
+    }
+    ```
+
+    Sirve cuando esa clase hace lo que necesitas, pero con otros nombres, y no la puedes modificar.
+- question: ¿Qué métodos pongo en una interfaz?
+  also:
+    - cómo diseño una interfaz
+    - cuántos métodos debe tener una interfaz
+  lesson: programar-contra-una-interfaz#que-poner-en-la-interfaz
+  answer: |
+    Solo los que usa el programa, con nombres del problema y no de una marca: `tocar` sirve para cualquiera, y `play80` no.
+
+    Lo que tiene uno solo, como el volumen, se resuelve dentro de su clase o de su adaptador.
+- question: ¿Quién escribe la interfaz?
+  also:
+    - la interfaz como condición para los demás
+    - avisar a varios objetos de distintas clases
+    - trabajar con clases que todavía no existen
+  lesson: la-interfaz-la-pone-otro
+  answer: |
+    Casi siempre, quien va a usar los objetos. Un `Canal` sabe que necesita avisar un titular, así que escribe `Suscriptor` con ese método, y cualquiera que quiera recibir avisos lo implementa.
+
+    Por eso `Canal` se puede terminar hoy y trabajar con clases que se escriban mañana.
+- question: ¿Una interfaz puede tener atributos?
+  also:
+    - constantes en una interfaz
+    - cambiar el valor de un atributo de una interfaz
+  lesson: la-interfaz-la-pone-otro#constantes-en-una-interfaz
+  answer: |
+    Atributos de cada objeto, no. Solo constantes: `int LARGO_MAXIMO = 30;` dentro de una interfaz es `public static final`, aunque no lo escribas.
+
+    Se usa con su nombre, `Suscriptor.LARGO_MAXIMO`, y no se puede volver a asignar.
+- question: ¿Puedo tener una interfaz y una clase abstracta a la vez?
+  also:
+    - clase abstracta que implementa una interfaz
+    - las clases que implementan la interfaz repiten código
+  lesson: la-interfaz-la-pone-otro#dos-caminos-hacia-una-superclase
+  answer: |
+    Sí, y es muy común. La interfaz dice qué se pide, y la clase abstracta la implementa a medias, con los atributos y métodos que todas repetirían:
+
+    ```java
+    abstract class PostorConPlata implements Postor
+    ```
+
+    Las demás extienden a la abstracta y escriben solo lo que falta.
+- question: ¿Por qué conviene recibir una interfaz y no una clase?
+  also:
+    - el parámetro es una interfaz
+    - recibir Camara en vez de Telefono
+    - ver el mismo objeto desde otro tipo
+  lesson: varias-caras
+  answer: |
+    Por dos razones:
+
+    - Sirve con más objetos: cualquiera que cumpla la interfaz, y no solo los de una clase.
+    - Muestra menos: quien recibe una `Camara` no puede tocar la música por error.
+
+    Pide siempre el tipo más pequeño que te alcance.
+- question: ¿Qué hago si tengo que dejar métodos vacíos?
+  also:
+    - la interfaz es demasiado grande
+    - partir una interfaz en varias
+    - métodos que no hacen nada
+  lesson: varias-caras#pocas-cosas-en-cada-interfaz
+  answer: |
+    Es señal de que la interfaz pide demasiado. Pártela en varias, una por capacidad, y que cada clase implemente solo las que tiene.
+
+    Una cámara de verdad implementa `Camara`, y un teléfono, `Camara` y `Reproductor`.
+- question: ¿Una interfaz puede extender a otra?
+  also:
+    - interface con extends
+    - juntar dos interfaces en una
+  lesson: varias-caras#interfaces-que-extienden-interfaces
+  answer: |
+    Sí, y a varias a la vez:
+
+    ```java
+    interface EstudioPortatil extends Camara, Reproductor {
+        void grabarVideo(int segundos);
+    }
+    ```
+
+    Entre interfaces se usa `extends`, nunca `implements`. Quien la implemente tiene que escribir los métodos de todas.
+- question: ¿Cómo sé si un objeto cumple una interfaz?
+  also:
+    - instanceof con una interfaz
+    - saber qué sabe hacer un objeto
+  lesson: varias-caras#preguntar-por-una-capacidad
+  answer: |
+    Con `instanceof`, igual que con una clase:
+
+    ```java
+    if (a instanceof Camara) {
+        ((Camara) a).fotografiar();
+    }
+    ```
+
+    Responde `true` para cualquier objeto cuya clase la implemente.
+- question: ¿Cómo ordeno objetos sin saber de qué clase son?
+  also:
+    - una interfaz para comparar objetos
+    - cómo funciona vaAntesDe
+    - una colección ordenada que sirva para todo
+  lesson: una-coleccion-que-ordena
+  answer: |
+    Pídeles que respondan una pregunta. La interfaz tiene un método, `vaAntesDe`, y la colección lo usa para encontrar el lugar:
+
+    ```java
+    while (i < cosas.size() && !nuevo.vaAntesDe(cosas.get(i))) {
+        i++;
+    }
+    cosas.add(i, nuevo);
+    ```
+
+    La colección sabe cómo ordenar, y cada clase decide qué significa ir antes.

@@ -1,0 +1,118 @@
+---
+title: Días de récord
+difficulty: facil
+minutes: 10
+tags:
+  - recorrido
+  - mejor y peor caso
+summary: Encuentra los días en que una panadería superó todas sus ventas anteriores, y los peores.
+forbid:
+  - min-max
+hints:
+  - Recorre los días guardando la mayor venta vista hasta ahora. Un día es récord si lo supera estrictamente.
+  - text: Para los récords bajos haz lo mismo con la menor venta. El primer día está en las dos listas.
+    after: 2
+tests:
+  - in: |-
+      8
+      40 35 52 60 60 31 75 70
+    out: |
+      Récords altos (4): 1 3 4 7
+      Récords bajos (3): 1 2 6
+  - in: |-
+      5
+      10 20 30 40 50
+    out: |
+      Récords altos (5): 1 2 3 4 5
+      Récords bajos (1): 1
+  - in: |-
+      6
+      9 8 7 6 5 4
+    hidden: true
+    out: |
+      Récords altos (1): 1
+      Récords bajos (6): 1 2 3 4 5 6
+  - in: |-
+      1
+      17
+    hidden: true
+    out: |
+      Récords altos (1): 1
+      Récords bajos (1): 1
+  - in: |-
+      4
+      5 5 5 5
+    hidden: true
+    out: |
+      Récords altos (1): 1
+      Récords bajos (1): 1
+  - in: |-
+      500
+      687804 597034 46618 843337 352821 250110 829266 286520 494148 692489 205283 579168 621934 561353 330682 350597 19422 982489 140249 302149 362330 711863 382040 937595 422830 420266 669372 56972 781218 231105 541436 69513 226648 155322 697225 126296 152939 359136 127323 387904 24938 469116 901969 697402 212233 709574 703893 720627 863231 382051 538087 695061 656840 576513 219073 133716 480657 572357 583123 333814 314790 708736 315750 770468 267978 252416 924966 456262 213444 476999 311316 787851 42474 258031 52025 606255 359260 775875 921550 460075 459820 699049 54133 282053 579595 744889 214396 997020 35327 810775 943569 487755 648497 966889 880757 61076 13886 431822 972509 474033 699703 287451 807450 646399 150418 511072 783438 844399 899353 666674 64574 37335 725731 912313 278900 633820 669275 127070 724784 90303 655023 836837 471555 355428 545722 765496 76085 153934 492369 748293 437411 113935 278062 6705 250095 374345 227307 675544 835053 557475 100767 243625 769168 201630 682879 165733 180371 765459 960654 615865 820253 697087 775186 943975 201229 470530 143633 39653 198475 939722 541648 987632 750051 833031 963151 716606 536031 923036 237802 110115 621459 553128 980143 12949 349156 945451 976285 533236 947714 134347 604911 691819 504383 951702 135161 115012 115853 42917 470132 641082 598436 747319 915829 643018 631753 95743 288739 422487 790509 140417 734029 62480 122085 302236 717821 556540 64818 100975 311665 302226 246619 173833 758370 868133 407288 687634 585512 397424 158775 835467 894711 920491 964024 743004 791793 742835 981151 664376 348690 730928 33996 251813 319718 408207 941433 253261 492238 255009 210122 427793 158523 627351 172222 519574 460358 510571 970699 203122 926833 287054 794558 28526 792848 951855 200132 345202 815289 40345 234900 326856 551220 276857 35111 792803 935740 393356 134716 266814 621449 862190 694385 757909 675249 994733 715454 646692 387255 812583 830744 944803 984049 480366 647067 979083 276639 891125 58232 475319 704272 316482 95922 185015 693387 22067 389347 505842 895976 46874 893580 992473 402961 45586 371173 59454 243042 2715 398341 131563 512632 410485 875790 109315 961332 769804 195392 441308 721081 693230 833846 781578 762240 459774 282750 386873 861282 763682 224921 717575 625056 298366 895139 416639 144800 794680 172262 541417 695901 511629 311661 964389 242430 440902 920761 900670 551103 49026 56476 556221 112559 747636 742392 11225 788713 730160 513702 299918 479093 656055 391017 653545 302902 143055 382679 989616 503276 254380 810588 143075 807583 464201 778838 67074 407472 106194 651562 798517 504973 102273 567592 64218 928459 709875 475829 285203 854020 362534 870618 400785 172550 799128 80214 581693 822307 245040 908443 792396 894390 748926 564953 534665 803277 437505 775810 438876 799979 181329 955892 728399 57148 393040 777199 875404 612627 108214 13319 178556 267765 860053 750800 165999 554813 132377 589723 757094 301245 554818 594451 610145 921573 709860 258533 579183 590548 766804 723409 91547 202333 147181 53589 586608 196830 866620 499454 125159 635481 154604 505664 524133 319819 192855 147341 194677 166261 523308 445254 504328 831184 62456 179640 375881 845047 929654 78279 597127 262996 187866 701133 4823 7429 337732 39285 161968 279916 241552 980381 929819 664375 167056 754952 905493 954433 429328 258022 669128 904415 208036 336089 153963 810230 970870 609116 350675 367480 985447 929160 895083 729593 403240 334703 236997
+    hidden: true
+    out: |
+      Récords altos (4): 1 4 18 88
+      Récords bajos (7): 1 2 3 17 97 134 306
+---
+
+Una panadería anota cuántos panes vende cada día. Un día es un **récord alto** si vendió más que todos los días anteriores, y un **récord bajo** si vendió menos que todos ellos. El primer día cuenta como los dos. Igualar una venta anterior no es récord.
+
+Lee `n` y después, en una línea, las ventas de los `n` días. Muestra cuántos récords altos y bajos hubo y en qué días (contando desde 1).
+
+Con la entrada:
+
+```
+8
+40 35 52 60 60 31 75 70
+```
+
+La salida es:
+
+```output
+Récords altos (4): 1 3 4 7
+Récords bajos (3): 1 2 6
+```
+
+Recorre la lista una sola vez y lleva tú mismo el mayor y el menor: no se puede usar `max` ni `min`.
+
+<!-- plantilla -->
+```python
+n = int(input())
+ventas = list(map(int, input().split()))
+```
+
+<!-- solucion -->
+```python
+n = int(input())
+ventas = list(map(int, input().split()))
+
+altos = [1]
+bajos = [1]
+mayor = ventas[0]
+menor = ventas[0]
+for dia in range(1, n):
+    if ventas[dia] > mayor:
+        mayor = ventas[dia]
+        altos.append(dia + 1)
+    if ventas[dia] < menor:
+        menor = ventas[dia]
+        bajos.append(dia + 1)
+
+print(f"Récords altos ({len(altos)}):", *altos)
+print(f"Récords bajos ({len(bajos)}):", *bajos)
+```
+
+<!-- explicacion -->
+Cada récord es una vez que el algoritmo cambia el valor de `mayor`. En el peor caso, con las ventas siempre subiendo, cambia en los n días; en el mejor, cuando el primer día es el máximo, una sola vez.
+
+Lo interesante es el caso promedio: si las ventas llegan en un orden al azar, el día i es récord con probabilidad 1/i, y el total esperado es 1 + 1/2 + 1/3 + … + 1/n, que crece como ln n. Con mil días hay unos 7 récords. El recorrido sigue siendo O(n), pero las actualizaciones son muchas menos.
+
+<!-- pasos -->
+1. El primer día entra en las dos listas, y su venta es el mayor y el menor hasta ahora.
+2. Recorre los días siguientes.
+3. Si la venta supera al mayor, es un récord alto: anota el día y actualiza el mayor.
+4. Si es más baja que el menor, es un récord bajo: anota el día y actualiza el menor.
+5. Al final muestra cuántos hay de cada uno y en qué días.
+
+<!-- ojo -->
+Los días se cuentan desde 1, pero las posiciones de la lista parten en 0.

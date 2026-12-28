@@ -18,6 +18,12 @@
   let expanded = $state(lsGet('railExpanded', true));
   $effect(() => lsSet('railExpanded', expanded));
 
+  // Pip's left corner is next to the rail, so it needs to know how wide the rail is.
+  $effect(() => {
+    const width = expanded ? 'var(--rail-w-open)' : 'var(--rail-w)';
+    document.documentElement.style.setProperty('--rail-current', width);
+  });
+
   const active = $derived(nav.global ? null : world().section);
 </script>
 

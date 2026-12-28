@@ -45,6 +45,17 @@ print(palabra)
 
 Todos los métodos que parecen modificar un texto, como `upper()` o `replace()`, en realidad devuelven un texto nuevo y dejan el original igual.
 
+```pip
+idea: "Un texto nunca cambia: cada método entrega uno nuevo, y hay que guardarlo."
+question: nombre vale "ana" y ejecutas nombre.upper(). ¿Cuánto vale nombre después?
+options:
+  - ANA
+  - ana
+  - Ana
+answer: 1
+explain: upper entregó ANA, pero nadie lo guardó.
+```
+
 ## Operadores
 
 | Operación | Resultado |
@@ -81,6 +92,17 @@ print(chr(ord("a") + 2))
 ```
 
 Las letras de la `a` a la `z` tienen códigos seguidos, lo que permite hacer cuentas con ellas, como avanzar una letra en el alfabeto.
+
+```pip
+idea: Si a una letra le restas el código de la a, obtienes su lugar en el alfabeto, contando desde 0.
+question: ¿Cuánto es ord("d") - ord("a")?
+options:
+  - "4"
+  - "3"
+  - "100"
+answer: 1
+explain: "Contando desde 0: a es 0, b es 1, c es 2 y d es 3."
+```
 
 ```quiz
 question: Si s = "algoritmo", ¿qué es s[2:5]?

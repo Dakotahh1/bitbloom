@@ -1,0 +1,147 @@
+- question: ¿Para qué sirve medir si ya sé la complejidad?
+  also:
+    - diferencia entre el análisis y un experimento
+    - por qué hacer experimentos con algoritmos
+  lesson: disenar-un-experimento
+  answer: |
+    Porque la notación O deja cosas fuera: las constantes, el lenguaje, la memoria y el tipo de datos que llega en la práctica. Dos algoritmos O(n log n) pueden tardar muy distinto.
+
+    El experimento muestra cuál conviene de verdad. También descubre errores: si no coincide con la teoría, hay algo que revisar.
+- question: ¿Qué es una hipótesis?
+  also:
+    - escribir la hipótesis antes de medir
+    - ejemplo de una buena hipótesis
+  lesson: disenar-un-experimento#partir-por-una-hipotesis
+  answer: |
+    Es una afirmación que los datos pueden confirmar o desmentir, y que dice para qué entradas vale. «A es mejor» no sirve. «A es más rápido que B con listas aleatorias de más de 1000 elementos» sí.
+
+    Se escribe antes de medir, para no inventar la explicación después de ver los resultados.
+- question: ¿Qué casos de prueba tengo que elegir?
+  also:
+    - casos de borde
+    - con qué entradas pruebo mi algoritmo
+    - tamaños para un experimento
+  lesson: disenar-un-experimento#la-receta-de-casos-de-prueba
+  answer: |
+    - El mejor caso, el peor y datos al azar.
+    - Entradas que rompen lo que el algoritmo supone: ya ordenadas, al revés, con muchos repetidos.
+    - Tamaños extremos, como 0 y 1, y una serie que se duplica para ver el crecimiento.
+    - Datos parecidos a los que va a recibir de verdad.
+- question: ¿Qué es una semilla?
+  also:
+    - random.seed
+    - para qué sirve seed
+    - para qué sirve la semilla
+    - random.Random(semilla)
+    - que los datos al azar salgan siempre iguales
+  lesson: disenar-un-experimento#datos-reproducibles
+  answer: |
+    Es el número con que parte un generador de números al azar. Con la misma semilla salen siempre los mismos datos, y así cualquiera puede repetir el experimento.
+
+    `random.Random(42)` crea un generador propio con la semilla 42. Anótala junto con los resultados.
+- question: ¿Cómo mido cuánto tarda un programa?
+  also:
+    - time.perf_counter()
+    - cronometrar una función
+    - medir el tiempo en milisegundos
+  lesson: medir#cronometrar-con-perf-counter
+  answer: |
+    Mira el reloj antes y después, y resta:
+
+    ```python
+    inicio = time.perf_counter()
+    ordenar(datos)
+    fin = time.perf_counter()
+    print((fin - inicio) * 1000, "ms")
+    ```
+
+    Genera los datos antes de empezar, para medir solo el algoritmo.
+- question: ¿Por qué el tiempo cambia cada vez que lo mido?
+  also:
+    - los tiempos salen distintos en cada ejecución
+    - cuántas veces hay que repetir una medición
+  lesson: medir#repetir-y-resumir
+  answer: |
+    Porque el computador hace otras cosas al mismo tiempo, y eso desvía cada medición. Por eso se repite entre 10 y 30 veces, y se informa la media y la desviación estándar.
+
+    También conviene descartar las primeras ejecuciones, que suelen ser más lentas, y alternar el orden de los algoritmos.
+- question: ¿Qué es la desviación estándar?
+  also:
+    - media y desviación estándar
+    - statistics.stdev
+    - cuánto varían las mediciones
+  lesson: medir#repetir-y-resumir
+  answer: |
+    Dice cuánto se alejan las mediciones de su media, en general. Si es chica, todas se parecen. Si es grande, una sola medición dice poco.
+
+    En Python, `statistics.mean(tiempos)` entrega la media, y `statistics.stdev(tiempos)`, la desviación.
+- question: ¿Uso la media o la mediana?
+  also:
+    - una medición salió mucho más lenta que las otras
+    - valores atípicos en las mediciones
+  lesson: medir#repetir-y-resumir
+  answer: |
+    Mira las dos. La media usa todos los valores, así que una sola medición muy lenta la sube. La **mediana** es el valor del medio, y casi no se mueve.
+
+    Si son muy distintas, hay mediciones atípicas. No las borres sin decirlo en el informe.
+- question: ¿Por qué contar comparaciones y no medir el tiempo?
+  also:
+    - contar operaciones no depende del computador
+    - diferencia entre contar y cronometrar
+  lesson: medir#contar-en-vez-de-cronometrar
+  answer: |
+    Porque la cantidad de operaciones es la misma en cualquier computador, sin ruido. Sirve para comprobar el análisis y para comparar algoritmos.
+
+    El tiempo muestra lo que el conteo no ve, como que unas operaciones cuestan más que otras. Lo mejor es mirar los dos.
+- question: ¿Cómo mido la memoria que usa un programa?
+  also:
+    - tracemalloc
+    - cuánta memoria ocupa una lista
+  lesson: medir#medir-la-memoria
+  answer: |
+    Con el módulo `tracemalloc`: se activa, se ejecuta lo que quieres medir y se pregunta cuánta memoria pidió. `get_traced_memory()` entrega dos valores en bytes: la que está en uso y la máxima.
+
+    Depende de la versión de Python, así que anota en qué entorno mediste.
+- question: ¿Qué es el test de duplicación?
+  also:
+    - duplicar n y mirar cuánto crece el tiempo
+    - razón t(2n)/t(n)
+    - cómo sé si mi programa es cuadrático
+  lesson: leer-los-resultados#el-test-de-duplicacion
+  answer: |
+    Es duplicar el tamaño y ver por cuánto se multiplica el tiempo. Cerca de 2 sugiere O(n) u O(n log n), cerca de 4, O(n²), y cerca de 8, O(n³).
+
+    Fíjate en los tamaños más grandes. Con n chico pesan los costos fijos y el ruido.
+- question: ¿Para qué sirve la escala logarítmica?
+  also:
+    - gráfico log-log
+    - qué significa la pendiente de la recta
+    - estimar el exponente con mediciones
+  lesson: leer-los-resultados#la-escala-logaritmica
+  answer: |
+    Si el tiempo crece como nᵏ, en un gráfico con los dos ejes en escala logarítmica los puntos forman una recta, y su pendiente es k. Una pendiente cercana a 2 dice que el algoritmo es cuadrático.
+- question: ¿Por qué mis resultados no coinciden con la teoría?
+  also:
+    - el experimento contradice la complejidad
+    - mi algoritmo crece más de lo esperado
+  lesson: leer-los-resultados#contrastar-con-la-teoria
+  answer: |
+    Hay que revisar tres cosas: el código, el análisis y el experimento. Es común que el código copie listas de más, o que no divida el problema por la mitad.
+
+    Comprueba también que mediste solo el algoritmo, con tamaños grandes y varias repeticiones.
+- question: ¿Qué es el punto de cruce?
+  also:
+    - desde qué tamaño conviene otro algoritmo
+    - cuándo un algoritmo le gana a otro
+  lesson: leer-los-resultados#puntos-de-cruce-y-tipos-de-entrada
+  answer: |
+    Es el tamaño desde el cual un algoritmo pasa a ser mejor que otro. Con 3n² contra 50n log₂ n operaciones, el cuadrático gana hasta cerca de n = 100, y después pierde cada vez por más.
+- question: ¿Qué escribo en el informe de un experimento?
+  also:
+    - partes de un informe
+    - qué datos anoto al medir
+  lesson: leer-los-resultados#el-informe
+  answer: |
+    La hipótesis, el diseño (algoritmos, casos, tamaños y repeticiones), el entorno en que mediste, los resultados en tablas o gráficos, el análisis y las conclusiones.
+
+    Una buena conclusión dice qué algoritmo conviene y para qué entradas. Anota también las semillas, para que se pueda repetir.

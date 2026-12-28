@@ -96,3 +96,12 @@ print(lista)
 
 <!-- explicacion -->
 Rotar `n` posiciones deja la lista igual, así que solo importa el resto `k % n`. Con cortes, los últimos `k` elementos pasan adelante del resto. El caso `k == 0` se trata aparte porque `lista[-0:]` es la lista completa y el resultado quedaría duplicado.
+
+<!-- pasos -->
+1. Piensa qué elementos pasan al comienzo: son los últimos k.
+2. Arma la lista nueva con dos cortes, primero esos y después los demás.
+3. Dar vueltas completas no cambia nada: si k es más grande que la lista, quédate con el resto.
+4. Cuida el caso en que no hay que mover ninguno.
+
+<!-- ojo -->
+k puede ser 0, y también más grande que la lista.

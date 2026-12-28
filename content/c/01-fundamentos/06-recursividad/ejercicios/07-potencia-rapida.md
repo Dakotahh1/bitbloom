@@ -93,3 +93,12 @@ int main(void) {
 
 <!-- explicacion -->
 Cada llamada parte el exponente por la mitad, así que para el exponente 62 bastan 7 llamadas, en vez de 62 multiplicaciones. Es importante guardar el resultado en `mitad` y usarlo dos veces: si escribieras `potencia(base, exponente / 2) * potencia(base, exponente / 2)`, cada llamada haría dos llamadas más y se perdería toda la ventaja.
+
+<!-- pasos -->
+1. El caso más simple es el exponente cero.
+2. Para los demás, calcula una sola vez la potencia con la mitad del exponente y guárdala.
+3. Si el exponente es par, multiplica ese valor por sí mismo.
+4. Si es impar, multiplícalo además por la base.
+
+<!-- ojo -->
+Revisa dos situaciones: el exponente cero y los exponentes impares.

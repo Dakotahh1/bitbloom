@@ -46,3 +46,22 @@ Postre: mote con huesillo""")
 
 <!-- explicacion -->
 Con tres comillas, el texto se escribe en el código tal como se verá en pantalla, con sus saltos de línea. La alternativa es un texto normal con `\n` en cada salto: `print("Menú del casino\n1. Cazuela de vacuno\n...")`. Las dos dan la misma salida; la primera se lee mejor cuando el texto es largo.
+
+<!-- pasos -->
+1. Usa las comillas que permiten escribir un texto de varias líneas.
+2. Escribe el menú tal cual, con cada línea en su lugar.
+3. Cierra las comillas al final de la última línea.
+
+<!-- ojo -->
+Es una sola instrucción para las cinco líneas.
+
+<!-- pregunta -->
+```quiz
+question: Abres las tres comillas, presionas Enter y recién ahí escribes el menú. ¿Qué cambia?
+options:
+  - Nada
+  - Sale una línea vacía al comienzo
+  - Python da un error
+answer: 1
+explain: Todo lo que está entre las comillas es parte del texto, también ese primer salto de línea.
+```

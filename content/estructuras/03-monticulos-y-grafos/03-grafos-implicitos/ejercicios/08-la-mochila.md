@@ -203,3 +203,24 @@ int main(void) {
 Con capacidad 7, llevar el objeto que vale 12 deja espacio solo para objetos que suman 4 o 1, y el mejor es llevar los que pesan 4 y 3, que suman 17. Por eso no sirve elegir primero el objeto más valioso: hay que comparar combinaciones, y la vuelta atrás lo hace sin revisarlas todas.
 
 Las dos podas cortan las ramas que se pasan del peso y las que no pueden superar lo que ya se encontró. `restante` se calcula una sola vez, y sirve para todas las capacidades.
+
+<!-- pasos -->
+1. Antes de empezar, calcula para cada posición cuánto valen juntos los objetos desde ahí hasta el final.
+2. La función decide un objeto. Recibe su posición, y el peso y el valor que ya llevas.
+3. Si lo que llevas supera al mejor valor, actualízalo.
+4. Vuelve si no quedan objetos, o si ni con todos los que faltan se supera al mejor.
+5. Si el objeto cabe, prueba llevarlo. Después prueba no llevarlo.
+
+<!-- ojo -->
+Cada capacidad es un problema nuevo: el mejor valor parte otra vez en cero.
+
+<!-- pregunta -->
+```quiz
+question: Los objetos pesan 4, 3 y 3, y valen 10, 7 y 6. ¿Cuánto es lo máximo con capacidad 6?
+options:
+  - "10"
+  - "13"
+  - "17"
+answer: 1
+explain: El primero no deja espacio para otro. Los dos de peso 3 caben justo y valen más.
+```

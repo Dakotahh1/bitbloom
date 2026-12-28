@@ -101,3 +101,23 @@ p.show()
 
 <!-- explicacion -->
 `geom_bar` contaría estudiantes por sección; `geom_col` usa la columna `nota` como altura. El `reset_index()` es necesario porque plotnine solo entiende columnas: la sección estaba en el índice.
+
+<!-- pasos -->
+1. Agrupa por sección y saca el promedio de la nota.
+2. Redondea a un decimal y devuelve la sección a una columna.
+3. Muestra esa tabla.
+4. Dibuja barras con la altura que ya calculaste.
+
+<!-- ojo -->
+La tabla se muestra numerada desde 0, con la sección como una columna más.
+
+<!-- pregunta -->
+```quiz
+question: ¿Qué dice la altura de cada barra?
+options:
+  - Cuántos estudiantes tiene la sección
+  - La nota promedio de la sección
+  - La suma de sus notas
+answer: 1
+explain: "Ya viene calculada en la tabla: no hay que contar filas."
+```

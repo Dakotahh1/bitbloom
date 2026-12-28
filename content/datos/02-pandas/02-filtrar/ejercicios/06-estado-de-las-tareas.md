@@ -113,3 +113,24 @@ print(tareas["estado"].value_counts())
 
 <!-- explicacion -->
 El orden de las asignaciones importa: la segunda pisa a la primera en las filas que cumplen las dos condiciones. También se puede escribir la condición completa de las urgentes, `(tareas["dias"] >= 0) & (tareas["dias"] < 3)`, y entonces el orden da igual.
+
+<!-- pasos -->
+1. Crea la columna del estado con el mismo valor para todas: a tiempo.
+2. Cambia a urgente las que tienen pocos días.
+3. Cambia a atrasada las que ya se pasaron. El orden importa, porque manda el último cambio.
+4. Ordena por los días y muestra las tres columnas.
+5. Cuenta cuántas tareas hay en cada estado.
+
+<!-- ojo -->
+La persona responsable no se muestra.
+
+<!-- pregunta -->
+```quiz
+question: Una tarea vence hoy, así que le quedan 0 días. ¿Qué estado lleva?
+options:
+  - atrasada
+  - urgente
+  - a tiempo
+answer: 1
+explain: Atrasada es con menos de 0. Desde 0 hasta 2 es urgente.
+```

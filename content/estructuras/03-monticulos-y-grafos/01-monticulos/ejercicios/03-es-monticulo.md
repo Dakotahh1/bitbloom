@@ -130,3 +130,12 @@ int main(void) {
 Como el árbol está guardado por niveles, no hace falta armarlo: el padre de la posición `i` es `(i - 1) / 2`, y comparar cada dato con su padre revisa todas las aristas del árbol una vez. Si todas cumplen, cada nodo es mayor o igual que sus hijos, y eso es exactamente la regla del montículo.
 
 La revisión cuesta O(n). Fíjate en que un arreglo ordenado de mayor a menor siempre es un montículo, pero un montículo casi nunca está ordenado.
+
+<!-- pasos -->
+1. Recorre el arreglo desde la posición 1: la raíz no tiene padre.
+2. Calcula la posición del padre de cada dato y compáralos.
+3. El primero que sea mayor que su padre es la falla. Anota su posición y deja de buscar.
+4. Si no hubo ninguno, es un montículo.
+
+<!-- ojo -->
+Lee todos los datos de un caso antes de revisarlo. Si cortas la lectura, el siguiente parte mal.

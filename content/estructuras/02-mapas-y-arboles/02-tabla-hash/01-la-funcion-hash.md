@@ -55,6 +55,17 @@ Dos detalles del código:
 - `h` es `unsigned int`. Las multiplicaciones se pasan del rango muy rápido, y en un entero sin signo eso está permitido: el valor simplemente da la vuelta. En un `int` con signo, pasarse del rango es un error.
 - Cada carácter se convierte a `unsigned char`, porque las letras con tilde pueden ser negativas como `char`.
 
+```pip
+idea: "La función hash no busca nada: solo dice por dónde empezar a mirar."
+question: El hash de una clave es 27 y la tabla tiene 10 casillas. ¿En cuál se empieza?
+options:
+  - En la 2
+  - En la 7
+  - En la 27
+answer: 1
+explain: "27 % 10 es 7."
+```
+
 ```quiz
 question: ¿Qué es lo único que una función hash no puede dejar de cumplir?
 options:
@@ -79,6 +90,10 @@ Hay funciones que reparten mal. Por ejemplo:
 | Multiplicar por 33 y sumar  | Cada carácter cambia el resultado según su posición. Reparte bien.        |
 
 También importa la capacidad. Si las claves son números y la capacidad es 100, las que son múltiplos de 10 solo pueden caer en 10 casillas: 0, 10, 20 y así. Con una capacidad **prima**, como 101, esos patrones se reparten por toda la tabla. Por eso las tablas suelen tener 13, 17 o 101 casillas, y no 10 o 100.
+
+```pip
+idea: "Una colisión no es un error, es parte del trato: algunas claves chocan, y a cambio casi todas se encuentran al primer intento."
+```
 
 ```quiz
 question: Una tabla usa como hash la suma de los códigos de los caracteres. ¿Qué claves chocan siempre?

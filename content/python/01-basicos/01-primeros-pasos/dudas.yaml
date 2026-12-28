@@ -1,0 +1,84 @@
+- question: ¿Por qué mi salida se ve igual y está mala?
+  also:
+    - mi salida no coincide
+    - salida distinta a la esperada
+    - dice que está mal y es lo mismo
+  lesson: print
+  answer: |
+    Casi siempre es un detalle: un espacio de más, una mayúscula, una tilde, un punto o una línea que falta. Compara tu salida con la esperada línea por línea. Recuerda que cada coma de un `print` agrega un espacio.
+- question: ¿Cómo muestro algo en la pantalla?
+  also:
+    - qué hace print
+    - imprimir un texto
+    - mostrar un mensaje
+  lesson: print#print
+  answer: |
+    Con `print`, y lo que quieras mostrar entre paréntesis:
+
+    ```python
+    print("Hola")
+    print(3 + 4)
+    ```
+
+    Lo que va entre comillas sale tal cual. Lo que va sin comillas se calcula: la segunda línea muestra 7.
+- question: ¿Cómo muestro varias cosas en la misma línea?
+  also:
+    - texto y número juntos en un print
+    - separar valores con comas
+    - mostrar dos valores seguidos
+  lesson: print#varios-valores-en-un-print
+  answer: |
+    Sepáralas con comas dentro del mismo `print`. Salen en una sola línea, con un espacio entre ellas:
+
+    ```python
+    print("Tengo", 19, "años")
+    ```
+- question: ¿Qué hacen sep y end?
+  also:
+    - que print no salte de línea
+    - quitar el espacio que pone print
+    - cambiar lo que va entre los valores
+    - mostrar todo en una sola línea
+  lesson: print#varios-valores-en-un-print
+  answer: |
+    `sep` define qué va entre los valores, que normalmente es un espacio. `end` define qué va al final, que normalmente es un salto de línea. Con `end=""`, el próximo `print` sigue en la misma línea.
+- question: ¿Cómo pongo comillas dentro de un texto?
+  also:
+    - comillas simples o dobles
+    - mostrar una comilla
+    - secuencias de escape
+  lesson: print#secuencias-de-escape
+  answer: |
+    Rodea el texto con las comillas que no usas adentro: `print('Dijo "hola"')`. Si necesitas las dos, escribe una barra invertida antes de la comilla: `\"`.
+- question: ¿Qué significa \n?
+  also:
+    - salto de línea dentro de un texto
+    - barra invertida
+    - qué significa \t
+  lesson: print#secuencias-de-escape
+  answer: |
+    Es un salto de línea escrito dentro de un texto: `print("uno\ndos")` muestra dos líneas. `\t` es una tabulación. Para mostrar una barra invertida se escriben dos: `\\`.
+- question: ¿Cómo escribo un comentario?
+  also:
+    - "para qué sirve #"
+    - texto que Python ignora
+    - comentar una línea
+  lesson: print#comentarios
+  answer: |
+    Con `#`: Python ignora lo que viene después en esa línea. Sirve para explicar el programa o para apagar una línea mientras pruebas.
+- question: ¿Por qué me sale IndentationError?
+  also:
+    - unexpected indent
+    - espacios al comienzo de la línea
+    - error de sangría
+  lesson: print#comentarios
+  answer: |
+    Hay espacios de más o de menos al comienzo de una línea. En Python esos espacios significan algo, así que por ahora todas tus líneas empiezan pegadas al margen.
+- question: ¿Por qué falla mi print?
+  also:
+    - olvidé cerrar una comilla
+    - falta un paréntesis
+    - unterminated string literal
+  lesson: print#print
+  answer: |
+    Casi siempre falta cerrar una comilla o un paréntesis, o el texto va sin comillas. Revisa la línea que marca el error y también la anterior.

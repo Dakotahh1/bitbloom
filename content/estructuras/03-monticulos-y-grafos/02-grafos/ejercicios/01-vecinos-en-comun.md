@@ -308,3 +308,23 @@ int main(void) {
 Con la matriz, saber si dos personas son vecinas es mirar una casilla, en O(1). Contar los vecinos en común recorre las dos filas a la vez, en O(n). Con listas de adyacencia, la misma pregunta obligaría a cruzar dos listas.
 
 La matriz es global porque las variables globales parten en 0 y no ocupan la pila, que tiene poco espacio.
+
+<!-- pasos -->
+1. Por cada amistad, marca dos casillas de la matriz: la de ida y la de vuelta.
+2. El grado de una persona es la suma de su fila.
+3. Mientras los calculas, guarda la más conectada. Cámbiala solo si otra tiene un grado mayor.
+4. En cada consulta, recorre a todas las personas y cuenta las que son vecinas de las dos.
+
+<!-- ojo -->
+Dos personas pueden tener vecinos en común sin ser vecinas entre sí.
+
+<!-- pregunta -->
+```quiz
+question: Las amistades son 0-1, 0-2, 1-3 y 2-3. ¿Cuántos vecinos en común tienen el 0 y el 3?
+options:
+  - "0"
+  - "1"
+  - "2"
+answer: 2
+explain: El 1 y el 2 son vecinos de los dos.
+```

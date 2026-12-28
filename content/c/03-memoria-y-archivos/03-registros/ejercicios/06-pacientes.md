@@ -158,3 +158,23 @@ int main(void) {
 
 <!-- explicacion -->
 `qsort` no es estable: si dos elementos son iguales para la comparación, puede dejarlos en cualquier orden. Guardar el número de llegada en el struct convierte el "llegó antes" en un dato que la comparación puede usar. Como no hay dos pacientes con el mismo número de llegada, la comparación nunca necesita devolver 0.
+
+<!-- pasos -->
+1. Al leer cada paciente, guarda también en qué lugar llegó.
+2. En la comparación va antes el más urgente.
+3. Si tienen la misma prioridad, va antes el que llegó primero.
+4. Ordena y muestra la lista numerada.
+
+<!-- ojo -->
+El 1 es lo más urgente. Y si no guardas cuándo llegó cada uno, al ordenar los que empatan pueden cambiar de lugar.
+
+<!-- pregunta -->
+```quiz
+question: Llegan Ana con prioridad 2, Beto con 1 y Carla con 2. ¿En qué orden se atienden?
+options:
+  - Ana, Beto, Carla
+  - Beto, Carla, Ana
+  - Beto, Ana, Carla
+answer: 2
+explain: Beto es el más urgente. Ana y Carla empatan, y Ana llegó antes.
+```

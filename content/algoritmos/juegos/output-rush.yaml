@@ -1,0 +1,435 @@
+# Predice la salida (Algoritmos). `answer` es el índice (desde 0) de la opción correcta.
+# level: 1 algoritmos iterativos e invariantes; 2 divide y vencerás, recurrencias y grafos;
+# 3 programación dinámica, reducciones y heurísticas.
+
+- level: 1
+  code: |
+    n = 16
+    pasos = 0
+    while n > 1:
+        n //= 2
+        pasos += 1
+    print(pasos)
+  options: ["4", "8", "16", "5"]
+  answer: 0
+  explain: "n pasa por 8, 4, 2 y 1: dividir por 2 hasta llegar a 1 toma log₂ n pasos."
+
+- level: 1
+  code: |
+    c = 0
+    for i in range(4):
+        for j in range(i):
+            c += 1
+    print(c)
+  options: ["16", "6", "10", "4"]
+  answer: 1
+  explain: "El ciclo interno da 0, 1, 2 y 3 vueltas: 0 + 1 + 2 + 3 = 6, que es n(n − 1)/2 con n = 4."
+
+- level: 1
+  code: |
+    v = [2, 5, 8, 12, 16, 23, 38, 56, 72, 91]
+    lo, hi = 0, len(v) - 1
+    while lo <= hi:
+        mid = (lo + hi) // 2
+        print(mid, end=" ")
+        if v[mid] == 23:
+            break
+        elif v[mid] < 23:
+            lo = mid + 1
+        else:
+            hi = mid - 1
+  options: ["4 6 5", "5 7 6", "4 7 5", "4 5"]
+  answer: 2
+  explain: "mid es 4 (16 < 23), luego 7 (56 > 23) y luego 5, donde está el 23."
+
+- level: 1
+  code: |
+    a, b = 48, 18
+    while b:
+        a, b = b, a % b
+    print(a)
+  options: ["18", "3", "2", "6"]
+  answer: 3
+  explain: "El algoritmo de Euclides pasa por (18, 12), (12, 6) y (6, 0): el máximo común divisor es 6."
+
+- level: 1
+  code: |
+    v = [3, 1, 2]
+    movs = 0
+    for i in range(1, len(v)):
+        x = v[i]
+        j = i - 1
+        while j >= 0 and v[j] > x:
+            v[j + 1] = v[j]
+            j -= 1
+            movs += 1
+        v[j + 1] = x
+    print(v, movs)
+  options: ["[1, 2, 3] 2", "[1, 2, 3] 3", "[3, 1, 2] 0", "[1, 2, 3] 1"]
+  answer: 0
+  explain: "Insertar el 1 corre al 3 y después insertar el 2 vuelve a correr al 3: dos movimientos, uno por cada inversión."
+
+- level: 1
+  code: |
+    v = [4, 9, 2, 9, 7]
+    mejor, pos = v[0], 0
+    for i in range(1, len(v)):
+        if v[i] > mejor:
+            mejor, pos = v[i], i
+    print(mejor, pos)
+  options: ["9 3", "9 1", "7 4", "9 2"]
+  answer: 1
+  explain: "Con > estricto, el segundo 9 no reemplaza al primero: queda la primera posición del máximo."
+
+- level: 1
+  code: |
+    print((1000).bit_length(), (1024).bit_length())
+  options: ["10 10", "9 10", "10 11", "3 4"]
+  answer: 2
+  explain: "bit_length cuenta las cifras binarias: es ⌊log₂ n⌋ + 1, y 1024 = 2¹⁰ necesita 11."
+
+- level: 1
+  code: |
+    i, c = 1, 0
+    while i < 100:
+        i *= 3
+        c += 1
+    print(c, i)
+  options: ["4 81", "5 81", "33 99", "5 243"]
+  answer: 3
+  explain: "i pasa por 3, 9, 27, 81 y 243: el ciclo termina en la primera potencia de 3 que no es menor que 100."
+
+- level: 1
+  code: |
+    n = 100
+    print(n * (n + 1) // 2 == sum(range(n + 1)))
+  options: ["True", "False", "5050", "5151"]
+  answer: 0
+  explain: "La fórmula n(n + 1)/2 da 5050, lo mismo que sumar de 0 a 100, pero en tiempo constante."
+
+- level: 1
+  code: |
+    v = [1, 3, 4, 6, 8, 11]
+    i, j = 0, len(v) - 1
+    while v[i] + v[j] != 10:
+        if v[i] + v[j] < 10:
+            i += 1
+        else:
+            j -= 1
+    print(v[i], v[j])
+  options: ["3 8", "4 6", "1 11", "6 4"]
+  answer: 1
+  explain: "Con la lista ordenada, si la suma es chica avanza i y si es grande retrocede j: 12, 9, 11, 9 y por fin 4 + 6 = 10."
+
+- level: 1
+  code: |
+    v = [2, 1, 2, 3, 2, 2, 1]
+    cand, cont = None, 0
+    for x in v:
+        if cont == 0:
+            cand = x
+        cont += 1 if x == cand else -1
+    print(cand)
+  options: ["1", "3", "2", "None"]
+  answer: 2
+  explain: "El voto de mayoría cancela pares distintos; el 2 aparece más de la mitad de las veces y sobrevive como candidato."
+
+- level: 2
+  code: |
+    def f(n):
+        if n <= 1:
+            return 1
+        return f(n // 2) + f(n // 2)
+    print(f(8))
+  options: ["4", "16", "3", "8"]
+  answer: 3
+  explain: "f(1) = 1 y cada nivel duplica: f(2) = 2, f(4) = 4 y f(8) = 8."
+
+- level: 2
+  code: |
+    a, b = [1, 4, 9], [2, 3, 10]
+    r = []
+    i = j = 0
+    while i < len(a) and j < len(b):
+        if a[i] <= b[j]:
+            r.append(a[i])
+            i += 1
+        else:
+            r.append(b[j])
+            j += 1
+    r += a[i:] + b[j:]
+    print(r)
+  options: ["[1, 2, 3, 4, 9, 10]", "[1, 4, 9, 2, 3, 10]", "[1, 2, 3, 4, 9]", "[2, 3, 10, 1, 4, 9]"]
+  answer: 0
+  explain: "La mezcla toma siempre el menor de los dos frentes y al final agrega lo que quedó, aquí el 10."
+
+- level: 2
+  code: |
+    def t(n):
+        if n == 1:
+            return 1
+        return 2 * t(n // 2) + n
+    print(t(8))
+  options: ["24", "32", "64", "17"]
+  answer: 1
+  explain: "t(2) = 4, t(4) = 12 y t(8) = 2 · 12 + 8 = 32, que es n log₂ n + n."
+
+- level: 2
+  code: |
+    def potencia(b, e):
+        if e == 0:
+            return 1
+        m = potencia(b, e // 2)
+        return m * m * (b if e % 2 else 1)
+    print(potencia(3, 5))
+  options: ["15", "125", "243", "81"]
+  answer: 2
+  explain: "Calcula 3⁵ = 243 con solo unas log₂ 5 llamadas: 3⁵ = (3²)² · 3."
+
+- level: 2
+  code: |
+    llamadas = 0
+    def fib(n):
+        global llamadas
+        llamadas += 1
+        return n if n < 2 else fib(n - 1) + fib(n - 2)
+    fib(5)
+    print(llamadas)
+  options: ["5", "8", "9", "15"]
+  answer: 3
+  explain: "Las llamadas cumplen L(n) = 1 + L(n − 1) + L(n − 2), con L(0) = L(1) = 1: L(5) = 15."
+
+- level: 2
+  code: |
+    from collections import deque
+    g = {0: [1, 2], 1: [3], 2: [3, 4], 3: [5], 4: [5], 5: []}
+    vistos, cola = {0}, deque([0])
+    while cola:
+        u = cola.popleft()
+        print(u, end=" ")
+        for v in g[u]:
+            if v not in vistos:
+                vistos.add(v)
+                cola.append(v)
+  options: ["0 1 2 3 4 5", "0 1 3 5 2 4", "0 2 1 4 3 5", "0 1 2 4 3 5"]
+  answer: 0
+  explain: "El recorrido en anchura visita por niveles: 0, luego 1 y 2, luego 3 y 4, y al final 5."
+
+- level: 2
+  code: |
+    g = {0: [1, 2], 1: [3], 2: [3, 4], 3: [5], 4: [5], 5: []}
+    vistos = []
+    def dfs(u):
+        vistos.append(u)
+        for v in g[u]:
+            if v not in vistos:
+                dfs(v)
+    dfs(0)
+    print(vistos)
+  options: ["[0, 1, 2, 3, 4, 5]", "[0, 1, 3, 5, 2, 4]", "[0, 2, 4, 5, 3, 1]", "[0, 1, 3, 2, 4, 5]"]
+  answer: 1
+  explain: "El recorrido en profundidad baja por 0, 1, 3 y 5 antes de volver a revisar al 2 y al 4."
+
+- level: 2
+  code: |
+    from collections import deque
+    g = {"a": ["b", "c"], "b": ["d"], "c": ["d"], "d": ["e"], "e": []}
+    dist = {"a": 0}
+    cola = deque(["a"])
+    while cola:
+        u = cola.popleft()
+        for v in g[u]:
+            if v not in dist:
+                dist[v] = dist[u] + 1
+                cola.append(v)
+    print(dist["e"])
+  options: ["4", "2", "3", "5"]
+  answer: 2
+  explain: "El camino más corto es a, b, d, e: tres arcos."
+
+- level: 2
+  code: |
+    from collections import deque
+    arcos = [(0, 2), (1, 2), (2, 3), (1, 3)]
+    grado = [0] * 4
+    suc = [[] for _ in range(4)]
+    for u, v in arcos:
+        suc[u].append(v)
+        grado[v] += 1
+    cola = deque(u for u in range(4) if grado[u] == 0)
+    orden = []
+    while cola:
+        u = cola.popleft()
+        orden.append(u)
+        for v in suc[u]:
+            grado[v] -= 1
+            if grado[v] == 0:
+                cola.append(v)
+    print(orden)
+  options: ["[1, 0, 2, 3]", "[0, 2, 1, 3]", "[3, 2, 1, 0]", "[0, 1, 2, 3]"]
+  answer: 3
+  explain: "Kahn empieza con 0 y 1, que no tienen precedencias; el 2 queda libre después del 1, y el 3 después del 2."
+
+- level: 2
+  code: |
+    def buscar(v, x, lo, hi, prof):
+        if lo > hi:
+            return prof
+        mid = (lo + hi) // 2
+        if v[mid] == x:
+            return prof
+        if v[mid] < x:
+            return buscar(v, x, mid + 1, hi, prof + 1)
+        return buscar(v, x, lo, mid - 1, prof + 1)
+    print(buscar(list(range(16)), 15, 0, 15, 1))
+  options: ["5", "4", "16", "15"]
+  answer: 0
+  explain: "mid es 7, 11, 13, 14 y 15: cinco niveles de recursión para 16 elementos, uno más que log₂ 16."
+
+- level: 2
+  code: |
+    def particion(v):
+        p = v[0]
+        menores = [x for x in v[1:] if x < p]
+        mayores = [x for x in v[1:] if x >= p]
+        return menores, p, mayores
+    print(particion([5, 8, 1, 9, 3, 5]))
+  options: ["([1, 3, 5], 5, [8, 9])", "([1, 3], 5, [8, 9, 5])", "([1, 3], 5, [5, 8, 9])", "([3, 1], 5, [8, 9, 5])"]
+  answer: 1
+  explain: "Cada lado conserva el orden original; el otro 5 va con los mayores porque la condición es >=."
+
+- level: 3
+  code: |
+    memo = {}
+    def fib(n):
+        if n < 2:
+            return n
+        if n not in memo:
+            memo[n] = fib(n - 1) + fib(n - 2)
+        return memo[n]
+    print(fib(30), len(memo))
+  options: ["832040 30", "832040 31", "832040 29", "514229 29"]
+  answer: 2
+  explain: "Se guarda un resultado por cada n de 2 a 30: 29 subproblemas, cada uno calculado una sola vez."
+
+- level: 3
+  code: |
+    monedas = [1, 4, 5]
+    m = 8
+    dp = [0] + [None] * m
+    for x in range(1, m + 1):
+        dp[x] = min(dp[x - c] + 1 for c in monedas if c <= x)
+    print(dp[m])
+  options: ["4", "3", "8", "2"]
+  answer: 3
+  explain: "La tabla encuentra 4 + 4: dos monedas. El voraz tomaría 5 + 1 + 1 + 1."
+
+- level: 3
+  code: |
+    monedas = [5, 4, 1]
+    m = 8
+    usadas = 0
+    for c in monedas:
+        usadas += m // c
+        m %= c
+    print(usadas)
+  options: ["4", "2", "3", "8"]
+  answer: 0
+  explain: "El voraz toma 5 y después tres de 1: cuatro monedas, aunque 4 + 4 usa solo dos."
+
+- level: 3
+  code: |
+    a, b = "AGCAT", "GAC"
+    dp = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
+    for i in range(1, len(a) + 1):
+        for j in range(1, len(b) + 1):
+            if a[i - 1] == b[j - 1]:
+                dp[i][j] = dp[i - 1][j - 1] + 1
+            else:
+                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
+    print(dp[-1][-1])
+  options: ["3", "2", "1", "5"]
+  answer: 1
+  explain: "La subsecuencia común más larga mide 2, por ejemplo GA o AC."
+
+- level: 3
+  code: |
+    pesos, valores, C = [2, 3, 4], [3, 4, 6], 5
+    dp = [0] * (C + 1)
+    for p, v in zip(pesos, valores):
+        for c in range(C, p - 1, -1):
+            dp[c] = max(dp[c], dp[c - p] + v)
+    print(dp[C])
+  options: ["6", "13", "7", "10"]
+  answer: 2
+  explain: "Con capacidad 5 conviene llevar los pesos 2 y 3, que valen 3 + 4 = 7."
+
+- level: 3
+  code: |
+    v = [3, 34, 4, 12, 5, 2]
+    certificado = [0, 2, 5]
+    print(sum(v[i] for i in certificado) == 9)
+  options: ["False", "9", "[3, 4, 2]", "True"]
+  answer: 3
+  explain: "Verificar un certificado es rápido: 3 + 4 + 2 = 9. Lo difícil es encontrarlo."
+
+- level: 3
+  code: |
+    from itertools import combinations
+    v = [1, 2, 3, 4]
+    print(sum(1 for k in range(len(v) + 1) for c in combinations(v, k) if sum(c) == 5))
+  options: ["2", "1", "3", "16"]
+  answer: 0
+  explain: "Entre los 16 subconjuntos, solo {1, 4} y {2, 3} suman 5."
+
+- level: 3
+  code: |
+    actividades = [(1, 4), (3, 5), (0, 6), (5, 7), (8, 9), (5, 9)]
+    fin = 0
+    elegidas = 0
+    for a, b in sorted(actividades, key=lambda x: x[1]):
+        if a >= fin:
+            elegidas += 1
+            fin = b
+    print(elegidas)
+  options: ["2", "3", "4", "6"]
+  answer: 1
+  explain: "Ordenadas por término, el voraz elige (1, 4), (5, 7) y (8, 9)."
+
+- level: 3
+  code: |
+    actual, resto, total = 0, [9, 2, 7], 0
+    while resto:
+        sig = min(resto, key=lambda p: abs(p - actual))
+        total += abs(sig - actual)
+        actual = sig
+        resto.remove(sig)
+    print(total)
+  options: ["18", "16", "9", "7"]
+  answer: 2
+  explain: "Desde 0, el vecino más cercano visita 2, 7 y 9: 2 + 5 + 2 = 9."
+
+- level: 3
+  code: |
+    def f(x):
+        return -(x - 7) ** 2 + 49
+    x = 0
+    while f(x + 1) > f(x):
+        x += 1
+    print(x, f(x))
+  options: ["8 48", "6 48", "49 7", "7 49"]
+  answer: 3
+  explain: "El ascenso avanza mientras el vecino mejora y se detiene en x = 7, el máximo de la parábola."
+
+- level: 3
+  code: |
+    v = [3, 10, 2, 1, 20, 4, 6, 7]
+    lis = [1] * len(v)
+    for i in range(len(v)):
+        for j in range(i):
+            if v[j] < v[i]:
+                lis[i] = max(lis[i], lis[j] + 1)
+    print(max(lis))
+  options: ["4", "3", "5", "8"]
+  answer: 0
+  explain: "La subsecuencia creciente más larga mide 4, por ejemplo 3, 4, 6, 7."

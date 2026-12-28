@@ -1,0 +1,155 @@
+- question: ¿Qué es la complejidad de un algoritmo?
+  also:
+    - por qué se cuentan pasos y no segundos
+    - cuánto tarda un programa
+  lesson: contar-pasos#contar-en-vez-de-cronometrar
+  answer: |
+    Es cómo crece la cantidad de pasos cuando crecen los datos. No se mide en segundos, porque eso depende del computador.
+
+    Un ciclo simple hace el doble de trabajo con el doble de datos. Dos ciclos anidados, cuatro veces más.
+- question: ¿Qué significa la notación O?
+  also:
+    - qué es O grande
+    - qué significa O(n)
+    - big O
+  lesson: contar-pasos#la-notacion-o
+  answer: |
+    Dice qué tan rápido crece el trabajo, quedándose con el término que manda: `3n + 5` es O(n), y `n²/2 + n` es O(n²).
+
+    Se lee «del orden de». De menos a más: O(1), O(log n), O(n), O(n log n), O(n²) y O(2ⁿ).
+- question: ¿Cómo calculo la complejidad de un programa?
+  also:
+    - complejidad de dos ciclos
+    - ciclos anidados
+    - un for dentro de otro
+  lesson: contar-pasos#la-notacion-o
+  answer: |
+    Cuenta cuántas vueltas da cada ciclo:
+
+    - Lo que va **seguido** se suma, y gana el mayor.
+    - Lo que va **adentro** se multiplica: un ciclo de `n` vueltas dentro de otro de `n` es O(n²).
+    - Las constantes no cuentan.
+
+    Mira también las funciones que llamas: si una recorre todo y está dentro de un ciclo, también se multiplica.
+- question: ¿Qué significa O(log n)?
+  also:
+    - qué es log n
+    - logaritmo de n
+    - complejidad logarítmica
+    - un ciclo que divide por 2
+    - qué es el logaritmo
+  lesson: contar-pasos#contar-en-vez-de-cronometrar
+  answer: |
+    Que el trabajo crece muy poco: con el doble de datos se agrega un solo paso. Aparece cuando cada paso descarta la mitad, como en la búsqueda binaria o en un ciclo que divide por 2.
+
+    Con un millón de datos son unos 20 pasos.
+- question: ¿Qué significa O(1)?
+  also:
+    - tiempo constante
+    - costo constante
+  lesson: contar-pasos#la-notacion-o
+  answer: |
+    Que cuesta lo mismo con 10 datos que con un millón. No quiere decir un solo paso, sino una cantidad que no depende de los datos.
+
+    Leer `datos[i]` o apilar en una pila son ejemplos.
+- question: ¿Por qué no importan las constantes?
+  also:
+    - por qué 2n y 100n son iguales
+    - por qué se ignora el término menor
+  lesson: contar-pasos#la-notacion-o
+  answer: |
+    Porque con muchos datos manda la forma en que crece. Una solución de `100n` pasos le gana a una de `n²` apenas hay más de 100 datos, y la distancia sigue aumentando.
+
+    Entre dos soluciones del mismo orden, en la práctica sí se notan.
+- question: ¿Qué es el peor caso?
+  also:
+    - mejor caso y peor caso
+    - por qué se usa el peor caso
+  lesson: peor-caso-y-tiempo#el-peor-caso
+  answer: |
+    Es la entrada que obliga a hacer más trabajo. Al buscar en un arreglo desordenado, es cuando el dato no está: hay que mirarlos todos.
+
+    Se usa porque es una garantía: el programa nunca va a hacer más que eso.
+- question: ¿Cómo sé si mi programa alcanza a terminar?
+  also:
+    - cuántas operaciones por segundo hace un programa
+    - límite de tiempo
+    - mi programa se pasa del tiempo
+  lesson: peor-caso-y-tiempo#cuanto-es-demasiado
+  answer: |
+    Reemplaza el `n` más grande en la complejidad y compara con 100 millones, que es más o menos lo que hace un programa en C en un segundo.
+
+    Con 200 000 datos, O(n log n) son unos pocos millones: alcanza. O(n²) son 40 000 millones: no alcanza.
+- question: ¿Por qué falla solo con datos grandes?
+  also:
+    - funciona con los ejemplos y falla en las otras pruebas
+    - con pocos datos anda bien y con muchos se demora
+  lesson: peor-caso-y-tiempo#datos-grandes-en-los-ejercicios
+  answer: |
+    Hay dos causas comunes:
+
+    - Es **lento**: un ciclo dentro de otro puede andar bien con 10 datos y no terminar con 200 000.
+    - Una suma **no cabe** en un `int`. Para los totales grandes usa `long long`, y muéstralo con `%lld`.
+- question: ¿Qué es la semilla?
+  also:
+    - unsigned int semilla
+    - para qué sirve la función siguiente
+    - de dónde salen los datos del ejercicio
+  lesson: peor-caso-y-tiempo#datos-grandes-en-los-ejercicios
+  answer: |
+    Es el número con que parte una secuencia que parece al azar. Cada número sale de una cuenta con el anterior, así que con la misma semilla salen siempre los mismos datos.
+
+    Así un ejercicio puede probarte con 200 000 datos sin escribirlos en la entrada.
+- question: ¿Qué son las sumas acumuladas?
+  also:
+    - arreglo de acumulados
+    - sumar un tramo sin recorrerlo
+    - precalcular
+  lesson: ideas-para-ir-mas-rapido#precalcular
+  answer: |
+    Es un arreglo donde cada casilla guarda lo que suman todos los datos anteriores. Con él, la suma de un tramo es una resta:
+
+    ```c
+    long long suma = acum[b + 1] - acum[a];
+    ```
+
+    Prepararlo cuesta una pasada, y después cada pregunta es inmediata.
+- question: ¿Qué es la técnica de dos punteros?
+  also:
+    - un índice en cada extremo del arreglo
+    - buscar un par que sume un valor
+  lesson: ideas-para-ir-mas-rapido#dos-punteros
+  answer: |
+    Son dos índices que parten en los extremos de un arreglo **ordenado** y se van acercando. Si la suma queda corta, avanza el de la izquierda. Si se pasa, retrocede el de la derecha.
+
+    Cada paso descarta un dato, así que basta una pasada en vez de probar todos los pares.
+- question: ¿Cómo cuento cuántas veces aparece cada valor?
+  also:
+    - un arreglo de contadores
+    - contar los repetidos
+    - el valor que más se repite
+  lesson: ideas-para-ir-mas-rapido#contar-en-un-arreglo
+  answer: |
+    Con un arreglo de contadores, donde el valor es el índice:
+
+    ```c
+    int veces[121] = {0};
+    for (int i = 0; i < n; i++) {
+        veces[edades[i]]++;
+    }
+    ```
+
+    Sirve si los valores son enteros en un rango chico.
+- question: ¿Cómo hago más rápido un programa?
+  also:
+    - mi programa se demora mucho
+    - el programa es muy lento
+    - bajar de O(n²) a O(n)
+    - evitar un ciclo dentro de otro
+  lesson: ideas-para-ir-mas-rapido
+  answer: |
+    Busca qué trabajo se repite:
+
+    - ¿Vuelves a sumar lo mismo? Guarda los **acumulados**.
+    - ¿Comparas pares en datos ordenados? Prueba con **dos punteros**.
+    - ¿Buscas si un valor ya apareció? Usa un **arreglo de contadores**.

@@ -197,3 +197,23 @@ public class Main {
 
 <!-- explicacion -->
 `ArrayList<double>` no compila: las colecciones guardan objetos, así que se usa `Double`, la clase que envuelve un `double`. Java hace la conversión solo al agregar y al recorrer; se llama autoboxing. Como el `main` revisa `cantidad()` antes de pedir el resto, `maxima` y `minima` pueden usar `get(0)` sin miedo a una lista vacía. La clase no muestra nada: entrega números, y el `main` decide cómo escribirlos.
+
+<!-- pasos -->
+1. Agregar y contar se los pides a la lista.
+2. Para el promedio, suma todas y divide por cuántas hay.
+3. Para la máxima, parte con la primera y cámbiala cuando aparezca una mayor. La mínima es igual, pero al revés.
+4. Para los días sobre el límite, cuenta las que lo superan.
+
+<!-- ojo -->
+La máxima no puede partir en cero: todas podrían ser temperaturas bajo cero.
+
+<!-- pregunta -->
+```quiz
+question: El límite es 25 y llegan 25.0, 26.1 y 28.5. ¿Cuántos días hay sobre el límite?
+options:
+  - "3"
+  - "2"
+  - "1"
+answer: 1
+explain: "25.0 es igual al límite, no mayor."
+```

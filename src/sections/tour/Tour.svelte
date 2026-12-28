@@ -97,7 +97,7 @@
       icon: 'plant',
       name: 'Pip',
       title: 'Pip te acompaña',
-      text: 'Pip crece contigo y te ayuda cuando se lo pides. Puedes cambiar su aspecto y cuándo habla en Ajustes.',
+      text: 'Pip te ayuda con los ejercicios y con la materia, sin darte la respuesta. Puedes cambiar su aspecto y cuándo habla en Ajustes.',
       task: 'Toca a Pip y pídele algo.',
       done: 'Eso es: Pip responde cuando le preguntas.',
     },

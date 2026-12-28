@@ -76,3 +76,22 @@ public class Main {
 
 <!-- explicacion -->
 Si llamas a `nextInt()` y viene `diecinueve`, el programa se detiene con un `InputMismatchException`. `hasNextInt()` mira lo que viene sin sacarlo, así que después puedes leerlo como número o como texto. `4.5` tampoco es un entero, así que cae en la última rama. En C, `scanf` habría devuelto 0 sin avisar; en Python, `int()` habría lanzado un `ValueError`.
+
+<!-- pasos -->
+1. Antes de leer, pregunta si lo que viene es un entero.
+2. Si lo es, léelo y revisa que esté entre 0 y 120.
+3. Si no lo es, léelo como texto y muéstralo con su aviso.
+
+<!-- ojo -->
+El 0 y el 120 también son edades válidas.
+
+<!-- pregunta -->
+```quiz
+question: ¿Qué muestra el programa si escribes 130?
+options:
+  - "Edad: 130"
+  - Edad fuera de rango
+  - "No es un número: 130"
+answer: 1
+explain: Sí es un entero, pero pasa de 120.
+```
