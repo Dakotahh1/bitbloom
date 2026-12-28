@@ -6,6 +6,13 @@ Todos los cambios relevantes del proyecto se registran aquí. El formato sigue
 
 ## [Sin publicar]
 
+## [1.6.3] - 2026-12-28
+
+### Corregido
+
+- La página ya no queda en blanco cuando no logra cargar la app, por una versión recién publicada o por la
+  conexión. Se recarga sola una vez y, si no basta, lo dice y ofrece volver a intentarlo.
+
 ## [1.6.2] - 2026-12-28
 
 ### Corregido
@@ -314,7 +321,8 @@ Primera versión pública.
 - Aplicación instalable que funciona sin conexión, con aviso cuando hay una versión nueva.
 - La interfaz carga unos 84 kB comprimidos al inicio; el resto se descarga a medida que se usa.
 
-[Sin publicar]: https://github.com/Dakotahh1/bitbloom/compare/v1.6.2...HEAD
+[Sin publicar]: https://github.com/Dakotahh1/bitbloom/compare/v1.6.3...HEAD
+[1.6.3]: https://github.com/Dakotahh1/bitbloom/compare/v1.6.2...v1.6.3
 [1.6.2]: https://github.com/Dakotahh1/bitbloom/compare/v1.6.1...v1.6.2
 [1.6.1]: https://github.com/Dakotahh1/bitbloom/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/Dakotahh1/bitbloom/compare/v1.5.0...v1.6.0
