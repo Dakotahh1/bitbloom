@@ -13,17 +13,29 @@ hints:
   - text: String.format("%s-%02d-%04d", letras, anio % 100, correlativo) arma el código completo.
     after: 3
 tests:
-  - in: manzana 2007 42
+  - in: |-
+      manzana
+      2007
+      42
     out: |
       Código: MAN-07-0042
-  - in: Leche 2026 1530
+  - in: |-
+      Leche
+      2026
+      1530
     out: |
       Código: LEC-26-1530
-  - in: pan 2000 7
+  - in: |-
+      pan
+      2000
+      7
     hidden: true
     out: |
       Código: PAN-00-0007
-  - in: YOGUR 1999 9999
+  - in: |-
+      YOGUR
+      1999
+      9999
     hidden: true
     out: |
       Código: YOG-99-9999
@@ -35,9 +47,17 @@ Una bodega identifica cada producto con un código de tres partes separadas por 
 - las dos últimas cifras del año en que llegó, con un cero adelante si hace falta;
 - un número correlativo de cuatro cifras, con ceros a la izquierda.
 
-Lee el nombre, una palabra de al menos tres letras escrita como sea, el año y el correlativo, y muestra el código.
+Lee, uno por línea, el nombre, que es una palabra de al menos tres letras escrita como sea, el año y el correlativo, y muestra el código.
 
-Con la entrada `manzana 2007 42`, la salida es:
+Con esta entrada:
+
+```text
+manzana
+2007
+42
+```
+
+la salida es:
 
 ```output
 Código: MAN-07-0042
@@ -45,14 +65,14 @@ Código: MAN-07-0042
 
 <!-- solucion -->
 ```java
-import java.util.Scanner;
+import java.io.*;
 
 public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        String nombre = sc.next();
-        int anio = sc.nextInt();
-        int correlativo = sc.nextInt();
+    public static void main(String[] args) throws IOException {
+        BufferedReader lector = new BufferedReader(new InputStreamReader(System.in));
+        String nombre = lector.readLine();
+        int anio = Integer.parseInt(lector.readLine());
+        int correlativo = Integer.parseInt(lector.readLine());
         String letras = nombre.substring(0, 3).toUpperCase();
         String codigo = String.format("%s-%02d-%04d", letras, anio % 100, correlativo);
         System.out.println("Código: " + codigo);

@@ -1,9 +1,69 @@
 ---
-title: Leer datos con Scanner
-minutes: 15
+title: Leer datos del teclado
+minutes: 20
 ---
 
-Para leer lo que escribe el usuario se usa un `Scanner`, una clase de la biblioteca de Java. Como no viene cargada, se importa en la primera línea del archivo:
+Para leer lo que escribe el usuario hace falta un objeto que lea por ti. En el ramo se usa un `BufferedReader`, que entrega la entrada línea por línea:
+
+```java run
+import java.io.*;
+
+public class Main {
+    public static void main(String[] args) throws IOException {
+        BufferedReader lector = new BufferedReader(new InputStreamReader(System.in));
+        System.out.print("¿Cómo te llamas? ");
+        String nombre = lector.readLine();
+        System.out.print("¿Cuántos años tienes? ");
+        int edad = Integer.parseInt(lector.readLine());
+        System.out.println(nombre + ", en cinco años vas a tener " + (edad + 5));
+    }
+}
+```
+
+Al ejecutarlo, el programa se detiene en cada lectura y espera una línea. Escríbela y presiona Enter.
+
+Hay cuatro piezas nuevas, y se escriben igual en todos los programas que leen:
+
+- `import java.io.*;` trae las clases del paquete `java.io`, las de entrada y salida. Sin esa línea, el compilador no conoce a `BufferedReader`.
+- `throws IOException`, después de los parámetros de `main`, avisa que leer podría fallar. Java obliga a escribirlo: si falta, el programa no compila. Qué hacer con un error así llega en el módulo de excepciones.
+- `new BufferedReader(new InputStreamReader(System.in))` crea el lector. `System.in` es el teclado y entrega bytes, `InputStreamReader` los convierte en caracteres y `BufferedReader` los junta en líneas. Basta uno para todo el programa.
+- `lector.readLine()` lee una línea y la entrega como `String`, con sus espacios y sin el salto de línea del final.
+
+## De texto a número
+
+`readLine` siempre entrega un texto, aunque el usuario escriba un número. Para calcular con él hay que convertirlo:
+
+| Para leer | Se escribe |
+| --- | --- |
+| un `String` | `lector.readLine()` |
+| un `int` | `Integer.parseInt(lector.readLine())` |
+| un `long` | `Long.parseLong(lector.readLine())` |
+| un `double` | `Double.parseDouble(lector.readLine())` |
+| un `char` | `lector.readLine().charAt(0)` |
+
+Se lee de adentro hacia afuera: `readLine` lee la línea y `parseInt` convierte lo que recibió. También puedes hacerlo en dos pasos y guardar el texto en una variable:
+
+```java run
+import java.io.*;
+
+public class Main {
+    public static void main(String[] args) throws IOException {
+        BufferedReader lector = new BufferedReader(new InputStreamReader(System.in));
+        System.out.print("Precio del kilo: ");
+        String texto = lector.readLine();
+        double precio = Double.parseDouble(texto);
+        System.out.print("Kilos: ");
+        int kilos = Integer.parseInt(lector.readLine());
+        System.out.println("Total: " + precio * kilos);
+    }
+}
+```
+
+Si el texto no es un número, como `hola`, `4.5` para `parseInt` o una línea vacía, el programa se detiene con un `NumberFormatException`. Los espacios también cuentan: `" 42"` no es un número para `parseInt`. Más adelante vas a aprender a atrapar ese error.
+
+## La otra forma: Scanner
+
+En muchos libros vas a ver un `Scanner`, que no lee por líneas sino dato por dato, y entrega cada uno ya convertido:
 
 ```java run
 import java.util.Scanner;
@@ -11,21 +71,13 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        System.out.print("¿Cómo te llamas? ");
-        String nombre = sc.nextLine();
-        System.out.print("¿Cuántos años tienes? ");
-        int edad = sc.nextInt();
-        System.out.println(nombre + ", en cinco años vas a tener " + (edad + 5));
+        System.out.print("Base y altura: ");
+        int base = sc.nextInt();
+        int altura = sc.nextInt();
+        System.out.println("Área: " + base * altura);
     }
 }
 ```
-
-Al ejecutarlo, el programa se detiene en cada lectura y espera un dato. Escríbelo y presiona Enter.
-
-- `import java.util.Scanner;` trae la clase `Scanner` del paquete `java.util`. Sin esa línea, el compilador no la encuentra.
-- `new Scanner(System.in)` crea un lector conectado al teclado. Basta uno para todo el programa.
-
-## Qué lee cada método
 
 | Método | Lee |
 | --- | --- |
@@ -33,11 +85,10 @@ Al ejecutarlo, el programa se detiene en cada lectura y espera un dato. Escríbe
 | `sc.nextDouble()` | un `double` |
 | `sc.next()` | una palabra: lo que hay hasta el siguiente espacio o salto de línea |
 | `sc.nextLine()` | el resto de la línea, con espacios incluidos |
-| `sc.nextBoolean()` | `true` o `false` |
 
-`nextInt`, `nextDouble` y `next` se saltan los espacios y saltos de línea antes del dato, así que da lo mismo si el usuario escribe `3 4` en una línea o cada número en la suya.
+`nextInt`, `nextDouble` y `next` se saltan los espacios y saltos de línea antes del dato, así que da lo mismo si el usuario escribe `3 4` en una línea o cada número en la suya. Con `BufferedReader`, para separar los datos de una misma línea hay que cortarla, y eso llega con los arreglos.
 
-Si el usuario escribe algo que no calza, por ejemplo `hola` cuando el programa espera un `int`, el programa se detiene con un `InputMismatchException`. Más adelante vas a aprender a atrapar ese error.
+En los ejercicios puedes usar el que quieras. La plantilla trae uno listo: `BufferedReader` si los datos vienen uno por línea y `Scanner` si vienen varios juntos.
 
 ## La trampa de nextLine
 
@@ -57,7 +108,7 @@ public class Main {
 }
 ```
 
-Sin la línea del medio, `nombre` queda vacío. Cuando mezcles lecturas de números y de líneas completas, recuerda esa llamada extra.
+Sin la línea del medio, `nombre` queda vacío. Con `BufferedReader` esto no pasa, porque cada `readLine` se lleva la línea completa.
 
 ## Mostrar con formato: printf
 
@@ -92,10 +143,21 @@ Ana compró 3 unidades
 `String.format` usa los mismos formatos, pero en vez de mostrar el texto lo entrega: `String linea = String.format("%.1f", 3.14159);`.
 
 > [!NOTE]
-> Bitbloom usa el punto decimal: `3.5`. En un computador configurado en español, `Scanner` espera una coma (`3,5`) y `printf` muestra comas. Si en NetBeans `nextDouble` falla con `3.5`, crea el lector así: `new Scanner(System.in).useLocale(java.util.Locale.US)`.
+> Bitbloom usa el punto decimal: `3.5`. `Double.parseDouble` siempre lo espera, pero en un computador configurado en español `Scanner` pide una coma (`3,5`) y `printf` muestra comas. Si en NetBeans `nextDouble` falla con `3.5`, crea el lector así: `new Scanner(System.in).useLocale(java.util.Locale.US)`.
 
 > [!TIP]
 > Los mensajes como "¿Cómo te llamas?" ayudan a quien usa el programa, pero el corrector de Bitbloom los ignora. En los ejercicios puedes ponerlos o no.
+
+```quiz
+question: Con BufferedReader lector ya creado, ¿qué pasa con int n = lector.readLine(); si el usuario escribe 8?
+options:
+  - n queda en 8
+  - No compila, porque readLine entrega un String
+  - El programa se detiene con un NumberFormatException
+  - n queda con el código del carácter 8
+answer: 1
+explain: readLine siempre entrega un String, y un texto no se guarda en un int. Hay que convertirlo, con Integer.parseInt(lector.readLine()).
+```
 
 ```quiz
 question: Después de int n = sc.nextInt(); el usuario escribió "8" y Enter. ¿Qué entrega la siguiente llamada a sc.nextLine()?
