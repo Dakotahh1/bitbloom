@@ -6,6 +6,8 @@ Todos los cambios relevantes del proyecto se registran aquí. El formato sigue
 
 ## [Sin publicar]
 
+## [1.6.2] - 2026-12-28
+
 ### Corregido
 
 - El ranking guarda también las partidas que terminan porque se acabó el tiempo. En «Predice la salida»,
@@ -312,7 +314,8 @@ Primera versión pública.
 - Aplicación instalable que funciona sin conexión, con aviso cuando hay una versión nueva.
 - La interfaz carga unos 84 kB comprimidos al inicio; el resto se descarga a medida que se usa.
 
-[Sin publicar]: https://github.com/Dakotahh1/bitbloom/compare/v1.6.1...HEAD
+[Sin publicar]: https://github.com/Dakotahh1/bitbloom/compare/v1.6.2...HEAD
+[1.6.2]: https://github.com/Dakotahh1/bitbloom/compare/v1.6.1...v1.6.2
 [1.6.1]: https://github.com/Dakotahh1/bitbloom/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/Dakotahh1/bitbloom/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/Dakotahh1/bitbloom/compare/v1.4.0...v1.5.0
