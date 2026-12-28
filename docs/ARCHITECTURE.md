@@ -270,8 +270,8 @@ después de que elige un apodo en Ajustes o en el mismo panel del ranking.
 `scripts/pwa/vite-plugin.mjs` genera `sw.js` en cada build a partir de `scripts/pwa/sw.js`, con la lista de
 archivos y una versión calculada a partir de su contenido.
 
-- **Instalación:** precarga la app completa, con los cuatro cursos (unos 5,8 MB), en un caché con la
-  versión en el nombre.
+- **Instalación:** precarga la app completa, con todos los cursos, en un caché con la versión en el nombre.
+  Son 2,8 MB de descarga, que ocupan 11,5 MB en el equipo.
 - **Archivos de la app:** se sirven desde el caché; como llevan hash en el nombre, nunca quedan obsoletos.
 - **Compiladores:** los archivos de jsDelivr (Clang, Pyodide, javac y TeaVM) y las librerías de PyPI se
   guardan en un caché aparte la primera vez que se usan y sobreviven a las actualizaciones. Ajustes muestra
