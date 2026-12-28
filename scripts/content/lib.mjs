@@ -182,7 +182,7 @@ function topicIcon(name, file) {
 
 export function loadCourse(root, lang) {
   const base = join(root, 'content', lang);
-  const { render, inline } = createRenderer(codeLang(lang));
+  const { render, inline } = createRenderer();
   const course = readYaml(join(base, 'course.yaml'));
   const modules = [];
   const bundles = {};
