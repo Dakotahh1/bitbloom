@@ -74,3 +74,24 @@ else:
 
 <!-- explicacion -->
 El ciclo externo recorre los candidatos y el interno busca divisores. Basta con probar hasta la raíz cuadrada del candidato: si tuviera un divisor mayor, también tendría uno menor que ya se habría encontrado. Probar todos hasta `candidato - 1` con un `for` también es correcto, solo que más lento.
+
+<!-- pasos -->
+1. Recorre los candidatos desde el 2 hasta el número leído.
+2. Para cada uno, supón que es primo y busca un divisor que lo desmienta.
+3. Si lo encuentras, deja de buscar.
+4. Si no apareció ninguno, agrégalo al resultado, separado por un espacio.
+5. Al final, si el resultado quedó vacío, avisa.
+
+<!-- ojo -->
+El número leído también se revisa: puede ser primo.
+
+<!-- pregunta -->
+```quiz
+question: ¿Qué se muestra con la entrada 1?
+options:
+  - "1"
+  - Ninguno
+  - Una línea vacía
+answer: 1
+explain: El primer primo es el 2, así que hasta el 1 no hay ninguno.
+```

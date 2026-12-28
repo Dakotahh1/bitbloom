@@ -80,3 +80,22 @@ else:
 
 <!-- explicacion -->
 La suma de los divisores de `a` es el único candidato posible a amigo, así que no hace falta buscar entre todos los números: basta calcular `b` y revisar si la relación se cumple también en la otra dirección. La condición `b != a` descarta a los números perfectos, como el 6, cuyos divisores suman el mismo número. La función se llama dos veces con datos distintos, que es justo lo que la hace útil.
+
+<!-- pasos -->
+1. Escribe la función que suma los divisores de un número, sin contarlo a él.
+2. Úsala con el número leído: el resultado es el candidato.
+3. Úsala con el candidato y mira si vuelves al primero.
+4. Revisa que no sean el mismo número.
+
+<!-- ojo -->
+No basta con que la suma dé otro número: hay que revisar también la vuelta.
+
+<!-- pregunta -->
+```quiz
+question: Los divisores de 6, sin contarlo, suman 6. ¿Qué se muestra?
+options:
+  - El amigo de 6 es 6
+  - "6 no tiene amigo"
+answer: 1
+explain: Los amigos tienen que ser dos números distintos.
+```

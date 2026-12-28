@@ -93,3 +93,12 @@ else:
 
 <!-- explicacion -->
 A diferencia de invertir un número, aquí los dígitos conservan su orden: cada uno que se queda se multiplica por la potencia que le toca y se suma, como armando el número desde la derecha. La potencia solo avanza cuando un dígito se conserva, para que no queden huecos donde estaba el eliminado. Con 1002 y el dígito 1, se conservan 2, 0 y 0, y el resultado es simplemente 2. El contador distingue ese caso del de 5555 sin cincos, donde no queda nada.
+
+<!-- pasos -->
+1. Saca los dígitos de derecha a izquierda.
+2. Si no es el que hay que quitar, súmalo al resultado en el lugar que le toca.
+3. Pasa al lugar siguiente (1, 10, 100) solo cuando conservas un dígito.
+4. Cuenta cuántos conservaste, para saber si quedó alguno.
+
+<!-- ojo -->
+Un resultado de 0 no es lo mismo que no haber conservado ningún dígito.

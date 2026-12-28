@@ -101,3 +101,13 @@ print(f"Productos: {len(compras)}")
 
 <!-- explicacion -->
 `split()` separa la línea por los espacios y entrega una lista, en este caso con la acción y el producto. Revisar con `in` antes de `remove` evita el `ValueError` cuando el producto no está.
+
+<!-- pasos -->
+1. Lee una línea y repite hasta que sea la palabra del final.
+2. Separa la línea en la acción y el producto.
+3. Si es agregar, ponlo al final de la lista.
+4. Si es quitar, revisa antes si está. Si no está, muestra el aviso.
+5. Al terminar, muestra la lista y cuántos quedaron.
+
+<!-- ojo -->
+Si un producto está repetido, se quita solo el primero.

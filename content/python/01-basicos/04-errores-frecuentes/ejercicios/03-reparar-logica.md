@@ -87,3 +87,11 @@ else:
 
 <!-- explicacion -->
 Sin paréntesis, la división se hacía antes que la suma y solo afectaba a la máxima. Y la condición de alerta usaba `and`, que exige que pasen las dos cosas a la vez; el enunciado dice que basta una, así que es `or`. Ninguno de los dos errores produce un mensaje: solo se notan al comparar los resultados con lo que esperabas.
+
+<!-- pasos -->
+1. Calcula a mano la media del ejemplo y compárala con la que muestra el programa.
+2. Revisa en qué orden se hacen las operaciones.
+3. Relee cuándo hay alerta y compáralo con la condición.
+
+<!-- ojo -->
+Hay dos errores, y ninguno detiene el programa.

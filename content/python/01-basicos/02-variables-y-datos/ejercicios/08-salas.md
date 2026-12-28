@@ -84,3 +84,11 @@ print(f"Alumnos en la última sala: {ultima}")
 
 <!-- explicacion -->
 La división entera redondea hacia abajo, y aquí hace falta redondear hacia arriba: con 100 alumnos y salas de 30, 100 // 30 da 3, pero se necesitan 4. Sumar `capacidad - 1` antes de dividir resuelve los dos casos a la vez: con resto, el numerador alcanza a pasar al múltiplo siguiente; con 90 alumnos, 119 // 30 sigue dando 3. La última sala recibe a los que no caben en las otras, que van llenas.
+
+<!-- pasos -->
+1. Piensa cuántas salas se llenan y si queda gente sin lugar.
+2. Para redondear hacia arriba, súmale a los alumnos la capacidad menos uno antes de dividir.
+3. En la última sala quedan los alumnos que no cupieron en las anteriores.
+
+<!-- ojo -->
+Si el reparto es exacto, la última sala queda llena, no vacía.

@@ -92,3 +92,24 @@ else:
 
 <!-- explicacion -->
 La limpieza inicial (quitar espacios y puntos, pasar a mayúscula) permite aceptar todas las formas de escribir un mismo RUT. `split("-")` separa número y verificador, e `isdigit()` descarta números con letras antes de intentar convertirlos. Gracias a `and`, si una condición falla, las siguientes ni siquiera se evalúan, así que `verificador` nunca recibe un número inválido.
+
+<!-- pasos -->
+1. Quita los puntos y separa el número del verificador por el guion.
+2. Revisa que el número tenga solo dígitos.
+3. Recorre los dígitos desde el último, multiplicando por 2, 3 y así hasta 7. Después vuelve al 2.
+4. Con la suma, calcula el verificador, cuidando los dos casos especiales.
+5. Compáralo con el que venía escrito.
+
+<!-- ojo -->
+El verificador puede venir como k o como K, y las dos valen.
+
+<!-- pregunta -->
+```quiz
+question: Si la suma da 143, ¿cuál es el verificador?
+options:
+  - "11"
+  - "0"
+  - K
+answer: 1
+explain: "143 es múltiplo de 11, así que la resta da 11, y en ese caso el verificador es 0."
+```

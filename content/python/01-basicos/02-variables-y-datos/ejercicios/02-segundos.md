@@ -54,3 +54,12 @@ print(f"{horas} h {minutos} min {segundos} s")
 
 <!-- explicacion -->
 `//` cuenta cuántas horas completas caben y `%` deja lo que sobra. En `total % 3600 // 60`, Python calcula de izquierda a derecha porque `%` y `//` tienen la misma prioridad: primero el resto y después la división.
+
+<!-- pasos -->
+1. Averigua cuántas horas completas caben: cada hora tiene 3600 segundos.
+2. Con lo que sobra, averigua cuántos minutos completos caben.
+3. Los segundos son lo que queda al final.
+4. Muestra los tres valores en una línea.
+
+<!-- ojo -->
+Si no alcanza para una hora o para un minuto, igual se muestra el 0.

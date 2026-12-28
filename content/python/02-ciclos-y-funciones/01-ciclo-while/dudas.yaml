@@ -1,0 +1,113 @@
+- question: ¿Cómo sumo los números del 1 al n?
+  also:
+    - hacer una suma acumulada
+    - sumar varios números con un ciclo
+    - ir sumando en cada vuelta
+  lesson: while#contadores-y-acumuladores
+  answer: |
+    Con un acumulador que parte en 0 y suma el número de cada vuelta:
+
+    ```python
+    suma = 0
+    i = 1
+    while i <= n:
+        suma += i
+        i += 1
+    ```
+
+    La suma se muestra **después** del ciclo, pegada al margen.
+- question: ¿Cómo funciona un while?
+  also:
+    - qué es un ciclo
+    - repetir mientras se cumpla una condición
+    - repetir algo varias veces
+  lesson: while
+  answer: |
+    Repite un bloque mientras su condición sea verdadera, y la revisa antes de cada vuelta. Este muestra 1, 2 y 3:
+
+    ```python
+    i = 1
+    while i <= 3:
+        print(i)
+        i += 1
+    ```
+- question: ¿Por qué mi ciclo no termina nunca?
+  also:
+    - ciclo infinito
+    - el programa se queda pegado
+    - se acabó el tiempo
+  lesson: while
+  answer: |
+    Porque nada hace que la condición deje de cumplirse. Revisa si falta sumar uno al contador o leer el dato siguiente, y que esa línea esté dentro del ciclo, con su sangría.
+- question: ¿Qué diferencia hay entre un contador y un acumulador?
+  also:
+    - contar o sumar en un ciclo
+    - sacar el promedio de varios números
+    - dónde pongo la suma en cero
+    - qué es un contador
+  lesson: while#contadores-y-acumuladores
+  answer: |
+    El contador suma de a uno (`cantidad += 1`) y el acumulador suma cada valor (`total += precio`). Los dos parten en 0 **antes** del ciclo. El promedio es el acumulador dividido por el contador.
+- question: ¿Qué es un valor centinela?
+  also:
+    - leer datos hasta que llegue un 0
+    - no sé cuántos datos vienen
+    - valor que marca el final
+    - leer hasta que ingresen 0
+  lesson: while#valor-centinela
+  answer: |
+    Un valor especial que avisa que no hay más datos. Se lee uno antes del ciclo y otro al final de cada vuelta:
+
+    ```python
+    x = int(input())
+    while x != 0:
+        total += x
+        x = int(input())
+    ```
+- question: ¿Cómo pido un dato hasta que sea válido?
+  also:
+    - validar la entrada
+    - volver a preguntar si está mal
+    - que el número sea positivo
+  lesson: while#validar-datos
+  answer: |
+    Léelo y, mientras no sirva, vuelve a leerlo:
+
+    ```python
+    nota = float(input())
+    while nota < 1.0 or nota > 7.0:
+        nota = float(input())
+    ```
+
+    La condición del ciclo dice cuándo el dato está **mal**.
+- question: ¿Qué hace break?
+  also:
+    - salir de un ciclo
+    - cortar el ciclo antes de tiempo
+    - para qué sirve while True
+  lesson: while#break
+  answer: |
+    Termina el ciclo de inmediato, aunque la condición se siga cumpliendo. Un `while True` no tiene otra forma de terminar, así que lleva un `break` dentro de un `if`.
+- question: ¿Por qué mi ciclo da una vuelta de más o de menos?
+  also:
+    - falta el último número
+    - uso < o <= en la condición
+    - cuántas vueltas da el ciclo
+  lesson: while
+  answer: |
+    Revisa tres cosas: con qué valor parte el contador, si la condición lleva `<` o `<=`, y si sumas antes o después de usarlo. Después sigue a mano la primera y la última vuelta.
+- question: ¿Cómo busco el mayor de varios números?
+  also:
+    - guardar el máximo mientras leo datos
+    - número más grande
+    - sacar el máximo o el mínimo
+  lesson: while#contadores-y-acumuladores
+  answer: |
+    Guarda el primero como el mayor y, con cada dato nuevo, pregunta si lo supera:
+
+    ```python
+    if x > mayor:
+        mayor = x
+    ```
+
+    Partir con 0 sirve solo si ningún dato es negativo.

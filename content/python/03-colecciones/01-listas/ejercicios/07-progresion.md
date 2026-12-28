@@ -130,3 +130,23 @@ else:
 
 <!-- explicacion -->
 El ciclo de las diferencias llega hasta `n - 2`, porque cada vuelta usa el elemento siguiente: con `range(n)`, la última vuelta pediría `lista[n]` y daría `IndexError`. Comparar todas las diferencias con la primera basta para saber si son iguales entre sí. El término siguiente es el último, `lista[-1]`, más la diferencia.
+
+<!-- pasos -->
+1. Arma una lista con lo que hay entre cada número y el anterior.
+2. Revisa si todas esas diferencias son iguales a la primera.
+3. Si lo son, el término que sigue es el último más la diferencia.
+4. Si no, muestra la lista de diferencias.
+
+<!-- ojo -->
+La diferencia puede ser negativa o cero.
+
+<!-- pregunta -->
+```quiz
+question: Los números son 9, 6 y 3. ¿Qué término seguiría?
+options:
+  - "6"
+  - "0"
+  - "Ninguno: no es una progresión"
+answer: 1
+explain: La diferencia es -3, y 3 - 3 da 0.
+```

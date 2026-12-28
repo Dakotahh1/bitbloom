@@ -29,6 +29,17 @@ Ese programa falla con un `TypeError`, porque no se puede sumar texto con un nú
 | `float(x)` | decimal | `float("5.8")` es `5.8` |
 | `str(x)` | texto | `str(19)` es `"19"` |
 
+```pip
+idea: "`input` siempre entrega texto, aunque escribas un número. Conviértelo antes de hacer cuentas."
+question: Escribes 3 y después 4. ¿Qué muestra print(input() + input())?
+options:
+  - "7"
+  - "34"
+  - Un error
+answer: 1
+explain: Son dos textos, y sumar textos los pega uno después del otro.
+```
+
 Lo normal es convertir en la misma línea en que lees:
 
 ```python run

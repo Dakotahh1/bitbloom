@@ -60,3 +60,22 @@ else:
 
 <!-- explicacion -->
 Los métodos encadenados dejan el texto normalizado en una línea, y el corte `[::-1]` lo invierte. Compara con la versión en C, donde había que copiar las letras una por una y comparar los extremos con un ciclo: la idea es la misma, pero Python ya trae las piezas hechas.
+
+<!-- pasos -->
+1. Pasa todo a minúsculas.
+2. Quita los espacios.
+3. Compara el resultado con el mismo texto al revés.
+
+<!-- ojo -->
+Ni las mayúsculas ni los espacios importan.
+
+<!-- pregunta -->
+```quiz
+question: ¿Cuál de estas frases es un palíndromo?
+options:
+  - Hola mundo
+  - Luz roja
+  - Amor a Roma
+answer: 2
+explain: Sin espacios ni mayúsculas queda amoraroma, que se lee igual en los dos sentidos.
+```

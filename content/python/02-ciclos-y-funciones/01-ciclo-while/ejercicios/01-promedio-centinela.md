@@ -97,3 +97,12 @@ else:
 
 <!-- explicacion -->
 El programa combina un contador, un acumulador y una variable que recuerda el máximo. Como las notas válidas siempre son positivas, `mayor` puede partir en 0. Antes de dividir se revisa que haya al menos una nota.
+
+<!-- pasos -->
+1. Lee la primera nota antes del ciclo.
+2. Mientras no sea 0, cuéntala, súmala y compárala con la mayor que llevas.
+3. Al final de cada vuelta, lee la nota siguiente.
+4. Al terminar, revisa si hubo alguna antes de calcular el promedio.
+
+<!-- ojo -->
+El 0 no es una nota: ni se cuenta ni se promedia.

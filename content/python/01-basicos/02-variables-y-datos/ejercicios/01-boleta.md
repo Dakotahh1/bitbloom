@@ -83,3 +83,12 @@ print(f"Total: {total:.0f}")
 
 <!-- explicacion -->
 El neto es un entero porque viene de multiplicar dos enteros. Al multiplicarlo por `0.19`, el IVA pasa a ser `float`, y por eso se muestra con `:.0f`, que redondea y no muestra decimales.
+
+<!-- pasos -->
+1. Lee el precio y la cantidad como enteros.
+2. Multiplícalos para obtener el neto.
+3. El IVA es el 19% del neto, y el total es la suma de los dos.
+4. Muestra cada valor con su nombre, sin decimales en los dos últimos.
+
+<!-- ojo -->
+El 19% se calcula sobre el neto, no sobre el precio de una unidad.

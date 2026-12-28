@@ -61,3 +61,12 @@ for i in range(min(3, len(puntajes))):
 
 <!-- explicacion -->
 `split()` entrega textos, como `'45'` y `'98'`; si se ordenaran así, `'7'` quedaría antes que `'60'`, porque los textos se comparan carácter por carácter. Por eso cada puntaje se convierte a `int` antes de guardarlo. `min(3, len(puntajes))` evita pedir una posición que no existe cuando hay menos de tres puntajes.
+
+<!-- pasos -->
+1. Separa la línea y convierte cada texto en un número.
+2. Ordena la lista de mayor a menor.
+3. Muestra los tres primeros con su lugar.
+4. Si hay menos de tres, detente cuando se acaben.
+
+<!-- ojo -->
+Si no los conviertes se ordenan como textos, y el 9 le gana al 10.

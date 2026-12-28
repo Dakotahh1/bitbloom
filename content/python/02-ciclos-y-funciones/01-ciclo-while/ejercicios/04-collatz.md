@@ -79,3 +79,12 @@ print(f"Máximo: {maximo}")
 
 <!-- explicacion -->
 Es un `while` porque no hay forma de saber de antemano cuántos pasos tomará. La secuencia se va armando como texto, agregando un espacio antes de cada número nuevo, así no queda un espacio sobrante al final. Partiendo de 27, la secuencia tiene 111 pasos y sube hasta 9232 antes de bajar.
+
+<!-- pasos -->
+1. Parte con la secuencia en el número leído, cero pasos y ese mismo número como máximo.
+2. Mientras no llegues a 1, calcula el siguiente según el actual sea par o impar.
+3. Suma un paso, revisa si es un nuevo máximo y agrégalo a la secuencia.
+4. Muestra la secuencia, los pasos y el máximo.
+
+<!-- ojo -->
+Los pasos son los cambios, no la cantidad de números que se muestran.

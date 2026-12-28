@@ -62,3 +62,23 @@ print(f"{original} en binario es {binario}")
 
 <!-- explicacion -->
 Con 13, los restos son 1, 0, 1 y 1, en ese orden, y cada uno va una posición más a la izquierda que el anterior: 1·1 + 0·10 + 1·100 + 1·1000 = 1101. El número que se obtiene se lee como binario, aunque Python lo guarda como un entero decimal cualquiera. El ciclo destruye `n`, así que antes se guarda una copia para mostrarlo al final.
+
+<!-- pasos -->
+1. El resto al dividir por 2 es el bit de más a la derecha.
+2. Multiplícalo por el lugar que le toca: 1, 10, 100. Súmalo al resultado.
+3. Divide el número por 2 y pasa al lugar siguiente.
+4. Repite hasta que el número llegue a 0.
+
+<!-- ojo -->
+Al final también se muestra el número original, y el ciclo lo gasta.
+
+<!-- pregunta -->
+```quiz
+question: ¿Cuánto es 6 en binario?
+options:
+  - "11"
+  - "110"
+  - "101"
+answer: 1
+explain: Los restos salen 0, 1 y 1, y el primero en salir es el de más a la derecha.
+```

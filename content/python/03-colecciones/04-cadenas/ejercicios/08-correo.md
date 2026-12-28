@@ -100,3 +100,13 @@ else:
 
 <!-- explicacion -->
 Revisar las reglas en orden con `if` y `elif` hace que cada una pueda suponer que las anteriores ya se cumplen: `split("@")` entrega exactamente dos partes porque antes se comprobó que hay una sola arroba. La función `caracteres_validos` recibe los símbolos permitidos como parámetro, y así sirve para el usuario y para el dominio, que aceptan símbolos distintos. Una condición larga se puede repartir en varias líneas si va entre paréntesis.
+
+<!-- pasos -->
+1. Cuenta las arrobas. Si no hay exactamente una, muestra ese mensaje y termina.
+2. Separa el usuario del dominio.
+3. Revisa que el usuario no esté vacío y que todos sus caracteres estén permitidos.
+4. Revisa el dominio: sus caracteres, que tenga un punto y dónde están los puntos.
+5. Muestra solo el mensaje de la primera regla que falle.
+
+<!-- ojo -->
+El guion bajo se permite en el usuario, pero no en el dominio.

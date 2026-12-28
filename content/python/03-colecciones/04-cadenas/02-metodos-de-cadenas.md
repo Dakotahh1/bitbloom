@@ -52,6 +52,17 @@ a = int(numeros[0])
 b = int(numeros[1])
 ```
 
+```pip
+idea: "`split` entrega una lista de textos. Si eran números, todavía hay que convertirlos."
+question: Escribes 4 5. ¿Qué queda en p después de p = input().split()?
+options:
+  - "[4, 5]"
+  - "['4', '5']"
+  - "'4 5'"
+answer: 1
+explain: Son dos textos. Para sumarlos hay que pasarlos por int.
+```
+
 ## Buscar y contar
 
 | Método | Devuelve |
@@ -87,6 +98,17 @@ else:
 ```
 
 Revisar con `isdigit()` antes de convertir evita el `ValueError` de `int()`.
+
+```pip
+idea: "`isdigit()` dice si todos los caracteres son dígitos. Un signo o un punto ya no lo son."
+question: ¿Qué entrega "-5".isdigit()?
+options:
+  - "True"
+  - "False"
+  - Un error
+answer: 1
+explain: El signo menos no es un dígito, aunque -5 sea un número.
+```
 
 > [!TIP]
 > Los métodos se pueden encadenar, porque cada uno devuelve un texto nuevo: `entrada.strip().lower().replace(" ", "")` limpia, pasa a minúscula y quita los espacios en una sola línea.

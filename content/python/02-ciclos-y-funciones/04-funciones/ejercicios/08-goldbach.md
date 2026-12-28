@@ -96,3 +96,23 @@ else:
 
 <!-- explicacion -->
 Con `es_primo` lista, el resto del programa se lee casi como el enunciado: para cada `p` hasta la mitad, ¿son primos `p` y `n - p`? El `range` llega hasta `n // 2` inclusive para no perder casos como `4 = 2 + 2`, donde los dos sumandos son iguales. Probar divisores solo mientras `d * d <= n` basta, porque si `n` tuviera un divisor mayor que su raíz, también tendría uno menor.
+
+<!-- pasos -->
+1. Revisa primero si el número sirve: par y mayor que 2.
+2. Recorre el primer sumando desde el 2 hasta la mitad.
+3. El otro sumando es lo que falta. Si los dos son primos, muestra la suma y cuéntala.
+4. Al final muestra cuántas formas hubo.
+
+<!-- ojo -->
+El primer sumando nunca es mayor que el segundo, pero pueden ser iguales.
+
+<!-- pregunta -->
+```quiz
+question: ¿Cuántas formas tiene el 10?
+options:
+  - "1"
+  - "2"
+  - "3"
+answer: 1
+explain: Son 3 + 7 y 5 + 5. La suma 7 + 3 es la primera al revés.
+```

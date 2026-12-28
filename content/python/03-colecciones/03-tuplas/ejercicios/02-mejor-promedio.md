@@ -89,3 +89,12 @@ print(f"Aprobados: {aprobados} de {n}")
 
 <!-- explicacion -->
 Cada línea se convierte en una tupla con los tipos correctos, y la lista de tuplas funciona como una pequeña tabla. Al guardar la tupla completa del mejor, después se pueden mostrar todos sus datos desempaquetándola.
+
+<!-- pasos -->
+1. Por cada línea, separa los tres datos y convierte los que son números.
+2. Guárdalos en una tupla y agrégala a la lista.
+3. Parte con el primer registro como el mejor, y cámbialo solo si otro lo supera.
+4. En el mismo recorrido, cuenta los promedios que alcanzan para aprobar.
+
+<!-- ojo -->
+Con un 4.0 justo se aprueba. Si hay empate, queda el primero que aparece.

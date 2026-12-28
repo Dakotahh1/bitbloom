@@ -68,3 +68,11 @@ print(f"Dígitos impares: {impares}")
 
 <!-- explicacion -->
 Es el esqueleto de siempre: `n % 10` entrega el último dígito y `n //= 10` lo quita, hasta que no queda nada. Lo único nuevo es qué se hace con cada dígito, que aquí es preguntar por su paridad. Los ceros de 1000 cuentan como pares, porque el resto de dividir 0 por 2 es 0.
+
+<!-- pasos -->
+1. Saca el último dígito.
+2. Revisa si es par o impar y cuéntalo donde corresponde.
+3. Quítalo y repite hasta que no queden.
+
+<!-- ojo -->
+El 0 es un dígito par.

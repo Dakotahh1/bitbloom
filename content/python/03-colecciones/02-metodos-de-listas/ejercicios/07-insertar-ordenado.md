@@ -69,3 +69,23 @@ for texto in input().split():
 
 <!-- explicacion -->
 Como la lista siempre está ordenada, el lugar del número nuevo es justo antes del primer elemento mayor que él. El `while` avanza hasta ahí, y el orden de su condición importa: `pos < len(ordenada)` va primero para que, si el número es el mayor de todos, el ciclo se detenga al final sin pedir `ordenada[pos]` fuera de la lista. `insert` hace el trabajo de correr los elementos siguientes.
+
+<!-- pasos -->
+1. Parte con una lista vacía.
+2. Por cada número, avanza desde el comienzo hasta encontrar uno mayor o llegar al final.
+3. Insértalo en la posición donde te detuviste.
+4. Muestra la lista.
+
+<!-- ojo -->
+Si el número es mayor que todos va al final: cuida no buscar más allá del largo.
+
+<!-- pregunta -->
+```quiz
+question: La lista va en [2, 6, 9] y llega el 7. ¿En qué posición se inserta?
+options:
+  - "1"
+  - "2"
+  - "3"
+answer: 1
+explain: Va después del 6, que está en la posición 1. El 9 se corre a la 3.
+```

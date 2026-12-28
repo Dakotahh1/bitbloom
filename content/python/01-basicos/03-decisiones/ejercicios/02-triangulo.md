@@ -102,3 +102,23 @@ else:
 
 <!-- explicacion -->
 Primero se descartan los casos imposibles. Después importa el orden: un triángulo equilátero también cumple la condición del isósceles, así que se pregunta antes por él. `a == b == c` es una comparación encadenada que equivale a `a == b and b == c`.
+
+<!-- pasos -->
+1. Revisa primero si los lados pueden formar un triángulo.
+2. Si pueden, mira si los tres son iguales.
+3. Si no lo son, mira si hay dos iguales: son tres parejas posibles.
+4. Si tampoco, los tres son distintos.
+
+<!-- ojo -->
+Los dos lados iguales pueden ser cualquier pareja, no solo los dos primeros.
+
+<!-- pregunta -->
+```quiz
+question: Los lados son 1, 2 y 3. ¿Qué se muestra?
+options:
+  - Escaleno
+  - No es triángulo
+  - Isósceles
+answer: 1
+explain: Cada lado tiene que ser menor que la suma de los otros dos, y 3 no es menor que 1 + 2.
+```

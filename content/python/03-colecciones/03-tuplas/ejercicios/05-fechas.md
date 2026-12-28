@@ -86,3 +86,12 @@ print(f"Última: {dia}/{mes}/{anio}")
 
 <!-- explicacion -->
 Las tuplas se comparan elemento por elemento, de izquierda a derecha. Con el año primero, dos fechas de años distintos se ordenan solo por el año; el mes desempata dentro del mismo año y el día dentro del mismo mes, que es justo el orden del calendario. Si se guardaran como (día, mes, año), se compararía primero el día, y el 1 de enero de 2022 saldría como la fecha más antigua solo por ser un día 1.
+
+<!-- pasos -->
+1. Separa cada fecha por las barras y convierte los tres datos en números.
+2. Guárdala como una tupla que se pueda comparar: primero lo que más pesa.
+3. Busca la menor y la mayor.
+4. Muéstralas en el orden del enunciado.
+
+<!-- ojo -->
+El orden que sirve para comparar no es el mismo que se usa para mostrar.

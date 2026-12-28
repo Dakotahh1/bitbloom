@@ -62,3 +62,11 @@ print(f"Suma: {suma}")
 
 <!-- explicacion -->
 `range(1, n + 1)` llega hasta `n` porque el último número nunca se incluye. Con `or`, el 15 cumple las dos condiciones, pero el `if` se evalúa una sola vez por número, así que se cuenta una sola vez. Si en cambio se usaran dos `if` separados, uno para el 3 y otro para el 5, los múltiplos de 15 se contarían dos veces.
+
+<!-- pasos -->
+1. Recorre los números del 1 al leído, incluido.
+2. Si alguno se divide exacto por 3 o por 5, cuéntalo y súmalo.
+3. Muestra las dos cantidades.
+
+<!-- ojo -->
+Un múltiplo de los dos se cuenta una sola vez, y el número leído también se revisa.

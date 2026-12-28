@@ -19,6 +19,17 @@ print("Fin")
 
 En Python, lo que pertenece al `if` se reconoce por la **indentación**: las líneas que están corridas hacia la derecha (cuatro espacios es la costumbre) forman el bloque. La línea `print("Fin")` vuelve al margen, así que ya no es parte del `if` ni del `else` y se ejecuta siempre.
 
+```pip
+idea: La sangría decide qué líneas son del `if`. La primera que vuelve al margen ya está fuera y se ejecuta siempre.
+question: La nota es 3.0 y se ejecuta el else. ¿Sale también Fin, que está pegado al margen?
+options:
+  - No, ya se ejecutó el else
+  - Sí, sale siempre
+  - Solo si la nota es 4.0 o más
+answer: 1
+explain: "Esa línea no es parte del if ni del else: el programa llega a ella por cualquiera de los dos caminos."
+```
+
 No olvides los dos puntos al final de la línea del `if` y del `else`. Si faltan, Python marca un `SyntaxError`; si la indentación está mal, un `IndentationError`.
 
 ## Comparaciones
@@ -51,6 +62,10 @@ else:
 ```
 
 Cambia el valor y vuelve a ejecutar. En el `elif` no hace falta preguntar `temperatura >= 10`: si el programa llegó ahí, la primera condición ya fue falsa.
+
+```pip
+idea: "Se ejecuta un solo bloque: el primero cuya condición se cumple. Por eso se pregunta antes lo más exigente."
+```
 
 ## Decisiones dentro de decisiones
 

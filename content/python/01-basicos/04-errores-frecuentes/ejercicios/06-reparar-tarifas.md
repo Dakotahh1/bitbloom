@@ -110,3 +110,11 @@ else:
 
 <!-- explicacion -->
 `elif edad >= 12` atrapaba a todos los que no eran niños, así que el `elif edad >= 65` que venía después nunca se alcanzaba. Y `estudiante == "si" or "SI"` se lee como `(estudiante == "si") or "SI"`: el segundo lado es un texto no vacío, que siempre cuenta como verdadero, así que todos pagaban como estudiantes. Con el orden de la tabla y la comparación completa en los dos lados del `or`, cada cliente cae en su tarifa.
+
+<!-- pasos -->
+1. Sigue el programa a mano con una persona de 70 años.
+2. Revisa el orden de las condiciones: una muy amplia deja sin uso a las que vienen después.
+3. Mira si la pregunta por el estudiante de verdad compara con las dos respuestas.
+
+<!-- ojo -->
+La tabla está en el orden en que se revisan las reglas.

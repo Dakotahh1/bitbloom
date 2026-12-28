@@ -80,3 +80,13 @@ print(f"Área: {area:.2f}")
 
 <!-- explicacion -->
 Los paréntesis de `(a ** 2 + b ** 2) ** 0.5` son necesarios: `**` se calcula antes que todo lo demás, así que sin ellos solo `b ** 2` se elevaría a 0.5. Elevar a 0.5 saca la raíz cuadrada sin importar ningún módulo. El área de un triángulo rectángulo es la mitad del producto de sus catetos, porque los catetos son la base y la altura.
+
+<!-- pasos -->
+1. Lee los dos catetos como decimales.
+2. La hipotenusa es la raíz de la suma de sus cuadrados. Sacar la raíz es elevar a 0.5.
+3. El perímetro suma los tres lados.
+4. El área es la mitad del producto de los catetos.
+5. Muestra todo con dos decimales.
+
+<!-- ojo -->
+Los catetos pueden tener decimales, y las sumas van antes que la raíz: usa paréntesis.

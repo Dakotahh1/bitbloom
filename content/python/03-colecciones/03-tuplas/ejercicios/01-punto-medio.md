@@ -81,3 +81,12 @@ print(f"Distancia: {distancia:.2f}")
 
 <!-- explicacion -->
 Cada punto es un dato con dos partes que van juntas, el caso típico para una tupla. Desempaquetar con `x1, y1 = p` hace que las fórmulas se lean igual que en matemáticas. Elevar a 0.5 es lo mismo que sacar la raíz cuadrada.
+
+<!-- pasos -->
+1. Separa cada tupla en su x y su y.
+2. El punto medio tiene el promedio de las dos x y el de las dos y.
+3. La distancia es la raíz de la suma de los cuadrados de las diferencias.
+4. Muestra los resultados con los decimales que se piden.
+
+<!-- ojo -->
+Las coordenadas pueden ser negativas o tener decimales.

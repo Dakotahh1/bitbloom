@@ -91,3 +91,23 @@ print(f"Distintos: {len(unicos)}")
 
 <!-- explicacion -->
 `x not in unicos` hace la búsqueda lineal que en C tenías que escribir a mano en una función. Por dentro, Python igual recorre la lista elemento por elemento.
+
+<!-- pasos -->
+1. Parte con una lista vacía para los números distintos.
+2. Por cada número leído, revisa si ya está en ella.
+3. Si no está, agrégalo al final.
+4. Muestra la lista y su largo.
+
+<!-- ojo -->
+Los números quedan en el orden en que aparecieron, sin ordenarlos.
+
+<!-- pregunta -->
+```quiz
+question: Llegan 8, 3, 8 y 1. ¿Qué lista se muestra?
+options:
+  - "[1, 3, 8]"
+  - "[8, 3, 1]"
+  - "[3, 8, 1]"
+answer: 1
+explain: El 8 se queda en el lugar de su primera aparición.
+```

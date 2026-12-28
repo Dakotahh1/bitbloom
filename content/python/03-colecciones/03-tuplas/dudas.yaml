@@ -1,0 +1,89 @@
+- question: ¿Qué es una tupla?
+  also:
+    - para qué sirven las tuplas
+    - lista con paréntesis
+    - agrupar datos que van juntos
+  lesson: tuplas
+  answer: |
+    Una secuencia de valores que no se puede modificar, escrita con paréntesis: `punto = (3, 7)`. Sirve para juntar los datos de una misma cosa, como el día, el mes y el año de una fecha. Se lee igual que una lista: `punto[0]`.
+- question: ¿Qué diferencia hay entre una tupla y una lista?
+  also:
+    - cuándo uso tupla y cuándo lista
+    - tupla o lista
+    - paréntesis o corchetes
+  lesson: tuplas#para-que-sirven
+  answer: |
+    La lista se puede cambiar y la tupla no. Usa una lista para elementos que se agregan, se quitan o se ordenan, y una tupla para los datos fijos de una sola cosa. También se combinan: una lista de tuplas guarda muchos registros.
+- question: ¿Por qué no puedo cambiar un valor de una tupla?
+  also:
+    - does not support item assignment
+    - modificar una tupla
+    - TypeError con una tupla
+  lesson: tuplas
+  answer: |
+    Porque las tuplas son inmutables. Crea una nueva con el valor cambiado: `punto = (5, punto[1])`. Si cambia a cada rato, te conviene una lista.
+- question: ¿Cómo separo los valores de una tupla?
+  also:
+    - qué es desempaquetar
+    - asignar varias variables a la vez
+    - too many values to unpack
+  lesson: tuplas#desempaquetar
+  answer: |
+    Con tantas variables como valores, separadas por comas: `dia, mes, anio = fecha`. Si las cantidades no coinciden, Python da un `ValueError`.
+- question: ¿Cómo leo un nombre y un número de la misma línea?
+  also:
+    - leer nombre y nota juntos
+    - separar los datos de cada línea
+    - varios datos en una línea con split
+  lesson: tuplas#desempaquetar
+  answer: |
+    Corta la línea con `split` y recibe cada parte en su variable:
+
+    ```python
+    nombre, nota = input().split()
+    nota = float(nota)
+    ```
+
+    `split` entrega textos, así que los números hay que convertirlos.
+- question: ¿Cómo se comparan dos tuplas?
+  also:
+    - cuál tupla es mayor
+    - comparar elemento por elemento
+    - usar < con tuplas
+  lesson: tuplas#comparar-tuplas
+  answer: |
+    Se mira el primer elemento de cada una. Solo si son iguales se pasa al segundo, y así. Por eso `(2, 9) < (3, 1)` es `True`: ya se decidió con el 2 y el 3.
+- question: ¿Cómo ordeno por un dato en particular?
+  also:
+    - ordenar por puntaje
+    - ordenar una lista de tuplas
+    - desempatar con otro dato
+  lesson: tuplas#comparar-tuplas
+  answer: |
+    Pon ese dato primero en cada tupla y ordena la lista. El que viene después sirve de desempate:
+
+    ```python
+    tabla.append((puntos, nombre))
+    tabla.sort(reverse=True)
+    ```
+- question: ¿Cómo recorro una lista de tuplas?
+  also:
+    - for con dos variables
+    - sacar los datos de cada registro
+    - mostrar cada nombre con su nota
+  lesson: tuplas#listas-de-tuplas
+  answer: |
+    Reparte cada tupla en la misma línea del `for`:
+
+    ```python
+    for nombre, nota in curso:
+        print(nombre, nota)
+    ```
+- question: ¿Por qué mi tupla de un elemento es un número?
+  also:
+    - tupla con un solo valor
+    - la coma al final de una tupla
+    - (42) no es una tupla
+  lesson: tuplas#crear-tuplas
+  answer: |
+    Porque lo que crea la tupla es la coma, no los paréntesis. Escribe `(42,)`.

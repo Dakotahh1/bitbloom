@@ -72,3 +72,12 @@ print(f"Diferencia: {mayor - menor}")
 
 <!-- explicacion -->
 Como los dígitos siempre están entre 0 y 9, partir con `mayor = 0` y `menor = 9` es seguro: cualquier dígito real va a reemplazar esos valores si corresponde. Es el mismo patrón de máximo y mínimo que se usa con cualquier serie de datos.
+
+<!-- pasos -->
+1. Parte con un mayor muy chico y un menor muy grande, para que el primer dígito los reemplace.
+2. Saca los dígitos uno por uno y compara cada uno con los dos.
+3. Quita el dígito y repite hasta que no queden.
+4. Muestra los dos y su diferencia.
+
+<!-- ojo -->
+Un mismo dígito puede ser el mayor y el menor a la vez.

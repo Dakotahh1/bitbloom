@@ -111,3 +111,11 @@ else:
 
 <!-- explicacion -->
 El problema se separa en dos pasos: calcular cuántos días tiene el mes y después comparar. `mes in (4, 6, 9, 11)` reemplaza cuatro comparaciones con `or`, y las comparaciones encadenadas dejan la condición final muy legible.
+
+<!-- pasos -->
+1. Averigua cuántos días tiene el mes: 30, 31 o, si es febrero, 28 o 29.
+2. Para febrero, revisa si el año es bisiesto.
+3. La fecha existe si el mes está entre 1 y 12, y el día entre 1 y los que tiene ese mes.
+
+<!-- ojo -->
+También puede llegar un mes 13 o un día 0.

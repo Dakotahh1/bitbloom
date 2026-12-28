@@ -87,3 +87,23 @@ else:
 
 <!-- explicacion -->
 Hay dos ciclos: el interno hace la descomposición numérica de siempre para sumar los cuadrados, y el externo repite la transformación. Saber que todos los números no felices caen en el ciclo del 4 permite usar el 4 como condición de término; sin ese dato, habría que recordar todos los valores vistos para detectar la repetición.
+
+<!-- pasos -->
+1. Repite mientras el número no sea 1 ni 4.
+2. En cada vuelta, recorre sus dígitos sumando los cuadrados.
+3. Esa suma pasa a ser el número, y se agrega al recorrido.
+4. Muestra el recorrido y decide según en cuál de los dos terminó.
+
+<!-- ojo -->
+La suma de los cuadrados vuelve a empezar de cero con cada número.
+
+<!-- pregunta -->
+```quiz
+question: ¿Qué número sigue después de 23?
+options:
+  - "5"
+  - "10"
+  - "13"
+answer: 2
+explain: "Se suman los cuadrados de sus dígitos: 4 + 9."
+```

@@ -65,3 +65,23 @@ print(f"Suma: {suma}")
 
 <!-- explicacion -->
 Cada vuelta del ciclo procesa un dígito: lo suma, lo cuenta y lo quita. El 0 es el único caso en que el ciclo no se ejecuta, así que se resuelve aparte antes del ciclo.
+
+<!-- pasos -->
+1. Parte con la cantidad y la suma en cero.
+2. Mientras quede número, saca su último dígito, súmalo y cuéntalo.
+3. Quita ese dígito y repite.
+4. Revisa qué pasa con el 0.
+
+<!-- ojo -->
+No se puede convertir el número a texto.
+
+<!-- pregunta -->
+```quiz
+question: ¿Qué se muestra con la entrada 0?
+options:
+  - "Dígitos: 0 y Suma: 0"
+  - "Dígitos: 1 y Suma: 0"
+  - Nada
+answer: 1
+explain: El 0 se escribe con un dígito, aunque el ciclo no alcance a dar ninguna vuelta.
+```

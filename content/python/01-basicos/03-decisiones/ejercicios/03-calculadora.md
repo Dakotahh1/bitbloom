@@ -103,3 +103,12 @@ else:
 
 <!-- explicacion -->
 El operador queda como texto porque no se convierte. En Python no hace falta convertir para que la división tenga decimales: `/` siempre devuelve un `float`. Revisar el cero antes de dividir evita un `ZeroDivisionError`.
+
+<!-- pasos -->
+1. Lee el primer número, el operador como texto y el segundo número.
+2. Pregunta por cada uno de los cuatro operadores.
+3. En la división, revisa antes si el segundo número es cero.
+4. Si el operador no es ninguno de ellos, muestra el aviso.
+
+<!-- ojo -->
+Solo la división lleva decimales.

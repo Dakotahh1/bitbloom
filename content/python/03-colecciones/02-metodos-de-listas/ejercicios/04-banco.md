@@ -123,3 +123,24 @@ print(fila)
 
 <!-- explicacion -->
 Los preferenciales siempre ocupan las primeras posiciones de la fila, así que basta con contarlos: el siguiente preferencial se inserta justo después del último, en la posición `preferenciales`. Como se atiende siempre al primero, mientras haya preferenciales esperando, el atendido es uno de ellos, y por eso se descuenta.
+
+<!-- pasos -->
+1. Además de la fila, lleva la cuenta de cuántos preferenciales están esperando.
+2. Un cliente normal va al final.
+3. Un preferencial entra justo después de los que ya esperan: la cuenta te dice en qué posición.
+4. Al atender, saca al primero. Si quedaban preferenciales, era uno de ellos.
+5. Si la fila está vacía, muestra el aviso.
+
+<!-- ojo -->
+Un preferencial no se adelanta a otro que llegó antes.
+
+<!-- pregunta -->
+```quiz
+question: En la fila están Ana, preferencial, y Benja, normal. Llega Carla, preferencial. ¿En qué lugar queda?
+options:
+  - En el primero
+  - En el segundo
+  - En el tercero
+answer: 1
+explain: Va después de Ana, que también es preferencial, y antes de Benja.
+```

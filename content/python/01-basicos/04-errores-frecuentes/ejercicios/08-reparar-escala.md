@@ -122,3 +122,12 @@ else:
 
 <!-- explicacion -->
 `maximo` se leía sin convertir, y multiplicar un `float` por un texto produce un `TypeError`. Los otros dos errores no avisan. Bajo la exigencia, dividir por `maximo` en vez de `exigencia` daba notas demasiado bajas: con 30 de 60 puntos salía 2.5 en vez de 3.5. Sobre la exigencia faltaban paréntesis, así que se multiplicaba el puntaje completo por 3 y solo `exigencia` se dividía. Una forma de detectar errores así es probar con los extremos: 0 puntos debe dar 1.0, la exigencia 4.0 y el máximo 7.0.
+
+<!-- pasos -->
+1. Haz a mano el ejemplo: la exigencia es 36 y el puntaje la supera.
+2. Revisa que todos los datos leídos sean números.
+3. Compara cada fórmula del enunciado con la del programa, término por término.
+4. Agrega los paréntesis que falten.
+
+<!-- ojo -->
+Las dos fórmulas se parecen, pero no dividen por lo mismo.

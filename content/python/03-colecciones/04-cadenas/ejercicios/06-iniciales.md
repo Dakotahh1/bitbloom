@@ -55,3 +55,11 @@ print(iniciales)
 
 <!-- explicacion -->
 `split()` sin argumentos trata cualquier cantidad de espacios como un solo separador e ignora los del comienzo y del final, así que nunca entrega palabras vacías. Eso importa, porque pedir `palabra[0]` a un texto vacío daría un `IndexError`. `upper()` también funciona con letras como la ñ.
+
+<!-- pasos -->
+1. Separa el nombre en palabras.
+2. De cada una toma la primera letra y pásala a mayúscula.
+3. Agrégala al resultado, seguida de un punto.
+
+<!-- ojo -->
+Los espacios de más no son palabras.

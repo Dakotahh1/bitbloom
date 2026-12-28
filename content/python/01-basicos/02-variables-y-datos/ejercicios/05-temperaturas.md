@@ -54,3 +54,12 @@ print(f"{celsius:.1f} °C = {fahrenheit:.1f} °F = {kelvin:.2f} K")
 
 <!-- explicacion -->
 Como la temperatura puede tener decimales, se lee con `float`. La multiplicación y la división se hacen antes que la suma, así que la fórmula de Fahrenheit no necesita paréntesis. Cada valor lleva su propio formato dentro de la f-string, y el texto entre las llaves, como ` °C = `, se muestra tal cual.
+
+<!-- pasos -->
+1. Lee la temperatura como decimal.
+2. Para pasar a Fahrenheit, multiplica por 9, divide por 5 y suma 32.
+3. Para pasar a Kelvin, suma 273.15.
+4. Muestra los tres valores en una línea, cada uno con sus decimales.
+
+<!-- ojo -->
+Los Kelvin llevan dos decimales. Los otros dos valores, solo uno.

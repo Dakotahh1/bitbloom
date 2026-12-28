@@ -65,3 +65,23 @@ print(f"Suma: {suma}")
 
 <!-- explicacion -->
 `a` siempre es el término que toca mostrar y `b` el que viene después. Para avanzar, primero se calcula `siguiente = a + b`; si se hiciera `a = b` antes, el valor viejo de `a` se perdería y la suma saldría mal. El espacio que queda al final de la línea no importa, y el `print()` vacío termina la línea antes de mostrar la suma.
+
+<!-- pasos -->
+1. Guarda los dos primeros términos en dos variables.
+2. Repite una vez por término: muestra el actual y súmalo.
+3. Calcula el siguiente y corre los dos valores un lugar.
+4. Termina la línea y muestra la suma.
+
+<!-- ojo -->
+Fíjate cuál es el primer término. La suma va en otra línea.
+
+<!-- pregunta -->
+```quiz
+question: Si n es 4, ¿qué suma se muestra?
+options:
+  - "3"
+  - "4"
+  - "7"
+answer: 1
+explain: Los cuatro primeros son 0, 1, 1 y 2.
+```

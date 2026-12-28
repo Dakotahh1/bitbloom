@@ -406,7 +406,7 @@ for (const lang of WORLDS) {
 // Pip's help: every exercise has its plan and a case or a question, every topic its doubts, and
 // every lesson the idea Pip stops at. It only reads text, so one process does it all.
 /** Worlds whose help is written; the others are checked as they get theirs. */
-const HELPED = ['c'];
+const HELPED = ['c', 'python'];
 for (const lang of first ? WORLDS : []) {
   if (only && only !== lang && only !== 'ayudas' && !onlyTopic) continue;
   const { allExercises, bundles, doubts, index } = course(lang);
@@ -430,7 +430,7 @@ for (const lang of first ? WORLDS : []) {
     const moments = [...l.html.matchAll(/data-moment="([^"]*)"/g)].map((m) => JSON.parse(unescapeHtml(m[1])));
     if (!moments.length && !all) continue;
     checked++;
-    for (const p of momentProblems(moments)) fail(`${lang}/${l.id}`, p);
+    for (const p of momentProblems(moments, l.html)) fail(`${lang}/${l.id}`, p);
   }
 
   const lessonHtml = new Map(lessons.map((l) => [l.id, l.html]));
