@@ -156,8 +156,9 @@ Lamina "1" o-- "0..*" Figura : contiene
 - Las líneas: `<|--` herencia, `<|..` implementa, `--` asociación, `-->` navegable, `o--` agregación, `*--`
   composición y `..>` dependencia. En cada extremo va, entre comillas, la multiplicidad y el rol
   (`"0..* alumnos"`), y después de `:` el nombre. Una clase de asociación se une con `(A, B) .. C`.
-- El orden de las cajas se calcula solo, con cada clase sobre las que la extienden. Para elegirlo, agrega
-  una línea `fila: A B` por cada fila.
+- El orden de las cajas se calcula solo, con cada clase sobre las que la extienden. Una fila de clases
+  asociadas que no cabe en el panel del enunciado se dibuja como columna. Para elegir el orden, agrega una
+  línea `fila: A B` por cada fila.
 
 **Avisos**, con la sintaxis de GitHub: `NOTE`, `TIP`, `IMPORTANT`, `WARNING` o `CAUTION`.
 

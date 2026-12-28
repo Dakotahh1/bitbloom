@@ -104,6 +104,18 @@ describe('renderUml', () => {
     expect(x('P')).toBeCloseTo(x('Tienda'), 0);
   });
 
+  it('stacks associated classes that are too wide side by side', () => {
+    const wide = (name) => `class ${name}\n  + buscar(codigo: String, desde: String): Contenedor\n`;
+    const tops = (src) => [...renderUml(src).matchAll(/<rect[^>]*class="uml-box"[^>]*>/g)].map((m) => Number(/ y="([\d.]+)"/.exec(m[0])[1]));
+    const chain = `${wide('A')}${wide('B')}${wide('C')}A "1" -- "*" B\nB "1" -- "*" C`;
+    const [a, b, c] = tops(chain);
+    expect(a).toBeLessThan(b);
+    expect(b).toBeLessThan(c);
+    expect(new Set(tops('class A\nclass B\nclass C\nA -- B\nB -- C')).size).toBe(1);
+    // A line that jumps over a class keeps the row.
+    expect(new Set(tops(`${chain}\nA -- C`)).size).toBe(1);
+  });
+
   it('continues a long member on the next line', () => {
     const m = parseUml('class A\n  + reservar(sala: String,\n      hora: int)\n  + otro()');
     expect(m.elements[0].ops.map((o) => o.lines)).toEqual([['+ reservar(sala: String,', 'hora: int)'], ['+ otro()']]);
