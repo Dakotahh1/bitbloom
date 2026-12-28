@@ -59,7 +59,9 @@ const OPS = ARROWS.map((a) => a[0].replace(/[|*.]/g, '\\$&')).join('|');
 const RELATION = new RegExp(`^(\\S+)\\s+(?:"([^"]*)"\\s+)?(${OPS})\\s+(?:"([^"]*)"\\s+)?(\\S+)(?:\\s*:\\s*(.+))?$`);
 const DASHED = new Set(['implements', 'dependency', 'dashed']);
 const PARENT_KINDS = new Set(['extends', 'implements']);
+/** How much of the line each decoration covers, and how far from the box its labels start. */
 const DECO_LEN = { triangle: 13, diamond: 18, filled: 18, arrow: 0 };
+const LABEL_BACK = { ...DECO_LEN, arrow: 10 };
 
 /** "0..* alumnos" -> { mult: '0..*', role: 'alumnos' } */
 function endLabel(text = '') {
@@ -236,7 +238,17 @@ function stackWideRow(model, rows, byId) {
   return width > MAX_ROW && chain ? ids.map((id) => [id]) : rows;
 }
 
-const labelWidth = (end) => Math.max(textWidth(end.mult, SIZE.small), textWidth(end.role, SIZE.small));
+const smallWidth = (s) => (s ? textWidth(s, SIZE.small) : 0);
+/** Multiplicity and role in one piece, for lines that have another one close by. */
+const together = (end) => [end.mult, end.role].filter(Boolean).join(' ');
+
+/** Room that a horizontal line needs for its labels; `joined` when they all go on the same side. */
+function lineRoom(e, joined) {
+  const ends = (LABEL_BACK[e.decoA] ?? 0) + (LABEL_BACK[e.decoB] ?? 0) + 2 * 6;
+  const side = (...labels) => labels.filter(Boolean).reduce((t, s) => t + smallWidth(s) + 22, ends - 8);
+  if (joined) return side(together(e.a), e.name, together(e.b));
+  return Math.max(side(e.a.mult, e.name, e.b.mult), side(e.a.role, e.b.role));
+}
 const samePair = (e, a, b) => (e.a.id === a && e.b.id === b) || (e.a.id === b && e.b.id === a);
 
 /** Places the boxes: rows top to bottom, each one left to right. */
@@ -248,12 +260,13 @@ function layout(model) {
   // Room between two neighbors for the labels of the lines that join them.
   const gapAfter = (a, b) => {
     let gap = GAP_X;
-    if (model.edges.some((e) => e.a.id === a.id && e.b.id === a.id)) gap += LOOP + 20;
-    for (const e of model.edges) {
-      if (!samePair(e, a.id, b.id) || a.id === b.id) continue;
-      const [left, right] = e.a.id === a.id ? [e.a, e.b] : [e.b, e.a];
-      gap = Math.max(gap, labelWidth(left) + labelWidth(right) + 2 * 22 + 24, textWidth(e.name, SIZE.small) + 30);
+    for (const e of model.edges.filter((x) => x.a.id === a.id && x.b.id === a.id)) {
+      gap = Math.max(gap, LOOP + smallWidth(e.name), smallWidth(together(e.a)), smallWidth(together(e.b))) + 30;
     }
+    const lines = a.id === b.id ? [] : model.edges.filter((e) => samePair(e, a.id, b.id));
+    // The line of an association class comes down between the roles.
+    const hung = model.links.some((l) => [l.a, l.b].includes(a.id) && [l.a, l.b].includes(b.id));
+    for (const e of lines) gap = Math.max(gap, lineRoom(e, lines.length > 1) + (hung ? 20 : 0));
     return gap;
   };
 
@@ -277,10 +290,17 @@ function layout(model) {
   const parentsOf = (el) => model.edges.filter((e) => PARENT_KINDS.has(e.kind) && e.b.id === el.id).map((e) => byId.get(e.a.id));
   const childrenOf = (el) => model.edges.filter((e) => PARENT_KINDS.has(e.kind) && e.a.id === el.id).map((e) => byId.get(e.b.id));
   const center = (el) => el.x + el.box.w / 2;
+  // `want` gives the center a box should have, or null if it has nothing to line up with: those stay
+  // next to their neighbors.
   const settle = (row, want) => {
-    for (const [i, el] of row.entries()) {
-      el.x = want(el) - el.box.w / 2;
-      if (i) el.x = Math.max(el.x, row[i - 1].x + row[i - 1].box.w + gapAfter(row[i - 1], el));
+    const wanted = row.map(want);
+    const first = wanted.findIndex((x) => x !== null);
+    if (first === -1) return;
+    row[first].x = wanted[first] - row[first].box.w / 2;
+    for (let i = first - 1; i >= 0; i--) row[i].x = row[i + 1].x - gapAfter(row[i], row[i + 1]) - row[i].box.w;
+    for (let i = first + 1; i < row.length; i++) {
+      const next = row[i - 1].x + row[i - 1].box.w + gapAfter(row[i - 1], row[i]);
+      row[i].x = wanted[i] === null ? next : Math.max(next, wanted[i] - row[i].box.w / 2);
     }
   };
   // Without parents or children in that row, a box lines up with the ones it is associated with.
@@ -289,20 +309,29 @@ function layout(model) {
       .filter((e) => e.a.id === el.id || e.b.id === el.id)
       .map((e) => byId.get(e.a.id === el.id ? e.b.id : e.a.id))
       .filter((o) => o.row === row);
+  // An association class goes under the middle of the line it hangs from.
+  const underLine = (el) => {
+    const link = model.links.find((l) => l.cls === el.id);
+    if (!link) return null;
+    const [l, r] = [byId.get(link.a), byId.get(link.b)].sort((p, q) => p.x - q.x);
+    return l.row === el.row - 1 && r.row === l.row ? (l.x + l.box.w + r.x) / 2 : null;
+  };
   const inRow = (list, row, el) => {
     const near = list.filter((o) => o.row === row);
     return near.length ? near : linkedTo(el, row);
   };
   for (let r = 1; r < rows.length; r++) {
     settle(rows[r], (el) => {
+      const hung = underLine(el);
+      if (hung !== null) return hung;
       const above = inRow(parentsOf(el), r - 1, el);
-      return above.length ? above.reduce((t, p) => t + center(p), 0) / above.length : center(el);
+      return above.length ? above.reduce((t, p) => t + center(p), 0) / above.length : null;
     });
   }
   for (let r = rows.length - 2; r >= 0; r--) {
     settle(rows[r], (el) => {
       const below = inRow(childrenOf(el), r + 1, el).map(center);
-      return below.length ? (Math.min(...below) + Math.max(...below)) / 2 : center(el);
+      return below.length ? (Math.min(...below) + Math.max(...below)) / 2 : null;
     });
   }
   model.rows = rows;
@@ -351,12 +380,13 @@ function route(model, a, b, shift) {
       [x, down.y],
     ];
   } else {
-    const mid = (model.rowBottom[up.row] + model.rowTop[up.row + 1]) / 2 + shift;
+    // Of two lines side by side, the one that starts closer to the other box turns first.
+    const mid = (model.rowBottom[up.row] + model.rowTop[up.row + 1]) / 2 - shift * Math.sign(cx(down) - cx(up));
     pts = [
-      [cx(up), up.y + up.box.h],
-      [cx(up), mid],
-      [cx(down), mid],
-      [cx(down), down.y],
+      [cx(up) + shift, up.y + up.box.h],
+      [cx(up) + shift, mid],
+      [cx(down) + shift, mid],
+      [cx(down) + shift, down.y],
     ];
   }
   return up === a ? pts : pts.reverse();
@@ -408,11 +438,17 @@ function decoration(c, kind, p, d) {
   else c.add(`<polygon class="${kind === 'filled' ? 'uml-filled' : 'uml-hollow'}" points="${list(pts)}"/>`);
 }
 
-/** Multiplicity on one side of the line and role on the other, next to the box. */
-function endLabels(c, end, p, d, deco) {
-  const back = DECO_LEN[deco ?? 'arrow'] + 6;
+/**
+ * Multiplicity on one side of the line and role on the other, next to the box. With `side`, both go
+ * above or to the left (-1), or below or to the right (1): the other side belongs to another line.
+ */
+function endLabels(c, end, p, d, deco, side = 0) {
+  const back = (LABEL_BACK[deco] ?? 0) + 6;
   const [x, y] = [p[0] - d[0] * back, p[1] - d[1] * back];
-  if (d[1] === 0) {
+  if (side) {
+    if (d[1] === 0) c.text(x, side < 0 ? y - 6 : y + 15, together(end), 'uml-label', d[0] > 0 ? 'end' : 'start');
+    else c.text(x + 7 * side, d[1] > 0 ? y + 4 : y + 8, together(end), 'uml-label', side < 0 ? 'end' : 'start');
+  } else if (d[1] === 0) {
     const anchor = d[0] > 0 ? 'end' : 'start';
     c.text(x, y - 6, end.mult, 'uml-label', anchor);
     c.text(x, y + 15, end.role, 'uml-label', anchor);
@@ -445,6 +481,14 @@ function midpoint(points) {
   let best = [points[0], points[1]];
   for (let i = 1; i < points.length - 1; i++) if (len([points[i], points[i + 1]]) > len(best)) best = [points[i], points[i + 1]];
   return { x: (best[0][0] + best[1][0]) / 2, y: (best[0][1] + best[1][1]) / 2, horizontal: best[0][1] === best[1][1] };
+}
+
+/** Where to center the name of a horizontal line: between the labels of its ends. */
+function nameX(e, full, m, side) {
+  if (full.length !== 2) return m.x;
+  const taken = (end, deco) => (LABEL_BACK[deco] ?? 0) + 6 + smallWidth(side ? together(end) : end.mult);
+  const away = (taken(e.a, e.decoA) - taken(e.b, e.decoB)) / 2;
+  return m.x + (full[0][0] < full[1][0] ? away : -away);
 }
 
 function drawEdges(c, model) {
@@ -511,7 +555,10 @@ function drawEdges(c, model) {
     const key = pairKey(e);
     const k = pairSeen.get(key) ?? 0;
     pairSeen.set(key, k + 1);
-    const shift = (k - (pairCount.get(key) - 1) / 2) * 22;
+    const lines = pairCount.get(key);
+    const shift = (k - (lines - 1) / 2) * (lines > 2 ? 40 : 22);
+    const loop = e.a.id === e.b.id;
+    const side = lines === 2 && !loop ? (k ? 1 : -1) : 0;
     const full = route(model, byId.get(e.a.id), byId.get(e.b.id), shift);
     routes.set(e, full);
     const dA = unit(full[1], full[0]);
@@ -520,11 +567,12 @@ function drawEdges(c, model) {
     c.path(`uml-edge${DASHED.has(e.kind) ? ' uml-dashed' : ''}`, pts);
     decoration(c, e.decoA, full[0], dA);
     decoration(c, e.decoB, full[full.length - 1], dB);
-    endLabels(c, e.a, full[0], dA, e.decoA);
-    endLabels(c, e.b, full[full.length - 1], dB, e.decoB);
+    endLabels(c, e.a, full[0], dA, e.decoA, loop ? -1 : side);
+    endLabels(c, e.b, full[full.length - 1], dB, e.decoB, loop ? 1 : side);
     if (e.name) {
       const m = midpoint(full);
-      if (m.horizontal) c.text(m.x, m.y - 7, e.name, 'uml-label uml-assoc', 'middle');
+      if (m.horizontal && !loop) c.text(nameX(e, full, m, side), side > 0 ? m.y + 15 : m.y - 6, e.name, 'uml-label uml-assoc', 'middle');
+      else if (side < 0) c.text(m.x - 8, m.y + 4, e.name, 'uml-label uml-assoc', 'end');
       else c.text(m.x + 8, m.y + 4, e.name, 'uml-label uml-assoc');
     }
   }

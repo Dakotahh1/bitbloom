@@ -116,6 +116,40 @@ describe('renderUml', () => {
     expect(new Set(tops(`${chain}\nA -- C`)).size).toBe(1);
   });
 
+  it('keeps the labels of nearby lines from overlapping', () => {
+    const labels = (src) =>
+      [...renderUml(src).matchAll(/<text x="([-\d.]+)" y="([-\d.]+)" class="uml-label[^"]*"(?: text-anchor="(\w+)")?>([^<]+)</g)].map((m) => {
+        const w = m[4].length * 7.6;
+        const x = Number(m[1]) - (m[3] === 'end' ? w : m[3] === 'middle' ? w / 2 : 0);
+        return { text: m[4], x0: x, x1: x + w, y0: Number(m[2]) - 9, y1: Number(m[2]) + 2 };
+      });
+    const overlaps = (list) =>
+      list.flatMap((a, i) => list.slice(i + 1).filter((b) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1).map((b) => [a.text, b.text]));
+    const boxes = 'class Viaje\n  - fecha: String\nclass Puerto\n  - nombre: String\n';
+    const two = 'Viaje "0..* salidas" -- "1 origen" Puerto\nViaje "0..* llegadas" -- "1 destino" Puerto';
+    for (const [src, count] of [
+      [`${boxes}Viaje "0..* visitas" -- "1..* escalas" Puerto : Recorrido`, 5],
+      [boxes + two, 4],
+      [`${boxes + two}\nfila: Viaje\nfila: Puerto`, 4],
+      ['class Barco\n  - nombre: String\nBarco "0..1 remolcador" -- "0..* remolcados" Barco : Remolque', 3],
+    ]) {
+      expect(labels(src)).toHaveLength(count);
+      expect(overlaps(labels(src))).toEqual([]);
+    }
+  });
+
+  it('puts an association class under the middle of its line', () => {
+    const html = renderUml('class Actor\nclass Obra\n  - titulo: String\nclass Papel\n  - personaje: String\nActor -- Obra\n(Actor, Obra) .. Papel');
+    const [, x1, , x2] = html.match(/class="uml-edge uml-dashed" d="M([-\d.]+) ([-\d.]+) L([-\d.]+)/).map(Number);
+    expect(x1).toBeCloseTo(x2, 0);
+  });
+
+  it('keeps a class with nothing above or below next to its neighbor', () => {
+    const html = renderUml('interface I\nclass Ancha\n  + buscar(codigo: String, desde: String): Lugar\nclass Vecina\nI <|.. Ancha\nAncha --> Vecina\nfila: I\nfila: Ancha Vecina');
+    const [, ancha, vecina] = [...html.matchAll(/class="uml-box" x="([-\d.]+)" y="[-\d.]+" width="([\d.]+)"/g)].map((m) => [Number(m[1]), Number(m[2])]);
+    expect(vecina[0] - (ancha[0] + ancha[1])).toBeCloseTo(70, 0);
+  });
+
   it('continues a long member on the next line', () => {
     const m = parseUml('class A\n  + reservar(sala: String,\n      hora: int)\n  + otro()');
     expect(m.elements[0].ops.map((o) => o.lines)).toEqual([['+ reservar(sala: String,', 'hora: int)'], ['+ otro()']]);
