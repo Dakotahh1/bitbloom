@@ -6,6 +6,11 @@ Todos los cambios relevantes del proyecto se registran aquí. El formato sigue
 
 ## [Sin publicar]
 
+### Corregido
+
+- La página ya no queda en blanco cuando no logra cargar la app, por una versión recién publicada o por la
+  conexión. Se recarga sola una vez y, si no basta, lo dice y ofrece volver a intentarlo.
+
 ## [1.6.2] - 2026-12-28
 
 ### Corregido
