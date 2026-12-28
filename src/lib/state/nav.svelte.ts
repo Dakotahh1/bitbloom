@@ -5,6 +5,7 @@ import { flushSync } from 'svelte';
 import type { LangId } from '$lib/content/types';
 import { isLang, languageOrder, perWorld } from '$lib/languages/registry';
 import { lsGet, lsSet, plain } from './persist';
+import { currentExercise, currentLesson } from './renames';
 
 export type SectionId = 'inicio' | 'aprender' | 'practicar' | 'desafios' | 'juegos' | 'progreso';
 export type GlobalView = 'ajustes' | 'acerca';
@@ -43,12 +44,21 @@ const defaultWorld = (): WorldNav => ({
   progress: { tab: 'resumen' },
 });
 
-function restoreWorld(saved: Partial<WorldNav> | undefined): WorldNav {
+function restoreWorld(lang: LangId, saved: Partial<WorldNav> | undefined): WorldNav {
   const base = defaultWorld();
   const w = { ...base, ...saved };
   // Saved before games had lobbies and levels: fill in what is missing.
   w.games = { ...base.games, ...saved?.games };
   w.games.open ??= w.games.active;
+  // What was open stays open, even if an update gave it another name.
+  const { open, active } = w.practice;
+  w.practice = {
+    ...w.practice,
+    open: [...new Set(open.map((id) => currentExercise(lang, id)))],
+    active: active && currentExercise(lang, active),
+  };
+  const lessonId = w.learn.lessonId && currentLesson(lang, w.learn.lessonId);
+  if (lessonId && lessonId !== w.learn.lessonId) w.learn = { topicId: lessonId.split('/')[0], lessonId };
   return w;
 }
 
@@ -59,7 +69,7 @@ function restore(): NavState {
   return {
     lang: isLang(saved.lang) ? saved.lang : languageOrder[0],
     global: null,
-    worlds: perWorld((l) => restoreWorld(saved.worlds?.[l])),
+    worlds: perWorld((l) => restoreWorld(l, saved.worlds?.[l])),
   };
 }
 
@@ -200,8 +210,10 @@ function fromHash(hash: string) {
     w.section = section;
     const rest = parts.slice(2).join('/');
     if (section === 'practicar' && rest) {
-      if (!w.practice.open.includes(rest)) w.practice.open.push(rest);
-      w.practice.active = rest;
+      // Links from before an exercise changed its name still open it.
+      const id = currentExercise(lang, rest);
+      if (!w.practice.open.includes(id)) w.practice.open.push(id);
+      w.practice.active = id;
     } else if (section === 'practicar') {
       w.practice.active = null;
     }
