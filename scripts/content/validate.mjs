@@ -405,12 +405,9 @@ for (const lang of WORLDS) {
 
 // Pip's help: every exercise has its plan and a case or a question, every topic its doubts, and
 // every lesson the idea Pip stops at. It only reads text, so one process does it all.
-/** Worlds whose help is written; the others are checked as they get theirs. */
-const HELPED = ['c', 'python', 'java', 'datos', 'estructuras', 'algoritmos'];
 for (const lang of first ? WORLDS : []) {
   if (only && only !== lang && only !== 'ayudas' && !onlyTopic) continue;
   const { allExercises, bundles, doubts, index } = course(lang);
-  const all = HELPED.includes(lang);
   const here = (topicId) => !onlyTopic || topicId === onlyTopic;
 
   for (const ex of allExercises) {
@@ -418,7 +415,7 @@ for (const lang of first ? WORLDS : []) {
     const where = `${lang}/${ex.id}`;
     if (ex.topicId.startsWith('desafio-')) {
       if (ex.help) fail(where, 'un desafío no lleva ayudas');
-    } else if (ex.help || all) {
+    } else {
       checked++;
       for (const p of exerciseProblems(ex)) fail(where, p);
     }
@@ -428,7 +425,6 @@ for (const lang of first ? WORLDS : []) {
   for (const l of lessons) {
     if (!here(l.topicId)) continue;
     const moments = [...l.html.matchAll(/data-moment="([^"]*)"/g)].map((m) => JSON.parse(unescapeHtml(m[1])));
-    if (!moments.length && !all) continue;
     checked++;
     for (const p of momentProblems(moments, l.html)) fail(`${lang}/${l.id}`, p);
   }
@@ -436,7 +432,7 @@ for (const lang of first ? WORLDS : []) {
   const lessonHtml = new Map(lessons.map((l) => [l.id, l.html]));
   checked += doubts.length;
   for (const p of doubtProblems(doubts, { lessonHtml })) fail(`${lang}/dudas`, p);
-  for (const t of all ? index.modules.flatMap((m) => m.topics) : []) {
+  for (const t of index.modules.flatMap((m) => m.topics)) {
     const n = doubts.filter((d) => d.topicId === t.id).length;
     if (n < 6) fail(`${lang}/${t.id}`, `tiene ${n} dudas; se esperan al menos 6`);
   }
