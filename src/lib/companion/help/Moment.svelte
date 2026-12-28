@@ -1,7 +1,6 @@
 <script module lang="ts">
   // The ideas Pip already said since the app opened: going back to a lesson does not repeat them.
   const said = new Set<string>();
-  let count = 0;
 </script>
 
 <script lang="ts">
@@ -10,7 +9,6 @@
   // on. The words are part of the text the whole time, with Pip or without it.
   import { untrack } from 'svelte';
   import Button from '$lib/components/Button.svelte';
-  import Icon from '$lib/components/Icon.svelte';
   import type { MomentData } from '$lib/content/types';
   import { reducedMotion, settings } from '$lib/state/settings.svelte';
   import { companion, companionStage } from '../brain.svelte';
@@ -27,7 +25,7 @@
   }
   let { data, walk = false }: Props = $props();
 
-  const id = `moment-${++count}`;
+  const id = $props.id();
   let root: HTMLElement;
   let seat = $state<HTMLElement>();
   let reached = $state(false);
