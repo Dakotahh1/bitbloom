@@ -136,7 +136,7 @@ Ana Luis
 | `pop()` | `poll()` | saca y entrega el siguiente |
 | `peek()` | `peek()` | entrega el siguiente sin sacarlo |
 
-Con la cola vacía, `poll()` y `peek()` entregan `null`; con la pila vacía, `pop()` detiene el programa. Pregunta antes con `isEmpty()`. También vas a ver `Stack`, una clase antigua para pilas, y `Queue<String> cola = new LinkedList<>();` para colas: funcionan, pero `ArrayDeque` es la opción recomendada hoy.
+Con la cola vacía, `poll()` y `peek()` entregan `null`; con la pila vacía, `pop()` detiene el programa. Pregunta antes con `isEmpty()`. Las `Stack` que viste con las listas también sirven, y para colas vas a encontrar `Queue<String> cola = new LinkedList<>();`, pero `ArrayDeque` es la opción recomendada hoy.
 
 ```quiz
 question: Con una pila vacía haces push(1), push(2), pop(), push(3). ¿Qué entrega peek()?
