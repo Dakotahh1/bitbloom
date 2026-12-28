@@ -230,4 +230,27 @@
       display: none;
     }
   }
+
+  /* The narrowest phones: the name of the section still fits whole. */
+  @media (max-width: 380px) {
+    .topbar {
+      gap: var(--sp-2);
+      padding: 0 var(--sp-3);
+    }
+    .where {
+      gap: 8px;
+    }
+    .stat {
+      gap: 5px;
+      padding-right: 9px;
+    }
+    .level {
+      padding: 0 5px;
+    }
+  }
+  @media (max-width: 340px) {
+    .sec-icon {
+      display: none;
+    }
+  }
 </style>
