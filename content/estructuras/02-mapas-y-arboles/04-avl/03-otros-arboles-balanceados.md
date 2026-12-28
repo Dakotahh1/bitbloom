@@ -25,6 +25,10 @@ Las reglas 2 y 3 juntas impiden que un camino sea más del doble de largo que ot
 
 Por eso muchas bibliotecas estándar implementan sus mapas ordenados con árboles rojo-negro. Por ejemplo, `TreeMap` de Java. Un AVL busca un poco más rápido, porque es más bajo, y un rojo-negro inserta y elimina un poco más rápido.
 
+```pip
+idea: No hay un árbol mejor que todos. Mientras más estricto es el balance, más rápido se busca y más trabajo cuesta modificar.
+```
+
 ```quiz
 question: ¿Qué asegura que un árbol rojo-negro tenga altura O(log n)?
 options:
@@ -66,6 +70,10 @@ Un árbol B tiene nodos con **muchas claves** ordenadas, a veces cientos, y un h
 Están pensados para datos guardados en disco, donde leer un bloque cuesta muchísimo más que comparar claves en memoria. Como cada nodo ocupa un bloque y tiene muchos hijos, el árbol es muy bajo: con mil millones de claves y 500 claves por nodo, basta con unos 4 niveles, o sea, unas 4 lecturas de disco por búsqueda.
 
 En un **árbol B+**, los datos están solo en las hojas, los nodos internos solo guían la búsqueda, y las hojas están enlazadas en una lista. Así, recorrer un rango es llegar a la primera hoja y avanzar por la lista. Los índices de casi todas las bases de datos y muchos sistemas de archivos son árboles B+.
+
+```pip
+idea: Antes de elegir una estructura, pregúntate qué es lo caro. En memoria son los pasos, y en disco, las lecturas.
+```
 
 ```quiz
 question: ¿Por qué las bases de datos usan árboles B+ en vez de árboles binarios?

@@ -217,3 +217,13 @@ int main(void) {
 Es un recorrido en orden con dos condiciones que podan el árbol. Si la clave del nodo es menor o igual que `a`, todo su subárbol izquierdo es todavía más chico y no puede aportar nada; lo mismo con el subárbol derecho cuando la clave es mayor o igual que `b`.
 
 Con esa poda, el costo es O(h + k), donde k es la cantidad de claves del rango: se baja por el borde del rango y se visitan solo los nodos que están dentro o pegados a él. Sin la poda, cada consulta recorrería los n nodos.
+
+<!-- pasos -->
+1. Si no hay nodo, vuelve. Si hay, cuenta uno visitado.
+2. Baja a la izquierda solo si la clave es mayor que el comienzo del rango.
+3. Si la clave está en el rango, muéstrala y cuenta una encontrada.
+4. Baja a la derecha solo si la clave es menor que el final.
+5. Al terminar, si no hubo ninguna, dilo. Muestra también cuántos visitaste.
+
+<!-- ojo -->
+Un nodo cuenta como visitado aunque su clave no esté en el rango.

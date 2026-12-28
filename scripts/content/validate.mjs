@@ -406,7 +406,7 @@ for (const lang of WORLDS) {
 // Pip's help: every exercise has its plan and a case or a question, every topic its doubts, and
 // every lesson the idea Pip stops at. It only reads text, so one process does it all.
 /** Worlds whose help is written; the others are checked as they get theirs. */
-const HELPED = ['c', 'python', 'java', 'datos'];
+const HELPED = ['c', 'python', 'java', 'datos', 'estructuras'];
 for (const lang of first ? WORLDS : []) {
   if (only && only !== lang && only !== 'ayudas' && !onlyTopic) continue;
   const { allExercises, bundles, doubts, index } = course(lang);

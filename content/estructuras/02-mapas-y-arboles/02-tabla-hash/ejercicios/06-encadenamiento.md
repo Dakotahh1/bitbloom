@@ -313,3 +313,24 @@ int main(void) {
 Cada casilla es la cabeza de una lista simple, y todo lo del tema de listas enlazadas sirve aquí: agregar al inicio cuesta O(1), y quitar necesita el nodo anterior para saltarse el que sale.
 
 A diferencia del sondeo lineal, quitar no deja marcas: el nodo sale de su lista y la memoria se libera de inmediato. El costo de cada operación depende del largo de una sola lista, que en promedio es el factor de carga.
+
+<!-- pasos -->
+1. Cada comando trabaja con una sola lista: la de la casilla que da el hash.
+2. Para poner, busca la clave en esa lista. Si está, cambia su valor. Si no, crea un nodo y ponlo al inicio.
+3. Para quitar, recorre la lista recordando el nodo anterior.
+4. El anterior pasa a apuntar al que seguía. Si no hay anterior, cambia el comienzo de la lista.
+5. Al liberar un nodo, libera también su clave.
+
+<!-- ojo -->
+Cambiar el valor de una clave no la mueve de lugar en su lista.
+
+<!-- pregunta -->
+```quiz
+question: En la casilla 3 entran ana, beto y cata, en ese orden. ¿Cómo queda su lista?
+options:
+  - ana, beto, cata
+  - cata, beto, ana
+  - Solo cata
+answer: 1
+explain: Cada una nueva queda delante de las que ya estaban.
+```

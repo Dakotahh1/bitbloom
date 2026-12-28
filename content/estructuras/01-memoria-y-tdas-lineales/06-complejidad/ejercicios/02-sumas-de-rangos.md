@@ -167,3 +167,22 @@ int main(void) {
 Sumar cada tramo con un ciclo cuesta O(n) por consulta, O(n·q) en total: con 200 000 de cada uno son miles de millones de pasos. Los acumulados cuestan O(n) una sola vez y dejan cada consulta en una resta, así que el total es O(n + q).
 
 `acum` es de `long long` porque la suma de 200 000 datos de hasta 999 no cabe en un `int` de 32 bits sin riesgo, y el total de todas las consultas tampoco.
+
+<!-- pasos -->
+1. Antes de las consultas, arma un arreglo con lo que suman los primeros datos: ninguno, uno, dos, y así.
+2. Cada casilla es la anterior más el dato que sigue.
+3. La suma de un tramo es lo acumulado hasta su final, menos lo acumulado antes de su comienzo.
+
+<!-- ojo -->
+El arreglo de acumulados tiene una casilla más que el de los datos.
+
+<!-- pregunta -->
+```quiz
+question: Los datos son 4, 1, 5 y 2. ¿Cuánto suma el tramo [1, 2]?
+options:
+  - "5"
+  - "6"
+  - "7"
+answer: 1
+explain: "Las posiciones parten en 0 y las dos puntas cuentan: son el 1 y el 5."
+```

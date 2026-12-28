@@ -1,0 +1,156 @@
+- question: ¿Qué es una cola con prioridad?
+  also:
+    - para qué sirve una cola con prioridad
+    - diferencia entre una cola y una cola con prioridad
+    - sale primero el de mayor prioridad
+  lesson: colas-con-prioridad
+  answer: |
+    Es una colección donde cada dato entra con un número, su **prioridad**, y sale primero el de la más alta, sin importar cuándo llegó.
+
+    Sirve cuando lo urgente va antes: los pacientes más graves, las tareas de un sistema o el nodo más cercano de un grafo.
+- question: ¿Cómo creo una cola con prioridad?
+  also:
+    - '#include "heap.h"'
+    - heap_push y heap_pop
+    - heap_create
+  lesson: colas-con-prioridad#el-tda-cola-con-prioridad
+  answer: |
+    ```c
+    #include "heap.h"
+
+    Heap *H = heap_create();
+    heap_push(H, dato, 5);           /* el dato y su prioridad */
+    char *primero = heap_pop(H);     /* el de mayor prioridad */
+    heap_destroy(H);
+    ```
+
+    `heap_top` lo mira sin sacarlo. Guarda punteros y no libera tus datos, como las demás estructuras.
+- question: ¿Qué pasa si dos datos tienen la misma prioridad?
+  also:
+    - empate de prioridades
+    - cuál sale primero si empatan
+  lesson: colas-con-prioridad#el-tda-cola-con-prioridad
+  answer: |
+    Con `heap.h` sale primero el que entró antes. No tienes que hacer nada para conseguirlo.
+- question: ¿Cómo hago que salga primero el menor?
+  also:
+    - sacar el menor en vez del mayor
+    - prioridad con signo menos
+    - heap_push(H, dato, -x)
+    - sacar el más chico de una cola con prioridad
+  lesson: colas-con-prioridad#que-salga-primero-el-menor
+  answer: |
+    Dale la prioridad con el signo cambiado. `heap.h` saca siempre la mayor, y entre -5 y -45 la mayor es -5:
+
+    ```c
+    heap_push(H, &tareas[i], -tareas[i].minutos);
+    ```
+
+    El dato no cambia, solo su prioridad.
+- question: ¿Por qué no usar una lista ordenada?
+  also:
+    - diferencia entre un montículo y una lista ordenada
+    - cuánto cuesta insertar en una cola con prioridad
+  lesson: colas-con-prioridad#por-que-no-una-lista-ordenada
+  answer: |
+    Porque insertar en ella cuesta O(n): hay que encontrar el lugar. Con una desordenada pasa lo contrario, y lo caro es sacar.
+
+    El montículo hace las dos cosas en O(log n), y mirar el mayor cuesta O(1).
+- question: ¿Qué es un montículo?
+  also:
+    - qué es un heap
+    - montículo de máximos
+    - las dos reglas de un montículo
+  lesson: el-monticulo-por-dentro
+  answer: |
+    Es un árbol binario donde cada nodo es **mayor o igual que sus hijos**, así que el mayor de todos está en la raíz. Además es **completo**: sus niveles se llenan de izquierda a derecha, sin huecos.
+
+    Sirve para encontrar rápido el mayor, y nada más. Así funciona `heap.h` por dentro.
+- question: ¿Qué diferencia hay entre un montículo y un árbol de búsqueda?
+  also:
+    - por qué un montículo no está ordenado
+    - buscar un dato en un montículo
+  lesson: el-monticulo-por-dentro
+  answer: |
+    En un árbol de búsqueda, los menores van a la izquierda y los mayores a la derecha. En un montículo, el padre no es menor que sus hijos, y entre hermanos no hay orden.
+
+    Por eso el montículo solo entrega rápido el mayor. Para buscar otro dato habría que revisarlos todos.
+- question: ¿Cómo se guarda un montículo en un arreglo?
+  also:
+    - posición de los hijos y del padre
+    - "2 * i + 1 y 2 * i + 2"
+    - cómo sé quién es el padre de un nodo
+  lesson: el-monticulo-por-dentro#un-arbol-dentro-de-un-arreglo
+  answer: |
+    Nivel por nivel, de izquierda a derecha. No hacen falta punteros, porque las posiciones lo dicen todo. Para el nodo `i`:
+
+    - Sus hijos están en `2 * i + 1` y `2 * i + 2`.
+    - Su padre está en `(i - 1) / 2`, con división entera.
+
+    Antes de leer un hijo, revisa que su posición sea menor que `n`.
+- question: ¿Cómo inserto en un montículo?
+  also:
+    - subir un dato en el montículo
+    - intercambiar con el padre
+  lesson: el-monticulo-por-dentro#insertar-subir
+  answer: |
+    Pon el dato al final del arreglo y súbelo: mientras sea mayor que su padre, cámbialo con él. Se detiene en la raíz, o al encontrar un padre mayor o igual.
+
+    Recorre a lo más un camino del árbol, así que cuesta O(log n).
+- question: ¿Cómo saco el máximo de un montículo?
+  also:
+    - bajar un dato en el montículo
+    - por qué se cambia con el mayor de los hijos
+    - el último dato pasa a la raíz
+  lesson: el-monticulo-por-dentro#sacar-el-maximo-bajar
+  answer: |
+    El máximo es la raíz. En su lugar se pone el último dato del arreglo, y se baja: mientras algún hijo sea mayor, se cambia con el **mayor** de los dos.
+
+    Si lo cambiaras con el menor, ese hijo quedaría como padre de uno más grande, y se rompería la regla.
+- question: ¿Qué es un montículo de mínimos?
+  also:
+    - un montículo con el menor arriba
+    - diferencia entre montículo de máximos y de mínimos
+  lesson: el-monticulo-por-dentro#un-monticulo-de-minimos
+  answer: |
+    Es uno donde cada nodo es menor o igual que sus hijos, y en la raíz queda el **mínimo**. Se consigue invirtiendo las comparaciones.
+
+    Con `heap.h`, que es de máximos, basta cambiar el signo de la prioridad.
+- question: ¿Cómo convierto un arreglo en un montículo?
+  also:
+    - armar un montículo desde abajo
+    - por qué se parte en n / 2 - 1
+    - bajar cada nodo que tiene hijos
+  lesson: heapsort-y-los-k-mayores#armar-un-monticulo-desde-abajo
+  answer: |
+    Baja cada nodo que tiene hijos, desde el último, que está en `n / 2 - 1`, hasta la raíz. Los que vienen después son hojas, y un dato solo ya es un montículo.
+
+    Así cuesta O(n). Insertando los datos de a uno costaría O(n log n).
+- question: ¿Cómo funciona heapsort?
+  also:
+    - ordenar con un heap
+    - ordenar con un montículo
+    - heapsort paso a paso
+  lesson: heapsort-y-los-k-mayores#heapsort
+  answer: |
+    Primero convierte el arreglo en un montículo. El mayor queda en la raíz: se cambia con el último dato, y ese ya está en su lugar. Después se baja la nueva raíz en lo que queda, y se repite.
+
+    Los mayores se van juntando al final, así que el arreglo termina de menor a mayor.
+- question: ¿Qué significa que un ordenamiento sea estable?
+  also:
+    - por qué heapsort no es estable
+    - ventajas de heapsort
+  lesson: heapsort-y-los-k-mayores#heapsort
+  answer: |
+    Que dos datos iguales quedan en el mismo orden que tenían al principio. Heapsort no lo asegura, porque sus cambios mueven los datos lejos.
+
+    A su favor, cuesta O(n log n) siempre, también en el peor caso, y no necesita otro arreglo.
+- question: ¿Cómo encuentro los k mayores?
+  also:
+    - los mejores de muchos datos sin ordenar todo
+    - por qué se usa un montículo de mínimos para los mayores
+  lesson: heapsort-y-los-k-mayores#los-k-mayores
+  answer: |
+    Con un montículo de **mínimos** que guarde a lo más `k` datos. Cada dato nuevo entra, y si quedan más de `k`, sale el menor.
+
+    Arriba está siempre el peor de los que guardas, que es justo el que hay que sacar cuando llega uno mejor. Cuesta O(n log k), menos que ordenar todo.

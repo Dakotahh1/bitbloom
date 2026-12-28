@@ -36,6 +36,17 @@ push(1)  push(2)  push(3)          pop() devuelve 3
 
 Fíjate en lo que **no** tiene: no hay forma de mirar el dato del fondo ni de recorrer la pila. Esa restricción es la gracia del TDA: si algo es una pila, sabes que solo se toca por arriba.
 
+```pip
+idea: "Una pila responde siempre la misma pregunta: ¿qué fue lo último que quedó pendiente?"
+question: Entran 1, 2 y 3 a una pila vacía. ¿Cuántos hay que sacar para ver el 1?
+options:
+  - Ninguno
+  - "2"
+  - "3"
+answer: 1
+explain: El 3 y el 2 están encima.
+```
+
 ## Dar vuelta una palabra
 
 Los datos salen al revés de como entraron, así que una pila invierte cualquier secuencia. Aquí cada dato es la dirección de una letra dentro del arreglo `palabra`, que sigue existiendo mientras se usa la pila:
@@ -65,6 +76,10 @@ sosrucer
 ```
 
 No hizo falta `malloc`: las letras ya tienen su memoria en el arreglo. Lo importante es que lo apuntado viva al menos tanto como la pila lo use.
+
+```pip
+idea: Antes de pedir memoria, mira si el dato ya vive en otra parte. La pila solo necesita una dirección que siga siendo válida.
+```
 
 ## Guardar el estado anterior
 

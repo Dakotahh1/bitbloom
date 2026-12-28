@@ -188,3 +188,13 @@ En cada vuelta se guardan `sigA` y `sigB` antes de tocar ningún puntero: en cua
 Hay dos finales posibles. Si `a` se acaba primero, `b` ya quedó enganchado con todo lo que le sigue y basta con salir. Si `b` se acaba primero, el ciclo termina con `a->sig` apuntando al último nodo de `b`, cuyo `sig` se cambió a `sigA`, así que el resto de `a` sigue enganchado.
 
 No se pide memoria nueva: la cadena unida está hecha con los mismos nodos, y por eso el programa libera una sola vez cada uno.
+
+<!-- pasos -->
+1. Si la primera cadena está vacía, la respuesta es la segunda.
+2. Guarda la cabeza de la primera: es la que vas a devolver.
+3. En cada vuelta, anota quién sigue en cada cadena antes de mover nada.
+4. Enlaza el nodo de la primera con el de la segunda, y ese, con el que seguía en la primera.
+5. Avanza en las dos. Cuando una se acaba, el resto de la otra queda al final.
+
+<!-- ojo -->
+Si cambias un enlace sin haber anotado quién seguía, pierdes el resto de la cadena.

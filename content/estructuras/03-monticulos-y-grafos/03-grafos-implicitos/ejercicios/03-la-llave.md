@@ -256,3 +256,24 @@ int main(void) {
 Si el estado fuera solo la casilla, un BFS que pasa por la llave no podría volver por casillas que ya visitó sin ella, y perdería caminos. Con el par (casilla, llave), cada casilla aparece dos veces en el grafo implícito: una en el mundo sin llave y otra en el mundo con llave, y recoger la llave es una arista que pasa de un mundo al otro.
 
 Este es el truco central de los grafos implícitos: el estado debe guardar todo lo que influye en lo que puedes hacer después. Hay 2 · F · C estados, y BFS cuesta O(F · C).
+
+<!-- pasos -->
+1. Un estado es la casilla donde estás y si ya tienes la llave. Hay dos por cada casilla.
+2. Haz un recorrido en anchura sobre esos estados. Partes sin la llave.
+3. Al moverte, descarta las paredes, y también las puertas si no la tienes.
+4. Si la casilla nueva trae una llave, el estado siguiente es con ella.
+5. La primera vez que la salida sale de la cola, su distancia es la respuesta.
+
+<!-- ojo -->
+Puedes volver a pasar por donde ya estuviste, y a veces hace falta.
+
+<!-- pregunta -->
+```quiz
+question: "El mapa tiene una sola fila: K.SPE. ¿Cuántos pasos hay hasta la salida?"
+options:
+  - "2"
+  - "4"
+  - "6"
+answer: 2
+explain: Son 2 pasos hacia la llave y 4 desde ella hasta la salida, cruzando la puerta.
+```

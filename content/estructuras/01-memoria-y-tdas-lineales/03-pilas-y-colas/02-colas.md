@@ -62,6 +62,17 @@ Quedan 2. Sigue Cata
 
 `queue_front` devuelve un `void *`, y `printf` no sabe qué tipo tiene: por eso se convierte a `char *` dentro de la llamada.
 
+```pip
+idea: "Una cola es justa: a nadie lo atienden antes que a otro que llegó primero."
+question: Hay 4 personas en la fila y llega Dani. ¿Cuántas se atienden antes que Dani?
+options:
+  - "1"
+  - "3"
+  - "4"
+answer: 2
+explain: Todas las que ya estaban.
+```
+
 ## Recorrer sin recorrer
 
 La cola, igual que la pila, no tiene `first` ni `next`. Si necesitas ver todos sus datos, puedes sacar cada uno y volver a insertarlo al final. Después de `queue_size(Q)` vueltas, la cola queda como estaba:
@@ -76,6 +87,10 @@ for (int i = 0; i < n; i++) {
 ```
 
 Usar solo las operaciones del TDA obliga a pensar así, y es justamente lo que se pide en una prueba cuando dice "usando solo las operaciones de la cola".
+
+```pip
+idea: Decide cuántas vueltas dar antes de empezar. Si repites mientras la cola tenga datos, y en cada vuelta vuelves a agregar uno, no termina nunca.
+```
 
 ```quiz
 question: "Una cola vacía recibe insert(1), insert(2), remove(), insert(3). ¿Qué devuelve queue_front?"

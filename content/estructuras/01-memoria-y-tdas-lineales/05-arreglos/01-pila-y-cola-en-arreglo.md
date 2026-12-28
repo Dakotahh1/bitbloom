@@ -74,6 +74,17 @@ Sale 10
 
 Como los datos son `int`, no hay un valor como `NULL` para avisar que la pila está vacía. Por eso `pop` devuelve 1 o 0 y deja el dato en `*x`, un patrón muy común en C.
 
+```pip
+idea: Fíjate en qué significa cada número. El tope cuenta los datos, y por eso también dice cuál es la próxima casilla libre.
+question: ¿Cuánto vale tope cuando la pila está vacía?
+options:
+  - "-1"
+  - "0"
+  - "1"
+answer: 1
+explain: No hay ningún dato, y el próximo va en la casilla 0.
+```
+
 ## Una cola en un arreglo
 
 La idea directa sería encolar al final y desencolar desde la casilla 0, corriendo todos los datos un lugar hacia adelante. Funciona, pero cada `desencolar` mueve la cola entera.
@@ -95,6 +106,17 @@ orden de la cola: 4 5 6 7
 ```
 
 El 6 quedó en la casilla `(3 + 2) % 5 = 0`: dio la vuelta. A esto se le llama **arreglo circular**, y con él las dos operaciones hacen siempre el mismo trabajo, sin importar cuántos datos haya.
+
+```pip
+idea: En un arreglo circular los datos no se mueven nunca. Lo único que se mueve es el frente.
+question: CAP es 4 y el frente está en la casilla 3. Sale un dato. ¿Dónde queda el frente?
+options:
+  - En la 0
+  - En la 2
+  - En la 4
+answer: 0
+explain: "Después de la última casilla viene la primera: (3 + 1) % 4 es 0."
+```
 
 ```quiz
 question: "En una pila en arreglo con tope = 3, ¿en qué casilla está el dato del tope?"

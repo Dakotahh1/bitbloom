@@ -190,3 +190,13 @@ int main(void) {
 Cada lista se convierte en un conjunto, y las tres líneas son la misma pregunta con otro filtro: recorrer una lista y quedarse con los nombres que están, o que no están, en el conjunto de la otra.
 
 Los conjuntos guardan los mismos punteros de los arreglos, así que no se libera nada a través de ellos. Con dos ciclos anidados que comparan todos con todos serían `n * m` comparaciones; con los conjuntos son `n + m` búsquedas, cada una de tiempo constante en promedio.
+
+<!-- pasos -->
+1. Arma un conjunto con los nombres de A y otro con los de B.
+2. Recorre la lista de A y muestra los que también están en el conjunto de B.
+3. Recórrela otra vez y muestra los que no están.
+4. Haz lo mismo con la lista de B, preguntando en el conjunto de A.
+5. Cuenta cuántos muestras en cada línea, para saber si toca escribir que no hay ninguno.
+
+<!-- ojo -->
+El orden lo da la lista que recorres, y no el conjunto.

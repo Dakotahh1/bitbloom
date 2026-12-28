@@ -538,3 +538,24 @@ int main(void) {
 El tamaño se mantiene igual que la altura: se calcula con los de los hijos en `actualizar`, y como la inserción y las rotaciones ya llaman a `actualizar` en cada nodo que cambia, nunca queda desactualizado. Agregar un campo a un árbol balanceado es una técnica muy usada: mientras el campo se pueda calcular a partir de los hijos, las rotaciones lo mantienen gratis.
 
 Con el tamaño del subárbol izquierdo, cada nodo sabe cuántas claves son menores que él dentro de su subárbol, y eso basta para decidir hacia qué lado bajar. Las dos operaciones recorren un solo camino, así que cuestan O(log n) en un AVL. Recorrer el árbol en orden hasta la posición k costaría O(k).
+
+<!-- pasos -->
+1. El tamaño de un nodo es uno más que el de sus dos lados. Se actualiza junto con la altura.
+2. Para la posición k, mira cuántas claves hay a la izquierda. Si k cabe ahí, baja a ese lado.
+3. Si k es justo la siguiente, es este nodo. Si es mayor, baja a la derecha y descuenta las que ya pasaste.
+4. Para contar las menores que x, baja buscándolo. Cada vez que vas a la derecha, suma las que dejas atrás.
+5. Si lo encuentras, suma las de su lado izquierdo y termina.
+
+<!-- ojo -->
+Un lado vacío tiene tamaño 0. Pregúntalo con la función, para no leer un nodo que no existe.
+
+<!-- pregunta -->
+```quiz
+question: La raíz tiene 4 claves a su izquierda y se pide la posición 8. ¿Qué se busca en el lado derecho?
+options:
+  - La posición 8
+  - La posición 4
+  - La posición 3
+answer: 2
+explain: "Ya quedaron atrás 5 claves: las cuatro de la izquierda y la raíz."
+```

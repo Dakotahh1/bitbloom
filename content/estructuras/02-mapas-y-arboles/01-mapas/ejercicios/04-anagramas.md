@@ -163,3 +163,13 @@ int main(void) {
 La firma convierte la pregunta "¿son anagramas?" en "¿tienen la misma clave?", y eso es justo lo que un mapa responde rápido. Ordenar las letras con `qsort` funciona porque una cadena es un arreglo de `char`: se ordenan `strlen(f)` elementos de tamaño `sizeof(char)`.
 
 Desde ahí es el esquema de agrupar: la firma lleva a la lista de su grupo, que se crea la primera vez. Cuando la firma ya estaba, la copia recién calculada solo sirvió para buscar y se libera en el momento.
+
+<!-- pasos -->
+1. Arma la firma de cada palabra: una copia con las letras ordenadas.
+2. Usa la firma como clave. El valor es la lista de palabras de ese grupo.
+3. Si la firma no está, crea una lista vacía, insértala y anota la firma en la lista del orden.
+4. En los dos casos, agrega una copia de la palabra a su grupo.
+5. Al final recorre las firmas en orden y muestra el grupo de cada una.
+
+<!-- ojo -->
+Ordenar las letras cambia el texto. Hazlo en una copia, porque después tienes que mostrar la palabra original.

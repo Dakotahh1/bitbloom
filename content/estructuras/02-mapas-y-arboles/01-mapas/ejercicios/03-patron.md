@@ -175,3 +175,13 @@ int main(void) {
 La correspondencia tiene que funcionar en las dos direcciones. Como las letras son solo 26, un arreglo basta para saber la palabra de cada letra. Las palabras pueden ser cualquiera, así que un mapa usado como conjunto dice cuáles ya tienen letra.
 
 En cada posición hay tres casos: las dos libres se asignan juntas; una asignada y la otra no rompe el patrón; y si las dos están asignadas, la palabra de la letra tiene que ser la actual. En ese último caso basta revisar esa dirección, porque las asignaciones siempre se hacen en pares.
+
+<!-- pasos -->
+1. Si la cantidad de palabras no es el largo del patrón, ya tienes la respuesta.
+2. Recuerda qué palabra le tocó a cada letra, y también qué palabras ya tienen una letra.
+3. Avanza por las letras y las palabras a la par. Si las dos son nuevas, anótalas juntas.
+4. Si solo una de las dos es nueva, la frase no sigue el patrón.
+5. Si ninguna es nueva, la palabra tiene que ser la misma que esa letra ya tenía.
+
+<!-- ojo -->
+Hay que revisarlo en los dos sentidos: dos letras distintas tampoco pueden compartir una palabra.

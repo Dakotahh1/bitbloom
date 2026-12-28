@@ -198,3 +198,24 @@ int main(void) {
 Cada tablero es un estado y cada movida es una arista. Los tableros no caben cómodamente en un arreglo, pero como strings sirven de claves en un mapa con tabla hash, y revisar si uno ya se vio cuesta O(1) en promedio.
 
 Hay 9! = 362 880 tableros, y desde cualquiera de ellos se alcanza exactamente la mitad. Si la meta está en la otra mitad, el BFS visita los 181 440 tableros alcanzables y termina sin encontrarla. Cada Estado se guarda una sola vez en el mapa, así que recorrer el mapa al final libera todos, incluso los que quedaron en la cola.
+
+<!-- pasos -->
+1. Un estado es el tablero completo, escrito como un string de 9 caracteres.
+2. Haz un recorrido en anchura desde el tablero de la entrada, y guarda en un mapa los que ya viste.
+3. Al sacar un tablero, compáralo con la meta. Si es igual, sus movidas son la respuesta.
+4. Si no, busca dónde está el hueco y calcula su fila y su columna.
+5. Por cada vecino del hueco, copia el tablero e intercambia las dos casillas. Si es nuevo, guárdalo y ponlo en la cola.
+
+<!-- ojo -->
+En el string, el final de una fila queda al lado del comienzo de la siguiente, pero en el tablero no son vecinos.
+
+<!-- pregunta -->
+```quiz
+question: El tablero es 123, 456 y 708. ¿Cuántas movidas faltan para la meta?
+options:
+  - Ninguna
+  - "1"
+  - "2"
+answer: 1
+explain: El 8 se desliza hacia el hueco, que está a su izquierda.
+```

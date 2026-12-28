@@ -1,0 +1,198 @@
+- question: ¿Qué es un árbol binario?
+  also:
+    - qué es la raíz de un árbol
+    - para qué sirve un árbol
+    - raíz, hoja y subárbol
+    - nodo padre y nodo hijo
+  lesson: arboles-binarios-de-busqueda#vocabulario
+  answer: |
+    Es una estructura de nodos donde cada uno tiene a lo más dos hijos, el izquierdo y el derecho. El de arriba es la **raíz**, y los que no tienen hijos son las **hojas**.
+
+    Un nodo con todo lo que cuelga de él es un **subárbol**, que también es un árbol. Por eso se trabaja tan bien con recursión.
+- question: ¿Qué es un árbol binario de búsqueda?
+  also:
+    - qué es un ABB
+    - la regla del ABB
+    - a la izquierda los menores y a la derecha los mayores
+  lesson: arboles-binarios-de-busqueda#la-regla-del-abb
+  answer: |
+    Es un árbol binario ordenado: para cada nodo, todo lo que está a su izquierda es **menor**, y todo lo que está a su derecha es **mayor**.
+
+    Así, para buscar basta comparar y bajar por un solo lado. A diferencia de una tabla hash, también entrega las claves en orden.
+- question: ¿Qué es la altura de un árbol?
+  also:
+    - cómo calculo la altura
+    - por qué la altura de un árbol vacío es -1
+  lesson: recorridos-y-sucesor#medir-con-recursion
+  answer: |
+    Es la cantidad de pasos del camino más largo desde la raíz hasta una hoja. Un nodo solo tiene altura 0.
+
+    Se calcula como uno más que la altura del lado más alto. Para que la cuenta funcione, un árbol vacío tiene altura -1: así, un nodo solo da `1 + (-1) = 0`.
+- question: ¿Cómo inserto en un árbol binario de búsqueda?
+  also:
+    - agregar una clave a un ABB
+    - por qué insertar devuelve la raíz
+    - raiz = insertar(raiz, clave)
+    - el árbol sigue vacío después de insertar
+  lesson: arboles-binarios-de-busqueda#en-c
+  answer: |
+    Se baja comparando hasta un lugar vacío, y ahí va el nodo nuevo. La función devuelve la raíz, porque cambia si el árbol estaba vacío. Por eso se usa así:
+
+    ```c
+    raiz = insertar(raiz, 50);
+    ```
+
+    Si no guardas lo que devuelve, `raiz` sigue en `NULL`.
+- question: ¿Cómo busco en un árbol?
+  also:
+    - buscar una clave en un ABB
+    - cuántos pasos cuesta buscar en un árbol
+  lesson: arboles-binarios-de-busqueda#la-regla-del-abb
+  answer: |
+    Compara con la raíz. Si es menor, sigue por la izquierda, y si es mayor, por la derecha, hasta encontrarla o quedarte sin nodo.
+
+    Cuesta tantos pasos como la altura: unos 20 con un millón de claves, si el árbol está balanceado.
+- question: ¿Qué diferencia hay entre preorden, en orden y postorden?
+  also:
+    - cómo recorro un árbol
+    - qué es inorden
+    - los tres recorridos de un árbol
+    - recorrido en profundidad
+    - en qué orden se visitan los nodos
+  lesson: recorridos-y-sucesor#tres-recorridos-en-profundidad
+  answer: |
+    Cuándo se visita el nodo respecto de sus dos lados:
+
+    - **Preorden:** antes. Sirve para copiar el árbol.
+    - **En orden:** entre uno y otro. Da las claves ordenadas.
+    - **Postorden:** después. Sirve para liberarlo.
+
+    El lado izquierdo siempre va antes que el derecho.
+- question: ¿Cómo muestro las claves de un árbol ordenadas?
+  also:
+    - por qué el recorrido en orden sale ordenado
+    - de menor a mayor en un árbol
+  lesson: arboles-binarios-de-busqueda#en-c
+  answer: |
+    Con el recorrido **en orden**: primero todo lo de la izquierda, que es menor, después el nodo, y al final todo lo de la derecha, que es mayor.
+
+    Como cada lado también es un árbol, la misma función se llama a sí misma para cada uno.
+- question: ¿Cómo recorro un árbol por niveles?
+  also:
+    - recorrer un árbol con una cola
+    - mostrar los nodos de arriba hacia abajo
+  lesson: recorridos-y-sucesor#por-niveles
+  answer: |
+    Con una cola. Parte con la raíz y, mientras haya nodos, saca uno, muéstralo y agrega a sus hijos. Los hijos esperan detrás de todos los que están en el nivel de arriba.
+
+    Revisa que cada hijo exista antes de agregarlo.
+- question: ¿Cómo escribo una función recursiva para un árbol?
+  also:
+    - no entiendo la recursión en árboles
+    - contar los nodos de un árbol
+    - contar las hojas
+    - sumar las claves de un árbol
+  lesson: recorridos-y-sucesor#medir-con-recursion
+  answer: |
+    Casi todas siguen el mismo molde: responde por el árbol vacío, pregunta a los dos lados y junta las respuestas con la del nodo.
+
+    ```c
+    int suma(Nodo *raiz) {
+        if (raiz == NULL) {
+            return 0;
+        }
+        return raiz->clave + suma(raiz->izq) + suma(raiz->der);
+    }
+    ```
+- question: ¿Por qué se cae mi función de árboles?
+  also:
+    - raiz->izq cuando raiz es NULL
+    - me falta el caso base en un árbol
+    - violación de segmento en un árbol
+  lesson: recorridos-y-sucesor#medir-con-recursion
+  answer: |
+    Casi siempre porque lee `raiz->izq` o `raiz->clave` cuando `raiz` es `NULL`. Todos los caminos terminan ahí, así que revísalo **antes** que cualquier otra cosa:
+
+    ```c
+    if (raiz == NULL) {
+        return 0;
+    }
+    ```
+- question: ¿Qué es el sucesor de una clave?
+  also:
+    - la menor clave mayor que x
+    - qué es el antecesor
+    - la clave que viene después de otra
+  lesson: recorridos-y-sucesor#el-sucesor
+  answer: |
+    Es la menor de las claves que son mayores que ella: la que vendría después si las pusieras en orden. El **antecesor** es la mayor de las que son menores.
+
+    Se busca bajando desde la raíz. Cada nodo que sirve se anota como candidato, y se sigue por si hay uno más cercano.
+- question: ¿Cómo elimino un nodo de un árbol?
+  also:
+    - eliminar un nodo con dos hijos
+    - los tres casos al eliminar en un ABB
+    - borrar una clave de un árbol
+  lesson: eliminar-y-mapa-ordenado#eliminar-un-nodo
+  answer: |
+    Depende de cuántos hijos tiene:
+
+    - **Ninguno:** se saca, y su padre queda apuntando a `NULL`.
+    - **Uno:** ese hijo sube a su lugar.
+    - **Dos:** se copia en el nodo la clave de su sucesor, que es la menor de su lado derecho, y se elimina el sucesor de ahí.
+- question: ¿Cómo libero un árbol?
+  also:
+    - liberar todos los nodos de un árbol
+    - por qué se libera en postorden
+  lesson: arboles-binarios-de-busqueda#en-c
+  answer: |
+    Primero los dos lados y al final el nodo. Si lo liberas antes, ya no puedes leer `raiz->izq` ni `raiz->der` para llegar a sus hijos.
+- question: ¿Por qué mi árbol queda como una lista?
+  also:
+    - insertar claves que ya vienen ordenadas
+    - árbol degenerado
+    - peor caso de un árbol de búsqueda
+  lesson: arboles-binarios-de-busqueda#cuanto-cuesta
+  answer: |
+    Porque las claves llegaron ordenadas: cada una es mayor que las anteriores y queda a la derecha de la última. Con 1000 claves la altura es 999, y buscar cuesta lo mismo que en una lista.
+
+    Los árboles del tema siguiente se reacomodan solos para evitarlo.
+- question: ¿Qué es un mapa ordenado?
+  also:
+    - sorted_map_create
+    - lower_string y lower_int
+    - un mapa con las claves en orden
+  lesson: eliminar-y-mapa-ordenado#el-mapa-ordenado-de-la-biblioteca
+  answer: |
+    Es un mapa de `map.h` que por dentro usa un árbol, así que recorre sus claves de menor a mayor:
+
+    ```c
+    Map *M = sorted_map_create(lower_string);
+    ```
+
+    Con enteros se usa `lower_int`. Las demás funciones son las mismas de siempre.
+- question: ¿Qué hace map_upper_bound?
+  also:
+    - pedir las claves entre dos valores
+    - recorrer un rango en un mapa ordenado
+    - la primera clave mayor o igual
+  lesson: eliminar-y-mapa-ordenado#el-mapa-ordenado-de-la-biblioteca
+  answer: |
+    Devuelve el primer par con clave **mayor o igual** a la que le das. Después, `map_next` sigue desde ahí. Así se recorre un rango:
+
+    ```c
+    MapPair *par = map_upper_bound(M, "c");
+    while (par != NULL && strcmp(par->key, "f") < 0) {
+        printf("%s\n", (char *) par->key);
+        par = map_next(M);
+    }
+    ```
+- question: ¿Uso una tabla hash o un mapa ordenado?
+  also:
+    - diferencia entre map_create y sorted_map_create
+    - cuándo conviene un árbol y no una tabla hash
+  lesson: eliminar-y-mapa-ordenado#hash-u-ordenado
+  answer: |
+    La tabla hash, `map_create`, si solo necesitas encontrar claves: cuesta O(1) en promedio.
+
+    El mapa ordenado, `sorted_map_create`, si además necesitas recorrerlas en orden, pedir un rango o saber cuál viene después. Cada operación cuesta O(log n).

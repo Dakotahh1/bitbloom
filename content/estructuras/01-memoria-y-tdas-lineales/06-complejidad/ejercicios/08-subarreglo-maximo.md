@@ -137,3 +137,23 @@ int main(void) {
 `aqui` es la mejor suma de un tramo que termina en el día actual. Si la suma que se traía es positiva, al día de hoy le conviene sumarse a ella; si es cero o negativa, solo resta, y lo mejor es empezar un tramo nuevo en el día de hoy. El mejor tramo de todos termina en algún día, así que es el mayor valor que alcanza `aqui`.
 
 Revisar todos los tramos es O(n²) incluso sumando con cuidado, y O(n³) si cada suma se recalcula. Esta pasada es O(n). Se la conoce como el algoritmo de Kadane, y es un primer ejemplo de una idea que vuelve en muchos problemas: resolver el problema para el prefijo que termina en `i` a partir de la respuesta para `i - 1`.
+
+<!-- pasos -->
+1. Recorre los días de a uno. En cada uno pregúntate cuál es el mejor tramo que termina justo ahí.
+2. Si el tramo que traías suma más que cero, conviene alargarlo con este día.
+3. Si no, empieza uno nuevo en este día.
+4. Guarda el mejor de todos los que vas viendo.
+
+<!-- ojo -->
+Si todos los días son pérdidas, la respuesta es negativa: no partas comparando con cero.
+
+<!-- pregunta -->
+```quiz
+question: Los datos son -2, 5, -1, 4 y -9. ¿Cuál es la mejor suma de un tramo?
+options:
+  - "5"
+  - "8"
+  - "9"
+answer: 1
+explain: Es el tramo 5, -1, 4. Aceptar una pérdida chica permite llegar al 4.
+```

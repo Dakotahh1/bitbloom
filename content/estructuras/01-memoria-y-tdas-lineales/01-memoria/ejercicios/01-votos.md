@@ -111,3 +111,13 @@ int main(void) {
 Con `calloc(n + 1, sizeof(int))` los contadores parten en cero y la casilla 0 queda sin usar, a cambio de que el candidato `c` esté en `votos[c]`. Con `malloc` habría que poner los ceros con un ciclo, y olvidarlo deja los contadores con basura.
 
 Antes de usar `v` como índice se revisa que esté en rango: un voto `5` con tres candidatos escribiría fuera del arreglo.
+
+<!-- pasos -->
+1. Lee cuántos candidatos hay y pide un contador para cada uno, todos en cero.
+2. Lee cuántos votos vienen y recórrelos de a uno.
+3. Si el número es de un candidato, suma uno a su contador. Si no, es un voto nulo.
+4. Muestra los contadores en orden y, al final, los nulos.
+5. Devuelve la memoria que pediste.
+
+<!-- ojo -->
+Los candidatos se numeran desde 1, y las casillas de un arreglo, desde 0.

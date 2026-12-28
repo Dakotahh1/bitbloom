@@ -1,0 +1,171 @@
+- question: ¿Qué es una tabla hash?
+  also:
+    - cómo funciona un mapa por dentro
+    - cómo funciona una tabla hash
+    - para qué sirve una tabla hash
+  lesson: la-funcion-hash
+  answer: |
+    Es un arreglo donde una función dice en qué casilla va cada clave. Para encontrarla se va directo a esa casilla, sin recorrer el resto.
+
+    Así funciona `map.h` por dentro. Por eso insertar, buscar y eliminar cuestan O(1) en promedio.
+- question: ¿Qué es una función hash?
+  also:
+    - convertir un texto en un número
+    - h = h * 33 + clave[i]
+    - por qué 5381 y 33
+  lesson: la-funcion-hash#de-texto-a-numero
+  answer: |
+    Es una función que convierte una clave en un número. Con la misma clave da **siempre el mismo**, y conviene que reparta bien las que son distintas.
+
+    La de la lección parte en un número fijo y, por cada letra, multiplica por 33 y la suma. Así importa también la posición de cada letra. Esos dos números se eligieron porque en la práctica reparten bien.
+- question: ¿Cómo sé en qué casilla va una clave?
+  also:
+    - hash % capacidad
+    - por qué se usa el resto de la división
+  lesson: la-funcion-hash#de-texto-a-numero
+  answer: |
+    Con el resto de dividir su hash por la capacidad:
+
+    ```c
+    unsigned int casilla = hash(clave) % capacidad;
+    ```
+
+    El hash puede ser enorme, pero el resto siempre queda entre 0 y `capacidad - 1`, que son las casillas que existen.
+- question: ¿Por qué el hash es unsigned?
+  also:
+    - unsigned int h
+    - el hash me sale negativo
+    - para qué se convierte a unsigned char
+  lesson: la-funcion-hash#de-texto-a-numero
+  answer: |
+    Porque al multiplicar se pasa muy rápido del máximo. En un entero sin signo el valor da la vuelta y sigue siendo positivo. En un `int` es un error, y puede dar una casilla negativa.
+
+    Con las letras pasa algo parecido: una con tilde puede ser negativa como `char`, y por eso se convierte a `unsigned char`.
+- question: ¿Qué es una colisión?
+  also:
+    - dos claves en la misma casilla
+    - cómo evito las colisiones
+  lesson: la-funcion-hash#colisiones
+  answer: |
+    Es cuando dos claves distintas caen en la misma casilla. No se puede evitar, porque hay muchas más claves posibles que casillas.
+
+    Se maneja de dos formas: buscar otra casilla, que es el **sondeo lineal**, o guardar varias claves en la misma, que es el **encadenamiento**.
+- question: ¿Por qué la capacidad es un número primo?
+  also:
+    - por qué 13 o 17 casillas y no 10
+    - para qué sirve siguientePrimo
+  lesson: la-funcion-hash#colisiones
+  answer: |
+    Porque reparte mejor las claves que siguen un patrón. Con 100 casillas, los múltiplos de 10 solo caen en 10 de ellas. Con 101 se reparten por toda la tabla.
+- question: ¿Qué es el sondeo lineal?
+  also:
+    - qué hago si la casilla está ocupada
+    - probar la casilla siguiente
+    - i = (i + 1) % capacidad
+  lesson: sondeo-lineal
+  answer: |
+    Es probar la casilla siguiente cuando la que tocaba está ocupada, y seguir así hasta encontrar una vacía. Después de la última se vuelve a la 0:
+
+    ```c
+    while (tabla[i] != NULL) {
+        i = (i + 1) % capacidad;
+    }
+    ```
+- question: ¿Cómo busco una clave en una tabla hash?
+  also:
+    - cuándo sé que una clave no está
+    - buscar con sondeo lineal
+    - la búsqueda en la tabla no termina
+  lesson: sondeo-lineal#insertar-y-buscar
+  answer: |
+    Parte en su casilla y avanza hasta encontrarla o llegar a una **vacía**. Si llegas a una vacía es que no está, porque al insertarla se habría quedado ahí.
+
+    Si la tabla estuviera completamente llena, no habría dónde detenerse. Por eso siempre se dejan casillas libres.
+- question: ¿Por qué no puedo borrar dejando la casilla vacía?
+  also:
+    - borrado con marca
+    - eliminar una clave de una tabla hash
+    - no encuentra una clave después de borrar otra
+  lesson: sondeo-lineal#el-problema-de-borrar
+  answer: |
+    Porque una casilla vacía detiene las búsquedas. Las claves que al insertarse pasaron por ahí quedarían perdidas.
+
+    En su lugar se deja una **marca**. La búsqueda la salta y sigue, y al insertar esa casilla se puede volver a usar.
+- question: ¿Para qué sirve el par BORRADO?
+  also:
+    - tabla[i] = &BORRADO
+    - cómo marco una casilla como borrada
+  lesson: sondeo-lineal#el-problema-de-borrar
+  answer: |
+    Existe solo para tener una dirección distinta de todas las demás. Una casilla que apunta a él está marcada como borrada.
+
+    Se compara la dirección y nunca se lee su clave. Por eso esa parte va primero en la condición:
+
+    ```c
+    tabla[i] != &BORRADO && strcmp(tabla[i]->clave, clave) == 0
+    ```
+- question: ¿Cómo inserto si hay una casilla marcada?
+  also:
+    - reutilizar una casilla borrada
+    - la clave quedó dos veces en la tabla
+  lesson: sondeo-lineal#insertar-sobre-una-marca
+  answer: |
+    Primero busca la clave en todo el camino. Si no está, vuelve a partir y usa la primera casilla vacía **o marcada**.
+
+    Si la guardas en la marca sin buscar antes, puede que ya estuviera más adelante, y quedaría repetida.
+- question: ¿Qué es el factor de carga?
+  also:
+    - por qué crece al pasar del 70 %
+    - qué tan llena está la tabla
+    - cuándo hay que agrandar la tabla
+  lesson: factor-de-carga#cuanto-cuesta-una-tabla-llena
+  answer: |
+    Es la parte de la tabla que está ocupada: los pares divididos por las casillas. Mientras más llena está, más largos son los caminos del sondeo.
+
+    Hasta el 70 % casi no se nota, y después el costo se dispara. Por eso la tabla crece al pasar de ahí.
+- question: ¿Qué es un racimo?
+  also:
+    - casillas ocupadas seguidas
+    - por qué se pone lenta una tabla llena
+  lesson: factor-de-carga
+  answer: |
+    Es un grupo de casillas ocupadas seguidas. Una clave que cae en cualquiera de ellas tiene que avanzar hasta el final, y al quedarse ahí lo alarga todavía más.
+
+    Por eso conviene que queden bastantes casillas vacías.
+- question: ¿Cómo crece una tabla hash?
+  also:
+    - volver a insertar todas las claves
+    - por qué no se copian las casillas al crecer
+    - rehash
+  lesson: factor-de-carga#crecer
+  answer: |
+    Se crea un arreglo más grande, con una capacidad prima de cerca del doble, y **se vuelve a ubicar cada par**. Copiar las casillas tal cual no sirve, porque `hash % capacidad` cambia con la capacidad nueva.
+
+    Las marcas no pasan al arreglo nuevo.
+- question: ¿Qué es el encadenamiento?
+  also:
+    - una lista enlazada en cada casilla
+    - diferencia entre sondeo lineal y encadenamiento
+  lesson: factor-de-carga#encadenamiento
+  answer: |
+    Es otra forma de manejar las colisiones: cada casilla tiene una lista enlazada con todas las claves que caen ahí. Buscar es recorrer solo esa lista, y borrar es sacar un nodo, sin marcas.
+
+    A cambio usa más memoria, porque cada par necesita un nodo.
+- question: ¿Cuánto cuesta buscar en una tabla hash?
+  also:
+    - por qué es O(1) en promedio
+    - peor caso de una tabla hash
+  lesson: factor-de-carga#resumen
+  answer: |
+    O(1) en promedio: con una función que reparte bien y casillas libres, la clave aparece en uno o dos intentos.
+
+    El peor caso es O(n), si todas cayeran en la misma casilla. Con una buena función hash es muy improbable.
+- question: ¿Cuándo no conviene una tabla hash?
+  also:
+    - recorrer una tabla hash en orden
+    - buscar las claves que están entre dos valores
+  lesson: factor-de-carga#resumen
+  answer: |
+    Cuando necesitas **orden**: recorrer las claves de menor a mayor, o pedir las que están entre dos valores. La tabla las reparte sin seguir ninguno.
+
+    Para eso sirven los árboles, que vienen en el tema siguiente.

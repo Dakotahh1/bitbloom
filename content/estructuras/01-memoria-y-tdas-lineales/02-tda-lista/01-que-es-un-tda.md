@@ -15,6 +15,17 @@ Cuando usas la app del banco, transfieres y consultas tu saldo sin saber cómo g
 
 Un mismo TDA se puede implementar con estructuras distintas. Al programa que lo usa no le cambia nada, pero sí cambia cuánto tarda cada operación. En este módulo primero vas a usar los TDAs como cajas cerradas y después vas a construir las estructuras que llevan adentro.
 
+```pip
+idea: "Son dos preguntas distintas: qué puedo hacer y cómo está hecho. Para usar un TDA basta con la primera."
+question: ¿Cuál de estas frases habla del cómo?
+options:
+  - Se puede sacar el primero
+  - Cada dato apunta al que sigue
+  - Se puede saber cuántos hay
+answer: 1
+explain: Dice cómo están guardados los datos. Las otras dos son operaciones.
+```
+
 ## Cómo se especifica
 
 Una especificación dice el nombre del TDA, qué representa y, para cada operación, qué recibe, qué devuelve y qué hace. También las restricciones: lo que no se puede hacer o lo que pasa en los casos borde. Así se ve una parte del TDA Lista que vas a usar:
@@ -106,6 +117,10 @@ Dos detalles de este programa:
 
 - `list_first` devuelve un `void *`, que C convierte solo a `int *`. Por eso `int *p = list_first(L)` no necesita conversión.
 - Al terminar, primero se libera cada dato y después la lista. `list_destroy` libera los nodos de la lista, pero no lo que guardaban: esa memoria la pediste tú, así que también te toca liberarla.
+
+```pip
+idea: Antes de guardar algo en la lista, pregúntate si esa dirección va a seguir siendo válida después.
+```
 
 > [!NOTE]
 > Los TDAs de Bitbloom siguen los nombres del ramo: `list_create`, `list_pushBack`, `list_first`... Si en otro lugar ves `createList` o `pushBack` a secas, es la misma idea con otro estilo de nombre.

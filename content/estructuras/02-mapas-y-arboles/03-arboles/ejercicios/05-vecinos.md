@@ -249,3 +249,13 @@ int main(void) {
 Las dos funciones bajan una sola vez desde la raíz y anotan el último candidato que sirvió. Para el sucesor, un nodo mayor que `x` es candidato, pero a su izquierda puede haber uno más ajustado; para el antecesor es al revés.
 
 Cuando `x` está en el árbol, el nodo con su clave no es candidato de ninguna de las dos, por las comparaciones estrictas. Desde él, la búsqueda sigue hacia el lado que corresponde, y ahí está la respuesta si existe.
+
+<!-- pasos -->
+1. Para el sucesor, baja desde la raíz llevando un candidato, que parte sin valor.
+2. Si el nodo es mayor que x, pasa a ser el candidato, y sigues a su izquierda por si hay uno más cercano.
+3. Si no es mayor, sigues por la derecha.
+4. Cuando te quedas sin nodo, el último candidato es la respuesta.
+5. El antecesor es lo mismo, con los dos lados cambiados.
+
+<!-- ojo -->
+Si x está en el árbol, no es su propio vecino: tiene que ser estrictamente mayor o menor.

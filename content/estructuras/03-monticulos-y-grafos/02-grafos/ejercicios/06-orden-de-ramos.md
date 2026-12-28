@@ -240,3 +240,13 @@ int main(void) {
 Un orden de los nodos en que cada arista va de un nodo anterior a uno posterior se llama **orden topológico**, y solo existe si el grafo no tiene ciclos. Los ramos de un ciclo se esperan entre sí, su contador nunca llega a 0, y por eso quedan bloqueados, junto con los que dependen de ellos.
 
 Cada ramo entra y sale de la cola una vez, y cada requisito se revisa una vez, así que el total cuesta O((n + m) log n). Con una cola común también se obtiene un orden válido, pero no necesariamente el de menor número en cada paso.
+
+<!-- pasos -->
+1. Cuenta cuántos requisitos le faltan a cada ramo.
+2. Los que no tienen ninguno están disponibles. Guárdalos en una cola con prioridad donde salga primero el menor.
+3. Saca uno y muéstralo. A cada ramo que lo pedía le falta un requisito menos.
+4. Si a alguno ya no le falta ninguno, queda disponible.
+5. Si al final tomaste menos ramos de los que hay, el resto está bloqueado.
+
+<!-- ojo -->
+La arista va del requisito al ramo que lo necesita, en un solo sentido.

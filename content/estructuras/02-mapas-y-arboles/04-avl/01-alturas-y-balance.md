@@ -112,6 +112,10 @@ int main(void) {
 
 Al insertar 10, el subárbol izquierdo de 50 creció y quedó dos niveles más alto que el derecho. Un AVL lo habría corregido en ese momento.
 
+```pip
+idea: "El signo del balance dice hacia dónde se inclina el árbol: positivo es a la izquierda y negativo, a la derecha."
+```
+
 ```quiz
 question: Un nodo tiene un subárbol izquierdo de altura 3 y uno derecho vacío. ¿Cuál es su factor de balance?
 options:
@@ -154,6 +158,17 @@ int balance(Nodo *n) {
 ```
 
 Un nodo nuevo nace con altura 0. Cada vez que cambia un subárbol, se llama a `actualizar` sobre los nodos del camino, de abajo hacia arriba.
+
+```pip
+idea: Al insertar solo cambian los nodos del camino. Los demás no se enteran, y por eso arreglar el árbol es barato.
+question: Un AVL tiene un millón de claves y altura 20. Al insertar una, ¿cuántos nodos hay que revisar?
+options:
+  - Unos 20
+  - La mitad
+  - Todos
+answer: 0
+explain: Son los que hay entre la raíz y el nodo nuevo.
+```
 
 ## Por qué la altura queda en O(log n)
 

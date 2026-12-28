@@ -232,3 +232,23 @@ int main(void) {
 El balance mide cuánto más alto es el lado izquierdo que el derecho, y para eso basta la altura de cada subárbol. En el ejemplo, 29 tiene a la derecha una cadena de dos nodos y a la izquierda nada: su balance es -1 - 1 = -2.
 
 Esta solución llama a `altura` en cada nodo, y cada llamada recorre todo el subárbol, así que en el peor caso cuesta O(n²). Por eso un AVL guarda la altura en el nodo y la actualiza en O(1) cuando cambia algo.
+
+<!-- pasos -->
+1. La altura de un subárbol vacío es -1. La de un nodo es uno más que la de su lado más alto.
+2. Para revisar, recorre en orden: el lado izquierdo, el nodo y el lado derecho.
+3. En cada nodo, el balance es la altura de la izquierda menos la de la derecha.
+4. Si el balance se sale de lo permitido, cuenta uno más.
+
+<!-- ojo -->
+El contador llega como puntero: hay que cambiar lo que hay en esa dirección.
+
+<!-- pregunta -->
+```quiz
+question: Se insertan 10, 20 y 30, en ese orden. ¿Qué balance tiene el 10?
+options:
+  - "2"
+  - "-1"
+  - "-2"
+answer: 2
+explain: A la izquierda no hay nada, y eso es altura -1. A la derecha hay altura 1. La resta da -2.
+```

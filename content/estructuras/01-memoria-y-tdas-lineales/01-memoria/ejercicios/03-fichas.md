@@ -159,3 +159,23 @@ int main(void) {
 El struct guarda solo la dirección del nombre. Si esa dirección fuera la de `buffer`, las tres fichas apuntarían al mismo arreglo y mostrarían lo último que se leyó en él: `Cata` tres veces. Con `malloc(strlen(nombre) + 1)` y `strcpy`, cada ficha tiene su texto y `buffer` se puede reutilizar sin problema.
 
 El orden al liberar importa: si haces `free(s)` primero, ya no puedes leer `s->nombre` para liberarlo.
+
+<!-- pasos -->
+1. Pide memoria para la ficha.
+2. Pide aparte la memoria del nombre, con lugar también para el carácter que termina el texto.
+3. Copia el nombre en ese espacio, anota la edad y devuelve la ficha.
+4. Para liberar, parte por lo que la ficha tiene adentro.
+
+<!-- ojo -->
+El largo de un texto no cuenta el carácter que lo termina.
+
+<!-- pregunta -->
+```quiz
+question: Si cada ficha guardara la dirección del buffer en vez de una copia, ¿qué nombres se mostrarían en el ejemplo?
+options:
+  - Ana, Benjamin y Cata
+  - Cata, Cata y Cata
+  - Ninguno
+answer: 1
+explain: Las tres apuntarían al mismo lugar, donde quedó el último nombre que se leyó.
+```

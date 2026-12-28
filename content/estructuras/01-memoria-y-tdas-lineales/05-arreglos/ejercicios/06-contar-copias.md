@@ -133,3 +133,23 @@ int main(void) {
 En cada vuelta, `tamano` es la cantidad de datos antes de agregar el siguiente. Sumando 1, el arreglo se llena en cada vuelta desde la segunda y copia 1, 2, 3... hasta `n - 1` datos: en total `n(n - 1) / 2`, que con un millón da casi 500 000 millones. Duplicando, solo crece cuando `tamano` es 1, 2, 4, 8... y la suma de esas copias es menor que `2n`.
 
 La primera cifra crece con el cuadrado de `n` y la segunda en proporción a `n`. Esa diferencia, y no la velocidad del computador, es la que decide si un programa termina en un segundo o en una hora.
+
+<!-- pasos -->
+1. Parte con capacidad 1 y simula la llegada de los datos, uno por uno.
+2. Antes de cada uno, mira si el arreglo está lleno.
+3. Si lo está, suma todos los datos que ya había y cambia la capacidad.
+4. Las dos funciones son iguales, salvo en cuánto crece la capacidad.
+
+<!-- ojo -->
+Con un millón de datos, el total de copias no cabe en un entero normal.
+
+<!-- pregunta -->
+```quiz
+question: Duplicando, llegan 3 datos. ¿Cuántas copias se hacen en total?
+options:
+  - "2"
+  - "3"
+  - "4"
+answer: 1
+explain: Una al pasar a capacidad 2, y dos más al pasar a capacidad 4.
+```

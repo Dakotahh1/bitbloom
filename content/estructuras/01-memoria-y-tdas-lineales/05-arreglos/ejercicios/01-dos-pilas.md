@@ -283,3 +283,23 @@ int main(void) {
 Las dos pilas avanzan una hacia la otra, y el espacio libre siempre es el tramo entre `tope1` y `tope2`. Cuando `tope1` pasa a `tope2`, ese tramo tiene cero casillas: da lo mismo cuál de las dos pilas quiera crecer, ya no hay dónde.
 
 Con dos arreglos separados, cada pila tendría su propio límite y una podría llenarse mientras la otra tiene espacio de sobra. Compartiendo el arreglo, cualquiera de las dos puede usar todo el espacio que la otra no ocupa.
+
+<!-- pasos -->
+1. Antes de agregar, mira si queda alguna casilla libre entre las dos pilas.
+2. Escribe en la casilla que marca el tope de esa pila, y mueve el tope: el de la 1 avanza, y el de la 2 retrocede.
+3. Para sacar, revisa si esa pila está vacía: su tope está donde partió.
+4. Si tiene datos, devuelve el tope una casilla y toma el dato que hay ahí.
+
+<!-- ojo -->
+Los topes marcan la próxima casilla libre, y no el último dato.
+
+<!-- pregunta -->
+```quiz
+question: Si desde el dibujo todos los datos que llegan van a la pila 1, ¿cuántos más caben?
+options:
+  - "1"
+  - "3"
+  - "5"
+answer: 1
+explain: Las casillas libres son de la pila que las necesite.
+```

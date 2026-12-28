@@ -178,3 +178,13 @@ int main(void) {
 Cada curso acumula en su struct lo necesario para el resumen: la suma y la cantidad para el promedio, y la mejor nota con su dueño. El esquema es el de agrupar, pero en vez de una lista el valor es un struct que se va actualizando.
 
 Para el orden alfabético, las claves se copian a un arreglo de punteros y se ordenan con `qsort`; después, cada clave se usa para buscar su curso. La mejor nota empieza en -1 para que la primera nota de cualquier curso la reemplace.
+
+<!-- pasos -->
+1. Usa el nombre del curso como clave y un struct con sus datos como valor.
+2. Si el curso es nuevo, crea su struct con todo en cero e insértalo con una copia del nombre.
+3. Con cada nota, actualiza la suma y la cantidad. Si supera a la mejor, guárdala junto con el alumno.
+4. Al terminar, copia las claves a un arreglo y ordénalo.
+5. Recorre el arreglo ordenado y muestra los datos de cada curso.
+
+<!-- ojo -->
+Con empate gana quien apareció primero: una nota igual a la mejor no cambia nada.

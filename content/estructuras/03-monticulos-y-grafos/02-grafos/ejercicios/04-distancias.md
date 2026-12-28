@@ -277,3 +277,24 @@ int main(void) {
 
 <!-- explicacion -->
 BFS descubre los nodos por capas: primero los que están a distancia 1, después los que están a distancia 2, y así. Por eso, la primera vez que descubre un nodo lo hace con su distancia definitiva, y nunca hay que corregirla. Cada nodo entra a la cola una vez y cada lista se recorre una vez, en O(n + m).
+
+<!-- pasos -->
+1. Guarda cada arista en los dos sentidos.
+2. Parte con todas las distancias en -1, salvo la del nodo de partida, que es 0.
+3. Usa una cola: saca un nodo y mira a sus vecinos.
+4. Un vecino sin distancia queda a una más que el nodo actual, y entra a la cola.
+5. Al final muestra las distancias, cuántos nodos tienen una y cuál es el más lejano.
+
+<!-- ojo -->
+Los nodos a los que no se llega se muestran con un guion, y no compiten por ser el más lejano.
+
+<!-- pregunta -->
+```quiz
+question: Las aristas son 0-1, 1-2, 2-3 y 0-3. ¿A qué distancia del 0 está el 3?
+options:
+  - "1"
+  - "2"
+  - "3"
+answer: 0
+explain: Hay una arista directa. El camino por el 1 y el 2 es más largo.
+```

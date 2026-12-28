@@ -132,6 +132,17 @@ Sin 50: 60 40 70 80
 
 Se muestra el preorden porque, a diferencia del recorrido en orden, deja ver la forma del árbol. 20 es una hoja; 30 tiene un solo hijo después de eso, el 40, que sube; y 50 tiene dos hijos, así que su sucesor, 60, toma su lugar.
 
+```pip
+idea: Antes de eliminar, cuenta los hijos del nodo. Si tiene a lo más uno, ese hijo sube. Si tiene dos, su lugar lo toma el sucesor.
+question: En el árbol del comienzo, si eliminas primero el 70, ¿qué clave toma su lugar?
+options:
+  - "60"
+  - "80"
+  - "50"
+answer: 1
+explain: Tiene dos hijos, y la menor clave de su lado derecho es 80.
+```
+
 ```quiz
 question: Al eliminar un nodo con dos hijos, ¿por qué su sucesor nunca tiene hijo izquierdo?
 options:
@@ -192,6 +203,17 @@ De c a f: cereza coco durazno
 ```
 
 El rango parte en la primera palabra mayor o igual a `"c"` y avanza mientras la palabra sea menor que `"f"`. Cuesta O(log n) llegar al inicio y un paso más por cada clave del rango.
+
+```pip
+idea: "La clave que le das a map_upper_bound no tiene que estar en el mapa: te deja en la primera que no es menor que ella."
+question: En el mapa de las frutas, ¿qué clave encuentra si le das «d»?
+options:
+  - coco
+  - durazno
+  - Ninguna
+answer: 1
+explain: Es la primera palabra que no va antes de la «d».
+```
 
 ## ¿Hash u ordenado?
 

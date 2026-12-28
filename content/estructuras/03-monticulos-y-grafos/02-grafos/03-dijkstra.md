@@ -140,6 +140,17 @@ Camino a 5: 0 2 1 3 4 5 (costo 13)
 
 Los nodos terminan en orden de distancia. El 1 entra primero a la cola con distancia 4, desde 0, pero al terminar el 2 mejora a 3, y esa copia sale antes. La copia vieja, con 4, sale después y se ignora porque el 1 ya está listo.
 
+```pip
+idea: Dijkstra se parece al recorrido en anchura, pero con una cola con prioridad que entrega siempre el nodo más cercano.
+question: Un nodo entra a la cola con distancia 9, y después otra vez con 6. ¿Qué copia sale primero?
+options:
+  - La de 9, porque entró antes
+  - La de 6
+  - Las dos a la vez
+answer: 1
+explain: Sale la de menor distancia. La otra se ignora, porque el nodo ya está listo.
+```
+
 Cada arista se relaja a lo más una vez por cada extremo, y cada relajación agrega un elemento a la cola, así que Dijkstra cuesta O((n + m) log n). Para guardar el camino se usa `padre`, igual que en BFS.
 
 ```quiz
@@ -156,6 +167,10 @@ explain: El nodo que sale tiene la menor distancia entre los no terminados. Cual
 ## Pesos negativos
 
 Dijkstra supone que agregar aristas nunca acorta un camino. Con un peso negativo eso deja de ser cierto: un nodo terminado podría mejorar después, por un camino que pasa por la arista negativa, y el algoritmo ya no lo revisaría. Para esos grafos existen otros algoritmos, más lentos.
+
+```pip
+idea: Un nodo listo no se vuelve a revisar. Eso hace rápido a Dijkstra, y también es la razón de que falle con pesos negativos.
+```
 
 ```quiz
 question: Si todas las aristas pesan lo mismo, ¿qué algoritmo basta para los caminos más cortos?

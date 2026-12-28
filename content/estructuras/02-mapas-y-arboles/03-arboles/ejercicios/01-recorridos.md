@@ -231,3 +231,11 @@ int main(void) {
 Los tres recorridos visitan los mismos nodos con la misma recursión: solo cambia si la clave se muestra antes de los subárboles (preorden), entre ellos (en orden) o después (postorden).
 
 En el segundo caso las claves llegan ordenadas y el árbol queda como una lista hacia la derecha. Por eso el preorden y el recorrido en orden coinciden, y el postorden sale al revés.
+
+<!-- pasos -->
+1. Las tres funciones parten igual: si el subárbol está vacío, no hacen nada.
+2. Cada una hace tres cosas: muestra el nodo, recorre el lado izquierdo y recorre el derecho.
+3. Lo único que cambia es cuándo se muestra el nodo: antes, entre los dos lados o después.
+
+<!-- ojo -->
+El lado izquierdo va siempre antes que el derecho, también en postorden.

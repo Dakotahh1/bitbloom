@@ -44,6 +44,17 @@ int main(void) {
 
 El medio se calcula como `izq + (der - izq) / 2` y no como `(izq + der) / 2` porque, con arreglos enormes, la suma `izq + der` podría pasarse del máximo de un `int`.
 
+```pip
+idea: La búsqueda binaria solo sirve si el arreglo está ordenado. Si no lo está, puede descartar justo la mitad donde estaba el dato.
+question: Con 1000 datos hace a lo más 10 comparaciones. ¿Cuántas más necesita con 2000?
+options:
+  - "1"
+  - "10"
+  - "1000"
+answer: 0
+explain: La primera descarta la mitad, y deja 1000.
+```
+
 ¿Cuántas comparaciones hace? Con 10 datos, a lo más 4. Con un millón, unas 20, porque hay que dividir un millón por 2 unas 20 veces para llegar a 1. Ese número es el logaritmo en base 2 de la cantidad de datos, y vas a verlo seguido en el tema de complejidad.
 
 ## Dónde iría un dato
@@ -66,6 +77,10 @@ int posicion(int *a, int n, int x) {
 ```
 
 En `{2, 5, 8, 12}`, `posicion` da 2 para el 8 y también 2 para el 6, que iría entre el 5 y el 8. Para un dato mayor que todos da `n`, el final.
+
+```pip
+idea: "Esa posición responde dos preguntas a la vez: dónde iría el dato y cuántos son menores que él."
+```
 
 ## Ordenado o desordenado
 

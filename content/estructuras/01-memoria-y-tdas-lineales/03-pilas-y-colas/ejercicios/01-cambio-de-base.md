@@ -125,3 +125,12 @@ int main(void) {
 El primer resto es el dígito de las unidades, el que va más a la derecha. Como la pila entrega primero lo último que entró, al vaciarla los dígitos aparecen de izquierda a derecha.
 
 `DIGITOS` es un arreglo global, así que sus letras existen hasta que termina el programa. Apilar `&DIGITOS[r]` es seguro y evita pedir memoria por cada dígito.
+
+<!-- pasos -->
+1. Si el número es cero, muéstralo y termina: no hay nada que dividir.
+2. Divide el número por la base una y otra vez, hasta que llegue a cero.
+3. En cada división, apila la letra que corresponde al resto.
+4. Después saca todo de la pila y muéstralo: sale en el orden correcto.
+
+<!-- ojo -->
+Lo que se apila es la dirección de una casilla del arreglo de letras, y no el resto.

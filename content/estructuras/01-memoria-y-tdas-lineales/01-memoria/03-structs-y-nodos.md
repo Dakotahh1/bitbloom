@@ -142,6 +142,17 @@ int main(void) {
 
 Fíjate en el ciclo que libera: guarda `p->sig` antes del `free`. Escribir `free(p); p = p->sig;` lee un campo de un nodo que ya se devolvió.
 
+```pip
+idea: A una cadena se llega solo por su cabeza. Si la pierdes, pierdes todos los nodos, aunque sigan en la memoria.
+question: ¿Qué pasa si recorres la cadena moviendo la propia cabeza?
+options:
+  - Nada, es lo mismo
+  - Al terminar ya no sabes dónde empieza
+  - Los nodos se liberan solos
+answer: 1
+explain: Por eso se recorre con otra variable, que parte apuntando al mismo lugar.
+```
+
 ## Insertar al comienzo
 
 Agregar un nodo al principio no requiere recorrer nada: el nodo nuevo apunta a la cabeza actual y pasa a ser la nueva cabeza.
@@ -157,6 +168,10 @@ Nodo *insertarAlInicio(Nodo *cabeza, int dato) {
 Quien llama guarda el resultado: `cabeza = insertarAlInicio(cabeza, 4);`. Funciona igual cuando la cadena está vacía, porque entonces `cabeza` vale `NULL` y el nodo nuevo queda apuntando a `NULL`.
 
 A diferencia de un arreglo, aquí insertar al comienzo cuesta lo mismo con 3 nodos que con un millón. Esa diferencia de costos es el corazón del ramo.
+
+```pip
+idea: Dibuja las cajas y las flechas antes de escribir. Casi todos los errores con punteros se notan en el dibujo.
+```
 
 ```quiz
 question: "¿Qué tiene de malo este ciclo? while (p != NULL) { free(p); p = p->sig; }"

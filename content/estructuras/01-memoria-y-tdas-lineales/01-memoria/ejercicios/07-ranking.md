@@ -156,3 +156,23 @@ int main(void) {
 `qsort` no sabe qué hay en el arreglo: a la comparación le pasa la dirección de dos elementos. Como cada elemento es un `Jugador *`, esa dirección es un `Jugador **`, y hay que desreferenciarla una vez para llegar al jugador.
 
 Ordenar punteros en vez de structs es más barato: cada intercambio mueve 4 bytes en lugar del struct completo. Es la misma idea que usan los TDAs de este ramo, que guardan direcciones (`void *`) y no copias de los datos.
+
+<!-- pasos -->
+1. La comparación recibe direcciones de casillas, y en cada casilla hay un puntero a un jugador.
+2. Saca de cada una su jugador.
+3. Si los puntajes son distintos, va primero el más alto.
+4. Si son iguales, decide el nombre.
+
+<!-- ojo -->
+Se ordenan punteros, y no jugadores: hay un nivel más que en un arreglo de structs.
+
+<!-- pregunta -->
+```quiz
+question: Pedro y Ana tienen 200 puntos, y Luz, 250. ¿En qué orden salen?
+options:
+  - Luz, Pedro, Ana
+  - Luz, Ana, Pedro
+  - Ana, Pedro, Luz
+answer: 1
+explain: Primero va el puntaje más alto. Con el mismo puntaje decide el nombre.
+```

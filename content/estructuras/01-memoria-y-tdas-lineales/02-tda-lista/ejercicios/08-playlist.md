@@ -199,3 +199,13 @@ int main(void) {
 El actual de la lista hace de cabezal de reproducción, y cada comando es una o dos operaciones: avanzar y, si se cayó del borde, saltar al otro extremo. La condición `list_current(playlist) != NULL` evita moverse en una lista vacía.
 
 El listado final es la parte delicada. Recorrer la lista mueve el actual, así que primero se guarda en `sonando` el puntero a la canción que suena. Al recorrer se comparan punteros, no nombres: con dos canciones iguales en la lista, como la `B` del último caso, comparar con `strcmp` marcaría las dos.
+
+<!-- pasos -->
+1. Lee un comando a la vez. Solo «AGREGAR» trae además un nombre.
+2. Al agregar, guarda una copia del nombre. Si la lista estaba vacía, esa canción queda como actual.
+3. Para avanzar o retroceder, si no hay más hacia ese lado, da la vuelta.
+4. Al quitar, si no quedó ninguna después, vuelve a la primera.
+5. Al final, anota cuál suena antes de recorrer la lista para mostrarla.
+
+<!-- ojo -->
+Recorrer la lista para mostrarla también mueve el actual.

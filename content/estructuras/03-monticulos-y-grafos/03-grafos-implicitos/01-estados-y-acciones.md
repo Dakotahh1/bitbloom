@@ -88,6 +88,17 @@ Los arreglos `df` y `dc` dicen cuánto cambian la fila y la columna con cada mov
 
 El BFS también explora la columna de la izquierda, que no lleva a ninguna parte, pero cuando llega a la salida, lo hace por el camino más corto.
 
+```pip
+idea: Con `f * C + c`, una casilla pasa a ser un número. Con la división y el resto por `C` recuperas la fila y la columna.
+question: En un mapa de 9 columnas, ¿dónde está la casilla número 20?
+options:
+  - Fila 2, columna 2
+  - Fila 2, columna 0
+  - Fila 9, columna 2
+answer: 0
+explain: "20 / 9 es 2, y el resto es 2. Al revés: 2 * 9 + 2 = 20."
+```
+
 ```quiz
 question: En un mapa de F filas y C columnas sin paredes, ¿cuántos estados y cuántas aristas tiene el grafo implícito, aproximadamente?
 options:
@@ -169,6 +180,10 @@ Pasos: 6
 ```
 
 Nadie escribió las aristas: cada estado calcula sus 6 vecinos cuando sale de la cola. Algunos vecinos son el mismo estado, como vaciar una jarra que ya estaba vacía, pero no importa, porque ya están marcados.
+
+```pip
+idea: Un estado guarda todo lo que influye en lo que puedes hacer después. Con una sola jarra no alcanza, porque pasar agua depende de las dos.
+```
 
 ## Estados que no caben en un arreglo
 

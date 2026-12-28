@@ -1,0 +1,164 @@
+- question: ¿Qué es una lista enlazada?
+  also:
+    - lista simplemente enlazada
+    - para qué sirven la cabeza y la cola
+  lesson: lista-de-nodos
+  answer: |
+    Es una cadena de nodos donde cada uno apunta al siguiente. Un struct guarda la **cabeza** (el primero), la **cola** (el último) y el tamaño.
+
+    A diferencia de un arreglo, los datos no están juntos en la memoria. Agregar en los extremos es rápido, pero para llegar a la posición 50 hay que pasar por las anteriores.
+- question: ¿Qué diferencia hay entre una lista enlazada y un arreglo?
+  also:
+    - cuándo conviene una lista enlazada
+    - ventajas de una lista enlazada
+  lesson: lista-de-nodos#cuanto-cuesta-cada-operacion
+  answer: |
+    La lista conviene si agregas y sacas mucho en los extremos, o en un lugar donde ya estás parado: solo cambian unos punteros.
+
+    El arreglo conviene si lees por posición, porque llega directo a cualquier casilla.
+- question: ¿Qué diferencia hay entre Lista y Nodo?
+  also:
+    - para qué sirve el struct Lista
+    - por qué la función recibe un Lista *
+  lesson: lista-de-nodos
+  answer: |
+    `Nodo` es una pieza: un dato y el enlace al que sigue. `Lista` es el conjunto: sabe dónde empieza, dónde termina y cuántos hay.
+
+    Las funciones reciben un `Lista *`. Así cambian la cabeza y la cola sin que el programa tenga que guardarlas cada vez.
+- question: ¿Cómo agrego un nodo al final?
+  also:
+    - pushBack en una lista enlazada
+    - para qué guardo un puntero a la cola
+  lesson: lista-de-nodos#crear-agregar-y-sacar
+  answer: |
+    Con un puntero a la cola no hay que recorrer nada: ella apunta al nuevo, y el nuevo pasa a ser la cola.
+
+    ```c
+    if (L->cola == NULL) {
+        L->cabeza = n;      /* estaba vacía */
+    } else {
+        L->cola->sig = n;
+    }
+    L->cola = n;
+    ```
+- question: ¿Cómo elimino un nodo de una lista enlazada?
+  also:
+    - borrar un nodo del medio
+    - para eliminar necesito el nodo anterior
+  lesson: lista-doble#insertar-y-eliminar-en-medio
+  answer: |
+    El nodo **anterior** tiene que apuntar al que sigue, y después se libera el que sale:
+
+    ```c
+    ant->sig = x->sig;
+    free(x);
+    ```
+
+    En una lista simple, al anterior hay que ir llevándolo en el recorrido. Si el que sale es el primero, lo que cambia es la cabeza. Si es el último, también la cola.
+- question: ¿Por qué falla mi lista cuando queda vacía?
+  also:
+    - la lista se cae al borrar el último elemento
+    - la cola apunta a un nodo liberado
+    - casos borde de una lista
+    - cambiar la cola al sacar el único nodo
+  lesson: lista-de-nodos#crear-agregar-y-sacar
+  answer: |
+    Porque al sacar el único nodo cambian **las dos**: la cabeza y la cola quedan en `NULL`. Si olvidas la cola, sigue apuntando al nodo liberado, y lo próximo que agregues se engancha ahí.
+
+    Prueba siempre con la lista vacía, con un nodo y con varios.
+- question: ¿Por qué cuesta tanto sacar el último?
+  also:
+    - popBack recorre toda la lista
+    - encontrar el penúltimo nodo
+  lesson: lista-de-nodos#cuanto-cuesta-cada-operacion
+  answer: |
+    Porque el penúltimo tiene que pasar a ser la cola, y en una lista simple ningún nodo sabe quién lo apunta. Hay que buscarlo desde la cabeza.
+
+    En una lista doble es inmediato: es `cola->ant`.
+- question: ¿Qué es una lista doblemente enlazada?
+  also:
+    - diferencia entre lista simple y lista doble
+    - para qué sirve el puntero ant
+  lesson: lista-doble
+  answer: |
+    Es una lista donde cada nodo apunta al siguiente **y al anterior**. Así se puede retroceder, y sacar el último no obliga a recorrerla.
+
+    El costo es un puntero más por nodo, y mantener los dos enlaces al insertar y al eliminar.
+- question: ¿Cómo inserto un nodo en una lista doble?
+  also:
+    - los cuatro punteros al insertar
+    - insertar entre dos nodos
+  lesson: lista-doble#insertar-y-eliminar-en-medio
+  answer: |
+    Entre `a` y `b` cambian cuatro punteros. Primero los del nuevo, y después los de sus vecinos:
+
+    ```c
+    n->ant = a;
+    n->sig = b;
+    a->sig = n;
+    b->ant = n;
+    ```
+
+    Si no hay `b`, el nuevo es la cola.
+- question: ¿Cómo elimino un nodo de una lista doble?
+  also:
+    - sacar un nodo que está entre otros dos
+    - eliminar el actual en una lista doble
+  lesson: lista-doble#insertar-y-eliminar-en-medio
+  answer: |
+    Haz que sus vecinos se apunten entre sí, y libéralo:
+
+    ```c
+    x->ant->sig = x->sig;
+    x->sig->ant = x->ant;
+    free(x);
+    ```
+
+    Antes revisa que existan: si no hay anterior, cambia la cabeza, y si no hay siguiente, la cola.
+- question: ¿Qué es una lista circular?
+  also:
+    - el último apunta al primero
+    - para qué sirve una lista circular
+  lesson: circulares-y-dos-punteros#listas-circulares
+  answer: |
+    Es una lista donde el último nodo apunta al primero, en vez de a `NULL`. Sirve para lo que va en ronda: los turnos de un juego, o canciones que se repiten.
+
+    Basta con guardar el último, porque el primero es `ultimo->sig`.
+- question: ¿Cómo recorro una lista circular?
+  also:
+    - el recorrido de una lista circular no termina
+    - do while en una lista circular
+    - cuándo parar en una lista circular
+  lesson: circulares-y-dos-punteros#listas-circulares
+  answer: |
+    Hasta volver al nodo donde partiste, porque `NULL` nunca aparece:
+
+    ```c
+    Nodo *p = ultimo->sig;
+    do {
+        printf("%d ", p->dato);
+        p = p->sig;
+    } while (p != ultimo->sig);
+    ```
+- question: ¿Cómo encuentro el nodo del medio?
+  also:
+    - puntero lento y puntero rápido
+    - dos punteros a distinta velocidad
+    - rapido->sig->sig
+  lesson: circulares-y-dos-punteros#dos-punteros-a-distinta-velocidad
+  answer: |
+    Con dos punteros: uno avanza de a un nodo y el otro, de a dos. Cuando el rápido llega al final, el lento va en la mitad.
+
+    ```c
+    while (rapido != NULL && rapido->sig != NULL) {
+        lento = lento->sig;
+        rapido = rapido->sig->sig;
+    }
+    ```
+- question: ¿Cómo sé si una lista tiene un ciclo?
+  also:
+    - detectar un ciclo en una lista enlazada
+    - un nodo que apunta hacia atrás
+  lesson: circulares-y-dos-punteros#dos-punteros-a-distinta-velocidad
+  answer: |
+    Con un puntero lento y otro rápido. Si hay un ciclo, el rápido da vueltas adentro y termina alcanzando al lento: apuntan al mismo nodo. Si llega a `NULL`, no hay ciclo.

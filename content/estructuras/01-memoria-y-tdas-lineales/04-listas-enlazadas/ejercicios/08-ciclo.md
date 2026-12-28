@@ -197,3 +197,24 @@ Dentro del ciclo, el rápido se acerca al lento un nodo por vuelta, así que no 
 La segunda parte se apoya en una cuenta. Si hay `m` nodos antes del ciclo y los punteros se encuentran `d` nodos después de la entrada, el lento caminó `m + d` y el rápido el doble. La diferencia, `m + d`, es un número entero de vueltas al ciclo. Entonces, desde el punto de encuentro, avanzar `m` nodos más completa vueltas enteras y deja justo en la entrada, que es también adonde llega en `m` pasos un puntero que parte de la cabeza.
 
 Este método se conoce como el algoritmo de Floyd, o de la tortuga y la liebre.
+
+<!-- pasos -->
+1. Avanza con dos punteros: uno de a un nodo y el otro de a dos.
+2. Si el rápido llega al final, no hay ciclo. Si se encuentran, los dos están adentro.
+3. Para el largo, deja uno quieto y cuenta cuántos pasos demora el otro en volver a él.
+4. Para los nodos de antes, parte igual, hasta que se encuentren.
+5. Después devuelve uno al comienzo y avanza los dos de a uno. Donde se juntan empieza el ciclo.
+
+<!-- ojo -->
+El rápido cruza dos nodos en cada paso: antes de avanzar, revisa que existan los dos.
+
+<!-- pregunta -->
+```quiz
+question: La entrada es «5 4». ¿Qué largo tiene el ciclo?
+options:
+  - "5"
+  - "1"
+  - "4"
+answer: 1
+explain: "Las posiciones van de 0 a 4: el último nodo se apunta a sí mismo."
+```

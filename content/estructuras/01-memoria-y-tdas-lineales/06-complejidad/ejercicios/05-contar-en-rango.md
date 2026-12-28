@@ -186,3 +186,23 @@ int main(void) {
 En un arreglo ordenado, los datos que caen en `[lo, hi]` están todos juntos. Basta con saber dónde empieza ese tramo, `posicion(lo)`, y dónde empieza lo que viene después, `posicion(hi + 1)`. La resta es la cantidad, aunque haya datos repetidos y aunque `lo` o `hi` no estén en el arreglo.
 
 Cada consulta cuesta dos búsquedas de unas 18 comparaciones con 200 000 datos. Recorrer el arreglo serían 200 000 comparaciones por consulta, unas 10 000 veces más.
+
+<!-- pasos -->
+1. Escribe la búsqueda de la primera posición con un valor mayor o igual a otro, partiendo el tramo por la mitad.
+2. Esa posición también dice cuántos datos son menores que ese valor.
+3. Úsala para saber cuántos quedan antes del rango.
+4. Úsala otra vez para saber cuántos hay hasta el final del rango, y resta.
+
+<!-- ojo -->
+Con muchos datos, recorrer el tramo para contar es tan lento como recorrerlo todo.
+
+<!-- pregunta -->
+```quiz
+question: Los datos son 2, 5, 5 y 8. ¿Cuántos caen en el rango [5, 8]?
+options:
+  - "1"
+  - "2"
+  - "3"
+answer: 2
+explain: "Los dos 5 y el 8: las puntas también cuentan."
+```

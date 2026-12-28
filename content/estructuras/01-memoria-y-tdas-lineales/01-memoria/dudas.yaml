@@ -1,0 +1,251 @@
+- question: ¿Qué es el stack?
+  also:
+    - la pila de llamadas
+    - dónde se guardan las variables locales
+    - qué es un marco
+  lesson: donde-vive-cada-dato#el-stack-es-una-pila
+  answer: |
+    Es la zona de la memoria donde viven las variables locales y los parámetros. Cada llamada apila un **marco** con las suyas, y al terminar ese marco se saca, con todo lo que tenía.
+
+    Por eso una variable local no conserva su valor entre una llamada y otra.
+- question: ¿Qué es el heap?
+  also:
+    - memoria dinámica
+    - diferencia entre stack y heap
+    - cuándo uso malloc
+  lesson: donde-vive-cada-dato#tres-zonas
+  answer: |
+    Es la zona de donde sale lo que pides con `malloc`, `calloc` o `realloc`. Dura hasta que llamas a `free`, aunque ya haya terminado la función que lo pidió.
+
+    Úsalo cuando el dato tiene que seguir vivo después de la función, o cuando no sabes de antemano cuánto espacio vas a necesitar.
+- question: ¿Qué hace static en una variable?
+  also:
+    - una variable que recuerda su valor entre llamadas
+    - variable estática dentro de una función
+  lesson: donde-vive-cada-dato#tres-zonas
+  answer: |
+    La guarda en la zona estática: existe durante todo el programa y conserva su valor entre una llamada y otra. El valor inicial se le da una sola vez.
+
+    ```c
+    static int total = 0;
+    ```
+- question: ¿Por qué no puedo devolver la dirección de una variable local?
+  also:
+    - address of stack memory associated with local variable returned
+    - devolver un arreglo desde una función
+    - return &x
+  lesson: donde-vive-cada-dato#la-trampa-de-las-variables-locales
+  answer: |
+    Porque la variable deja de existir cuando la función termina, y el puntero queda apuntando a memoria que se va a volver a usar.
+
+    Si el dato tiene que salir de la función, pídelo con `malloc` y devuelve ese puntero. Quien lo recibe es quien debe llamar a `free`.
+- question: ¿Cómo cambio una variable desde otra función?
+  also:
+    - pasar una dirección a una función
+    - paso por referencia
+    - la función no cambia mi variable
+  lesson: donde-vive-cada-dato#pasar-la-direccion
+  answer: |
+    Un parámetro es una copia. Para cambiar la original, pasa su dirección con `&` y, en la función, llega a ella con `*`:
+
+    ```c
+    void duplicar(int *n) {
+        *n = *n * 2;
+    }
+
+    duplicar(&edad);
+    ```
+- question: ¿Qué significa Nodo **?
+  also:
+    - puntero a puntero
+    - para qué sirve el doble asterisco
+    - cambiar la cabeza desde una función
+  lesson: donde-vive-cada-dato#pasar-la-direccion
+  answer: |
+    Es la dirección de un puntero. Sirve para que una función cambie la cabeza de quien la llama:
+
+    ```c
+    void vaciar(Nodo **cabeza) {
+        *cabeza = NULL;
+    }
+
+    vaciar(&cabeza);
+    ```
+
+    Es la misma idea que pasar la dirección de un `int`. Lo que se cambia ahora es un puntero.
+- question: ¿Qué diferencia hay entre malloc y calloc?
+  also:
+    - para qué sirve calloc
+    - un arreglo que parte en cero
+    - malloc deja basura
+  lesson: pedir-y-devolver#calloc-para-contadores
+  answer: |
+    Los dos reservan memoria en el heap. `malloc` la deja con basura, y `calloc`, en cero. También se escriben distinto:
+
+    ```c
+    int *a = malloc(10 * sizeof(int));
+    int *b = calloc(10, sizeof(int));
+    ```
+
+    `calloc` es cómodo para los contadores.
+- question: ¿Qué hace realloc?
+  also:
+    - agrandar un arreglo
+    - un arreglo que crece
+    - por qué realloc devuelve un puntero
+  lesson: pedir-y-devolver#realloc-para-crecer
+  answer: |
+    Cambia el tamaño de un bloque y conserva lo que tenía. Puede moverlo a otro lugar, así que desde ahí se usa el puntero que devuelve:
+
+    ```c
+    int *nuevo = realloc(v, capacidad * sizeof(int));
+    if (nuevo != NULL) {
+        v = nuevo;
+    }
+    ```
+
+    Con el puntero auxiliar no pierdes el original si falla.
+- question: ¿Qué es una fuga de memoria?
+  also:
+    - se me olvidó hacer free
+    - olvidar un free
+    - memory leak
+    - qué pasa si no hago free
+    - olvidé liberar la memoria
+  lesson: pedir-y-devolver#los-cuatro-errores-clasicos
+  answer: |
+    Es memoria que pediste y nunca devolviste. El programa funciona, pero ocupa cada vez más.
+
+    Por cada `malloc` tiene que haber un `free`. Cuidado con cambiar el valor de un puntero antes de liberar lo que tenía: después ya no hay cómo llegar a ese bloque.
+- question: ¿Qué es un puntero colgante?
+  also:
+    - usar memoria después de free
+    - por qué conviene poner NULL después de free
+  lesson: pedir-y-devolver#los-cuatro-errores-clasicos
+  answer: |
+    Es un puntero a memoria que ya devolviste. A veces parece funcionar y a veces lee basura, porque ese espacio se puede volver a usar.
+
+    Si el puntero va a seguir existiendo, asígnale `NULL` después del `free`. Así el error se nota de inmediato.
+- question: ¿Por qué me sale un acceso inválido a memoria?
+  also:
+    - segmentation fault
+    - usar un puntero que vale NULL
+    - el programa se cae al recorrer los nodos
+  lesson: pedir-y-devolver#los-cuatro-errores-clasicos
+  answer: |
+    Casi siempre usaste `*p` o `p->campo` cuando `p` valía `NULL`. Pregunta antes de usarlo:
+
+    ```c
+    while (p != NULL && p->dato != buscado) {
+        p = p->sig;
+    }
+    ```
+
+    El orden importa: primero se revisa que haya un nodo, y después se mira su dato.
+- question: ¿Qué tamaño le paso a malloc?
+  also:
+    - sizeof(Nodo) o sizeof(Nodo *)
+    - cuántos bytes pido
+  lesson: structs-y-nodos#un-struct-en-el-heap
+  answer: |
+    El de **lo que vas a guardar**. Para un nodo es `sizeof(Nodo)`: `sizeof(Nodo *)` es solo el tamaño de una dirección, y faltaría espacio.
+
+    Para un arreglo, multiplica por la cantidad: `malloc(n * sizeof(int))`. Si el arreglo guarda punteros, ahí sí va `sizeof(Nodo *)`.
+- question: ¿Cuándo uso el punto y cuándo la flecha?
+  also:
+    - diferencia entre . y ->
+    - la flecha en un puntero a struct
+    - member reference type is a pointer
+  lesson: structs-y-nodos#un-struct-en-el-heap
+  answer: |
+    El punto es para un struct, y la flecha, para un **puntero** a struct: `a->nota` es lo mismo que `(*a).nota`.
+
+    A los nodos se llega casi siempre por un puntero, así que ahí va la flecha.
+- question: ¿Por qué tengo que pedir memoria para el nombre?
+  also:
+    - un struct con un campo char *
+    - strcpy en un campo puntero
+    - malloc(strlen(nombre) + 1)
+  lesson: structs-y-nodos#un-struct-en-el-heap
+  answer: |
+    Porque un campo `char *` es solo una dirección: el struct no trae espacio para el texto. Pídelo aparte, con un byte más para el `'\0'`:
+
+    ```c
+    a->nombre = malloc(strlen(nombre) + 1);
+    strcpy(a->nombre, nombre);
+    ```
+
+    Al liberar, primero va el nombre y después el struct.
+- question: ¿Qué es una copia superficial?
+  also:
+    - copiar un struct con =
+    - dos structs comparten el mismo texto
+    - al cambiar uno cambia el otro
+  lesson: structs-y-nodos#copiar-un-struct-no-copia-lo-que-apunta
+  answer: |
+    Es lo que hace `=` con un struct: copia campo por campo, y de un puntero copia solo la dirección. Los dos quedan apuntando al mismo texto.
+
+    Para que sean independientes, pide memoria nueva y copia el texto con `strcpy`.
+- question: ¿Qué es un nodo?
+  also:
+    - un struct que apunta a otro igual
+    - por qué se escribe struct Nodo *sig
+    - unknown type name 'Nodo'
+  lesson: structs-y-nodos#nodos-que-apuntan-a-nodos
+  answer: |
+    Es un struct que guarda un dato y la dirección del nodo que sigue:
+
+    ```c
+    typedef struct Nodo {
+        int dato;
+        struct Nodo *sig;
+    } Nodo;
+    ```
+
+    El último apunta a `NULL`. Adentro se escribe `struct Nodo` porque el nombre corto recién existe al terminar el `typedef`.
+- question: ¿Cómo recorro una cadena de nodos?
+  also:
+    - mostrar todos los nodos
+    - p = p->sig
+    - contar los nodos
+  lesson: structs-y-nodos#nodos-que-apuntan-a-nodos
+  answer: |
+    Parte en la cabeza y avanza hasta `NULL`, con otra variable para no perder el comienzo:
+
+    ```c
+    for (Nodo *p = cabeza; p != NULL; p = p->sig) {
+        printf("%d\n", p->dato);
+    }
+    ```
+- question: ¿Cómo libero una cadena de nodos?
+  also:
+    - liberar una lista de nodos
+    - liberar todos los nodos
+    - free dentro de un ciclo
+  lesson: structs-y-nodos#nodos-que-apuntan-a-nodos
+  answer: |
+    De a uno, anotando cuál sigue **antes** de liberar:
+
+    ```c
+    while (p != NULL) {
+        Nodo *siguiente = p->sig;
+        free(p);
+        p = siguiente;
+    }
+    ```
+
+    Después del `free` ya no puedes leer `p->sig`.
+- question: ¿Cómo inserto un nodo al comienzo?
+  also:
+    - agregar al principio de la cadena
+    - por qué la función devuelve la cabeza
+  lesson: structs-y-nodos#insertar-al-comienzo
+  answer: |
+    El nodo nuevo apunta a la cabeza que había y pasa a ser la cabeza:
+
+    ```c
+    n->sig = cabeza;
+    cabeza = n;
+    ```
+
+    Si lo haces en una función, devuelve la nueva cabeza y guárdala en quien la llamó: adentro solo cambias una copia.

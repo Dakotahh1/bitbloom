@@ -354,3 +354,13 @@ int main(void) {
 Cada rotación cambia exactamente tres punteros: el del subárbol que se traspasa, el que une a los dos nodos y el que devuelve la función para que quien llama lo conecte. Las alturas se actualizan de abajo hacia arriba: el nodo que bajó primero y después el que subió, que depende de él.
 
 Las alturas de los ancestros también pueden cambiar, como en el segundo caso, donde 50 baja de altura 3 a 2. Eso lo resuelve `rotarEn`, que actualiza cada nodo del camino a la vuelta de la recursión.
+
+<!-- pasos -->
+1. Guarda el hijo que va a subir.
+2. El subárbol que está entre los dos cambia de padre: queda colgando del nodo que baja.
+3. El nodo que baja pasa a ser hijo del que sube.
+4. Actualiza la altura de los dos y devuelve el que subió.
+5. La otra rotación es igual, con los lados cambiados.
+
+<!-- ojo -->
+Actualiza primero la altura del que quedó abajo: la del otro depende de ella.

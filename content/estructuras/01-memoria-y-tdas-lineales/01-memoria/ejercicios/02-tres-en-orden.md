@@ -97,3 +97,23 @@ int main(void) {
 `ordenar` recibe direcciones y se las pasa tal cual a `intercambiar`: `a` ya es un `int *`, así que no lleva `&`. Las dos primeras comparaciones llevan el mayor al final, como una pasada de burbuja, y la tercera ordena los dos que quedan.
 
 Si los parámetros fueran `int` en vez de `int *`, las funciones cambiarían copias y `main` seguiría viendo los valores originales.
+
+<!-- pasos -->
+1. Para intercambiar dos variables, guarda el valor de una en otra parte antes de pisarlo.
+2. Compara la primera con la segunda, y cámbialas si están al revés.
+3. Haz lo mismo con la segunda y la tercera. Con eso, la mayor ya quedó en su lugar.
+4. Las dos primeras pueden haber quedado desordenadas: compáralas otra vez.
+
+<!-- ojo -->
+Dentro de «ordenar» ya tienes direcciones, y «intercambiar» recibe justo eso.
+
+<!-- pregunta -->
+```quiz
+question: Los valores son 9, 2 y 5. Comparas los dos primeros y los cambias. ¿Cómo quedan los tres?
+options:
+  - "2 5 9"
+  - "2 9 5"
+  - "5 2 9"
+answer: 1
+explain: Se movieron solo esos dos. Todavía falta comparar el segundo con el tercero.
+```

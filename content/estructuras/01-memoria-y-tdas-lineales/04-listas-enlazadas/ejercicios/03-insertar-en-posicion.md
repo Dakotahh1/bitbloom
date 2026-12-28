@@ -260,3 +260,13 @@ int main(void) {
 Los dos extremos ya tienen su función, y además son los que mueven la cabeza o la cola. Reutilizarlos deja un solo caso nuevo: el del medio, donde ni la cabeza ni la cola cambian.
 
 Para insertar en la posición `pos` hay que llegar al nodo anterior, el de la posición `pos - 1`, porque en una lista simple un nodo solo se puede enganchar detrás de otro. El orden de las dos asignaciones importa: primero `n->sig = ant->sig` y después `ant->sig = n`. Al revés, se perdería el resto de la lista.
+
+<!-- pasos -->
+1. Si la posición es negativa o mayor que el tamaño, no hagas nada y avisa.
+2. Si es el comienzo o el final, usa las funciones que ya están.
+3. Si no, avanza hasta el nodo que va justo antes de esa posición.
+4. Haz que el nuevo apunte al que seguía, y después, que el anterior apunte al nuevo.
+5. Suma uno al tamaño.
+
+<!-- ojo -->
+Las funciones que ya están también cuentan el nodo nuevo. No lo cuentes dos veces.

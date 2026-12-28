@@ -89,6 +89,17 @@ Productos: 3
 
 El valor llega como `void *`: para leerlo se convierte a `int *` y se desreferencia, `*(int *) par->value`.
 
+```pip
+idea: La clave es lo que sabes, y el valor, lo que quieres averiguar. Antes de programar, decide cuál es cuál.
+question: Quieres saber cuántas unidades quedan de cada producto. ¿Qué va como clave?
+options:
+  - La cantidad
+  - El nombre del producto
+  - Las dos cosas juntas
+answer: 1
+explain: Partes del nombre y llegas a la cantidad. Además, dos productos pueden tener la misma cantidad, y las claves no se repiten.
+```
+
 ## Cambiar un valor
 
 Como `map_insert` no hace nada si la clave ya existe, insertar de nuevo no cambia un precio. Se busca el par y se cambia su valor:
@@ -102,6 +113,10 @@ if (par != NULL) {
 
 > [!WARNING]
 > `map_insert(precios, "pan", nuevoEntero(2100))` no cambia nada, y el entero nuevo queda reservado sin que nadie lo libere.
+
+```pip
+idea: "Casi todo lo que se hace con un mapa empieza igual: buscar la clave y ver si está. Lo que cambia es qué haces en cada caso."
+```
 
 ```quiz
 question: ¿Qué hace map_insert(M, "pan", v) si "pan" ya es una clave del mapa?

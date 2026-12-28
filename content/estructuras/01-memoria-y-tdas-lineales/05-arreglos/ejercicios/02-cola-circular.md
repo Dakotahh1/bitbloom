@@ -277,3 +277,23 @@ int main(void) {
 Guardar `cantidad` en vez de un índice para el final evita una ambigüedad clásica. Con solo `frente` y `final`, una cola llena y una vacía pueden tener los dos índices en la misma casilla, y no se sabe cuál de las dos es. Con `cantidad`, llena es `cantidad == capacidad` y vacía es `cantidad == 0`.
 
 El `%` es lo que hace circular al arreglo: cuando un índice llega a `capacidad`, vuelve a 0. Ninguna operación mueve los datos, así que encolar y desencolar cuestan lo mismo con 3 datos que con un millón.
+
+<!-- pasos -->
+1. Para encolar, revisa si está llena: la cantidad llegó a la capacidad.
+2. La casilla del dato nuevo está tantos lugares después del frente como datos hay. Si se pasa del final, da la vuelta.
+3. Escribe el dato y suma uno a la cantidad.
+4. Para desencolar, revisa si está vacía. Si no, toma el dato del frente, avanza el frente y resta uno.
+
+<!-- ojo -->
+Al avanzar, el frente también puede pasarse del final.
+
+<!-- pregunta -->
+```quiz
+question: La capacidad es 5, el frente está en la casilla 4 y hay 2 datos. ¿En qué casillas están?
+options:
+  - "4 y 5"
+  - "4 y 0"
+  - "3 y 4"
+answer: 1
+explain: Después de la casilla 4 viene la 0.
+```

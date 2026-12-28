@@ -40,6 +40,17 @@ Días 3 a 4: 0 mm
 
 Preparar `acum` cuesta O(n), y después cada pregunta cuesta O(1). Con `q` preguntas, el total baja de O(n·q) a O(n + q).
 
+```pip
+idea: Si vas a hacer la misma cuenta muchas veces, busca qué parte puedes dejar lista desde antes.
+question: lluvia tiene 8 casillas y acum, 9. ¿Qué guarda acum[0]?
+options:
+  - La lluvia del primer día
+  - Un cero
+  - El total
+answer: 1
+explain: Es lo que llovió en los primeros cero días. Así, un tramo que parte en el día 0 no es un caso aparte.
+```
+
 ## Dos punteros
 
 ¿Hay dos números en un arreglo **ordenado** que sumen `k`? Probar todos los pares es O(n²). Con un índice en cada extremo basta una pasada: si la suma es muy chica, el de la izquierda avanza; si es muy grande, el de la derecha retrocede.
@@ -72,6 +83,10 @@ int main(void) {
 ```
 
 ¿Por qué no se pierde ningún par? Si `a[i] + a[j]` es menor que `k`, `a[i]` sumado con cualquier otro dato que quede también se queda corto, porque `a[j]` es el mayor que queda. Ese `a[i]` ya no sirve y se puede descartar. Con la suma muy grande, lo mismo vale para `a[j]`. Cada paso descarta un dato, así que son a lo más `n` pasos.
+
+```pip
+idea: Una solución rápida es la que puede descartar sin mirar. Pregúntate qué opciones ya sabes que no sirven.
+```
 
 ## Contar en un arreglo
 

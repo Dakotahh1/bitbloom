@@ -1,0 +1,200 @@
+- question: ¿Qué es un TDA?
+  also:
+    - tipo de dato abstracto
+    - diferencia entre TDA y estructura de datos
+  lesson: que-es-un-tda#el-que-y-el-como
+  answer: |
+    Es un tipo definido por **lo que se puede hacer** con él, sin decir cómo está hecho. Una lista, por ejemplo: agregar al final, sacar el primero, avanzar.
+
+    La **estructura de datos** es el cómo: nodos enlazados, un arreglo. Un mismo TDA se puede armar con estructuras distintas, y el programa que lo usa no cambia.
+- question: ¿Cómo uso list.h?
+  also:
+    - cómo creo una lista
+    - '#include "list.h"'
+    - por qué list.h va entre comillas
+  lesson: que-es-un-tda#usar-la-lista
+  answer: |
+    Inclúyela con comillas, porque no es de la biblioteca estándar, y crea una lista:
+
+    ```c
+    #include "list.h"
+
+    List *L = list_create();
+    list_pushBack(L, dato);
+    ```
+
+    `dato` es un puntero: la lista guarda direcciones.
+- question: ¿Qué es void *?
+  also:
+    - puntero genérico
+    - por qué la lista guarda void *
+    - guardar cualquier tipo en una lista
+  lesson: que-es-un-tda#usar-la-lista
+  answer: |
+    Es un puntero que no dice a qué tipo apunta, así que sirve para cualquiera. Por eso una misma lista puede guardar números, textos o structs.
+
+    Para usar el dato, recíbelo en un puntero de su tipo: `int *x = list_first(L);`. C hace la conversión solo.
+- question: ¿Por qué todos los datos de mi lista son iguales?
+  also:
+    - todos los elementos de mi lista son el mismo
+    - se repite el último elemento
+    - la lista muestra siempre el último valor
+    - se repite el mismo número en toda la lista
+  lesson: que-es-un-tda#usar-la-lista
+  answer: |
+    Porque agregaste siempre la misma dirección, como `&x`. La lista no copia el dato: guarda dónde está. Al final, todas las casillas miran la misma variable.
+
+    Pide memoria para cada uno:
+
+    ```c
+    int *p = malloc(sizeof(int));
+    *p = x;
+    list_pushBack(L, p);
+    ```
+- question: ¿list_destroy libera mis datos?
+  also:
+    - cómo libero una lista
+    - liberar los datos de la lista
+    - diferencia entre list_clean y list_destroy
+  lesson: que-es-un-tda#usar-la-lista
+  answer: |
+    No: libera la lista, pero no lo que pediste tú. Primero saca y libera cada dato:
+
+    ```c
+    int *x;
+    while ((x = list_popFront(L)) != NULL) {
+        free(x);
+    }
+    list_destroy(L);
+    ```
+
+    `list_clean` tampoco los libera: solo deja la lista vacía.
+- question: ¿Cómo recorro una lista?
+  also:
+    - pasar por todos los datos de la lista
+    - list_first y list_next
+    - recorrer la lista al revés
+  lesson: recorrer-y-modificar#recorrer
+  answer: |
+    Parte con el primero y avanza hasta `NULL`:
+
+    ```c
+    for (int *x = list_first(L); x != NULL; x = list_next(L)) {
+        printf("%d\n", *x);
+    }
+    ```
+
+    Al revés es igual, con `list_last` y `list_prev`.
+- question: ¿Qué es el actual de una lista?
+  also:
+    - para qué sirve list_current
+    - la lista recuerda una posición
+  lesson: recorrer-y-modificar
+  answer: |
+    Es el dato en que está parada la lista, como un dedo sobre el papel. `list_first` y `list_last` lo llevan a un extremo, y `list_next` y `list_prev` lo mueven un paso.
+
+    `list_pushCurrent` y `list_popCurrent` trabajan justo ahí. `list_current` solo lo mira.
+- question: ¿Cómo saco el primero de la lista?
+  also:
+    - list_popFront
+    - diferencia entre list_first y list_popFront
+    - sacar el último
+  lesson: recorrer-y-modificar#las-operaciones-completas
+  answer: |
+    Con `list_popFront`, que lo saca y lo devuelve. `list_first` solo lo mira: el dato sigue en la lista.
+
+    `list_popBack` saca el último. Las dos devuelven `NULL` si la lista está vacía.
+- question: ¿Cómo inserto en medio de una lista?
+  also:
+    - list_pushCurrent
+    - insertar después de un dato
+    - insertar antes de un dato
+  lesson: recorrer-y-modificar#insertar-en-medio
+  answer: |
+    Lleva el actual hasta el dato que va **antes**, y ahí usa `list_pushCurrent`, que inserta justo después.
+
+    Para insertar antes de un dato, retrocede uno con `list_prev`. Si ese dato es el primero, usa `list_pushFront`.
+- question: ¿Cómo elimino un dato mientras recorro la lista?
+  also:
+    - list_popCurrent
+    - sacar un elemento de la lista
+    - al eliminar se salta un dato
+  lesson: recorrer-y-modificar#eliminar-mientras-recorres
+  answer: |
+    Con `list_popCurrent`. El que seguía pasa a ser el actual, así que después de sacar no se avanza:
+
+    ```c
+    if (*x < 0) {
+        free(list_popCurrent(L));
+        x = list_current(L);
+    } else {
+        x = list_next(L);
+    }
+    ```
+
+    Si avanzas igual, te saltas uno.
+- question: ¿Por qué se pierde mi recorrido?
+  also:
+    - recorrer la misma lista dentro de otro recorrido
+    - el recorrido de la lista se corta antes
+  lesson: recorrer-y-modificar#eliminar-mientras-recorres
+  answer: |
+    Porque la lista tiene un solo actual. Si dentro del ciclo llamas a algo que recorre **la misma lista**, como una función que busca, el actual queda en otra parte.
+
+    Busca antes de empezar a recorrer, o usa una segunda lista.
+- question: ¿Cómo guardo structs en una lista?
+  also:
+    - una lista de productos
+    - lista de structs
+  lesson: guardar-structs#una-lista-de-productos
+  answer: |
+    Crea cada struct con `malloc` y agrega su puntero. Al recorrer, recíbelo con su tipo:
+
+    ```c
+    for (Producto *p = list_first(bodega); p != NULL; p = list_next(bodega)) {
+        printf("%s\n", p->nombre);
+    }
+    ```
+- question: ¿Cómo busco un dato en una lista?
+  also:
+    - encontrar un elemento por su nombre
+    - buscar en una lista de structs
+  lesson: guardar-structs#una-lista-de-productos
+  answer: |
+    Recórrela y compara. Devuelve el puntero cuando lo encuentres, o `NULL` si llegas al final:
+
+    ```c
+    for (Producto *p = list_first(L); p != NULL; p = list_next(L)) {
+        if (strcmp(p->nombre, nombre) == 0) {
+            return p;
+        }
+    }
+    return NULL;
+    ```
+- question: ¿Puede un mismo struct estar en dos listas?
+  also:
+    - dos listas con los mismos datos
+    - doble free con dos listas
+  lesson: guardar-structs#dos-listas-con-los-mismos-structs
+  answer: |
+    Sí: las dos guardan la misma dirección, y sigue habiendo un solo struct. Si lo cambias desde una, se ve desde la otra.
+
+    Al terminar, libéralo desde una sola. Hacerlo desde ambas sería un doble `free`.
+- question: ¿Cómo pongo una lista dentro de un struct?
+  also:
+    - una lista de listas
+    - un curso con su lista de alumnos
+  lesson: guardar-structs#listas-dentro-de-structs
+  answer: |
+    Con un campo `List *`, que se crea junto con el struct:
+
+    ```c
+    typedef struct {
+        char nombre[40];
+        List *alumnos;
+    } Curso;
+
+    curso->alumnos = list_create();
+    ```
+
+    Si olvidas el `list_create`, el campo apunta a cualquier parte.

@@ -315,3 +315,24 @@ int main(void) {
 Las cuatro operaciones son simétricas. Atrás se trabaja en la casilla que sigue al último dato; adelante, en la que está antes del frente. Agregar adelante es la única que mueve el frente hacia atrás, y por eso es la única que necesita sumar `capacidad` antes del `%`.
 
 Ninguna operación corre datos, así que las cuatro cuestan lo mismo sin importar cuántos haya. Esta misma estructura sirve como pila, si se usa un solo extremo, y como cola, si se agrega por uno y se saca por el otro.
+
+<!-- pasos -->
+1. Atrás es igual que en la cola circular: el dato va tantos lugares después del frente como datos hay.
+2. Adelante es distinto: primero retrocede el frente una casilla, y después escribe ahí.
+3. Para sacar adelante, toma el dato del frente y avanza el frente.
+4. Para sacar atrás, toma el último. El frente no se mueve.
+5. En los cuatro casos, revisa primero si está llena o vacía, y corrige la cantidad.
+
+<!-- ojo -->
+En C, el resto de un número negativo también es negativo. Suma la capacidad antes de calcularlo.
+
+<!-- pregunta -->
+```quiz
+question: La capacidad es 6, no hay datos y el frente está en la casilla 0. ¿En qué casilla queda un dato que se agrega adelante?
+options:
+  - En la 0
+  - En la 1
+  - En la 5
+answer: 2
+explain: Retroceder desde la primera casilla lleva a la última.
+```
