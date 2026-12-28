@@ -54,6 +54,17 @@ if (nota >= 1.0 && nota <= 7.0) {
 
 No se puede escribir `1.0 <= nota <= 7.0` como en matemáticas. C lo acepta, pero hace otra cosa: compara `1.0 <= nota`, obtiene 0 o 1, y luego compara ese número con 7.0.
 
+```pip
+idea: Para preguntar si un valor está entre dos números se escriben dos comparaciones completas, unidas con `&&`.
+question: ¿Qué condición revisa que edad esté entre 18 y 30, incluidos los dos?
+options:
+  - "18 <= edad <= 30"
+  - "edad >= 18 && edad <= 30"
+  - "edad >= 18 || edad <= 30"
+answer: 1
+explain: "Las dos comparaciones tienen que cumplirse a la vez. Con || pasaría cualquier edad, porque todas cumplen al menos una."
+```
+
 ## Varios caminos con else if
 
 Cuando hay más de dos posibilidades, encadena condiciones con `else if`. C las revisa en orden y ejecuta solo el primer bloque cuya condición sea verdadera:

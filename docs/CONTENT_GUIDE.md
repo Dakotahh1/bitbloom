@@ -14,6 +14,7 @@ content/
       module.yaml                     título y resumen del módulo
       04-ciclos/
         topic.yaml                    título, resumen e ícono del tema
+        dudas.yaml                    preguntas frecuentes del tema, con su respuesta
         01-while.md                   lecciones, en orden
         02-for-y-do-while.md
         ejercicios/
@@ -76,7 +77,7 @@ minutes: 10
 Un ciclo repite instrucciones mientras una condición se cumpla...
 ```
 
-Además del Markdown normal (títulos, listas, tablas, código), hay seis bloques especiales.
+Además del Markdown normal (títulos, listas, tablas, código), hay siete bloques especiales.
 
 **Código ejecutable.** El estudiante puede editarlo y ejecutarlo en la página:
 
@@ -127,6 +128,24 @@ answer: 1
 explain: i toma los valores 0, 1 y 2. Cuando llega a 3, la condición es falsa y el ciclo termina.
 ```
 ````
+
+**Idea de Pip.** El punto de la lección donde Pip se detiene y dice lo más importante, en una o dos
+frases. Después puede hacer una pregunta, con los mismos campos que `quiz`:
+
+````markdown
+```pip
+idea: El ciclo `while` revisa la condición antes de cada vuelta, también antes de la primera.
+question: Si la condición es falsa desde el comienzo, ¿cuántas vueltas da un while?
+options:
+  - Ninguna
+  - Una
+answer: 0
+explain: La condición se revisa antes de entrar. El que da al menos una vuelta es do-while.
+```
+````
+
+Cada lección lleva entre uno y tres, después del párrafo que explica esa idea. La idea resume lo que hay que
+recordar; no repite el párrafo ni agrega materia.
 
 **Diagrama de clases.** Se escribe como texto y se dibuja al construir el contenido, con una descripción
 para lectores de pantalla:
@@ -242,6 +261,7 @@ No hace falta otra variable: la multiplicación se puede hacer dentro del mismo 
 | `timeout`    | no          | Milisegundos por caso antes de detener el programa. Por defecto, 3000 (10000 en datos). |
 | `allow`      | no          | Reglas de [restricción](#restricciones) que este ejercicio puede saltarse.             |
 | `forbid`     | no          | Reglas que este ejercicio prohíbe aunque el curso ya las permita (ver abajo).          |
+| `case`       | no          | Prueba visible que Pip pide resolver a mano, contando desde 1 (ver [Las ayudas de Pip](#las-ayudas-de-pip)). |
 
 ### Casos de prueba
 
@@ -271,6 +291,70 @@ la lista vacía, el empate.
 
 En el mundo de datos, si el enunciado muestra un archivo con `file=`, debe ser idéntico al que usa algún
 caso de prueba en `files`; el validador lo comprueba.
+
+## Las ayudas de Pip
+
+Pip ayuda con lo que está escrito aquí: no inventa respuestas. Por eso cada ejercicio de práctica lleva,
+después de la explicación, un plan y un detalle del enunciado:
+
+````markdown
+<!-- pasos -->
+1. Prepara un contador para cada cara, todos en cero.
+2. Lee los lanzamientos uno por uno y súmale 1 al contador de la cara que salió.
+3. Recorre las caras de la 1 a la 6, muestra su cuenta y ve recordando la que lleva la más alta.
+4. Al terminar el recorrido, muestra la cara que quedó recordada.
+
+<!-- ojo -->
+Relee qué pide el enunciado cuando dos caras empatan.
+````
+
+- **`<!-- pasos -->`**: de dos a seis pasos, en palabras y sin código. Dicen qué hacer, no cómo se escribe: el
+  estudiante todavía tiene que traducirlos. Siguen el orden de la solución de referencia y usan solo materia
+  vista hasta el tema. Pip los muestra de a uno.
+- **`<!-- ojo -->`**: una frase con el detalle del enunciado que más se pasa por alto. Pip la dice cuando alguien
+  resuelve mal el caso a mano y cuando solo falla una prueba oculta, así que apunta al detalle sin decir la
+  respuesta.
+
+Para revisar si se entendió el enunciado, Pip pide resolver a mano una prueba visible. Elige sola la primera
+que sea corta y que el enunciado no resuelva; `case: 2` en el encabezado elige otra. Si ninguna sirve (la
+salida es larga, usa archivos o el único caso es el del enunciado), se escribe una pregunta sobre el
+enunciado:
+
+````markdown
+<!-- pregunta -->
+```quiz
+question: ...
+options: [...]
+answer: 0
+explain: ...
+```
+````
+
+Los ejercicios de los desafíos no llevan ayudas: ahí Pip no ayuda.
+
+### Dudas
+
+`dudas.yaml`, en la carpeta de cada tema, guarda las preguntas que más aparecen al estudiarlo. Son lo que Pip
+responde cuando alguien le escribe una duda, y lo único: si no encuentra nada parecido, lo dice y ofrece las
+lecciones más cercanas.
+
+```yaml
+- question: ¿Cuál es la diferencia entre = y ==?
+  also:
+    - un solo igual dentro del if
+    - asignar o comparar
+  lesson: if-y-else#operadores-de-comparacion
+  answer: |
+    `=` guarda un valor en una variable y `==` pregunta si dos valores son iguales.
+```
+
+- `also` son otras formas de preguntar lo mismo, como las escribiría un estudiante. Solo las usa el buscador.
+- `lesson` es el archivo de la lección, sin el número, y el título de la sección después de `#` (en minúsculas,
+  sin tildes y con guiones). Si la explicación está en otro tema, se escribe `tema/leccion#seccion`.
+- `answer` es corta: dos o tres frases y, si ayuda, un ejemplo de pocas líneas.
+
+El validador comprueba que cada duda aparezca primera al escribirla y que cada forma de `also` la encuentre.
+`node scripts/content/validate.mjs --only=ayudas` revisa solo las ayudas, sin ejecutar programas.
 
 ## La biblioteca de estructuras
 

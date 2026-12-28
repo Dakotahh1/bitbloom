@@ -1,0 +1,27 @@
+- question: ¿Cuál es la diferencia entre = y ==?
+  also:
+    - un solo igual dentro del if
+    - asignar o comparar
+    - mi if siempre entra aunque no se cumpla
+  lesson: if-y-else#operadores-de-comparacion
+  answer: |
+    `=` guarda un valor en una variable y `==` pregunta si dos valores son iguales. Dentro de un `if` casi siempre quieres `==`.
+
+    ```c
+    if (x == 5)   // pregunta si x vale 5
+    if (x = 5)    // guarda 5 en x: siempre entra
+    ```
+- question: ¿Cómo reviso que un número esté entre dos valores?
+  also:
+    - rango con dos comparaciones
+    - 1 <= x <= 10 no funciona
+    - está dentro de un intervalo
+  lesson: if-y-else#combinar-condiciones
+  answer: |
+    Con dos comparaciones completas unidas por `&&`:
+
+    ```c
+    if (nota >= 1.0 && nota <= 7.0)
+    ```
+
+    `1.0 <= nota <= 7.0` compila, pero compara el 0 o el 1 de la primera parte con 7.0, así que siempre es verdadero.

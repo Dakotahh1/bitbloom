@@ -2,6 +2,7 @@
 // - Code blocks are highlighted with the same Lezer parsers the editor uses.
 // - ```c run / ```python run / ```java run blocks become runnable snippets (hydrated in the app).
 // - ```quiz blocks become quick check questions.
+// - ```pip blocks become the ideas Pip stops at while you read.
 // - ```uml blocks become class and object diagrams (see uml.mjs).
 // - GitHub style alerts (> [!TIP]) become callouts.
 import { Marked } from 'marked';
@@ -102,6 +103,17 @@ export function createRenderer(defaultLang) {
           return `<div class="quiz" data-quiz="${escapeHtml(JSON.stringify(data))}"></div>\n`;
         }
 
+        if (language === 'pip') {
+          let data;
+          try {
+            data = yaml.load(text);
+          } catch (e) {
+            throw new Error(`pip YAML inválido: ${e.message}`, { cause: e });
+          }
+          const moment = { ...data, idea: marked.parseInline(String(data?.idea ?? '')) };
+          return `<div class="pip-moment" data-moment="${escapeHtml(JSON.stringify(moment))}"></div>\n`;
+        }
+
         if (language === 'uml') return renderUml(text);
 
         if (language === 'output' || language === 'text' || language === 'console') {
@@ -155,6 +167,10 @@ export function createRenderer(defaultLang) {
   return {
     render(md) {
       return marked.parse(preprocessAlerts(md));
+    },
+    /** One sentence, without the paragraph around it. */
+    inline(md) {
+      return marked.parseInline(md);
     },
   };
 }
