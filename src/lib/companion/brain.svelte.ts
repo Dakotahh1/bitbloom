@@ -251,7 +251,7 @@ export function giveTip() {
   const tips: Record<string, string> = {
     compile: 'Lee el primer error de la lista: los siguientes muchas veces son consecuencia de ese.',
     runtime:
-      'Revisa los índices de tus arreglos y que no dividas por cero. Un printf antes de la línea problemática ayuda a encontrarlo.',
+      'Revisa que tus índices existan y que no dividas por cero. Mostrar las variables justo antes de esa línea ayuda a encontrarlo.',
     timeout:
       'Revisa que la variable de tu ciclo cambie en cada vuelta y que la condición algún día sea falsa.',
     wrong: 'Haz el ejemplo a mano y compáralo con lo que imprime tu programa, paso a paso.',

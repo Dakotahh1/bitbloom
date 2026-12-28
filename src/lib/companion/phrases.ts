@@ -73,7 +73,7 @@ export const RUNTIME_ERROR: Pool = {
 
 export const WRONG: Pool = {
   entusiasta: [
-    'Compila y corre, pero la salida no calza. En Pruebas tienes la comparación línea por línea.',
+    'Tu programa corre, pero la salida no calza. En Pruebas tienes la comparación línea por línea.',
     'Vas bien encaminado, falta ajustar la salida. Compara lo esperado con lo tuyo.',
   ],
   tranquilo: ['La salida no coincide. Revisa la comparación en Pruebas.'],
