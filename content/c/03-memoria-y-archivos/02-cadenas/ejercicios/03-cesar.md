@@ -64,7 +64,7 @@ int main(void) {
     int k;
     char mensaje[201];
     scanf("%d", &k);
-    while (getchar() != '\n');
+    getchar();
     fgets(mensaje, sizeof(mensaje), stdin);
 
     return 0;
@@ -91,7 +91,7 @@ int main(void) {
     int k;
     char mensaje[201];
     scanf("%d", &k);
-    while (getchar() != '\n');
+    getchar();
     fgets(mensaje, sizeof(mensaje), stdin);
     mensaje[strcspn(mensaje, "\n")] = '\0';
 
@@ -104,7 +104,7 @@ int main(void) {
 ```
 
 <!-- explicacion -->
-Restar `'a'` convierte la letra en un número de 0 a 25, el módulo 26 hace que la cuenta dé la vuelta al llegar al final y sumar `'a'` la vuelve a convertir en letra. La línea `while (getchar() != '\n');` descarta el Enter que quedó después de leer `k`, para que `fgets` lea el mensaje y no una línea vacía.
+Restar `'a'` convierte la letra en un número de 0 a 25, el módulo 26 hace que la cuenta dé la vuelta al llegar al final y sumar `'a'` la vuelve a convertir en letra. La línea `getchar();` lee y descarta el Enter que quedó después de `k`, para que `fgets` lea el mensaje y no una línea vacía.
 
 <!-- pasos -->
 1. Recorre el mensaje y mira qué es cada carácter: minúscula, mayúscula u otra cosa.

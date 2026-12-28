@@ -87,7 +87,7 @@ print(f"Sueldo líquido: ${sueldo - impuesto}")
 ```
 
 <!-- explicacion -->
-El error típico es cobrar el 12% sobre el sueldo completo, lo que haría que ganar un peso más de $2.000.000 costara miles de pesos en impuesto. Con tramos, cada parte paga su propia tasa: quien supera los $2.000.000 paga el tramo del 5% completo más el 12% del exceso. Multiplicar antes de dividir con `//` evita los decimales sin perder precisión en el camino.
+El error típico es cobrar el 12% sobre el sueldo completo, lo que haría que ganar un peso más de $2.000.000 costara $185.000 más de impuesto. Con tramos, cada parte paga su propia tasa: quien supera los $2.000.000 paga el tramo del 5% completo más el 12% del exceso. Multiplicar antes de dividir con `//` evita los decimales sin perder precisión en el camino.
 
 <!-- pasos -->
 1. Averigua en qué tramo cae el sueldo.

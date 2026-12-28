@@ -49,7 +49,7 @@ tests:
 check: tokens
 ---
 
-En un concurso, dos jueces le pusieron puntaje a cada participante. `jueces.csv` tiene los dos puntajes. Agrega a la tabla el rango de cada participante según cada juez, con `rank()`, y muéstrala. Después muestra la correlación de Spearman entre los dos jueces con dos decimales y si coinciden en el ganador, el participante con el puntaje más alto.
+En un concurso, dos jueces le pusieron puntaje a cada participante. `jueces.csv` tiene los dos puntajes. Agrega a la tabla el rango de cada participante según cada juez, con `rank()`, y muéstrala. Después muestra la correlación de Spearman entre los dos jueces con dos decimales y si coinciden en el ganador, el participante con el puntaje más alto. Si no coinciden, la última línea es `No coinciden en el ganador`.
 
 ```csv file=jueces.csv
 participante,juez_a,juez_b

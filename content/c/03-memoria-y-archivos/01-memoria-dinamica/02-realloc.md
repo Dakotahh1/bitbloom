@@ -43,7 +43,7 @@ int main(void) {
 
 ## Por qué duplicar
 
-Agrandar de a una casilla obliga a copiar todo el arreglo en cada dato nuevo. Duplicar la capacidad cada vez que se llena hace que las copias sean pocas: para llegar a mil datos, unas diez ampliaciones. Así funcionan por dentro las listas de lenguajes como Python.
+Agrandar de a una casilla obliga a copiar todo el arreglo en cada dato nuevo. Duplicar la capacidad cada vez que se llena hace que las copias sean pocas: para llegar a mil datos, unas diez ampliaciones. Las listas de Python crecen con la misma idea: piden más lugar del que ocupan, para no copiar todo en cada dato.
 
 ```pip
 idea: La cantidad dice cuántos datos hay y la capacidad cuántos caben. Se agranda solo cuando son iguales y llega otro dato.

@@ -77,6 +77,9 @@ int main(void) {
 
 int *leerLista(int cantidad) {
     int *v = malloc(cantidad * sizeof(int));
+    if (v == NULL) {
+        return NULL;
+    }
     for (int i = 0; i < cantidad; i++) {
         scanf("%d", &v[i]);
     }
@@ -91,19 +94,33 @@ int main(void) {
     int *b = leerLista(m);
 
     int *mezcla = malloc((n + m) * sizeof(int));
+    if (a == NULL || b == NULL || mezcla == NULL) {
+        free(a);
+        free(b);
+        free(mezcla);
+        return 1;
+    }
+
     int i = 0, j = 0, k = 0;
     while (i < n && j < m) {
         if (a[i] <= b[j]) {
-            mezcla[k++] = a[i++];
+            mezcla[k] = a[i];
+            i++;
         } else {
-            mezcla[k++] = b[j++];
+            mezcla[k] = b[j];
+            j++;
         }
+        k++;
     }
     while (i < n) {
-        mezcla[k++] = a[i++];
+        mezcla[k] = a[i];
+        i++;
+        k++;
     }
     while (j < m) {
-        mezcla[k++] = b[j++];
+        mezcla[k] = b[j];
+        j++;
+        k++;
     }
 
     for (int t = 0; t < n + m; t++) {
@@ -122,4 +139,4 @@ int main(void) {
 ```
 
 <!-- explicacion -->
-Cada índice avanza por su lista: mientras queden elementos en ambas, se copia el menor de los dos actuales. Cuando una se acaba, el resto de la otra ya está ordenado y se copia tal cual. Así la mezcla toma un solo recorrido de `n + m` pasos. `mezcla[k++] = a[i++]` copia y después avanza los dos índices.
+Cada índice avanza por su lista: mientras queden elementos en ambas, se copia el menor de los dos actuales. Cuando una se acaba, el resto de la otra ya está ordenado y se copia tal cual. Así la mezcla toma un solo recorrido de `n + m` pasos. Si falta memoria, se liberan los tres punteros: `free` acepta `NULL` y en ese caso no hace nada.

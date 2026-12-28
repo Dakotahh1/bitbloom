@@ -117,7 +117,7 @@ print(f"{mi_seno(x, n):.6f}")
 ```
 
 <!-- explicacion -->
-Cada función resuelve una parte y `mi_seno` las combina. El exponente de cada término es `2 * k + 1`, que genera 1, 3, 5, 7..., y el signo depende de si `k` es par. Este formato, con una serie y funciones obligatorias que no pueden usar los operadores ya hechos, aparece seguido en los certámenes del curso.
+Cada función resuelve una parte y `mi_seno` las combina. El exponente de cada término es `2 * k + 1`, que genera 1, 3, 5, 7..., y el signo depende de si `k` es par. Este formato, con una serie y funciones obligatorias que no pueden usar los operadores ya hechos, es típico de un certamen.
 
 <!-- pasos -->
 1. Escribe la potencia multiplicando la base tantas veces como diga el exponente.

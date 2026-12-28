@@ -77,10 +77,12 @@
     - se salta la lectura del texto
   lesson: cadenas#leer-texto
   answer: |
-    Porque `scanf` deja pendiente el Enter de su línea, y `fgets` lo toma como una línea vacía. Descarta lo que quedó antes de leer:
+    Porque `scanf` deja pendiente el Enter de su línea, y `fgets` lo toma como una línea vacía. Léelo antes con `getchar()`:
 
     ```c
-    while (getchar() != '\n');
+    scanf("%d", &n);
+    getchar();
+    fgets(frase, sizeof(frase), stdin);
     ```
 - question: ¿Por qué no puedo comparar textos con ==?
   also:

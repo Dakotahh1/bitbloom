@@ -83,7 +83,7 @@ El resto con el largo actual de la ronda convierte la lista en un círculo: al p
 
 <!-- pasos -->
 1. Arma la lista con las personas en orden y parte en la primera posición.
-2. Avanza k menos un lugares. Si te pasas del final, sigue desde el comienzo.
+2. Avanza k - 1 lugares. Si te pasas del final, sigue desde el comienzo.
 3. Saca a esa persona y anótala entre los eliminados.
 4. Repite mientras quede más de una.
 5. Muestra los eliminados en orden y a quien sobrevive.

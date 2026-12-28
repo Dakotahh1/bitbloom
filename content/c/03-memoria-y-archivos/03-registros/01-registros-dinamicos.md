@@ -50,7 +50,7 @@ explain: "malloc cuenta bytes: la cantidad de registros por lo que ocupa cada un
 
 ## Leer nombres con espacios
 
-`scanf("%s", ...)` corta en el primer espacio, así que no sirve para "María José". Una alternativa es el formato `%[^\n]`, que lee todo hasta el fin de línea:
+Con `%s`, `scanf` corta en el primer espacio, así que no sirve para "María José". Una alternativa es el formato `%[^\n]`, que lee todo hasta el fin de línea:
 
 ```c
 scanf(" %29[^\n]", p.nombre);

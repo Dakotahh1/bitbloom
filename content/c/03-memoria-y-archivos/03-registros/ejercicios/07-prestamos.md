@@ -15,7 +15,7 @@ hints:
 tests:
   - in: |-
       4
-      Cien anos de soledad
+      Cuentos de la selva
       20
       El principito
       7
@@ -25,7 +25,7 @@ tests:
       30
     out: |
       La tregua - atraso: 16, multa: $8000
-      Cien anos de soledad - atraso: 6, multa: $3000
+      Cuentos de la selva - atraso: 6, multa: $3000
       Rayuela - atraso: 1, multa: $500
       Total en multas: $11500
   - in: |-
@@ -52,7 +52,7 @@ tests:
       Total en multas: $20000
 ---
 
-Una biblioteca presta libros por 14 días. Lee la cantidad de préstamos y, para cada uno, el título del libro (en una línea, puede tener espacios) y los días que lleva prestado en la línea siguiente.
+Una biblioteca presta libros por 14 días. Lee la cantidad de préstamos y, para cada uno, el título del libro (en una línea, sin tildes, puede tener espacios) y los días que lleva prestado en la línea siguiente.
 
 Muestra los préstamos atrasados, de más a menos días y, si empatan, por título en orden alfabético, con sus días de atraso y su multa de $500 por día. Al final muestra el total en multas. Si no hay ninguno atrasado, muestra `No hay préstamos atrasados`.
 
@@ -60,7 +60,7 @@ Con la entrada:
 
 ```
 4
-Cien anos de soledad
+Cuentos de la selva
 20
 El principito
 7
@@ -74,7 +74,7 @@ La salida es:
 
 ```output
 La tregua - atraso: 16, multa: $8000
-Cien anos de soledad - atraso: 6, multa: $3000
+Cuentos de la selva - atraso: 6, multa: $3000
 Rayuela - atraso: 1, multa: $500
 Total en multas: $11500
 ```

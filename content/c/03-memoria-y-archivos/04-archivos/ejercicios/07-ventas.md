@@ -50,7 +50,9 @@ tests:
       Mejor vendedor: Fer ($1000)
 ---
 
-El archivo `ventas.txt` tiene una línea por vendedor: su nombre (una palabra), la cantidad de ventas que hizo y después el monto de cada una. Escribe en `resumen.txt` el total vendido por cada uno, con el formato del ejemplo, y muestra en la consola al que más vendió. Si varios empatan, el primero del archivo.
+El archivo `ventas.txt` tiene una línea por vendedor: su nombre (una palabra), la cantidad de ventas que hizo y después el monto de cada una. Siempre hay al menos un vendedor.
+
+Escribe en `resumen.txt` el total vendido por cada uno, con el formato del ejemplo, y muestra en la consola al que más vendió. Si varios empatan, el primero del archivo.
 
 Si `ventas.txt` contiene:
 

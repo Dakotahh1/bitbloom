@@ -66,7 +66,7 @@ int main(void) {
 }
 ```
 
-`#define N 5` crea una **constante**: el compilador reemplaza `N` por 5 en todo el programa. Así, si el tamaño cambia, lo cambias en un solo lugar.
+`#define N 5` crea una **constante**: antes de compilar, cada `N` del programa se reemplaza por 5. Así, si el tamaño cambia, lo cambias en un solo lugar.
 
 ## Leer datos en un arreglo
 

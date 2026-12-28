@@ -3,7 +3,7 @@ title: string.h y ctype.h
 minutes: 12
 ---
 
-Con las cadenas no funcionan los operadores de siempre. No puedes asignar con `=` ni comparar con `==`: estarías trabajando con direcciones, no con el texto. Para eso existen las funciones de `string.h`.
+Con las cadenas no funcionan los operadores de siempre. Si comparas con `==`, comparas las direcciones de los arreglos y no el texto. Y si asignas con `=` a un arreglo que ya declaraste, el programa ni siquiera compila. Para eso existen las funciones de `string.h`.
 
 | Función | Hace |
 | --- | --- |
@@ -11,6 +11,7 @@ Con las cadenas no funcionan los operadores de siempre. No puedes asignar con `=
 | `strcpy(destino, origen)` | copia `origen` en `destino` |
 | `strcat(destino, origen)` | agrega `origen` al final de `destino` |
 | `strcmp(a, b)` | compara dos cadenas |
+| `strchr(s, c)` | busca el carácter `c` en `s` y devuelve un puntero a su primera aparición, o `NULL` si no está |
 
 ```c run
 #include <stdio.h>
@@ -99,7 +100,7 @@ explain: Los códigos de los dígitos son seguidos, así que entre dos de ellos 
 ```
 
 > [!NOTE]
-> Las letras con tilde y la ñ ocupan más de un `char` en el formato UTF-8 que usa Bitbloom, y `ctype.h` no las reconoce como letras. En los ejercicios de este tema, el texto viene sin tildes.
+> Las letras con tilde y la ñ ocupan más de un `char` en el formato UTF-8 que usa Bitbloom, y `ctype.h` no las reconoce como letras. En los ejercicios de este tema, el texto viene sin tildes. Si tu programa puede recibirlas, escribe `isalpha((unsigned char)c)`: estas funciones no aceptan un `char` negativo, y los de las tildes lo son.
 
 ```quiz
 question: ¿Qué devuelve strcmp("pera", "pera")?

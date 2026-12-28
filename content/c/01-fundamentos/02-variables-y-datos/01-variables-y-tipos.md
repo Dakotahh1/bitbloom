@@ -19,11 +19,14 @@ El tipo le dice al compilador qué clase de dato vas a guardar y cuánto espacio
 | Tipo | Guarda | Ejemplo | En printf |
 | --- | --- | --- | --- |
 | `int` | números enteros | `int alumnos = 42;` | `%d` |
+| `long long` | enteros muy grandes | `long long poblacion = 8000000000;` | `%lld` |
 | `float` | números con decimales | `float nota = 5.8;` | `%f` |
 | `double` | decimales con más precisión | `double pi = 3.14159265;` | `%f` |
 | `char` | un solo carácter | `char letra = 'A';` | `%c` |
 
 Fíjate que un `char` va entre comillas simples (`'A'`) y un texto entre comillas dobles (`"Hola"`). No son lo mismo.
+
+Un `int` también tiene un límite: en los computadores de hoy va de −2.147.483.648 a 2.147.483.647, unos dos mil millones para cada lado. Si una cuenta pasa de ahí, el resultado sale mal y C no te avisa. Para esos casos está `long long`, que alcanza para números de hasta 18 cifras.
 
 ```pip
 idea: "El tipo decide qué cabe en la variable: un `int` guarda solo la parte entera y pierde los decimales."

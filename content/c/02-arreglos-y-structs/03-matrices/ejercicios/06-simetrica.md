@@ -55,7 +55,7 @@ Una matriz cuadrada es **simétrica** si es igual a su traspuesta, es decir, si 
 
 Escribe la función `int es_simetrica(int m[][MAX], int n, int *fila, int *col)`, que devuelve 1 si la matriz es simétrica y 0 si no. Cuando no lo es, deja en `*fila` y `*col` la primera posición sobre la diagonal (recorriendo fila por fila) que no coincide con su espejo.
 
-Lee `n` (entre 1 y 10) y la matriz, y muestra el resultado. Las posiciones se cuentan desde 1.
+Lee `n` (entre 1 y 10) y la matriz. Si es simétrica, muestra `Es simétrica`. Si no, muestra las dos posiciones que no coinciden, contando desde 1.
 
 Con la entrada:
 

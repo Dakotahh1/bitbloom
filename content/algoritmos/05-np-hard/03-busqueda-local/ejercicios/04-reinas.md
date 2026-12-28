@@ -67,7 +67,7 @@ Resuelve el problema de las `n` reinas con búsqueda local: hay una reina por co
 
 Usa **mejor mejora**: en cada paso, revisa todos los movimientos y aplica el que más baja los conflictos; si empatan, el de la columna menor y, después, el de la fila menor. Detente cuando ningún movimiento baje los conflictos: o encontraste una solución, o llegaste a un óptimo local. Calcula el cambio de cada movimiento en O(1), contando las reinas de cada fila y de cada diagonal, como en la lección.
 
-La entrada trae `n` y la fila inicial de cada reina, o `n` y una semilla con la que la plantilla genera las filas. Muestra los conflictos iniciales, los movimientos, los conflictos finales con su diagnóstico y, si `n` es a lo más 30, la fila final de cada reina. Con la entrada:
+La entrada trae `n` y la fila inicial de cada reina, o `n` y una semilla con la que la plantilla genera las filas. Muestra los conflictos iniciales, los movimientos, los conflictos finales con su diagnóstico (`es una solución` o `es un óptimo local`) y, si `n` es a lo más 30, la fila final de cada reina. Con la entrada:
 
 ```
 8

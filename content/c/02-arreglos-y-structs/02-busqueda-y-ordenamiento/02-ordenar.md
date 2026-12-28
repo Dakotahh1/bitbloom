@@ -101,7 +101,7 @@ explain: Selección ya habría puesto el 1 al principio. Inserción ordena entre
 ```
 
 > [!TIP]
-> Para cambiar a orden descendente, en cualquiera de los tres algoritmos basta con invertir la comparación entre elementos: `>` por `<`.
+> Para ordenar de mayor a menor basta con dar vuelta la comparación entre elementos: el `>` de burbuja y de inserción pasa a ser `<`, y el `<` de selección pasa a ser `>`. Las comparaciones entre índices quedan igual.
 
 Estos algoritmos hacen del orden de n² comparaciones: con 10 mil datos, unos 50 millones. Para volúmenes grandes existen algoritmos más rápidos, y C trae uno listo, `qsort`, que vas a ver en este mismo módulo.
 

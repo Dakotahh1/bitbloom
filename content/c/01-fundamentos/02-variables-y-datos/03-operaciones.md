@@ -45,6 +45,7 @@ int main(void) {
 Igual que en matemáticas, `*`, `/` y `%` se calculan antes que `+` y `-`. Si quieres otro orden, usa paréntesis:
 
 ```c
+float n1 = 5.0, n2 = 6.5;
 float promedio = (n1 + n2) / 2;   // correcto
 float mal = n1 + n2 / 2;          // divide solo n2
 ```
@@ -82,7 +83,7 @@ idea: El cast va antes de dividir. Si conviertes el resultado, los decimales ya 
 
 ## La biblioteca math.h
 
-Para raíces y potencias existe `math.h`: `sqrt(x)` calcula la raíz cuadrada, `pow(b, e)` la potencia y `fabs(x)` el valor absoluto de un decimal.
+Para raíces y potencias existe `math.h`: `sqrt(x)` calcula la raíz cuadrada, `pow(b, e)` la potencia, `fabs(x)` el valor absoluto de un decimal y `round(x)` lo redondea al entero más cercano.
 
 ```c run
 #include <stdio.h>
@@ -95,6 +96,9 @@ int main(void) {
     return 0;
 }
 ```
+
+> [!NOTE]
+> Si compilas en Linux con GCC, un programa que usa `math.h` necesita `-lm` al final del comando: `gcc programa.c -o programa -lm`. En Bitbloom no hace falta.
 
 ```quiz
 question: ¿Cuánto vale 17 % 5?

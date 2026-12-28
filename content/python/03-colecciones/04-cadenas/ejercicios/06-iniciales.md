@@ -14,9 +14,9 @@ tests:
   - in: Ana María Pérez Soto
     out: |
       A.M.P.S.
-  - in: juan carlos bodoque
+  - in: juan carlos rojas
     out: |
-      J.C.B.
+      J.C.R.
   - in: '  Pedro   Pablo  '
     hidden: true
     out: |
@@ -33,10 +33,10 @@ tests:
 
 Lee un nombre completo y muestra sus iniciales en mayúscula, cada una seguida de un punto. El nombre puede tener espacios de más.
 
-Con la entrada `juan carlos bodoque`:
+Con la entrada `juan carlos rojas`:
 
 ```output
-J.C.B.
+J.C.R.
 ```
 
 <!-- plantilla -->

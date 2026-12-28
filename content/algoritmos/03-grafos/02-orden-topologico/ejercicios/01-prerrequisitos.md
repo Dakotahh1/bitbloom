@@ -85,7 +85,7 @@ tests:
 
 La primera línea trae la cantidad de ramos `n` y de prerrequisitos `m`; la segunda, los nombres de los `n` ramos. Cada una de las `m` líneas siguientes trae dos nombres, `a b`, y dice que `a` debe aprobarse antes de tomar `b`.
 
-Muestra un orden para tomar todos los ramos, uno a la vez, respetando los prerrequisitos. Cuando haya varios ramos disponibles, toma primero el que va antes en orden alfabético. Si no existe ningún orden, muestra `Sin orden posible` y los ramos que nunca se pueden tomar, en orden alfabético. Con la entrada:
+Muestra un orden para tomar todos los ramos, uno a la vez, respetando los prerrequisitos. Cuando haya varios ramos disponibles, toma primero el que va antes en orden alfabético. Si no existe ningún orden, muestra `Sin orden posible` y, en la línea siguiente, los ramos que nunca se pueden tomar, en orden alfabético, como en `Quedan: calculo fisica`. Con la entrada:
 
 ```
 9 8

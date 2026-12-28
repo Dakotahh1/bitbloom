@@ -56,7 +56,7 @@ for f in range(1, n + 1):
 ```
 
 <!-- explicacion -->
-En C esto necesita dos ciclos internos. En Python, la multiplicación de textos arma cada fila en una sola expresión. Lo importante sigue siendo lo mismo: descubrir cuántos espacios y cuántos asteriscos lleva la fila `f`.
+La multiplicación de textos arma cada fila en una sola expresión, sin otro ciclo adentro. Lo importante es descubrir cuántos espacios y cuántos asteriscos lleva la fila `f`.
 
 <!-- pasos -->
 1. Recorre los pisos desde el 1.

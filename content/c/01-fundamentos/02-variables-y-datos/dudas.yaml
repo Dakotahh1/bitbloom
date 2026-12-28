@@ -133,6 +133,20 @@
   lesson: variables-y-tipos#declarar-y-dar-un-valor
   answer: |
     Casi siempre porque la usaste antes de darle un valor: parte con lo que haya en esa memoria. Dale uno al declararla, por ejemplo `int suma = 0;`. También pasa si el formato no corresponde al tipo, como mostrar un `float` con `%d`.
+- question: ¿Qué pasa si un número no cabe en un int?
+  also:
+    - cuál es el número más grande que guarda un int
+    - una multiplicación grande da negativo
+    - para qué sirve long long
+    - qué es %lld
+  lesson: variables-y-tipos#los-tipos-basicos
+  answer: |
+    El resultado sale mal y C no te avisa. Un `int` llega hasta unos dos mil millones. Para números más grandes usa `long long`, que se lee y se muestra con `%lld`:
+
+    ```c
+    long long poblacion = 8000000000;
+    printf("%lld\n", poblacion);
+    ```
 - question: ¿Cómo calculo una raíz o una potencia?
   also:
     - elevar al cuadrado

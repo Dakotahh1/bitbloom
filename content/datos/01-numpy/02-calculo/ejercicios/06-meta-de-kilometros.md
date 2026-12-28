@@ -36,7 +36,7 @@ tests:
       Meta alcanzada el día 1
 ---
 
-La primera línea de la entrada trae una meta de kilómetros, y la segunda los kilómetros que una persona corrió cada día. Muestra el total y lo acumulado día a día, con un decimal. Después muestra el día en que alcanzó la meta, contando desde 1, o cuántos kilómetros le faltaron si no la alcanzó.
+La primera línea de la entrada trae una meta de kilómetros, y la segunda los kilómetros que una persona corrió cada día. Muestra el total y lo acumulado día a día, con un decimal. Después muestra el día en que alcanzó la meta, contando desde 1. Si no la alcanzó, muestra cuántos kilómetros le faltaron, como en `Faltaron 12.5 km`.
 
 Con la entrada:
 

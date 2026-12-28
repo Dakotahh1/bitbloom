@@ -3,7 +3,7 @@ title: Tu primer programa en C
 minutes: 8
 ---
 
-Un programa en C es un archivo de texto con instrucciones. Antes de ejecutarlo, un **compilador** lo traduce a código que la máquina entiende. Si el compilador encuentra algo que no puede traducir, se detiene y te muestra un error con el número de línea. En Bitbloom usas Clang, el mismo compilador que viene en macOS y en muchas distribuciones de Linux, solo que corre dentro de tu navegador.
+Un programa en C es un archivo de texto con instrucciones. Antes de ejecutarlo, un **compilador** lo traduce a código que la máquina entiende. Si el compilador encuentra algo que no puede traducir, se detiene y te muestra un error con el número de línea. En Bitbloom usas Clang, el compilador de macOS, que también se usa en Linux y en Windows. Aquí corre dentro de tu navegador. Si en tu computador tienes otro, como GCC, los programas se escriben igual.
 
 ## La estructura mínima
 

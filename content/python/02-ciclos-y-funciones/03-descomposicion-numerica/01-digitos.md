@@ -3,7 +3,7 @@ title: Separar un número en sus dígitos
 minutes: 14
 ---
 
-Muchos problemas piden trabajar con los dígitos de un número: sumarlos, contarlos, invertirlos, buscar el mayor. En Fundamentos de Algoritmos esto se resuelve con **descomposición numérica**, usando solo operaciones aritméticas, sin convertir el número a texto.
+Muchos problemas piden trabajar con los dígitos de un número: sumarlos, contarlos, invertirlos, buscar el mayor. La forma clásica de resolverlo es la **descomposición numérica**: usar solo operaciones aritméticas, sin convertir el número a texto.
 
 ## Las dos operaciones clave
 

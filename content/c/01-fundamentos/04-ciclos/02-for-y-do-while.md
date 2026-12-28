@@ -18,7 +18,7 @@ int main(void) {
 }
 ```
 
-Se lee así: "parte con `i` en 1; mientras `i <= 5`, ejecuta el bloque y después haz `i++`". Es exactamente lo mismo que el `while` de la lección anterior, pero más compacto.
+Se lee así: "parte con `i` en 1; mientras `i <= 5`, ejecuta el bloque y después haz `i++`". Hace lo mismo que el `while` de la lección anterior, en menos líneas.
 
 ```pip
 idea: En un `for`, el cambio ocurre al final de cada vuelta, y recién ahí se vuelve a revisar la condición.
@@ -65,6 +65,9 @@ int main(void) {
 
 Ojo con el punto y coma después del `while (...)` final: en `do-while` es obligatorio.
 
+> [!NOTE]
+> Este ciclo supone que la entrada trae números. Si alguien escribe letras, `scanf` no lee nada, `nota` no cambia y el ciclo puede repetirse sin parar. `scanf` devuelve cuántos datos consiguió leer, y con eso se detecta el problema: lo vas a usar en el tema de archivos.
+
 ## break y continue
 
 - `break` sale del ciclo de inmediato.
@@ -84,6 +87,9 @@ int main(void) {
     return 0;
 }
 ```
+
+> [!WARNING]
+> En un `for`, después de `continue` se ejecuta el `i++` y la cuenta sigue. En un `while`, en cambio, `continue` se salta todo lo que queda de la vuelta. Si el `i++` estaba al final, `i` no cambia y el ciclo no termina.
 
 > [!TIP]
 > Usa `for` cuando conoces la cantidad de vueltas, `while` cuando dependes de una condición (como un centinela) y `do-while` cuando el bloque debe ocurrir al menos una vez.

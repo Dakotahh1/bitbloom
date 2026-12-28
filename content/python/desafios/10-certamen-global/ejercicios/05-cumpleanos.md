@@ -67,7 +67,7 @@ tests:
       Próximo: Olga (11/10)
 ---
 
-Lee la fecha de hoy como día y mes en una línea, la cantidad de amigos `n` y una línea por amigo con su nombre, el día y el mes de su cumpleaños. Muestra quiénes están de cumpleaños hoy y quiénes son los próximos en estar de cumpleaños después de hoy, con su fecha como `día/mes`. Si nadie cumple después de hoy en lo que queda del año, el próximo es el primero del año siguiente.
+Lee la fecha de hoy como día y mes en una línea, la cantidad de amigos `n` y una línea por amigo con su nombre, el día y el mes de su cumpleaños. Muestra quiénes están de cumpleaños hoy y quiénes son los próximos en estar de cumpleaños después de hoy, con su fecha como `día/mes`. Si hoy no cumple nadie, la primera línea es `Hoy no cumple nadie`. Si nadie cumple después de hoy en lo que queda del año, el próximo es el primero del año siguiente.
 
 Cuando varios amigos cumplen el mismo día, van en orden alfabético, separados por coma. Al menos un amigo está de cumpleaños otro día que no es hoy.
 
