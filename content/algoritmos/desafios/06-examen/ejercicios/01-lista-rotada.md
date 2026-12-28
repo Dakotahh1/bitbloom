@@ -34,18 +34,18 @@ tests:
       5: 2
       10: 4
       11: ninguno
-  - in: 100000 50000 7
+  - in: 40000 20000 7
     hidden: true
     out: |
-      Menor elemento: 9, en la posición 57349
-      Suma de las posiciones: 2521839150
+      Menor elemento: 9, en la posición 18375
+      Suma de las posiciones: 422120637
       Consultas sin respuesta: 0
-  - in: 60000 30000 3
+  - in: 30000 15000 3
     hidden: true
     out: |
-      Menor elemento: 10, en la posición 50650
-      Suma de las posiciones: 906259048
-      Consultas sin respuesta: 1
+      Menor elemento: 10, en la posición 27023
+      Suma de las posiciones: 227750659
+      Consultas sin respuesta: 0
   - in: |-
       1 3
       9
@@ -93,7 +93,7 @@ Menor elemento: 7, en la posición 4
 40: 2
 ```
 
-Las pruebas grandes tienen 100 000 números y 50 000 consultas.
+Las pruebas grandes tienen 40 000 números y 20 000 consultas.
 
 <!-- plantilla -->
 ```python
