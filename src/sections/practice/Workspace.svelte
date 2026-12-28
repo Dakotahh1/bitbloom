@@ -591,10 +591,12 @@
       {#if rt.phase === 'loading'}
         <span class="rt loading" title={rt.message}>
           <span class="spinner small"></span>
-          {rt.progress > 0 ? `${Math.round(rt.progress * 100)}%` : 'Preparando'}
+          <span class="step">{rt.progress > 0 ? `${Math.round(rt.progress * 100)}%` : 'Preparando'}</span>
         </span>
       {:else if rt.phase === 'error'}
-        <span class="rt error" title={rt.message}><Icon name="wifi-slash" size={14} /> Sin conexión</span>
+        <span class="rt error" title={rt.message}>
+          <Icon name="wifi-slash" size={14} /> <span class="step">Sin conexión</span>
+        </span>
       {/if}
       {#if !exam}
         <button
@@ -915,8 +917,14 @@
     background: var(--surface-3);
     color: var(--ink);
   }
+  /* On a phone the tools keep only their icon and the two main buttons only their name. */
   @media (max-width: 560px) {
-    .toolbar .tool span {
+    .toolbar {
+      gap: 4px;
+    }
+    .toolbar .tool > :global(span:not(.icon)),
+    .toolbar .step,
+    .toolbar :global(.btn .icon) {
       display: none;
     }
   }
