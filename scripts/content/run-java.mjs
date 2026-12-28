@@ -1,6 +1,6 @@
 // Runs Java for the content validator: in the engine the app uses (javac + TeaVM in WebAssembly)
 // and, when a JDK is installed, in the real JVM too, so every expected output is what both give.
-import { execFileSync, spawnSync } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -111,29 +111,49 @@ const JVM_FLAGS = [
   '-Dline.separator=\n',
 ];
 
+/** Runs a program to its end without blocking, so the engine can work meanwhile. */
+function run(command, args, { cwd, input = '', timeout }) {
+  return new Promise((resolve) => {
+    const child = spawn(command, args, { cwd, timeout, killSignal: 'SIGKILL' });
+    let stdout = '';
+    let stderr = '';
+    let error = null;
+    child.stdout.setEncoding('utf8').on('data', (s) => (stdout += s));
+    child.stderr.setEncoding('utf8').on('data', (s) => (stderr += s));
+    child.on('error', (e) => (error = e));
+    child.on('close', (status, signal) => resolve({ status, stdout, stderr, error, timedOut: signal === 'SIGKILL' }));
+    // A program may end without reading everything it was given.
+    child.stdin.on('error', () => {});
+    child.stdin.end(input);
+  });
+}
+
+/** Code to the promise of its build: { dir, mainClass, error }. */
 const jdkBuilds = new Map();
 
 function buildJdk(code) {
-  const hit = jdkBuilds.get(code);
-  if (hit) return hit;
+  let build = jdkBuilds.get(code);
+  if (build) return build;
+  build = compileJdk(code);
+  jdkBuilds.set(code, build);
+  if (jdkBuilds.size > 16) {
+    const [oldCode, old] = jdkBuilds.entries().next().value;
+    jdkBuilds.delete(oldCode);
+    old.then((b) => rmSync(b.dir, { recursive: true, force: true }));
+  }
+  return build;
+}
+
+async function compileJdk(code) {
   const prep = prepareJava(code);
   const dir = mkdtempSync(join(tmpdir(), 'bitbloom-java-'));
   const build = { dir, mainClass: null, error: null };
   if (prep.error) build.error = prep.error;
   else {
     writeFileSync(join(dir, prep.fileName), code);
-    const r = spawnSync(jdk.javac, ['-encoding', 'UTF-8', '-nowarn', '-d', join(dir, 'out'), prep.fileName], {
-      cwd: dir,
-      encoding: 'utf8',
-    });
+    const r = await run(jdk.javac, ['-encoding', 'UTF-8', '-nowarn', '-d', join(dir, 'out'), prep.fileName], { cwd: dir });
     if (r.status !== 0) build.error = r.stderr || r.stdout || 'javac falló';
     else build.mainClass = prep.entry;
-  }
-  jdkBuilds.set(code, build);
-  if (jdkBuilds.size > 16) {
-    const [oldCode, old] = jdkBuilds.entries().next().value;
-    rmSync(old.dir, { recursive: true, force: true });
-    jdkBuilds.delete(oldCode);
   }
   return build;
 }
@@ -144,27 +164,22 @@ function buildJdk(code) {
  * @param {string} input
  * @param {Record<string, string>} [files]
  */
-export function runJdk(code, input = '', files = {}) {
-  const build = buildJdk(code);
+export async function runJdk(code, input = '', files = {}) {
+  const build = await buildJdk(code);
   if (build.error) return { failed: true, error: build.error, stdout: '', files: {} };
   const work = mkdtempSync(join(tmpdir(), 'bitbloom-java-run-'));
   try {
     for (const [name, text] of Object.entries(files)) writeFileSync(join(work, name), text);
-    const r = spawnSync(jdk.java, [...JVM_FLAGS, '-cp', join(build.dir, 'out'), build.mainClass], {
-      cwd: work,
-      input,
-      encoding: 'utf8',
-      timeout: 15000,
-    });
+    const r = await run(jdk.java, [...JVM_FLAGS, '-cp', join(build.dir, 'out'), build.mainClass], { cwd: work, input, timeout: 15000 });
     const out = {};
     for (const name of readdirSync(work)) {
       if (statSync(join(work, name)).isFile()) out[name] = readFileSync(join(work, name), 'utf8');
     }
     for (const [name, text] of Object.entries(files)) if (out[name] === text) delete out[name];
     return {
-      stdout: (r.stdout ?? '').replace(/\r\n/g, '\n'),
+      stdout: r.stdout.replace(/\r\n/g, '\n'),
       failed: r.status !== 0 || !!r.error,
-      error: r.error?.code === 'ETIMEDOUT' ? 'timeout' : r.stderr,
+      error: r.timedOut ? 'timeout' : r.stderr || String(r.error ?? ''),
       files: out,
     };
   } finally {
@@ -180,9 +195,11 @@ export function runJdk(code, input = '', files = {}) {
  * @param {Record<string, string>} [files]
  */
 export async function runJavaChecked(code, input = '', files = {}) {
+  // The JDK starts first: javac works in its own process while the engine compiles here.
+  const jvm = jdk ? runJdk(code, input, files) : null;
   const r = await runJava(code, input, files);
-  if (!jdk) return r;
-  const j = runJdk(code, input, files);
+  if (!jvm) return r;
+  const j = await jvm;
   if (r.failed !== j.failed) {
     const error = r.failed
       ? `falla en el navegador y no en Java:\n${r.error}`
@@ -208,20 +225,19 @@ export async function runJavaChecked(code, input = '', files = {}) {
  * @param {string} code
  */
 export async function compileJavaChecked(code) {
+  const jvm = jdk ? buildJdk(code) : null;
   const c = await compileJava(code);
   if (!c.ok) {
     const why = c.missing ?? c.crash ?? c.diagnostics.map((d) => `${c.fileName}:${d.line}: ${d.message}`).join('\n');
     return { ok: false, error: why };
   }
-  if (jdk) {
-    const build = buildJdk(code);
-    if (build.error) return { ok: false, error: `javac no lo acepta:\n${build.error}` };
-  }
+  const build = await jvm;
+  if (build?.error) return { ok: false, error: `javac no lo acepta:\n${build.error}` };
   return { ok: true, error: null };
 }
 
 /** Removes the JDK builds left in the temporary folder. */
-export function cleanJdk() {
-  for (const b of jdkBuilds.values()) rmSync(b.dir, { recursive: true, force: true });
+export async function cleanJdk() {
+  for (const b of await Promise.all(jdkBuilds.values())) rmSync(b.dir, { recursive: true, force: true });
   jdkBuilds.clear();
 }

@@ -488,6 +488,7 @@ npm run content:check                         # todo el curso
 npm run content:check -- --only=python        # un lenguaje
 npm run content:check -- --only=ciclos        # un tema o desafío (por ejemplo desafio-control-1)
 npm run content:check -- --only=ciclos --fill # escribe las salidas que falten
+npm run content:check -- --only=java --jobs=5  # lo mismo, repartido entre 5 procesos
 ```
 
 El validador compila cada solución en C con el mismo Clang de la app, con la biblioteca de estructuras si
