@@ -187,6 +187,17 @@ export function distance(a, b, max) {
   return prev[b.length];
 }
 
+/**
+ * Whether a word is probably another one with a typo. In a short word only a letter that is missing
+ * or out of place counts: with a different one it is a word of its own ("menú" is not "menos").
+ * @param {string} s @param {string} w
+ */
+function typo(s, w) {
+  if (s.length < 5 && w.length <= s.length && [...s].sort().join() !== [...w].sort().join()) return false;
+  const max = s.length >= 8 ? 2 : 1;
+  return distance(s, w, max) <= max;
+}
+
 /** The words of the index each word of a search stands for, with how much they count. @param {string} s @param {Map<string, number>} df */
 function meanings(s, df) {
   /** @type {Map<string, number>} */
@@ -197,12 +208,11 @@ function meanings(s, df) {
   };
   near(s, 1);
   if (!df.has(s) && /^[a-z]{4,}/.test(s)) {
-    const max = s.length >= 8 ? 2 : 1;
     for (const w of df.keys()) {
       if (!/^[a-z]{3,}/.test(w)) continue;
       if (w.length > s.length && w.startsWith(s)) add(w, 0.8);
       else if (s.length > w.length && w.length >= 4 && s.startsWith(w)) add(w, 0.7);
-      else if (distance(s, w, max) <= max) {
+      else if (typo(s, w)) {
         add(w, 0.75);
         near(w, 0.75);
       }

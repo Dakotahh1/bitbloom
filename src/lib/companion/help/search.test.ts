@@ -97,6 +97,21 @@ describe('search', () => {
     expect(first('recorrer un vector').doubt.id).toBe('vectores/1');
   });
 
+  it('does not take a short word for another that only looks like it', () => {
+    const list = buildIndex([
+      doubt('a/1', '¿Por qué da una vuelta de menos?', ['le falta un caso']),
+      doubt('a/2', '¿Cómo funciona el while?', ['ciclo while']),
+      doubt('a/3', '¿Cómo muestro un texto?', ['usar print']),
+    ]);
+    const find = (q: string) => search(list, q)[0]?.doubt.id;
+    expect(find('como hago un menú')).toBeUndefined();
+    expect(find('como hago una clase')).toBeUndefined();
+    // A letter that is missing or out of place is still a typo.
+    expect(find('como funciona el whle')).toBe('a/2');
+    expect(find('usar pritn')).toBe('a/3');
+    expect(find('un cilco')).toBe('a/2');
+  });
+
   it('forgives typos and works while the word is still being typed', () => {
     expect(first('que es un puntreo').doubt.id).toBe('punteros/2');
     expect(first('punte').doubt.id).toBe('punteros/2');
