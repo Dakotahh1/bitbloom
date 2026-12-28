@@ -126,7 +126,7 @@
           </button>
         {/each}
       </div>
-      <Leaves />
+      {#if !bench?.solved}<Leaves />{/if}
     {/if}
   </div>
 </div>
@@ -202,6 +202,9 @@
     line-height: 1.5;
     color: var(--ink-2);
     text-wrap: pretty;
+  }
+  .card :global(:is(input, textarea)) {
+    scroll-margin: 14px;
   }
   .card :global(.data) {
     margin: 0;
@@ -298,6 +301,9 @@
       max-height: min(560px, 62dvh);
       margin-bottom: 0;
       border-radius: 22px;
+    }
+    :global(.typing) > .card {
+      max-height: calc(100dvh - var(--keyboard) - 20px);
     }
     .card :global(.lead) {
       font-size: 1.12rem;

@@ -1,6 +1,6 @@
 <script lang="ts">
   // The companion dock: Pip in a corner, a speech bubble and a small help menu.
-  import { onMount, untrack } from 'svelte';
+  import { onMount, tick, untrack } from 'svelte';
   import { fly, scale } from 'svelte/transition';
   import Button from '$lib/components/Button.svelte';
   import Icon from '$lib/components/Icon.svelte';
@@ -125,13 +125,20 @@
     if (helping && !canHelp()) untrack(closeHelp);
   });
 
-  // On a phone the keyboard covers the bottom of the screen, so the card moves above it.
+  // On a phone the keyboard covers the bottom of the screen, so the card moves above it and gets
+  // shorter. The field you are writing in stays in sight.
   let keyboard = $state(0);
+  let dock = $state<HTMLDivElement>();
   $effect(() => {
     const view = window.visualViewport;
     if (!helping || !view) return;
-    const fit = () => (keyboard = Math.max(0, Math.round(innerHeight - view.height - view.offsetTop)));
-    fit();
+    const fit = () => {
+      const before = keyboard;
+      keyboard = Math.max(0, Math.round(innerHeight - view.height - view.offsetTop));
+      if (keyboard > before)
+        tick().then(() => dock?.querySelector(':focus')?.scrollIntoView({ block: 'nearest' }));
+    };
+    untrack(fit);
     view.addEventListener('resize', fit);
     view.addEventListener('scroll', fit);
     return () => {
@@ -203,9 +210,11 @@
 {#if settings.companion.enabled || helping}
   <div
     class="dock"
+    bind:this={dock}
     class:left={settings.companion.side === 'left'}
     class:mini={settings.companion.mini && !helping}
     class:helping
+    class:typing={keyboard > 0}
     style:--keyboard="{keyboard}px"
   >
     {#if helping}
@@ -628,6 +637,10 @@
     .helping .pip-btn :global(svg) {
       width: 92px;
       height: auto;
+    }
+    /* With the keyboard open there is only room for the card. */
+    .helping.typing .slot {
+      display: none;
     }
   }
 </style>
