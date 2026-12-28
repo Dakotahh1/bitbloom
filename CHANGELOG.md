@@ -19,6 +19,8 @@ Todos los cambios relevantes del proyecto se registran aquí. El formato sigue
   con un límite de letras.
 - Los enunciados muestran todos los mensajes que piden las pruebas. En 30 ejercicios de los seis mundos había
   uno que solo aparecía en las pruebas, a veces en las ocultas.
+- Los datos de entrada de los enunciados se ven como texto. Llevaban la etiqueta «C» o «Python» y colores de
+  código.
 - Las fórmulas de Herón, del interés compuesto y de la ecuación de segundo grado ya no se pueden leer de dos
   formas.
 

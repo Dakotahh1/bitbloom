@@ -95,7 +95,8 @@ int main(void) {
 Usa `python run` para Python y `java run` para Java. En el mundo de datos, un bloque `python run` tiene
 NumPy, pandas, matplotlib y plotnine, y muestra los gráficos en la consola. Un bloque sin `run` se muestra
 resaltado, pero no se ejecuta. Si el ejemplo está hecho para fallar, como uno que muestra una excepción,
-márcalo con `error` (`java run error`) para que el validador espere el error.
+márcalo con `error` (`java run error`) para que el validador espere el error. Un bloque sin lenguaje se
+muestra como texto: úsalo para los datos de entrada, el contenido de un archivo o una fórmula.
 
 **Archivo de datos.** Un bloque con `file=` se muestra como archivo, y cada ejemplo ejecutable de la
 lección lo encuentra en su carpeta:
