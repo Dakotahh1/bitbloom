@@ -2,45 +2,64 @@
 import type { LangId } from '$lib/content/types';
 import type { LangProgress } from './progress.svelte';
 
+type PerWorld = Partial<Record<LangId, Record<string, string>>>;
+
 /**
  * Challenges that changed their name and kept their exercises. In 1.6 the Java world took the
  * names its course gives to its tests: the cátedras and the exam.
  */
-export const RENAMED_CHALLENGES: Partial<Record<LangId, Record<string, string>>> = {
+export const RENAMED_CHALLENGES: PerWorld = {
   java: { 'certamen-2': 'catedra-2', 'certamen-global': 'examen' },
 };
 
-/** Moves the results of a renamed challenge, and of its exercises, to the new name. */
-export function migrateRenamedChallenges(
+/** Exercises that left a challenge to be part of a topic. */
+export const MOVED_EXERCISES: PerWorld = {
+  java: {
+    'desafio-certamen-1/notas-del-curso': 'sobrecarga-y-arreglos-de-objetos/notas-del-curso',
+    'desafio-certamen-1/bodega': 'sobrecarga-y-arreglos-de-objetos/bodega-con-alertas',
+    'desafio-certamen-1/tabla-del-torneo': 'sobrecarga-y-arreglos-de-objetos/tabla-del-torneo',
+  },
+};
+
+/** The id an exercise has now. */
+export function currentExercise(lang: LangId, id: string): string {
+  const moved = MOVED_EXERCISES[lang]?.[id];
+  if (moved) return moved;
+  for (const [from, to] of Object.entries(RENAMED_CHALLENGES[lang] ?? {})) {
+    if (id.startsWith(`desafio-${from}/`)) return `desafio-${to}/${id.slice(from.length + 9)}`;
+  }
+  return id;
+}
+
+/** Moves the values saved under an old key, unless the new one already has something. */
+function moveKeys(map: Record<string, unknown>, rename: (key: string) => string) {
+  for (const key of Object.keys(map)) {
+    const now = rename(key);
+    if (now === key) continue;
+    map[now] ??= map[key];
+    delete map[key];
+  }
+}
+
+/** Keys that start with the world, like "java:<exercise id>": the notes, the drafts and the attempts. */
+export function migrateExerciseKeys(map: Record<string, unknown>): void {
+  moveKeys(map, (key) => {
+    const at = key.indexOf(':');
+    return at < 0
+      ? key
+      : `${key.slice(0, at)}:${currentExercise(key.slice(0, at) as LangId, key.slice(at + 1))}`;
+  });
+}
+
+/** Moves the results of the challenges and exercises that changed their name to the new one. */
+export function migrateRenames(
   langs: Partial<Record<LangId, LangProgress>>,
   notes: Record<string, string> = {},
-  renamed = RENAMED_CHALLENGES,
 ): void {
-  for (const [lang, names] of Object.entries(renamed) as [LangId, Record<string, string>][]) {
-    const p = langs[lang];
-    for (const [from, to] of Object.entries(names)) {
-      const oldEx = `desafio-${from}/`;
-      const newEx = `desafio-${to}/`;
-      const rename = (id: string) => (id.startsWith(oldEx) ? newEx + id.slice(oldEx.length) : id);
-      if (p) {
-        if (p.challenges[from]) {
-          p.challenges[to] ??= p.challenges[from];
-          delete p.challenges[from];
-        }
-        for (const map of [p.exercises, p.review] as Record<string, unknown>[]) {
-          for (const id of Object.keys(map)) {
-            if (!id.startsWith(oldEx)) continue;
-            map[rename(id)] ??= map[id];
-            delete map[id];
-          }
-        }
-        if (p.lastExercise) p.lastExercise = rename(p.lastExercise);
-      }
-      for (const key of Object.keys(notes)) {
-        if (!key.startsWith(`${lang}:${oldEx}`)) continue;
-        notes[`${lang}:${rename(key.slice(lang.length + 1))}`] ??= notes[key];
-        delete notes[key];
-      }
-    }
+  for (const [lang, p] of Object.entries(langs) as [LangId, LangProgress][]) {
+    moveKeys(p.challenges, (id) => RENAMED_CHALLENGES[lang]?.[id] ?? id);
+    for (const map of [p.exercises, p.review]) moveKeys(map, (id) => currentExercise(lang, id));
+    if (p.lastExercise) p.lastExercise = currentExercise(lang, p.lastExercise);
   }
+  migrateExerciseKeys(notes);
 }

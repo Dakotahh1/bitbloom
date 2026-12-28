@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { LangProgress } from './progress.svelte';
-import { migrateRenamedChallenges } from './renames';
+import { currentExercise, migrateExerciseKeys, migrateRenames } from './renames';
 
 const lang = (over: Partial<LangProgress> = {}): LangProgress => ({
   exercises: {},
@@ -12,34 +12,84 @@ const lang = (over: Partial<LangProgress> = {}): LangProgress => ({
   ...over,
 });
 const result = { best: 2, stars: 2, attempts: 1, bestTimeS: 600, lastAt: '2026-12-01' };
-const solved = { status: 'resuelto' as const, checks: 1, solvedAt: '2026-12-01' };
+const solved = {
+  status: 'resuelto' as const,
+  checks: 1,
+  fails: 0,
+  hintsUsed: 0,
+  firstTry: true,
+  solvedAt: '2026-12-01',
+  lastAt: '2026-12-01',
+  bestMs: null,
+};
 
-describe('migrateRenamedChallenges', () => {
+describe('currentExercise', () => {
+  it('follows a renamed challenge and an exercise that moved to a topic', () => {
+    expect(currentExercise('java', 'desafio-certamen-2/nomina')).toBe('desafio-catedra-2/nomina');
+    expect(currentExercise('java', 'desafio-certamen-1/bodega')).toBe(
+      'sobrecarga-y-arreglos-de-objetos/bodega-con-alertas',
+    );
+  });
+
+  it('leaves every other exercise and world alone', () => {
+    for (const id of ['clases/punto', 'desafio-catedra-2/nomina', 'desafio-certamen-20/x', 'playground'])
+      expect(currentExercise('java', id)).toBe(id);
+    expect(currentExercise('c', 'desafio-certamen-2/podio')).toBe('desafio-certamen-2/podio');
+  });
+});
+
+describe('migrateRenames', () => {
   it('moves a challenge, its exercises, the review and the notes to the new name', () => {
     const java = lang({
       challenges: { 'certamen-2': result, 'control-1': result },
-      exercises: { 'desafio-certamen-2/nomina': solved, 'clases/punto': solved },
+      exercises: {
+        'desafio-certamen-2/nomina': solved,
+        'clases/punto': solved,
+        'desafio-certamen-1/tabla-del-torneo': solved,
+      },
       review: { 'desafio-certamen-2/nomina': { box: 1, due: '2026-12-20', addedAt: '2026-12-01' } },
       lastExercise: 'desafio-certamen-2/nomina',
     });
+    const c = lang({ challenges: { 'certamen-2': result } });
     const notes = { 'java:desafio-certamen-2/nomina': 'revisar el total', 'c:punteros/swap': 'ok' };
-    migrateRenamedChallenges({ java }, notes, { java: { 'certamen-2': 'catedra-2' } });
+    migrateRenames({ java, c }, notes);
     expect(Object.keys(java.challenges).sort()).toEqual(['catedra-2', 'control-1']);
-    expect(Object.keys(java.exercises).sort()).toEqual(['clases/punto', 'desafio-catedra-2/nomina']);
+    expect(Object.keys(java.exercises).sort()).toEqual([
+      'clases/punto',
+      'desafio-catedra-2/nomina',
+      'sobrecarga-y-arreglos-de-objetos/tabla-del-torneo',
+    ]);
     expect(Object.keys(java.review)).toEqual(['desafio-catedra-2/nomina']);
     expect(java.lastExercise).toBe('desafio-catedra-2/nomina');
     expect(notes).toEqual({ 'java:desafio-catedra-2/nomina': 'revisar el total', 'c:punteros/swap': 'ok' });
+    expect(Object.keys(c.challenges)).toEqual(['certamen-2']);
   });
 
   it('keeps results already saved under the new name and runs twice without harm', () => {
     const better = { ...result, best: 3, stars: 3 };
     const java = lang({ challenges: { 'certamen-global': result, examen: better } });
-    migrateRenamedChallenges({ java }, {}, { java: { 'certamen-global': 'examen' } });
-    migrateRenamedChallenges({ java }, {}, { java: { 'certamen-global': 'examen' } });
+    migrateRenames({ java });
+    migrateRenames({ java });
     expect(java.challenges).toEqual({ examen: better });
   });
 
   it('ignores a world without saved progress', () => {
-    expect(() => migrateRenamedChallenges({}, {})).not.toThrow();
+    expect(() => migrateRenames({}, {})).not.toThrow();
+  });
+});
+
+describe('migrateExerciseKeys', () => {
+  it('moves the code of an exercise and keeps the playgrounds', () => {
+    const drafts = {
+      'java:desafio-certamen-1/bodega': 'class A {}',
+      'java:playground': 'class B {}',
+      suelto: 'x',
+    };
+    migrateExerciseKeys(drafts);
+    expect(drafts).toEqual({
+      'java:sobrecarga-y-arreglos-de-objetos/bodega-con-alertas': 'class A {}',
+      'java:playground': 'class B {}',
+      suelto: 'x',
+    });
   });
 });

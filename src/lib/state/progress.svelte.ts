@@ -3,7 +3,7 @@
 import type { LangId } from '$lib/content/types';
 import { perWorld } from '$lib/languages/registry';
 import { migrateGameRecords } from './game-records';
-import { migrateRenamedChallenges } from './renames';
+import { migrateRenames } from './renames';
 import { dayKey } from '$lib/gamification/dates';
 import type { StreakState } from '$lib/gamification/streak';
 import { idbGet, idbSave, plain } from './persist';
@@ -116,7 +116,7 @@ export async function loadProgress() {
       streak: { ...base.streak, ...saved.streak },
       langs: perWorld((l) => ({ ...emptyLang(), ...saved.langs?.[l] })),
     });
-    migrateRenamedChallenges(progress.langs, progress.notes);
+    migrateRenames(progress.langs, progress.notes);
   }
   progressStatus.ready = true;
 }
@@ -187,7 +187,7 @@ export function importProgress(json: string): boolean {
     if (data?.app !== 'bitbloom' || !data.progress) return false;
     const base = emptyProgress();
     Object.assign(progress, base, data.progress, { games: migrateGameRecords(data.progress.games) });
-    migrateRenamedChallenges(progress.langs, progress.notes);
+    migrateRenames(progress.langs, progress.notes);
     return true;
   } catch {
     return false;
