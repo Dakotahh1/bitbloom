@@ -18,8 +18,30 @@ Todos los cambios relevantes del proyecto se registran aquí. El formato sigue
   a mano, como ordenar o buscar.
 - Los siete juegos en el mundo nuevo, con tres niveles cada uno, y sus tableros en el ranking.
 - Pétalo orquídea para el mundo nuevo, con su versión para cada tema.
+- El mundo de Java sigue ahora las unidades de Programación Avanzada, en ocho módulos. Suma ocho temas, 30
+  lecciones y 73 ejercicios. Los temas nuevos son sobrecarga y arreglos de objetos, sistemas con
+  colecciones, diagramas de clases, asociaciones, sobrescritura y polimorfismo, diseñar con interfaces,
+  responsabilidades y tres principios de diseño.
+- Colecciones que «ya existen» en Java (`Bolsa`, `Riel`, `Estante`, `Fichero` y `FilaPorFecha`), como en las
+  pruebas del ramo: el enunciado da sus métodos y el programa las usa sin escribirlas.
 - Diagramas de clases dibujados en las lecciones y ejercicios de Java, con sus relaciones, multiplicidades y
   roles, en lugar de los que estaban hechos con texto. Los lectores de pantalla reciben una descripción.
+
+### Cambiado
+
+- Los fundamentos de Java leen el teclado con `BufferedReader`, y suman conversiones, arreglos de filas con
+  distinto largo, paquetes y `args`. Las colecciones suman `Vector`, `Stack`, `Iterator` y `Hashtable`.
+- Los certámenes de Java pasan a llamarse cátedras y examen. La primera cátedra tiene dos problemas nuevos con
+  el formato del ramo, un sistema de tres niveles sobre colecciones dadas; la segunda y el examen empiezan
+  con uno. Sus tableros del ranking parten de cero.
+- Los ejercicios y lecciones que cambiaron de tema o de nombre conservan su progreso, sus notas y su código.
+
+### Corregido
+
+- Las pistas de Java vuelven a mostrar los tipos entre `<` y `>`, como en `ArrayList<String>`. Antes
+  desaparecían y solo se leía `ArrayList`.
+- Las palabras largas y el código dentro de un texto ya no se salen de la pantalla en ventanas angostas.
+- Las pestañas del espacio de trabajo ya no muestran barras de desplazamiento.
 
 ## [1.5.0] - 2026-12-16
 

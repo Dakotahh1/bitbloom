@@ -305,7 +305,7 @@ prioridad en `monticulos`. Antes de eso, los ejercicios piden programar la estru
 
 ## Las colecciones dadas de Java
 
-Los ejercicios de `sistemas-con-colecciones` y las cátedras parten de colecciones que «ya existen»: el
+Los ejercicios de `sistemas-con-colecciones`, las cátedras y el examen parten de colecciones que «ya existen»: el
 enunciado da sus métodos y el estudiante las usa sin ver ni escribir su código. Son cinco clases de
 `src/lib/runtimes/java/library.js`, y la app y el validador compilan junto al programa solo las que nombra.
 Si el programa declara una clase con el mismo nombre, vale la del programa.

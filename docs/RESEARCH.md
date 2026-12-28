@@ -122,18 +122,27 @@ el material de estudio de esos ramos:
   archivos.
 - **Fundamentos de Algoritmos (Python):** entrada y salida, operadores, decisiones, errores frecuentes,
   ciclos, descomposición numérica, funciones, listas, tuplas y cadenas.
-- **Programación Avanzada (Java):** la clase `Main`, tipos, decisiones, ciclos, métodos y arreglos; clases,
-  objetos y encapsulamiento; colecciones; herencia, clases abstractas, interfaces y `enum`; excepciones y
-  archivos, y un sistema completo que junta todo.
+- **Programación Avanzada (Java):** la clase `Main`, la lectura con `BufferedReader`, tipos, decisiones,
+  ciclos, métodos y arreglos; clases, encapsulamiento, sobrecarga y arreglos de objetos; colecciones y
+  sistemas de varios niveles que se apoyan en ellas; diagramas de clases y asociaciones en UML; herencia y
+  polimorfismo; clases abstractas, interfaces y `enum`; excepciones y archivos; reparto de responsabilidades
+  y principios de diseño, y un sistema completo que junta todo.
 - **Análisis Inteligente de Datos (Python):** arreglos de NumPy, Series y DataFrames de pandas, limpiar,
   agrupar y combinar tablas, gráficos con matplotlib y con plotnine, y análisis exploratorio: estadística
   descriptiva, correlación y preparación de datos.
+- **Estructura de Datos (C):** memoria y TDAs lineales (listas, pilas y colas), mapas con tabla hash y
+  ordenados, árboles balanceados, montículos y grafos. Cada estructura se usa primero como TDA y después se
+  programa por dentro.
+- **Análisis y Diseño de Algoritmos (Python):** algoritmos iterativos y sus invariantes, notación asintótica,
+  divide y vencerás, recurrencias y experimentos, grafos, programación dinámica, algoritmos voraces y
+  problemas NP-difíciles.
 
 Cada curso avanza por módulos y cada ejercicio usa solo lo que se vio hasta él; los controles y certámenes,
 lo de su módulo y los anteriores, y el examen final, todo.
 
-Los controles y certámenes imitan el formato de las evaluaciones del ramo (por ejemplo, aproximar funciones
-con series usando funciones propias, sin `math`), con problemas originales.
+Los controles y certámenes imitan el formato de las evaluaciones del ramo, con problemas originales. En
+Python, por ejemplo, piden aproximar funciones con series usando funciones propias, sin `math`; en Java, las
+cátedras entregan colecciones ya escritas, de las que solo se conocen los métodos.
 
 ## 6. Legibilidad y accesibilidad
 
