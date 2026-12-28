@@ -128,7 +128,10 @@
 
     {#if !ranking.me}
       <div class="join">
-        <p>Para aparecer aquí, elige un apodo. Solo se guardan tu apodo y tus mejores resultados.</p>
+        <p>
+          Para aparecer aquí, elige un apodo antes de {challenge ? 'empezar' : 'jugar'}. Solo se guardan tu
+          apodo y tus mejores resultados.
+        </p>
         <NicknameForm />
       </div>
     {/if}
