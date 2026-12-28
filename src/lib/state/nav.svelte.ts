@@ -11,7 +11,8 @@ export type GlobalView = 'ajustes' | 'acerca';
 
 export interface WorldNav {
   section: SectionId;
-  learn: { topicId: string | null; lessonId: string | null };
+  /** `section` is a heading of the lesson to go to; the reader clears it once there. */
+  learn: { topicId: string | null; lessonId: string | null; section?: string | null };
   practice: {
     open: string[];
     active: string | null;
@@ -154,7 +155,12 @@ export function showExerciseList() {
   world().practice.active = null;
 }
 
-export function openLesson(topicId: string, lessonId: string | null = null, lang: LangId = nav.lang) {
+export function openLesson(
+  topicId: string,
+  lessonId: string | null = null,
+  lang: LangId = nav.lang,
+  section: string | null = null,
+) {
   transition(() => {
     nav.global = null;
     nav.lang = lang;
@@ -162,6 +168,7 @@ export function openLesson(topicId: string, lessonId: string | null = null, lang
     w.section = 'aprender';
     w.learn.topicId = topicId;
     w.learn.lessonId = lessonId;
+    w.learn.section = section;
   });
 }
 
