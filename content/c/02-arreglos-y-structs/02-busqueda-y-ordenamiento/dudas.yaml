@@ -67,7 +67,7 @@
     - cambiar la comparación al ordenar
   lesson: ordenar#insercion
   answer: |
-    Con el mismo método, dando vuelta la comparación entre los elementos: donde dice `>` pones `<`. Las comparaciones de los índices no se tocan.
+    Con el mismo método, dando vuelta la comparación entre los elementos: el `>` de burbuja y de inserción pasa a ser `<`, y el `<` de selección pasa a ser `>`. Las comparaciones de los índices no se tocan.
 - question: ¿Por qué buscar devuelve -1?
   also:
     - qué devuelvo si no está

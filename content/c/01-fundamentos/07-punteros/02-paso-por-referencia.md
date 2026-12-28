@@ -45,6 +45,8 @@ int main(void) {
 
 Fíjate en los tres cambios: los parámetros son `int *`, dentro de la función se usa `*a` y `*b`, y en la llamada se entrega `&x` y `&y`.
 
+En rigor, C siempre entrega copias, y aquí copia las direcciones. La diferencia es que con la copia de una dirección se llega a la misma variable.
+
 ```pip
 idea: Para que una función cambie una variable tuya, entrégale su dirección con `&` y, dentro, trabaja con `*`.
 question: Dentro de intercambiar escribes a = b; en vez de *a = *b;. ¿Qué cambia afuera?

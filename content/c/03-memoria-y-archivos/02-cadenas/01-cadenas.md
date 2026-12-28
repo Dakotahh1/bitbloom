@@ -59,7 +59,9 @@ Si declaras `char palabra[] = "..."` sin tamaño, C usa el justo: el largo del t
 
 ## Leer texto
 
-`scanf("%s", nombre)` lee **una sola palabra**: se detiene en el primer espacio. Fíjate que no lleva `&`, porque el nombre de un arreglo ya es una dirección.
+`scanf("%19s", nombre)` lee **una sola palabra**: se detiene en el primer espacio. Fíjate que no lleva `&`, porque el nombre de un arreglo ya es una dirección.
+
+El 19 es la cantidad máxima de letras que se leen para un `char nombre[20]`: siempre una menos que el tamaño, para dejar lugar al `'\0'`. Si escribes `%s` sin número, una palabra más larga que el arreglo se guarda fuera de él.
 
 Para leer una línea completa, con espacios, se usa `fgets`:
 
@@ -81,7 +83,7 @@ int main(void) {
 - `fgets` guarda también el salto de línea `'\n'` del final. La línea con `strcspn` lo busca y lo reemplaza por `'\0'`.
 
 > [!WARNING]
-> Si antes de `fgets` usaste `scanf("%d", ...)`, el Enter de esa línea queda pendiente y `fgets` lo lee como una línea vacía. Para evitarlo, después del `scanf` descarta el resto de la línea con `while (getchar() != '\n');` o usa `fgets` para todo.
+> Si antes de `fgets` usaste `scanf("%d", ...)`, el Enter de esa línea queda pendiente y `fgets` lo lee como una línea vacía. Para evitarlo, escribe `getchar();` después del `scanf`: lee ese Enter y lo descarta. También puedes usar `fgets` para todo.
 
 ## El largo con strlen
 

@@ -3,7 +3,7 @@ title: Ordenar con qsort
 minutes: 14
 ---
 
-Escribir burbuja o selección es un buen ejercicio, pero en un programa real se usa lo que ya trae el lenguaje. C incluye en `stdlib.h` la función `qsort`, que ordena cualquier arreglo y es mucho más rápida que los métodos que viste.
+Escribir burbuja o selección es un buen ejercicio, pero en un programa real se usa lo que ya trae el lenguaje. C incluye en `stdlib.h` la función `qsort`, que ordena cualquier arreglo y, con muchos datos, es mucho más rápida que los métodos que viste.
 
 ```c run
 #include <stdio.h>
@@ -49,7 +49,7 @@ qsort(arreglo, cantidad, tamañoDeCadaElemento, funcionComparar);
 | cero | da lo mismo el orden |
 | positivo | el segundo va antes |
 
-Los parámetros son de tipo `const void *`, un puntero "genérico" que puede apuntar a cualquier cosa. Lo primero que haces dentro es convertirlo al tipo real: `*(const int *)a` significa "trata `a` como un puntero a `int` y lee el valor".
+Los parámetros son de tipo `const void *`, un puntero "genérico" que puede apuntar a cualquier cosa. El `const` es una promesa: la función solo lee esos datos, no los cambia. Lo primero que haces dentro es convertirlo al tipo real: `*(const int *)a` significa "trata `a` como un puntero a `int` y lee el valor".
 
 ```pip
 idea: "La función de comparación dice quién va antes: negativo si es el primero, positivo si es el segundo, cero si da lo mismo."

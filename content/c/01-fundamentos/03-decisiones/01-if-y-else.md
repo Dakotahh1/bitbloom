@@ -101,7 +101,7 @@ explain: Un 6.5 ya cumple la primera condición, así que la segunda ni se revis
 
 ## Verdadero y falso en C
 
-C no tiene un tipo booleano básico como otros lenguajes. Usa números: `0` es falso y cualquier otro valor es verdadero. Por eso una comparación como `5 > 3` vale `1`. Si quieres nombres más claros, puedes incluir `<stdbool.h>` y usar `bool`, `true` y `false`.
+En C, las condiciones son números: `0` es falso y cualquier otro valor es verdadero. Por eso una comparación como `5 > 3` vale `1`. Si prefieres nombres más claros, incluye `<stdbool.h>` y usa el tipo `bool`, con sus valores `true` y `false`.
 
 ```quiz
 question: Si x vale 7, ¿qué condición es verdadera?

@@ -39,8 +39,10 @@
     Porque el nombre es un arreglo de caracteres, y el nombre de un arreglo ya es una dirección. Los demás campos son variables normales y sí llevan `&`:
 
     ```c
-    scanf("%s %f", e.nombre, &e.promedio);
+    scanf("%39s %f", e.nombre, &e.promedio);
     ```
+
+    El 39 limita las letras que se leen, para que quepan en un `char nombre[40]`.
 - question: ¿Puedo copiar un struct con un igual?
   also:
     - asignar un struct a otro
