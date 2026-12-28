@@ -81,6 +81,12 @@ export function createRenderer(defaultLang) {
 
   marked.use({
     renderer: {
+      // The content has no HTML of its own. A tag in the text is code without backticks, like the
+      // type in ArrayList<Object>, and a browser would swallow it. Only the callouts pass.
+      html({ text, block }) {
+        return block && /^<\/?aside\b/.test(text) ? text : escapeHtml(text);
+      },
+
       code({ text, lang }) {
         const info = (lang || '').trim().split(/\s+/);
         const language = info[0] || defaultLang;
