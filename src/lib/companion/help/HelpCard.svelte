@@ -74,7 +74,14 @@
     e.stopPropagation();
     closeHelp();
   }
+
+  /** The option you just picked may be gone or disabled, and the focus with it. */
+  function strayKey(e: KeyboardEvent) {
+    if (document.activeElement === document.body) key(e);
+  }
 </script>
+
+<svelte:window onkeydown={strayKey} />
 
 <div
   class="card"

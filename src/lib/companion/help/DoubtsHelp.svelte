@@ -1,7 +1,7 @@
 <script lang="ts">
   // "Tengo una duda de la materia": finds a written doubt while you type. When nobody has written
   // it, Pip says so and points to the closest lessons instead of making up an answer.
-  import { onMount } from 'svelte';
+  import { onMount, tick } from 'svelte';
   import Button from '$lib/components/Button.svelte';
   import Icon from '$lib/components/Icon.svelte';
   import type { Doubt, LangId } from '$lib/content/types';
@@ -31,6 +31,7 @@
   let query = $state('');
   let chosen = $state.raw<Doubt | null>(null);
   let field = $state<HTMLInputElement>();
+  let heading = $state<HTMLElement>();
 
   $effect(() => {
     const l: LangId = lang;
@@ -72,9 +73,22 @@
     asked && !found.length && lessons ? searchLessons(lessons, query).slice(0, alike.length ? 2 : 3) : [],
   );
 
-  onMount(() => {
+  // On a phone the keyboard would cover the list.
+  function writeHere() {
     if (matchMedia('(pointer: fine)').matches) field?.focus({ preventScroll: true });
+  }
+  onMount(writeHere);
+
+  // The question you picked leaves the list, so the focus goes to its answer.
+  $effect(() => {
+    heading?.focus({ preventScroll: true });
   });
+
+  function another() {
+    chosen = null;
+    query = '';
+    tick().then(writeHere);
+  }
 
   function read(lessonId: string, section?: string) {
     closeHelp();
@@ -85,7 +99,7 @@
 </script>
 
 {#if chosen}
-  <p class="lead question">{chosen.question}</p>
+  <p class="lead question" tabindex="-1" bind:this={heading}>{chosen.question}</p>
   <div class="prose answer">{@html chosen.html}</div>
   <p class="more">
     Está en la lección «{lessonTitle(chosen.lessonId)}», de {topicTitle(chosen.lessonId.split('/')[0])}.
@@ -94,15 +108,7 @@
     <Button variant="primary" icon="books" onclick={() => read(chosen!.lessonId, chosen!.section)}>
       Abrir la lección
     </Button>
-    <Button
-      icon="question"
-      onclick={() => {
-        chosen = null;
-        query = '';
-      }}
-    >
-      Otra duda
-    </Button>
+    <Button icon="question" onclick={another}>Otra duda</Button>
   </div>
 {:else}
   <p class="lead">¿Qué duda tienes?</p>
@@ -171,6 +177,7 @@
 <style>
   .question {
     font-weight: 700;
+    outline: none;
   }
   .answer {
     font-size: 1.05rem;
