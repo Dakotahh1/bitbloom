@@ -57,6 +57,7 @@ Todos los cambios relevantes del proyecto se registran aquí. El formato sigue
   suavizada.
 - Las pestañas del espacio de trabajo ya no muestran barras de desplazamiento.
 - La barra superior ya no tapa el botón para cerrar el material de apoyo.
+- Importar un respaldo de una versión anterior ya no falla con los mundos que todavía no existían en ella.
 - En el celular, los botones del editor caben en la pantalla y el nombre de la sección se lee completo.
 - Pip ya no queda sobre el menú lateral cuando vive a la izquierda.
 
