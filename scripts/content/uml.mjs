@@ -455,15 +455,16 @@ function decoration(c, kind, p, d) {
 function endLabels(c, end, p, d, deco, side = 0) {
   const back = (LABEL_BACK[deco] ?? 0) + 6;
   const [x, y] = [p[0] - d[0] * back, p[1] - d[1] * back];
+  // Above a box, with no arrow in between, the text needs some air under it.
+  const ty = d[1] > 0 ? y + (LABEL_BACK[deco] ? 4 : 0) : y + 8;
   if (side) {
     if (d[1] === 0) c.text(x, side < 0 ? y - 6 : y + 15, together(end), 'uml-label', d[0] > 0 ? 'end' : 'start');
-    else c.text(x + 7 * side, d[1] > 0 ? y + 4 : y + 8, together(end), 'uml-label', side < 0 ? 'end' : 'start');
+    else c.text(x + 7 * side, ty, together(end), 'uml-label', side < 0 ? 'end' : 'start');
   } else if (d[1] === 0) {
     const anchor = d[0] > 0 ? 'end' : 'start';
     c.text(x, y - 6, end.mult, 'uml-label', anchor);
     c.text(x, y + 15, end.role, 'uml-label', anchor);
   } else {
-    const ty = d[1] > 0 ? y + 4 : y + 8;
     c.text(x + 7, ty, end.mult, 'uml-label', 'start');
     c.text(x - 7, ty, end.role, 'uml-label', 'end');
   }
